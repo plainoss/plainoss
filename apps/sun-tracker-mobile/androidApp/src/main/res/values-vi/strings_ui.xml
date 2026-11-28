@@ -50,8 +50,8 @@
     <string name="date_now">Bây giờ</string>
     <!-- Screen reader label of the Now chip. -->
     <string name="date_back_to_now">Quay về hiện tại</string>
-    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$d: the year. -->
-    <string name="date_year_strip">Năm %1$d. Kéo để chọn ngày.</string>
+    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$s: the year. -->
+    <string name="date_year_strip">Năm %1$s. Kéo để chọn ngày.</string>
 
     <!-- Time ribbon -->
 
@@ -97,14 +97,14 @@
     <!-- Label at the sunset point of the sun path. %1$s: time such as 20:41. -->
     <string name="ar_path_sunset">Lặn %1$s</string>
     <!-- Labels on an arrow at the screen edge, telling the user to turn the phone towards the sun. -->
-    <string name="ar_turn_up">Hướng lên</string>
-    <string name="ar_turn_right">Sang phải</string>
-    <string name="ar_turn_down">Hướng xuống</string>
-    <string name="ar_turn_left">Sang trái</string>
+    <string name="ar_turn_up">Xoay lên</string>
+    <string name="ar_turn_right">Xoay sang phải</string>
+    <string name="ar_turn_down">Xoay xuống</string>
+    <string name="ar_turn_left">Xoay sang trái</string>
     <!-- Virtual pole readout. %1$s: pole height such as "2.00 m", %2$s: distance to the pole, %3$s: shadow length. -->
-    <string name="ar_pole_readout">Cột %1$s cách %2$s phía trước · bóng %3$s</string>
+    <string name="ar_pole_readout">Cột %1$s, cách %2$s phía trước · bóng %3$s</string>
     <!-- Virtual pole readout when the sun is too low to cast a shadow. %1$s: pole height such as "2.00 m", %2$s: distance to the pole. -->
-    <string name="ar_pole_readout_no_shadow">Cột %1$s cách %2$s phía trước · không có bóng, mặt trời quá thấp</string>
+    <string name="ar_pole_readout_no_shadow">Cột %1$s, cách %2$s phía trước · không có bóng, mặt trời quá thấp</string>
 
     <!-- Spoken and shown description of where the sun is relative to where the camera points.
          Numbers are whole degrees. -->
@@ -113,27 +113,27 @@
     <!-- %1$s: one of the ar_sun_* sentences. -->
     <string name="ar_sun_below_horizon">%1$s Mặt trời ở dưới đường chân trời.</string>
     <string name="ar_sun_ahead_level">Mặt trời ở ngay phía trước, ngang tầm mắt.</string>
-    <!-- %1$d: degrees above the view. -->
-    <string name="ar_sun_ahead_up">Mặt trời ở ngay phía trước, cao hơn %1$d°.</string>
-    <!-- %1$d: degrees below the view. -->
-    <string name="ar_sun_ahead_down">Mặt trời ở ngay phía trước, thấp hơn %1$d°.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_ahead_up">Mặt trời ở ngay phía trước, cao hơn %1$s°.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_ahead_down">Mặt trời ở ngay phía trước, thấp hơn %1$s°.</string>
     <string name="ar_sun_behind_level">Mặt trời ở sau lưng bạn, ngang tầm mắt.</string>
-    <!-- %1$d: degrees above the view. -->
-    <string name="ar_sun_behind_up">Mặt trời ở sau lưng bạn, cao hơn %1$d°.</string>
-    <!-- %1$d: degrees below the view. -->
-    <string name="ar_sun_behind_down">Mặt trời ở sau lưng bạn, thấp hơn %1$d°.</string>
-    <!-- %1$d: degrees to the right. -->
-    <string name="ar_sun_right_level">Mặt trời lệch %1$d° về bên phải, ngang tầm mắt.</string>
-    <!-- %1$d: degrees to the right, %2$d: degrees above the view. -->
-    <string name="ar_sun_right_up">Mặt trời lệch %1$d° về bên phải, cao hơn %2$d°.</string>
-    <!-- %1$d: degrees to the right, %2$d: degrees below the view. -->
-    <string name="ar_sun_right_down">Mặt trời lệch %1$d° về bên phải, thấp hơn %2$d°.</string>
-    <!-- %1$d: degrees to the left. -->
-    <string name="ar_sun_left_level">Mặt trời lệch %1$d° về bên trái, ngang tầm mắt.</string>
-    <!-- %1$d: degrees to the left, %2$d: degrees above the view. -->
-    <string name="ar_sun_left_up">Mặt trời lệch %1$d° về bên trái, cao hơn %2$d°.</string>
-    <!-- %1$d: degrees to the left, %2$d: degrees below the view. -->
-    <string name="ar_sun_left_down">Mặt trời lệch %1$d° về bên trái, thấp hơn %2$d°.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_behind_up">Mặt trời ở sau lưng bạn, cao hơn %1$s°.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_behind_down">Mặt trời ở sau lưng bạn, thấp hơn %1$s°.</string>
+    <!-- %1$s: degrees to the right. -->
+    <string name="ar_sun_right_level">Mặt trời lệch %1$s° về bên phải, ngang tầm mắt.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees above the view. -->
+    <string name="ar_sun_right_up">Mặt trời lệch %1$s° về bên phải, cao hơn %2$s°.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees below the view. -->
+    <string name="ar_sun_right_down">Mặt trời lệch %1$s° về bên phải, thấp hơn %2$s°.</string>
+    <!-- %1$s: degrees to the left. -->
+    <string name="ar_sun_left_level">Mặt trời lệch %1$s° về bên trái, ngang tầm mắt.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees above the view. -->
+    <string name="ar_sun_left_up">Mặt trời lệch %1$s° về bên trái, cao hơn %2$s°.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees below the view. -->
+    <string name="ar_sun_left_down">Mặt trời lệch %1$s° về bên trái, thấp hơn %2$s°.</string>
 
     <!-- Camera access -->
 

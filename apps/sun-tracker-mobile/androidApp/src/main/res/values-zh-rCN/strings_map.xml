@@ -45,7 +45,7 @@
     <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
     <string name="map_shadow_toward">朝向 %1$s %2$s</string>
     <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
-    <string name="map_shadow_ratio">高度 : 影长  1 : %1$s</string>
+    <string name="map_shadow_ratio">"高度 : 影长  1 : %1$s"</string>
     <string name="map_pole_height">杆高</string>
     <!-- Screen reader label of the pole height text field when the unit is metres. -->
     <string name="map_pole_height_in_metres">杆高（米）</string>
@@ -59,7 +59,7 @@
     <!-- Spoken pole height. %1$s: a decimal number, e.g. "6". -->
     <string name="map_height_feet">%1$s 英尺</string>
     <!-- Height preset chip for the height of a person. %1$s: the height with unit, e.g. "1.8 m". -->
-    <string name="map_pole_preset_person">人 %1$s</string>
+    <string name="map_pole_preset_person">身高 %1$s</string>
     <string name="map_pole_height_empty">请输入高度</string>
     <string name="map_pole_height_not_a_number">请输入数字</string>
     <!-- Pole height out of range. %1$s: the allowed range with unit, e.g. "0.1–500 m". -->
@@ -99,7 +99,7 @@
     <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
     <string name="place_search_hint_coordinates">坐标，例如 48.14, 11.58</string>
     <string name="place_clear_search">清除搜索</string>
-    <string name="place_search_unavailable">此设备不支持地址搜索。请输入坐标或在地图上选择。</string>
+    <string name="place_search_unavailable">此设备不支持地址搜索。请改为输入坐标。</string>
     <!-- Section header above search results. -->
     <string name="place_results">结果</string>
     <!-- Section header above favorite places. -->
@@ -119,15 +119,15 @@
     <!-- Keep the numbers as they are. -->
     <string name="place_no_results_coordinates">无法使用这些坐标。请按“纬度, 经度”输入，例如 48.14, 11.58。</string>
     <!-- Keep the numbers as they are. -->
-    <string name="place_no_results_no_search">此设备不支持地址搜索。请输入坐标（例如 48.14, 11.58）或在地图上选择。</string>
+    <string name="place_no_results_no_search">此设备不支持地址搜索。请输入坐标（例如 48.14, 11.58）。</string>
     <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
     <string name="place_no_results">未找到“%1$s”相关地点。请检查拼写，或输入坐标，例如 48.14, 11.58。</string>
 
     <!-- Place row in search results, favorites and recents -->
     <string name="place_sun_up_all_day">太阳全天不落</string>
-    <string name="place_sun_down_all_day">太阳全天不升</string>
+    <string name="place_sun_down_all_day">太阳全天不升起</string>
     <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
     <string name="place_sun_times_spoken">日出 %1$s  日落 %2$s</string>
     <!-- Screen reader action on a place row. %1$s: place name. -->

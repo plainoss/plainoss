@@ -8,7 +8,7 @@ O CÉU EM UMA OLHADA
 A tela inicial é o próprio céu, colorido de acordo com a altura real do sol. Deslize a faixa de horário para passar pela noite, pelo crepúsculo, pela hora azul, pela hora dourada e pelo dia, e veja o sol percorrer o arco de hoje. Um toque traz você de volta ao momento atual.
 
 DIREÇÃO DO SOL NO MAPA
-Pesquise um endereço, use sua localização ou marque um ponto. Escolha entre mapa de ruas, claro, escuro ou satélite. O mapa mostra a direção do nascer do sol, do pôr do sol e do sol neste momento, além da trajetória do sol ao redor do ponto marcado.
+Pesquise um endereço, use sua localização ou marque um ponto. Escolha entre mapa de ruas, escuro ou satélite. O mapa mostra a direção do nascer do sol, do pôr do sol e do sol neste momento, além da trajetória do sol ao redor do ponto marcado.
 
 SOMBRAS PARA QUALQUER ALTURA
 Informe a altura de um poste, uma árvore ou um muro em metros ou pés. Veja o comprimento e a direção da sombra no horário escolhido, o movimento da sombra hora a hora ao longo do dia e o caminho da ponta da sombra.

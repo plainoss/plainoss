@@ -63,12 +63,12 @@
     <string name="sky_action_show_sunrise">సూర్యోదయాన్ని చూపండి</string>
     <string name="sky_action_show_solar_noon">సౌర మధ్యాహ్నాన్ని చూపండి</string>
     <string name="sky_action_show_sunset">సూర్యాస్తమయాన్ని చూపండి</string>
-    <!-- Screen reader summary of the sky picture above the horizon. %1$d is the altitude in whole degrees,
+    <!-- Screen reader summary of the sky picture above the horizon. %1$s is the altitude in whole degrees,
          %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
-    <string name="sky_description_above">సూర్యుడు %1$d° ఎత్తులో, %2$s, %3$s</string>
-    <!-- Screen reader summary of the sky picture below the horizon. %1$d is how far below in whole degrees,
+    <string name="sky_description_above">సూర్యుడు %1$s° ఎత్తులో, %2$s, %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$s is how far below in whole degrees,
          %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
-    <string name="sky_description_below">సూర్యుడు క్షితిజానికి %1$d° కింద, %2$s, %3$s</string>
+    <string name="sky_description_below">సూర్యుడు క్షితిజానికి %1$s° కింద, %2$s, %3$s</string>
     <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
     <string-array name="sky_compass_names">
         <item>ఉత్తరం</item>
@@ -161,16 +161,16 @@
     <string name="chart_relative_in">%1$sలో</string>
 
     <!-- Charts: sun graph for the whole year -->
-    <!-- %1$d is a year, e.g. 2026. -->
-    <string name="chart_year_title">%1$dలో సూర్యకాంతి</string>
+    <!-- %1$s is a year, e.g. 2026. -->
+    <string name="chart_year_title">%1$sలో సూర్యకాంతి</string>
     <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
          %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
     <string name="chart_year_subtitle">అతి చిన్నది %1$s · %2$s, అతి పెద్దది %3$s · %4$s</string>
     <string name="chart_year_computing">పూర్తి సంవత్సరాన్ని లెక్కిస్తోంది…</string>
     <string name="chart_year_calculating">సంవత్సరాన్ని లెక్కిస్తోంది…</string>
-    <!-- Screen reader summary of the year graph. %1$d year, %2$s date of the shortest day, %3$s its day length,
+    <!-- Screen reader summary of the year graph. %1$s year, %2$s date of the shortest day, %3$s its day length,
          %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
-    <string name="chart_year_description">%1$d సూర్య గ్రాఫ్, నెలలవారీగా రోజులోని స్థానిక సమయం. అతి చిన్న రోజు %2$s, %3$s పగటి వెలుగు; అతి పెద్ద రోజు %4$s, %5$s. ఎంచుకున్నది %6$s. తేదీని ఎంచుకోవడానికి నొక్కండి లేదా లాగండి.</string>
+    <string name="chart_year_description">%1$s సూర్య గ్రాఫ్, నెలలవారీగా రోజులోని స్థానిక సమయం. అతి చిన్న రోజు %2$s, %3$s పగటి వెలుగు; అతి పెద్ద రోజు %4$s, %5$s. ఎంచుకున్నది %6$s. తేదీని ఎంచుకోవడానికి నొక్కండి లేదా లాగండి.</string>
     <!-- Legend of the year graph: short names of the light levels, darkest first
          (night, astronomical, nautical and civil twilight, daylight). -->
     <string name="chart_legend_night">రాత్రి</string>

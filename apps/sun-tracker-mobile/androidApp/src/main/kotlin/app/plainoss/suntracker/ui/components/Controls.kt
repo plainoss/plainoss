@@ -1,5 +1,8 @@
 package app.plainoss.suntracker.ui.components
 
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -126,6 +129,8 @@ fun DateBar(
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
+            LeftToRight {
+            Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { onSelectDate(date.minus(DatePeriod(days = 1))) }, colors = iconColors) {
                 Icon(AppIcons.ChevronLeft, contentDescription = stringResource(R.string.date_previous_day))
             }
@@ -149,6 +154,8 @@ fun DateBar(
             IconButton(onClick = { onSelectDate(date.plus(DatePeriod(days = 1))) }, colors = iconColors) {
                 Icon(AppIcons.ChevronRight, contentDescription = stringResource(R.string.date_next_day))
             }
+            }
+            }
             Spacer(Modifier.weight(1f))
             NowChip(visible = showNow, onClick = onNow)
         }
@@ -169,6 +176,14 @@ fun DateBar(
     }
 }
 
+/**
+ * Lays out previous/next controls left to right in every language, matching the time ribbon
+ * and year strip, which always run from earlier (left) to later (right).
+ */
+@Composable
+private fun LeftToRight(content: @Composable () -> Unit) =
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, content = content)
+
 /** Local minutes since midnight of the selected time, for the year strip's sun marker. */
 fun minuteOfDay(state: SunState): Float =
     SunCalendar.localDateTime(state.epochMillis, state.zoneId).let { it.hour * 60f + it.minute }
@@ -178,9 +193,13 @@ private fun YearStripHeader(year: Int, contentColor: Color, onYear: (Int) -> Uni
     val iconColors = IconButtonDefaults.iconButtonColors(contentColor = contentColor)
     val textColors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = contentColor)
     Row(verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = { onYear(-1) }, colors = iconColors) { Icon(AppIcons.ChevronLeft, contentDescription = stringResource(R.string.date_previous_year)) }
-        Text(year.toString(), style = MaterialTheme.typography.titleSmall.merge(TabularNumbers), color = contentColor)
-        IconButton(onClick = { onYear(1) }, colors = iconColors) { Icon(AppIcons.ChevronRight, contentDescription = stringResource(R.string.date_next_year)) }
+        LeftToRight {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = { onYear(-1) }, colors = iconColors) { Icon(AppIcons.ChevronLeft, contentDescription = stringResource(R.string.date_previous_year)) }
+                Text(year.toString(), style = MaterialTheme.typography.titleSmall.merge(TabularNumbers), color = contentColor)
+                IconButton(onClick = { onYear(1) }, colors = iconColors) { Icon(AppIcons.ChevronRight, contentDescription = stringResource(R.string.date_next_year)) }
+            }
+        }
         Spacer(Modifier.weight(1f))
         TextButton(onClick = onExact, colors = textColors) { Text(stringResource(R.string.date_exact)) }
         TextButton(onClick = onDone, colors = textColors, modifier = Modifier.testTag("year_strip_done")) { Text(stringResource(R.string.date_done)) }

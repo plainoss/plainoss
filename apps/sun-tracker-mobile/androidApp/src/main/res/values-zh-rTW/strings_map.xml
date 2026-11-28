@@ -45,7 +45,7 @@
     <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
     <string name="map_shadow_toward">朝向 %1$s %2$s</string>
     <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
-    <string name="map_shadow_ratio">高度 : 影長  1 : %1$s</string>
+    <string name="map_shadow_ratio">"高度 : 影長  1 : %1$s"</string>
     <string name="map_pole_height">竿高</string>
     <!-- Screen reader label of the pole height text field when the unit is metres. -->
     <string name="map_pole_height_in_metres">竿高（公尺）</string>
@@ -59,7 +59,7 @@
     <!-- Spoken pole height. %1$s: a decimal number, e.g. "6". -->
     <string name="map_height_feet">%1$s 英尺</string>
     <!-- Height preset chip for the height of a person. %1$s: the height with unit, e.g. "1.8 m". -->
-    <string name="map_pole_preset_person">人 %1$s</string>
+    <string name="map_pole_preset_person">身高 %1$s</string>
     <string name="map_pole_height_empty">請輸入高度</string>
     <string name="map_pole_height_not_a_number">請輸入數字</string>
     <!-- Pole height out of range. %1$s: the allowed range with unit, e.g. "0.1–500 m". -->
@@ -99,7 +99,7 @@
     <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
     <string name="place_search_hint_coordinates">座標，例如 48.14, 11.58</string>
     <string name="place_clear_search">清除搜尋內容</string>
-    <string name="place_search_unavailable">這部裝置不支援地址搜尋。請輸入座標或在地圖上選取。</string>
+    <string name="place_search_unavailable">這部裝置不支援地址搜尋。請改為輸入座標。</string>
     <!-- Section header above search results. -->
     <string name="place_results">搜尋結果</string>
     <!-- Section header above favorite places. -->
@@ -119,15 +119,15 @@
     <!-- Keep the numbers as they are. -->
     <string name="place_no_results_coordinates">無法使用這組座標。請以「緯度, 經度」輸入，例如 48.14, 11.58。</string>
     <!-- Keep the numbers as they are. -->
-    <string name="place_no_results_no_search">這部裝置不支援地址搜尋。請輸入座標（例如 48.14, 11.58）或在地圖上選取。</string>
+    <string name="place_no_results_no_search">這部裝置不支援地址搜尋。請輸入座標（例如 48.14, 11.58）。</string>
     <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
     <string name="place_no_results">找不到「%1$s」相關地點。請檢查拼字，或輸入座標，例如 48.14, 11.58。</string>
 
     <!-- Place row in search results, favorites and recents -->
     <string name="place_sun_up_all_day">太陽整天不落</string>
-    <string name="place_sun_down_all_day">太陽整天不升</string>
+    <string name="place_sun_down_all_day">太陽整天不升起</string>
     <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
     <string name="place_sun_times_spoken">日出 %1$s  日落 %2$s</string>
     <!-- Screen reader action on a place row. %1$s: place name. -->

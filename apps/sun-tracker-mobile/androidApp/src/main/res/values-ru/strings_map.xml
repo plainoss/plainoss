@@ -19,7 +19,7 @@
     <string name="map_retry">Повторить</string>
     <string name="map_sun_below_horizon">Солнце за горизонтом</string>
     <!-- Button that rotates the map so north points up. -->
-    <string name="map_north_up">Повернуть карту на север</string>
+    <string name="map_north_up">Повернуть карту севером вверх</string>
     <!-- Button that moves the map back to the location pin. -->
     <string name="map_show_pin">Показать метку</string>
     <string name="map_use_my_location">Моё местоположение</string>
@@ -45,7 +45,7 @@
     <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
     <string name="map_shadow_toward">Направление %1$s %2$s</string>
     <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
-    <string name="map_shadow_ratio">Высота : тень  1 : %1$s</string>
+    <string name="map_shadow_ratio">"Высота : тень  1 : %1$s"</string>
     <string name="map_pole_height">Высота столба</string>
     <!-- Screen reader label of the pole height text field when the unit is metres. -->
     <string name="map_pole_height_in_metres">Высота столба в метрах</string>
@@ -99,7 +99,7 @@
     <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
     <string name="place_search_hint_coordinates">Координаты, напр. 48.14, 11.58</string>
     <string name="place_clear_search">Очистить поиск</string>
-    <string name="place_search_unavailable">Поиск адресов на этом устройстве недоступен. Введите координаты или выберите точку на карте.</string>
+    <string name="place_search_unavailable">Поиск адресов на этом устройстве недоступен. Вместо этого введите координаты.</string>
     <!-- Section header above search results. -->
     <string name="place_results">Результаты</string>
     <!-- Section header above favorite places. -->
@@ -119,7 +119,7 @@
     <!-- Keep the numbers as they are. -->
     <string name="place_no_results_coordinates">Не удалось распознать координаты. Введите широту и долготу, например 48.14, 11.58.</string>
     <!-- Keep the numbers as they are. -->
-    <string name="place_no_results_no_search">Поиск адресов на этом устройстве недоступен. Введите координаты, например 48.14, 11.58, или выберите точку на карте.</string>
+    <string name="place_no_results_no_search">Поиск адресов на этом устройстве недоступен. Введите координаты, например 48.14, 11.58.</string>
     <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
     <string name="place_no_results">По запросу «%1$s» ничего не найдено. Проверьте написание или введите координаты, например 48.14, 11.58.</string>
 
@@ -127,7 +127,7 @@
     <string name="place_sun_up_all_day">Солнце не заходит</string>
     <string name="place_sun_down_all_day">Солнце не восходит</string>
     <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
     <string name="place_sun_times_spoken">восход %1$s  закат %2$s</string>
     <!-- Screen reader action on a place row. %1$s: place name. -->

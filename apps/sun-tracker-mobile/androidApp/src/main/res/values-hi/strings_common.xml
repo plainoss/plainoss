@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Sun Tracker</string>
-    <string name="format_hours">घं</string>
-    <string name="format_minutes">मि</string>
-    <string name="format_seconds">से</string>
+    <string name="format_hours">%1$d घं</string>
+    <string name="format_minutes">%1$d मि</string>
+    <string name="format_seconds">%1$d सेक</string>
     <string-array name="format_compass_points">
         <item>उ</item>
         <item>उउपू</item>

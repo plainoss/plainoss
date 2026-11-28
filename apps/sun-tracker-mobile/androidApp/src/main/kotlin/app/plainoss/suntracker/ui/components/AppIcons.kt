@@ -14,13 +14,8 @@ import androidx.compose.ui.unit.dp
  * the APK does not need the large Material icons artifact.
  */
 object AppIcons {
-    private fun icon(
-        name: String,
-        filled: Boolean = false,
-        autoMirror: Boolean = false,
-        block: PathBuilder.() -> Unit,
-    ): ImageVector =
-        ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f, autoMirror = autoMirror).apply {
+    private fun icon(name: String, filled: Boolean = false, block: PathBuilder.() -> Unit): ImageVector =
+        ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).apply {
             path(
                 fill = if (filled) SolidColor(Color.Black) else null,
                 stroke = if (filled) null else SolidColor(Color.Black),
@@ -77,9 +72,10 @@ object AppIcons {
         moveTo(12f, 3f); lineTo(14.7f, 8.6f); lineTo(20.8f, 9.3f); lineTo(16.3f, 13.5f); lineTo(17.5f, 19.6f)
         lineTo(12f, 16.6f); lineTo(6.5f, 19.6f); lineTo(7.7f, 13.5f); lineTo(3.2f, 9.3f); lineTo(9.3f, 8.6f); close()
     }
-    /** Previous/next arrows flip in right-to-left languages, where time runs right to left. */
-    val ChevronLeft = icon("ChevronLeft", autoMirror = true) { moveTo(14.5f, 5.5f); lineTo(8f, 12f); lineTo(14.5f, 18.5f) }
-    val ChevronRight = icon("ChevronRight", autoMirror = true) { moveTo(9.5f, 5.5f); lineTo(16f, 12f); lineTo(9.5f, 18.5f) }
+    // Not auto-mirrored: the time ribbon and year strip run left to right in every language,
+    // so "previous" stays on the left.
+    val ChevronLeft = icon("ChevronLeft") { moveTo(14.5f, 5.5f); lineTo(8f, 12f); lineTo(14.5f, 18.5f) }
+    val ChevronRight = icon("ChevronRight") { moveTo(9.5f, 5.5f); lineTo(16f, 12f); lineTo(9.5f, 18.5f) }
     val ChevronDown = icon("ChevronDown") { moveTo(5.5f, 9.5f); lineTo(12f, 16f); lineTo(18.5f, 9.5f) }
     val Close = icon("Close") { moveTo(6f, 6f); lineTo(18f, 18f); moveTo(18f, 6f); lineTo(6f, 18f) }
     val Check = icon("Check") { moveTo(5f, 12.5f); lineTo(10f, 17.5f); lineTo(19f, 7f) }

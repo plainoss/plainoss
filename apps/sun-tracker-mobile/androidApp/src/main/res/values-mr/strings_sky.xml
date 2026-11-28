@@ -53,9 +53,9 @@
 
     <!-- Sky tab: readout under the large time -->
     <!-- Sun altitude above the horizon. %1$s is an angle, e.g. "14.2°". -->
-    <string name="sky_altitude_above">%1$s वर</string>
+    <string name="sky_altitude_above">%1$s उंचीवर</string>
     <!-- Sun altitude below the horizon. %1$s is an angle, e.g. "6.3°". -->
-    <string name="sky_altitude_below">%1$s खाली</string>
+    <string name="sky_altitude_below">क्षितिजाखाली %1$s</string>
     <!-- Length of the shadow of the pole. %1$s is a length with unit, e.g. "2.40 m". -->
     <string name="sky_shadow">सावली %1$s</string>
 
@@ -63,12 +63,12 @@
     <string name="sky_action_show_sunrise">सूर्योदय दाखवा</string>
     <string name="sky_action_show_solar_noon">सौर मध्यान्ह दाखवा</string>
     <string name="sky_action_show_sunset">सूर्यास्त दाखवा</string>
-    <!-- Screen reader summary of the sky picture above the horizon. %1$d is the altitude in whole degrees,
+    <!-- Screen reader summary of the sky picture above the horizon. %1$s is the altitude in whole degrees,
          %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
-    <string name="sky_description_above">सूर्य %1$d° उंचीवर, %2$s, %3$s</string>
-    <!-- Screen reader summary of the sky picture below the horizon. %1$d is how far below in whole degrees,
+    <string name="sky_description_above">सूर्य %1$s° उंचीवर, %2$s, %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$s is how far below in whole degrees,
          %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
-    <string name="sky_description_below">सूर्य क्षितिजाखाली %1$d°, %2$s, %3$s</string>
+    <string name="sky_description_below">सूर्य क्षितिजाखाली %1$s°, %2$s, %3$s</string>
     <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
     <string-array name="sky_compass_names">
         <item>उत्तर</item>
@@ -161,16 +161,16 @@
     <string name="chart_relative_in">%1$s मध्ये</string>
 
     <!-- Charts: sun graph for the whole year -->
-    <!-- %1$d is a year, e.g. 2026. -->
-    <string name="chart_year_title">%1$d मधील सूर्यप्रकाश</string>
+    <!-- %1$s is a year, e.g. 2026. -->
+    <string name="chart_year_title">%1$s मधील सूर्यप्रकाश</string>
     <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
          %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
     <string name="chart_year_subtitle">सर्वात लहान %1$s · %2$s, सर्वात मोठा %3$s · %4$s</string>
     <string name="chart_year_computing">संपूर्ण वर्षाची गणना करत आहे…</string>
     <string name="chart_year_calculating">वर्षाची गणना करत आहे…</string>
-    <!-- Screen reader summary of the year graph. %1$d year, %2$s date of the shortest day, %3$s its day length,
+    <!-- Screen reader summary of the year graph. %1$s year, %2$s date of the shortest day, %3$s its day length,
          %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
-    <string name="chart_year_description">%1$d चा सूर्य आलेख, महिन्यांनुसार दिवसाची स्थानिक वेळ. सर्वात लहान दिवस %2$s, %3$s सूर्यप्रकाश; सर्वात मोठा %4$s, %5$s. निवडलेली तारीख %6$s. तारीख निवडण्यासाठी टॅप किंवा ड्रॅग करा.</string>
+    <string name="chart_year_description">%1$s चा सूर्य आलेख, महिन्यांनुसार दिवसाची स्थानिक वेळ. सर्वात लहान दिवस %2$s, %3$s सूर्यप्रकाश; सर्वात मोठा %4$s, %5$s. निवडलेली तारीख %6$s. तारीख निवडण्यासाठी टॅप किंवा ड्रॅग करा.</string>
     <!-- Legend of the year graph: short names of the light levels, darkest first
          (night, astronomical, nautical and civil twilight, daylight). -->
     <string name="chart_legend_night">रात्र</string>

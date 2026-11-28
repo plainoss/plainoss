@@ -18,9 +18,9 @@
     <string name="phase_daylight_in_sentence">dia</string>
 
     <!-- Sun events: moments when the sun crosses a phase boundary, listed with their time of day. -->
-    <string name="event_astronomical_dawn">Aurora astronômica</string>
-    <string name="event_nautical_dawn">Aurora náutica</string>
-    <string name="event_civil_dawn">Aurora civil</string>
+    <string name="event_astronomical_dawn">Início do crepúsculo astronômico</string>
+    <string name="event_nautical_dawn">Início do crepúsculo náutico</string>
+    <string name="event_civil_dawn">Início do crepúsculo civil</string>
     <!-- Morning moment when the blue hour is over. -->
     <string name="event_blue_hour_morning_end">Fim da hora azul</string>
     <string name="event_sunrise">Nascer do sol</string>
@@ -63,12 +63,12 @@
     <string name="sky_action_show_sunrise">Mostrar nascer do sol</string>
     <string name="sky_action_show_solar_noon">Mostrar meio-dia solar</string>
     <string name="sky_action_show_sunset">Mostrar pôr do sol</string>
-    <!-- Screen reader summary of the sky picture above the horizon. %1$d is the altitude in whole degrees,
+    <!-- Screen reader summary of the sky picture above the horizon. %1$s is the altitude in whole degrees,
          %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
-    <string name="sky_description_above">Sol a %1$d° de altitude, %2$s, %3$s</string>
-    <!-- Screen reader summary of the sky picture below the horizon. %1$d is how far below in whole degrees,
+    <string name="sky_description_above">Sol a %1$s° de altitude, %2$s, %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$s is how far below in whole degrees,
          %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
-    <string name="sky_description_below">Sol %1$d° abaixo do horizonte, %2$s, %3$s</string>
+    <string name="sky_description_below">Sol a %1$s° abaixo do horizonte, %2$s, %3$s</string>
     <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
     <string-array name="sky_compass_names">
         <item>norte</item>
@@ -161,16 +161,16 @@
     <string name="chart_relative_in">em %1$s</string>
 
     <!-- Charts: sun graph for the whole year -->
-    <!-- %1$d is a year, e.g. 2026. -->
-    <string name="chart_year_title">Luz do sol em %1$d</string>
+    <!-- %1$s is a year, e.g. 2026. -->
+    <string name="chart_year_title">Luz do sol em %1$s</string>
     <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
          %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
     <string name="chart_year_subtitle">Mais curto %1$s · %2$s, mais longo %3$s · %4$s</string>
     <string name="chart_year_computing">Calculando o ano inteiro…</string>
     <string name="chart_year_calculating">Calculando o ano…</string>
-    <!-- Screen reader summary of the year graph. %1$d year, %2$s date of the shortest day, %3$s its day length,
+    <!-- Screen reader summary of the year graph. %1$s year, %2$s date of the shortest day, %3$s its day length,
          %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
-    <string name="chart_year_description">Gráfico do sol de %1$d, hora local do dia ao longo dos meses. Dia mais curto %2$s, com %3$s de luz, mais longo %4$s, com %5$s. Selecionado: %6$s. Toque ou arraste para escolher uma data.</string>
+    <string name="chart_year_description">Gráfico do sol de %1$s, hora local do dia ao longo dos meses. Dia mais curto %2$s, com %3$s de luz, mais longo %4$s, com %5$s. Selecionado: %6$s. Toque ou arraste para escolher uma data.</string>
     <!-- Legend of the year graph: short names of the light levels, darkest first
          (night, astronomical, nautical and civil twilight, daylight). -->
     <string name="chart_legend_night">Noite</string>

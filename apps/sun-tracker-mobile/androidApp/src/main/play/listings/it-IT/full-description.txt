@@ -8,7 +8,7 @@ IL CIELO A COLPO D'OCCHIO
 La schermata principale è il cielo stesso, colorato in base all'altezza reale del sole. Fai scorrere la barra del tempo per attraversare notte, crepuscolo, ora blu, ora d'oro e piena luce, e segui il sole lungo l'arco di oggi. Un tocco ti riporta al momento attuale.
 
 LA DIREZIONE DEL SOLE SULLA MAPPA
-Cerca un indirizzo, usa la tua posizione o inserisci un segnaposto. Scegli una mappa stradale, chiara, scura o satellitare. La mappa mostra la direzione dell'alba, del tramonto e del sole in questo momento, oltre al percorso del sole intorno al segnaposto.
+Cerca un indirizzo, usa la tua posizione o inserisci un segnaposto. Scegli una mappa stradale, scura o satellitare. La mappa mostra la direzione dell'alba, del tramonto e del sole in questo momento, oltre al percorso del sole intorno al segnaposto.
 
 OMBRE PER QUALSIASI ALTEZZA
 Inserisci l'altezza di un palo, un albero o un muro in metri o piedi. Visualizza lunghezza e direzione della sua ombra all'ora scelta, lo spostamento dell'ombra ora per ora nell'arco della giornata e il percorso della sua punta.

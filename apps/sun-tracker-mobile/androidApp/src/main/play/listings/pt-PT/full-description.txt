@@ -8,7 +8,7 @@ O CÉU NUM RELANCE
 O ecrã inicial é o próprio céu, colorido de acordo com a altura real do sol. Deslize a faixa horária para passar pela noite, pelo crepúsculo, pela hora azul, pela hora dourada e pelo dia, e veja o sol a percorrer o arco de hoje. Um toque leva-o de volta ao momento atual.
 
 DIREÇÕES DO SOL NO MAPA
-Pesquise uma morada, use a sua localização ou marque um ponto. Escolha um mapa de ruas, claro, escuro ou de satélite. O mapa mostra as direções do nascer do sol, do pôr do sol e do sol neste momento, bem como a trajetória do sol em redor do ponto marcado.
+Pesquise uma morada, use a sua localização ou marque um ponto. Escolha um mapa de ruas, escuro ou de satélite. O mapa mostra as direções do nascer do sol, do pôr do sol e do sol neste momento, bem como a trajetória do sol em redor do ponto marcado.
 
 SOMBRAS PARA QUALQUER ALTURA
 Introduza a altura de um poste, de uma árvore ou de um muro em metros ou pés. Veja o comprimento e a direção da sombra à hora escolhida, a deslocação da sombra hora a hora ao longo do dia e o percurso da ponta da sombra.

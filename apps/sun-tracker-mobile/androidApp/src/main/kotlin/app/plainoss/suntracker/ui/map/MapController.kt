@@ -53,7 +53,7 @@ interface MapController {
 
     /**
      * Centres [point] in the area between [topPaddingPx] and [bottomPaddingPx] at [zoom]
-     * (web-mercator zoom of 512-dp tiles), keeping the rotation. The first call jumps;
+     * (Google Maps zoom: the world is 256 dp wide at zoom 0), keeping the rotation. The first call jumps;
      * later calls animate.
      */
     fun focus(point: GeoPoint, zoom: Double, topPaddingPx: Float, bottomPaddingPx: Float)

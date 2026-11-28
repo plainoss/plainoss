@@ -53,7 +53,7 @@
 
     <!-- Sky tab: readout under the large time -->
     <!-- Sun altitude above the horizon. %1$s is an angle, e.g. "14.2°". -->
-    <string name="sky_altitude_above">%1$s au-dessus</string>
+    <string name="sky_altitude_above">%1$s de hauteur</string>
     <!-- Sun altitude below the horizon. %1$s is an angle, e.g. "6.3°". -->
     <string name="sky_altitude_below">%1$s sous l\'horizon</string>
     <!-- Length of the shadow of the pole. %1$s is a length with unit, e.g. "2.40 m". -->
@@ -63,12 +63,12 @@
     <string name="sky_action_show_sunrise">Afficher le lever du soleil</string>
     <string name="sky_action_show_solar_noon">Afficher le midi solaire</string>
     <string name="sky_action_show_sunset">Afficher le coucher du soleil</string>
-    <!-- Screen reader summary of the sky picture above the horizon. %1$d is the altitude in whole degrees,
+    <!-- Screen reader summary of the sky picture above the horizon. %1$s is the altitude in whole degrees,
          %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
-    <string name="sky_description_above">Soleil à %1$d° de hauteur, %2$s, %3$s</string>
-    <!-- Screen reader summary of the sky picture below the horizon. %1$d is how far below in whole degrees,
+    <string name="sky_description_above">Soleil à %1$s° de hauteur, %2$s, %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$s is how far below in whole degrees,
          %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
-    <string name="sky_description_below">Soleil à %1$d° sous l\'horizon, %2$s, %3$s</string>
+    <string name="sky_description_below">Soleil à %1$s° sous l\'horizon, %2$s, %3$s</string>
     <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
     <string-array name="sky_compass_names">
         <item>nord</item>
@@ -161,16 +161,16 @@
     <string name="chart_relative_in">dans %1$s</string>
 
     <!-- Charts: sun graph for the whole year -->
-    <!-- %1$d is a year, e.g. 2026. -->
-    <string name="chart_year_title">Ensoleillement en %1$d</string>
+    <!-- %1$s is a year, e.g. 2026. -->
+    <string name="chart_year_title">Ensoleillement en %1$s</string>
     <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
          %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
     <string name="chart_year_subtitle">Plus court %1$s · %2$s, plus long %3$s · %4$s</string>
     <string name="chart_year_computing">Calcul de toute l\'année…</string>
     <string name="chart_year_calculating">Calcul de l\'année…</string>
-    <!-- Screen reader summary of the year graph. %1$d year, %2$s date of the shortest day, %3$s its day length,
+    <!-- Screen reader summary of the year graph. %1$s year, %2$s date of the shortest day, %3$s its day length,
          %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
-    <string name="chart_year_description">Graphique solaire pour %1$d, heure locale selon les mois. Jour le plus court %2$s avec %3$s de jour, le plus long %4$s avec %5$s. Sélection : %6$s. Touchez ou faites glisser pour choisir une date.</string>
+    <string name="chart_year_description">Graphique solaire pour %1$s, heure locale selon les mois. Jour le plus court %2$s avec %3$s de jour, le plus long %4$s avec %5$s. Sélection : %6$s. Touchez ou faites glisser pour choisir une date.</string>
     <!-- Legend of the year graph: short names of the light levels, darkest first
          (night, astronomical, nautical and civil twilight, daylight). -->
     <string name="chart_legend_night">Nuit</string>

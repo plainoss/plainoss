@@ -39,9 +39,9 @@
 
     <!-- Sky tab: top bar and location prompts -->
     <!-- Screen reader label of the star button. %1$s is a place name, e.g. "Munich". -->
-    <string name="sky_favorite_add">Add %1$s to favourites</string>
+    <string name="sky_favorite_add">Add %1$s to favorites</string>
     <!-- Screen reader label of the star button. %1$s is a place name, e.g. "Munich". -->
-    <string name="sky_favorite_remove">Remove %1$s from favourites</string>
+    <string name="sky_favorite_remove">Remove %1$s from favorites</string>
     <string name="sky_locating">Finding your location…</string>
     <string name="sky_fallback_title">See the sun where you are</string>
     <!-- %1$s is the place shown until the user picks one, e.g. "Munich". -->
@@ -63,12 +63,12 @@
     <string name="sky_action_show_sunrise">Show sunrise</string>
     <string name="sky_action_show_solar_noon">Show solar noon</string>
     <string name="sky_action_show_sunset">Show sunset</string>
-    <!-- Screen reader summary of the sky picture above the horizon. %1$d is the altitude in whole degrees,
+    <!-- Screen reader summary of the sky picture above the horizon. %1$s is the altitude in whole degrees,
          %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
-    <string name="sky_description_above">Sun at %1$d° altitude, %2$s, %3$s</string>
-    <!-- Screen reader summary of the sky picture below the horizon. %1$d is how far below in whole degrees,
+    <string name="sky_description_above">Sun at %1$s° altitude, %2$s, %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$s is how far below in whole degrees,
          %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
-    <string name="sky_description_below">Sun %1$d° below the horizon, %2$s, %3$s</string>
+    <string name="sky_description_below">Sun %1$s° below the horizon, %2$s, %3$s</string>
     <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
     <string-array name="sky_compass_names">
         <item>north</item>
@@ -161,16 +161,16 @@
     <string name="chart_relative_in">in %1$s</string>
 
     <!-- Charts: sun graph for the whole year -->
-    <!-- %1$d is a year, e.g. 2026. -->
-    <string name="chart_year_title">Sunlight in %1$d</string>
+    <!-- %1$s is a year, e.g. 2026. -->
+    <string name="chart_year_title">Sunlight in %1$s</string>
     <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
          %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
     <string name="chart_year_subtitle">Shortest %1$s · %2$s, longest %3$s · %4$s</string>
     <string name="chart_year_computing">Working out the whole year…</string>
     <string name="chart_year_calculating">Calculating the year…</string>
-    <!-- Screen reader summary of the year graph. %1$d year, %2$s date of the shortest day, %3$s its day length,
+    <!-- Screen reader summary of the year graph. %1$s year, %2$s date of the shortest day, %3$s its day length,
          %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
-    <string name="chart_year_description">Sun graph for %1$d, local time of day against the months. Shortest day %2$s with %3$s of daylight, longest %4$s with %5$s. Selected %6$s. Tap or drag to pick a date.</string>
+    <string name="chart_year_description">Sun graph for %1$s, local time of day against the months. Shortest day %2$s with %3$s of daylight, longest %4$s with %5$s. Selected %6$s. Tap or drag to pick a date.</string>
     <!-- Legend of the year graph: short names of the light levels, darkest first
          (night, astronomical, nautical and civil twilight, daylight). -->
     <string name="chart_legend_night">Night</string>

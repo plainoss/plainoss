@@ -2,7 +2,7 @@
 <resources>
     <!-- Map tab: base map styles -->
     <string name="map_style_streets">தெருக்கள்</string>
-    <string name="map_style_dark">இருண்ட</string>
+    <string name="map_style_dark">இருண்டது</string>
     <string name="map_style_satellite">செயற்கைக்கோள்</string>
     <!-- Title of the menu that switches the base map. -->
     <string name="map_style_title">வரைபட நடை</string>
@@ -45,7 +45,7 @@
     <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
     <string name="map_shadow_toward">%1$s %2$s நோக்கி</string>
     <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
-    <string name="map_shadow_ratio">உயரம் : நிழல்  1 : %1$s</string>
+    <string name="map_shadow_ratio">"உயரம் : நிழல்  1 : %1$s"</string>
     <string name="map_pole_height">கம்பத்தின் உயரம்</string>
     <!-- Screen reader label of the pole height text field when the unit is metres. -->
     <string name="map_pole_height_in_metres">கம்பத்தின் உயரம் மீட்டரில்</string>
@@ -99,7 +99,7 @@
     <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
     <string name="place_search_hint_coordinates">ஆயத்தொலைவுகள், எ.கா. 48.14, 11.58</string>
     <string name="place_clear_search">தேடலை அழி</string>
-    <string name="place_search_unavailable">இந்தச் சாதனத்தில் முகவரித் தேடல் கிடைக்கவில்லை. ஆயத்தொலைவுகளை உள்ளிடவும் அல்லது வரைபடத்தில் தேர்ந்தெடுக்கவும்.</string>
+    <string name="place_search_unavailable">இந்தச் சாதனத்தில் முகவரித் தேடல் கிடைக்கவில்லை. அதற்குப் பதிலாக ஆயத்தொலைவுகளை உள்ளிடவும்.</string>
     <!-- Section header above search results. -->
     <string name="place_results">முடிவுகள்</string>
     <!-- Section header above favorite places. -->
@@ -119,7 +119,7 @@
     <!-- Keep the numbers as they are. -->
     <string name="place_no_results_coordinates">இந்த ஆயத்தொலைவுகளைப் பயன்படுத்த முடியவில்லை. அட்சரேகை, தீர்க்கரேகையை 48.14, 11.58 போல உள்ளிடவும்.</string>
     <!-- Keep the numbers as they are. -->
-    <string name="place_no_results_no_search">இந்தச் சாதனத்தில் முகவரித் தேடல் கிடைக்கவில்லை. 48.14, 11.58 போன்ற ஆயத்தொலைவுகளை உள்ளிடவும் அல்லது வரைபடத்தில் தேர்ந்தெடுக்கவும்.</string>
+    <string name="place_no_results_no_search">இந்தச் சாதனத்தில் முகவரித் தேடல் கிடைக்கவில்லை. 48.14, 11.58 போன்ற ஆயத்தொலைவுகளை உள்ளிடவும்.</string>
     <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
     <string name="place_no_results">“%1$s” என்பதற்கு இடங்கள் எதுவும் கிடைக்கவில்லை. எழுத்துப்பிழையைச் சரிபார்க்கவும் அல்லது 48.14, 11.58 போன்ற ஆயத்தொலைவுகளை உள்ளிடவும்.</string>
 
@@ -127,7 +127,7 @@
     <string name="place_sun_up_all_day">நாள் முழுவதும் சூரியன்</string>
     <string name="place_sun_down_all_day">நாள் முழுவதும் சூரியன் இல்லை</string>
     <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
     <string name="place_sun_times_spoken">சூரிய உதயம் %1$s  சூரிய அஸ்தமனம் %2$s</string>
     <!-- Screen reader action on a place row. %1$s: place name. -->

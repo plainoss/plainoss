@@ -38,8 +38,8 @@
     <string name="sky_action_show_sunrise">日の出を表示</string>
     <string name="sky_action_show_solar_noon">南中を表示</string>
     <string name="sky_action_show_sunset">日の入りを表示</string>
-    <string name="sky_description_above">太陽は高度%1$d°、%2$s、%3$s</string>
-    <string name="sky_description_below">太陽は地平線下%1$d°、%2$s、%3$s</string>
+    <string name="sky_description_above">太陽は高度%1$s°、%2$s、%3$s</string>
+    <string name="sky_description_below">太陽は地平線下%1$s°、%2$s、%3$s</string>
     <string-array name="sky_compass_names">
         <item>北</item>
         <item>北北東</item>
@@ -93,11 +93,11 @@
     <string name="chart_event_detail_golden_hour">高度 %1$s · ゴールデンアワー %2$s</string>
     <string name="chart_relative_soon">1分以内</string>
     <string name="chart_relative_in">あと%1$s</string>
-    <string name="chart_year_title">%1$d年の日照</string>
+    <string name="chart_year_title">%1$s年の日照</string>
     <string name="chart_year_subtitle">最短 %1$s · %2$s、最長 %3$s · %4$s</string>
     <string name="chart_year_computing">1年分を計算しています…</string>
     <string name="chart_year_calculating">年間データを計算中…</string>
-    <string name="chart_year_description">%1$d年の太陽グラフ。月ごとの現地時刻を表します。昼が最も短い日は%2$sで日照%3$s、最も長い日は%4$sで%5$s。選択中: %6$s。タップまたはドラッグして日付を選べます。</string>
+    <string name="chart_year_description">%1$s年の太陽グラフ。月ごとの現地時刻を表します。昼が最も短い日は%2$sで日照%3$s、最も長い日は%4$sで%5$s。選択中: %6$s。タップまたはドラッグして日付を選べます。</string>
     <string name="chart_legend_night">夜</string>
     <string name="chart_legend_astronomical">天文</string>
     <string name="chart_legend_nautical">航海</string>

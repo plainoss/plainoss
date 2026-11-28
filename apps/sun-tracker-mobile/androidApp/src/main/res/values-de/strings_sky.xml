@@ -45,7 +45,7 @@
     <string name="sky_locating">Standort wird ermittelt…</string>
     <string name="sky_fallback_title">Die Sonne an deinem Standort</string>
     <!-- %1$s is the place shown until the user picks one, e.g. "Munich". -->
-    <string name="sky_fallback_body">Zeigt %1$s, bis du deinen Standort freigibst oder einen Ort auswählst.</string>
+    <string name="sky_fallback_body">%1$s wird angezeigt, bis du deinen Standort freigibst oder einen Ort auswählst.</string>
     <!-- Button that asks for the device location. -->
     <string name="sky_use_my_location">Meinen Standort verwenden</string>
     <!-- Button that opens the place search. -->
@@ -63,12 +63,12 @@
     <string name="sky_action_show_sunrise">Sonnenaufgang zeigen</string>
     <string name="sky_action_show_solar_noon">Sonnenmittag zeigen</string>
     <string name="sky_action_show_sunset">Sonnenuntergang zeigen</string>
-    <!-- Screen reader summary of the sky picture above the horizon. %1$d is the altitude in whole degrees,
+    <!-- Screen reader summary of the sky picture above the horizon. %1$s is the altitude in whole degrees,
          %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
-    <string name="sky_description_above">Sonne auf %1$d° Höhe, %2$s, %3$s</string>
-    <!-- Screen reader summary of the sky picture below the horizon. %1$d is how far below in whole degrees,
+    <string name="sky_description_above">Sonne in %1$s° Höhe, %2$s, %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$s is how far below in whole degrees,
          %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
-    <string name="sky_description_below">Sonne %1$d° unter dem Horizont, %2$s, %3$s</string>
+    <string name="sky_description_below">Sonne %1$s° unter dem Horizont, %2$s, %3$s</string>
     <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
     <string-array name="sky_compass_names">
         <item>Norden</item>
@@ -97,7 +97,7 @@
     <string name="sky_details_expanded">Ausgeklappt</string>
     <string name="sky_details_collapsed">Eingeklappt</string>
     <!-- Shown instead of a sunrise or sunset time when there is none today. -->
-    <string name="sky_peek_none">entfällt</string>
+    <string name="sky_peek_none">keiner</string>
     <!-- Short label in front of the day length, e.g. "Day 8 h 45 min". -->
     <string name="sky_peek_day">Tag</string>
     <!-- %1$s is a countdown such as "Sunset in 1 h 12 min" or "Sunrise on Fri, 15 Jan". -->
@@ -106,7 +106,7 @@
     <!-- %1$s is a signed change, e.g. "−2 min 3 s". -->
     <string name="sky_detail_day_length_change">%1$s ggü. gestern</string>
     <!-- Sun altitude at solar noon. %1$s is an angle, e.g. "19.6°". -->
-    <string name="sky_detail_noon_altitude">Sonne auf %1$s</string>
+    <string name="sky_detail_noon_altitude">Sonne bei %1$s</string>
     <!-- Shown when there is no golden or blue hour today. -->
     <string name="sky_detail_none_today">Heute keine</string>
     <string name="sky_countdown_sunrise_soon">Sonnenaufgang in weniger als einer Minute</string>
@@ -134,13 +134,13 @@
     <string name="chart_altitude_subtitle">Höchststand %1$s um %2$s</string>
     <!-- Screen reader summary of the chart. %1$s day length (e.g. "8 h 45 min"), %2$s highest altitude (e.g. "20°"),
          %3$s time of solar noon (e.g. "12:07"), %4$s the selected time (e.g. "14:30"), %5$s the altitude then (e.g. "14°"). -->
-    <string name="chart_altitude_description">Diagramm der Sonnenhöhe. Tageslänge %1$s, höchster Sonnenstand %2$s um %3$s. Um %4$s steht die Sonne auf %5$s.</string>
+    <string name="chart_altitude_description">Diagramm der Sonnenhöhe. Tageslänge %1$s, höchster Sonnenstand %2$s um %3$s. Um %4$s steht die Sonne bei %5$s.</string>
 
     <!-- Charts: list of the day's sun events -->
     <!-- Screen reader click label of an event row. %1$s is an event name, e.g. "Sunset". -->
     <string name="chart_event_show_on_dial">%1$s auf dem Zifferblatt zeigen</string>
     <!-- Shown under an event that does not happen today, e.g. sunrise during the polar night. -->
-    <string name="chart_event_missing">Findet heute auf dieser Breite nicht statt</string>
+    <string name="chart_event_missing">Findet heute auf diesem Breitengrad nicht statt</string>
     <!-- Under "Solar noon". %1$s the highest altitude (e.g. "19.6°"), %2$s a compass point (e.g. "S"). -->
     <string name="chart_event_detail_noon">Höchststand %1$s, %2$s</string>
     <!-- Under sunrise or sunset. %1$s is a compass point, e.g. "SE". -->
@@ -161,16 +161,16 @@
     <string name="chart_relative_in">in %1$s</string>
 
     <!-- Charts: sun graph for the whole year -->
-    <!-- %1$d is a year, e.g. 2026. -->
-    <string name="chart_year_title">Sonnenlicht %1$d</string>
+    <!-- %1$s is a year, e.g. 2026. -->
+    <string name="chart_year_title">Sonnenlicht %1$s</string>
     <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
          %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
     <string name="chart_year_subtitle">Kürzester %1$s · %2$s, längster %3$s · %4$s</string>
     <string name="chart_year_computing">Ganzes Jahr wird berechnet…</string>
     <string name="chart_year_calculating">Jahr wird berechnet…</string>
-    <!-- Screen reader summary of the year graph. %1$d year, %2$s date of the shortest day, %3$s its day length,
+    <!-- Screen reader summary of the year graph. %1$s year, %2$s date of the shortest day, %3$s its day length,
          %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
-    <string name="chart_year_description">Sonnendiagramm für %1$d, Ortszeit über die Monate. Kürzester Tag %2$s mit %3$s Tageslicht, längster %4$s mit %5$s. Ausgewählt: %6$s. Tippe oder ziehe, um ein Datum zu wählen.</string>
+    <string name="chart_year_description">Sonnendiagramm für %1$s, Ortszeit über die Monate. Kürzester Tag %2$s mit %3$s Tageslicht, längster %4$s mit %5$s. Ausgewählt: %6$s. Tippe oder ziehe, um ein Datum zu wählen.</string>
     <!-- Legend of the year graph: short names of the light levels, darkest first
          (night, astronomical, nautical and civil twilight, daylight). -->
     <string name="chart_legend_night">Nacht</string>

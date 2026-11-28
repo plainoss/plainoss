@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Sun Tracker</string>
-    <string name="format_hours">시간</string>
-    <string name="format_minutes">분</string>
-    <string name="format_seconds">초</string>
+    <string name="format_hours">%1$d시간</string>
+    <string name="format_minutes">%1$d분</string>
+    <string name="format_seconds">%1$d초</string>
     <string-array name="format_compass_points">
         <item>북</item>
         <item>북북동</item>

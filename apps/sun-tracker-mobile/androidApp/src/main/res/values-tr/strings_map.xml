@@ -19,7 +19,7 @@
     <string name="map_retry">Yeniden dene</string>
     <string name="map_sun_below_horizon">Güneş ufkun altında</string>
     <!-- Button that rotates the map so north points up. -->
-    <string name="map_north_up">Haritayı kuzey yukarı çevir</string>
+    <string name="map_north_up">Kuzeyi yukarı getir</string>
     <!-- Button that moves the map back to the location pin. -->
     <string name="map_show_pin">Raptiyeyi göster</string>
     <string name="map_use_my_location">Konumumu kullan</string>
@@ -45,7 +45,7 @@
     <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
     <string name="map_shadow_toward">Yön %1$s %2$s</string>
     <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
-    <string name="map_shadow_ratio">Yükseklik : gölge  1 : %1$s</string>
+    <string name="map_shadow_ratio">"Yükseklik : gölge  1 : %1$s"</string>
     <string name="map_pole_height">Direk yüksekliği</string>
     <!-- Screen reader label of the pole height text field when the unit is metres. -->
     <string name="map_pole_height_in_metres">Metre cinsinden direk yüksekliği</string>
@@ -59,7 +59,7 @@
     <!-- Spoken pole height. %1$s: a decimal number, e.g. "6". -->
     <string name="map_height_feet">%1$s fit</string>
     <!-- Height preset chip for the height of a person. %1$s: the height with unit, e.g. "1.8 m". -->
-    <string name="map_pole_preset_person">İnsan %1$s</string>
+    <string name="map_pole_preset_person">Kişi %1$s</string>
     <string name="map_pole_height_empty">Bir yükseklik girin</string>
     <string name="map_pole_height_not_a_number">Bir sayı girin</string>
     <!-- Pole height out of range. %1$s: the allowed range with unit, e.g. "0.1–500 m". -->
@@ -99,7 +99,7 @@
     <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
     <string name="place_search_hint_coordinates">Koordinat, ör. 48.14, 11.58</string>
     <string name="place_clear_search">Aramayı temizle</string>
-    <string name="place_search_unavailable">Bu cihazda adres arama kullanılamıyor. Koordinat girin veya haritadan seçin.</string>
+    <string name="place_search_unavailable">Bu cihazda adres arama kullanılamıyor. Bunun yerine koordinat girin.</string>
     <!-- Section header above search results. -->
     <string name="place_results">Sonuçlar</string>
     <!-- Section header above favorite places. -->
@@ -119,7 +119,7 @@
     <!-- Keep the numbers as they are. -->
     <string name="place_no_results_coordinates">Bu koordinatlar kullanılamadı. Enlem, boylam şeklinde girin, ör. 48.14, 11.58.</string>
     <!-- Keep the numbers as they are. -->
-    <string name="place_no_results_no_search">Bu cihazda adres arama kullanılamıyor. 48.14, 11.58 gibi koordinatlar girin veya haritadan seçin.</string>
+    <string name="place_no_results_no_search">Bu cihazda adres arama kullanılamıyor. 48.14, 11.58 gibi koordinatlar girin.</string>
     <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
     <string name="place_no_results">“%1$s” için yer bulunamadı. Yazımı kontrol edin veya 48.14, 11.58 gibi koordinatlar girin.</string>
 
@@ -127,7 +127,7 @@
     <string name="place_sun_up_all_day">Güneş gün boyu batmıyor</string>
     <string name="place_sun_down_all_day">Güneş gün boyu doğmuyor</string>
     <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
     <string name="place_sun_times_spoken">gün doğumu %1$s  gün batımı %2$s</string>
     <!-- Screen reader action on a place row. %1$s: place name. -->

@@ -45,7 +45,7 @@
     <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
     <string name="map_shadow_toward">نحو %1$s %2$s</string>
     <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
-    <string name="map_shadow_ratio">الارتفاع : الظل  1 : %1$s</string>
+    <string name="map_shadow_ratio">"الارتفاع : الظل  1 : %1$s"</string>
     <string name="map_pole_height">ارتفاع العمود</string>
     <!-- Screen reader label of the pole height text field when the unit is metres. -->
     <string name="map_pole_height_in_metres">ارتفاع العمود بالمتر</string>
@@ -99,7 +99,7 @@
     <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
     <string name="place_search_hint_coordinates">إحداثيات، مثل 48.14, 11.58</string>
     <string name="place_clear_search">محو البحث</string>
-    <string name="place_search_unavailable">البحث عن العناوين غير متاح على هذا الجهاز. أدخِل الإحداثيات أو اختر مكانًا على الخريطة.</string>
+    <string name="place_search_unavailable">البحث عن العناوين غير متاح على هذا الجهاز. أدخِل الإحداثيات بدلًا من ذلك.</string>
     <!-- Section header above search results. -->
     <string name="place_results">النتائج</string>
     <!-- Section header above favorite places. -->
@@ -119,7 +119,7 @@
     <!-- Keep the numbers as they are. -->
     <string name="place_no_results_coordinates">تعذّر استخدام هذه الإحداثيات. أدخِل خط العرض ثم خط الطول، مثل 48.14, 11.58.</string>
     <!-- Keep the numbers as they are. -->
-    <string name="place_no_results_no_search">البحث عن العناوين غير متاح على هذا الجهاز. أدخِل إحداثيات مثل 48.14, 11.58 أو اختر مكانًا على الخريطة.</string>
+    <string name="place_no_results_no_search">البحث عن العناوين غير متاح على هذا الجهاز. أدخِل إحداثيات مثل 48.14, 11.58.</string>
     <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
     <string name="place_no_results">لم يتم العثور على أماكن لـ «%1$s». تحقّق من الإملاء أو أدخِل إحداثيات مثل 48.14, 11.58.</string>
 
@@ -127,7 +127,7 @@
     <string name="place_sun_up_all_day">الشمس ظاهرة طوال اليوم</string>
     <string name="place_sun_down_all_day">الشمس غائبة طوال اليوم</string>
     <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
     <string name="place_sun_times_spoken">الشروق %1$s  الغروب %2$s</string>
     <!-- Screen reader action on a place row. %1$s: place name. -->

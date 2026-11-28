@@ -173,7 +173,7 @@ fun MapScreen(
         )
 
         Column(Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
-            TopBar(ui, moving, onOpenSearch, onToggleMove = {
+            TopBar(ui, moving, canMovePin = mapsAvailable, onOpenSearch, onToggleMove = {
                 pending = null
                 moving = !moving
             })
@@ -216,7 +216,7 @@ fun MapScreen(
 }
 
 @Composable
-private fun TopBar(ui: AppUiState, moving: Boolean, onOpenSearch: () -> Unit, onToggleMove: () -> Unit) {
+private fun TopBar(ui: AppUiState, moving: Boolean, canMovePin: Boolean, onOpenSearch: () -> Unit, onToggleMove: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         LocationChip(
             place = ui.sun.place,
@@ -224,6 +224,8 @@ private fun TopBar(ui: AppUiState, moving: Boolean, onOpenSearch: () -> Unit, on
             modifier = Modifier.weight(1f),
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.95f),
         )
+        // Moving the pin needs a map to pan; without one, search and "my location" remain.
+        if (!canMovePin) return@Row
         Spacer(Modifier.width(8.dp))
         FilledTonalIconToggleButton(
             checked = moving,

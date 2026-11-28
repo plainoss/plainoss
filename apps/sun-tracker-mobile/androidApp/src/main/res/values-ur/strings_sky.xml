@@ -55,7 +55,7 @@
     <!-- Sun altitude above the horizon. %1$s is an angle, e.g. "14.2°". -->
     <string name="sky_altitude_above">%1$s بلند</string>
     <!-- Sun altitude below the horizon. %1$s is an angle, e.g. "6.3°". -->
-    <string name="sky_altitude_below">%1$s نیچے</string>
+    <string name="sky_altitude_below">افق سے %1$s نیچے</string>
     <!-- Length of the shadow of the pole. %1$s is a length with unit, e.g. "2.40 m". -->
     <string name="sky_shadow">سایہ %1$s</string>
 
@@ -63,12 +63,12 @@
     <string name="sky_action_show_sunrise">طلوعِ آفتاب دکھائیں</string>
     <string name="sky_action_show_solar_noon">نصف النہار دکھائیں</string>
     <string name="sky_action_show_sunset">غروبِ آفتاب دکھائیں</string>
-    <!-- Screen reader summary of the sky picture above the horizon. %1$d is the altitude in whole degrees,
+    <!-- Screen reader summary of the sky picture above the horizon. %1$s is the altitude in whole degrees,
          %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
-    <string name="sky_description_above">سورج %1$d° کی بلندی پر، سمت %2$s، %3$s</string>
-    <!-- Screen reader summary of the sky picture below the horizon. %1$d is how far below in whole degrees,
+    <string name="sky_description_above">سورج %1$s° کی بلندی پر، سمت %2$s، %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$s is how far below in whole degrees,
          %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
-    <string name="sky_description_below">سورج افق سے %1$d° نیچے، سمت %2$s، %3$s</string>
+    <string name="sky_description_below">سورج افق سے %1$s° نیچے، سمت %2$s، %3$s</string>
     <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
     <string-array name="sky_compass_names">
         <item>شمال</item>
@@ -161,16 +161,16 @@
     <string name="chart_relative_in">%1$s میں</string>
 
     <!-- Charts: sun graph for the whole year -->
-    <!-- %1$d is a year, e.g. 2026. -->
-    <string name="chart_year_title">%1$d میں دھوپ</string>
+    <!-- %1$s is a year, e.g. 2026. -->
+    <string name="chart_year_title">%1$s میں دھوپ</string>
     <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
          %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
     <string name="chart_year_subtitle">مختصر ترین %1$s · %2$s، طویل ترین %3$s · %4$s</string>
     <string name="chart_year_computing">پورے سال کا حساب لگایا جا رہا ہے…</string>
     <string name="chart_year_calculating">سال کا حساب لگایا جا رہا ہے…</string>
-    <!-- Screen reader summary of the year graph. %1$d year, %2$s date of the shortest day, %3$s its day length,
+    <!-- Screen reader summary of the year graph. %1$s year, %2$s date of the shortest day, %3$s its day length,
          %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
-    <string name="chart_year_description">%1$d کا سورج گراف، مہینوں کے لحاظ سے مقامی وقت۔ مختصر ترین دن %2$s جس میں %3$s دن کی روشنی، طویل ترین %4$s جس میں %5$s۔ منتخب %6$s۔ تاریخ چننے کے لیے تھپتھپائیں یا گھسیٹیں۔</string>
+    <string name="chart_year_description">%1$s کا سورج گراف، مہینوں کے لحاظ سے مقامی وقت۔ مختصر ترین دن %2$s جس میں %3$s دن کی روشنی، طویل ترین %4$s جس میں %5$s۔ منتخب %6$s۔ تاریخ چننے کے لیے تھپتھپائیں یا گھسیٹیں۔</string>
     <!-- Legend of the year graph: short names of the light levels, darkest first
          (night, astronomical, nautical and civil twilight, daylight). -->
     <string name="chart_legend_night">رات</string>
@@ -179,9 +179,9 @@
     <string name="chart_legend_civil">شہری</string>
     <string name="chart_legend_daylight">دن</string>
     <string name="chart_season_march_equinox">مارچ کا اعتدال</string>
-    <string name="chart_season_june_solstice">جون کا انقلاب</string>
+    <string name="chart_season_june_solstice">جون کا انقلابِ شمسی</string>
     <string name="chart_season_september_equinox">ستمبر کا اعتدال</string>
-    <string name="chart_season_december_solstice">دسمبر کا انقلاب</string>
+    <string name="chart_season_december_solstice">دسمبر کا انقلابِ شمسی</string>
     <!-- Season shortcut chip. %1$s a season (e.g. "June solstice"), %2$s its date (e.g. "21 Jun"). -->
     <string name="chart_season_chip">%1$s · %2$s</string>
 </resources>

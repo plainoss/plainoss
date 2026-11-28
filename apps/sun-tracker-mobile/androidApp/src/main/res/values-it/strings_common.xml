@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Sun Tracker</string>
-    <string name="format_hours">h</string>
-    <string name="format_minutes">min</string>
-    <string name="format_seconds">s</string>
+    <string name="format_hours">%1$d h</string>
+    <string name="format_minutes">%1$d min</string>
+    <string name="format_seconds">%1$d s</string>
     <string-array name="format_compass_points">
         <item>N</item>
         <item>NNE</item>

@@ -45,7 +45,7 @@
     <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
     <string name="map_shadow_toward">Hướng %1$s %2$s</string>
     <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
-    <string name="map_shadow_ratio">Chiều cao : bóng  1 : %1$s</string>
+    <string name="map_shadow_ratio">"Chiều cao : bóng  1 : %1$s"</string>
     <string name="map_pole_height">Chiều cao cột</string>
     <!-- Screen reader label of the pole height text field when the unit is metres. -->
     <string name="map_pole_height_in_metres">Chiều cao cột tính bằng mét</string>
@@ -63,7 +63,7 @@
     <string name="map_pole_height_empty">Nhập chiều cao</string>
     <string name="map_pole_height_not_a_number">Nhập một số</string>
     <!-- Pole height out of range. %1$s: the allowed range with unit, e.g. "0.1–500 m". -->
-    <string name="map_pole_height_out_of_range">Dùng %1$s</string>
+    <string name="map_pole_height_out_of_range">Nhập trong khoảng %1$s</string>
 
     <!-- Map tab: spoken summary of the sun drawing on the map. Bearings are angles like "121°"; times are like "07:36"; lengths are like "3.40 m"; directions are words from map_wind_names. -->
     <!-- %1$s: sunrise bearing; %2$s: sunrise time; %3$s: sunset bearing; %4$s: sunset time; %5$s: shadow length; %6$s: shadow direction. -->
@@ -99,7 +99,7 @@
     <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
     <string name="place_search_hint_coordinates">Tọa độ, ví dụ 48.14, 11.58</string>
     <string name="place_clear_search">Xóa nội dung tìm kiếm</string>
-    <string name="place_search_unavailable">Thiết bị này không hỗ trợ tìm địa chỉ. Hãy nhập tọa độ hoặc chọn trên bản đồ.</string>
+    <string name="place_search_unavailable">Thiết bị này không hỗ trợ tìm địa chỉ. Thay vào đó, hãy nhập tọa độ.</string>
     <!-- Section header above search results. -->
     <string name="place_results">Kết quả</string>
     <!-- Section header above favorite places. -->
@@ -119,7 +119,7 @@
     <!-- Keep the numbers as they are. -->
     <string name="place_no_results_coordinates">Không dùng được tọa độ này. Hãy nhập vĩ độ, kinh độ, ví dụ 48.14, 11.58.</string>
     <!-- Keep the numbers as they are. -->
-    <string name="place_no_results_no_search">Thiết bị này không hỗ trợ tìm địa chỉ. Hãy nhập tọa độ như 48.14, 11.58 hoặc chọn trên bản đồ.</string>
+    <string name="place_no_results_no_search">Thiết bị này không hỗ trợ tìm địa chỉ. Hãy nhập tọa độ như 48.14, 11.58.</string>
     <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
     <string name="place_no_results">Không tìm thấy địa điểm nào cho “%1$s”. Hãy kiểm tra chính tả hoặc nhập tọa độ như 48.14, 11.58.</string>
 
@@ -127,7 +127,7 @@
     <string name="place_sun_up_all_day">Mặt trời không lặn cả ngày</string>
     <string name="place_sun_down_all_day">Mặt trời không mọc cả ngày</string>
     <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
     <string name="place_sun_times_spoken">mặt trời mọc %1$s  mặt trời lặn %2$s</string>
     <!-- Screen reader action on a place row. %1$s: place name. -->

@@ -38,8 +38,8 @@
     <string name="sky_action_show_sunrise">सूर्योदय दिखाएं</string>
     <string name="sky_action_show_solar_noon">सौर मध्याह्न दिखाएं</string>
     <string name="sky_action_show_sunset">सूर्यास्त दिखाएं</string>
-    <string name="sky_description_above">सूरज %1$d° की ऊंचाई पर, %2$s, %3$s</string>
-    <string name="sky_description_below">सूरज क्षितिज से %1$d° नीचे, %2$s, %3$s</string>
+    <string name="sky_description_above">सूरज %1$s° की ऊंचाई पर, %2$s, %3$s</string>
+    <string name="sky_description_below">सूरज क्षितिज से %1$s° नीचे, %2$s, %3$s</string>
     <string-array name="sky_compass_names">
         <item>उत्तर</item>
         <item>उत्तर-उत्तर-पूर्व</item>
@@ -66,7 +66,7 @@
     <string name="sky_peek_day">दिन</string>
     <string name="sky_next_event">अगला: %1$s</string>
     <string name="sky_detail_day_length">दिन की अवधि</string>
-    <string name="sky_detail_day_length_change">कल से %1$s</string>
+    <string name="sky_detail_day_length_change">कल की तुलना में %1$s</string>
     <string name="sky_detail_noon_altitude">सूरज %1$s पर</string>
     <string name="sky_detail_none_today">आज नहीं</string>
     <string name="sky_countdown_sunrise_soon">एक मिनट से कम में सूर्योदय</string>
@@ -93,11 +93,11 @@
     <string name="chart_event_detail_golden_hour">सूरज %1$s पर · गोल्डन आवर %2$s</string>
     <string name="chart_relative_soon">एक मिनट से कम में</string>
     <string name="chart_relative_in">%1$s में</string>
-    <string name="chart_year_title">%1$d में धूप</string>
+    <string name="chart_year_title">%1$s में धूप</string>
     <string name="chart_year_subtitle">सबसे छोटा %1$s · %2$s, सबसे लंबा %3$s · %4$s</string>
     <string name="chart_year_computing">पूरे साल का हिसाब लगाया जा रहा है…</string>
     <string name="chart_year_calculating">साल का हिसाब लगाया जा रहा है…</string>
-    <string name="chart_year_description">%1$d के लिए सूरज का ग्राफ़, महीनों के हिसाब से स्थानीय समय। सबसे छोटा दिन %2$s, जिसमें %3$s रोशनी; सबसे लंबा %4$s, जिसमें %5$s। चुनी गई तारीख %6$s। तारीख चुनने के लिए टैप करें या खींचें।</string>
+    <string name="chart_year_description">%1$s के लिए सूरज का ग्राफ़, महीनों के हिसाब से स्थानीय समय। सबसे छोटा दिन %2$s, जिसमें %3$s रोशनी; सबसे लंबा %4$s, जिसमें %5$s। चुनी गई तारीख %6$s। तारीख चुनने के लिए टैप करें या खींचें।</string>
     <string name="chart_legend_night">रात</string>
     <string name="chart_legend_astronomical">खगोलीय</string>
     <string name="chart_legend_nautical">समुद्री</string>

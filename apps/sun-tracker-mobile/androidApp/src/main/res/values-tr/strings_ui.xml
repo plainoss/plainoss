@@ -21,7 +21,7 @@
     <string name="about_version">%1$s %2$s</string>
     <string name="about_summary">PlainOSS\'tan ücretsiz ve açık kaynak. Reklam yok, izleme yok: güneş hesaplamaları telefonunuzda yapılır.</string>
     <!-- Data and algorithm credits. Keep product and organisation names as they are. -->
-    <string name="about_credits">Güneş konumları: NOAA güneş algoritması. Saat dilimleri: IANA tz veritabanı ve timezone-boundary-builder (ODbL, © OpenStreetMap katkıda bulunanlar).</string>
+    <string name="about_credits">Güneş konumları: NOAA güneş algoritması. Saat dilimleri: IANA tz veritabanı ve timezone-boundary-builder (ODbL, © OpenStreetMap katkıcıları).</string>
     <string name="about_privacy_policy">Gizlilik politikası</string>
     <string name="about_source_code">Kaynak kodu</string>
     <string name="about_report_issue">Sorun bildir</string>
@@ -50,8 +50,8 @@
     <string name="date_now">Şimdi</string>
     <!-- Screen reader label of the Now chip. -->
     <string name="date_back_to_now">Şimdiye dön</string>
-    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$d: the year. -->
-    <string name="date_year_strip">%1$d yılı. Gün seçmek için sürükleyin.</string>
+    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$s: the year. -->
+    <string name="date_year_strip">%1$s yılı. Gün seçmek için sürükleyin.</string>
 
     <!-- Time ribbon -->
 
@@ -67,7 +67,7 @@
     <!-- Screen reader text of the AR readout. %1$s: time, %2$s: light phase, %3$s: sun altitude such as 23°, %4$s: azimuth such as "215° SW". -->
     <string name="ar_hud_description">%1$s, %2$s. Güneş yüksekliği %3$s, azimut %4$s.</string>
     <!-- Very short label for the sun's altitude (height above the horizon) in degrees. -->
-    <string name="ar_hud_altitude">Yük</string>
+    <string name="ar_hud_altitude">Yük.</string>
     <!-- Very short label for the sun's azimuth (compass bearing) in degrees. -->
     <string name="ar_hud_azimuth">Az</string>
     <string name="ar_no_compass">Bu telefonda pusula yok, bu yüzden görünüm baktığınız yönü takip edemiyor.</string>
@@ -113,27 +113,27 @@
     <!-- %1$s: one of the ar_sun_* sentences. -->
     <string name="ar_sun_below_horizon">%1$s Güneş ufkun altında.</string>
     <string name="ar_sun_ahead_level">Güneş tam önünüzde ve bakış hizanızda.</string>
-    <!-- %1$d: degrees above the view. -->
-    <string name="ar_sun_ahead_up">Güneş tam önünüzde ve %1$d° yukarıda.</string>
-    <!-- %1$d: degrees below the view. -->
-    <string name="ar_sun_ahead_down">Güneş tam önünüzde ve %1$d° aşağıda.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_ahead_up">Güneş tam önünüzde ve %1$s° yukarıda.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_ahead_down">Güneş tam önünüzde ve %1$s° aşağıda.</string>
     <string name="ar_sun_behind_level">Güneş arkanızda ve bakış hizanızda.</string>
-    <!-- %1$d: degrees above the view. -->
-    <string name="ar_sun_behind_up">Güneş arkanızda ve %1$d° yukarıda.</string>
-    <!-- %1$d: degrees below the view. -->
-    <string name="ar_sun_behind_down">Güneş arkanızda ve %1$d° aşağıda.</string>
-    <!-- %1$d: degrees to the right. -->
-    <string name="ar_sun_right_level">Güneş %1$d° sağınızda ve bakış hizanızda.</string>
-    <!-- %1$d: degrees to the right, %2$d: degrees above the view. -->
-    <string name="ar_sun_right_up">Güneş %1$d° sağınızda ve %2$d° yukarıda.</string>
-    <!-- %1$d: degrees to the right, %2$d: degrees below the view. -->
-    <string name="ar_sun_right_down">Güneş %1$d° sağınızda ve %2$d° aşağıda.</string>
-    <!-- %1$d: degrees to the left. -->
-    <string name="ar_sun_left_level">Güneş %1$d° solunuzda ve bakış hizanızda.</string>
-    <!-- %1$d: degrees to the left, %2$d: degrees above the view. -->
-    <string name="ar_sun_left_up">Güneş %1$d° solunuzda ve %2$d° yukarıda.</string>
-    <!-- %1$d: degrees to the left, %2$d: degrees below the view. -->
-    <string name="ar_sun_left_down">Güneş %1$d° solunuzda ve %2$d° aşağıda.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_behind_up">Güneş arkanızda ve %1$s° yukarıda.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_behind_down">Güneş arkanızda ve %1$s° aşağıda.</string>
+    <!-- %1$s: degrees to the right. -->
+    <string name="ar_sun_right_level">Güneş %1$s° sağınızda ve bakış hizanızda.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees above the view. -->
+    <string name="ar_sun_right_up">Güneş %1$s° sağınızda ve %2$s° yukarıda.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees below the view. -->
+    <string name="ar_sun_right_down">Güneş %1$s° sağınızda ve %2$s° aşağıda.</string>
+    <!-- %1$s: degrees to the left. -->
+    <string name="ar_sun_left_level">Güneş %1$s° solunuzda ve bakış hizanızda.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees above the view. -->
+    <string name="ar_sun_left_up">Güneş %1$s° solunuzda ve %2$s° yukarıda.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees below the view. -->
+    <string name="ar_sun_left_down">Güneş %1$s° solunuzda ve %2$s° aşağıda.</string>
 
     <!-- Camera access -->
 

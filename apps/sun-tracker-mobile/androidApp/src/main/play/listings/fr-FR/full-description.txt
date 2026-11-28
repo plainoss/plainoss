@@ -8,13 +8,13 @@ LE CIEL EN UN COUP D'ŒIL
 L'écran d'accueil, c'est le ciel lui-même, coloré selon la hauteur réelle du soleil. Faites glisser le ruban horaire pour passer de la nuit au crépuscule, à l'heure bleue, à l'heure dorée et au plein jour, et suivez le soleil sur sa course du jour. Un simple appui vous ramène à l'instant présent.
 
 LA DIRECTION DU SOLEIL SUR LA CARTE
-Recherchez une adresse, utilisez votre position ou placez un repère. Choisissez une carte routière, claire, sombre ou satellite. La carte indique la direction du lever, du coucher et du soleil actuel, ainsi que la course du soleil autour du repère.
+Recherchez une adresse, utilisez votre position ou placez un repère. Choisissez une carte des rues, sombre ou satellite. La carte indique la direction du lever, du coucher et du soleil actuel, ainsi que la course du soleil autour du repère.
 
 L'OMBRE POUR TOUTE HAUTEUR
 Saisissez la hauteur d'un poteau, d'un arbre ou d'un mur en mètres ou en pieds. Visualisez la longueur et la direction de son ombre à l'heure choisie, son déplacement heure par heure au fil de la journée et la trajectoire de l'extrémité de l'ombre.
 
 TOUS LES HORAIRES DU SOLEIL
-Aube astronomique, nautique et civile, heure bleue, lever du soleil, heure dorée, midi solaire avec la hauteur maximale du soleil, et leurs équivalents le soir. Durée du jour et son évolution par rapport à la veille. Un graphique d'élévation présente toute la journée ; un graphique annuel affiche le lever, le coucher et le crépuscule pour chaque jour, avec les solstices et les équinoxes. Faites glisser le doigt le long de l'année pour accéder à n'importe quelle date. La nuit polaire et le soleil de minuit sont pris en charge.
+Aube astronomique, nautique et civile, heure bleue, lever du soleil, heure dorée, midi solaire avec la hauteur maximale du soleil, et leurs équivalents le soir. Durée du jour et son évolution par rapport à la veille. Un graphique de hauteur présente toute la journée ; un graphique annuel affiche le lever, le coucher et le crépuscule pour chaque jour, avec les solstices et les équinoxes. Faites glisser le doigt le long de l'année pour accéder à n'importe quelle date. La nuit polaire et le soleil de minuit sont pris en charge.
 
 COURSE DU SOLEIL EN AR
 Levez votre téléphone pour voir la course du soleil du jour superposée à l'image de la caméra, avec les repères horaires, les points de lever et de coucher et une flèche qui vous guide vers le soleil. Fonctionne avec la boussole de votre téléphone, sans matériel AR spécifique.

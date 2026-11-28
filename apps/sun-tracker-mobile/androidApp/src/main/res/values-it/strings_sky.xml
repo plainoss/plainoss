@@ -32,14 +32,14 @@
     <string name="sky_fallback_body">Viene mostrato %1$s finché non condividi la posizione o scegli un luogo.</string>
     <string name="sky_use_my_location">Usa la mia posizione</string>
     <string name="sky_search">Cerca</string>
-    <string name="sky_altitude_above">%1$s sopra</string>
-    <string name="sky_altitude_below">%1$s sotto</string>
+    <string name="sky_altitude_above">%1$s sull\'orizzonte</string>
+    <string name="sky_altitude_below">%1$s sotto l\'orizzonte</string>
     <string name="sky_shadow">Ombra %1$s</string>
     <string name="sky_action_show_sunrise">Mostra alba</string>
     <string name="sky_action_show_solar_noon">Mostra mezzogiorno solare</string>
     <string name="sky_action_show_sunset">Mostra tramonto</string>
-    <string name="sky_description_above">Sole a %1$d° di altezza, %2$s, %3$s</string>
-    <string name="sky_description_below">Sole %1$d° sotto l\'orizzonte, %2$s, %3$s</string>
+    <string name="sky_description_above">Sole a %1$s° di altezza, %2$s, %3$s</string>
+    <string name="sky_description_below">Sole a %1$s° sotto l\'orizzonte, %2$s, %3$s</string>
     <string-array name="sky_compass_names">
         <item>nord</item>
         <item>nord-nordest</item>
@@ -93,11 +93,11 @@
     <string name="chart_event_detail_golden_hour">Sole a %1$s · ora d\'oro %2$s</string>
     <string name="chart_relative_soon">tra meno di un minuto</string>
     <string name="chart_relative_in">tra %1$s</string>
-    <string name="chart_year_title">Luce solare nel %1$d</string>
+    <string name="chart_year_title">Luce solare nel %1$s</string>
     <string name="chart_year_subtitle">Più corto %1$s · %2$s, più lungo %3$s · %4$s</string>
     <string name="chart_year_computing">Calcolo dell\'intero anno…</string>
     <string name="chart_year_calculating">Calcolo dell\'anno…</string>
-    <string name="chart_year_description">Grafico del sole per il %1$d, ora locale nel corso dei mesi. Giorno più corto %2$s con %3$s di luce, più lungo %4$s con %5$s. Selezionato %6$s. Tocca o trascina per scegliere una data.</string>
+    <string name="chart_year_description">Grafico del sole per il %1$s, ora locale nel corso dei mesi. Giorno più corto %2$s con %3$s di luce, più lungo %4$s con %5$s. Selezionato %6$s. Tocca o trascina per scegliere una data.</string>
     <string name="chart_legend_night">Notte</string>
     <string name="chart_legend_astronomical">Astronomico</string>
     <string name="chart_legend_nautical">Nautico</string>

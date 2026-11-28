@@ -45,7 +45,7 @@
     <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
     <string name="map_shadow_toward">Para %1$s %2$s</string>
     <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
-    <string name="map_shadow_ratio">Altura : sombra  1 : %1$s</string>
+    <string name="map_shadow_ratio">"Altura : sombra  1 : %1$s"</string>
     <string name="map_pole_height">Altura da haste</string>
     <!-- Screen reader label of the pole height text field when the unit is metres. -->
     <string name="map_pole_height_in_metres">Altura da haste em metros</string>
@@ -99,7 +99,7 @@
     <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
     <string name="place_search_hint_coordinates">Coordenadas, ex.: 48.14, 11.58</string>
     <string name="place_clear_search">Limpar pesquisa</string>
-    <string name="place_search_unavailable">A pesquisa de endereços não está disponível neste dispositivo. Insira coordenadas ou escolha no mapa.</string>
+    <string name="place_search_unavailable">A pesquisa de endereços não está disponível neste dispositivo. Em vez disso, insira coordenadas.</string>
     <!-- Section header above search results. -->
     <string name="place_results">Resultados</string>
     <!-- Section header above favorite places. -->
@@ -119,7 +119,7 @@
     <!-- Keep the numbers as they are. -->
     <string name="place_no_results_coordinates">Não foi possível usar essas coordenadas. Tente latitude, longitude, como 48.14, 11.58.</string>
     <!-- Keep the numbers as they are. -->
-    <string name="place_no_results_no_search">A pesquisa de endereços não está disponível neste dispositivo. Insira coordenadas como 48.14, 11.58 ou escolha no mapa.</string>
+    <string name="place_no_results_no_search">A pesquisa de endereços não está disponível neste dispositivo. Insira coordenadas como 48.14, 11.58.</string>
     <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
     <string name="place_no_results">Nenhum local encontrado para “%1$s”. Verifique a ortografia ou insira coordenadas como 48.14, 11.58.</string>
 
@@ -127,7 +127,7 @@
     <string name="place_sun_up_all_day">Sol o dia todo</string>
     <string name="place_sun_down_all_day">Sem sol o dia todo</string>
     <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
     <string name="place_sun_times_spoken">nascer do sol %1$s  pôr do sol %2$s</string>
     <!-- Screen reader action on a place row. %1$s: place name. -->

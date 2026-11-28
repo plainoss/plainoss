@@ -35,7 +35,7 @@
     <string name="date_previous_year">మునుపటి సంవత్సరం</string>
     <string name="date_next_year">తర్వాతి సంవత్సరం</string>
     <!-- Screen reader label of the date button while the year strip is open. %1$s: full date, e.g. "Saturday, 28 November 2026". -->
-    <string name="date_button_hide_year">తేదీ %1$s. సంవత్సరం పట్టీని దాచండి.</string>
+    <string name="date_button_hide_year">తేదీ %1$s. రోజును ఎంచుకోవడానికి సంవత్సరం పట్టీని దాచండి.</string>
     <!-- Screen reader label of the date button while the year strip is closed. %1$s: full date. -->
     <string name="date_button_show_year">తేదీ %1$s. రోజును ఎంచుకోవడానికి సంవత్సరం పట్టీని చూపండి.</string>
     <!-- Screen reader label of the date button that opens a calendar. %1$s: full date. -->
@@ -50,8 +50,8 @@
     <string name="date_now">ఇప్పుడు</string>
     <!-- Screen reader label of the Now chip. -->
     <string name="date_back_to_now">ప్రస్తుత సమయానికి తిరిగి వెళ్లండి</string>
-    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$d: the year. -->
-    <string name="date_year_strip">సంవత్సరం %1$d. రోజును ఎంచుకోవడానికి లాగండి.</string>
+    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$s: the year. -->
+    <string name="date_year_strip">సంవత్సరం %1$s. రోజును ఎంచుకోవడానికి లాగండి.</string>
 
     <!-- Time ribbon -->
 
@@ -69,12 +69,12 @@
     <!-- Very short label for the sun's altitude (height above the horizon) in degrees. -->
     <string name="ar_hud_altitude">ఎత్తు</string>
     <!-- Very short label for the sun's azimuth (compass bearing) in degrees. -->
-    <string name="ar_hud_azimuth">దిశ</string>
+    <string name="ar_hud_azimuth">దిగంశం</string>
     <string name="ar_no_compass">ఈ ఫోన్‌లో కంపాస్ లేదు, కాబట్టి మీరు ఫోన్‌ను చూపే దిశను వ్యూ అనుసరించలేదు.</string>
     <string name="ar_compass_hint">కంపాస్ సరిగా లేకపోవచ్చు. ఫోన్‌ను 8 ఆకారంలో ఊపండి లేదా సూర్యుడితో సమలేఖనం చేయండి.</string>
     <string name="ar_hide_compass_hint">కంపాస్ సూచనను దాచండి</string>
     <!-- Button that briefly guides the user towards the sun. -->
-    <string name="ar_find_sun">సూర్యుడిని కనుగొను</string>
+    <string name="ar_find_sun">సూర్యుడిని కనుగొనండి</string>
     <!-- Toggle that places a virtual pole and its shadow in the view. -->
     <string name="ar_pole_shadow">స్తంభం నీడ</string>
     <!-- Action that corrects the compass by pointing at the real sun. -->
@@ -113,27 +113,27 @@
     <!-- %1$s: one of the ar_sun_* sentences. -->
     <string name="ar_sun_below_horizon">%1$s సూర్యుడు క్షితిజం కింద ఉన్నాడు.</string>
     <string name="ar_sun_ahead_level">సూర్యుడు నేరుగా ముందు, మీ చూపు స్థాయిలో ఉన్నాడు.</string>
-    <!-- %1$d: degrees above the view. -->
-    <string name="ar_sun_ahead_up">సూర్యుడు నేరుగా ముందు, %1$d° పైన ఉన్నాడు.</string>
-    <!-- %1$d: degrees below the view. -->
-    <string name="ar_sun_ahead_down">సూర్యుడు నేరుగా ముందు, %1$d° కింద ఉన్నాడు.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_ahead_up">సూర్యుడు నేరుగా ముందు, %1$s° పైన ఉన్నాడు.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_ahead_down">సూర్యుడు నేరుగా ముందు, %1$s° కింద ఉన్నాడు.</string>
     <string name="ar_sun_behind_level">సూర్యుడు మీ వెనుక, మీ చూపు స్థాయిలో ఉన్నాడు.</string>
-    <!-- %1$d: degrees above the view. -->
-    <string name="ar_sun_behind_up">సూర్యుడు మీ వెనుక, %1$d° పైన ఉన్నాడు.</string>
-    <!-- %1$d: degrees below the view. -->
-    <string name="ar_sun_behind_down">సూర్యుడు మీ వెనుక, %1$d° కింద ఉన్నాడు.</string>
-    <!-- %1$d: degrees to the right. -->
-    <string name="ar_sun_right_level">సూర్యుడు మీకు కుడివైపు %1$d°, మీ చూపు స్థాయిలో ఉన్నాడు.</string>
-    <!-- %1$d: degrees to the right, %2$d: degrees above the view. -->
-    <string name="ar_sun_right_up">సూర్యుడు మీకు కుడివైపు %1$d°, %2$d° పైన ఉన్నాడు.</string>
-    <!-- %1$d: degrees to the right, %2$d: degrees below the view. -->
-    <string name="ar_sun_right_down">సూర్యుడు మీకు కుడివైపు %1$d°, %2$d° కింద ఉన్నాడు.</string>
-    <!-- %1$d: degrees to the left. -->
-    <string name="ar_sun_left_level">సూర్యుడు మీకు ఎడమవైపు %1$d°, మీ చూపు స్థాయిలో ఉన్నాడు.</string>
-    <!-- %1$d: degrees to the left, %2$d: degrees above the view. -->
-    <string name="ar_sun_left_up">సూర్యుడు మీకు ఎడమవైపు %1$d°, %2$d° పైన ఉన్నాడు.</string>
-    <!-- %1$d: degrees to the left, %2$d: degrees below the view. -->
-    <string name="ar_sun_left_down">సూర్యుడు మీకు ఎడమవైపు %1$d°, %2$d° కింద ఉన్నాడు.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_behind_up">సూర్యుడు మీ వెనుక, %1$s° పైన ఉన్నాడు.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_behind_down">సూర్యుడు మీ వెనుక, %1$s° కింద ఉన్నాడు.</string>
+    <!-- %1$s: degrees to the right. -->
+    <string name="ar_sun_right_level">సూర్యుడు మీకు కుడివైపు %1$s°, మీ చూపు స్థాయిలో ఉన్నాడు.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees above the view. -->
+    <string name="ar_sun_right_up">సూర్యుడు మీకు కుడివైపు %1$s°, %2$s° పైన ఉన్నాడు.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees below the view. -->
+    <string name="ar_sun_right_down">సూర్యుడు మీకు కుడివైపు %1$s°, %2$s° కింద ఉన్నాడు.</string>
+    <!-- %1$s: degrees to the left. -->
+    <string name="ar_sun_left_level">సూర్యుడు మీకు ఎడమవైపు %1$s°, మీ చూపు స్థాయిలో ఉన్నాడు.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees above the view. -->
+    <string name="ar_sun_left_up">సూర్యుడు మీకు ఎడమవైపు %1$s°, %2$s° పైన ఉన్నాడు.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees below the view. -->
+    <string name="ar_sun_left_down">సూర్యుడు మీకు ఎడమవైపు %1$s°, %2$s° కింద ఉన్నాడు.</string>
 
     <!-- Camera access -->
 

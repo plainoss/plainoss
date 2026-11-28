@@ -63,30 +63,30 @@
     <string name="sky_action_show_sunrise">Mostrar la salida del sol</string>
     <string name="sky_action_show_solar_noon">Mostrar el mediodía solar</string>
     <string name="sky_action_show_sunset">Mostrar la puesta del sol</string>
-    <!-- Screen reader summary of the sky picture above the horizon. %1$d is the altitude in whole degrees,
+    <!-- Screen reader summary of the sky picture above the horizon. %1$s is the altitude in whole degrees,
          %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
-    <string name="sky_description_above">Sol a %1$d° de altura, %2$s, %3$s</string>
-    <!-- Screen reader summary of the sky picture below the horizon. %1$d is how far below in whole degrees,
+    <string name="sky_description_above">Sol a %1$s° de altura, %2$s, %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$s is how far below in whole degrees,
          %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
-    <string name="sky_description_below">Sol a %1$d° bajo el horizonte, %2$s, %3$s</string>
+    <string name="sky_description_below">Sol a %1$s° bajo el horizonte, %2$s, %3$s</string>
     <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
     <string-array name="sky_compass_names">
         <item>norte</item>
-        <item>nornoreste</item>
+        <item>nor-noreste</item>
         <item>noreste</item>
-        <item>estenoreste</item>
+        <item>este-noreste</item>
         <item>este</item>
-        <item>estesureste</item>
+        <item>este-sureste</item>
         <item>sureste</item>
-        <item>sursureste</item>
+        <item>sur-sureste</item>
         <item>sur</item>
-        <item>sursuroeste</item>
+        <item>sur-suroeste</item>
         <item>suroeste</item>
-        <item>oestesuroeste</item>
+        <item>oeste-suroeste</item>
         <item>oeste</item>
-        <item>oestenoroeste</item>
+        <item>oeste-noroeste</item>
         <item>noroeste</item>
-        <item>nornoroeste</item>
+        <item>nor-noroeste</item>
     </string-array>
 
     <!-- Sky tab: details panel at the bottom -->
@@ -161,16 +161,16 @@
     <string name="chart_relative_in">en %1$s</string>
 
     <!-- Charts: sun graph for the whole year -->
-    <!-- %1$d is a year, e.g. 2026. -->
-    <string name="chart_year_title">Luz solar en %1$d</string>
+    <!-- %1$s is a year, e.g. 2026. -->
+    <string name="chart_year_title">Luz solar en %1$s</string>
     <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
          %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
     <string name="chart_year_subtitle">Más corto %1$s · %2$s, más largo %3$s · %4$s</string>
     <string name="chart_year_computing">Calculando todo el año…</string>
     <string name="chart_year_calculating">Calculando el año…</string>
-    <!-- Screen reader summary of the year graph. %1$d year, %2$s date of the shortest day, %3$s its day length,
+    <!-- Screen reader summary of the year graph. %1$s year, %2$s date of the shortest day, %3$s its day length,
          %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
-    <string name="chart_year_description">Gráfico solar de %1$d, hora local a lo largo de los meses. Día más corto %2$s con %3$s de luz, el más largo %4$s con %5$s. Seleccionado: %6$s. Toca o arrastra para elegir una fecha.</string>
+    <string name="chart_year_description">Gráfico solar de %1$s, hora local a lo largo de los meses. Día más corto %2$s con %3$s de luz, el más largo %4$s con %5$s. Seleccionado: %6$s. Toca o arrastra para elegir una fecha.</string>
     <!-- Legend of the year graph: short names of the light levels, darkest first
          (night, astronomical, nautical and civil twilight, daylight). -->
     <string name="chart_legend_night">Noche</string>

@@ -35,7 +35,7 @@
     <string name="date_previous_year">मागील वर्ष</string>
     <string name="date_next_year">पुढील वर्ष</string>
     <!-- Screen reader label of the date button while the year strip is open. %1$s: full date, e.g. "Saturday, 28 November 2026". -->
-    <string name="date_button_hide_year">तारीख %1$s. वर्ष पट्टी लपवा.</string>
+    <string name="date_button_hide_year">तारीख %1$s. दिवस निवडण्यासाठी वर्ष पट्टी लपवा.</string>
     <!-- Screen reader label of the date button while the year strip is closed. %1$s: full date. -->
     <string name="date_button_show_year">तारीख %1$s. दिवस निवडण्यासाठी वर्ष पट्टी दाखवा.</string>
     <!-- Screen reader label of the date button that opens a calendar. %1$s: full date. -->
@@ -50,8 +50,8 @@
     <string name="date_now">आता</string>
     <!-- Screen reader label of the Now chip. -->
     <string name="date_back_to_now">आत्ताच्या वेळेवर परत जा</string>
-    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$d: the year. -->
-    <string name="date_year_strip">वर्ष %1$d. दिवस निवडण्यासाठी ड्रॅग करा.</string>
+    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$s: the year. -->
+    <string name="date_year_strip">वर्ष %1$s. दिवस निवडण्यासाठी ड्रॅग करा.</string>
 
     <!-- Time ribbon -->
 
@@ -113,27 +113,27 @@
     <!-- %1$s: one of the ar_sun_* sentences. -->
     <string name="ar_sun_below_horizon">%1$s सूर्य क्षितिजाखाली आहे.</string>
     <string name="ar_sun_ahead_level">सूर्य थेट समोर, तुमच्या नजरेच्या पातळीवर आहे.</string>
-    <!-- %1$d: degrees above the view. -->
-    <string name="ar_sun_ahead_up">सूर्य थेट समोर, %1$d° वर आहे.</string>
-    <!-- %1$d: degrees below the view. -->
-    <string name="ar_sun_ahead_down">सूर्य थेट समोर, %1$d° खाली आहे.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_ahead_up">सूर्य थेट समोर, %1$s° वर आहे.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_ahead_down">सूर्य थेट समोर, %1$s° खाली आहे.</string>
     <string name="ar_sun_behind_level">सूर्य तुमच्या मागे, तुमच्या नजरेच्या पातळीवर आहे.</string>
-    <!-- %1$d: degrees above the view. -->
-    <string name="ar_sun_behind_up">सूर्य तुमच्या मागे, %1$d° वर आहे.</string>
-    <!-- %1$d: degrees below the view. -->
-    <string name="ar_sun_behind_down">सूर्य तुमच्या मागे, %1$d° खाली आहे.</string>
-    <!-- %1$d: degrees to the right. -->
-    <string name="ar_sun_right_level">सूर्य तुमच्या उजवीकडे %1$d°, नजरेच्या पातळीवर आहे.</string>
-    <!-- %1$d: degrees to the right, %2$d: degrees above the view. -->
-    <string name="ar_sun_right_up">सूर्य तुमच्या उजवीकडे %1$d° आणि %2$d° वर आहे.</string>
-    <!-- %1$d: degrees to the right, %2$d: degrees below the view. -->
-    <string name="ar_sun_right_down">सूर्य तुमच्या उजवीकडे %1$d° आणि %2$d° खाली आहे.</string>
-    <!-- %1$d: degrees to the left. -->
-    <string name="ar_sun_left_level">सूर्य तुमच्या डावीकडे %1$d°, नजरेच्या पातळीवर आहे.</string>
-    <!-- %1$d: degrees to the left, %2$d: degrees above the view. -->
-    <string name="ar_sun_left_up">सूर्य तुमच्या डावीकडे %1$d° आणि %2$d° वर आहे.</string>
-    <!-- %1$d: degrees to the left, %2$d: degrees below the view. -->
-    <string name="ar_sun_left_down">सूर्य तुमच्या डावीकडे %1$d° आणि %2$d° खाली आहे.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_behind_up">सूर्य तुमच्या मागे, %1$s° वर आहे.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_behind_down">सूर्य तुमच्या मागे, %1$s° खाली आहे.</string>
+    <!-- %1$s: degrees to the right. -->
+    <string name="ar_sun_right_level">सूर्य तुमच्या उजवीकडे %1$s°, नजरेच्या पातळीवर आहे.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees above the view. -->
+    <string name="ar_sun_right_up">सूर्य तुमच्या उजवीकडे %1$s° आणि %2$s° वर आहे.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees below the view. -->
+    <string name="ar_sun_right_down">सूर्य तुमच्या उजवीकडे %1$s° आणि %2$s° खाली आहे.</string>
+    <!-- %1$s: degrees to the left. -->
+    <string name="ar_sun_left_level">सूर्य तुमच्या डावीकडे %1$s°, नजरेच्या पातळीवर आहे.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees above the view. -->
+    <string name="ar_sun_left_up">सूर्य तुमच्या डावीकडे %1$s° आणि %2$s° वर आहे.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees below the view. -->
+    <string name="ar_sun_left_down">सूर्य तुमच्या डावीकडे %1$s° आणि %2$s° खाली आहे.</string>
 
     <!-- Camera access -->
 

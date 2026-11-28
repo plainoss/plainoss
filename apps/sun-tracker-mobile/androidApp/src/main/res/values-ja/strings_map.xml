@@ -25,7 +25,7 @@
     <string name="map_shadow_title">影</string>
     <string name="map_no_shadow">影なし</string>
     <string name="map_shadow_toward">%1$s %2$s方向</string>
-    <string name="map_shadow_ratio">高さ : 影  1 : %1$s</string>
+    <string name="map_shadow_ratio">"高さ : 影  1 : %1$s"</string>
     <string name="map_pole_height">棒の高さ</string>
     <string name="map_pole_height_in_metres">棒の高さ（メートル）</string>
     <string name="map_pole_height_in_feet">棒の高さ（フィート）</string>
@@ -37,13 +37,13 @@
     <string name="map_pole_height_empty">高さを入力してください</string>
     <string name="map_pole_height_not_a_number">数値を入力してください</string>
     <string name="map_pole_height_out_of_range">%1$s の範囲で入力してください</string>
-    <string name="map_overlay_summary">日の出は%2$s、方位%1$s。日の入りは%4$s、方位%3$s。影は%6$s向きに%5$s。</string>
+    <string name="map_overlay_summary">日の出は%2$s、方位%1$s。日の入りは%4$s、方位%3$s。影は%6$s向き、長さ%5$s。</string>
     <string name="map_overlay_summary_night">日の出は%2$s、方位%1$s。日の入りは%4$s、方位%3$s。太陽は地平線の下です。</string>
-    <string name="map_overlay_summary_sunrise_only">日の出は%2$s、方位%1$s。影は%4$s向きに%3$s。</string>
+    <string name="map_overlay_summary_sunrise_only">日の出は%2$s、方位%1$s。影は%4$s向き、長さ%3$s。</string>
     <string name="map_overlay_summary_sunrise_only_night">日の出は%2$s、方位%1$s。太陽は地平線の下です。</string>
-    <string name="map_overlay_summary_sunset_only">日の入りは%2$s、方位%1$s。影は%4$s向きに%3$s。</string>
+    <string name="map_overlay_summary_sunset_only">日の入りは%2$s、方位%1$s。影は%4$s向き、長さ%3$s。</string>
     <string name="map_overlay_summary_sunset_only_night">日の入りは%2$s、方位%1$s。太陽は地平線の下です。</string>
-    <string name="map_overlay_summary_no_events">影は%2$s向きに%1$s。</string>
+    <string name="map_overlay_summary_no_events">影は%2$s向き、長さ%1$s。</string>
     <string name="map_overlay_summary_no_events_night">太陽は地平線の下です。</string>
     <string-array name="map_wind_names">
         <item>北</item>
@@ -58,10 +58,10 @@
     <string name="place_search_hint">場所または座標を検索</string>
     <string name="place_search_hint_coordinates">座標（例: 48.14, 11.58）</string>
     <string name="place_clear_search">検索をクリア</string>
-    <string name="place_search_unavailable">この端末では住所検索を利用できません。座標を入力するか、地図上で選択してください。</string>
+    <string name="place_search_unavailable">この端末では住所検索を利用できません。代わりに座標を入力してください。</string>
     <string name="place_results">検索結果</string>
     <string name="place_favorites">お気に入り</string>
-    <string name="place_recent">最近</string>
+    <string name="place_recent">履歴</string>
     <string name="place_search_failed">検索できませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="place_try_again">再試行</string>
     <string name="place_saved_empty">選んだ場所がここに表示されます。星を付けると上部に固定されます。</string>
@@ -72,18 +72,18 @@
     <string name="place_location_unavailable">現在地を取得できませんでした。屋外でもう一度お試しください。</string>
     <string name="place_location_idle">現在地の太陽の時刻</string>
     <string name="place_no_results_coordinates">この座標は使用できません。48.14, 11.58 のように「緯度, 経度」で入力してください。</string>
-    <string name="place_no_results_no_search">この端末では住所検索を利用できません。48.14, 11.58 のように座標を入力するか、地図上で選択してください。</string>
+    <string name="place_no_results_no_search">この端末では住所検索を利用できません。48.14, 11.58 のように座標を入力してください。</string>
     <string name="place_no_results">「%1$s」に一致する場所は見つかりませんでした。表記を確認するか、48.14, 11.58 のように座標を入力してください。</string>
     <string name="place_sun_up_all_day">終日、日が沈みません</string>
     <string name="place_sun_down_all_day">終日、日が昇りません</string>
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <string name="place_sun_times_spoken">日の出 %1$s  日の入り %2$s</string>
     <string name="place_show_sun_for">%1$sの太陽を表示</string>
     <string name="place_add_favorite">%1$sをお気に入りに追加</string>
     <string name="place_remove_favorite">%1$sをお気に入りから削除</string>
     <string name="place_remove_recent">%1$sを履歴から削除</string>
     <string name="place_current_location">現在地</string>
-    <string name="place_dropped_pin">ドロップしたピン</string>
+    <string name="place_dropped_pin">ドロップされたピン</string>
     <string name="place_unnamed">名前のない場所</string>
     <!-- Shown instead of the map on phones without Google Play services. -->
     <string name="map_unavailable">地図には Google Play 開発者サービスが必要ですが、このスマートフォンにはありません。太陽の時刻、方角、影は引き続き使えます。</string>

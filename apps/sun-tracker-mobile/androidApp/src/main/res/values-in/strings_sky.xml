@@ -38,8 +38,8 @@
     <string name="sky_action_show_sunrise">Tampilkan matahari terbit</string>
     <string name="sky_action_show_solar_noon">Tampilkan tengah hari matahari</string>
     <string name="sky_action_show_sunset">Tampilkan matahari terbenam</string>
-    <string name="sky_description_above">Matahari pada ketinggian %1$d°, %2$s, %3$s</string>
-    <string name="sky_description_below">Matahari %1$d° di bawah cakrawala, %2$s, %3$s</string>
+    <string name="sky_description_above">Matahari pada ketinggian %1$s°, %2$s, %3$s</string>
+    <string name="sky_description_below">Matahari %1$s° di bawah cakrawala, %2$s, %3$s</string>
     <string-array name="sky_compass_names">
         <item>utara</item>
         <item>utara-timur laut</item>
@@ -75,7 +75,7 @@
     <string name="sky_countdown_sunset_in">Matahari terbenam dalam %1$s</string>
     <string name="sky_countdown_sunrise_on">Matahari terbit pada %1$s</string>
     <string name="sky_countdown_sunset_on">Matahari terbenam pada %1$s</string>
-    <string name="sky_day_length_midnight_sun">24 j, matahari tengah malam</string>
+    <string name="sky_day_length_midnight_sun">24 jam, matahari tengah malam</string>
     <string name="sky_day_length_polar_night">Tidak ada, malam kutub</string>
     <string name="sky_polar_midnight_sun">Matahari tidak terbenam hari ini</string>
     <string name="sky_polar_polar_night">Matahari tidak terbit hari ini</string>
@@ -93,11 +93,11 @@
     <string name="chart_event_detail_golden_hour">Matahari pada %1$s · golden hour %2$s</string>
     <string name="chart_relative_soon">kurang dari semenit lagi</string>
     <string name="chart_relative_in">dalam %1$s</string>
-    <string name="chart_year_title">Sinar matahari %1$d</string>
+    <string name="chart_year_title">Sinar matahari %1$s</string>
     <string name="chart_year_subtitle">Terpendek %1$s · %2$s, terpanjang %3$s · %4$s</string>
     <string name="chart_year_computing">Menghitung sepanjang tahun…</string>
     <string name="chart_year_calculating">Menghitung tahun…</string>
-    <string name="chart_year_description">Grafik matahari %1$d, waktu lokal per bulan. Hari terpendek %2$s dengan siang %3$s, terpanjang %4$s dengan %5$s. Dipilih %6$s. Ketuk atau seret untuk memilih tanggal.</string>
+    <string name="chart_year_description">Grafik matahari %1$s, waktu lokal per bulan. Hari terpendek %2$s dengan siang %3$s, terpanjang %4$s dengan %5$s. Dipilih %6$s. Ketuk atau seret untuk memilih tanggal.</string>
     <string name="chart_legend_night">Malam</string>
     <string name="chart_legend_astronomical">Astronomis</string>
     <string name="chart_legend_nautical">Nautika</string>

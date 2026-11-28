@@ -25,7 +25,7 @@
     <string name="map_shadow_title">Ombra</string>
     <string name="map_no_shadow">Nessuna ombra</string>
     <string name="map_shadow_toward">Verso %1$s %2$s</string>
-    <string name="map_shadow_ratio">Altezza : ombra  1 : %1$s</string>
+    <string name="map_shadow_ratio">"Altezza : ombra  1 : %1$s"</string>
     <string name="map_pole_height">Altezza palo</string>
     <string name="map_pole_height_in_metres">Altezza del palo in metri</string>
     <string name="map_pole_height_in_feet">Altezza del palo in piedi</string>
@@ -58,7 +58,7 @@
     <string name="place_search_hint">Cerca un luogo o delle coordinate</string>
     <string name="place_search_hint_coordinates">Coordinate, ad es. 48.14, 11.58</string>
     <string name="place_clear_search">Cancella ricerca</string>
-    <string name="place_search_unavailable">La ricerca di indirizzi non è disponibile su questo dispositivo. Inserisci le coordinate o scegli sulla mappa.</string>
+    <string name="place_search_unavailable">La ricerca di indirizzi non è disponibile su questo dispositivo. Inserisci invece le coordinate.</string>
     <string name="place_results">Risultati</string>
     <string name="place_favorites">Preferiti</string>
     <string name="place_recent">Recenti</string>
@@ -72,11 +72,11 @@
     <string name="place_location_unavailable">Impossibile rilevare la posizione. Riprova all\'aperto.</string>
     <string name="place_location_idle">Orari del sole per il luogo in cui ti trovi</string>
     <string name="place_no_results_coordinates">Impossibile usare queste coordinate. Prova latitudine, longitudine come 48.14, 11.58.</string>
-    <string name="place_no_results_no_search">La ricerca di indirizzi non è disponibile su questo dispositivo. Inserisci coordinate come 48.14, 11.58 o scegli sulla mappa.</string>
+    <string name="place_no_results_no_search">La ricerca di indirizzi non è disponibile su questo dispositivo. Inserisci coordinate come 48.14, 11.58.</string>
     <string name="place_no_results">Nessun luogo trovato per «%1$s». Controlla l\'ortografia o inserisci coordinate come 48.14, 11.58.</string>
-    <string name="place_sun_up_all_day">Sole sopra l\'orizzonte tutto il giorno</string>
-    <string name="place_sun_down_all_day">Sole sotto l\'orizzonte tutto il giorno</string>
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_up_all_day">Il sole non tramonta</string>
+    <string name="place_sun_down_all_day">Il sole non sorge</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <string name="place_sun_times_spoken">alba %1$s  tramonto %2$s</string>
     <string name="place_show_sun_for">Mostra il sole per %1$s</string>
     <string name="place_add_favorite">Aggiungi %1$s ai preferiti</string>

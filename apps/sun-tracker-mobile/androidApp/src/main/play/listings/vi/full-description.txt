@@ -8,13 +8,13 @@ BẦU TRỜI TRONG TẦM MẮT
 Màn hình chính chính là bầu trời, được tô màu theo độ cao thực của mặt trời. Kéo dải thời gian để đi qua đêm, chạng vạng, giờ xanh, giờ vàng và ban ngày, và xem mặt trời di chuyển theo cung đường hôm nay. Chạm một lần để quay về hiện tại.
 
 HƯỚNG MẶT TRỜI TRÊN BẢN ĐỒ
-Tìm địa chỉ, dùng vị trí của bạn hoặc thả ghim. Chọn bản đồ đường phố, sáng, tối hoặc vệ tinh. Bản đồ hiển thị hướng mặt trời mọc, mặt trời lặn và mặt trời lúc này, cùng với đường đi của mặt trời quanh ghim.
+Tìm địa chỉ, dùng vị trí của bạn hoặc thả ghim. Chọn bản đồ đường phố, tối hoặc vệ tinh. Bản đồ hiển thị hướng mặt trời mọc, mặt trời lặn và mặt trời lúc này, cùng với đường đi của mặt trời quanh ghim.
 
 BÓNG ĐỔ CHO MỌI ĐỘ CAO
 Nhập chiều cao của cột, cây hoặc bức tường theo mét hoặc feet. Xem chiều dài và hướng của bóng vào thời điểm đã chọn, sự dịch chuyển của bóng theo từng giờ trong ngày và đường đi của đầu bóng.
 
 MỌI MỐC GIỜ CỦA MẶT TRỜI
-Bình minh thiên văn, hàng hải và dân dụng, giờ xanh, mặt trời mọc, giờ vàng, giữa trưa thực cùng góc cao nhất của mặt trời, và các mốc tương ứng vào buổi tối. Độ dài ngày và mức thay đổi so với hôm qua. Biểu đồ độ cao thể hiện cả ngày; biểu đồ năm thể hiện giờ mọc, giờ lặn và chạng vạng của từng ngày, kèm các ngày chí và ngày phân. Kéo dọc theo năm để chuyển nhanh đến bất kỳ ngày nào. Hỗ trợ cả đêm vùng cực và mặt trời nửa đêm.
+Bình minh thiên văn, hàng hải và dân sự, giờ xanh, mặt trời mọc, giờ vàng, chính ngọ cùng góc cao nhất của mặt trời, và các mốc tương ứng vào buổi tối. Độ dài ngày và mức thay đổi so với hôm qua. Biểu đồ độ cao thể hiện cả ngày; biểu đồ năm thể hiện giờ mọc, giờ lặn và chạng vạng của từng ngày, kèm các ngày chí và ngày phân. Kéo dọc theo năm để chuyển nhanh đến bất kỳ ngày nào. Hỗ trợ cả đêm vùng cực và mặt trời nửa đêm.
 
 QUỸ ĐẠO MẶT TRỜI AR
 Giơ điện thoại lên để xem đường đi của mặt trời hôm nay trên hình ảnh camera, với các vạch giờ, điểm mọc và lặn cùng mũi tên dẫn bạn đến mặt trời. Hoạt động bằng la bàn của điện thoại; không cần phần cứng AR đặc biệt.

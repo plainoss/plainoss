@@ -35,7 +35,7 @@
     <string name="date_previous_year">முந்தைய ஆண்டு</string>
     <string name="date_next_year">அடுத்த ஆண்டு</string>
     <!-- Screen reader label of the date button while the year strip is open. %1$s: full date, e.g. "Saturday, 28 November 2026". -->
-    <string name="date_button_hide_year">தேதி %1$s. ஆண்டுப் பட்டையை மறைக்கவும்.</string>
+    <string name="date_button_hide_year">தேதி %1$s. நாளைத் தேர்ந்தெடுக்க ஆண்டுப் பட்டையை மறைக்கவும்.</string>
     <!-- Screen reader label of the date button while the year strip is closed. %1$s: full date. -->
     <string name="date_button_show_year">தேதி %1$s. நாளைத் தேர்ந்தெடுக்க ஆண்டுப் பட்டையைக் காட்டவும்.</string>
     <!-- Screen reader label of the date button that opens a calendar. %1$s: full date. -->
@@ -50,8 +50,8 @@
     <string name="date_now">இப்போது</string>
     <!-- Screen reader label of the Now chip. -->
     <string name="date_back_to_now">தற்போதைய நேரத்திற்குத் திரும்பு</string>
-    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$d: the year. -->
-    <string name="date_year_strip">ஆண்டு %1$d. நாளைத் தேர்ந்தெடுக்க இழுக்கவும்.</string>
+    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$s: the year. -->
+    <string name="date_year_strip">ஆண்டு %1$s. நாளைத் தேர்ந்தெடுக்க இழுக்கவும்.</string>
 
     <!-- Time ribbon -->
 
@@ -113,27 +113,27 @@
     <!-- %1$s: one of the ar_sun_* sentences. -->
     <string name="ar_sun_below_horizon">%1$s சூரியன் அடிவானத்திற்குக் கீழே உள்ளது.</string>
     <string name="ar_sun_ahead_level">சூரியன் நேர் முன்னால், உங்கள் பார்வை மட்டத்தில் உள்ளது.</string>
-    <!-- %1$d: degrees above the view. -->
-    <string name="ar_sun_ahead_up">சூரியன் நேர் முன்னால், %1$d° மேலே உள்ளது.</string>
-    <!-- %1$d: degrees below the view. -->
-    <string name="ar_sun_ahead_down">சூரியன் நேர் முன்னால், %1$d° கீழே உள்ளது.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_ahead_up">சூரியன் நேர் முன்னால், %1$s° மேலே உள்ளது.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_ahead_down">சூரியன் நேர் முன்னால், %1$s° கீழே உள்ளது.</string>
     <string name="ar_sun_behind_level">சூரியன் உங்களுக்குப் பின்னால், உங்கள் பார்வை மட்டத்தில் உள்ளது.</string>
-    <!-- %1$d: degrees above the view. -->
-    <string name="ar_sun_behind_up">சூரியன் உங்களுக்குப் பின்னால், %1$d° மேலே உள்ளது.</string>
-    <!-- %1$d: degrees below the view. -->
-    <string name="ar_sun_behind_down">சூரியன் உங்களுக்குப் பின்னால், %1$d° கீழே உள்ளது.</string>
-    <!-- %1$d: degrees to the right. -->
-    <string name="ar_sun_right_level">சூரியன் உங்கள் வலப்புறம் %1$d° தொலைவில், பார்வை மட்டத்தில் உள்ளது.</string>
-    <!-- %1$d: degrees to the right, %2$d: degrees above the view. -->
-    <string name="ar_sun_right_up">சூரியன் உங்கள் வலப்புறம் %1$d°, %2$d° மேலே உள்ளது.</string>
-    <!-- %1$d: degrees to the right, %2$d: degrees below the view. -->
-    <string name="ar_sun_right_down">சூரியன் உங்கள் வலப்புறம் %1$d°, %2$d° கீழே உள்ளது.</string>
-    <!-- %1$d: degrees to the left. -->
-    <string name="ar_sun_left_level">சூரியன் உங்கள் இடப்புறம் %1$d° தொலைவில், பார்வை மட்டத்தில் உள்ளது.</string>
-    <!-- %1$d: degrees to the left, %2$d: degrees above the view. -->
-    <string name="ar_sun_left_up">சூரியன் உங்கள் இடப்புறம் %1$d°, %2$d° மேலே உள்ளது.</string>
-    <!-- %1$d: degrees to the left, %2$d: degrees below the view. -->
-    <string name="ar_sun_left_down">சூரியன் உங்கள் இடப்புறம் %1$d°, %2$d° கீழே உள்ளது.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_behind_up">சூரியன் உங்களுக்குப் பின்னால், %1$s° மேலே உள்ளது.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_behind_down">சூரியன் உங்களுக்குப் பின்னால், %1$s° கீழே உள்ளது.</string>
+    <!-- %1$s: degrees to the right. -->
+    <string name="ar_sun_right_level">சூரியன் உங்கள் வலப்புறம் %1$s° தொலைவில், பார்வை மட்டத்தில் உள்ளது.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees above the view. -->
+    <string name="ar_sun_right_up">சூரியன் உங்கள் வலப்புறம் %1$s°, %2$s° மேலே உள்ளது.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees below the view. -->
+    <string name="ar_sun_right_down">சூரியன் உங்கள் வலப்புறம் %1$s°, %2$s° கீழே உள்ளது.</string>
+    <!-- %1$s: degrees to the left. -->
+    <string name="ar_sun_left_level">சூரியன் உங்கள் இடப்புறம் %1$s° தொலைவில், பார்வை மட்டத்தில் உள்ளது.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees above the view. -->
+    <string name="ar_sun_left_up">சூரியன் உங்கள் இடப்புறம் %1$s°, %2$s° மேலே உள்ளது.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees below the view. -->
+    <string name="ar_sun_left_down">சூரியன் உங்கள் இடப்புறம் %1$s°, %2$s° கீழே உள்ளது.</string>
 
     <!-- Camera access -->
 

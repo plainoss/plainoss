@@ -25,7 +25,7 @@
     <string name="map_shadow_title">छाया</string>
     <string name="map_no_shadow">कोई छाया नहीं</string>
     <string name="map_shadow_toward">%1$s %2$s की ओर</string>
-    <string name="map_shadow_ratio">ऊंचाई : छाया  1 : %1$s</string>
+    <string name="map_shadow_ratio">"ऊंचाई : छाया  1 : %1$s"</string>
     <string name="map_pole_height">खंभे की ऊंचाई</string>
     <string name="map_pole_height_in_metres">खंभे की ऊंचाई मीटर में</string>
     <string name="map_pole_height_in_feet">खंभे की ऊंचाई फ़ुट में</string>
@@ -58,7 +58,7 @@
     <string name="place_search_hint">कोई जगह या निर्देशांक खोजें</string>
     <string name="place_search_hint_coordinates">निर्देशांक, जैसे 48.14, 11.58</string>
     <string name="place_clear_search">खोज साफ़ करें</string>
-    <string name="place_search_unavailable">इस डिवाइस पर पता खोजने की सुविधा उपलब्ध नहीं है। निर्देशांक डालें या मैप पर चुनें।</string>
+    <string name="place_search_unavailable">इस डिवाइस पर पता खोजने की सुविधा उपलब्ध नहीं है। इसके बजाय निर्देशांक डालें।</string>
     <string name="place_results">नतीजे</string>
     <string name="place_favorites">पसंदीदा</string>
     <string name="place_recent">हाल ही में</string>
@@ -72,11 +72,11 @@
     <string name="place_location_unavailable">जगह का पता नहीं चल सका। बाहर खुले में फिर से कोशिश करें।</string>
     <string name="place_location_idle">आपकी मौजूदा जगह के लिए सूरज का समय</string>
     <string name="place_no_results_coordinates">ये निर्देशांक इस्तेमाल नहीं हो सके। अक्षांश, देशांतर ऐसे डालें: 48.14, 11.58</string>
-    <string name="place_no_results_no_search">इस डिवाइस पर पता खोजने की सुविधा उपलब्ध नहीं है। 48.14, 11.58 जैसे निर्देशांक डालें या मैप पर चुनें।</string>
+    <string name="place_no_results_no_search">इस डिवाइस पर पता खोजने की सुविधा उपलब्ध नहीं है। 48.14, 11.58 जैसे निर्देशांक डालें।</string>
     <string name="place_no_results">“%1$s” के लिए कोई जगह नहीं मिली। वर्तनी जांचें या 48.14, 11.58 जैसे निर्देशांक डालें।</string>
     <string name="place_sun_up_all_day">पूरे दिन सूरज नहीं डूबता</string>
     <string name="place_sun_down_all_day">पूरे दिन सूरज नहीं उगता</string>
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <string name="place_sun_times_spoken">सूर्योदय %1$s  सूर्यास्त %2$s</string>
     <string name="place_show_sun_for">%1$s के लिए सूरज दिखाएं</string>
     <string name="place_add_favorite">%1$s को पसंदीदा में जोड़ें</string>
@@ -86,5 +86,5 @@
     <string name="place_dropped_pin">लगाया गया पिन</string>
     <string name="place_unnamed">बिना नाम की जगह</string>
     <!-- Shown instead of the map on phones without Google Play services. -->
-    <string name="map_unavailable">मैप के लिए Google Play सेवाएँ ज़रूरी हैं, जो इस फ़ोन में नहीं हैं। सूर्य के समय, दिशाएँ और छायाएँ फिर भी काम करती हैं।</string>
+    <string name="map_unavailable">मैप के लिए Google Play सेवाएं ज़रूरी हैं, जो इस फ़ोन में नहीं हैं। सूरज का समय, दिशाएं और छाया फिर भी काम करती हैं।</string>
 </resources>

@@ -46,6 +46,7 @@ import app.plainoss.suntracker.SunUiActions
 import app.plainoss.suntracker.data.MapStyle
 import app.plainoss.suntracker.ui.ar.ArScreen
 import app.plainoss.suntracker.ui.components.AppIcons
+import app.plainoss.suntracker.ui.map.GoogleMaps
 import app.plainoss.suntracker.ui.map.LocationSearchSheet
 import app.plainoss.suntracker.ui.map.MapScreen
 import app.plainoss.suntracker.ui.map.MapStyles
@@ -84,7 +85,12 @@ fun SunApp(
         val window = activity?.window ?: return@SideEffect
         if (view.isInEditMode || tab == Tab.Sky) return@SideEffect
         val darkBehindStatusBar = when (tab) {
-            Tab.Map -> MapStyles.resolve(ui.mapStyle) in setOf(MapStyle.Dark, MapStyle.Satellite)
+            // Without Google Maps the tab shows a plain themed note, whatever style was saved.
+            Tab.Map -> if (GoogleMaps.isAvailable(view.context)) {
+                MapStyles.resolve(ui.mapStyle) in setOf(MapStyle.Dark, MapStyle.Satellite)
+            } else {
+                darkTheme
+            }
             Tab.Ar -> true
             else -> darkTheme
         }

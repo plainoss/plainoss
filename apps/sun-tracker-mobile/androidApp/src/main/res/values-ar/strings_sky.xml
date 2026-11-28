@@ -63,12 +63,12 @@
     <string name="sky_action_show_sunrise">عرض الشروق</string>
     <string name="sky_action_show_solar_noon">عرض الزوال</string>
     <string name="sky_action_show_sunset">عرض الغروب</string>
-    <!-- Screen reader summary of the sky picture above the horizon. %1$d is the altitude in whole degrees,
+    <!-- Screen reader summary of the sky picture above the horizon. %1$s is the altitude in whole degrees,
          %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
-    <string name="sky_description_above">الشمس على ارتفاع %1$d°، %2$s، %3$s</string>
-    <!-- Screen reader summary of the sky picture below the horizon. %1$d is how far below in whole degrees,
+    <string name="sky_description_above">الشمس على ارتفاع %1$s°، %2$s، %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$s is how far below in whole degrees,
          %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
-    <string name="sky_description_below">الشمس %1$d° تحت الأفق، %2$s، %3$s</string>
+    <string name="sky_description_below">الشمس %1$s° تحت الأفق، %2$s، %3$s</string>
     <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
     <string-array name="sky_compass_names">
         <item>الشمال</item>
@@ -106,7 +106,7 @@
     <!-- %1$s is a signed change, e.g. "−2 min 3 s". -->
     <string name="sky_detail_day_length_change">%1$s مقارنةً بالأمس</string>
     <!-- Sun altitude at solar noon. %1$s is an angle, e.g. "19.6°". -->
-    <string name="sky_detail_noon_altitude">الشمس على %1$s</string>
+    <string name="sky_detail_noon_altitude">الشمس عند %1$s</string>
     <!-- Shown when there is no golden or blue hour today. -->
     <string name="sky_detail_none_today">لا يوجد اليوم</string>
     <string name="sky_countdown_sunrise_soon">الشروق بعد أقل من دقيقة</string>
@@ -131,7 +131,7 @@
     <!-- Charts: sun altitude over the day -->
     <string name="chart_altitude_title">ارتفاع الشمس</string>
     <!-- %1$s is the highest altitude (e.g. "19.6°"), %2$s the time it is reached (e.g. "12:07"). -->
-    <string name="chart_altitude_subtitle">الأعلى %1$s الساعة %2$s</string>
+    <string name="chart_altitude_subtitle">أعلى ارتفاع %1$s الساعة %2$s</string>
     <!-- Screen reader summary of the chart. %1$s day length (e.g. "8 h 45 min"), %2$s highest altitude (e.g. "20°"),
          %3$s time of solar noon (e.g. "12:07"), %4$s the selected time (e.g. "14:30"), %5$s the altitude then (e.g. "14°"). -->
     <string name="chart_altitude_description">مخطط ارتفاع الشمس. طول النهار %1$s، وأعلى ارتفاع للشمس %2$s الساعة %3$s. في الساعة %4$s تكون الشمس على ارتفاع %5$s.</string>
@@ -142,7 +142,7 @@
     <!-- Shown under an event that does not happen today, e.g. sunrise during the polar night. -->
     <string name="chart_event_missing">لا يحدث اليوم عند خط العرض هذا</string>
     <!-- Under "Solar noon". %1$s the highest altitude (e.g. "19.6°"), %2$s a compass point (e.g. "S"). -->
-    <string name="chart_event_detail_noon">الأعلى عند %1$s، %2$s</string>
+    <string name="chart_event_detail_noon">أعلى ارتفاع %1$s، %2$s</string>
     <!-- Under sunrise or sunset. %1$s is a compass point, e.g. "SE". -->
     <string name="chart_event_detail_horizon">على الأفق، %1$s</string>
     <!-- Under sunrise or sunset when the event does not happen today. -->
@@ -161,16 +161,16 @@
     <string name="chart_relative_in">بعد %1$s</string>
 
     <!-- Charts: sun graph for the whole year -->
-    <!-- %1$d is a year, e.g. 2026. -->
-    <string name="chart_year_title">ضوء الشمس في %1$d</string>
+    <!-- %1$s is a year, e.g. 2026. -->
+    <string name="chart_year_title">ضوء الشمس في %1$s</string>
     <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
          %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
     <string name="chart_year_subtitle">الأقصر %1$s · %2$s، الأطول %3$s · %4$s</string>
     <string name="chart_year_computing">جارٍ حساب السنة كاملة…</string>
     <string name="chart_year_calculating">جارٍ حساب السنة…</string>
-    <!-- Screen reader summary of the year graph. %1$d year, %2$s date of the shortest day, %3$s its day length,
+    <!-- Screen reader summary of the year graph. %1$s year, %2$s date of the shortest day, %3$s its day length,
          %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
-    <string name="chart_year_description">مخطط الشمس لعام %1$d، الوقت المحلي من اليوم على مدار الأشهر. أقصر يوم %2$s بضوء نهار مدته %3$s، وأطول يوم %4$s بمدة %5$s. التاريخ المحدد %6$s. انقر أو اسحب لاختيار تاريخ.</string>
+    <string name="chart_year_description">مخطط الشمس لعام %1$s، الوقت المحلي من اليوم على مدار الأشهر. أقصر يوم %2$s بضوء نهار مدته %3$s، وأطول يوم %4$s بمدة %5$s. التاريخ المحدد %6$s. انقر أو اسحب لاختيار تاريخ.</string>
     <!-- Legend of the year graph: short names of the light levels, darkest first
          (night, astronomical, nautical and civil twilight, daylight). -->
     <string name="chart_legend_night">الليل</string>

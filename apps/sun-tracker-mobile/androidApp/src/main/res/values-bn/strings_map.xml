@@ -45,7 +45,7 @@
     <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
     <string name="map_shadow_toward">%1$s %2$s দিকে</string>
     <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
-    <string name="map_shadow_ratio">উচ্চতা : ছায়া  1 : %1$s</string>
+    <string name="map_shadow_ratio">"উচ্চতা : ছায়া  1 : %1$s"</string>
     <string name="map_pole_height">খুঁটির উচ্চতা</string>
     <!-- Screen reader label of the pole height text field when the unit is metres. -->
     <string name="map_pole_height_in_metres">মিটারে খুঁটির উচ্চতা</string>
@@ -99,7 +99,7 @@
     <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
     <string name="place_search_hint_coordinates">স্থানাঙ্ক, যেমন 48.14, 11.58</string>
     <string name="place_clear_search">সার্চ মুছুন</string>
-    <string name="place_search_unavailable">এই ডিভাইসে ঠিকানা খোঁজা যায় না। স্থানাঙ্ক লিখুন অথবা ম্যাপে বেছে নিন।</string>
+    <string name="place_search_unavailable">এই ডিভাইসে ঠিকানা খোঁজা যায় না। এর বদলে স্থানাঙ্ক লিখুন।</string>
     <!-- Section header above search results. -->
     <string name="place_results">ফলাফল</string>
     <!-- Section header above favorite places. -->
@@ -111,7 +111,7 @@
     <string name="place_saved_empty">আপনি যেসব জায়গা বেছে নেবেন সেগুলো এখানে দেখা যাবে। কোনোটি উপরে রাখতে তারা চিহ্ন দিন।</string>
     <string name="place_use_my_location">আমার লোকেশন ব্যবহার করুন</string>
     <string name="place_locating">আপনার লোকেশন খোঁজা হচ্ছে…</string>
-    <string name="place_location_permission_missing">আপনি যেখানে আছেন তা ব্যবহার করতে লোকেশন অ্যাক্সেসের অনুমতি দিন।</string>
+    <string name="place_location_permission_missing">আপনার বর্তমান লোকেশন ব্যবহার করতে লোকেশন অ্যাক্সেসের অনুমতি দিন।</string>
     <string name="place_location_disabled">সিস্টেম সেটিংসে লোকেশন বন্ধ আছে।</string>
     <!-- The device could not determine its position. -->
     <string name="place_location_unavailable">লোকেশন পাওয়া যায়নি। খোলা জায়গায় গিয়ে আবার চেষ্টা করুন।</string>
@@ -119,7 +119,7 @@
     <!-- Keep the numbers as they are. -->
     <string name="place_no_results_coordinates">এই স্থানাঙ্ক ব্যবহার করা যায়নি। অক্ষাংশ, দ্রাঘিমাংশ লিখুন, যেমন 48.14, 11.58।</string>
     <!-- Keep the numbers as they are. -->
-    <string name="place_no_results_no_search">এই ডিভাইসে ঠিকানা খোঁজা যায় না। 48.14, 11.58-এর মতো স্থানাঙ্ক লিখুন অথবা ম্যাপে বেছে নিন।</string>
+    <string name="place_no_results_no_search">এই ডিভাইসে ঠিকানা খোঁজা যায় না। 48.14, 11.58-এর মতো স্থানাঙ্ক লিখুন।</string>
     <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
     <string name="place_no_results">“%1$s”-এর জন্য কোনো জায়গা পাওয়া যায়নি। বানান চেক করুন অথবা 48.14, 11.58-এর মতো স্থানাঙ্ক লিখুন।</string>
 
@@ -127,7 +127,7 @@
     <string name="place_sun_up_all_day">সারাদিন সূর্য আকাশে</string>
     <string name="place_sun_down_all_day">সারাদিন সূর্য দিগন্তের নিচে</string>
     <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
     <string name="place_sun_times_spoken">সূর্যোদয় %1$s  সূর্যাস্ত %2$s</string>
     <!-- Screen reader action on a place row. %1$s: place name. -->

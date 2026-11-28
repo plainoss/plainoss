@@ -45,7 +45,7 @@
     <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
     <string name="map_shadow_toward">Hacia %1$s %2$s</string>
     <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
-    <string name="map_shadow_ratio">Altura : sombra  1 : %1$s</string>
+    <string name="map_shadow_ratio">"Altura : sombra  1 : %1$s"</string>
     <string name="map_pole_height">Altura del poste</string>
     <!-- Screen reader label of the pole height text field when the unit is metres. -->
     <string name="map_pole_height_in_metres">Altura del poste en metros</string>
@@ -99,7 +99,7 @@
     <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
     <string name="place_search_hint_coordinates">Coordenadas, p. ej., 48.14, 11.58</string>
     <string name="place_clear_search">Borrar búsqueda</string>
-    <string name="place_search_unavailable">La búsqueda de direcciones no está disponible en este dispositivo. Escribe coordenadas o elige un punto en el mapa.</string>
+    <string name="place_search_unavailable">La búsqueda de direcciones no está disponible en este dispositivo. Escribe coordenadas en su lugar.</string>
     <!-- Section header above search results. -->
     <string name="place_results">Resultados</string>
     <!-- Section header above favorite places. -->
@@ -111,7 +111,7 @@
     <string name="place_saved_empty">Los lugares que elijas aparecerán aquí. Marca uno con una estrella para mantenerlo arriba.</string>
     <string name="place_use_my_location">Usar mi ubicación</string>
     <string name="place_locating">Buscando tu ubicación…</string>
-    <string name="place_location_permission_missing">Permite el acceso a la ubicación para usar el lugar donde estás.</string>
+    <string name="place_location_permission_missing">Permite el acceso a la ubicación para usar tu posición actual.</string>
     <string name="place_location_disabled">La ubicación está desactivada en la configuración del sistema.</string>
     <!-- The device could not determine its position. -->
     <string name="place_location_unavailable">No se pudo determinar tu ubicación. Vuelve a intentarlo al aire libre.</string>
@@ -119,7 +119,7 @@
     <!-- Keep the numbers as they are. -->
     <string name="place_no_results_coordinates">No se pudieron usar estas coordenadas. Prueba con latitud, longitud, como 48.14, 11.58.</string>
     <!-- Keep the numbers as they are. -->
-    <string name="place_no_results_no_search">La búsqueda de direcciones no está disponible en este dispositivo. Escribe coordenadas como 48.14, 11.58 o elige un punto en el mapa.</string>
+    <string name="place_no_results_no_search">La búsqueda de direcciones no está disponible en este dispositivo. Escribe coordenadas como 48.14, 11.58.</string>
     <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
     <string name="place_no_results">No se encontraron lugares para “%1$s”. Revisa la ortografía o escribe coordenadas como 48.14, 11.58.</string>
 
@@ -127,7 +127,7 @@
     <string name="place_sun_up_all_day">Sol visible todo el día</string>
     <string name="place_sun_down_all_day">Sol oculto todo el día</string>
     <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
     <string name="place_sun_times_spoken">salida %1$s  puesta %2$s</string>
     <!-- Screen reader action on a place row. %1$s: place name. -->

@@ -24,12 +24,22 @@ data class FormatLabels(
         "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
         "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW",
     ),
-    val hours: String = "h",
-    val minutes: String = "min",
-    val seconds: String = "s",
+    /** Patterns for a count of hours, minutes and seconds; `%1$d` is replaced by the number. */
+    val hours: String = "%1\$d h",
+    val minutes: String = "%1\$d min",
+    val seconds: String = "%1\$d s",
 ) {
     init {
         require(compass16.size == 16) { "Need 16 compass points" }
+        require(listOf(hours, minutes, seconds).all { NUMBER in it }) { "Unit patterns need $NUMBER" }
+    }
+
+    internal fun hours(n: Long) = hours.replace(NUMBER, n.toString())
+    internal fun minutes(n: Long) = minutes.replace(NUMBER, n.toString())
+    internal fun seconds(n: Long) = seconds.replace(NUMBER, n.toString())
+
+    private companion object {
+        const val NUMBER = "%1\$d"
     }
 
     val north get() = compass16[0]
@@ -51,9 +61,9 @@ object Format {
         val m = totalMinutes % 60
         val l = labels
         return when {
-            h == 0L -> "$m ${l.minutes}"
-            m == 0L -> "$h ${l.hours}"
-            else -> "$h ${l.hours} $m ${l.minutes}"
+            h == 0L -> l.minutes(m)
+            m == 0L -> l.hours(h)
+            else -> "${l.hours(h)} ${l.minutes(m)}"
         }
     }
 
@@ -64,7 +74,7 @@ object Format {
         val m = totalSeconds / 60
         val s = totalSeconds % 60
         val l = labels
-        return if (m == 0L) "$sign$s ${l.seconds}" else "$sign$m ${l.minutes} $s ${l.seconds}"
+        return if (m == 0L) "$sign${l.seconds(s)}" else "$sign${l.minutes(m)} ${l.seconds(s)}"
     }
 
     fun degrees(value: Double, decimals: Int = 1): String = "${fixed(value, decimals)}°"

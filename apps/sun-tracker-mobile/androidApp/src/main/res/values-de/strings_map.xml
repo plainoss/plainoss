@@ -45,7 +45,7 @@
     <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
     <string name="map_shadow_toward">Richtung %1$s %2$s</string>
     <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
-    <string name="map_shadow_ratio">Höhe : Schatten  1 : %1$s</string>
+    <string name="map_shadow_ratio">"Höhe : Schatten  1 : %1$s"</string>
     <string name="map_pole_height">Stabhöhe</string>
     <!-- Screen reader label of the pole height text field when the unit is metres. -->
     <string name="map_pole_height_in_metres">Stabhöhe in Metern</string>
@@ -99,7 +99,7 @@
     <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
     <string name="place_search_hint_coordinates">Koordinaten, z. B. 48.14, 11.58</string>
     <string name="place_clear_search">Suche löschen</string>
-    <string name="place_search_unavailable">Die Adresssuche ist auf diesem Gerät nicht verfügbar. Gib Koordinaten ein oder wähle einen Punkt auf der Karte.</string>
+    <string name="place_search_unavailable">Die Adresssuche ist auf diesem Gerät nicht verfügbar. Gib stattdessen Koordinaten ein.</string>
     <!-- Section header above search results. -->
     <string name="place_results">Ergebnisse</string>
     <!-- Section header above favorite places. -->
@@ -119,7 +119,7 @@
     <!-- Keep the numbers as they are. -->
     <string name="place_no_results_coordinates">Diese Koordinaten sind ungültig. Gib Breite, Länge ein, z. B. 48.14, 11.58.</string>
     <!-- Keep the numbers as they are. -->
-    <string name="place_no_results_no_search">Die Adresssuche ist auf diesem Gerät nicht verfügbar. Gib Koordinaten wie 48.14, 11.58 ein oder wähle einen Punkt auf der Karte.</string>
+    <string name="place_no_results_no_search">Die Adresssuche ist auf diesem Gerät nicht verfügbar. Gib Koordinaten wie 48.14, 11.58 ein.</string>
     <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
     <string name="place_no_results">Keine Orte für „%1$s“ gefunden. Prüfe die Schreibweise oder gib Koordinaten wie 48.14, 11.58 ein.</string>
 
@@ -127,7 +127,7 @@
     <string name="place_sun_up_all_day">Sonne geht nicht unter</string>
     <string name="place_sun_down_all_day">Sonne geht nicht auf</string>
     <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
     <string name="place_sun_times_spoken">Sonnenaufgang %1$s  Sonnenuntergang %2$s</string>
     <!-- Screen reader action on a place row. %1$s: place name. -->
@@ -145,5 +145,5 @@
     <string name="place_dropped_pin">Markierter Ort</string>
     <string name="place_unnamed">Unbenannter Ort</string>
     <!-- Shown instead of the map on phones without Google Play services. -->
-    <string name="map_unavailable">Die Karte braucht Google Play-Dienste, die auf diesem Telefon fehlen. Sonnenzeiten, Richtungen und Schatten funktionieren trotzdem.</string>
+    <string name="map_unavailable">Die Karte braucht Google Play-Dienste, die auf diesem Smartphone fehlen. Sonnenzeiten, Richtungen und Schatten funktionieren trotzdem.</string>
 </resources>

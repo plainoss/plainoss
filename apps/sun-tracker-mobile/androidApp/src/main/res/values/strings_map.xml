@@ -45,17 +45,17 @@
     <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
     <string name="map_shadow_toward">Toward %1$s %2$s</string>
     <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
-    <string name="map_shadow_ratio">Height : shadow  1 : %1$s</string>
+    <string name="map_shadow_ratio">"Height : shadow  1 : %1$s"</string>
     <string name="map_pole_height">Pole height</string>
     <!-- Screen reader label of the pole height text field when the unit is metres. -->
-    <string name="map_pole_height_in_metres">Pole height in metres</string>
+    <string name="map_pole_height_in_metres">Pole height in meters</string>
     <!-- Screen reader label of the pole height text field when the unit is feet. -->
     <string name="map_pole_height_in_feet">Pole height in feet</string>
     <!-- Screen reader name of the length units. -->
-    <string name="map_unit_metres">metres</string>
+    <string name="map_unit_metres">meters</string>
     <string name="map_unit_feet">feet</string>
     <!-- Spoken pole height. %1$s: a decimal number, e.g. "1.8". -->
-    <string name="map_height_metres">%1$s metres</string>
+    <string name="map_height_metres">%1$s meters</string>
     <!-- Spoken pole height. %1$s: a decimal number, e.g. "6". -->
     <string name="map_height_feet">%1$s feet</string>
     <!-- Height preset chip for the height of a person. %1$s: the height with unit, e.g. "1.8 m". -->
@@ -99,7 +99,7 @@
     <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
     <string name="place_search_hint_coordinates">Coordinates, e.g. 48.14, 11.58</string>
     <string name="place_clear_search">Clear search</string>
-    <string name="place_search_unavailable">Address search isn\'t available on this device. Enter coordinates or pick on the map.</string>
+    <string name="place_search_unavailable">Address search isn\'t available on this device. Enter coordinates instead.</string>
     <!-- Section header above search results. -->
     <string name="place_results">Results</string>
     <!-- Section header above favorite places. -->
@@ -114,12 +114,12 @@
     <string name="place_location_permission_missing">Allow location access to use where you are.</string>
     <string name="place_location_disabled">Location is turned off in system settings.</string>
     <!-- The device could not determine its position. -->
-    <string name="place_location_unavailable">Couldn\'t get a fix. Try again outdoors.</string>
+    <string name="place_location_unavailable">Couldn\'t find your location. Try again outdoors.</string>
     <string name="place_location_idle">Sun times for where you are now</string>
     <!-- Keep the numbers as they are. -->
     <string name="place_no_results_coordinates">Couldn\'t use these coordinates. Try latitude, longitude like 48.14, 11.58.</string>
     <!-- Keep the numbers as they are. -->
-    <string name="place_no_results_no_search">Address search isn\'t available on this device. Enter coordinates like 48.14, 11.58 or pick on the map.</string>
+    <string name="place_no_results_no_search">Address search isn\'t available on this device. Enter coordinates like 48.14, 11.58.</string>
     <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
     <string name="place_no_results">No places found for “%1$s”. Check the spelling, or enter coordinates like 48.14, 11.58.</string>
 
@@ -127,7 +127,7 @@
     <string name="place_sun_up_all_day">Sun up all day</string>
     <string name="place_sun_down_all_day">Sun down all day</string>
     <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
     <string name="place_sun_times_spoken">sunrise %1$s  sunset %2$s</string>
     <!-- Screen reader action on a place row. %1$s: place name. -->

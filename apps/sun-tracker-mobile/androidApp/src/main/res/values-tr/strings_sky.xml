@@ -55,7 +55,7 @@
     <!-- Sun altitude above the horizon. %1$s is an angle, e.g. "14.2°". -->
     <string name="sky_altitude_above">%1$s yüksekte</string>
     <!-- Sun altitude below the horizon. %1$s is an angle, e.g. "6.3°". -->
-    <string name="sky_altitude_below">%1$s aşağıda</string>
+    <string name="sky_altitude_below">ufkun %1$s altında</string>
     <!-- Length of the shadow of the pole. %1$s is a length with unit, e.g. "2.40 m". -->
     <string name="sky_shadow">Gölge %1$s</string>
 
@@ -63,12 +63,12 @@
     <string name="sky_action_show_sunrise">Gün doğumunu göster</string>
     <string name="sky_action_show_solar_noon">Güneş öğlesini göster</string>
     <string name="sky_action_show_sunset">Gün batımını göster</string>
-    <!-- Screen reader summary of the sky picture above the horizon. %1$d is the altitude in whole degrees,
+    <!-- Screen reader summary of the sky picture above the horizon. %1$s is the altitude in whole degrees,
          %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
-    <string name="sky_description_above">Güneş %1$d° yükseklikte, %2$s, %3$s</string>
-    <!-- Screen reader summary of the sky picture below the horizon. %1$d is how far below in whole degrees,
+    <string name="sky_description_above">Güneş %1$s° yükseklikte, %2$s, %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$s is how far below in whole degrees,
          %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
-    <string name="sky_description_below">Güneş ufkun %1$d° altında, %2$s, %3$s</string>
+    <string name="sky_description_below">Güneş ufkun %1$s° altında, %2$s, %3$s</string>
     <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
     <string-array name="sky_compass_names">
         <item>kuzey</item>
@@ -109,8 +109,8 @@
     <string name="sky_detail_noon_altitude">Güneş %1$s</string>
     <!-- Shown when there is no golden or blue hour today. -->
     <string name="sky_detail_none_today">Bugün yok</string>
-    <string name="sky_countdown_sunrise_soon">Gün doğumuna 1 dakikadan az</string>
-    <string name="sky_countdown_sunset_soon">Gün batımına 1 dakikadan az</string>
+    <string name="sky_countdown_sunrise_soon">Gün doğumuna bir dakikadan az</string>
+    <string name="sky_countdown_sunset_soon">Gün batımına bir dakikadan az</string>
     <!-- %1$s is a duration, e.g. "1 h 12 min". -->
     <string name="sky_countdown_sunrise_in">Gün doğumuna %1$s</string>
     <!-- %1$s is a duration, e.g. "1 h 12 min". -->
@@ -156,21 +156,21 @@
          %1$s is an angle (e.g. "6°"), %2$s a duration (e.g. "48 min"). -->
     <string name="chart_event_detail_golden_hour">Güneş %1$s · altın saat %2$s</string>
     <!-- Time left until the next event, shown under its time. -->
-    <string name="chart_relative_soon">1 dakikadan kısa sürede</string>
+    <string name="chart_relative_soon">bir dakikadan kısa sürede</string>
     <!-- Time left until the next event. %1$s is a duration, e.g. "1 h 12 min". -->
     <string name="chart_relative_in">%1$s sonra</string>
 
     <!-- Charts: sun graph for the whole year -->
-    <!-- %1$d is a year, e.g. 2026. -->
-    <string name="chart_year_title">%1$d yılında gün ışığı</string>
+    <!-- %1$s is a year, e.g. 2026. -->
+    <string name="chart_year_title">%1$s yılında gün ışığı</string>
     <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
          %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
     <string name="chart_year_subtitle">En kısa %1$s · %2$s, en uzun %3$s · %4$s</string>
     <string name="chart_year_computing">Tüm yıl hesaplanıyor…</string>
     <string name="chart_year_calculating">Yıl hesaplanıyor…</string>
-    <!-- Screen reader summary of the year graph. %1$d year, %2$s date of the shortest day, %3$s its day length,
+    <!-- Screen reader summary of the year graph. %1$s year, %2$s date of the shortest day, %3$s its day length,
          %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
-    <string name="chart_year_description">%1$d yılı güneş grafiği; aylara göre yerel saat. En kısa gün %2$s, %3$s gün ışığı; en uzun gün %4$s, %5$s. Seçili tarih: %6$s. Tarih seçmek için dokunun veya sürükleyin.</string>
+    <string name="chart_year_description">%1$s yılı güneş grafiği; aylara göre yerel saat. En kısa gün %2$s, %3$s gün ışığı; en uzun gün %4$s, %5$s. Seçili tarih: %6$s. Tarih seçmek için dokunun veya sürükleyin.</string>
     <!-- Legend of the year graph: short names of the light levels, darkest first
          (night, astronomical, nautical and civil twilight, daylight). -->
     <string name="chart_legend_night">Gece</string>

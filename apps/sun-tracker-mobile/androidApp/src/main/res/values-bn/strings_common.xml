@@ -2,10 +2,10 @@
 <resources>
     <string name="app_name">Sun Tracker</string>
 
-    <!-- Short unit words in durations such as "8 h 49 min" and "+2 min 3 s". -->
-    <string name="format_hours">ঘঃ</string>
-    <string name="format_minutes">মিঃ</string>
-    <string name="format_seconds">সেঃ</string>
+    <!-- A number of hours, minutes or seconds in durations such as "8 h 49 min" and "+2 min 3 s"; %1$d is the number. -->
+    <string name="format_hours">%1$d ঘঃ</string>
+    <string name="format_minutes">%1$d মিঃ</string>
+    <string name="format_seconds">%1$d সেঃ</string>
     <!-- The 16 compass points clockwise from north, as abbreviations. -->
     <string-array name="format_compass_points">
         <item>উ</item>

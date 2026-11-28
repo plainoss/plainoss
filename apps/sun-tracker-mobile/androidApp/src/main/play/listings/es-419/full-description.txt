@@ -8,13 +8,13 @@ EL CIELO DE UN VISTAZO
 La pantalla de inicio es el propio cielo, coloreado según la altura real del sol. Desliza la barra de tiempo para recorrer la noche, el crepúsculo, la hora azul, la hora dorada y el pleno día, y sigue al sol a lo largo de su arco de hoy. Un toque te devuelve al momento actual.
 
 LA DIRECCIÓN DEL SOL EN EL MAPA
-Busca una dirección, usa tu ubicación o coloca un marcador. Elige un mapa de calles, claro, oscuro o de satélite. El mapa muestra la dirección del amanecer, del atardecer y del sol en este momento, además de la trayectoria del sol alrededor del marcador.
+Busca una dirección, usa tu ubicación o coloca un marcador. Elige un mapa de calles, oscuro o de satélite. El mapa muestra la dirección del amanecer, del atardecer y del sol en este momento, además de la trayectoria del sol alrededor del marcador.
 
 SOMBRAS PARA CUALQUIER ALTURA
 Ingresa la altura de un poste, un árbol o una pared en metros o pies. Consulta la longitud y la dirección de su sombra a la hora elegida, su recorrido hora a hora durante el día y la trayectoria de su extremo.
 
 TODOS LOS HORARIOS DEL SOL
-Alba astronómica, náutica y civil, hora azul, salida del sol, hora dorada, mediodía solar con la altura máxima del sol, y lo mismo por la tarde. Duración del día y cuánto cambia respecto a ayer. Un gráfico de altitud muestra el día completo; un gráfico anual muestra la salida y la puesta del sol y el crepúsculo de cada día, con solsticios y equinoccios. Desliza a lo largo del año para saltar a cualquier fecha. También contempla la noche polar y el sol de medianoche.
+Alba astronómica, náutica y civil, hora azul, salida del sol, hora dorada, mediodía solar con la altura máxima del sol, y lo mismo por la tarde. Duración del día y cuánto cambia respecto a ayer. Un gráfico de altura muestra el día completo; un gráfico anual muestra la salida y la puesta del sol y el crepúsculo de cada día, con solsticios y equinoccios. Desliza a lo largo del año para saltar a cualquier fecha. También contempla la noche polar y el sol de medianoche.
 
 TRAYECTORIA DEL SOL EN AR
 Levanta el celular para ver la trayectoria del sol de hoy sobre la imagen de la cámara, con marcas horarias, los puntos de salida y puesta del sol y una flecha que te guía hasta el sol. Funciona con la brújula del celular; no necesitas hardware de AR especial.

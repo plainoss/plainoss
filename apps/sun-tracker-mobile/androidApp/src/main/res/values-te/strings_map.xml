@@ -15,11 +15,11 @@
     <string name="map_move_pin">పిన్‌ను తరలించండి</string>
     <string name="map_stop_moving_pin">పిన్ తరలించడం ఆపండి</string>
     <!-- Shown when map tiles cannot load; the sun drawings on top still work. -->
-    <string name="map_offline">మ్యాప్ ఆఫ్‌లైన్‌లో ఉంది — సూర్య సమాచారం పని చేస్తుంది</string>
+    <string name="map_offline">మ్యాప్ ఆఫ్‌లైన్ — సూర్య గుర్తులు పని చేస్తూనే ఉన్నాయి</string>
     <string name="map_retry">మళ్లీ ప్రయత్నించండి</string>
     <string name="map_sun_below_horizon">సూర్యుడు క్షితిజం కింద ఉన్నాడు</string>
     <!-- Button that rotates the map so north points up. -->
-    <string name="map_north_up">మ్యాప్‌ను ఉత్తరం వైపు తిప్పండి</string>
+    <string name="map_north_up">ఉత్తరం పైకి వచ్చేలా మ్యాప్‌ను తిప్పండి</string>
     <!-- Button that moves the map back to the location pin. -->
     <string name="map_show_pin">పిన్‌ను చూపండి</string>
     <string name="map_use_my_location">నా లొకేషన్‌ను ఉపయోగించండి</string>
@@ -45,7 +45,7 @@
     <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
     <string name="map_shadow_toward">%1$s %2$s వైపు</string>
     <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
-    <string name="map_shadow_ratio">ఎత్తు : నీడ  1 : %1$s</string>
+    <string name="map_shadow_ratio">"ఎత్తు : నీడ  1 : %1$s"</string>
     <string name="map_pole_height">స్తంభం ఎత్తు</string>
     <!-- Screen reader label of the pole height text field when the unit is metres. -->
     <string name="map_pole_height_in_metres">మీటర్లలో స్తంభం ఎత్తు</string>
@@ -63,7 +63,7 @@
     <string name="map_pole_height_empty">ఎత్తును ఎంటర్ చేయండి</string>
     <string name="map_pole_height_not_a_number">సంఖ్యను ఎంటర్ చేయండి</string>
     <!-- Pole height out of range. %1$s: the allowed range with unit, e.g. "0.1–500 m". -->
-    <string name="map_pole_height_out_of_range">%1$s ఉపయోగించండి</string>
+    <string name="map_pole_height_out_of_range">%1$s మధ్య ఎంటర్ చేయండి</string>
 
     <!-- Map tab: spoken summary of the sun drawing on the map. Bearings are angles like "121°"; times are like "07:36"; lengths are like "3.40 m"; directions are words from map_wind_names. -->
     <!-- %1$s: sunrise bearing; %2$s: sunrise time; %3$s: sunset bearing; %4$s: sunset time; %5$s: shadow length; %6$s: shadow direction. -->
@@ -99,7 +99,7 @@
     <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
     <string name="place_search_hint_coordinates">కోఆర్డినేట్‌లు, ఉదా. 48.14, 11.58</string>
     <string name="place_clear_search">సెర్చ్‌ను క్లియర్ చేయండి</string>
-    <string name="place_search_unavailable">ఈ పరికరంలో అడ్రస్ సెర్చ్ అందుబాటులో లేదు. కోఆర్డినేట్‌లను ఎంటర్ చేయండి లేదా మ్యాప్‌లో ఎంచుకోండి.</string>
+    <string name="place_search_unavailable">ఈ పరికరంలో అడ్రస్ సెర్చ్ అందుబాటులో లేదు. బదులుగా కోఆర్డినేట్‌లను ఎంటర్ చేయండి.</string>
     <!-- Section header above search results. -->
     <string name="place_results">ఫలితాలు</string>
     <!-- Section header above favorite places. -->
@@ -119,15 +119,15 @@
     <!-- Keep the numbers as they are. -->
     <string name="place_no_results_coordinates">ఈ కోఆర్డినేట్‌లను ఉపయోగించలేకపోయాం. అక్షాంశం, రేఖాంశాన్ని 48.14, 11.58 లాగా ఎంటర్ చేయండి.</string>
     <!-- Keep the numbers as they are. -->
-    <string name="place_no_results_no_search">ఈ పరికరంలో అడ్రస్ సెర్చ్ అందుబాటులో లేదు. 48.14, 11.58 లాంటి కోఆర్డినేట్‌లను ఎంటర్ చేయండి లేదా మ్యాప్‌లో ఎంచుకోండి.</string>
+    <string name="place_no_results_no_search">ఈ పరికరంలో అడ్రస్ సెర్చ్ అందుబాటులో లేదు. 48.14, 11.58 లాంటి కోఆర్డినేట్‌లను ఎంటర్ చేయండి.</string>
     <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
     <string name="place_no_results">“%1$s” కోసం స్థలాలు ఏవీ కనుగొనబడలేదు. స్పెల్లింగ్‌ను చెక్ చేయండి లేదా 48.14, 11.58 లాంటి కోఆర్డినేట్‌లను ఎంటర్ చేయండి.</string>
 
     <!-- Place row in search results, favorites and recents -->
-    <string name="place_sun_up_all_day">రోజంతా సూర్యుడు ఉంటాడు</string>
-    <string name="place_sun_down_all_day">రోజంతా సూర్యుడు ఉండడు</string>
+    <string name="place_sun_up_all_day">రోజంతా సూర్యుడు అస్తమించడు</string>
+    <string name="place_sun_down_all_day">రోజంతా సూర్యుడు ఉదయించడు</string>
     <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
     <string name="place_sun_times_spoken">సూర్యోదయం %1$s  సూర్యాస్తమయం %2$s</string>
     <!-- Screen reader action on a place row. %1$s: place name. -->

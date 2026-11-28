@@ -8,13 +8,13 @@ LANGIT SEKILAS PANDANG
 Layar utama adalah langit itu sendiri, diwarnai sesuai ketinggian matahari yang sebenarnya. Geser pita waktu untuk menjelajahi malam, senja, blue hour, golden hour, dan siang hari, lalu lihat matahari bergerak di sepanjang busurnya hari ini. Satu ketukan membawa Anda kembali ke saat ini.
 
 ARAH MATAHARI DI PETA
-Cari alamat, gunakan lokasi Anda, atau letakkan pin. Pilih peta jalan, terang, gelap, atau satelit. Peta menampilkan arah matahari terbit, matahari terbenam, dan matahari saat ini, serta lintasan matahari di sekitar pin.
+Cari alamat, gunakan lokasi Anda, atau letakkan pin. Pilih peta jalan, gelap, atau satelit. Peta menampilkan arah matahari terbit, matahari terbenam, dan matahari saat ini, serta lintasan matahari di sekitar pin.
 
 BAYANGAN UNTUK KETINGGIAN APA PUN
 Masukkan tinggi tiang, pohon, atau dinding dalam meter atau kaki. Lihat panjang dan arah bayangannya pada waktu yang dipilih, pergerakan bayangan per jam sepanjang hari, dan lintasan ujung bayangan.
 
 SEMUA WAKTU MATAHARI
-Fajar astronomis, nautika, dan sipil, blue hour, matahari terbit, golden hour, tengah hari matahari beserta sudut tertinggi matahari, dan semuanya juga untuk sore hari. Panjang hari dan perubahannya dibandingkan kemarin. Grafik ketinggian menampilkan sepanjang hari; grafik tahunan menampilkan matahari terbit, terbenam, dan senja untuk setiap hari, lengkap dengan titik balik matahari dan ekuinoks. Geser di sepanjang tahun untuk melompat ke tanggal mana pun. Malam kutub dan matahari tengah malam juga didukung.
+Fajar astronomis, nautika, dan sipil, blue hour, matahari terbit, golden hour, tengah hari matahari beserta sudut tertinggi matahari, begitu pula untuk sore hari. Panjang siang dan perubahannya dibandingkan kemarin. Grafik ketinggian menampilkan sepanjang hari; grafik tahunan menampilkan matahari terbit, terbenam, dan senja untuk setiap hari, lengkap dengan titik balik matahari dan ekuinoks. Geser di sepanjang tahun untuk melompat ke tanggal mana pun. Malam kutub dan matahari tengah malam juga didukung.
 
 JALUR MATAHARI AR
 Angkat ponsel Anda untuk melihat jalur matahari hari ini di atas tampilan kamera, lengkap dengan tanda jam, titik matahari terbit dan terbenam, serta panah yang menuntun Anda ke matahari. Bekerja dengan kompas ponsel; tidak perlu perangkat keras AR khusus.

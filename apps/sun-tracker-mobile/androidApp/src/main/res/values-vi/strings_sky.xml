@@ -55,7 +55,7 @@
     <!-- Sun altitude above the horizon. %1$s is an angle, e.g. "14.2°". -->
     <string name="sky_altitude_above">Cao %1$s</string>
     <!-- Sun altitude below the horizon. %1$s is an angle, e.g. "6.3°". -->
-    <string name="sky_altitude_below">Dưới %1$s</string>
+    <string name="sky_altitude_below">%1$s dưới chân trời</string>
     <!-- Length of the shadow of the pole. %1$s is a length with unit, e.g. "2.40 m". -->
     <string name="sky_shadow">Bóng %1$s</string>
 
@@ -63,12 +63,12 @@
     <string name="sky_action_show_sunrise">Hiện lúc mặt trời mọc</string>
     <string name="sky_action_show_solar_noon">Hiện lúc chính ngọ</string>
     <string name="sky_action_show_sunset">Hiện lúc mặt trời lặn</string>
-    <!-- Screen reader summary of the sky picture above the horizon. %1$d is the altitude in whole degrees,
+    <!-- Screen reader summary of the sky picture above the horizon. %1$s is the altitude in whole degrees,
          %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
-    <string name="sky_description_above">Mặt trời ở độ cao %1$d°, hướng %2$s, %3$s</string>
-    <!-- Screen reader summary of the sky picture below the horizon. %1$d is how far below in whole degrees,
+    <string name="sky_description_above">Mặt trời ở độ cao %1$s°, hướng %2$s, %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$s is how far below in whole degrees,
          %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
-    <string name="sky_description_below">Mặt trời ở dưới đường chân trời %1$d°, hướng %2$s, %3$s</string>
+    <string name="sky_description_below">Mặt trời thấp hơn đường chân trời %1$s°, hướng %2$s, %3$s</string>
     <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
     <string-array name="sky_compass_names">
         <item>bắc</item>
@@ -161,16 +161,16 @@
     <string name="chart_relative_in">sau %1$s</string>
 
     <!-- Charts: sun graph for the whole year -->
-    <!-- %1$d is a year, e.g. 2026. -->
-    <string name="chart_year_title">Ánh nắng năm %1$d</string>
+    <!-- %1$s is a year, e.g. 2026. -->
+    <string name="chart_year_title">Ánh nắng năm %1$s</string>
     <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
          %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
     <string name="chart_year_subtitle">Ngắn nhất %1$s · %2$s, dài nhất %3$s · %4$s</string>
     <string name="chart_year_computing">Đang tính cho cả năm…</string>
     <string name="chart_year_calculating">Đang tính năm…</string>
-    <!-- Screen reader summary of the year graph. %1$d year, %2$s date of the shortest day, %3$s its day length,
+    <!-- Screen reader summary of the year graph. %1$s year, %2$s date of the shortest day, %3$s its day length,
          %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
-    <string name="chart_year_description">Biểu đồ mặt trời năm %1$d, giờ địa phương theo từng tháng. Ngày ngắn nhất %2$s có %3$s ánh sáng ban ngày, dài nhất %4$s có %5$s. Đã chọn %6$s. Nhấn hoặc kéo để chọn ngày.</string>
+    <string name="chart_year_description">Biểu đồ mặt trời năm %1$s, giờ địa phương theo từng tháng. Ngày ngắn nhất %2$s có %3$s ánh sáng ban ngày, dài nhất %4$s có %5$s. Đã chọn %6$s. Nhấn hoặc kéo để chọn ngày.</string>
     <!-- Legend of the year graph: short names of the light levels, darkest first
          (night, astronomical, nautical and civil twilight, daylight). -->
     <string name="chart_legend_night">Đêm</string>

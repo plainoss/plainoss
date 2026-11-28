@@ -64,7 +64,7 @@ class SkyScreenTest {
     @Test
     fun favouriteStarTogglesThePlace() {
         val actions = show(Fixtures.state(favorites = emptyList()))
-        rule.onNodeWithContentDescription("Add Munich to favourites").performClick()
+        rule.onNodeWithContentDescription("Add Munich to favorites").performClick()
         assertEquals(listOf("toggleFavorite:Munich"), actions.calls)
     }
 

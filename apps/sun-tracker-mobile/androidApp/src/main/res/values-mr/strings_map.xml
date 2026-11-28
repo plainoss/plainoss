@@ -19,7 +19,7 @@
     <string name="map_retry">पुन्हा प्रयत्न करा</string>
     <string name="map_sun_below_horizon">सूर्य क्षितिजाखाली आहे</string>
     <!-- Button that rotates the map so north points up. -->
-    <string name="map_north_up">नकाशा उत्तरेकडे वळवा</string>
+    <string name="map_north_up">नकाशाची उत्तर दिशा वर करा</string>
     <!-- Button that moves the map back to the location pin. -->
     <string name="map_show_pin">पिन दाखवा</string>
     <string name="map_use_my_location">माझे स्थान वापरा</string>
@@ -45,7 +45,7 @@
     <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
     <string name="map_shadow_toward">दिशा %1$s %2$s</string>
     <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
-    <string name="map_shadow_ratio">उंची : सावली  1 : %1$s</string>
+    <string name="map_shadow_ratio">"उंची : सावली  1 : %1$s"</string>
     <string name="map_pole_height">खांबाची उंची</string>
     <!-- Screen reader label of the pole height text field when the unit is metres. -->
     <string name="map_pole_height_in_metres">खांबाची उंची मीटरमध्ये</string>
@@ -99,7 +99,7 @@
     <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
     <string name="place_search_hint_coordinates">निर्देशांक, उदा. 48.14, 11.58</string>
     <string name="place_clear_search">शोध साफ करा</string>
-    <string name="place_search_unavailable">या डिव्हाइसवर पत्ता शोध उपलब्ध नाही. निर्देशांक टाका किंवा नकाशावर निवडा.</string>
+    <string name="place_search_unavailable">या डिव्हाइसवर पत्ता शोध उपलब्ध नाही. त्याऐवजी निर्देशांक टाका.</string>
     <!-- Section header above search results. -->
     <string name="place_results">परिणाम</string>
     <!-- Section header above favorite places. -->
@@ -119,7 +119,7 @@
     <!-- Keep the numbers as they are. -->
     <string name="place_no_results_coordinates">हे निर्देशांक वापरता आले नाहीत. अक्षांश, रेखांश असे टाका, उदा. 48.14, 11.58.</string>
     <!-- Keep the numbers as they are. -->
-    <string name="place_no_results_no_search">या डिव्हाइसवर पत्ता शोध उपलब्ध नाही. 48.14, 11.58 सारखे निर्देशांक टाका किंवा नकाशावर निवडा.</string>
+    <string name="place_no_results_no_search">या डिव्हाइसवर पत्ता शोध उपलब्ध नाही. 48.14, 11.58 सारखे निर्देशांक टाका.</string>
     <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
     <string name="place_no_results">“%1$s” साठी कोणतेही ठिकाण सापडले नाही. शब्दलेखन तपासा किंवा 48.14, 11.58 सारखे निर्देशांक टाका.</string>
 
@@ -127,7 +127,7 @@
     <string name="place_sun_up_all_day">दिवसभर सूर्य वर</string>
     <string name="place_sun_down_all_day">दिवसभर सूर्य खाली</string>
     <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
     <string name="place_sun_times_spoken">सूर्योदय %1$s  सूर्यास्त %2$s</string>
     <!-- Screen reader action on a place row. %1$s: place name. -->
@@ -137,7 +137,7 @@
     <!-- %1$s: place name. -->
     <string name="place_remove_favorite">%1$s आवडत्यांमधून काढा</string>
     <!-- %1$s: place name. -->
-    <string name="place_remove_recent">%1$s अलीकडीलमधून काढा</string>
+    <string name="place_remove_recent">%1$s अलीकडील ठिकाणांमधून काढा</string>
 
     <!-- Names for places without an address from the geocoder -->
     <string name="place_current_location">सध्याचे स्थान</string>

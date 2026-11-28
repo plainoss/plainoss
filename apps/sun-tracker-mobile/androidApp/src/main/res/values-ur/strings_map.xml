@@ -45,7 +45,7 @@
     <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
     <string name="map_shadow_toward">سمت %1$s %2$s</string>
     <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
-    <string name="map_shadow_ratio">اونچائی : سایہ  1 : %1$s</string>
+    <string name="map_shadow_ratio">"اونچائی : سایہ  1 : %1$s"</string>
     <string name="map_pole_height">کھمبے کی اونچائی</string>
     <!-- Screen reader label of the pole height text field when the unit is metres. -->
     <string name="map_pole_height_in_metres">کھمبے کی اونچائی میٹر میں</string>
@@ -59,11 +59,11 @@
     <!-- Spoken pole height. %1$s: a decimal number, e.g. "6". -->
     <string name="map_height_feet">%1$s فٹ</string>
     <!-- Height preset chip for the height of a person. %1$s: the height with unit, e.g. "1.8 m". -->
-    <string name="map_pole_preset_person">انسان %1$s</string>
+    <string name="map_pole_preset_person">شخص %1$s</string>
     <string name="map_pole_height_empty">اونچائی درج کریں</string>
     <string name="map_pole_height_not_a_number">کوئی عدد درج کریں</string>
     <!-- Pole height out of range. %1$s: the allowed range with unit, e.g. "0.1–500 m". -->
-    <string name="map_pole_height_out_of_range">%1$s استعمال کریں</string>
+    <string name="map_pole_height_out_of_range">%1$s کے درمیان درج کریں</string>
 
     <!-- Map tab: spoken summary of the sun drawing on the map. Bearings are angles like "121°"; times are like "07:36"; lengths are like "3.40 m"; directions are words from map_wind_names. -->
     <!-- %1$s: sunrise bearing; %2$s: sunrise time; %3$s: sunset bearing; %4$s: sunset time; %5$s: shadow length; %6$s: shadow direction. -->
@@ -99,7 +99,7 @@
     <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
     <string name="place_search_hint_coordinates">کوآرڈینیٹس، مثلاً 48.14, 11.58</string>
     <string name="place_clear_search">تلاش صاف کریں</string>
-    <string name="place_search_unavailable">اس آلے پر پتے کی تلاش دستیاب نہیں۔ کوآرڈینیٹس درج کریں یا نقشے پر منتخب کریں۔</string>
+    <string name="place_search_unavailable">اس آلے پر پتے کی تلاش دستیاب نہیں۔ اس کے بجائے کوآرڈینیٹس درج کریں۔</string>
     <!-- Section header above search results. -->
     <string name="place_results">نتائج</string>
     <!-- Section header above favorite places. -->
@@ -119,7 +119,7 @@
     <!-- Keep the numbers as they are. -->
     <string name="place_no_results_coordinates">یہ کوآرڈینیٹس استعمال نہیں ہو سکے۔ عرض بلد، طول بلد اس طرح درج کریں: 48.14, 11.58۔</string>
     <!-- Keep the numbers as they are. -->
-    <string name="place_no_results_no_search">اس آلے پر پتے کی تلاش دستیاب نہیں۔ 48.14, 11.58 جیسے کوآرڈینیٹس درج کریں یا نقشے پر منتخب کریں۔</string>
+    <string name="place_no_results_no_search">اس آلے پر پتے کی تلاش دستیاب نہیں۔ 48.14, 11.58 جیسے کوآرڈینیٹس درج کریں۔</string>
     <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
     <string name="place_no_results">“%1$s” کے لیے کوئی جگہ نہیں ملی۔ ہجے چیک کریں یا 48.14, 11.58 جیسے کوآرڈینیٹس درج کریں۔</string>
 
@@ -127,7 +127,7 @@
     <string name="place_sun_up_all_day">سورج سارا دن نکلا رہتا ہے</string>
     <string name="place_sun_down_all_day">سورج سارا دن نہیں نکلتا</string>
     <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
     <string name="place_sun_times_spoken">طلوعِ آفتاب %1$s  غروبِ آفتاب %2$s</string>
     <!-- Screen reader action on a place row. %1$s: place name. -->

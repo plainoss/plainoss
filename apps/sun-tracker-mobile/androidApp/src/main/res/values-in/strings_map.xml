@@ -25,7 +25,7 @@
     <string name="map_shadow_title">Bayangan</string>
     <string name="map_no_shadow">Tidak ada bayangan</string>
     <string name="map_shadow_toward">Ke arah %1$s %2$s</string>
-    <string name="map_shadow_ratio">Tinggi : bayangan  1 : %1$s</string>
+    <string name="map_shadow_ratio">"Tinggi : bayangan  1 : %1$s"</string>
     <string name="map_pole_height">Tinggi tiang</string>
     <string name="map_pole_height_in_metres">Tinggi tiang dalam meter</string>
     <string name="map_pole_height_in_feet">Tinggi tiang dalam kaki</string>
@@ -58,7 +58,7 @@
     <string name="place_search_hint">Cari tempat atau koordinat</string>
     <string name="place_search_hint_coordinates">Koordinat, mis. 48.14, 11.58</string>
     <string name="place_clear_search">Hapus penelusuran</string>
-    <string name="place_search_unavailable">Penelusuran alamat tidak tersedia di perangkat ini. Masukkan koordinat atau pilih di peta.</string>
+    <string name="place_search_unavailable">Penelusuran alamat tidak tersedia di perangkat ini. Sebagai gantinya, masukkan koordinat.</string>
     <string name="place_results">Hasil</string>
     <string name="place_favorites">Favorit</string>
     <string name="place_recent">Terbaru</string>
@@ -72,11 +72,11 @@
     <string name="place_location_unavailable">Lokasi tidak dapat ditentukan. Coba lagi di luar ruangan.</string>
     <string name="place_location_idle">Waktu matahari di lokasi Anda saat ini</string>
     <string name="place_no_results_coordinates">Koordinat ini tidak dapat digunakan. Coba lintang, bujur seperti 48.14, 11.58.</string>
-    <string name="place_no_results_no_search">Penelusuran alamat tidak tersedia di perangkat ini. Masukkan koordinat seperti 48.14, 11.58 atau pilih di peta.</string>
+    <string name="place_no_results_no_search">Penelusuran alamat tidak tersedia di perangkat ini. Masukkan koordinat seperti 48.14, 11.58.</string>
     <string name="place_no_results">Tidak ada tempat untuk “%1$s”. Periksa ejaan, atau masukkan koordinat seperti 48.14, 11.58.</string>
     <string name="place_sun_up_all_day">Matahari tidak terbenam seharian</string>
     <string name="place_sun_down_all_day">Matahari tidak terbit seharian</string>
-    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
     <string name="place_sun_times_spoken">terbit %1$s  terbenam %2$s</string>
     <string name="place_show_sun_for">Tampilkan matahari untuk %1$s</string>
     <string name="place_add_favorite">Tambahkan %1$s ke favorit</string>

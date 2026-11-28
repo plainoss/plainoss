@@ -50,8 +50,8 @@
     <string name="date_now">Сейчас</string>
     <!-- Screen reader label of the Now chip. -->
     <string name="date_back_to_now">Вернуться к текущему времени</string>
-    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$d: the year. -->
-    <string name="date_year_strip">%1$d год. Проведите пальцем, чтобы выбрать день.</string>
+    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$s: the year. -->
+    <string name="date_year_strip">%1$s год. Проведите пальцем, чтобы выбрать день.</string>
 
     <!-- Time ribbon -->
 
@@ -113,27 +113,27 @@
     <!-- %1$s: one of the ar_sun_* sentences. -->
     <string name="ar_sun_below_horizon">%1$s Солнце за горизонтом.</string>
     <string name="ar_sun_ahead_level">Солнце прямо впереди, на уровне взгляда.</string>
-    <!-- %1$d: degrees above the view. -->
-    <string name="ar_sun_ahead_up">Солнце прямо впереди, на %1$d° выше.</string>
-    <!-- %1$d: degrees below the view. -->
-    <string name="ar_sun_ahead_down">Солнце прямо впереди, на %1$d° ниже.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_ahead_up">Солнце прямо впереди, на %1$s° выше.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_ahead_down">Солнце прямо впереди, на %1$s° ниже.</string>
     <string name="ar_sun_behind_level">Солнце позади вас, на уровне взгляда.</string>
-    <!-- %1$d: degrees above the view. -->
-    <string name="ar_sun_behind_up">Солнце позади вас, на %1$d° выше.</string>
-    <!-- %1$d: degrees below the view. -->
-    <string name="ar_sun_behind_down">Солнце позади вас, на %1$d° ниже.</string>
-    <!-- %1$d: degrees to the right. -->
-    <string name="ar_sun_right_level">Солнце на %1$d° правее, на уровне взгляда.</string>
-    <!-- %1$d: degrees to the right, %2$d: degrees above the view. -->
-    <string name="ar_sun_right_up">Солнце на %1$d° правее и на %2$d° выше.</string>
-    <!-- %1$d: degrees to the right, %2$d: degrees below the view. -->
-    <string name="ar_sun_right_down">Солнце на %1$d° правее и на %2$d° ниже.</string>
-    <!-- %1$d: degrees to the left. -->
-    <string name="ar_sun_left_level">Солнце на %1$d° левее, на уровне взгляда.</string>
-    <!-- %1$d: degrees to the left, %2$d: degrees above the view. -->
-    <string name="ar_sun_left_up">Солнце на %1$d° левее и на %2$d° выше.</string>
-    <!-- %1$d: degrees to the left, %2$d: degrees below the view. -->
-    <string name="ar_sun_left_down">Солнце на %1$d° левее и на %2$d° ниже.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_behind_up">Солнце позади вас, на %1$s° выше.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_behind_down">Солнце позади вас, на %1$s° ниже.</string>
+    <!-- %1$s: degrees to the right. -->
+    <string name="ar_sun_right_level">Солнце на %1$s° правее, на уровне взгляда.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees above the view. -->
+    <string name="ar_sun_right_up">Солнце на %1$s° правее и на %2$s° выше.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees below the view. -->
+    <string name="ar_sun_right_down">Солнце на %1$s° правее и на %2$s° ниже.</string>
+    <!-- %1$s: degrees to the left. -->
+    <string name="ar_sun_left_level">Солнце на %1$s° левее, на уровне взгляда.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees above the view. -->
+    <string name="ar_sun_left_up">Солнце на %1$s° левее и на %2$s° выше.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees below the view. -->
+    <string name="ar_sun_left_down">Солнце на %1$s° левее и на %2$s° ниже.</string>
 
     <!-- Camera access -->
 

@@ -63,12 +63,12 @@
     <string name="sky_action_show_sunrise">சூரிய உதயத்தைக் காட்டு</string>
     <string name="sky_action_show_solar_noon">சூரிய நண்பகலைக் காட்டு</string>
     <string name="sky_action_show_sunset">சூரிய அஸ்தமனத்தைக் காட்டு</string>
-    <!-- Screen reader summary of the sky picture above the horizon. %1$d is the altitude in whole degrees,
+    <!-- Screen reader summary of the sky picture above the horizon. %1$s is the altitude in whole degrees,
          %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
-    <string name="sky_description_above">சூரியன் %1$d° உயரத்தில், %2$s, %3$s</string>
-    <!-- Screen reader summary of the sky picture below the horizon. %1$d is how far below in whole degrees,
+    <string name="sky_description_above">சூரியன் %1$s° உயரத்தில், %2$s, %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$s is how far below in whole degrees,
          %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
-    <string name="sky_description_below">சூரியன் அடிவானத்திற்கு %1$d° கீழே, %2$s, %3$s</string>
+    <string name="sky_description_below">சூரியன் அடிவானத்திற்கு %1$s° கீழே, %2$s, %3$s</string>
     <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
     <string-array name="sky_compass_names">
         <item>வடக்கு</item>
@@ -161,16 +161,16 @@
     <string name="chart_relative_in">%1$s இல்</string>
 
     <!-- Charts: sun graph for the whole year -->
-    <!-- %1$d is a year, e.g. 2026. -->
-    <string name="chart_year_title">%1$d இல் சூரிய ஒளி</string>
+    <!-- %1$s is a year, e.g. 2026. -->
+    <string name="chart_year_title">%1$s இல் சூரிய ஒளி</string>
     <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
          %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
     <string name="chart_year_subtitle">குறுகியது %1$s · %2$s, நீளமானது %3$s · %4$s</string>
     <string name="chart_year_computing">முழு ஆண்டையும் கணக்கிடுகிறது…</string>
     <string name="chart_year_calculating">ஆண்டைக் கணக்கிடுகிறது…</string>
-    <!-- Screen reader summary of the year graph. %1$d year, %2$s date of the shortest day, %3$s its day length,
+    <!-- Screen reader summary of the year graph. %1$s year, %2$s date of the shortest day, %3$s its day length,
          %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
-    <string name="chart_year_description">%1$d க்கான சூரிய விளக்கப்படம், மாதங்கள் வாரியாக உள்ளூர் நேரம். குறுகிய நாள் %2$s, %3$s பகல்; நீளமான நாள் %4$s, %5$s. தேர்ந்தெடுத்தது %6$s. தேதியைத் தேர்ந்தெடுக்கத் தட்டவும் அல்லது இழுக்கவும்.</string>
+    <string name="chart_year_description">%1$s க்கான சூரிய விளக்கப்படம், மாதங்கள் வாரியாக உள்ளூர் நேரம். குறுகிய நாள் %2$s, %3$s பகல்; நீளமான நாள் %4$s, %5$s. தேர்ந்தெடுத்தது %6$s. தேதியைத் தேர்ந்தெடுக்கத் தட்டவும் அல்லது இழுக்கவும்.</string>
     <!-- Legend of the year graph: short names of the light levels, darkest first
          (night, astronomical, nautical and civil twilight, daylight). -->
     <string name="chart_legend_night">இரவு</string>

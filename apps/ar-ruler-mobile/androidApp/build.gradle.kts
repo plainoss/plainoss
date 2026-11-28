@@ -45,6 +45,16 @@ android {
         }
     }
 
+    androidResources {
+        // English plus the 20 translated languages; drops libraries' other translations.
+        localeFilters += listOf(
+            "en", "ar", "bn", "de", "es", "fr", "hi", "in", "it", "ja", "ko",
+            "mr", "pt", "ru", "ta", "te", "tr", "ur", "vi", "zh-rCN", "zh-rTW",
+        )
+        // Lists the languages in Android's per-app language settings.
+        generateLocaleConfig = true
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
@@ -67,7 +77,9 @@ android {
             manifestPlaceholders["arCoreMode"] = "optional"
         }
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (hasReleaseSigning) signingConfig = signingConfigs.getByName("upload")
             ndk.debugSymbolLevel = "FULL"
         }

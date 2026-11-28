@@ -48,7 +48,7 @@ No account, ads or analytics. Network use is limited to Google Maps and the plat
 
 ## Translations
 
-English strings live in `androidApp/src/main/res/values/strings_*.xml` with comments for translators; each language has the same files in `values-<locale>/`. After changing strings, update every language and run `python3 tools/check_translations.py`, which checks keys, placeholders, arrays and escaping. Store listings for each language are in `androidApp/src/main/play/listings/`.
+English strings live in `androidApp/src/main/res/values/strings_*.xml` with comments for translators; each language has the same files in `values-<locale>/`. After changing strings, update every language and run `python3 tools/check_android_translations.py apps/sun-tracker-mobile` from the repository root, which checks keys, placeholders, arrays and escaping. Store listings for each language are in `androidApp/src/main/play/listings/`.
 
 ## Release size
 

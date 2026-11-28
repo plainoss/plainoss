@@ -1,0 +1,29 @@
+Einfache Tools. Kostenlos und Open Source. Ohne Werbung, Ballast oder sonstige Ärgernisse.
+
+Das ist der PlainOSS-Ansatz: nützliche Tools ohne unnötiges Drumherum. Kein Konto erforderlich.
+
+AR Ruler hilft dir, alltägliche Maße mit der Kamera deines Android-Geräts zu schätzen. Setze Punkte auf eine erkannte Oberfläche, passe sie an und behalte die Ergebnisse, die du brauchst.
+
+VIER ARTEN ZU MESSEN
+• Abstand: zwischen zwei Punkten messen.
+• Strecke: verbundene Abschnitte zusammenzählen.
+• Fläche: die Ecken einer ebenen Oberfläche abstecken und schließen.
+• Winkel: drei Punkte setzen, der mittlere ist der Scheitelpunkt.
+
+WENIGER KRAM, MEHR KAMERA
+Ergebnis und Speichern-Taste bleiben immer griffbereit. Klappe die Details auf, wenn du den Modus wechseln, ein Ergebnis kopieren oder einzelne Punkte anpassen willst. Mach einen Schritt rückgängig oder lösche die Messung und fang neu an.
+
+DIE WICHTIGEN ZAHLEN BEHALTEN
+Jede gespeicherte Kameramessung enthält ein Foto mit eingeblendeter Messung, damit du siehst, was du gemessen hast. Tippe auf Fotos, um sie zu vergrößern, benenne Einträge um oder lösche Einträge samt Fotos einzeln oder über das Leeren des Verlaufs. Standardmäßig werden 20 Messungen aufbewahrt, in den Einstellungen kannst du auch 50, 100 oder 200 wählen. Kopiere ein Ergebnis, teile den Messtext oder teile ein gespeichertes Foto mit eingeblendeter Messung über die Teilen-Funktion von Android. Wechsle zwischen Metern, Zentimetern, Millimetern, Zoll, Fuß und Yards; Winkel gibt es in Grad oder Bogenmaß. Deine Einheiten werden gespeichert.
+
+KEIN KONTO. KEINE WERBUNG.
+PlainOSS baut keine Werbe- oder Analyse-SDKs ein. Messungen, Verlauf und Einstellungen bleiben auf deinem Gerät, solange du sie nicht selbst kopierst oder teilst. Fotos werden privat auf deinem Gerät gespeichert, wenn du auf Speichern tippst.
+
+VOR DEM MESSEN
+Erforderlich sind ein ARCore-kompatibles Gerät und Google Play Services for AR. Das Tracking funktioniert am besten bei guter Beleuchtung und strukturierten Oberflächen. Die Genauigkeit hängt von Umgebung, Entfernung und Tracking-Qualität ab. Die Ergebnisse sind Schätzwerte und kein Ersatz für Präzisionsmessgeräte oder Messwerkzeuge für sicherheitskritische Zwecke.
+
+Google Play Services for AR wird von Google bereitgestellt und unterliegt eigenen Datenschutzpraktiken. Details findest du in der verlinkten Datenschutzerklärung.
+
+OPEN SOURCE
+Sieh dir den Quellcode an, melde Probleme oder mach auf GitHub mit:
+https://github.com/plainoss/plainoss

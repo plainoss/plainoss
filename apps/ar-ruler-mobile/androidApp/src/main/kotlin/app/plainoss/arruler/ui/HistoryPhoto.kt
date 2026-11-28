@@ -1,5 +1,7 @@
 package app.plainoss.arruler.ui
 
+import androidx.compose.ui.res.stringResource
+import app.plainoss.arruler.R
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.Image
@@ -29,13 +31,13 @@ internal fun HistoryPhoto(store: MeasurementStore, record: MeasurementRecord, en
     // Compose owns the loaded bitmap until it leaves the composition; let GC release it after drawing.
     val photo = bitmap
     if (photo != null) {
-        Image(photo.asImageBitmap(), "${record.label}: ${record.formatted}",
+        Image(photo.asImageBitmap(), stringResource(R.string.history_photo_description, record.label, record.formatted),
             Modifier.fillMaxWidth().then(if (enlarged) Modifier.heightIn(max = 600.dp) else Modifier.heightIn(max = 220.dp)),
             contentScale = ContentScale.Fit)
     } else if (loading) {
         CircularProgressIndicator(Modifier.padding(12.dp).size(24.dp))
     } else {
-        Text(if (record.hasPhoto) "Photo unavailable" else "No photo saved", color = Muted,
+        Text(stringResource(if (record.hasPhoto) R.string.history_photo_unavailable else R.string.history_no_photo), color = Muted,
             modifier = Modifier.padding(vertical = 12.dp))
     }
 }
@@ -48,11 +50,11 @@ internal fun HistoryPhotoDialog(store: MeasurementStore, record: MeasurementReco
             contentColor = MaterialTheme.colorScheme.onSurface) {
             Column(Modifier.padding(16.dp).verticalScroll(rememberScrollState())) {
                 Text(record.label, style = MaterialTheme.typography.titleLarge)
-                Text("${record.mode.label} · ${record.formatted}", color = Lime)
+                Text(stringResource(R.string.history_photo_subtitle, stringResource(record.mode.labelRes), record.formatted), color = Lime)
                 HistoryPhoto(store, record, enlarged = true)
                 Row {
-                    TextButton(onClick = onShare) { Text("Share photo") }
-                    TextButton(onClick = onDismiss) { Text("Close photo") }
+                    TextButton(onClick = onShare) { Text(stringResource(R.string.share_photo)) }
+                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.history_close_photo)) }
                 }
             }
         }

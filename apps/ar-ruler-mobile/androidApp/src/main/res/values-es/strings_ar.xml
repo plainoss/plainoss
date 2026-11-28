@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ar_status_starting">Iniciando la cámara…</string>
+    <string name="ar_status_updating">Actualizando la medición…</string>
+    <string name="ar_status_permission_needed">Se necesita permiso de cámara para medir con RA.</string>
+    <string name="ar_status_checking_support">Comprobando la compatibilidad con RA…</string>
+    <string name="ar_status_install_services">Instala los Servicios de Google Play para RA para empezar a medir.</string>
+    <string name="ar_status_find_surface">Mueve el teléfono despacio para encontrar una superficie.</string>
+    <string name="ar_status_anchor_lost">Se perdió el seguimiento de un punto colocado. Vuelve hacia él o deshazlo.</string>
+    <string name="ar_status_aim_textured">Apunta a una superficie con textura y muévete despacio.</string>
+    <string name="ar_status_point_selected">Punto %1$s seleccionado · apunta y toca Mover</string>
+    <string name="ar_status_surface_found">Superficie detectada · toca + para colocar un punto</string>
+    <string name="ar_error_unsupported">Este dispositivo no es compatible con ARCore. Aún puedes explorar las mediciones de ejemplo.</string>
+    <string name="ar_error_check_failed">No se pudo comprobar la compatibilidad con RA. Revisa tu conexión y vuelve a intentarlo.</string>
+    <string name="ar_error_install_declined">Se necesitan los Servicios de Google Play para RA. Toca Reintentar para instalarlo.</string>
+    <string name="ar_error_install_update">Instala o actualiza los Servicios de Google Play para RA y vuelve a intentarlo.</string>
+    <string name="ar_error_app_too_old">Esta app necesita una actualización para funcionar con los Servicios de Google Play para RA.</string>
+    <string name="ar_error_camera_unavailable">La cámara no está disponible. Cierra otras apps de cámara y toca Reintentar.</string>
+    <string name="ar_error_camera_disabled">El acceso a la cámara está desactivado. Permítelo en la configuración de Android y vuelve a intentarlo.</string>
+    <string name="ar_error_start_failed">No se pudo iniciar la RA. Toca Reintentar para volver a intentarlo.</string>
+    <string name="ar_error_display_failed">No se pudo inicializar la imagen de la cámara. Toca Reintentar para volver a intentarlo.</string>
+    <string name="ar_error_tracking_unrecoverable">No se pudo recuperar el seguimiento. Toca Reintentar para empezar una nueva medición.</string>
+    <string name="ar_error_tracking_interrupted">Se interrumpió el seguimiento de RA. Toca Reintentar para empezar una nueva medición.</string>
+    <string name="ar_place_wait_tracking">Espera a que se recupere el seguimiento antes de colocar un punto.</string>
+    <string name="ar_place_no_surface">Todavía no hay ninguna superficie aquí. Muévete despacio e inténtalo de nuevo.</string>
+    <string name="ar_place_surface_lost">La superficie quedó fuera del seguimiento. Mantén el teléfono quieto e inténtalo de nuevo.</string>
+    <string name="ar_place_limit_reached">La RA alcanzó su límite de puntos. Guarda esta medición y luego bórrala.</string>
+    <string name="ar_place_surface_changed">La superficie cambió. Mantén el teléfono quieto e inténtalo de nuevo.</string>
+    <string name="ar_place_max_points">Esta medición tiene %1$s puntos. Guárdala y empieza una nueva.</string>
+    <string name="ar_tracking_light">Se necesita más luz. Comprueba que el acceso a la cámara esté activado.</string>
+    <string name="ar_tracking_motion">Mueve el teléfono más despacio.</string>
+    <string name="ar_tracking_features">Apunta a una superficie con más textura o detalle.</string>
+    <string name="ar_tracking_camera_busy">Otra app está usando la cámara. Vuelve aquí para continuar.</string>
+    <string name="ar_tracking_bad_state">Se perdió el seguimiento. Toca Reintentar para reiniciar la RA.</string>
+    <string name="ar_camera_description">Cámara de RA en vivo</string>
+</resources>

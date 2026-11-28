@@ -22,7 +22,7 @@ class MainActivity : ComponentActivity() {
     private var cameraGranted by mutableStateOf(false)
     private var practice by mutableStateOf(false)
     private var activityResumed = false
-    private var cameraError by mutableStateOf<String?>(null)
+    private var cameraError by mutableStateOf<UiText?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

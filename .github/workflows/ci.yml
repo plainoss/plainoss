@@ -47,6 +47,11 @@ jobs:
       - name: Test Android release verification and retry logic
         run: python3 -m unittest discover -s tools/release -p 'test_*.py'
 
+      - name: Check Android translations and store listings
+        run: |
+          python3 tools/check_android_translations.py apps/ar-ruler-mobile
+          python3 tools/check_android_translations.py apps/sun-tracker-mobile
+
       - name: Build Packages & Apps
         run: pnpm run build
 

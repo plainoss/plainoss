@@ -6,15 +6,23 @@ mismatches (%1$s, %d, ...), string-array size mismatches, unescaped apostrophes 
 
 It also checks every Play store listing and release note against Google Play's length limits.
 
-Usage: python3 tools/check_translations.py [locale ...]   (exit code 1 on any problem)
+Usage: python3 tools/check_android_translations.py <app dir> [locale ...]
+       e.g. python3 tools/check_android_translations.py apps/ar-ruler-mobile de fr
+Exit code 1 on any problem.
 """
 import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-RES = Path(__file__).resolve().parent.parent / "androidApp/src/main/res"
-PLAY = RES.parent / "play"
+if len(sys.argv) < 2:
+    sys.exit(__doc__)
+APP = Path(sys.argv[1]).resolve()
+LOCALES = sys.argv[2:]
+RES = APP / "androidApp/src/main/res"
+PLAY = APP / "androidApp/src/main/play"
+if not (RES / "values").is_dir():
+    sys.exit(f"{RES / 'values'} not found: is {APP} an app directory?")
 PLAY_LIMITS = {"title.txt": 30, "short-description.txt": 80, "full-description.txt": 4000, "default.txt": 500}
 PLACEHOLDER = re.compile(r"%(\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[sdfxXc%]")
 
@@ -99,7 +107,7 @@ def check_play() -> list:
 
 
 def main() -> int:
-    locales = sys.argv[1:] or sorted(p.name[len("values-"):] for p in RES.glob("values-*") if p.name != "values-night")
+    locales = LOCALES or sorted(p.name[len("values-"):] for p in RES.glob("values-*") if p.name != "values-night")
     total = 0
     for locale in locales:
         problems = check(locale)
@@ -107,7 +115,7 @@ def main() -> int:
         print(f"{locale}: {'ok' if not problems else f'{len(problems)} problem(s)'}")
         for p in problems:
             print("  " + p)
-    if not sys.argv[1:]:
+    if not LOCALES:
         problems = check_play()
         total += len(problems)
         print(f"play listings: {'ok' if not problems else f'{len(problems)} problem(s)'}")

@@ -1,0 +1,30 @@
+Công cụ đơn giản. Miễn phí và mã nguồn mở. Không quảng cáo, không rườm rà, không phiền toái.
+
+Đó là cách làm của PlainOSS: công cụ hữu ích, không phức tạp thừa thãi. Không cần tài khoản.
+
+Sun Tracker cho biết mặt trời đang ở đâu ngay lúc này và sẽ ở đâu vào bất kỳ giờ nào, ngày nào, tại bất kỳ nơi nào. Lên kế hoạch chụp ảnh vào giờ vàng, chọn chỗ đặt luống rau hay tấm pin mặt trời, xem khi nào ban công có nắng, hoặc đơn giản là ngắm ánh sáng đổi thay.
+
+BẦU TRỜI TRONG TẦM MẮT
+Màn hình chính chính là bầu trời, được tô màu theo độ cao thực của mặt trời. Kéo dải thời gian để đi qua đêm, chạng vạng, giờ xanh, giờ vàng và ban ngày, và xem mặt trời di chuyển theo cung đường hôm nay. Chạm một lần để quay về hiện tại.
+
+HƯỚNG MẶT TRỜI TRÊN BẢN ĐỒ
+Tìm địa chỉ, dùng vị trí của bạn hoặc thả ghim. Chọn bản đồ đường phố, tối hoặc vệ tinh. Bản đồ hiển thị hướng mặt trời mọc, mặt trời lặn và mặt trời lúc này, cùng với đường đi của mặt trời quanh ghim.
+
+BÓNG ĐỔ CHO MỌI ĐỘ CAO
+Nhập chiều cao của cột, cây hoặc bức tường theo mét hoặc feet. Xem chiều dài và hướng của bóng vào thời điểm đã chọn, sự dịch chuyển của bóng theo từng giờ trong ngày và đường đi của đầu bóng.
+
+MỌI MỐC GIỜ CỦA MẶT TRỜI
+Bình minh thiên văn, hàng hải và dân sự, giờ xanh, mặt trời mọc, giờ vàng, chính ngọ cùng góc cao nhất của mặt trời, và các mốc tương ứng vào buổi tối. Độ dài ngày và mức thay đổi so với hôm qua. Biểu đồ độ cao thể hiện cả ngày; biểu đồ năm thể hiện giờ mọc, giờ lặn và chạng vạng của từng ngày, kèm các ngày chí và ngày phân. Kéo dọc theo năm để chuyển nhanh đến bất kỳ ngày nào. Hỗ trợ cả đêm vùng cực và mặt trời nửa đêm.
+
+QUỸ ĐẠO MẶT TRỜI AR
+Giơ điện thoại lên để xem đường đi của mặt trời hôm nay trên hình ảnh camera, với các vạch giờ, điểm mọc và lặn cùng mũi tên dẫn bạn đến mặt trời. Hoạt động bằng la bàn của điện thoại; không cần phần cứng AR đặc biệt.
+
+RIÊNG TƯ NGAY TỪ THIẾT KẾ
+Không tài khoản, không quảng cáo, không theo dõi trong ứng dụng. Mọi phép tính về mặt trời diễn ra trên thiết bị của bạn. Địa điểm và cài đặt của bạn được lưu trên thiết bị. Quyền truy cập vị trí và camera là tùy chọn, và hình ảnh camera không bao giờ rời khỏi điện thoại của bạn. Bản đồ do Google Maps cung cấp, còn tính năng tìm địa chỉ dùng bộ mã hóa địa lý có sẵn trên điện thoại.
+
+ĐỘ CHÍNH XÁC
+Vị trí được tính bằng thuật toán mặt trời của NOAA, sai số nhỏ hơn nhiều so với một phần mười độ. Chế độ xem AR phụ thuộc vào la bàn của điện thoại, vốn có thể bị nhiễu bởi kim loại và thiết bị điện tử ở gần. Không dùng cho dẫn đường hoặc các mục đích quan trọng về an toàn.
+
+MÃ NGUỒN MỞ
+Xem mã nguồn, báo lỗi hoặc đóng góp trên GitHub:
+https://github.com/plainoss/plainoss

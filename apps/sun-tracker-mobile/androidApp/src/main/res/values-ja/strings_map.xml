@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_style_streets">標準</string>
+    <string name="map_style_dark">ダーク</string>
+    <string name="map_style_satellite">航空写真</string>
+    <string name="map_style_title">地図のスタイル</string>
+    <string name="map_style_button_description">地図のスタイル: %1$s。地図のスタイルを変更します。</string>
+    <string name="map_description">地図。ピンをドラッグするか、地点を長押しすると移動できます。</string>
+    <string name="map_move_pin">ピンを移動</string>
+    <string name="map_stop_moving_pin">ピンの移動を終了</string>
+    <string name="map_offline">地図はオフラインです — 太陽の表示は使えます</string>
+    <string name="map_retry">再試行</string>
+    <string name="map_sun_below_horizon">太陽は地平線の下です</string>
+    <string name="map_north_up">北を上にする</string>
+    <string name="map_show_pin">ピンを表示</string>
+    <string name="map_use_my_location">現在地を使用</string>
+    <string name="map_pin_pan_hint">地図を動かしてピンの位置を決めます</string>
+    <string name="map_pin_confirm_question">ここにピンを移動しますか？</string>
+    <string name="map_pin_cancel">キャンセル</string>
+    <string name="map_pin_set_here">ここに設定</string>
+    <string name="map_sun_position">高度 %1$s · 方位角 %2$s %3$s</string>
+    <string name="map_shadow_short">影 %1$s · %2$s方向</string>
+    <string name="map_show_shadow_details">影の詳細を表示</string>
+    <string name="map_hide_shadow_details">影の詳細を非表示</string>
+    <string name="map_shadow_title">影</string>
+    <string name="map_no_shadow">影なし</string>
+    <string name="map_shadow_toward">%1$s %2$s方向</string>
+    <string name="map_shadow_ratio">"高さ : 影  1 : %1$s"</string>
+    <string name="map_pole_height">棒の高さ</string>
+    <string name="map_pole_height_in_metres">棒の高さ（メートル）</string>
+    <string name="map_pole_height_in_feet">棒の高さ（フィート）</string>
+    <string name="map_unit_metres">メートル</string>
+    <string name="map_unit_feet">フィート</string>
+    <string name="map_height_metres">%1$s メートル</string>
+    <string name="map_height_feet">%1$s フィート</string>
+    <string name="map_pole_preset_person">身長 %1$s</string>
+    <string name="map_pole_height_empty">高さを入力してください</string>
+    <string name="map_pole_height_not_a_number">数値を入力してください</string>
+    <string name="map_pole_height_out_of_range">%1$s の範囲で入力してください</string>
+    <string name="map_overlay_summary">日の出は%2$s、方位%1$s。日の入りは%4$s、方位%3$s。影は%6$s向き、長さ%5$s。</string>
+    <string name="map_overlay_summary_night">日の出は%2$s、方位%1$s。日の入りは%4$s、方位%3$s。太陽は地平線の下です。</string>
+    <string name="map_overlay_summary_sunrise_only">日の出は%2$s、方位%1$s。影は%4$s向き、長さ%3$s。</string>
+    <string name="map_overlay_summary_sunrise_only_night">日の出は%2$s、方位%1$s。太陽は地平線の下です。</string>
+    <string name="map_overlay_summary_sunset_only">日の入りは%2$s、方位%1$s。影は%4$s向き、長さ%3$s。</string>
+    <string name="map_overlay_summary_sunset_only_night">日の入りは%2$s、方位%1$s。太陽は地平線の下です。</string>
+    <string name="map_overlay_summary_no_events">影は%2$s向き、長さ%1$s。</string>
+    <string name="map_overlay_summary_no_events_night">太陽は地平線の下です。</string>
+    <string-array name="map_wind_names">
+        <item>北</item>
+        <item>北東</item>
+        <item>東</item>
+        <item>南東</item>
+        <item>南</item>
+        <item>南西</item>
+        <item>西</item>
+        <item>北西</item>
+    </string-array>
+    <string name="place_search_hint">場所または座標を検索</string>
+    <string name="place_search_hint_coordinates">座標（例: 48.14, 11.58）</string>
+    <string name="place_clear_search">検索をクリア</string>
+    <string name="place_search_unavailable">この端末では住所検索を利用できません。代わりに座標を入力してください。</string>
+    <string name="place_results">検索結果</string>
+    <string name="place_favorites">お気に入り</string>
+    <string name="place_recent">履歴</string>
+    <string name="place_search_failed">検索できませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="place_try_again">再試行</string>
+    <string name="place_saved_empty">選んだ場所がここに表示されます。星を付けると上部に固定されます。</string>
+    <string name="place_use_my_location">現在地を使用</string>
+    <string name="place_locating">現在地を取得しています…</string>
+    <string name="place_location_permission_missing">現在地を使うには、位置情報へのアクセスを許可してください。</string>
+    <string name="place_location_disabled">システム設定で位置情報がオフになっています。</string>
+    <string name="place_location_unavailable">現在地を取得できませんでした。屋外でもう一度お試しください。</string>
+    <string name="place_location_idle">現在地の太陽の時刻</string>
+    <string name="place_no_results_coordinates">この座標は使用できません。48.14, 11.58 のように「緯度, 経度」で入力してください。</string>
+    <string name="place_no_results_no_search">この端末では住所検索を利用できません。48.14, 11.58 のように座標を入力してください。</string>
+    <string name="place_no_results">「%1$s」に一致する場所は見つかりませんでした。表記を確認するか、48.14, 11.58 のように座標を入力してください。</string>
+    <string name="place_sun_up_all_day">終日、日が沈みません</string>
+    <string name="place_sun_down_all_day">終日、日が昇りません</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
+    <string name="place_sun_times_spoken">日の出 %1$s  日の入り %2$s</string>
+    <string name="place_show_sun_for">%1$sの太陽を表示</string>
+    <string name="place_add_favorite">%1$sをお気に入りに追加</string>
+    <string name="place_remove_favorite">%1$sをお気に入りから削除</string>
+    <string name="place_remove_recent">%1$sを履歴から削除</string>
+    <string name="place_current_location">現在地</string>
+    <string name="place_dropped_pin">ドロップされたピン</string>
+    <string name="place_unnamed">名前のない場所</string>
+    <!-- Shown instead of the map on phones without Google Play services. -->
+    <string name="map_unavailable">地図には Google Play 開発者サービスが必要ですが、このスマートフォンにはありません。太陽の時刻、方角、影は引き続き使えます。</string>
+</resources>

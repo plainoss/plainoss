@@ -119,11 +119,4 @@ class SkyGeometryTest {
         val segments = listOf(ArcSegment(listOf(ArcPoint(0, 0f, 600f), ArcPoint(1_000, 100f, 600f)), false))
         assertNull(nearestArcTime(segments, 50f, 600f, maxDistance = 40f, visibleBottom = 500f))
     }
-
-    @Test
-    fun describesTheSunForScreenReaders() {
-        assertEquals("south-southwest", compassName(202.5))
-        assertEquals("Sun at 14° altitude, south-southwest, golden hour", skyDescription(14.2, 202.5, "Golden hour"))
-        assertEquals("Sun 13° below the horizon, north, nautical twilight", skyDescription(-12.6, 359.0, "Nautical twilight"))
-    }
 }

@@ -1,6 +1,7 @@
 package app.plainoss.suntracker.ui.sky
 
 import app.plainoss.suntracker.core.PhaseSpan
+import app.plainoss.suntracker.core.PolarCondition
 import app.plainoss.suntracker.core.SunPhase
 import app.plainoss.suntracker.geo.GeoPoint
 import app.plainoss.suntracker.state.Place
@@ -26,21 +27,6 @@ class SkyDaysTest {
         LocalDateTime(y, mo, d, h, mi).toInstant(TimeZone.of(zone)).toEpochMilliseconds()
 
     @Test
-    fun countdownWithinTheDayUsesHoursAndMinutes() {
-        val from = at(berlin, 2026, 11, 28, 15, 10)
-        assertEquals("Sunset in 1 h 12 min", countdownText(HorizonEvent(from + 72 * 60_000L, false), from, berlin))
-        assertEquals("Sunrise in 5 min", countdownText(HorizonEvent(from + 5 * 60_000L, true), from, berlin))
-        assertEquals("Sunset in under a minute", countdownText(HorizonEvent(from + 30_000L, false), from, berlin))
-    }
-
-    @Test
-    fun countdownBeyondADayNamesTheDate() {
-        val from = at(berlin, 2026, 12, 15, 12, 0)
-        val event = HorizonEvent(at(berlin, 2027, 1, 15, 10, 30), true)
-        assertEquals("Sunrise on Fri, 15 Jan", countdownText(event, from, berlin))
-    }
-
-    @Test
     fun nextEventIsTheFirstStrictlyAfterTheSelectedTime() {
         val events = listOf(HorizonEvent(100, true), HorizonEvent(200, false), HorizonEvent(300, true))
         assertEquals(events[1], nextHorizonEvent(events, 100))
@@ -53,16 +39,14 @@ class SkyDaysTest {
         val day = SkyDay.compute(munich, LocalDate(2026, 11, 28))
         assertEquals(listOf(true, false, true, false), day.horizonEvents.map { it.isSunrise })
         assertTrue(day.dayLengthChangeMillis < 0)
-        assertNull(polarMessage(day.today))
-        assertTrue(dayLengthText(day.today).startsWith("8 h"), dayLengthText(day.today))
+        assertEquals(PolarCondition.None, day.today.polar)
         assertNotNull(phaseWindows(day.spans, SunPhase.GoldenHour, munich.zoneId))
     }
 
     @Test
     fun polarNightSaysSoAndFindsTheReturnOfTheSun() {
         val day = SkyDay.compute(tromso, LocalDate(2026, 12, 15))
-        assertEquals("Sun doesn't rise today", polarMessage(day.today))
-        assertEquals("None, polar night", dayLengthText(day.today))
+        assertEquals(PolarCondition.PolarNight, day.today.polar)
         assertTrue(day.horizonEvents.isEmpty())
         val back = assertNotNull(firstHorizonEventFrom(LocalDate(2026, 12, 17), tromso))
         assertTrue(back.isSunrise)
@@ -74,8 +58,7 @@ class SkyDaysTest {
     @Test
     fun midnightSunSaysTheSunDoesNotSet() {
         val day = SkyDay.compute(tromso, LocalDate(2026, 6, 21))
-        assertEquals("Sun doesn't set today", polarMessage(day.today))
-        assertEquals("24 h, midnight sun", dayLengthText(day.today))
+        assertEquals(PolarCondition.MidnightSun, day.today.polar)
     }
 
     @Test

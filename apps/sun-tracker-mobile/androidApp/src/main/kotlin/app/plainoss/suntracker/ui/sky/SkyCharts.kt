@@ -12,9 +12,11 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.SunUiActions
 import app.plainoss.suntracker.state.SunState
 import app.plainoss.suntracker.ui.charts.AltitudeCard
@@ -46,7 +48,7 @@ internal fun SkyCharts(state: SunState, actions: SunUiActions, modifier: Modifie
             AltitudeCard(model, state, actions::scrubTo, Modifier.fillMaxWidth())
             YearCard(yearGraph, state, actions::selectDate, Modifier.fillMaxWidth())
             // The long list goes last so both charts stay near the top of the sheet.
-            SectionTitle("Sun events")
+            SectionTitle(stringResource(R.string.sky_sun_events_title))
             EventColumn(model, state, actions::scrubTo, Modifier.fillMaxWidth())
             AboutFooter(Modifier.fillMaxWidth().padding(top = 12.dp))
         }

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Map tab: base map styles -->
+    <string name="map_style_streets">रस्ते</string>
+    <string name="map_style_dark">गडद</string>
+    <string name="map_style_satellite">उपग्रह</string>
+    <!-- Title of the menu that switches the base map. -->
+    <string name="map_style_title">नकाशा शैली</string>
+    <!-- Screen reader label of the map style button. %1$s: the current style, e.g. "Streets". -->
+    <string name="map_style_button_description">नकाशा शैली: %1$s. नकाशा शैली बदला.</string>
+
+    <!-- Map tab: map and its buttons -->
+    <!-- Screen reader description of the map area. -->
+    <string name="map_description">नकाशा. पिन हलवण्यासाठी ती ड्रॅग करा किंवा एखाद्या ठिकाणी दाबून ठेवा.</string>
+    <string name="map_move_pin">पिन हलवा</string>
+    <string name="map_stop_moving_pin">पिन हलवणे थांबवा</string>
+    <!-- Shown when map tiles cannot load; the sun drawings on top still work. -->
+    <string name="map_offline">नकाशा ऑफलाइन — सूर्याची माहिती तरीही दिसते</string>
+    <string name="map_retry">पुन्हा प्रयत्न करा</string>
+    <string name="map_sun_below_horizon">सूर्य क्षितिजाखाली आहे</string>
+    <!-- Button that rotates the map so north points up. -->
+    <string name="map_north_up">नकाशाची उत्तर दिशा वर करा</string>
+    <!-- Button that moves the map back to the location pin. -->
+    <string name="map_show_pin">पिन दाखवा</string>
+    <string name="map_use_my_location">माझे स्थान वापरा</string>
+
+    <!-- Map tab: bar shown while choosing a new pin position -->
+    <string name="map_pin_pan_hint">पिन ठेवण्यासाठी नकाशा सरकवा</string>
+    <string name="map_pin_confirm_question">पिन इथे हलवायची?</string>
+    <string name="map_pin_cancel">रद्द करा</string>
+    <string name="map_pin_set_here">स्थान इथे सेट करा</string>
+
+    <!-- Map tab: bottom card -->
+    <!-- Sun position line. %1$s: altitude angle, e.g. "23.4°"; %2$s: azimuth angle, e.g. "181.2°"; %3$s: compass point abbreviation, e.g. "S". -->
+    <string name="map_sun_position">उंची %1$s · दिगंश %2$s %3$s</string>
+    <!-- Short shadow line. %1$s: length with unit, e.g. "3.40 m"; %2$s: compass point abbreviation, e.g. "N". -->
+    <string name="map_shadow_short">सावली %1$s, %2$s दिशेला</string>
+    <string name="map_show_shadow_details">सावलीचे तपशील दाखवा</string>
+    <string name="map_hide_shadow_details">सावलीचे तपशील लपवा</string>
+
+    <!-- Map tab: shadow panel. "Pole" is an upright stick or post whose shadow the app shows. -->
+    <string name="map_shadow_title">सावली</string>
+    <!-- Shown instead of a shadow length when the sun is down. -->
+    <string name="map_no_shadow">सावली नाही</string>
+    <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
+    <string name="map_shadow_toward">दिशा %1$s %2$s</string>
+    <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
+    <string name="map_shadow_ratio">"उंची : सावली  1 : %1$s"</string>
+    <string name="map_pole_height">खांबाची उंची</string>
+    <!-- Screen reader label of the pole height text field when the unit is metres. -->
+    <string name="map_pole_height_in_metres">खांबाची उंची मीटरमध्ये</string>
+    <!-- Screen reader label of the pole height text field when the unit is feet. -->
+    <string name="map_pole_height_in_feet">खांबाची उंची फुटांमध्ये</string>
+    <!-- Screen reader name of the length units. -->
+    <string name="map_unit_metres">मीटर</string>
+    <string name="map_unit_feet">फूट</string>
+    <!-- Spoken pole height. %1$s: a decimal number, e.g. "1.8". -->
+    <string name="map_height_metres">%1$s मीटर</string>
+    <!-- Spoken pole height. %1$s: a decimal number, e.g. "6". -->
+    <string name="map_height_feet">%1$s फूट</string>
+    <!-- Height preset chip for the height of a person. %1$s: the height with unit, e.g. "1.8 m". -->
+    <string name="map_pole_preset_person">व्यक्ती %1$s</string>
+    <string name="map_pole_height_empty">उंची टाका</string>
+    <string name="map_pole_height_not_a_number">संख्या टाका</string>
+    <!-- Pole height out of range. %1$s: the allowed range with unit, e.g. "0.1–500 m". -->
+    <string name="map_pole_height_out_of_range">%1$s वापरा</string>
+
+    <!-- Map tab: spoken summary of the sun drawing on the map. Bearings are angles like "121°"; times are like "07:36"; lengths are like "3.40 m"; directions are words from map_wind_names. -->
+    <!-- %1$s: sunrise bearing; %2$s: sunrise time; %3$s: sunset bearing; %4$s: sunset time; %5$s: shadow length; %6$s: shadow direction. -->
+    <string name="map_overlay_summary">सूर्योदय दिशा %1$s, वेळ %2$s; सूर्यास्त दिशा %3$s, वेळ %4$s; सावली %5$s, %6$s दिशेला.</string>
+    <!-- %1$s: sunrise bearing; %2$s: sunrise time; %3$s: sunset bearing; %4$s: sunset time. -->
+    <string name="map_overlay_summary_night">सूर्योदय दिशा %1$s, वेळ %2$s; सूर्यास्त दिशा %3$s, वेळ %4$s; सूर्य क्षितिजाखाली आहे.</string>
+    <!-- Day with a sunrise but no sunset. %1$s: sunrise bearing; %2$s: sunrise time; %3$s: shadow length; %4$s: shadow direction. -->
+    <string name="map_overlay_summary_sunrise_only">सूर्योदय दिशा %1$s, वेळ %2$s; सावली %3$s, %4$s दिशेला.</string>
+    <!-- Day with a sunrise but no sunset. %1$s: sunrise bearing; %2$s: sunrise time. -->
+    <string name="map_overlay_summary_sunrise_only_night">सूर्योदय दिशा %1$s, वेळ %2$s; सूर्य क्षितिजाखाली आहे.</string>
+    <!-- Day with a sunset but no sunrise. %1$s: sunset bearing; %2$s: sunset time; %3$s: shadow length; %4$s: shadow direction. -->
+    <string name="map_overlay_summary_sunset_only">सूर्यास्त दिशा %1$s, वेळ %2$s; सावली %3$s, %4$s दिशेला.</string>
+    <!-- Day with a sunset but no sunrise. %1$s: sunset bearing; %2$s: sunset time. -->
+    <string name="map_overlay_summary_sunset_only_night">सूर्यास्त दिशा %1$s, वेळ %2$s; सूर्य क्षितिजाखाली आहे.</string>
+    <!-- Day without sunrise or sunset (midnight sun). %1$s: shadow length; %2$s: shadow direction. -->
+    <string name="map_overlay_summary_no_events">सावली %1$s, %2$s दिशेला.</string>
+    <!-- Day without sunrise or sunset (polar night). -->
+    <string name="map_overlay_summary_no_events_night">सूर्य क्षितिजाखाली आहे.</string>
+    <!-- The eight wind directions clockwise from north, as spoken words used in map_overlay_summary*. -->
+    <string-array name="map_wind_names">
+        <item>उत्तर</item>
+        <item>ईशान्य</item>
+        <item>पूर्व</item>
+        <item>आग्नेय</item>
+        <item>दक्षिण</item>
+        <item>नैऋत्य</item>
+        <item>पश्चिम</item>
+        <item>वायव्य</item>
+    </string-array>
+
+    <!-- Place search sheet -->
+    <string name="place_search_hint">ठिकाण किंवा निर्देशांक शोधा</string>
+    <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
+    <string name="place_search_hint_coordinates">निर्देशांक, उदा. 48.14, 11.58</string>
+    <string name="place_clear_search">शोध साफ करा</string>
+    <string name="place_search_unavailable">या डिव्हाइसवर पत्ता शोध उपलब्ध नाही. त्याऐवजी निर्देशांक टाका.</string>
+    <!-- Section header above search results. -->
+    <string name="place_results">परिणाम</string>
+    <!-- Section header above favorite places. -->
+    <string name="place_favorites">आवडती</string>
+    <!-- Section header above recently used places. -->
+    <string name="place_recent">अलीकडील</string>
+    <string name="place_search_failed">या वेळी शोध झाला नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="place_try_again">पुन्हा प्रयत्न करा</string>
+    <string name="place_saved_empty">तुम्ही निवडलेली ठिकाणे इथे दिसतील. एखादे ठिकाण वर ठेवण्यासाठी त्याला तारा द्या.</string>
+    <string name="place_use_my_location">माझे स्थान वापरा</string>
+    <string name="place_locating">तुमचे स्थान शोधत आहे…</string>
+    <string name="place_location_permission_missing">तुमचे सध्याचे स्थान वापरण्यासाठी स्थान अ‍ॅक्सेसला अनुमती द्या.</string>
+    <string name="place_location_disabled">सिस्टम सेटिंग्जमध्ये स्थान बंद आहे.</string>
+    <!-- The device could not determine its position. -->
+    <string name="place_location_unavailable">स्थान मिळाले नाही. मोकळ्या जागेत पुन्हा प्रयत्न करा.</string>
+    <string name="place_location_idle">तुम्ही आता जिथे आहात तिथल्या सूर्याच्या वेळा</string>
+    <!-- Keep the numbers as they are. -->
+    <string name="place_no_results_coordinates">हे निर्देशांक वापरता आले नाहीत. अक्षांश, रेखांश असे टाका, उदा. 48.14, 11.58.</string>
+    <!-- Keep the numbers as they are. -->
+    <string name="place_no_results_no_search">या डिव्हाइसवर पत्ता शोध उपलब्ध नाही. 48.14, 11.58 सारखे निर्देशांक टाका.</string>
+    <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
+    <string name="place_no_results">“%1$s” साठी कोणतेही ठिकाण सापडले नाही. शब्दलेखन तपासा किंवा 48.14, 11.58 सारखे निर्देशांक टाका.</string>
+
+    <!-- Place row in search results, favorites and recents -->
+    <string name="place_sun_up_all_day">दिवसभर सूर्य वर</string>
+    <string name="place_sun_down_all_day">दिवसभर सूर्य खाली</string>
+    <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
+    <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
+    <string name="place_sun_times_spoken">सूर्योदय %1$s  सूर्यास्त %2$s</string>
+    <!-- Screen reader action on a place row. %1$s: place name. -->
+    <string name="place_show_sun_for">%1$s साठी सूर्य दाखवा</string>
+    <!-- %1$s: place name. -->
+    <string name="place_add_favorite">%1$s आवडत्यांमध्ये जोडा</string>
+    <!-- %1$s: place name. -->
+    <string name="place_remove_favorite">%1$s आवडत्यांमधून काढा</string>
+    <!-- %1$s: place name. -->
+    <string name="place_remove_recent">%1$s अलीकडील ठिकाणांमधून काढा</string>
+
+    <!-- Names for places without an address from the geocoder -->
+    <string name="place_current_location">सध्याचे स्थान</string>
+    <!-- A place the user picked on the map. -->
+    <string name="place_dropped_pin">नकाशावरील पिन</string>
+    <string name="place_unnamed">नाव नसलेले ठिकाण</string>
+    <!-- Shown instead of the map on phones without Google Play services. -->
+    <string name="map_unavailable">नकाशासाठी Google Play सेवा आवश्यक आहेत, ज्या या फोनवर नाहीत. सूर्याच्या वेळा, दिशा आणि सावल्या तरीही काम करतात.</string>
+</resources>

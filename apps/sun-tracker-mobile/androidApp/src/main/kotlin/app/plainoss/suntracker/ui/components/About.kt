@@ -12,8 +12,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.plainoss.suntracker.BuildConfig
+import app.plainoss.suntracker.R
 
 private const val PRIVACY_URL = "https://github.com/plainoss/plainoss/blob/main/docs/sun-tracker-privacy.md"
 private const val SOURCE_URL = "https://github.com/plainoss/plainoss/tree/main/apps/sun-tracker-mobile"
@@ -28,21 +30,21 @@ fun AboutFooter(modifier: Modifier = Modifier) {
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Column(modifier.testTag("about_footer"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Text("Sun Tracker ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.about_version, stringResource(R.string.app_name), BuildConfig.VERSION_NAME), style = MaterialTheme.typography.titleSmall)
         Text(
-            "Free and open source by PlainOSS. No ads, no tracking: sun calculations run on your phone.",
+            stringResource(R.string.about_summary),
             style = MaterialTheme.typography.bodySmall,
             color = muted,
         )
         Text(
-            "Sun positions: NOAA solar algorithm. Maps: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors. Satellite: Sentinel-2 cloudless by EOX (Copernicus Sentinel data). Time zones: IANA tz database and timezone-boundary-builder (ODbL, © OpenStreetMap contributors).",
+            stringResource(R.string.about_credits),
             style = MaterialTheme.typography.bodySmall,
             color = muted,
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            TextButton(onClick = { open(PRIVACY_URL) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Privacy policy") }
-            TextButton(onClick = { open(SOURCE_URL) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Source code") }
-            TextButton(onClick = { open(ISSUES_URL) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Report an issue") }
+            TextButton(onClick = { open(PRIVACY_URL) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.about_privacy_policy)) }
+            TextButton(onClick = { open(SOURCE_URL) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.about_source_code)) }
+            TextButton(onClick = { open(ISSUES_URL) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.about_report_issue)) }
         }
     }
 }

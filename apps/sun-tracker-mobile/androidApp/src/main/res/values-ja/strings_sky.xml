@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phase_night">夜</string>
+    <string name="phase_astronomical_twilight">天文薄明</string>
+    <string name="phase_nautical_twilight">航海薄明</string>
+    <string name="phase_blue_hour">ブルーアワー</string>
+    <string name="phase_golden_hour">ゴールデンアワー</string>
+    <string name="phase_daylight">日中</string>
+    <string name="phase_night_in_sentence">夜</string>
+    <string name="phase_astronomical_twilight_in_sentence">天文薄明</string>
+    <string name="phase_nautical_twilight_in_sentence">航海薄明</string>
+    <string name="phase_blue_hour_in_sentence">ブルーアワー</string>
+    <string name="phase_golden_hour_in_sentence">ゴールデンアワー</string>
+    <string name="phase_daylight_in_sentence">日中</string>
+    <string name="event_astronomical_dawn">天文薄明の始まり</string>
+    <string name="event_nautical_dawn">航海薄明の始まり</string>
+    <string name="event_civil_dawn">市民薄明の始まり</string>
+    <string name="event_blue_hour_morning_end">ブルーアワー終了</string>
+    <string name="event_sunrise">日の出</string>
+    <string name="event_golden_hour_morning_end">ゴールデンアワー終了</string>
+    <string name="event_golden_hour_evening_start">ゴールデンアワー開始</string>
+    <string name="event_sunset">日の入り</string>
+    <string name="event_blue_hour_evening_start">ブルーアワー開始</string>
+    <string name="event_civil_dusk">市民薄明の終わり</string>
+    <string name="event_nautical_dusk">航海薄明の終わり</string>
+    <string name="event_astronomical_dusk">天文薄明の終わり</string>
+    <string name="event_solar_noon">南中</string>
+    <string name="sky_favorite_add">%1$sをお気に入りに追加</string>
+    <string name="sky_favorite_remove">%1$sをお気に入りから削除</string>
+    <string name="sky_locating">現在地を取得しています…</string>
+    <string name="sky_fallback_title">今いる場所の太陽を見る</string>
+    <string name="sky_fallback_body">現在地を共有するか場所を選ぶまで、%1$sを表示しています。</string>
+    <string name="sky_use_my_location">現在地を使用</string>
+    <string name="sky_search">検索</string>
+    <string name="sky_altitude_above">高度 %1$s</string>
+    <string name="sky_altitude_below">地平線下 %1$s</string>
+    <string name="sky_shadow">影 %1$s</string>
+    <string name="sky_action_show_sunrise">日の出を表示</string>
+    <string name="sky_action_show_solar_noon">南中を表示</string>
+    <string name="sky_action_show_sunset">日の入りを表示</string>
+    <string name="sky_description_above">太陽は高度%1$s°、%2$s、%3$s</string>
+    <string name="sky_description_below">太陽は地平線下%1$s°、%2$s、%3$s</string>
+    <string-array name="sky_compass_names">
+        <item>北</item>
+        <item>北北東</item>
+        <item>北東</item>
+        <item>東北東</item>
+        <item>東</item>
+        <item>東南東</item>
+        <item>南東</item>
+        <item>南南東</item>
+        <item>南</item>
+        <item>南南西</item>
+        <item>南西</item>
+        <item>西南西</item>
+        <item>西</item>
+        <item>西北西</item>
+        <item>北西</item>
+        <item>北北西</item>
+    </string-array>
+    <string name="sky_details_show">太陽の詳細を表示</string>
+    <string name="sky_details_hide">太陽の詳細を非表示</string>
+    <string name="sky_details_expanded">展開</string>
+    <string name="sky_details_collapsed">折りたたみ</string>
+    <string name="sky_peek_none">なし</string>
+    <string name="sky_peek_day">昼</string>
+    <string name="sky_next_event">次: %1$s</string>
+    <string name="sky_detail_day_length">昼の長さ</string>
+    <string name="sky_detail_day_length_change">前日比 %1$s</string>
+    <string name="sky_detail_noon_altitude">高度 %1$s</string>
+    <string name="sky_detail_none_today">今日はなし</string>
+    <string name="sky_countdown_sunrise_soon">まもなく日の出（1分以内）</string>
+    <string name="sky_countdown_sunset_soon">まもなく日の入り（1分以内）</string>
+    <string name="sky_countdown_sunrise_in">日の出まで%1$s</string>
+    <string name="sky_countdown_sunset_in">日の入りまで%1$s</string>
+    <string name="sky_countdown_sunrise_on">日の出: %1$s</string>
+    <string name="sky_countdown_sunset_on">日の入り: %1$s</string>
+    <string name="sky_day_length_midnight_sun">24時間（白夜）</string>
+    <string name="sky_day_length_polar_night">なし（極夜）</string>
+    <string name="sky_polar_midnight_sun">今日は日が沈みません</string>
+    <string name="sky_polar_polar_night">今日は日が昇りません</string>
+    <string name="sky_sun_events_title">太陽の時刻</string>
+    <string name="chart_altitude_title">太陽高度</string>
+    <string name="chart_altitude_subtitle">最高 %1$s（%2$s）</string>
+    <string name="chart_altitude_description">太陽高度のグラフ。昼の長さは%1$s、%3$sに最高高度%2$s。%4$sの太陽高度は%5$sです。</string>
+    <string name="chart_event_show_on_dial">%1$sをダイヤルに表示</string>
+    <string name="chart_event_missing">この緯度では今日は起こりません</string>
+    <string name="chart_event_detail_noon">最高 %1$s、%2$s</string>
+    <string name="chart_event_detail_horizon">地平線上、%1$s</string>
+    <string name="chart_event_detail_horizon_unknown">太陽が地平線上</string>
+    <string name="chart_event_detail_altitude">高度 %1$s</string>
+    <string name="chart_event_detail_blue_hour">高度 %1$s · ブルーアワー %2$s</string>
+    <string name="chart_event_detail_golden_hour">高度 %1$s · ゴールデンアワー %2$s</string>
+    <string name="chart_relative_soon">1分以内</string>
+    <string name="chart_relative_in">あと%1$s</string>
+    <string name="chart_year_title">%1$s年の日照</string>
+    <string name="chart_year_subtitle">最短 %1$s · %2$s、最長 %3$s · %4$s</string>
+    <string name="chart_year_computing">1年分を計算しています…</string>
+    <string name="chart_year_calculating">年間データを計算中…</string>
+    <string name="chart_year_description">%1$s年の太陽グラフ。月ごとの現地時刻を表します。昼が最も短い日は%2$sで日照%3$s、最も長い日は%4$sで%5$s。選択中: %6$s。タップまたはドラッグして日付を選べます。</string>
+    <string name="chart_legend_night">夜</string>
+    <string name="chart_legend_astronomical">天文</string>
+    <string name="chart_legend_nautical">航海</string>
+    <string name="chart_legend_civil">市民</string>
+    <string name="chart_legend_daylight">日中</string>
+    <string name="chart_season_march_equinox">春分</string>
+    <string name="chart_season_june_solstice">夏至</string>
+    <string name="chart_season_september_equinox">秋分</string>
+    <string name="chart_season_december_solstice">冬至</string>
+    <string name="chart_season_chip">%1$s · %2$s</string>
+</resources>

@@ -57,9 +57,9 @@ class MapGeometryTest {
     }
 
     @Test
-    fun zoomMatchesMapLibreScale() {
-        // At the equator, zoom 0 shows the 40 075 km world in 512 dp.
-        assertEquals(10.0, MapGeometry.zoomForLength(40_075_016.686 / 1024.0, 512.0, 0.0), 1e-6)
+    fun zoomMatchesGoogleMapsScale() {
+        // At the equator, zoom 0 shows the 40 075 km world in 256 dp.
+        assertEquals(10.0, MapGeometry.zoomForLength(40_075_016.686 / 1024.0, 256.0, 0.0), 1e-6)
     }
 
     @Test
@@ -83,12 +83,12 @@ class MapGeometryTest {
     }
 
     @Test
-    fun windNames() {
-        assertEquals("north", MapGeometry.windName(0.0))
-        assertEquals("north", MapGeometry.windName(350.0))
-        assertEquals("north-east", MapGeometry.windName(40.0))
-        assertEquals("south", MapGeometry.windName(181.0))
-        assertEquals("west", MapGeometry.windName(-90.0))
+    fun windIndices() {
+        assertEquals(0, MapGeometry.windIndex(0.0)) // north
+        assertEquals(0, MapGeometry.windIndex(350.0))
+        assertEquals(1, MapGeometry.windIndex(40.0)) // north-east
+        assertEquals(4, MapGeometry.windIndex(181.0)) // south
+        assertEquals(6, MapGeometry.windIndex(-90.0)) // west
     }
 
     @Test

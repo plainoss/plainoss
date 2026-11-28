@@ -17,10 +17,12 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.geo.GeoPoint
 import app.plainoss.suntracker.ui.theme.TabularNumbers
@@ -47,7 +49,7 @@ fun PinConfirmBar(
         val target = point()
         Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
-                if (moving) "Pan the map to place the pin" else "Move the pin here?",
+                stringResource(if (moving) R.string.map_pin_pan_hint else R.string.map_pin_confirm_question),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
@@ -57,14 +59,14 @@ fun PinConfirmBar(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onCancel) { Text("Cancel") }
+                TextButton(onClick = onCancel) { Text(stringResource(R.string.map_pin_cancel)) }
                 Spacer(Modifier.width(8.dp))
                 Button(onClick = onConfirm, enabled = target != null && !resolving) {
                     if (resolving) {
                         CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                         Spacer(Modifier.width(8.dp))
                     }
-                    Text("Set location here")
+                    Text(stringResource(R.string.map_pin_set_here))
                 }
             }
         }

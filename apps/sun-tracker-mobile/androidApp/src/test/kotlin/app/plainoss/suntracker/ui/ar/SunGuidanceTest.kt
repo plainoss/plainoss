@@ -1,5 +1,6 @@
 package app.plainoss.suntracker.ui.ar
 
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.sky.CameraPose
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -42,28 +43,20 @@ class SunGuidanceTest {
     @Test
     fun describesTheSunRelativeToTheCamera() {
         val pose = CameraPose.fromHeadingPitch(90.0, 0.0)
-        assertEquals("Sun is 40° to your right and 12° up.", SunGuidance.describe(pose, 130.0, 12.0))
-        assertEquals(
-            "Sun is 40° to your left and 5° down. The sun is below the horizon.",
-            SunGuidance.describe(pose, 50.0, -5.0),
-        )
+        assertEquals(Phrase(R.string.ar_sun_right_up, listOf(40, 12)), SunGuidance.describe(pose, 130.0, 12.0))
+        assertEquals(Phrase(R.string.ar_sun_left_down, listOf(40, 5)), SunGuidance.describe(pose, 50.0, -5.0))
     }
 
     @Test
     fun namesTheShorterTurnAcrossNorth() {
         val pose = CameraPose.fromHeadingPitch(10.0, 30.0)
-        assertEquals("Sun is 20° to your left and level with your view.", SunGuidance.describe(pose, 350.0, 31.0))
+        assertEquals(Phrase(R.string.ar_sun_left_level, listOf(20)), SunGuidance.describe(pose, 350.0, 31.0))
     }
 
     @Test
     fun describesStraightAheadAndBehind() {
         val pose = CameraPose.fromHeadingPitch(200.0, 0.0)
-        assertEquals("Sun is straight ahead and 20° up.", SunGuidance.describe(pose, 201.0, 20.0))
-        assertEquals("Sun is behind you and 20° up.", SunGuidance.describe(pose, 20.0, 20.0))
-    }
-
-    @Test
-    fun describesWithoutAPose() {
-        assertEquals("Sun at 23° altitude, bearing 215° SW.", SunGuidance.describe(null, 215.0, 23.0))
+        assertEquals(Phrase(R.string.ar_sun_ahead_up, listOf(20)), SunGuidance.describe(pose, 201.0, 20.0))
+        assertEquals(Phrase(R.string.ar_sun_behind_up, listOf(20)), SunGuidance.describe(pose, 20.0, 20.0))
     }
 }

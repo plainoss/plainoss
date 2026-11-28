@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light phases: names of the stretches of the day by how high the sun is. Shown as titles and labels. -->
+    <string name="phase_night">رات</string>
+    <string name="phase_astronomical_twilight">فلکیاتی شفق</string>
+    <string name="phase_nautical_twilight">بحری شفق</string>
+    <string name="phase_blue_hour">نیلا وقت</string>
+    <string name="phase_golden_hour">سنہرا وقت</string>
+    <string name="phase_daylight">دن کی روشنی</string>
+
+    <!-- The same light phase names as they read in the middle of a sentence (lowercase in English),
+         e.g. the last part of "Sun at 14° altitude, south-southwest, golden hour". -->
+    <string name="phase_night_in_sentence">رات</string>
+    <string name="phase_astronomical_twilight_in_sentence">فلکیاتی شفق</string>
+    <string name="phase_nautical_twilight_in_sentence">بحری شفق</string>
+    <string name="phase_blue_hour_in_sentence">نیلا وقت</string>
+    <string name="phase_golden_hour_in_sentence">سنہرا وقت</string>
+    <string name="phase_daylight_in_sentence">دن کی روشنی</string>
+
+    <!-- Sun events: moments when the sun crosses a phase boundary, listed with their time of day. -->
+    <string name="event_astronomical_dawn">فلکیاتی صبح</string>
+    <string name="event_nautical_dawn">بحری صبح</string>
+    <string name="event_civil_dawn">شہری صبح</string>
+    <!-- Morning moment when the blue hour is over. -->
+    <string name="event_blue_hour_morning_end">نیلا وقت ختم</string>
+    <string name="event_sunrise">طلوعِ آفتاب</string>
+    <!-- Morning moment when the golden hour is over. -->
+    <string name="event_golden_hour_morning_end">سنہرا وقت ختم</string>
+    <!-- Evening moment when the golden hour starts. -->
+    <string name="event_golden_hour_evening_start">سنہرا وقت شروع</string>
+    <string name="event_sunset">غروبِ آفتاب</string>
+    <!-- Evening moment when the blue hour starts. -->
+    <string name="event_blue_hour_evening_start">نیلا وقت شروع</string>
+    <string name="event_civil_dusk">شہری شام</string>
+    <string name="event_nautical_dusk">بحری شام</string>
+    <string name="event_astronomical_dusk">فلکیاتی شام</string>
+    <!-- The moment the sun is highest in the sky. -->
+    <string name="event_solar_noon">نصف النہار</string>
+
+    <!-- Sky tab: top bar and location prompts -->
+    <!-- Screen reader label of the star button. %1$s is a place name, e.g. "Munich". -->
+    <string name="sky_favorite_add">%1$s کو پسندیدہ میں شامل کریں</string>
+    <!-- Screen reader label of the star button. %1$s is a place name, e.g. "Munich". -->
+    <string name="sky_favorite_remove">%1$s کو پسندیدہ سے ہٹائیں</string>
+    <string name="sky_locating">آپ کا مقام معلوم کیا جا رہا ہے…</string>
+    <string name="sky_fallback_title">اپنے مقام پر سورج دیکھیں</string>
+    <!-- %1$s is the place shown until the user picks one, e.g. "Munich". -->
+    <string name="sky_fallback_body">جب تک آپ اپنا مقام شیئر نہیں کرتے یا کوئی جگہ منتخب نہیں کرتے، %1$s دکھایا جا رہا ہے۔</string>
+    <!-- Button that asks for the device location. -->
+    <string name="sky_use_my_location">میرا مقام استعمال کریں</string>
+    <!-- Button that opens the place search. -->
+    <string name="sky_search">تلاش کریں</string>
+
+    <!-- Sky tab: readout under the large time -->
+    <!-- Sun altitude above the horizon. %1$s is an angle, e.g. "14.2°". -->
+    <string name="sky_altitude_above">%1$s بلند</string>
+    <!-- Sun altitude below the horizon. %1$s is an angle, e.g. "6.3°". -->
+    <string name="sky_altitude_below">افق سے %1$s نیچے</string>
+    <!-- Length of the shadow of the pole. %1$s is a length with unit, e.g. "2.40 m". -->
+    <string name="sky_shadow">سایہ %1$s</string>
+
+    <!-- Sky tab: screen reader actions on the sky picture that move the time to an event. -->
+    <string name="sky_action_show_sunrise">طلوعِ آفتاب دکھائیں</string>
+    <string name="sky_action_show_solar_noon">نصف النہار دکھائیں</string>
+    <string name="sky_action_show_sunset">غروبِ آفتاب دکھائیں</string>
+    <!-- Screen reader summary of the sky picture above the horizon. %1$s is the altitude in whole degrees,
+         %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
+    <string name="sky_description_above">سورج %1$s° کی بلندی پر، سمت %2$s، %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$s is how far below in whole degrees,
+         %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
+    <string name="sky_description_below">سورج افق سے %1$s° نیچے، سمت %2$s، %3$s</string>
+    <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
+    <string-array name="sky_compass_names">
+        <item>شمال</item>
+        <item>شمال شمال مشرق</item>
+        <item>شمال مشرق</item>
+        <item>مشرق شمال مشرق</item>
+        <item>مشرق</item>
+        <item>مشرق جنوب مشرق</item>
+        <item>جنوب مشرق</item>
+        <item>جنوب جنوب مشرق</item>
+        <item>جنوب</item>
+        <item>جنوب جنوب مغرب</item>
+        <item>جنوب مغرب</item>
+        <item>مغرب جنوب مغرب</item>
+        <item>مغرب</item>
+        <item>مغرب شمال مغرب</item>
+        <item>شمال مغرب</item>
+        <item>شمال شمال مغرب</item>
+    </string-array>
+
+    <!-- Sky tab: details panel at the bottom -->
+    <!-- Screen reader click labels of the details panel. -->
+    <string name="sky_details_show">سورج کی تفصیلات دکھائیں</string>
+    <string name="sky_details_hide">سورج کی تفصیلات چھپائیں</string>
+    <!-- Screen reader state of the details panel. -->
+    <string name="sky_details_expanded">پھیلا ہوا</string>
+    <string name="sky_details_collapsed">سمٹا ہوا</string>
+    <!-- Shown instead of a sunrise or sunset time when there is none today. -->
+    <string name="sky_peek_none">کوئی نہیں</string>
+    <!-- Short label in front of the day length, e.g. "Day 8 h 45 min". -->
+    <string name="sky_peek_day">دن</string>
+    <!-- %1$s is a countdown such as "Sunset in 1 h 12 min" or "Sunrise on Fri, 15 Jan". -->
+    <string name="sky_next_event">اگلا: %1$s</string>
+    <string name="sky_detail_day_length">دن کی طوالت</string>
+    <!-- %1$s is a signed change, e.g. "−2 min 3 s". -->
+    <string name="sky_detail_day_length_change">کل کے مقابلے میں %1$s</string>
+    <!-- Sun altitude at solar noon. %1$s is an angle, e.g. "19.6°". -->
+    <string name="sky_detail_noon_altitude">سورج %1$s پر</string>
+    <!-- Shown when there is no golden or blue hour today. -->
+    <string name="sky_detail_none_today">آج نہیں</string>
+    <string name="sky_countdown_sunrise_soon">طلوعِ آفتاب ایک منٹ سے کم میں</string>
+    <string name="sky_countdown_sunset_soon">غروبِ آفتاب ایک منٹ سے کم میں</string>
+    <!-- %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="sky_countdown_sunrise_in">طلوعِ آفتاب %1$s میں</string>
+    <!-- %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="sky_countdown_sunset_in">غروبِ آفتاب %1$s میں</string>
+    <!-- %1$s is a date, e.g. "Fri, 15 Jan". -->
+    <string name="sky_countdown_sunrise_on">طلوعِ آفتاب %1$s کو</string>
+    <!-- %1$s is a date, e.g. "Fri, 15 Jan". -->
+    <string name="sky_countdown_sunset_on">غروبِ آفتاب %1$s کو</string>
+    <!-- Day length on a day when the sun never sets. -->
+    <string name="sky_day_length_midnight_sun">24 گھنٹے، نصف شب کا سورج</string>
+    <!-- Day length on a day when the sun never rises. -->
+    <string name="sky_day_length_polar_night">کوئی نہیں، قطبی رات</string>
+    <string name="sky_polar_midnight_sun">آج سورج غروب نہیں ہوگا</string>
+    <string name="sky_polar_polar_night">آج سورج طلوع نہیں ہوگا</string>
+    <!-- Heading above the list of the day's sun events. -->
+    <string name="sky_sun_events_title">سورج کے اوقات</string>
+
+    <!-- Charts: sun altitude over the day -->
+    <string name="chart_altitude_title">سورج کی بلندی</string>
+    <!-- %1$s is the highest altitude (e.g. "19.6°"), %2$s the time it is reached (e.g. "12:07"). -->
+    <string name="chart_altitude_subtitle">سب سے زیادہ %1$s، %2$s پر</string>
+    <!-- Screen reader summary of the chart. %1$s day length (e.g. "8 h 45 min"), %2$s highest altitude (e.g. "20°"),
+         %3$s time of solar noon (e.g. "12:07"), %4$s the selected time (e.g. "14:30"), %5$s the altitude then (e.g. "14°"). -->
+    <string name="chart_altitude_description">سورج کی بلندی کا چارٹ۔ دن کی طوالت %1$s، سورج %3$s پر سب سے زیادہ %2$s بلند۔ %4$s پر سورج %5$s پر ہے۔</string>
+
+    <!-- Charts: list of the day's sun events -->
+    <!-- Screen reader click label of an event row. %1$s is an event name, e.g. "Sunset". -->
+    <string name="chart_event_show_on_dial">ڈائل پر %1$s دکھائیں</string>
+    <!-- Shown under an event that does not happen today, e.g. sunrise during the polar night. -->
+    <string name="chart_event_missing">اس عرض بلد پر آج نہیں ہوتا</string>
+    <!-- Under "Solar noon". %1$s the highest altitude (e.g. "19.6°"), %2$s a compass point (e.g. "S"). -->
+    <string name="chart_event_detail_noon">سب سے زیادہ %1$s، %2$s</string>
+    <!-- Under sunrise or sunset. %1$s is a compass point, e.g. "SE". -->
+    <string name="chart_event_detail_horizon">افق پر، %1$s</string>
+    <!-- Under sunrise or sunset when the event does not happen today. -->
+    <string name="chart_event_detail_horizon_unknown">سورج افق پر</string>
+    <!-- Sun altitude at an event. %1$s is an angle, e.g. "−6°". -->
+    <string name="chart_event_detail_altitude">سورج %1$s پر</string>
+    <!-- Sun altitude at an event that starts the blue hour, and how long it lasts.
+         %1$s is an angle (e.g. "−6°"), %2$s a duration (e.g. "23 min"). -->
+    <string name="chart_event_detail_blue_hour">سورج %1$s پر · نیلا وقت %2$s</string>
+    <!-- Sun altitude at an event that starts the golden hour, and how long it lasts.
+         %1$s is an angle (e.g. "6°"), %2$s a duration (e.g. "48 min"). -->
+    <string name="chart_event_detail_golden_hour">سورج %1$s پر · سنہرا وقت %2$s</string>
+    <!-- Time left until the next event, shown under its time. -->
+    <string name="chart_relative_soon">ایک منٹ سے کم میں</string>
+    <!-- Time left until the next event. %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="chart_relative_in">%1$s میں</string>
+
+    <!-- Charts: sun graph for the whole year -->
+    <!-- %1$s is a year, e.g. 2026. -->
+    <string name="chart_year_title">%1$s میں دھوپ</string>
+    <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
+         %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
+    <string name="chart_year_subtitle">مختصر ترین %1$s · %2$s، طویل ترین %3$s · %4$s</string>
+    <string name="chart_year_computing">پورے سال کا حساب لگایا جا رہا ہے…</string>
+    <string name="chart_year_calculating">سال کا حساب لگایا جا رہا ہے…</string>
+    <!-- Screen reader summary of the year graph. %1$s year, %2$s date of the shortest day, %3$s its day length,
+         %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
+    <string name="chart_year_description">%1$s کا سورج گراف، مہینوں کے لحاظ سے مقامی وقت۔ مختصر ترین دن %2$s جس میں %3$s دن کی روشنی، طویل ترین %4$s جس میں %5$s۔ منتخب %6$s۔ تاریخ چننے کے لیے تھپتھپائیں یا گھسیٹیں۔</string>
+    <!-- Legend of the year graph: short names of the light levels, darkest first
+         (night, astronomical, nautical and civil twilight, daylight). -->
+    <string name="chart_legend_night">رات</string>
+    <string name="chart_legend_astronomical">فلکیاتی</string>
+    <string name="chart_legend_nautical">بحری</string>
+    <string name="chart_legend_civil">شہری</string>
+    <string name="chart_legend_daylight">دن</string>
+    <string name="chart_season_march_equinox">مارچ کا اعتدال</string>
+    <string name="chart_season_june_solstice">جون کا انقلابِ شمسی</string>
+    <string name="chart_season_september_equinox">ستمبر کا اعتدال</string>
+    <string name="chart_season_december_solstice">دسمبر کا انقلابِ شمسی</string>
+    <!-- Season shortcut chip. %1$s a season (e.g. "June solstice"), %2$s its date (e.g. "21 Jun"). -->
+    <string name="chart_season_chip">%1$s · %2$s</string>
+</resources>

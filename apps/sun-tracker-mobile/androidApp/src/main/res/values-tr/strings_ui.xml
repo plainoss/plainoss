@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App shell -->
+
+    <!-- Bottom navigation tab showing the sun's path across the sky. -->
+    <string name="tab_sky">Gökyüzü</string>
+    <!-- Bottom navigation tab showing sun directions and shadows on a map. -->
+    <string name="tab_map">Harita</string>
+    <!-- Bottom navigation tab for the augmented reality camera view. Keep it very short. -->
+    <string name="tab_ar">AR</string>
+    <string name="app_location_disabled">Konum kapalı. Sistem ayarlarından açın veya bir yer arayın.</string>
+    <string name="app_location_unavailable">Konum belirlenemedi. Açık havada tekrar deneyin veya bir yer arayın.</string>
+    <!-- Button that closes a dialog or panel without changing anything. -->
+    <string name="app_cancel">İptal</string>
+    <!-- Screen reader label of the location button. %1$s: place name, %2$s: its address or region line. -->
+    <string name="app_location_chip">Konum %1$s, %2$s. Konumu değiştir.</string>
+
+    <!-- About footer -->
+
+    <!-- %1$s: app name, %2$s: version number such as 1.2.0. -->
+    <string name="about_version">%1$s %2$s</string>
+    <string name="about_summary">PlainOSS\'tan ücretsiz ve açık kaynak. Reklam yok, izleme yok: güneş hesaplamaları telefonunuzda yapılır.</string>
+    <!-- Data and algorithm credits. Keep product and organisation names as they are. -->
+    <string name="about_credits">Güneş konumları: NOAA güneş algoritması. Saat dilimleri: IANA tz veritabanı ve timezone-boundary-builder (ODbL, © OpenStreetMap katkıcıları).</string>
+    <string name="about_privacy_policy">Gizlilik politikası</string>
+    <string name="about_source_code">Kaynak kodu</string>
+    <string name="about_report_issue">Sorun bildir</string>
+
+    <!-- Date bar and year strip -->
+
+    <string name="date_previous_day">Önceki gün</string>
+    <string name="date_next_day">Sonraki gün</string>
+    <string name="date_previous_month">Önceki ay</string>
+    <string name="date_next_month">Sonraki ay</string>
+    <string name="date_previous_year">Önceki yıl</string>
+    <string name="date_next_year">Sonraki yıl</string>
+    <!-- Screen reader label of the date button while the year strip is open. %1$s: full date, e.g. "Saturday, 28 November 2026". -->
+    <string name="date_button_hide_year">Tarih %1$s. Gün seçmek için yıl görünümünü gizle.</string>
+    <!-- Screen reader label of the date button while the year strip is closed. %1$s: full date. -->
+    <string name="date_button_show_year">Tarih %1$s. Gün seçmek için yıl görünümünü göster.</string>
+    <!-- Screen reader label of the date button that opens a calendar. %1$s: full date. -->
+    <string name="date_button_choose">Tarih %1$s. Bir tarih seçin.</string>
+    <!-- Confirms the day picked in the calendar dialog. -->
+    <string name="date_show_day">Günü göster</string>
+    <!-- Opens a calendar to type or pick an exact date. -->
+    <string name="date_exact">Tam tarih</string>
+    <!-- Closes the year strip. -->
+    <string name="date_done">Bitti</string>
+    <!-- Chip that returns to the current date and time. -->
+    <string name="date_now">Şimdi</string>
+    <!-- Screen reader label of the Now chip. -->
+    <string name="date_back_to_now">Şimdiye dön</string>
+    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$s: the year. -->
+    <string name="date_year_strip">%1$s yılı. Gün seçmek için sürükleyin.</string>
+
+    <!-- Time ribbon -->
+
+    <!-- Screen reader label of the draggable time ribbon. %1$s: time such as 14:05, %2$s: light phase such as "Golden hour". -->
+    <string name="ribbon_description">Saat %1$s, %2$s. Saati değiştirmek için sürükleyin.</string>
+    <string name="ribbon_back_hour">Bir saat geri</string>
+    <string name="ribbon_forward_hour">Bir saat ileri</string>
+    <string name="ribbon_back_ten_minutes">On dakika geri</string>
+    <string name="ribbon_forward_ten_minutes">On dakika ileri</string>
+
+    <!-- AR view -->
+
+    <!-- Screen reader text of the AR readout. %1$s: time, %2$s: light phase, %3$s: sun altitude such as 23°, %4$s: azimuth such as "215° SW". -->
+    <string name="ar_hud_description">%1$s, %2$s. Güneş yüksekliği %3$s, azimut %4$s.</string>
+    <!-- Very short label for the sun's altitude (height above the horizon) in degrees. -->
+    <string name="ar_hud_altitude">Yük.</string>
+    <!-- Very short label for the sun's azimuth (compass bearing) in degrees. -->
+    <string name="ar_hud_azimuth">Az</string>
+    <string name="ar_no_compass">Bu telefonda pusula yok, bu yüzden görünüm baktığınız yönü takip edemiyor.</string>
+    <string name="ar_compass_hint">Pusula sapmış olabilir. Telefonu 8 çizerek sallayın veya güneşle hizalayın.</string>
+    <string name="ar_hide_compass_hint">Pusula ipucunu gizle</string>
+    <!-- Button that briefly guides the user towards the sun. -->
+    <string name="ar_find_sun">Güneşi bul</string>
+    <!-- Toggle that places a virtual pole and its shadow in the view. -->
+    <string name="ar_pole_shadow">Direk gölgesi</string>
+    <!-- Action that corrects the compass by pointing at the real sun. -->
+    <string name="ar_align">Hizala</string>
+    <!-- State of the Align toggle once the compass was corrected. -->
+    <string name="ar_aligned">Hizalandı</string>
+    <!-- "Set" must match the label of ar_align_set. -->
+    <string name="ar_align_instructions">Artı işaretini gerçek güneşe doğrultun, ardından Ayarla\'ya dokunun. Doğrudan güneşe bakmayın.</string>
+    <string name="ar_align_needs_sun">Hizalama için gökyüzünde gerçek güneş gerekir. Gündüz tekrar deneyin.</string>
+    <!-- %1$s: signed compass correction such as +12° or −7°. -->
+    <string name="ar_align_correction">Geçerli düzeltme %1$s</string>
+    <!-- Removes the compass correction. -->
+    <string name="ar_align_reset">Sıfırla</string>
+    <!-- Button that applies the compass correction. -->
+    <string name="ar_align_set">Ayarla</string>
+    <!-- Label next to the ring marking where the sun is right now. -->
+    <string name="ar_now">Şimdi</string>
+    <!-- Label at the sunrise point of the sun path. %1$s: time such as 06:12. -->
+    <string name="ar_path_sunrise">Gün doğumu %1$s</string>
+    <!-- Label at the sunset point of the sun path. %1$s: time such as 20:41. -->
+    <string name="ar_path_sunset">Gün batımı %1$s</string>
+    <!-- Labels on an arrow at the screen edge, telling the user to turn the phone towards the sun. -->
+    <string name="ar_turn_up">Yukarı çevir</string>
+    <string name="ar_turn_right">Sağa çevir</string>
+    <string name="ar_turn_down">Aşağı çevir</string>
+    <string name="ar_turn_left">Sola çevir</string>
+    <!-- Virtual pole readout. %1$s: pole height such as "2.00 m", %2$s: distance to the pole, %3$s: shadow length. -->
+    <string name="ar_pole_readout">%1$s direk, %2$s ileride · gölge %3$s</string>
+    <!-- Virtual pole readout when the sun is too low to cast a shadow. %1$s: pole height such as "2.00 m", %2$s: distance to the pole. -->
+    <string name="ar_pole_readout_no_shadow">%1$s direk, %2$s ileride · gölge yok, güneş çok alçak</string>
+
+    <!-- Spoken and shown description of where the sun is relative to where the camera points.
+         Numbers are whole degrees. -->
+    <!-- Without orientation sensors. %1$s: altitude such as 23°, %2$s: bearing such as 215°, %3$s: compass point such as SW. -->
+    <string name="ar_sun_unposed">Güneş %1$s yükseklikte, yön %2$s %3$s.</string>
+    <!-- %1$s: one of the ar_sun_* sentences. -->
+    <string name="ar_sun_below_horizon">%1$s Güneş ufkun altında.</string>
+    <string name="ar_sun_ahead_level">Güneş tam önünüzde ve bakış hizanızda.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_ahead_up">Güneş tam önünüzde ve %1$s° yukarıda.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_ahead_down">Güneş tam önünüzde ve %1$s° aşağıda.</string>
+    <string name="ar_sun_behind_level">Güneş arkanızda ve bakış hizanızda.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_behind_up">Güneş arkanızda ve %1$s° yukarıda.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_behind_down">Güneş arkanızda ve %1$s° aşağıda.</string>
+    <!-- %1$s: degrees to the right. -->
+    <string name="ar_sun_right_level">Güneş %1$s° sağınızda ve bakış hizanızda.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees above the view. -->
+    <string name="ar_sun_right_up">Güneş %1$s° sağınızda ve %2$s° yukarıda.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees below the view. -->
+    <string name="ar_sun_right_down">Güneş %1$s° sağınızda ve %2$s° aşağıda.</string>
+    <!-- %1$s: degrees to the left. -->
+    <string name="ar_sun_left_level">Güneş %1$s° solunuzda ve bakış hizanızda.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees above the view. -->
+    <string name="ar_sun_left_up">Güneş %1$s° solunuzda ve %2$s° yukarıda.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees below the view. -->
+    <string name="ar_sun_left_down">Güneş %1$s° solunuzda ve %2$s° aşağıda.</string>
+
+    <!-- Camera access -->
+
+    <string name="ar_camera_title">Güneşin yolunu kendi gökyüzünüzde görün</string>
+    <string name="ar_camera_body">Güneşin nerede olacağını görmek için telefonunuzu gökyüzüne doğrultun. Kamera görüntüsü telefonunuzdan asla çıkmaz.</string>
+    <!-- Continues to the system camera permission dialog. -->
+    <string name="ar_camera_continue">Devam</string>
+    <string name="ar_camera_use_drawn_sky">Bunun yerine çizilmiş gökyüzü kullan</string>
+    <!-- Notice: the user declined the camera, so a painted sky is shown instead. -->
+    <string name="ar_camera_off">Kamera kapalı · çizilmiş gökyüzü</string>
+    <!-- Notice: camera permission is blocked in system settings, so a painted sky is shown. -->
+    <string name="ar_camera_blocked">Kamera erişimi kapalı · çizilmiş gökyüzü</string>
+    <string name="ar_camera_none">Kamera bulunamadı · çizilmiş gökyüzü</string>
+    <string name="ar_camera_failed">Kamera kullanılamıyor · çizilmiş gökyüzü</string>
+    <string name="ar_camera_use">Kamerayı kullan</string>
+    <!-- Opens the app\'s page in system settings. -->
+    <string name="ar_camera_open_settings">Ayarları aç</string>
+</resources>

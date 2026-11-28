@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_style_streets">일반</string>
+    <string name="map_style_dark">다크</string>
+    <string name="map_style_satellite">위성</string>
+    <string name="map_style_title">지도 스타일</string>
+    <string name="map_style_button_description">지도 스타일: %1$s. 지도 스타일을 변경합니다.</string>
+    <string name="map_description">지도. 핀을 드래그하거나 원하는 지점을 길게 눌러 핀을 옮기세요.</string>
+    <string name="map_move_pin">핀 이동</string>
+    <string name="map_stop_moving_pin">핀 이동 중지</string>
+    <string name="map_offline">지도 오프라인 — 태양 표시는 계속 작동합니다</string>
+    <string name="map_retry">다시 시도</string>
+    <string name="map_sun_below_horizon">해가 지평선 아래에 있습니다</string>
+    <string name="map_north_up">북쪽을 위로</string>
+    <string name="map_show_pin">핀 표시</string>
+    <string name="map_use_my_location">내 위치 사용</string>
+    <string name="map_pin_pan_hint">지도를 움직여 핀 위치를 정하세요</string>
+    <string name="map_pin_confirm_question">핀을 여기로 옮길까요?</string>
+    <string name="map_pin_cancel">취소</string>
+    <string name="map_pin_set_here">여기로 위치 설정</string>
+    <string name="map_sun_position">고도 %1$s · 방위각 %2$s %3$s</string>
+    <string name="map_shadow_short">그림자 %1$s · %2$s쪽</string>
+    <string name="map_show_shadow_details">그림자 세부정보 표시</string>
+    <string name="map_hide_shadow_details">그림자 세부정보 숨기기</string>
+    <string name="map_shadow_title">그림자</string>
+    <string name="map_no_shadow">그림자 없음</string>
+    <string name="map_shadow_toward">%1$s %2$s 방향</string>
+    <string name="map_shadow_ratio">"높이 : 그림자  1 : %1$s"</string>
+    <string name="map_pole_height">막대 높이</string>
+    <string name="map_pole_height_in_metres">막대 높이(미터)</string>
+    <string name="map_pole_height_in_feet">막대 높이(피트)</string>
+    <string name="map_unit_metres">미터</string>
+    <string name="map_unit_feet">피트</string>
+    <string name="map_height_metres">%1$s미터</string>
+    <string name="map_height_feet">%1$s피트</string>
+    <string name="map_pole_preset_person">사람 %1$s</string>
+    <string name="map_pole_height_empty">높이를 입력하세요</string>
+    <string name="map_pole_height_not_a_number">숫자를 입력하세요</string>
+    <string name="map_pole_height_out_of_range">%1$s 범위로 입력하세요</string>
+    <string name="map_overlay_summary">일출은 %2$s, 방위 %1$s. 일몰은 %4$s, 방위 %3$s. 그림자는 %6$s쪽으로 %5$s입니다.</string>
+    <string name="map_overlay_summary_night">일출은 %2$s, 방위 %1$s. 일몰은 %4$s, 방위 %3$s. 해가 지평선 아래에 있습니다.</string>
+    <string name="map_overlay_summary_sunrise_only">일출은 %2$s, 방위 %1$s. 그림자는 %4$s쪽으로 %3$s입니다.</string>
+    <string name="map_overlay_summary_sunrise_only_night">일출은 %2$s, 방위 %1$s. 해가 지평선 아래에 있습니다.</string>
+    <string name="map_overlay_summary_sunset_only">일몰은 %2$s, 방위 %1$s. 그림자는 %4$s쪽으로 %3$s입니다.</string>
+    <string name="map_overlay_summary_sunset_only_night">일몰은 %2$s, 방위 %1$s. 해가 지평선 아래에 있습니다.</string>
+    <string name="map_overlay_summary_no_events">그림자는 %2$s쪽으로 %1$s입니다.</string>
+    <string name="map_overlay_summary_no_events_night">해가 지평선 아래에 있습니다.</string>
+    <string-array name="map_wind_names">
+        <item>북</item>
+        <item>북동</item>
+        <item>동</item>
+        <item>남동</item>
+        <item>남</item>
+        <item>남서</item>
+        <item>서</item>
+        <item>북서</item>
+    </string-array>
+    <string name="place_search_hint">장소 또는 좌표 검색</string>
+    <string name="place_search_hint_coordinates">좌표(예: 48.14, 11.58)</string>
+    <string name="place_clear_search">검색어 지우기</string>
+    <string name="place_search_unavailable">이 기기에서는 주소 검색을 사용할 수 없습니다. 대신 좌표를 입력하세요.</string>
+    <string name="place_results">검색 결과</string>
+    <string name="place_favorites">즐겨찾기</string>
+    <string name="place_recent">최근</string>
+    <string name="place_search_failed">검색하지 못했습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
+    <string name="place_try_again">다시 시도</string>
+    <string name="place_saved_empty">선택한 장소가 여기에 표시됩니다. 별표를 누르면 맨 위에 고정됩니다.</string>
+    <string name="place_use_my_location">내 위치 사용</string>
+    <string name="place_locating">현재 위치를 찾는 중…</string>
+    <string name="place_location_permission_missing">현재 위치를 사용하려면 위치 액세스를 허용하세요.</string>
+    <string name="place_location_disabled">시스템 설정에서 위치가 꺼져 있습니다.</string>
+    <string name="place_location_unavailable">위치를 확인하지 못했습니다. 실외에서 다시 시도하세요.</string>
+    <string name="place_location_idle">현재 위치의 태양 시간</string>
+    <string name="place_no_results_coordinates">이 좌표를 사용할 수 없습니다. 48.14, 11.58처럼 위도, 경도로 입력해 보세요.</string>
+    <string name="place_no_results_no_search">이 기기에서는 주소 검색을 사용할 수 없습니다. 48.14, 11.58처럼 좌표를 입력하세요.</string>
+    <string name="place_no_results">“%1$s”에 대한 장소를 찾을 수 없습니다. 철자를 확인하거나 48.14, 11.58처럼 좌표를 입력하세요.</string>
+    <string name="place_sun_up_all_day">종일 해가 지지 않음</string>
+    <string name="place_sun_down_all_day">종일 해가 뜨지 않음</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
+    <string name="place_sun_times_spoken">일출 %1$s  일몰 %2$s</string>
+    <string name="place_show_sun_for">%1$s의 태양 보기</string>
+    <string name="place_add_favorite">즐겨찾기에 %1$s 추가</string>
+    <string name="place_remove_favorite">즐겨찾기에서 %1$s 삭제</string>
+    <string name="place_remove_recent">최근 기록에서 %1$s 삭제</string>
+    <string name="place_current_location">현재 위치</string>
+    <string name="place_dropped_pin">지정한 핀</string>
+    <string name="place_unnamed">이름 없는 장소</string>
+    <!-- Shown instead of the map on phones without Google Play services. -->
+    <string name="map_unavailable">지도를 표시하려면 Google Play 서비스가 필요하지만 이 휴대전화에는 없습니다. 태양 시간, 방향, 그림자는 계속 사용할 수 있습니다.</string>
+</resources>

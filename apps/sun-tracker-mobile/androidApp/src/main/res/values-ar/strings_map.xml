@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Map tab: base map styles -->
+    <string name="map_style_streets">شوارع</string>
+    <string name="map_style_dark">داكن</string>
+    <string name="map_style_satellite">قمر صناعي</string>
+    <!-- Title of the menu that switches the base map. -->
+    <string name="map_style_title">نمط الخريطة</string>
+    <!-- Screen reader label of the map style button. %1$s: the current style, e.g. "Streets". -->
+    <string name="map_style_button_description">نمط الخريطة: %1$s. تغيير نمط الخريطة.</string>
+
+    <!-- Map tab: map and its buttons -->
+    <!-- Screen reader description of the map area. -->
+    <string name="map_description">خريطة. اسحب الدبوس أو اضغط مع الاستمرار على أي مكان لنقله إليه.</string>
+    <string name="map_move_pin">نقل الدبوس</string>
+    <string name="map_stop_moving_pin">إيقاف نقل الدبوس</string>
+    <!-- Shown when map tiles cannot load; the sun drawings on top still work. -->
+    <string name="map_offline">الخريطة غير متصلة — رسوم الشمس لا تزال تعمل</string>
+    <string name="map_retry">إعادة المحاولة</string>
+    <string name="map_sun_below_horizon">الشمس تحت الأفق</string>
+    <!-- Button that rotates the map so north points up. -->
+    <string name="map_north_up">توجيه الخريطة نحو الشمال</string>
+    <!-- Button that moves the map back to the location pin. -->
+    <string name="map_show_pin">عرض الدبوس</string>
+    <string name="map_use_my_location">استخدام موقعي</string>
+
+    <!-- Map tab: bar shown while choosing a new pin position -->
+    <string name="map_pin_pan_hint">حرّك الخريطة لوضع الدبوس</string>
+    <string name="map_pin_confirm_question">هل تريد نقل الدبوس إلى هنا؟</string>
+    <string name="map_pin_cancel">إلغاء</string>
+    <string name="map_pin_set_here">تحديد الموقع هنا</string>
+
+    <!-- Map tab: bottom card -->
+    <!-- Sun position line. %1$s: altitude angle, e.g. "23.4°"; %2$s: azimuth angle, e.g. "181.2°"; %3$s: compass point abbreviation, e.g. "S". -->
+    <string name="map_sun_position">الارتفاع %1$s · السمت %2$s %3$s</string>
+    <!-- Short shadow line. %1$s: length with unit, e.g. "3.40 m"; %2$s: compass point abbreviation, e.g. "N". -->
+    <string name="map_shadow_short">الظل %1$s نحو %2$s</string>
+    <string name="map_show_shadow_details">عرض تفاصيل الظل</string>
+    <string name="map_hide_shadow_details">إخفاء تفاصيل الظل</string>
+
+    <!-- Map tab: shadow panel. "Pole" is an upright stick or post whose shadow the app shows. -->
+    <string name="map_shadow_title">الظل</string>
+    <!-- Shown instead of a shadow length when the sun is down. -->
+    <string name="map_no_shadow">لا يوجد ظل</string>
+    <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
+    <string name="map_shadow_toward">نحو %1$s %2$s</string>
+    <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
+    <string name="map_shadow_ratio">"الارتفاع : الظل  1 : %1$s"</string>
+    <string name="map_pole_height">ارتفاع العمود</string>
+    <!-- Screen reader label of the pole height text field when the unit is metres. -->
+    <string name="map_pole_height_in_metres">ارتفاع العمود بالمتر</string>
+    <!-- Screen reader label of the pole height text field when the unit is feet. -->
+    <string name="map_pole_height_in_feet">ارتفاع العمود بالقدم</string>
+    <!-- Screen reader name of the length units. -->
+    <string name="map_unit_metres">متر</string>
+    <string name="map_unit_feet">قدم</string>
+    <!-- Spoken pole height. %1$s: a decimal number, e.g. "1.8". -->
+    <string name="map_height_metres">%1$s متر</string>
+    <!-- Spoken pole height. %1$s: a decimal number, e.g. "6". -->
+    <string name="map_height_feet">%1$s قدم</string>
+    <!-- Height preset chip for the height of a person. %1$s: the height with unit, e.g. "1.8 m". -->
+    <string name="map_pole_preset_person">شخص %1$s</string>
+    <string name="map_pole_height_empty">أدخِل الارتفاع</string>
+    <string name="map_pole_height_not_a_number">أدخِل رقمًا</string>
+    <!-- Pole height out of range. %1$s: the allowed range with unit, e.g. "0.1–500 m". -->
+    <string name="map_pole_height_out_of_range">النطاق المسموح: %1$s</string>
+
+    <!-- Map tab: spoken summary of the sun drawing on the map. Bearings are angles like "121°"; times are like "07:36"; lengths are like "3.40 m"; directions are words from map_wind_names. -->
+    <!-- %1$s: sunrise bearing; %2$s: sunrise time; %3$s: sunset bearing; %4$s: sunset time; %5$s: shadow length; %6$s: shadow direction. -->
+    <string name="map_overlay_summary">اتجاه الشروق %1$s الساعة %2$s، واتجاه الغروب %3$s الساعة %4$s، والظل %5$s باتجاه %6$s.</string>
+    <!-- %1$s: sunrise bearing; %2$s: sunrise time; %3$s: sunset bearing; %4$s: sunset time. -->
+    <string name="map_overlay_summary_night">اتجاه الشروق %1$s الساعة %2$s، واتجاه الغروب %3$s الساعة %4$s، والشمس تحت الأفق.</string>
+    <!-- Day with a sunrise but no sunset. %1$s: sunrise bearing; %2$s: sunrise time; %3$s: shadow length; %4$s: shadow direction. -->
+    <string name="map_overlay_summary_sunrise_only">اتجاه الشروق %1$s الساعة %2$s، والظل %3$s باتجاه %4$s.</string>
+    <!-- Day with a sunrise but no sunset. %1$s: sunrise bearing; %2$s: sunrise time. -->
+    <string name="map_overlay_summary_sunrise_only_night">اتجاه الشروق %1$s الساعة %2$s، والشمس تحت الأفق.</string>
+    <!-- Day with a sunset but no sunrise. %1$s: sunset bearing; %2$s: sunset time; %3$s: shadow length; %4$s: shadow direction. -->
+    <string name="map_overlay_summary_sunset_only">اتجاه الغروب %1$s الساعة %2$s، والظل %3$s باتجاه %4$s.</string>
+    <!-- Day with a sunset but no sunrise. %1$s: sunset bearing; %2$s: sunset time. -->
+    <string name="map_overlay_summary_sunset_only_night">اتجاه الغروب %1$s الساعة %2$s، والشمس تحت الأفق.</string>
+    <!-- Day without sunrise or sunset (midnight sun). %1$s: shadow length; %2$s: shadow direction. -->
+    <string name="map_overlay_summary_no_events">الظل %1$s باتجاه %2$s.</string>
+    <!-- Day without sunrise or sunset (polar night). -->
+    <string name="map_overlay_summary_no_events_night">الشمس تحت الأفق.</string>
+    <!-- The eight wind directions clockwise from north, as spoken words used in map_overlay_summary*. -->
+    <string-array name="map_wind_names">
+        <item>الشمال</item>
+        <item>الشمال الشرقي</item>
+        <item>الشرق</item>
+        <item>الجنوب الشرقي</item>
+        <item>الجنوب</item>
+        <item>الجنوب الغربي</item>
+        <item>الغرب</item>
+        <item>الشمال الغربي</item>
+    </string-array>
+
+    <!-- Place search sheet -->
+    <string name="place_search_hint">ابحث عن مكان أو إحداثيات</string>
+    <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
+    <string name="place_search_hint_coordinates">إحداثيات، مثل 48.14, 11.58</string>
+    <string name="place_clear_search">محو البحث</string>
+    <string name="place_search_unavailable">البحث عن العناوين غير متاح على هذا الجهاز. أدخِل الإحداثيات بدلًا من ذلك.</string>
+    <!-- Section header above search results. -->
+    <string name="place_results">النتائج</string>
+    <!-- Section header above favorite places. -->
+    <string name="place_favorites">المفضّلة</string>
+    <!-- Section header above recently used places. -->
+    <string name="place_recent">الأخيرة</string>
+    <string name="place_search_failed">تعذّر إجراء البحث هذه المرة. تحقّق من اتصالك وحاول مرة أخرى.</string>
+    <string name="place_try_again">إعادة المحاولة</string>
+    <string name="place_saved_empty">ستظهر هنا الأماكن التي تختارها. ضع نجمة على أحدها لإبقائه في الأعلى.</string>
+    <string name="place_use_my_location">استخدام موقعي</string>
+    <string name="place_locating">جارٍ تحديد موقعك…</string>
+    <string name="place_location_permission_missing">اسمح بالوصول إلى الموقع لاستخدام موقعك الحالي.</string>
+    <string name="place_location_disabled">خدمة الموقع متوقفة في إعدادات النظام.</string>
+    <!-- The device could not determine its position. -->
+    <string name="place_location_unavailable">تعذّر تحديد الموقع. حاول مرة أخرى في مكان مكشوف.</string>
+    <string name="place_location_idle">أوقات الشمس في موقعك الحالي</string>
+    <!-- Keep the numbers as they are. -->
+    <string name="place_no_results_coordinates">تعذّر استخدام هذه الإحداثيات. أدخِل خط العرض ثم خط الطول، مثل 48.14, 11.58.</string>
+    <!-- Keep the numbers as they are. -->
+    <string name="place_no_results_no_search">البحث عن العناوين غير متاح على هذا الجهاز. أدخِل إحداثيات مثل 48.14, 11.58.</string>
+    <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
+    <string name="place_no_results">لم يتم العثور على أماكن لـ «%1$s». تحقّق من الإملاء أو أدخِل إحداثيات مثل 48.14, 11.58.</string>
+
+    <!-- Place row in search results, favorites and recents -->
+    <string name="place_sun_up_all_day">الشمس ظاهرة طوال اليوم</string>
+    <string name="place_sun_down_all_day">الشمس غائبة طوال اليوم</string>
+    <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
+    <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
+    <string name="place_sun_times_spoken">الشروق %1$s  الغروب %2$s</string>
+    <!-- Screen reader action on a place row. %1$s: place name. -->
+    <string name="place_show_sun_for">عرض الشمس في %1$s</string>
+    <!-- %1$s: place name. -->
+    <string name="place_add_favorite">إضافة %1$s إلى المفضّلة</string>
+    <!-- %1$s: place name. -->
+    <string name="place_remove_favorite">إزالة %1$s من المفضّلة</string>
+    <!-- %1$s: place name. -->
+    <string name="place_remove_recent">إزالة %1$s من الأماكن الأخيرة</string>
+
+    <!-- Names for places without an address from the geocoder -->
+    <string name="place_current_location">الموقع الحالي</string>
+    <!-- A place the user picked on the map. -->
+    <string name="place_dropped_pin">دبوس مُثبَّت</string>
+    <string name="place_unnamed">مكان بلا اسم</string>
+    <!-- Shown instead of the map on phones without Google Play services. -->
+    <string name="map_unavailable">تحتاج الخريطة إلى خدمات Google Play، وهي غير متوفرة على هذا الهاتف. لا تزال أوقات الشمس واتجاهاتها والظلال تعمل.</string>
+</resources>

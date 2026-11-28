@@ -12,6 +12,7 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.core.location.LocationManagerCompat
 import androidx.core.os.CancellationSignal
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.geo.GeoPoint
 import app.plainoss.suntracker.geo.TimeZoneMap
 import app.plainoss.suntracker.geo.TimeZoneResolver
@@ -67,7 +68,7 @@ class PlaceLookup(private val context: Context) {
         val zone = TimeZone.getDefault().id
         return LocationResult.Found(
             Place(
-                name = address?.let(::shortName) ?: "Current location",
+                name = address?.let(::shortName) ?: context.getString(R.string.place_current_location),
                 detail = address?.let(::detailLine) ?: formatCoordinates(point),
                 point = point,
                 zoneId = zone,
@@ -111,7 +112,7 @@ class PlaceLookup(private val context: Context) {
     suspend fun placeAt(point: GeoPoint): Place = placeFor(point, reverse(point))
 
     private suspend fun placeFor(point: GeoPoint, address: Address?): Place = Place(
-        name = address?.let(::shortName) ?: "Dropped pin",
+        name = address?.let(::shortName) ?: context.getString(R.string.place_dropped_pin),
         detail = address?.let(::detailLine) ?: formatCoordinates(point),
         point = point,
         // The first lookup reads the map asset; keep it off the main thread.
@@ -158,7 +159,7 @@ class PlaceLookup(private val context: Context) {
 
     private fun shortName(a: Address): String =
         listOfNotNull(a.featureName?.takeUnless { it == a.subThoroughfare || it.isBlank() }, a.locality, a.subAdminArea, a.adminArea, a.countryName)
-            .firstOrNull { it.isNotBlank() && !it.all { c -> c.isDigit() } } ?: "Unnamed place"
+            .firstOrNull { it.isNotBlank() && !it.all { c -> c.isDigit() } } ?: context.getString(R.string.place_unnamed)
 
     private fun detailLine(a: Address): String {
         val line = (0..a.maxAddressLineIndex).mapNotNull { a.getAddressLine(it) }.joinToString(", ")

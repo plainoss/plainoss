@@ -1,5 +1,8 @@
 package app.plainoss.suntracker.ui.components
 
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -42,6 +45,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -49,10 +53,14 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.state.Place
 import app.plainoss.suntracker.state.SunState
+import app.plainoss.suntracker.ui.i18n.longLabel
+import app.plainoss.suntracker.ui.i18n.shortLabel
+import app.plainoss.suntracker.ui.i18n.shortLabelWithYear
 import app.plainoss.suntracker.ui.theme.TabularNumbers
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
@@ -60,18 +68,6 @@ import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 
 private const val DAY_MILLIS = 86_400_000L
-
-fun LocalDate.shortLabel(): String {
-    val dow = dayOfWeek.name.take(3).lowercase().replaceFirstChar { it.uppercase() }
-    val mon = month.name.take(3).lowercase().replaceFirstChar { it.uppercase() }
-    return "$dow, $day $mon"
-}
-
-fun LocalDate.longLabel(): String {
-    val dow = dayOfWeek.name.lowercase().replaceFirstChar { it.uppercase() }
-    val mon = month.name.lowercase().replaceFirstChar { it.uppercase() }
-    return "$dow, $day $mon $year"
-}
 
 /**
  * Previous day, the date, next day, and a Now chip that appears whenever the view is not
@@ -133,26 +129,32 @@ fun DateBar(
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
+            LeftToRight {
+            Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { onSelectDate(date.minus(DatePeriod(days = 1))) }, colors = iconColors) {
-                Icon(AppIcons.ChevronLeft, contentDescription = "Previous day")
+                Icon(AppIcons.ChevronLeft, contentDescription = stringResource(R.string.date_previous_day))
             }
+            val dateDescription = stringResource(
+                when {
+                    place == null -> R.string.date_button_choose
+                    stripOpen -> R.string.date_button_hide_year
+                    else -> R.string.date_button_show_year
+                },
+                date.longLabel(),
+            )
             TextButton(
                 onClick = { if (place != null) stripOpen = !stripOpen else picking = true },
                 colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = contentColor),
-                modifier = Modifier.testTag("date_button").semantics {
-                    contentDescription = if (place != null) {
-                        "Date ${date.longLabel()}. ${if (stripOpen) "Hide" else "Show"} the year to choose a day."
-                    } else {
-                        "Date ${date.longLabel()}. Choose a date."
-                    }
-                },
+                modifier = Modifier.testTag("date_button").semantics { contentDescription = dateDescription },
             ) {
                 Icon(AppIcons.Calendar, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(date.shortLabel(), style = MaterialTheme.typography.titleSmall)
             }
             IconButton(onClick = { onSelectDate(date.plus(DatePeriod(days = 1))) }, colors = iconColors) {
-                Icon(AppIcons.ChevronRight, contentDescription = "Next day")
+                Icon(AppIcons.ChevronRight, contentDescription = stringResource(R.string.date_next_day))
+            }
+            }
             }
             Spacer(Modifier.weight(1f))
             NowChip(visible = showNow, onClick = onNow)
@@ -167,12 +169,20 @@ fun DateBar(
                 TextButton(onClick = {
                     pickerState.selectedDateMillis?.let { onSelectDate(LocalDate.fromEpochDays((it / DAY_MILLIS).toInt())) }
                     picking = false
-                }) { Text("Show day") }
+                }) { Text(stringResource(R.string.date_show_day)) }
             },
-            dismissButton = { TextButton(onClick = { picking = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { picking = false }) { Text(stringResource(R.string.app_cancel)) } },
         ) { DatePicker(pickerState) }
     }
 }
+
+/**
+ * Lays out previous/next controls left to right in every language, matching the time ribbon
+ * and year strip, which always run from earlier (left) to later (right).
+ */
+@Composable
+private fun LeftToRight(content: @Composable () -> Unit) =
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, content = content)
 
 /** Local minutes since midnight of the selected time, for the year strip's sun marker. */
 fun minuteOfDay(state: SunState): Float =
@@ -183,12 +193,16 @@ private fun YearStripHeader(year: Int, contentColor: Color, onYear: (Int) -> Uni
     val iconColors = IconButtonDefaults.iconButtonColors(contentColor = contentColor)
     val textColors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = contentColor)
     Row(verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = { onYear(-1) }, colors = iconColors) { Icon(AppIcons.ChevronLeft, contentDescription = "Previous year") }
-        Text(year.toString(), style = MaterialTheme.typography.titleSmall.merge(TabularNumbers), color = contentColor)
-        IconButton(onClick = { onYear(1) }, colors = iconColors) { Icon(AppIcons.ChevronRight, contentDescription = "Next year") }
+        LeftToRight {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = { onYear(-1) }, colors = iconColors) { Icon(AppIcons.ChevronLeft, contentDescription = stringResource(R.string.date_previous_year)) }
+                Text(year.toString(), style = MaterialTheme.typography.titleSmall.merge(TabularNumbers), color = contentColor)
+                IconButton(onClick = { onYear(1) }, colors = iconColors) { Icon(AppIcons.ChevronRight, contentDescription = stringResource(R.string.date_next_year)) }
+            }
+        }
         Spacer(Modifier.weight(1f))
-        TextButton(onClick = onExact, colors = textColors) { Text("Exact date") }
-        TextButton(onClick = onDone, colors = textColors, modifier = Modifier.testTag("year_strip_done")) { Text("Done") }
+        TextButton(onClick = onExact, colors = textColors) { Text(stringResource(R.string.date_exact)) }
+        TextButton(onClick = onDone, colors = textColors, modifier = Modifier.testTag("year_strip_done")) { Text(stringResource(R.string.date_done)) }
     }
 }
 
@@ -203,7 +217,7 @@ private fun ScrubBubble(date: LocalDate, place: Place, modifier: Modifier = Modi
     ).joinToString("  ")
     Surface(shape = RoundedCornerShape(12.dp), color = Color.White, contentColor = Color(0xFF0B0F1E), shadowElevation = 4.dp, modifier = modifier) {
         Column(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("${date.shortLabel()} ${date.year}", style = MaterialTheme.typography.titleSmall)
+            Text(date.shortLabelWithYear(), style = MaterialTheme.typography.titleSmall)
             if (times.isNotEmpty()) Text(times, style = MaterialTheme.typography.labelSmall.merge(TabularNumbers))
         }
     }
@@ -211,6 +225,7 @@ private fun ScrubBubble(date: LocalDate, place: Place, modifier: Modifier = Modi
 
 @Composable
 fun NowChip(visible: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val description = stringResource(R.string.date_back_to_now)
     AnimatedVisibility(visible, modifier, enter = fadeIn() + scaleIn(initialScale = 0.8f), exit = fadeOut() + scaleOut(targetScale = 0.8f)) {
         Surface(
             onClick = onClick,
@@ -218,12 +233,12 @@ fun NowChip(visible: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier
             color = MaterialTheme.colorScheme.primary,
             contentColor = MaterialTheme.colorScheme.onPrimary,
             shadowElevation = 2.dp,
-            modifier = Modifier.semantics { contentDescription = "Back to now" },
+            modifier = Modifier.semantics { contentDescription = description },
         ) {
             Row(Modifier.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(AppIcons.History, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Now", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.date_now), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
             }
         }
     }
@@ -238,6 +253,7 @@ fun LocationChip(
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
     contentColor: Color = MaterialTheme.colorScheme.onSurface,
 ) {
+    val description = stringResource(R.string.app_location_chip, place.name, place.detail)
     Surface(
         onClick = onClick,
         shape = CircleShape,
@@ -245,7 +261,7 @@ fun LocationChip(
         contentColor = contentColor,
         modifier = modifier.semantics {
             role = Role.Button
-            contentDescription = "Location ${place.name}, ${place.detail}. Change location."
+            contentDescription = description
         },
     ) {
         Row(Modifier.padding(start = 12.dp, end = 10.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {

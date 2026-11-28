@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light phases: names of the stretches of the day by how high the sun is. Shown as titles and labels. -->
+    <string name="phase_night">இரவு</string>
+    <string name="phase_astronomical_twilight">வானியல் அந்தி</string>
+    <string name="phase_nautical_twilight">கடல்சார் அந்தி</string>
+    <string name="phase_blue_hour">நீல நேரம்</string>
+    <string name="phase_golden_hour">பொன் நேரம்</string>
+    <string name="phase_daylight">பகல்</string>
+
+    <!-- The same light phase names as they read in the middle of a sentence (lowercase in English),
+         e.g. the last part of "Sun at 14° altitude, south-southwest, golden hour". -->
+    <string name="phase_night_in_sentence">இரவு</string>
+    <string name="phase_astronomical_twilight_in_sentence">வானியல் அந்தி</string>
+    <string name="phase_nautical_twilight_in_sentence">கடல்சார் அந்தி</string>
+    <string name="phase_blue_hour_in_sentence">நீல நேரம்</string>
+    <string name="phase_golden_hour_in_sentence">பொன் நேரம்</string>
+    <string name="phase_daylight_in_sentence">பகல்</string>
+
+    <!-- Sun events: moments when the sun crosses a phase boundary, listed with their time of day. -->
+    <string name="event_astronomical_dawn">வானியல் விடியல்</string>
+    <string name="event_nautical_dawn">கடல்சார் விடியல்</string>
+    <string name="event_civil_dawn">குடிமை விடியல்</string>
+    <!-- Morning moment when the blue hour is over. -->
+    <string name="event_blue_hour_morning_end">நீல நேரம் முடிவு</string>
+    <string name="event_sunrise">சூரிய உதயம்</string>
+    <!-- Morning moment when the golden hour is over. -->
+    <string name="event_golden_hour_morning_end">பொன் நேரம் முடிவு</string>
+    <!-- Evening moment when the golden hour starts. -->
+    <string name="event_golden_hour_evening_start">பொன் நேரம் தொடக்கம்</string>
+    <string name="event_sunset">சூரிய அஸ்தமனம்</string>
+    <!-- Evening moment when the blue hour starts. -->
+    <string name="event_blue_hour_evening_start">நீல நேரம் தொடக்கம்</string>
+    <string name="event_civil_dusk">குடிமை அந்தி முடிவு</string>
+    <string name="event_nautical_dusk">கடல்சார் அந்தி முடிவு</string>
+    <string name="event_astronomical_dusk">வானியல் அந்தி முடிவு</string>
+    <!-- The moment the sun is highest in the sky. -->
+    <string name="event_solar_noon">சூரிய நண்பகல்</string>
+
+    <!-- Sky tab: top bar and location prompts -->
+    <!-- Screen reader label of the star button. %1$s is a place name, e.g. "Munich". -->
+    <string name="sky_favorite_add">%1$s ஐப் பிடித்தவையில் சேர்</string>
+    <!-- Screen reader label of the star button. %1$s is a place name, e.g. "Munich". -->
+    <string name="sky_favorite_remove">%1$s ஐப் பிடித்தவையிலிருந்து அகற்று</string>
+    <string name="sky_locating">உங்கள் இருப்பிடத்தைக் கண்டறிகிறது…</string>
+    <string name="sky_fallback_title">நீங்கள் இருக்கும் இடத்தில் சூரியனைப் பாருங்கள்</string>
+    <!-- %1$s is the place shown until the user picks one, e.g. "Munich". -->
+    <string name="sky_fallback_body">உங்கள் இருப்பிடத்தைப் பகிரும் வரை அல்லது ஓர் இடத்தைத் தேர்ந்தெடுக்கும் வரை %1$s காட்டப்படுகிறது.</string>
+    <!-- Button that asks for the device location. -->
+    <string name="sky_use_my_location">எனது இருப்பிடத்தைப் பயன்படுத்து</string>
+    <!-- Button that opens the place search. -->
+    <string name="sky_search">தேடு</string>
+
+    <!-- Sky tab: readout under the large time -->
+    <!-- Sun altitude above the horizon. %1$s is an angle, e.g. "14.2°". -->
+    <string name="sky_altitude_above">%1$s மேலே</string>
+    <!-- Sun altitude below the horizon. %1$s is an angle, e.g. "6.3°". -->
+    <string name="sky_altitude_below">%1$s கீழே</string>
+    <!-- Length of the shadow of the pole. %1$s is a length with unit, e.g. "2.40 m". -->
+    <string name="sky_shadow">நிழல் %1$s</string>
+
+    <!-- Sky tab: screen reader actions on the sky picture that move the time to an event. -->
+    <string name="sky_action_show_sunrise">சூரிய உதயத்தைக் காட்டு</string>
+    <string name="sky_action_show_solar_noon">சூரிய நண்பகலைக் காட்டு</string>
+    <string name="sky_action_show_sunset">சூரிய அஸ்தமனத்தைக் காட்டு</string>
+    <!-- Screen reader summary of the sky picture above the horizon. %1$s is the altitude in whole degrees,
+         %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
+    <string name="sky_description_above">சூரியன் %1$s° உயரத்தில், %2$s, %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$s is how far below in whole degrees,
+         %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
+    <string name="sky_description_below">சூரியன் அடிவானத்திற்கு %1$s° கீழே, %2$s, %3$s</string>
+    <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
+    <string-array name="sky_compass_names">
+        <item>வடக்கு</item>
+        <item>வடக்கு-வடகிழக்கு</item>
+        <item>வடகிழக்கு</item>
+        <item>கிழக்கு-வடகிழக்கு</item>
+        <item>கிழக்கு</item>
+        <item>கிழக்கு-தென்கிழக்கு</item>
+        <item>தென்கிழக்கு</item>
+        <item>தெற்கு-தென்கிழக்கு</item>
+        <item>தெற்கு</item>
+        <item>தெற்கு-தென்மேற்கு</item>
+        <item>தென்மேற்கு</item>
+        <item>மேற்கு-தென்மேற்கு</item>
+        <item>மேற்கு</item>
+        <item>மேற்கு-வடமேற்கு</item>
+        <item>வடமேற்கு</item>
+        <item>வடக்கு-வடமேற்கு</item>
+    </string-array>
+
+    <!-- Sky tab: details panel at the bottom -->
+    <!-- Screen reader click labels of the details panel. -->
+    <string name="sky_details_show">சூரிய விவரங்களைக் காட்டு</string>
+    <string name="sky_details_hide">சூரிய விவரங்களை மறை</string>
+    <!-- Screen reader state of the details panel. -->
+    <string name="sky_details_expanded">விரிக்கப்பட்டது</string>
+    <string name="sky_details_collapsed">சுருக்கப்பட்டது</string>
+    <!-- Shown instead of a sunrise or sunset time when there is none today. -->
+    <string name="sky_peek_none">இல்லை</string>
+    <!-- Short label in front of the day length, e.g. "Day 8 h 45 min". -->
+    <string name="sky_peek_day">பகல்</string>
+    <!-- %1$s is a countdown such as "Sunset in 1 h 12 min" or "Sunrise on Fri, 15 Jan". -->
+    <string name="sky_next_event">அடுத்து: %1$s</string>
+    <string name="sky_detail_day_length">பகல் நீளம்</string>
+    <!-- %1$s is a signed change, e.g. "−2 min 3 s". -->
+    <string name="sky_detail_day_length_change">நேற்றைவிட %1$s</string>
+    <!-- Sun altitude at solar noon. %1$s is an angle, e.g. "19.6°". -->
+    <string name="sky_detail_noon_altitude">சூரியன் %1$s உயரத்தில்</string>
+    <!-- Shown when there is no golden or blue hour today. -->
+    <string name="sky_detail_none_today">இன்று இல்லை</string>
+    <string name="sky_countdown_sunrise_soon">ஒரு நிமிடத்திற்குள் சூரிய உதயம்</string>
+    <string name="sky_countdown_sunset_soon">ஒரு நிமிடத்திற்குள் சூரிய அஸ்தமனம்</string>
+    <!-- %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="sky_countdown_sunrise_in">%1$s இல் சூரிய உதயம்</string>
+    <!-- %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="sky_countdown_sunset_in">%1$s இல் சூரிய அஸ்தமனம்</string>
+    <!-- %1$s is a date, e.g. "Fri, 15 Jan". -->
+    <string name="sky_countdown_sunrise_on">%1$s அன்று சூரிய உதயம்</string>
+    <!-- %1$s is a date, e.g. "Fri, 15 Jan". -->
+    <string name="sky_countdown_sunset_on">%1$s அன்று சூரிய அஸ்தமனம்</string>
+    <!-- Day length on a day when the sun never sets. -->
+    <string name="sky_day_length_midnight_sun">24 ம, நள்ளிரவுச் சூரியன்</string>
+    <!-- Day length on a day when the sun never rises. -->
+    <string name="sky_day_length_polar_night">இல்லை, துருவ இரவு</string>
+    <string name="sky_polar_midnight_sun">இன்று சூரியன் மறையாது</string>
+    <string name="sky_polar_polar_night">இன்று சூரியன் உதிக்காது</string>
+    <!-- Heading above the list of the day's sun events. -->
+    <string name="sky_sun_events_title">சூரிய நிகழ்வுகள்</string>
+
+    <!-- Charts: sun altitude over the day -->
+    <string name="chart_altitude_title">சூரிய உயரம்</string>
+    <!-- %1$s is the highest altitude (e.g. "19.6°"), %2$s the time it is reached (e.g. "12:07"). -->
+    <string name="chart_altitude_subtitle">%2$s மணிக்கு அதிகபட்சம் %1$s</string>
+    <!-- Screen reader summary of the chart. %1$s day length (e.g. "8 h 45 min"), %2$s highest altitude (e.g. "20°"),
+         %3$s time of solar noon (e.g. "12:07"), %4$s the selected time (e.g. "14:30"), %5$s the altitude then (e.g. "14°"). -->
+    <string name="chart_altitude_description">சூரிய உயர விளக்கப்படம். பகல் நீளம் %1$s, %3$s மணிக்கு சூரியன் அதிகபட்சம் %2$s உயரத்தில். %4$s மணிக்கு சூரியன் %5$s உயரத்தில் உள்ளது.</string>
+
+    <!-- Charts: list of the day's sun events -->
+    <!-- Screen reader click label of an event row. %1$s is an event name, e.g. "Sunset". -->
+    <string name="chart_event_show_on_dial">%1$s ஐ டயலில் காட்டு</string>
+    <!-- Shown under an event that does not happen today, e.g. sunrise during the polar night. -->
+    <string name="chart_event_missing">இந்த அட்சரேகையில் இன்று நிகழாது</string>
+    <!-- Under "Solar noon". %1$s the highest altitude (e.g. "19.6°"), %2$s a compass point (e.g. "S"). -->
+    <string name="chart_event_detail_noon">அதிகபட்சம் %1$s, %2$s</string>
+    <!-- Under sunrise or sunset. %1$s is a compass point, e.g. "SE". -->
+    <string name="chart_event_detail_horizon">அடிவானத்தில், %1$s</string>
+    <!-- Under sunrise or sunset when the event does not happen today. -->
+    <string name="chart_event_detail_horizon_unknown">அடிவானத்தில் சூரியன்</string>
+    <!-- Sun altitude at an event. %1$s is an angle, e.g. "−6°". -->
+    <string name="chart_event_detail_altitude">சூரியன் %1$s இல்</string>
+    <!-- Sun altitude at an event that starts the blue hour, and how long it lasts.
+         %1$s is an angle (e.g. "−6°"), %2$s a duration (e.g. "23 min"). -->
+    <string name="chart_event_detail_blue_hour">சூரியன் %1$s இல் · நீல நேரம் %2$s</string>
+    <!-- Sun altitude at an event that starts the golden hour, and how long it lasts.
+         %1$s is an angle (e.g. "6°"), %2$s a duration (e.g. "48 min"). -->
+    <string name="chart_event_detail_golden_hour">சூரியன் %1$s இல் · பொன் நேரம் %2$s</string>
+    <!-- Time left until the next event, shown under its time. -->
+    <string name="chart_relative_soon">ஒரு நிமிடத்திற்குள்</string>
+    <!-- Time left until the next event. %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="chart_relative_in">%1$s இல்</string>
+
+    <!-- Charts: sun graph for the whole year -->
+    <!-- %1$s is a year, e.g. 2026. -->
+    <string name="chart_year_title">%1$s இல் சூரிய ஒளி</string>
+    <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
+         %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
+    <string name="chart_year_subtitle">குறுகியது %1$s · %2$s, நீளமானது %3$s · %4$s</string>
+    <string name="chart_year_computing">முழு ஆண்டையும் கணக்கிடுகிறது…</string>
+    <string name="chart_year_calculating">ஆண்டைக் கணக்கிடுகிறது…</string>
+    <!-- Screen reader summary of the year graph. %1$s year, %2$s date of the shortest day, %3$s its day length,
+         %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
+    <string name="chart_year_description">%1$s க்கான சூரிய விளக்கப்படம், மாதங்கள் வாரியாக உள்ளூர் நேரம். குறுகிய நாள் %2$s, %3$s பகல்; நீளமான நாள் %4$s, %5$s. தேர்ந்தெடுத்தது %6$s. தேதியைத் தேர்ந்தெடுக்கத் தட்டவும் அல்லது இழுக்கவும்.</string>
+    <!-- Legend of the year graph: short names of the light levels, darkest first
+         (night, astronomical, nautical and civil twilight, daylight). -->
+    <string name="chart_legend_night">இரவு</string>
+    <string name="chart_legend_astronomical">வானியல்</string>
+    <string name="chart_legend_nautical">கடல்சார்</string>
+    <string name="chart_legend_civil">குடிமை</string>
+    <string name="chart_legend_daylight">பகல்</string>
+    <string name="chart_season_march_equinox">மார்ச் சமபகலிரவு</string>
+    <string name="chart_season_june_solstice">ஜூன் கதிர்த்திருப்பம்</string>
+    <string name="chart_season_september_equinox">செப்டம்பர் சமபகலிரவு</string>
+    <string name="chart_season_december_solstice">டிசம்பர் கதிர்த்திருப்பம்</string>
+    <!-- Season shortcut chip. %1$s a season (e.g. "June solstice"), %2$s its date (e.g. "21 Jun"). -->
+    <string name="chart_season_chip">%1$s · %2$s</string>
+</resources>

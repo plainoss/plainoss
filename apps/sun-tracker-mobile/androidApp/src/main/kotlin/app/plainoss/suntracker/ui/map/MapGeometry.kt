@@ -15,10 +15,10 @@ object MapGeometry {
     private const val RAD = PI / 180.0
     private const val EARTH_CIRCUMFERENCE_M = 40_075_016.686
 
-    /** MapLibre's world is 512 logical (dp) pixels wide at zoom 0. */
-    private const val WORLD_DP_AT_ZOOM_0 = 512.0
-    const val MIN_ZOOM = 2.0
-    const val MAX_ZOOM = 21.0
+    /** Google Maps' world is 256 logical (dp) pixels wide at zoom 0. */
+    private const val WORLD_DP_AT_ZOOM_0 = 256.0
+    const val MIN_ZOOM = 3.0
+    const val MAX_ZOOM = 22.0
 
     /**
      * Point at [radius] px from [center] in compass direction [azimuth], on a map rotated by
@@ -79,10 +79,8 @@ object MapGeometry {
         return kept
     }
 
-    private val winds = listOf("north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west")
-
-    /** Eight-wind name for spoken descriptions, e.g. "north-east". */
-    fun windName(azimuth: Double): String = winds[(((azimuth % 360 + 360) % 360 + 22.5) / 45).toInt() % 8]
+    /** Index 0..7 of the eight winds clockwise from north, into `R.array.map_wind_names`. */
+    fun windIndex(azimuth: Double): Int = (((azimuth % 360 + 360) % 360 + 22.5) / 45).toInt() % 8
 
     /**
      * Layout of the side-elevation drawing: the sun on the left shines past a pole whose shadow

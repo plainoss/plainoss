@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
@@ -53,7 +54,7 @@ private fun overlayColors(style: MapStyle): OverlayColors {
     val offlineGround = MaterialTheme.colorScheme.surfaceContainer
     return when (style) {
         // Light vector maps: dark ink on a white halo.
-        MapStyle.Streets, MapStyle.Light -> OverlayColors(
+        MapStyle.Streets -> OverlayColors(
             ink = Color(0xFF151A2B),
             halo = Color.White,
             shadow = Color(0xFF3B4BA8),
@@ -105,7 +106,10 @@ fun SunOverlay(
 ) {
     val colors = overlayColors(mapStyle)
     val measurer = rememberTextMeasurer(cacheSize = 32)
-    val summary = DayOverlay.summary(sun, day)
+    val resources = LocalResources.current
+    val summary = DayOverlay.summary(resources, sun, day)
+    // N, E, S and W in the device language, from the shared compass abbreviations.
+    val cardinals = listOf(0.0, 90.0, 180.0, 270.0).map { Format.compass(it) to it }
     Canvas(modifier.semantics { contentDescription = summary }) {
         if (controller.offline) drawRect(colors.offlineGround)
         val pinPoint = dragPoint ?: if (followCamera) controller.cameraTarget() ?: return@Canvas else sun.place.point
@@ -114,7 +118,7 @@ fun SunOverlay(
         val ring = MapGeometry.ringRadius(center, visible, 72.dp.toPx(), 150.dp.toPx())
         val labels = LabelStyles(colors, measurer)
 
-        compassRing(center, ring, bearing, colors, labels)
+        compassRing(center, ring, bearing, cardinals, colors, labels)
         dayPath(center, ring, bearing, day, colors)
         rays(center, ring, bearing, sun, day, colors, labels)
         poleShadow(controller, pinPoint, center, sun, day, colors, labels)
@@ -137,7 +141,14 @@ private fun DrawScope.label(text: String, at: Offset, style: TextStyle, labels: 
     drawText(layout, topLeft = Offset(at.x - layout.size.width / 2f, at.y - layout.size.height / 2f))
 }
 
-private fun DrawScope.compassRing(center: Offset, ring: Float, bearing: Double, colors: OverlayColors, labels: LabelStyles) {
+private fun DrawScope.compassRing(
+    center: Offset,
+    ring: Float,
+    bearing: Double,
+    cardinals: List<Pair<String, Double>>,
+    colors: OverlayColors,
+    labels: LabelStyles,
+) {
     drawCircle(colors.halo.copy(alpha = 0.35f), ring, center, style = Stroke(3.dp.toPx()))
     drawCircle(colors.ink.copy(alpha = 0.35f), ring, center, style = Stroke(1.dp.toPx()))
     for (deg in 0 until 360 step 15) {
@@ -151,7 +162,7 @@ private fun DrawScope.compassRing(center: Offset, ring: Float, bearing: Double, 
             cap = StrokeCap.Round,
         )
     }
-    listOf("N" to 0.0, "E" to 90.0, "S" to 180.0, "W" to 270.0).forEach { (name, az) ->
+    cardinals.forEach { (name, az) ->
         label(name, MapGeometry.polar(center, ring - 20.dp.toPx(), az, bearing), if (az == 0.0) labels.north else labels.cardinal, labels)
     }
 }

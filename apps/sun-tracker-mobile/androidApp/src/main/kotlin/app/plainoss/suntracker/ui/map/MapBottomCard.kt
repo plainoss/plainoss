@@ -30,9 +30,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.SunUiActions
 import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.state.SunState
@@ -105,14 +107,15 @@ private fun Header(sun: SunState, expanded: Boolean, onToggle: () -> Unit) {
             }
             val position = sun.sun
             Text(
-                "Altitude ${Format.degrees(position.altitude)} · Azimuth ${Format.degrees(position.azimuth)} ${Format.compass(position.azimuth)}",
+                stringResource(R.string.map_sun_position, Format.degrees(position.altitude), Format.degrees(position.azimuth), Format.compass(position.azimuth)),
                 style = MaterialTheme.typography.bodySmall.merge(TabularNumbers),
                 color = muted,
             )
             if (!expanded) {
                 val shadow = sun.shadow
                 Text(
-                    shadow?.let { "Shadow ${Format.length(it.length, sun.unit)} toward ${Format.compass(it.azimuth)}" } ?: "Sun is below the horizon",
+                    shadow?.let { stringResource(R.string.map_shadow_short, Format.length(it.length, sun.unit), Format.compass(it.azimuth)) }
+                        ?: stringResource(R.string.map_sun_below_horizon),
                     style = MaterialTheme.typography.bodySmall.merge(TabularNumbers),
                     color = muted,
                 )
@@ -122,7 +125,7 @@ private fun Header(sun: SunState, expanded: Boolean, onToggle: () -> Unit) {
         IconButton(onClick = onToggle) {
             Icon(
                 AppIcons.ChevronDown,
-                contentDescription = if (expanded) "Hide shadow details" else "Show shadow details",
+                contentDescription = stringResource(if (expanded) R.string.map_hide_shadow_details else R.string.map_show_shadow_details),
                 modifier = Modifier.rotate(turn),
             )
         }

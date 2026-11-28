@@ -1,5 +1,6 @@
 package app.plainoss.suntracker.ui.map
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -32,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -39,6 +41,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.core.LengthUnit
 import app.plainoss.suntracker.geo.GeoPoint
@@ -62,7 +65,7 @@ fun ShadowPanel(
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Shadow", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.map_shadow_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             UnitToggle(sun.unit, onUnit)
         }
         ShadowReadout(sun)
@@ -74,11 +77,12 @@ fun ShadowPanel(
 private fun UnitToggle(unit: LengthUnit, onUnit: (LengthUnit) -> Unit) {
     SingleChoiceSegmentedButtonRow(Modifier.testTag("unit_toggle")) {
         LengthUnit.entries.forEachIndexed { i, u ->
+            val unitName = stringResource(u.spokenNameRes)
             SegmentedButton(
                 selected = u == unit,
                 onClick = { onUnit(u) },
                 shape = SegmentedButtonDefaults.itemShape(i, LengthUnit.entries.size),
-                modifier = Modifier.semantics { contentDescription = PoleHeight.spokenUnit(u) },
+                modifier = Modifier.semantics { contentDescription = unitName },
             ) { Text(u.symbol) }
         }
     }
@@ -94,22 +98,22 @@ private fun ShadowReadout(sun: SunState) {
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                text = shadow?.let { Format.length(it.length, sun.unit) } ?: "No shadow",
+                text = shadow?.let { Format.length(it.length, sun.unit) } ?: stringResource(R.string.map_no_shadow),
                 style = MaterialTheme.typography.headlineSmall.merge(TabularNumbers),
                 modifier = Modifier.testTag("map_shadow_length"),
             )
             val secondary = MaterialTheme.colorScheme.onSurfaceVariant
             if (shadow == null) {
-                Text("Sun is below the horizon", style = MaterialTheme.typography.bodyMedium, color = secondary)
+                Text(stringResource(R.string.map_sun_below_horizon), style = MaterialTheme.typography.bodyMedium, color = secondary)
             } else {
                 Text(
-                    "Toward ${Format.degrees(shadow.azimuth, 0)} ${Format.compass(shadow.azimuth)}",
+                    stringResource(R.string.map_shadow_toward, Format.degrees(shadow.azimuth, 0), Format.compass(shadow.azimuth)),
                     style = MaterialTheme.typography.bodyMedium.merge(TabularNumbers),
                     color = secondary,
                 )
                 val ratio = shadow.length / sun.poleHeightMeters
                 Text(
-                    "Height : shadow  1 : ${"%.2f".format(java.util.Locale.ROOT, ratio)}",
+                    stringResource(R.string.map_shadow_ratio, "%.2f".format(java.util.Locale.ROOT, ratio)),
                     style = MaterialTheme.typography.bodySmall.merge(TabularNumbers),
                     color = secondary,
                 )
@@ -123,6 +127,20 @@ private fun PoleHeightEditor(meters: Double, unit: LengthUnit, onPoleHeight: (Do
     val focus = LocalFocusManager.current
     var text by remember { mutableStateOf(PoleHeight.format(meters, unit)) }
     val input = PoleHeight.parse(text, unit)
+    val fieldLabel = stringResource(
+        when (unit) {
+            LengthUnit.Meters -> R.string.map_pole_height_in_metres
+            LengthUnit.Feet -> R.string.map_pole_height_in_feet
+        },
+    )
+    val sliderLabel = stringResource(R.string.map_pole_height)
+    val sliderState = stringResource(
+        when (unit) {
+            LengthUnit.Meters -> R.string.map_height_metres
+            LengthUnit.Feet -> R.string.map_height_feet
+        },
+        PoleHeight.format(meters, unit),
+    )
 
     // Follow outside changes (slider, preset, unit) unless the text already means this height.
     LaunchedEffect(meters, unit) {
@@ -134,7 +152,7 @@ private fun PoleHeightEditor(meters: Double, unit: LengthUnit, onPoleHeight: (Do
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(AppIcons.Pole, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.width(8.dp))
-            Text("Pole height", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+            Text(sliderLabel, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
             OutlinedTextField(
                 value = text,
                 onValueChange = { value ->
@@ -150,7 +168,7 @@ private fun PoleHeightEditor(meters: Double, unit: LengthUnit, onPoleHeight: (Do
                 modifier = Modifier
                     .width(132.dp)
                     .testTag("pole_height_field")
-                    .semantics { contentDescription = "Pole height in ${PoleHeight.spokenUnit(unit)}" }
+                    .semantics { contentDescription = fieldLabel }
                     .onFocusChanged { if (!it.isFocused && input !is HeightInput.Valid) text = PoleHeight.format(meters, unit) },
             )
         }
@@ -161,8 +179,8 @@ private fun PoleHeightEditor(meters: Double, unit: LengthUnit, onPoleHeight: (Do
             value = PoleHeight.toSlider(meters),
             onValueChange = { onPoleHeight(PoleHeight.fromSlider(it, unit)) },
             modifier = Modifier.semantics {
-                contentDescription = "Pole height"
-                stateDescription = "${PoleHeight.format(meters, unit)} ${PoleHeight.spokenUnit(unit)}"
+                contentDescription = sliderLabel
+                stateDescription = sliderState
             },
         )
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -170,19 +188,27 @@ private fun PoleHeightEditor(meters: Double, unit: LengthUnit, onPoleHeight: (Do
                 FilterChip(
                     selected = PoleHeight.isSame(preset.meters, meters),
                     onClick = { onPoleHeight(preset.meters) },
-                    label = { Text(preset.label) },
+                    label = { Text(if (preset.person) stringResource(R.string.map_pole_preset_person, preset.label) else preset.label) },
                 )
             }
         }
     }
 }
 
+@Composable
 private fun heightError(input: HeightInput, unit: LengthUnit): String? = when (input) {
     is HeightInput.Valid -> null
-    HeightInput.Empty -> "Enter a height"
-    HeightInput.NotANumber -> "Enter a number"
-    HeightInput.OutOfRange -> "Use ${PoleHeight.rangeText(unit)}"
+    HeightInput.Empty -> stringResource(R.string.map_pole_height_empty)
+    HeightInput.NotANumber -> stringResource(R.string.map_pole_height_not_a_number)
+    HeightInput.OutOfRange -> stringResource(R.string.map_pole_height_out_of_range, PoleHeight.rangeText(unit))
 }
+
+/** Unit name for screen readers. */
+private val LengthUnit.spokenNameRes: Int
+    @StringRes get() = when (this) {
+        LengthUnit.Meters -> R.string.map_unit_metres
+        LengthUnit.Feet -> R.string.map_unit_feet
+    }
 
 @Preview(showBackground = true, widthDp = 360)
 @Composable

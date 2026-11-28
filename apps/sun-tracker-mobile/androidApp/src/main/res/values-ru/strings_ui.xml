@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App shell -->
+
+    <!-- Bottom navigation tab showing the sun's path across the sky. -->
+    <string name="tab_sky">Небо</string>
+    <!-- Bottom navigation tab showing sun directions and shadows on a map. -->
+    <string name="tab_map">Карта</string>
+    <!-- Bottom navigation tab for the augmented reality camera view. Keep it very short. -->
+    <string name="tab_ar">AR</string>
+    <string name="app_location_disabled">Геолокация отключена. Включите её в настройках системы или найдите место.</string>
+    <string name="app_location_unavailable">Не удалось определить местоположение. Попробуйте на открытом месте или найдите место.</string>
+    <!-- Button that closes a dialog or panel without changing anything. -->
+    <string name="app_cancel">Отмена</string>
+    <!-- Screen reader label of the location button. %1$s: place name, %2$s: its address or region line. -->
+    <string name="app_location_chip">Место: %1$s, %2$s. Изменить место.</string>
+
+    <!-- About footer -->
+
+    <!-- %1$s: app name, %2$s: version number such as 1.2.0. -->
+    <string name="about_version">%1$s %2$s</string>
+    <string name="about_summary">Бесплатное приложение с открытым исходным кодом от PlainOSS. Без рекламы и слежки: расчёты выполняются на вашем телефоне.</string>
+    <!-- Data and algorithm credits. Keep product and organisation names as they are. -->
+    <string name="about_credits">Положение солнца: солнечный алгоритм NOAA. Часовые пояса: база данных IANA tz и timezone-boundary-builder (ODbL, © участники OpenStreetMap).</string>
+    <string name="about_privacy_policy">Политика конфиденциальности</string>
+    <string name="about_source_code">Исходный код</string>
+    <string name="about_report_issue">Сообщить о проблеме</string>
+
+    <!-- Date bar and year strip -->
+
+    <string name="date_previous_day">Предыдущий день</string>
+    <string name="date_next_day">Следующий день</string>
+    <string name="date_previous_month">Предыдущий месяц</string>
+    <string name="date_next_month">Следующий месяц</string>
+    <string name="date_previous_year">Предыдущий год</string>
+    <string name="date_next_year">Следующий год</string>
+    <!-- Screen reader label of the date button while the year strip is open. %1$s: full date, e.g. "Saturday, 28 November 2026". -->
+    <string name="date_button_hide_year">Дата: %1$s. Скрыть шкалу года.</string>
+    <!-- Screen reader label of the date button while the year strip is closed. %1$s: full date. -->
+    <string name="date_button_show_year">Дата: %1$s. Показать шкалу года, чтобы выбрать день.</string>
+    <!-- Screen reader label of the date button that opens a calendar. %1$s: full date. -->
+    <string name="date_button_choose">Дата: %1$s. Выбрать дату.</string>
+    <!-- Confirms the day picked in the calendar dialog. -->
+    <string name="date_show_day">Показать день</string>
+    <!-- Opens a calendar to type or pick an exact date. -->
+    <string name="date_exact">Точная дата</string>
+    <!-- Closes the year strip. -->
+    <string name="date_done">Готово</string>
+    <!-- Chip that returns to the current date and time. -->
+    <string name="date_now">Сейчас</string>
+    <!-- Screen reader label of the Now chip. -->
+    <string name="date_back_to_now">Вернуться к текущему времени</string>
+    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$s: the year. -->
+    <string name="date_year_strip">%1$s год. Проведите пальцем, чтобы выбрать день.</string>
+
+    <!-- Time ribbon -->
+
+    <!-- Screen reader label of the draggable time ribbon. %1$s: time such as 14:05, %2$s: light phase such as "Golden hour". -->
+    <string name="ribbon_description">Время %1$s, %2$s. Проведите пальцем, чтобы изменить время.</string>
+    <string name="ribbon_back_hour">На час назад</string>
+    <string name="ribbon_forward_hour">На час вперёд</string>
+    <string name="ribbon_back_ten_minutes">На десять минут назад</string>
+    <string name="ribbon_forward_ten_minutes">На десять минут вперёд</string>
+
+    <!-- AR view -->
+
+    <!-- Screen reader text of the AR readout. %1$s: time, %2$s: light phase, %3$s: sun altitude such as 23°, %4$s: azimuth such as "215° SW". -->
+    <string name="ar_hud_description">%1$s, %2$s. Высота солнца %3$s, азимут %4$s.</string>
+    <!-- Very short label for the sun's altitude (height above the horizon) in degrees. -->
+    <string name="ar_hud_altitude">Выс.</string>
+    <!-- Very short label for the sun's azimuth (compass bearing) in degrees. -->
+    <string name="ar_hud_azimuth">Аз.</string>
+    <string name="ar_no_compass">В телефоне нет компаса, поэтому изображение не следует за направлением камеры.</string>
+    <string name="ar_compass_hint">Компас может быть неточен. Поводите телефоном восьмёркой или выровняйте по солнцу.</string>
+    <string name="ar_hide_compass_hint">Скрыть подсказку о компасе</string>
+    <!-- Button that briefly guides the user towards the sun. -->
+    <string name="ar_find_sun">Найти солнце</string>
+    <!-- Toggle that places a virtual pole and its shadow in the view. -->
+    <string name="ar_pole_shadow">Тень столба</string>
+    <!-- Action that corrects the compass by pointing at the real sun. -->
+    <string name="ar_align">Выровнять</string>
+    <!-- State of the Align toggle once the compass was corrected. -->
+    <string name="ar_aligned">Выровнено</string>
+    <!-- "Set" must match the label of ar_align_set. -->
+    <string name="ar_align_instructions">Наведите перекрестие на настоящее солнце и нажмите «Задать». Не смотрите прямо на солнце.</string>
+    <string name="ar_align_needs_sun">Для выравнивания нужно солнце на небе. Попробуйте днём.</string>
+    <!-- %1$s: signed compass correction such as +12° or −7°. -->
+    <string name="ar_align_correction">Текущая поправка %1$s</string>
+    <!-- Removes the compass correction. -->
+    <string name="ar_align_reset">Сбросить</string>
+    <!-- Button that applies the compass correction. -->
+    <string name="ar_align_set">Задать</string>
+    <!-- Label next to the ring marking where the sun is right now. -->
+    <string name="ar_now">Сейчас</string>
+    <!-- Label at the sunrise point of the sun path. %1$s: time such as 06:12. -->
+    <string name="ar_path_sunrise">Восход %1$s</string>
+    <!-- Label at the sunset point of the sun path. %1$s: time such as 20:41. -->
+    <string name="ar_path_sunset">Закат %1$s</string>
+    <!-- Labels on an arrow at the screen edge, telling the user to turn the phone towards the sun. -->
+    <string name="ar_turn_up">Выше</string>
+    <string name="ar_turn_right">Правее</string>
+    <string name="ar_turn_down">Ниже</string>
+    <string name="ar_turn_left">Левее</string>
+    <!-- Virtual pole readout. %1$s: pole height such as "2.00 m", %2$s: distance to the pole, %3$s: shadow length. -->
+    <string name="ar_pole_readout">Столб %1$s, %2$s впереди · тень %3$s</string>
+    <!-- Virtual pole readout when the sun is too low to cast a shadow. %1$s: pole height such as "2.00 m", %2$s: distance to the pole. -->
+    <string name="ar_pole_readout_no_shadow">Столб %1$s, %2$s впереди · нет тени, солнце низко</string>
+
+    <!-- Spoken and shown description of where the sun is relative to where the camera points.
+         Numbers are whole degrees. -->
+    <!-- Without orientation sensors. %1$s: altitude such as 23°, %2$s: bearing such as 215°, %3$s: compass point such as SW. -->
+    <string name="ar_sun_unposed">Солнце на высоте %1$s, азимут %2$s %3$s.</string>
+    <!-- %1$s: one of the ar_sun_* sentences. -->
+    <string name="ar_sun_below_horizon">%1$s Солнце за горизонтом.</string>
+    <string name="ar_sun_ahead_level">Солнце прямо впереди, на уровне взгляда.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_ahead_up">Солнце прямо впереди, на %1$s° выше.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_ahead_down">Солнце прямо впереди, на %1$s° ниже.</string>
+    <string name="ar_sun_behind_level">Солнце позади вас, на уровне взгляда.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_behind_up">Солнце позади вас, на %1$s° выше.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_behind_down">Солнце позади вас, на %1$s° ниже.</string>
+    <!-- %1$s: degrees to the right. -->
+    <string name="ar_sun_right_level">Солнце на %1$s° правее, на уровне взгляда.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees above the view. -->
+    <string name="ar_sun_right_up">Солнце на %1$s° правее и на %2$s° выше.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees below the view. -->
+    <string name="ar_sun_right_down">Солнце на %1$s° правее и на %2$s° ниже.</string>
+    <!-- %1$s: degrees to the left. -->
+    <string name="ar_sun_left_level">Солнце на %1$s° левее, на уровне взгляда.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees above the view. -->
+    <string name="ar_sun_left_up">Солнце на %1$s° левее и на %2$s° выше.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees below the view. -->
+    <string name="ar_sun_left_down">Солнце на %1$s° левее и на %2$s° ниже.</string>
+
+    <!-- Camera access -->
+
+    <string name="ar_camera_title">Путь солнца на вашем небе</string>
+    <string name="ar_camera_body">Направьте телефон на небо, чтобы увидеть, где будет солнце. Изображение с камеры не покидает телефон.</string>
+    <!-- Continues to the system camera permission dialog. -->
+    <string name="ar_camera_continue">Продолжить</string>
+    <string name="ar_camera_use_drawn_sky">Использовать нарисованное небо</string>
+    <!-- Notice: the user declined the camera, so a painted sky is shown instead. -->
+    <string name="ar_camera_off">Камера выключена · нарисованное небо</string>
+    <!-- Notice: camera permission is blocked in system settings, so a painted sky is shown. -->
+    <string name="ar_camera_blocked">Доступ к камере закрыт · нарисованное небо</string>
+    <string name="ar_camera_none">Камера не найдена · нарисованное небо</string>
+    <string name="ar_camera_failed">Камера недоступна · нарисованное небо</string>
+    <string name="ar_camera_use">Использовать камеру</string>
+    <!-- Opens the app\'s page in system settings. -->
+    <string name="ar_camera_open_settings">Открыть настройки</string>
+</resources>

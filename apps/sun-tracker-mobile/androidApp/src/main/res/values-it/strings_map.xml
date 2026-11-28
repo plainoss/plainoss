@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_style_streets">Strade</string>
+    <string name="map_style_dark">Scura</string>
+    <string name="map_style_satellite">Satellite</string>
+    <string name="map_style_title">Stile mappa</string>
+    <string name="map_style_button_description">Stile mappa: %1$s. Cambia stile mappa.</string>
+    <string name="map_description">Mappa. Trascina il segnaposto o tieni premuto su un punto per spostarlo.</string>
+    <string name="map_move_pin">Sposta segnaposto</string>
+    <string name="map_stop_moving_pin">Smetti di spostare il segnaposto</string>
+    <string name="map_offline">Mappa offline — le indicazioni del sole funzionano comunque</string>
+    <string name="map_retry">Riprova</string>
+    <string name="map_sun_below_horizon">Il sole è sotto l\'orizzonte</string>
+    <string name="map_north_up">Orienta la mappa a nord</string>
+    <string name="map_show_pin">Mostra segnaposto</string>
+    <string name="map_use_my_location">Usa la mia posizione</string>
+    <string name="map_pin_pan_hint">Sposta la mappa per posizionare il segnaposto</string>
+    <string name="map_pin_confirm_question">Spostare il segnaposto qui?</string>
+    <string name="map_pin_cancel">Annulla</string>
+    <string name="map_pin_set_here">Imposta posizione qui</string>
+    <string name="map_sun_position">Altezza %1$s · Azimut %2$s %3$s</string>
+    <string name="map_shadow_short">Ombra %1$s verso %2$s</string>
+    <string name="map_show_shadow_details">Mostra dettagli ombra</string>
+    <string name="map_hide_shadow_details">Nascondi dettagli ombra</string>
+    <string name="map_shadow_title">Ombra</string>
+    <string name="map_no_shadow">Nessuna ombra</string>
+    <string name="map_shadow_toward">Verso %1$s %2$s</string>
+    <string name="map_shadow_ratio">"Altezza : ombra  1 : %1$s"</string>
+    <string name="map_pole_height">Altezza palo</string>
+    <string name="map_pole_height_in_metres">Altezza del palo in metri</string>
+    <string name="map_pole_height_in_feet">Altezza del palo in piedi</string>
+    <string name="map_unit_metres">metri</string>
+    <string name="map_unit_feet">piedi</string>
+    <string name="map_height_metres">%1$s metri</string>
+    <string name="map_height_feet">%1$s piedi</string>
+    <string name="map_pole_preset_person">Persona %1$s</string>
+    <string name="map_pole_height_empty">Inserisci un\'altezza</string>
+    <string name="map_pole_height_not_a_number">Inserisci un numero</string>
+    <string name="map_pole_height_out_of_range">Usa %1$s</string>
+    <string name="map_overlay_summary">Alba in direzione %1$s alle %2$s, tramonto in direzione %3$s alle %4$s, ombra di %5$s verso %6$s.</string>
+    <string name="map_overlay_summary_night">Alba in direzione %1$s alle %2$s, tramonto in direzione %3$s alle %4$s, il sole è sotto l\'orizzonte.</string>
+    <string name="map_overlay_summary_sunrise_only">Alba in direzione %1$s alle %2$s, ombra di %3$s verso %4$s.</string>
+    <string name="map_overlay_summary_sunrise_only_night">Alba in direzione %1$s alle %2$s, il sole è sotto l\'orizzonte.</string>
+    <string name="map_overlay_summary_sunset_only">Tramonto in direzione %1$s alle %2$s, ombra di %3$s verso %4$s.</string>
+    <string name="map_overlay_summary_sunset_only_night">Tramonto in direzione %1$s alle %2$s, il sole è sotto l\'orizzonte.</string>
+    <string name="map_overlay_summary_no_events">Ombra di %1$s verso %2$s.</string>
+    <string name="map_overlay_summary_no_events_night">Il sole è sotto l\'orizzonte.</string>
+    <string-array name="map_wind_names">
+        <item>nord</item>
+        <item>nord-est</item>
+        <item>est</item>
+        <item>sud-est</item>
+        <item>sud</item>
+        <item>sud-ovest</item>
+        <item>ovest</item>
+        <item>nord-ovest</item>
+    </string-array>
+    <string name="place_search_hint">Cerca un luogo o delle coordinate</string>
+    <string name="place_search_hint_coordinates">Coordinate, ad es. 48.14, 11.58</string>
+    <string name="place_clear_search">Cancella ricerca</string>
+    <string name="place_search_unavailable">La ricerca di indirizzi non è disponibile su questo dispositivo. Inserisci invece le coordinate.</string>
+    <string name="place_results">Risultati</string>
+    <string name="place_favorites">Preferiti</string>
+    <string name="place_recent">Recenti</string>
+    <string name="place_search_failed">Ricerca non riuscita. Controlla la connessione e riprova.</string>
+    <string name="place_try_again">Riprova</string>
+    <string name="place_saved_empty">I luoghi che scegli compaiono qui. Aggiungine uno ai preferiti per tenerlo in cima.</string>
+    <string name="place_use_my_location">Usa la mia posizione</string>
+    <string name="place_locating">Ricerca della posizione…</string>
+    <string name="place_location_permission_missing">Consenti l\'accesso alla posizione per usare il luogo in cui ti trovi.</string>
+    <string name="place_location_disabled">La geolocalizzazione è disattivata nelle impostazioni di sistema.</string>
+    <string name="place_location_unavailable">Impossibile rilevare la posizione. Riprova all\'aperto.</string>
+    <string name="place_location_idle">Orari del sole per il luogo in cui ti trovi</string>
+    <string name="place_no_results_coordinates">Impossibile usare queste coordinate. Prova latitudine, longitudine come 48.14, 11.58.</string>
+    <string name="place_no_results_no_search">La ricerca di indirizzi non è disponibile su questo dispositivo. Inserisci coordinate come 48.14, 11.58.</string>
+    <string name="place_no_results">Nessun luogo trovato per «%1$s». Controlla l\'ortografia o inserisci coordinate come 48.14, 11.58.</string>
+    <string name="place_sun_up_all_day">Il sole non tramonta</string>
+    <string name="place_sun_down_all_day">Il sole non sorge</string>
+    <string name="place_sun_times">"↑ %1$s  ↓ %2$s"</string>
+    <string name="place_sun_times_spoken">alba %1$s  tramonto %2$s</string>
+    <string name="place_show_sun_for">Mostra il sole per %1$s</string>
+    <string name="place_add_favorite">Aggiungi %1$s ai preferiti</string>
+    <string name="place_remove_favorite">Rimuovi %1$s dai preferiti</string>
+    <string name="place_remove_recent">Rimuovi %1$s dai recenti</string>
+    <string name="place_current_location">Posizione attuale</string>
+    <string name="place_dropped_pin">Segnaposto</string>
+    <string name="place_unnamed">Luogo senza nome</string>
+    <!-- Shown instead of the map on phones without Google Play services. -->
+    <string name="map_unavailable">La mappa richiede i servizi Google Play, non presenti su questo telefono. Orari del sole, direzioni e ombre funzionano comunque.</string>
+</resources>

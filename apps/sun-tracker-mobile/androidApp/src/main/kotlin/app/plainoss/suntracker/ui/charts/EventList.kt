@@ -25,10 +25,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.state.SunState
 import app.plainoss.suntracker.ui.theme.PhaseColors
@@ -66,7 +69,7 @@ private fun GroupedEventRow(model: DayModel, sun: SunState, index: Int, next: In
         zoneId = model.place.zoneId,
         isNext = index == next,
         isPast = row.timeMillis != null && row.timeMillis <= sun.epochMillis,
-        relative = if (index == next) relativeLabel(row.timeMillis!! - sun.epochMillis) else null,
+        relative = if (index == next) relativeLabel(LocalResources.current, row.timeMillis!! - sun.epochMillis) else null,
         onClick = { row.timeMillis?.let(onScrub) },
         modifier = modifier.padding(bottom = 2.dp).clip(shape).background(cardColor),
     )
@@ -87,8 +90,11 @@ private fun EventRowItem(
     val contentAlpha by animateFloatAsState(if (isPast) 0.55f else 1f, label = "eventAlpha")
     val swatch = row.event?.let(PhaseColors::ofEvent) ?: PhaseColors.Sun
     val time = row.timeMillis?.let { SunCalendar.formatTime(it, zoneId) } ?: "—"
+    val resources = LocalResources.current
+    val name = row.name(resources)
+    val detail = row.detail.text(resources)
     val interaction = if (row.timeMillis != null) {
-        Modifier.clickable(onClickLabel = "Show ${row.name} on the dial", onClick = onClick)
+        Modifier.clickable(onClickLabel = stringResource(R.string.chart_event_show_on_dial, name), onClick = onClick)
     } else {
         Modifier.semantics(mergeDescendants = true) {}
     }
@@ -111,11 +117,11 @@ private fun EventRowItem(
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                row.name,
+                name,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = if (isNext) FontWeight.SemiBold else FontWeight.Normal,
             )
-            Text(row.detail, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            Text(detail, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
         }
         Spacer(Modifier.width(12.dp))
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.Center) {

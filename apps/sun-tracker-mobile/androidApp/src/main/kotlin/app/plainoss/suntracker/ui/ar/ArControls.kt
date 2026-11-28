@@ -23,8 +23,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.plainoss.suntracker.AppUiState
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.SunUiActions
 import app.plainoss.suntracker.ui.components.AppIcons
 import app.plainoss.suntracker.ui.components.DateBar
@@ -56,10 +58,10 @@ fun ArControls(
         ) {
             Icon(AppIcons.Sun, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Find sun")
+            Text(stringResource(R.string.ar_find_sun))
         }
-        ArChip("Pole shadow", AppIcons.Pole, selected = poleOn, onClick = onTogglePole, tag = "ar_shadow_toggle")
-        ArChip(if (aligned) "Aligned" else "Align", AppIcons.Compass, selected = aligned, onClick = onAlign, tag = "ar_align")
+        ArChip(stringResource(R.string.ar_pole_shadow), AppIcons.Pole, selected = poleOn, onClick = onTogglePole, tag = "ar_shadow_toggle")
+        ArChip(stringResource(if (aligned) R.string.ar_aligned else R.string.ar_align), AppIcons.Compass, selected = aligned, onClick = onAlign, tag = "ar_align")
     }
     Column(modifier.fillMaxWidth()) {
         if (!compact) {

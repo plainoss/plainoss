@@ -10,6 +10,7 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.plainoss.suntracker.ui.SunApp
+import app.plainoss.suntracker.ui.i18n.applyFormatLabels
 import app.plainoss.suntracker.ui.theme.SunTheme
 
 class MainActivity : ComponentActivity() {
@@ -21,6 +22,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        applyFormatLabels(resources)
         enableEdgeToEdge()
         setContent {
             val ui by viewModel.state.collectAsStateWithLifecycle()

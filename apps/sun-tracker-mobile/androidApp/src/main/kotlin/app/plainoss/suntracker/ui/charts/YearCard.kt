@@ -1,5 +1,7 @@
 package app.plainoss.suntracker.ui.charts
 
+import android.text.format.DateFormat
+import androidx.annotation.StringRes
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -36,6 +38,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
@@ -45,25 +48,29 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.core.Season
 import app.plainoss.suntracker.core.Seasons
 import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.state.SunState
-import app.plainoss.suntracker.ui.components.shortLabel
+import app.plainoss.suntracker.ui.i18n.monthInitial
+import app.plainoss.suntracker.ui.i18n.shortLabel
 import app.plainoss.suntracker.ui.theme.PhaseColors
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.toJavaLocalDate
 
 /** Fill for each of [YearBands.levels], darkest first, painted over a night background. */
 private val LevelColors = listOf(PhaseColors.Astronomical, PhaseColors.Nautical, PhaseColors.Blue, PhaseColors.Day)
 private val LegendEntries = listOf(
-    "Night" to PhaseColors.Night,
-    "Astronomical" to PhaseColors.Astronomical,
-    "Nautical" to PhaseColors.Nautical,
-    "Civil" to PhaseColors.Blue,
-    "Daylight" to PhaseColors.Day,
+    R.string.chart_legend_night to PhaseColors.Night,
+    R.string.chart_legend_astronomical to PhaseColors.Astronomical,
+    R.string.chart_legend_nautical to PhaseColors.Nautical,
+    R.string.chart_legend_civil to PhaseColors.Blue,
+    R.string.chart_legend_daylight to PhaseColors.Day,
 )
-private val MonthLetters = listOf("J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D")
 
 /** Plot area of the year graph: one column per day, local clock time running down from midnight. */
 private class YearFrame(size: Size, density: Density) {
@@ -85,11 +92,16 @@ private class YearFrame(size: Size, density: Density) {
 internal fun YearCard(graph: YearGraph?, sun: SunState, onSelectDate: (LocalDate) -> Unit, modifier: Modifier = Modifier) {
     val year = sun.date.year
     val subtitle = graph?.let {
-        "Shortest ${it.shortest.date.dayMonth()} · ${Format.duration(it.shortest.dayLengthMillis)}, " +
-            "longest ${it.longest.date.dayMonth()} · ${Format.duration(it.longest.dayLengthMillis)}"
-    } ?: "Working out the whole year…"
+        stringResource(
+            R.string.chart_year_subtitle,
+            it.shortest.date.dayMonth(),
+            Format.duration(it.shortest.dayLengthMillis),
+            it.longest.date.dayMonth(),
+            Format.duration(it.longest.dayLengthMillis),
+        )
+    } ?: stringResource(R.string.chart_year_computing)
     ChartCard(modifier) {
-        CardTitle("Sunlight in $year", subtitle)
+        CardTitle(stringResource(R.string.chart_year_title, year), subtitle)
         Spacer(Modifier.height(16.dp))
         Crossfade(graph, animationSpec = tween(400), label = "yearGraph") { g ->
             val chartModifier = Modifier.fillMaxWidth().height(240.dp)
@@ -110,10 +122,16 @@ private fun YearChart(graph: YearGraph, sun: SunState, onSelectDate: (LocalDate)
     val currentDate by rememberUpdatedState(sun.date)
     val currentOnSelect by rememberUpdatedState(onSelectDate)
     val today = remember(sun.zoneId) { SunCalendar.localDate(System.currentTimeMillis(), sun.zoneId) }
-    val description = "Sun graph for ${graph.year}, local time of day against the months. " +
-        "Shortest day ${graph.shortest.date.dayMonth()} with ${Format.duration(graph.shortest.dayLengthMillis)} of daylight, " +
-        "longest ${graph.longest.date.dayMonth()} with ${Format.duration(graph.longest.dayLengthMillis)}. " +
-        "Selected ${sun.date.shortLabel()}. Tap or drag to pick a date."
+    val description = stringResource(
+        R.string.chart_year_description,
+        graph.year,
+        graph.shortest.date.dayMonth(),
+        Format.duration(graph.shortest.dayLengthMillis),
+        graph.longest.date.dayMonth(),
+        Format.duration(graph.longest.dayLengthMillis),
+        sun.date.shortLabel(),
+    )
+    val monthLetters = remember { (1..12).map { monthInitial(it) } }
 
     fun pick(x: Float, width: Float, density: Density) {
         val frame = YearFrame(Size(width, 1f), density)
@@ -153,7 +171,7 @@ private fun YearChart(graph: YearGraph, sun: SunState, onSelectDate: (LocalDate)
                 val labelStyle = TextStyle(color = labelColor, fontSize = 11.sp, fontFeatureSettings = "tnum")
                 val hourLabels = (0..24 step 6).map { it to measurer.measure(it.toString().padStart(2, '0'), labelStyle) }
                 val monthStarts = graph.days.withIndex().filter { it.value.date.day == 1 }.map { it.index }
-                val monthLabels = MonthLetters.map { measurer.measure(it, labelStyle) }
+                val monthLabels = monthLetters.map { measurer.measure(it, labelStyle) }
                 onDrawBehind {
                     drawRect(PhaseColors.Night, Offset(frame.left, frame.top), Size(frame.width, frame.bottom - frame.top))
                     paths.forEachIndexed { level, path -> drawPath(path, LevelColors[level]) }
@@ -206,7 +224,7 @@ private fun YearPlaceholder(modifier: Modifier) {
             .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp)),
         contentAlignment = Alignment.Center,
     ) {
-        Text("Calculating the year…", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.chart_year_calculating), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -217,7 +235,7 @@ private fun Legend() {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(10.dp).background(color, RoundedCornerShape(3.dp)))
                 Spacer(Modifier.width(6.dp))
-                Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -231,19 +249,21 @@ private fun SeasonChips(year: Int, sun: SunState, onSelectDate: (LocalDate) -> U
             FilterChip(
                 selected = sun.date == date,
                 onClick = { onSelectDate(date) },
-                label = { Text("${seasonName(season)} · ${date.dayMonth()}") },
+                label = { Text(stringResource(R.string.chart_season_chip, stringResource(seasonName(season)), date.dayMonth())) },
                 modifier = Modifier.testTag("chart_season_${season.name}"),
             )
         }
     }
 }
 
-private fun seasonName(season: Season): String = when (season) {
-    Season.MarchEquinox -> "March equinox"
-    Season.JuneSolstice -> "June solstice"
-    Season.SeptemberEquinox -> "September equinox"
-    Season.DecemberSolstice -> "December solstice"
+@StringRes
+private fun seasonName(season: Season): Int = when (season) {
+    Season.MarchEquinox -> R.string.chart_season_march_equinox
+    Season.JuneSolstice -> R.string.chart_season_june_solstice
+    Season.SeptemberEquinox -> R.string.chart_season_september_equinox
+    Season.DecemberSolstice -> R.string.chart_season_december_solstice
 }
 
-/** "21 Jun". */
-private fun LocalDate.dayMonth(): String = "$day ${month.name.take(3).lowercase().replaceFirstChar { it.uppercase() }}"
+/** Day and short month in the device language, e.g. "21 Jun". */
+private fun LocalDate.dayMonth(locale: Locale = Locale.getDefault()): String =
+    toJavaLocalDate().format(DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "dMMM"), locale))

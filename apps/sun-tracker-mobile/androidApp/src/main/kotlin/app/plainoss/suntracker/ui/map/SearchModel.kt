@@ -1,10 +1,21 @@
 package app.plainoss.suntracker.ui.map
 
+import androidx.annotation.StringRes
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.PolarCondition
 import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.core.SunDay
 import app.plainoss.suntracker.geo.GeoPoint
 import app.plainoss.suntracker.state.Place
+
+/** Sunrise and sunset for a result row; the UI turns it into text. */
+sealed interface SunPreview {
+    data object UpAllDay : SunPreview
+    data object DownAllDay : SunPreview
+
+    /** Local times, e.g. "07:36", or "—" when the event does not happen. */
+    data class Times(val sunrise: String, val sunset: String) : SunPreview
+}
 
 /** What the search list shows for the current query. */
 sealed interface SearchState {
@@ -23,23 +34,21 @@ object SearchModel {
 
     fun isCoordinates(text: String): Boolean = GeoPoint.parse(text) != null
 
-    /** Tiny sunrise/sunset preview for a result row, e.g. "↑ 07:36  ↓ 16:26". */
-    fun sunPreview(day: SunDay, zoneId: String): String = when (day.polar) {
-        PolarCondition.MidnightSun -> "Sun up all day"
-        PolarCondition.PolarNight -> "Sun down all day"
+    /** Tiny sunrise/sunset preview for a result row, shown as e.g. "↑ 07:36  ↓ 16:26". */
+    fun sunPreview(day: SunDay, zoneId: String): SunPreview = when (day.polar) {
+        PolarCondition.MidnightSun -> SunPreview.UpAllDay
+        PolarCondition.PolarNight -> SunPreview.DownAllDay
         PolarCondition.None -> {
             fun t(millis: Long?) = millis?.let { SunCalendar.formatTime(it, zoneId) } ?: "—"
-            "↑ ${t(day.sunrise)}  ↓ ${t(day.sunset)}"
+            SunPreview.Times(t(day.sunrise), t(day.sunset))
         }
     }
 
-    /** Spoken form of [sunPreview]. */
-    fun spokenPreview(preview: String): String = preview.replace("↑", "sunrise").replace("↓", "sunset")
-
-    /** Message for an empty result list. */
-    fun noResultsMessage(query: String, canSearchAddresses: Boolean): String = when {
-        isCoordinates(query) -> "Couldn't use these coordinates. Try latitude, longitude like 48.14, 11.58."
-        !canSearchAddresses -> "Address search isn't available on this device. Enter coordinates like 48.14, 11.58 or pick on the map."
-        else -> "No places found for “${query.trim()}”. Check the spelling, or enter coordinates like 48.14, 11.58."
+    /** Message for an empty result list; formatted with the trimmed query as its only argument. */
+    @StringRes
+    fun noResultsMessage(query: String, canSearchAddresses: Boolean): Int = when {
+        isCoordinates(query) -> R.string.place_no_results_coordinates
+        !canSearchAddresses -> R.string.place_no_results_no_search
+        else -> R.string.place_no_results
     }
 }

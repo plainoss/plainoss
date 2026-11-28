@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App shell -->
+
+    <!-- Bottom navigation tab showing the sun's path across the sky. -->
+    <string name="tab_sky">Bầu trời</string>
+    <!-- Bottom navigation tab showing sun directions and shadows on a map. -->
+    <string name="tab_map">Bản đồ</string>
+    <!-- Bottom navigation tab for the augmented reality camera view. Keep it very short. -->
+    <string name="tab_ar">AR</string>
+    <string name="app_location_disabled">Vị trí đang tắt. Hãy bật trong cài đặt hệ thống hoặc tìm một địa điểm.</string>
+    <string name="app_location_unavailable">Không xác định được vị trí. Hãy thử lại ở ngoài trời hoặc tìm một địa điểm.</string>
+    <!-- Button that closes a dialog or panel without changing anything. -->
+    <string name="app_cancel">Hủy</string>
+    <!-- Screen reader label of the location button. %1$s: place name, %2$s: its address or region line. -->
+    <string name="app_location_chip">Vị trí %1$s, %2$s. Thay đổi vị trí.</string>
+
+    <!-- About footer -->
+
+    <!-- %1$s: app name, %2$s: version number such as 1.2.0. -->
+    <string name="about_version">%1$s %2$s</string>
+    <string name="about_summary">Miễn phí và mã nguồn mở, do PlainOSS phát triển. Không quảng cáo, không theo dõi: mọi phép tính mặt trời đều chạy trên điện thoại của bạn.</string>
+    <!-- Data and algorithm credits. Keep product and organisation names as they are. -->
+    <string name="about_credits">Vị trí mặt trời: thuật toán mặt trời của NOAA. Múi giờ: cơ sở dữ liệu IANA tz và timezone-boundary-builder (ODbL, © những người đóng góp OpenStreetMap).</string>
+    <string name="about_privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="about_source_code">Mã nguồn</string>
+    <string name="about_report_issue">Báo cáo sự cố</string>
+
+    <!-- Date bar and year strip -->
+
+    <string name="date_previous_day">Ngày trước</string>
+    <string name="date_next_day">Ngày sau</string>
+    <string name="date_previous_month">Tháng trước</string>
+    <string name="date_next_month">Tháng sau</string>
+    <string name="date_previous_year">Năm trước</string>
+    <string name="date_next_year">Năm sau</string>
+    <!-- Screen reader label of the date button while the year strip is open. %1$s: full date, e.g. "Saturday, 28 November 2026". -->
+    <string name="date_button_hide_year">Ngày %1$s. Ẩn dải năm để chọn ngày.</string>
+    <!-- Screen reader label of the date button while the year strip is closed. %1$s: full date. -->
+    <string name="date_button_show_year">Ngày %1$s. Hiện dải năm để chọn ngày.</string>
+    <!-- Screen reader label of the date button that opens a calendar. %1$s: full date. -->
+    <string name="date_button_choose">Ngày %1$s. Chọn ngày.</string>
+    <!-- Confirms the day picked in the calendar dialog. -->
+    <string name="date_show_day">Xem ngày</string>
+    <!-- Opens a calendar to type or pick an exact date. -->
+    <string name="date_exact">Ngày cụ thể</string>
+    <!-- Closes the year strip. -->
+    <string name="date_done">Xong</string>
+    <!-- Chip that returns to the current date and time. -->
+    <string name="date_now">Bây giờ</string>
+    <!-- Screen reader label of the Now chip. -->
+    <string name="date_back_to_now">Quay về hiện tại</string>
+    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$s: the year. -->
+    <string name="date_year_strip">Năm %1$s. Kéo để chọn ngày.</string>
+
+    <!-- Time ribbon -->
+
+    <!-- Screen reader label of the draggable time ribbon. %1$s: time such as 14:05, %2$s: light phase such as "Golden hour". -->
+    <string name="ribbon_description">Thời gian %1$s, %2$s. Kéo để đổi thời gian.</string>
+    <string name="ribbon_back_hour">Lùi một giờ</string>
+    <string name="ribbon_forward_hour">Tiến một giờ</string>
+    <string name="ribbon_back_ten_minutes">Lùi mười phút</string>
+    <string name="ribbon_forward_ten_minutes">Tiến mười phút</string>
+
+    <!-- AR view -->
+
+    <!-- Screen reader text of the AR readout. %1$s: time, %2$s: light phase, %3$s: sun altitude such as 23°, %4$s: azimuth such as "215° SW". -->
+    <string name="ar_hud_description">%1$s, %2$s. Độ cao mặt trời %3$s, phương vị %4$s.</string>
+    <!-- Very short label for the sun's altitude (height above the horizon) in degrees. -->
+    <string name="ar_hud_altitude">Cao</string>
+    <!-- Very short label for the sun's azimuth (compass bearing) in degrees. -->
+    <string name="ar_hud_azimuth">PV</string>
+    <string name="ar_no_compass">Điện thoại này không có la bàn nên chế độ xem không thể theo hướng bạn chỉ.</string>
+    <string name="ar_compass_hint">La bàn có thể bị lệch. Hãy lắc điện thoại theo hình số 8 hoặc căn chỉnh theo mặt trời.</string>
+    <string name="ar_hide_compass_hint">Ẩn gợi ý la bàn</string>
+    <!-- Button that briefly guides the user towards the sun. -->
+    <string name="ar_find_sun">Tìm mặt trời</string>
+    <!-- Toggle that places a virtual pole and its shadow in the view. -->
+    <string name="ar_pole_shadow">Bóng cột</string>
+    <!-- Action that corrects the compass by pointing at the real sun. -->
+    <string name="ar_align">Căn chỉnh</string>
+    <!-- State of the Align toggle once the compass was corrected. -->
+    <string name="ar_aligned">Đã căn chỉnh</string>
+    <!-- "Set" must match the label of ar_align_set. -->
+    <string name="ar_align_instructions">Hướng tâm ngắm vào mặt trời thật, rồi nhấn Đặt. Đừng nhìn thẳng vào mặt trời.</string>
+    <string name="ar_align_needs_sun">Cần có mặt trời thật trên trời để căn chỉnh. Hãy thử lại vào ban ngày.</string>
+    <!-- %1$s: signed compass correction such as +12° or −7°. -->
+    <string name="ar_align_correction">Hiệu chỉnh hiện tại %1$s</string>
+    <!-- Removes the compass correction. -->
+    <string name="ar_align_reset">Đặt lại</string>
+    <!-- Button that applies the compass correction. -->
+    <string name="ar_align_set">Đặt</string>
+    <!-- Label next to the ring marking where the sun is right now. -->
+    <string name="ar_now">Bây giờ</string>
+    <!-- Label at the sunrise point of the sun path. %1$s: time such as 06:12. -->
+    <string name="ar_path_sunrise">Mọc %1$s</string>
+    <!-- Label at the sunset point of the sun path. %1$s: time such as 20:41. -->
+    <string name="ar_path_sunset">Lặn %1$s</string>
+    <!-- Labels on an arrow at the screen edge, telling the user to turn the phone towards the sun. -->
+    <string name="ar_turn_up">Xoay lên</string>
+    <string name="ar_turn_right">Xoay sang phải</string>
+    <string name="ar_turn_down">Xoay xuống</string>
+    <string name="ar_turn_left">Xoay sang trái</string>
+    <!-- Virtual pole readout. %1$s: pole height such as "2.00 m", %2$s: distance to the pole, %3$s: shadow length. -->
+    <string name="ar_pole_readout">Cột %1$s, cách %2$s phía trước · bóng %3$s</string>
+    <!-- Virtual pole readout when the sun is too low to cast a shadow. %1$s: pole height such as "2.00 m", %2$s: distance to the pole. -->
+    <string name="ar_pole_readout_no_shadow">Cột %1$s, cách %2$s phía trước · không có bóng, mặt trời quá thấp</string>
+
+    <!-- Spoken and shown description of where the sun is relative to where the camera points.
+         Numbers are whole degrees. -->
+    <!-- Without orientation sensors. %1$s: altitude such as 23°, %2$s: bearing such as 215°, %3$s: compass point such as SW. -->
+    <string name="ar_sun_unposed">Mặt trời ở độ cao %1$s, phương vị %2$s %3$s.</string>
+    <!-- %1$s: one of the ar_sun_* sentences. -->
+    <string name="ar_sun_below_horizon">%1$s Mặt trời ở dưới đường chân trời.</string>
+    <string name="ar_sun_ahead_level">Mặt trời ở ngay phía trước, ngang tầm mắt.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_ahead_up">Mặt trời ở ngay phía trước, cao hơn %1$s°.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_ahead_down">Mặt trời ở ngay phía trước, thấp hơn %1$s°.</string>
+    <string name="ar_sun_behind_level">Mặt trời ở sau lưng bạn, ngang tầm mắt.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_behind_up">Mặt trời ở sau lưng bạn, cao hơn %1$s°.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_behind_down">Mặt trời ở sau lưng bạn, thấp hơn %1$s°.</string>
+    <!-- %1$s: degrees to the right. -->
+    <string name="ar_sun_right_level">Mặt trời lệch %1$s° về bên phải, ngang tầm mắt.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees above the view. -->
+    <string name="ar_sun_right_up">Mặt trời lệch %1$s° về bên phải, cao hơn %2$s°.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees below the view. -->
+    <string name="ar_sun_right_down">Mặt trời lệch %1$s° về bên phải, thấp hơn %2$s°.</string>
+    <!-- %1$s: degrees to the left. -->
+    <string name="ar_sun_left_level">Mặt trời lệch %1$s° về bên trái, ngang tầm mắt.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees above the view. -->
+    <string name="ar_sun_left_up">Mặt trời lệch %1$s° về bên trái, cao hơn %2$s°.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees below the view. -->
+    <string name="ar_sun_left_down">Mặt trời lệch %1$s° về bên trái, thấp hơn %2$s°.</string>
+
+    <!-- Camera access -->
+
+    <string name="ar_camera_title">Xem đường đi của mặt trời trên bầu trời của bạn</string>
+    <string name="ar_camera_body">Hướng điện thoại lên bầu trời để xem mặt trời sẽ ở đâu. Hình ảnh camera không bao giờ rời khỏi điện thoại của bạn.</string>
+    <!-- Continues to the system camera permission dialog. -->
+    <string name="ar_camera_continue">Tiếp tục</string>
+    <string name="ar_camera_use_drawn_sky">Dùng bầu trời vẽ sẵn</string>
+    <!-- Notice: the user declined the camera, so a painted sky is shown instead. -->
+    <string name="ar_camera_off">Camera tắt · bầu trời vẽ sẵn</string>
+    <!-- Notice: camera permission is blocked in system settings, so a painted sky is shown. -->
+    <string name="ar_camera_blocked">Quyền truy cập camera đang tắt · bầu trời vẽ sẵn</string>
+    <string name="ar_camera_none">Không tìm thấy camera · bầu trời vẽ sẵn</string>
+    <string name="ar_camera_failed">Không dùng được camera · bầu trời vẽ sẵn</string>
+    <string name="ar_camera_use">Dùng camera</string>
+    <!-- Opens the app\'s page in system settings. -->
+    <string name="ar_camera_open_settings">Mở cài đặt</string>
+</resources>

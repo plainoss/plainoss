@@ -47,12 +47,15 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.SunUiActions
 import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.core.SunCalendar
@@ -62,6 +65,7 @@ import app.plainoss.suntracker.ui.components.AppIcons
 import app.plainoss.suntracker.ui.components.DateBar
 import app.plainoss.suntracker.ui.components.TimeRibbon
 import app.plainoss.suntracker.ui.components.minuteOfDay
+import app.plainoss.suntracker.ui.theme.Names
 import app.plainoss.suntracker.ui.theme.TabularNumbers
 
 /** Same ink as the app's dark theme, translucent so the landscape glows through. */
@@ -171,6 +175,9 @@ private fun DetailsPeek(
     val chevron by animateFloatAsState(if (expanded) 0f else 180f, label = "chevron")
     val today = skyDay.today
     val zone = state.zoneId
+    val resources = LocalResources.current
+    val clickLabel = stringResource(if (expanded) R.string.sky_details_hide else R.string.sky_details_show)
+    val panelState = stringResource(if (expanded) R.string.sky_details_expanded else R.string.sky_details_collapsed)
 
     Column(
         Modifier
@@ -184,29 +191,30 @@ private fun DetailsPeek(
                     drag = 0f
                 },
             )
-            .clickable(role = Role.Button, onClickLabel = if (expanded) "Hide sun details" else "Show sun details") {
+            .clickable(role = Role.Button, onClickLabel = clickLabel) {
                 onExpandedChange(!expanded)
             }
-            .semantics { stateDescription = if (expanded) "Expanded" else "Collapsed" }
+            .semantics { stateDescription = panelState }
             .padding(horizontal = 12.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(Modifier.size(width = 36.dp, height = 4.dp).background(PanelContent.copy(alpha = 0.35f), RoundedCornerShape(2.dp)))
         Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                val polar = polarMessage(today)
+                val polar = polarMessage(resources, today)
                 if (polar != null) {
                     Text(polar, style = MaterialTheme.typography.titleSmall)
                 } else {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        PeekTime("Sunrise", today.sunrise?.let { SunCalendar.formatTime(it, zone) } ?: "none")
-                        PeekTime("Sunset", today.sunset?.let { SunCalendar.formatTime(it, zone) } ?: "none")
-                        PeekTime("Day", dayLengthText(today), Modifier.testTag(SkyTags.DAY_LENGTH))
+                        val none = stringResource(R.string.sky_peek_none)
+                        PeekTime(stringResource(R.string.event_sunrise), today.sunrise?.let { SunCalendar.formatTime(it, zone) } ?: none)
+                        PeekTime(stringResource(R.string.event_sunset), today.sunset?.let { SunCalendar.formatTime(it, zone) } ?: none)
+                        PeekTime(stringResource(R.string.sky_peek_day), dayLengthText(resources, today), Modifier.testTag(SkyTags.DAY_LENGTH))
                     }
                 }
                 nextEvent?.let {
                     Text(
-                        "Next: ${countdownText(it, state.epochMillis, zone)}",
+                        stringResource(R.string.sky_next_event, countdownText(resources, it, state.epochMillis, zone)),
                         style = MaterialTheme.typography.bodySmall.merge(TabularNumbers),
                         color = PanelContent.copy(alpha = 0.75f),
                     )
@@ -231,12 +239,22 @@ private fun PeekTime(label: String, time: String, modifier: Modifier = Modifier)
 private fun DetailsExpanded(state: SunState, skyDay: SkyDay, modifier: Modifier = Modifier) {
     val today = skyDay.today
     val zone = state.zoneId
+    val resources = LocalResources.current
+    val noneToday = stringResource(R.string.sky_detail_none_today)
     Column(modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         HorizontalDivider(color = PanelContent.copy(alpha = 0.12f))
-        DetailRow("Day length", dayLengthText(today), "${Format.signedDelta(skyDay.dayLengthChangeMillis)} vs. yesterday")
-        DetailRow("Solar noon", SunCalendar.formatTime(today.solarNoonMillis, zone), "Sun at ${Format.degrees(today.noonAltitude)}")
-        DetailRow("Golden hour", phaseWindows(skyDay.spans, SunPhase.GoldenHour, zone) ?: "None today")
-        DetailRow("Blue hour", phaseWindows(skyDay.spans, SunPhase.BlueHour, zone) ?: "None today")
+        DetailRow(
+            stringResource(R.string.sky_detail_day_length),
+            dayLengthText(resources, today),
+            stringResource(R.string.sky_detail_day_length_change, Format.signedDelta(skyDay.dayLengthChangeMillis)),
+        )
+        DetailRow(
+            stringResource(R.string.event_solar_noon),
+            SunCalendar.formatTime(today.solarNoonMillis, zone),
+            stringResource(R.string.sky_detail_noon_altitude, Format.degrees(today.noonAltitude)),
+        )
+        DetailRow(Names.phase(SunPhase.GoldenHour), phaseWindows(skyDay.spans, SunPhase.GoldenHour, zone) ?: noneToday)
+        DetailRow(Names.phase(SunPhase.BlueHour), phaseWindows(skyDay.spans, SunPhase.BlueHour, zone) ?: noneToday)
     }
 }
 

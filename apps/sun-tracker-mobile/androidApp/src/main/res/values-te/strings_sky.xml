@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light phases: names of the stretches of the day by how high the sun is. Shown as titles and labels. -->
+    <string name="phase_night">రాత్రి</string>
+    <string name="phase_astronomical_twilight">ఖగోళ సంధ్య</string>
+    <string name="phase_nautical_twilight">నావికా సంధ్య</string>
+    <string name="phase_blue_hour">నీలి వేళ</string>
+    <string name="phase_golden_hour">బంగారు వేళ</string>
+    <string name="phase_daylight">పగలు</string>
+
+    <!-- The same light phase names as they read in the middle of a sentence (lowercase in English),
+         e.g. the last part of "Sun at 14° altitude, south-southwest, golden hour". -->
+    <string name="phase_night_in_sentence">రాత్రి</string>
+    <string name="phase_astronomical_twilight_in_sentence">ఖగోళ సంధ్య</string>
+    <string name="phase_nautical_twilight_in_sentence">నావికా సంధ్య</string>
+    <string name="phase_blue_hour_in_sentence">నీలి వేళ</string>
+    <string name="phase_golden_hour_in_sentence">బంగారు వేళ</string>
+    <string name="phase_daylight_in_sentence">పగలు</string>
+
+    <!-- Sun events: moments when the sun crosses a phase boundary, listed with their time of day. -->
+    <string name="event_astronomical_dawn">ఖగోళ వేకువ</string>
+    <string name="event_nautical_dawn">నావికా వేకువ</string>
+    <string name="event_civil_dawn">పౌర వేకువ</string>
+    <!-- Morning moment when the blue hour is over. -->
+    <string name="event_blue_hour_morning_end">నీలి వేళ ముగింపు</string>
+    <string name="event_sunrise">సూర్యోదయం</string>
+    <!-- Morning moment when the golden hour is over. -->
+    <string name="event_golden_hour_morning_end">బంగారు వేళ ముగింపు</string>
+    <!-- Evening moment when the golden hour starts. -->
+    <string name="event_golden_hour_evening_start">బంగారు వేళ ప్రారంభం</string>
+    <string name="event_sunset">సూర్యాస్తమయం</string>
+    <!-- Evening moment when the blue hour starts. -->
+    <string name="event_blue_hour_evening_start">నీలి వేళ ప్రారంభం</string>
+    <string name="event_civil_dusk">పౌర సంధ్య ముగింపు</string>
+    <string name="event_nautical_dusk">నావికా సంధ్య ముగింపు</string>
+    <string name="event_astronomical_dusk">ఖగోళ సంధ్య ముగింపు</string>
+    <!-- The moment the sun is highest in the sky. -->
+    <string name="event_solar_noon">సౌర మధ్యాహ్నం</string>
+
+    <!-- Sky tab: top bar and location prompts -->
+    <!-- Screen reader label of the star button. %1$s is a place name, e.g. "Munich". -->
+    <string name="sky_favorite_add">%1$sను ఇష్టమైనవాటికి జోడించండి</string>
+    <!-- Screen reader label of the star button. %1$s is a place name, e.g. "Munich". -->
+    <string name="sky_favorite_remove">%1$sను ఇష్టమైనవాటి నుండి తీసివేయండి</string>
+    <string name="sky_locating">మీ లొకేషన్‌ను కనుగొంటోంది…</string>
+    <string name="sky_fallback_title">మీరు ఉన్న చోట సూర్యుడిని చూడండి</string>
+    <!-- %1$s is the place shown until the user picks one, e.g. "Munich". -->
+    <string name="sky_fallback_body">మీరు మీ లొకేషన్‌ను షేర్ చేసే వరకు లేదా స్థలాన్ని ఎంచుకునే వరకు %1$s చూపబడుతుంది.</string>
+    <!-- Button that asks for the device location. -->
+    <string name="sky_use_my_location">నా లొకేషన్‌ను ఉపయోగించండి</string>
+    <!-- Button that opens the place search. -->
+    <string name="sky_search">వెతకండి</string>
+
+    <!-- Sky tab: readout under the large time -->
+    <!-- Sun altitude above the horizon. %1$s is an angle, e.g. "14.2°". -->
+    <string name="sky_altitude_above">%1$s పైన</string>
+    <!-- Sun altitude below the horizon. %1$s is an angle, e.g. "6.3°". -->
+    <string name="sky_altitude_below">%1$s కింద</string>
+    <!-- Length of the shadow of the pole. %1$s is a length with unit, e.g. "2.40 m". -->
+    <string name="sky_shadow">నీడ %1$s</string>
+
+    <!-- Sky tab: screen reader actions on the sky picture that move the time to an event. -->
+    <string name="sky_action_show_sunrise">సూర్యోదయాన్ని చూపండి</string>
+    <string name="sky_action_show_solar_noon">సౌర మధ్యాహ్నాన్ని చూపండి</string>
+    <string name="sky_action_show_sunset">సూర్యాస్తమయాన్ని చూపండి</string>
+    <!-- Screen reader summary of the sky picture above the horizon. %1$s is the altitude in whole degrees,
+         %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
+    <string name="sky_description_above">సూర్యుడు %1$s° ఎత్తులో, %2$s, %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$s is how far below in whole degrees,
+         %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
+    <string name="sky_description_below">సూర్యుడు క్షితిజానికి %1$s° కింద, %2$s, %3$s</string>
+    <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
+    <string-array name="sky_compass_names">
+        <item>ఉత్తరం</item>
+        <item>ఉత్తర-ఈశాన్యం</item>
+        <item>ఈశాన్యం</item>
+        <item>తూర్పు-ఈశాన్యం</item>
+        <item>తూర్పు</item>
+        <item>తూర్పు-ఆగ్నేయం</item>
+        <item>ఆగ్నేయం</item>
+        <item>దక్షిణ-ఆగ్నేయం</item>
+        <item>దక్షిణం</item>
+        <item>దక్షిణ-నైరుతి</item>
+        <item>నైరుతి</item>
+        <item>పడమర-నైరుతి</item>
+        <item>పడమర</item>
+        <item>పడమర-వాయవ్యం</item>
+        <item>వాయవ్యం</item>
+        <item>ఉత్తర-వాయవ్యం</item>
+    </string-array>
+
+    <!-- Sky tab: details panel at the bottom -->
+    <!-- Screen reader click labels of the details panel. -->
+    <string name="sky_details_show">సూర్యుని వివరాలను చూపండి</string>
+    <string name="sky_details_hide">సూర్యుని వివరాలను దాచండి</string>
+    <!-- Screen reader state of the details panel. -->
+    <string name="sky_details_expanded">విస్తరించబడింది</string>
+    <string name="sky_details_collapsed">కుదించబడింది</string>
+    <!-- Shown instead of a sunrise or sunset time when there is none today. -->
+    <string name="sky_peek_none">లేదు</string>
+    <!-- Short label in front of the day length, e.g. "Day 8 h 45 min". -->
+    <string name="sky_peek_day">పగలు</string>
+    <!-- %1$s is a countdown such as "Sunset in 1 h 12 min" or "Sunrise on Fri, 15 Jan". -->
+    <string name="sky_next_event">తర్వాత: %1$s</string>
+    <string name="sky_detail_day_length">పగటి నిడివి</string>
+    <!-- %1$s is a signed change, e.g. "−2 min 3 s". -->
+    <string name="sky_detail_day_length_change">నిన్నటితో పోలిస్తే %1$s</string>
+    <!-- Sun altitude at solar noon. %1$s is an angle, e.g. "19.6°". -->
+    <string name="sky_detail_noon_altitude">సూర్యుడు %1$s ఎత్తులో</string>
+    <!-- Shown when there is no golden or blue hour today. -->
+    <string name="sky_detail_none_today">ఈరోజు లేదు</string>
+    <string name="sky_countdown_sunrise_soon">ఒక నిమిషంలోపు సూర్యోదయం</string>
+    <string name="sky_countdown_sunset_soon">ఒక నిమిషంలోపు సూర్యాస్తమయం</string>
+    <!-- %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="sky_countdown_sunrise_in">%1$sలో సూర్యోదయం</string>
+    <!-- %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="sky_countdown_sunset_in">%1$sలో సూర్యాస్తమయం</string>
+    <!-- %1$s is a date, e.g. "Fri, 15 Jan". -->
+    <string name="sky_countdown_sunrise_on">%1$sన సూర్యోదయం</string>
+    <!-- %1$s is a date, e.g. "Fri, 15 Jan". -->
+    <string name="sky_countdown_sunset_on">%1$sన సూర్యాస్తమయం</string>
+    <!-- Day length on a day when the sun never sets. -->
+    <string name="sky_day_length_midnight_sun">24 గం, అర్ధరాత్రి సూర్యుడు</string>
+    <!-- Day length on a day when the sun never rises. -->
+    <string name="sky_day_length_polar_night">లేదు, ధ్రువ రాత్రి</string>
+    <string name="sky_polar_midnight_sun">ఈరోజు సూర్యుడు అస్తమించడు</string>
+    <string name="sky_polar_polar_night">ఈరోజు సూర్యుడు ఉదయించడు</string>
+    <!-- Heading above the list of the day's sun events. -->
+    <string name="sky_sun_events_title">సూర్య ఘటనలు</string>
+
+    <!-- Charts: sun altitude over the day -->
+    <string name="chart_altitude_title">సూర్యుని ఎత్తు</string>
+    <!-- %1$s is the highest altitude (e.g. "19.6°"), %2$s the time it is reached (e.g. "12:07"). -->
+    <string name="chart_altitude_subtitle">%2$sకి గరిష్ఠం %1$s</string>
+    <!-- Screen reader summary of the chart. %1$s day length (e.g. "8 h 45 min"), %2$s highest altitude (e.g. "20°"),
+         %3$s time of solar noon (e.g. "12:07"), %4$s the selected time (e.g. "14:30"), %5$s the altitude then (e.g. "14°"). -->
+    <string name="chart_altitude_description">సూర్యుని ఎత్తు చార్ట్. పగటి నిడివి %1$s, %3$sకి సూర్యుడు గరిష్ఠంగా %2$s ఎత్తులో. %4$sకి సూర్యుడు %5$s ఎత్తులో ఉన్నాడు.</string>
+
+    <!-- Charts: list of the day's sun events -->
+    <!-- Screen reader click label of an event row. %1$s is an event name, e.g. "Sunset". -->
+    <string name="chart_event_show_on_dial">%1$sను డయల్‌పై చూపండి</string>
+    <!-- Shown under an event that does not happen today, e.g. sunrise during the polar night. -->
+    <string name="chart_event_missing">ఈ అక్షాంశంలో ఈరోజు జరగదు</string>
+    <!-- Under "Solar noon". %1$s the highest altitude (e.g. "19.6°"), %2$s a compass point (e.g. "S"). -->
+    <string name="chart_event_detail_noon">గరిష్ఠం %1$s, %2$s</string>
+    <!-- Under sunrise or sunset. %1$s is a compass point, e.g. "SE". -->
+    <string name="chart_event_detail_horizon">క్షితిజంపై, %1$s</string>
+    <!-- Under sunrise or sunset when the event does not happen today. -->
+    <string name="chart_event_detail_horizon_unknown">క్షితిజంపై సూర్యుడు</string>
+    <!-- Sun altitude at an event. %1$s is an angle, e.g. "−6°". -->
+    <string name="chart_event_detail_altitude">సూర్యుడు %1$s వద్ద</string>
+    <!-- Sun altitude at an event that starts the blue hour, and how long it lasts.
+         %1$s is an angle (e.g. "−6°"), %2$s a duration (e.g. "23 min"). -->
+    <string name="chart_event_detail_blue_hour">సూర్యుడు %1$s వద్ద · నీలి వేళ %2$s</string>
+    <!-- Sun altitude at an event that starts the golden hour, and how long it lasts.
+         %1$s is an angle (e.g. "6°"), %2$s a duration (e.g. "48 min"). -->
+    <string name="chart_event_detail_golden_hour">సూర్యుడు %1$s వద్ద · బంగారు వేళ %2$s</string>
+    <!-- Time left until the next event, shown under its time. -->
+    <string name="chart_relative_soon">ఒక నిమిషంలోపు</string>
+    <!-- Time left until the next event. %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="chart_relative_in">%1$sలో</string>
+
+    <!-- Charts: sun graph for the whole year -->
+    <!-- %1$s is a year, e.g. 2026. -->
+    <string name="chart_year_title">%1$sలో సూర్యకాంతి</string>
+    <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
+         %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
+    <string name="chart_year_subtitle">అతి చిన్నది %1$s · %2$s, అతి పెద్దది %3$s · %4$s</string>
+    <string name="chart_year_computing">పూర్తి సంవత్సరాన్ని లెక్కిస్తోంది…</string>
+    <string name="chart_year_calculating">సంవత్సరాన్ని లెక్కిస్తోంది…</string>
+    <!-- Screen reader summary of the year graph. %1$s year, %2$s date of the shortest day, %3$s its day length,
+         %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
+    <string name="chart_year_description">%1$s సూర్య గ్రాఫ్, నెలలవారీగా రోజులోని స్థానిక సమయం. అతి చిన్న రోజు %2$s, %3$s పగటి వెలుగు; అతి పెద్ద రోజు %4$s, %5$s. ఎంచుకున్నది %6$s. తేదీని ఎంచుకోవడానికి నొక్కండి లేదా లాగండి.</string>
+    <!-- Legend of the year graph: short names of the light levels, darkest first
+         (night, astronomical, nautical and civil twilight, daylight). -->
+    <string name="chart_legend_night">రాత్రి</string>
+    <string name="chart_legend_astronomical">ఖగోళ</string>
+    <string name="chart_legend_nautical">నావికా</string>
+    <string name="chart_legend_civil">పౌర</string>
+    <string name="chart_legend_daylight">పగలు</string>
+    <string name="chart_season_march_equinox">మార్చి విషువత్తు</string>
+    <string name="chart_season_june_solstice">జూన్ అయనాంతం</string>
+    <string name="chart_season_september_equinox">సెప్టెంబర్ విషువత్తు</string>
+    <string name="chart_season_december_solstice">డిసెంబర్ అయనాంతం</string>
+    <!-- Season shortcut chip. %1$s a season (e.g. "June solstice"), %2$s its date (e.g. "21 Jun"). -->
+    <string name="chart_season_chip">%1$s · %2$s</string>
+</resources>

@@ -1,0 +1,30 @@
+Ferramentas simples. Gratuitas e de código aberto. Sem anúncios, sem excessos e sem outros incómodos.
+
+É esta a abordagem da PlainOSS: ferramentas úteis, sem complicações desnecessárias. Não é preciso criar conta.
+
+O Sun Tracker mostra onde está o sol neste momento e onde estará a qualquer hora, em qualquer dia e em qualquer lugar. Planeie uma fotografia para a hora dourada, escolha o sítio de um canteiro ou de um painel solar, veja quando é que a varanda apanha sol ou limite-se a observar a luz a mudar.
+
+O CÉU NUM RELANCE
+O ecrã inicial é o próprio céu, colorido de acordo com a altura real do sol. Deslize a faixa horária para passar pela noite, pelo crepúsculo, pela hora azul, pela hora dourada e pelo dia, e veja o sol a percorrer o arco de hoje. Um toque leva-o de volta ao momento atual.
+
+DIREÇÕES DO SOL NO MAPA
+Pesquise uma morada, use a sua localização ou marque um ponto. Escolha um mapa de ruas, escuro ou de satélite. O mapa mostra as direções do nascer do sol, do pôr do sol e do sol neste momento, bem como a trajetória do sol em redor do ponto marcado.
+
+SOMBRAS PARA QUALQUER ALTURA
+Introduza a altura de um poste, de uma árvore ou de um muro em metros ou pés. Veja o comprimento e a direção da sombra à hora escolhida, a deslocação da sombra hora a hora ao longo do dia e o percurso da ponta da sombra.
+
+TODAS AS HORAS DO SOL
+Alvorada astronómica, náutica e civil, hora azul, nascer do sol, hora dourada, meio-dia solar com o ângulo máximo do sol, e o mesmo ao fim do dia. Duração do dia e a diferença em relação a ontem. Um gráfico de altitude mostra o dia inteiro; um gráfico anual mostra o nascer do sol, o pôr do sol e o crepúsculo de todos os dias, com solstícios e equinócios. Arraste ao longo do ano para saltar para qualquer data. A noite polar e o sol da meia-noite também são tidos em conta.
+
+TRAJETÓRIA DO SOL EM AR
+Levante o telemóvel para ver a trajetória do sol de hoje sobre a imagem da câmara, com marcas horárias, pontos de nascer e pôr do sol e uma seta que o guia até ao sol. Funciona com a bússola do telemóvel; não precisa de hardware de AR especial.
+
+PRIVACIDADE DE RAIZ
+Sem conta, sem anúncios e sem rastreio na aplicação. Os cálculos do sol são feitos no seu dispositivo. Os seus locais e definições ficam no seu dispositivo. O acesso à localização e à câmara é opcional, e as imagens da câmara nunca saem do seu telemóvel. Os mapas são fornecidos pelo Google Maps e a pesquisa de moradas usa o geocodificador integrado do telemóvel.
+
+PRECISÃO
+As posições são calculadas com o algoritmo solar da NOAA, com um erro muito inferior a um décimo de grau. A vista AR depende da bússola do telemóvel, que pode ser perturbada por metais e aparelhos eletrónicos próximos. Não se destina a navegação nem a utilizações críticas para a segurança.
+
+CÓDIGO ABERTO
+Consulte o código-fonte, comunique problemas ou contribua no GitHub:
+https://github.com/plainoss/plainoss

@@ -72,6 +72,8 @@ object AppIcons {
         moveTo(12f, 3f); lineTo(14.7f, 8.6f); lineTo(20.8f, 9.3f); lineTo(16.3f, 13.5f); lineTo(17.5f, 19.6f)
         lineTo(12f, 16.6f); lineTo(6.5f, 19.6f); lineTo(7.7f, 13.5f); lineTo(3.2f, 9.3f); lineTo(9.3f, 8.6f); close()
     }
+    // Not auto-mirrored: the time ribbon and year strip run left to right in every language,
+    // so "previous" stays on the left.
     val ChevronLeft = icon("ChevronLeft") { moveTo(14.5f, 5.5f); lineTo(8f, 12f); lineTo(14.5f, 18.5f) }
     val ChevronRight = icon("ChevronRight") { moveTo(9.5f, 5.5f); lineTo(16f, 12f); lineTo(9.5f, 18.5f) }
     val ChevronDown = icon("ChevronDown") { moveTo(5.5f, 9.5f); lineTo(12f, 16f); lineTo(18.5f, 9.5f) }

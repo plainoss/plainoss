@@ -1,0 +1,30 @@
+Ferramentas simples. Gratuitas e de código aberto. Sem anúncios, sem excessos e sem outras chateações.
+
+Essa é a proposta da PlainOSS: ferramentas úteis, sem complicação desnecessária. Não é preciso criar conta.
+
+O Sun Tracker mostra onde o sol está agora e onde estará em qualquer horário, em qualquer dia e em qualquer lugar. Planeje uma foto na hora dourada, escolha o lugar de um canteiro ou de um painel solar, descubra quando a varanda pega sol ou simplesmente acompanhe a luz mudando.
+
+O CÉU EM UMA OLHADA
+A tela inicial é o próprio céu, colorido de acordo com a altura real do sol. Deslize a faixa de horário para passar pela noite, pelo crepúsculo, pela hora azul, pela hora dourada e pelo dia, e veja o sol percorrer o arco de hoje. Um toque traz você de volta ao momento atual.
+
+DIREÇÃO DO SOL NO MAPA
+Pesquise um endereço, use sua localização ou marque um ponto. Escolha entre mapa de ruas, escuro ou satélite. O mapa mostra a direção do nascer do sol, do pôr do sol e do sol neste momento, além da trajetória do sol ao redor do ponto marcado.
+
+SOMBRAS PARA QUALQUER ALTURA
+Informe a altura de um poste, uma árvore ou um muro em metros ou pés. Veja o comprimento e a direção da sombra no horário escolhido, o movimento da sombra hora a hora ao longo do dia e o caminho da ponta da sombra.
+
+TODOS OS HORÁRIOS DO SOL
+Alvorada astronômica, náutica e civil, hora azul, nascer do sol, hora dourada, meio-dia solar com o ângulo máximo do sol, e os mesmos horários no fim do dia. Duração do dia e quanto ela mudou em relação a ontem. Um gráfico de altitude mostra o dia inteiro; um gráfico anual mostra o nascer do sol, o pôr do sol e o crepúsculo de todos os dias, com solstícios e equinócios. Arraste ao longo do ano para ir direto a qualquer data. Noite polar e sol da meia-noite também são considerados.
+
+TRAJETÓRIA DO SOL EM AR
+Levante o celular para ver a trajetória do sol de hoje sobre a imagem da câmera, com marcações de hora, pontos de nascer e pôr do sol e uma seta que leva você até o sol. Funciona com a bússola do celular; não é preciso nenhum hardware especial de AR.
+
+PRIVACIDADE DESDE A ORIGEM
+Sem conta, sem anúncios e sem rastreamento no app. Os cálculos do sol são feitos no seu aparelho. Seus locais e configurações ficam no seu aparelho. O acesso à localização e à câmera é opcional, e as imagens da câmera nunca saem do seu celular. Os mapas são fornecidos pelo Google Maps, e a busca de endereços usa o geocodificador integrado do celular.
+
+PRECISÃO
+As posições são calculadas com o algoritmo solar da NOAA, com erro bem abaixo de um décimo de grau. A visualização em AR depende da bússola do celular, que pode sofrer interferência de metais e aparelhos eletrônicos próximos. Não use para navegação nem em situações críticas de segurança.
+
+CÓDIGO ABERTO
+Veja o código-fonte, relate problemas ou contribua no GitHub:
+https://github.com/plainoss/plainoss

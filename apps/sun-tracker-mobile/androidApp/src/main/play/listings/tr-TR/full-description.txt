@@ -1,0 +1,30 @@
+Basit araçlar. Ücretsiz ve açık kaynak. Reklam, gereksiz yük veya başka can sıkıcı şeyler yok.
+
+PlainOSS yaklaşımı budur: gereksiz karmaşa olmadan işe yarayan araçlar. Hesap gerekmez.
+
+Sun Tracker, güneşin şu anda nerede olduğunu ve dünyanın her yerinde, herhangi bir günün herhangi bir saatinde nerede olacağını gösterir. Altın saatte çekeceğiniz fotoğrafı planlayın, bahçe tarhının veya güneş panelinin yerini belirleyin, balkonun ne zaman güneş aldığına bakın ya da sadece ışığın değişimini izleyin.
+
+BİR BAKIŞTA GÖKYÜZÜ
+Ana ekran, güneşin gerçek yüksekliğine göre renklenen gökyüzünün ta kendisidir. Gece, alacakaranlık, mavi saat, altın saat ve gündüz arasında ilerlemek için zaman şeridini kaydırın ve güneşin bugünkü yay boyunca hareketini izleyin. Tek dokunuşla şimdiki zamana dönersiniz.
+
+HARİTADA GÜNEŞ YÖNLERİ
+Bir adres arayın, konumunuzu kullanın veya bir raptiye bırakın. Sokak, koyu veya uydu haritası seçin. Harita gün doğumu, gün batımı ve güneşin şu anki yönünü, ayrıca raptiyenin çevresindeki güneş yolunu gösterir.
+
+HER YÜKSEKLİK İÇİN GÖLGE
+Bir direğin, ağacın veya duvarın yüksekliğini metre ya da fit olarak girin. Seçilen saatte gölgesinin uzunluğunu ve yönünü, gün boyunca saat saat gölgenin hareketini ve gölge ucunun izlediği yolu görün.
+
+TÜM GÜNEŞ VAKİTLERİ
+Astronomik, denizcilik ve sivil şafak, mavi saat, gün doğumu, altın saat, güneşin en yüksek açısıyla birlikte güneş öğlesi ve akşam için de aynıları. Gün uzunluğu ve düne göre ne kadar değiştiği. Yükseklik grafiği tüm günü gösterir; yıllık grafik ise gündönümleri ve ekinokslarla birlikte her günün gün doğumu, gün batımı ve alacakaranlık saatlerini gösterir. Herhangi bir tarihe atlamak için yıl boyunca sürükleyin. Kutup gecesi ve gece yarısı güneşi de hesaba katılır.
+
+AR GÜNEŞ YOLU
+Telefonunuzu kaldırın; bugünkü güneş yolunu saat işaretleri, gün doğumu ve gün batımı noktaları ve sizi güneşe yönlendiren bir okla birlikte kamera görüntüsünün üzerinde görün. Telefonunuzun pusulasıyla çalışır; özel AR donanımı gerekmez.
+
+GİZLİLİK ODAKLI TASARIM
+Uygulamada hesap, reklam ve izleme yok. Güneş hesaplamaları cihazınızda yapılır. Yerleriniz ve ayarlarınız cihazınızda kalır. Konum ve kamera erişimi isteğe bağlıdır; kamera görüntüleri telefonunuzdan asla çıkmaz. Haritalar Google Maps tarafından sağlanır, adres araması ise telefonunuzun yerleşik coğrafi kodlayıcısını kullanır.
+
+DOĞRULUK
+Konumlar, hata payı bir derecenin onda birinin çok altında olan NOAA güneş algoritmasıyla hesaplanır. AR görünümü, yakındaki metal ve elektronik cihazlardan etkilenebilen telefon pusulanıza bağlıdır. Navigasyon veya güvenlik açısından kritik kullanımlar için uygun değildir.
+
+AÇIK KAYNAK
+Kaynak kodunu inceleyin, sorun bildirin veya GitHub üzerinden katkıda bulunun:
+https://github.com/plainoss/plainoss

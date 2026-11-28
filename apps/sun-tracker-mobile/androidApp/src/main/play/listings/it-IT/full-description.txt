@@ -1,0 +1,30 @@
+Strumenti semplici. Gratuiti e open source. Niente pubblicità, niente fronzoli, niente seccature.
+
+È l'approccio PlainOSS: strumenti utili, senza complicazioni inutili. Nessun account richiesto.
+
+Sun Tracker mostra dove si trova il sole in questo momento e dove sarà a qualsiasi ora, in qualsiasi giorno e in qualsiasi luogo. Pianifica una foto all'ora d'oro, scegli dove mettere un'aiuola o un pannello solare, controlla quando il balcone prende il sole o semplicemente osserva la luce che cambia.
+
+IL CIELO A COLPO D'OCCHIO
+La schermata principale è il cielo stesso, colorato in base all'altezza reale del sole. Fai scorrere la barra del tempo per attraversare notte, crepuscolo, ora blu, ora d'oro e piena luce, e segui il sole lungo l'arco di oggi. Un tocco ti riporta al momento attuale.
+
+LA DIREZIONE DEL SOLE SULLA MAPPA
+Cerca un indirizzo, usa la tua posizione o inserisci un segnaposto. Scegli una mappa stradale, scura o satellitare. La mappa mostra la direzione dell'alba, del tramonto e del sole in questo momento, oltre al percorso del sole intorno al segnaposto.
+
+OMBRE PER QUALSIASI ALTEZZA
+Inserisci l'altezza di un palo, un albero o un muro in metri o piedi. Visualizza lunghezza e direzione della sua ombra all'ora scelta, lo spostamento dell'ombra ora per ora nell'arco della giornata e il percorso della sua punta.
+
+TUTTI GLI ORARI DEL SOLE
+Crepuscolo mattutino astronomico, nautico e civile, ora blu, alba, ora d'oro, mezzogiorno solare con l'altezza massima del sole, e gli stessi momenti la sera. Durata del giorno e quanto cambia rispetto a ieri. Un grafico dell'altezza mostra l'intera giornata; un grafico annuale mostra alba, tramonto e crepuscolo per ogni giorno, con solstizi ed equinozi. Scorri lungo l'anno per passare a qualsiasi data. Gestisce anche la notte polare e il sole di mezzanotte.
+
+PERCORSO DEL SOLE IN AR
+Solleva il telefono per vedere il percorso del sole di oggi sovrapposto all'immagine della fotocamera, con i segni delle ore, i punti di alba e tramonto e una freccia che ti guida verso il sole. Funziona con la bussola del telefono; non serve hardware AR speciale.
+
+PRIVACY FIN DALLA PROGETTAZIONE
+Nessun account, nessuna pubblicità, nessun tracciamento nell'app. I calcoli solari avvengono sul tuo dispositivo. I tuoi luoghi e le tue impostazioni restano sul tuo dispositivo. L'accesso a posizione e fotocamera è facoltativo e le immagini della fotocamera non lasciano mai il telefono. Le mappe sono fornite da Google Maps e la ricerca degli indirizzi usa il geocoder integrato del telefono.
+
+PRECISIONE
+Le posizioni si basano sull'algoritmo solare NOAA, con un errore ben inferiore a un decimo di grado. La vista AR dipende dalla bussola del telefono, che può essere disturbata da oggetti metallici e dispositivi elettronici vicini. Non adatta alla navigazione o a usi critici per la sicurezza.
+
+OPEN SOURCE
+Consulta il codice sorgente, segnala problemi o contribuisci su GitHub:
+https://github.com/plainoss/plainoss

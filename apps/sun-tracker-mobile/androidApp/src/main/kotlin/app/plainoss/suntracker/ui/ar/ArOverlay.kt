@@ -1,5 +1,6 @@
 package app.plainoss.suntracker.ui.ar
 
+import android.content.res.Resources
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -16,6 +17,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -24,6 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.core.SunEvent
 import app.plainoss.suntracker.sky.CameraPose
@@ -58,7 +61,7 @@ private val EventStyle = LabelStyle.copy(color = HorizonEventColor, fontWeight =
 private val SunLabelStyle = LabelStyle.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold)
 
 /** Text measured once per day's path so frames only place it. */
-private class OverlayLabels(private val measurer: TextMeasurer, path: SunPath) {
+private class OverlayLabels(private val measurer: TextMeasurer, path: SunPath, resources: Resources) {
     private fun measure(text: String, style: TextStyle = LabelStyle) = measurer.measure(text, style)
 
     val compass: Map<Int, TextLayoutResult> = (0 until 360 step 15).associateWith { az ->
@@ -69,10 +72,10 @@ private class OverlayLabels(private val measurer: TextMeasurer, path: SunPath) {
         }
     }
     val hours = path.hours.map { measure(it.label) }
-    val sunrise = path.sunrise?.let { measure(it.label, EventStyle) }
-    val sunset = path.sunset?.let { measure(it.label, EventStyle) }
-    val now = measure("Now", LabelStyle.copy(color = Color.White.copy(alpha = 0.8f)))
-    val turns = Turn.entries.associateWith { measure(it.label, LabelStyle.copy(fontSize = 15.sp, fontWeight = FontWeight.SemiBold)) }
+    val sunrise = path.sunrise?.let { measure(resources.getString(R.string.ar_path_sunrise, it.label), EventStyle) }
+    val sunset = path.sunset?.let { measure(resources.getString(R.string.ar_path_sunset, it.label), EventStyle) }
+    val now = measure(resources.getString(R.string.ar_now), LabelStyle.copy(color = Color.White.copy(alpha = 0.8f)))
+    val turns = Turn.entries.associateWith { measure(resources.getString(it.label), LabelStyle.copy(fontSize = 15.sp, fontWeight = FontWeight.SemiBold)) }
 }
 
 /**
@@ -92,7 +95,8 @@ fun ArOverlay(
     modifier: Modifier = Modifier,
 ) {
     val measurer = rememberTextMeasurer()
-    val labels = remember(model.path, measurer) { OverlayLabels(measurer, model.path) }
+    val resources = LocalResources.current
+    val labels = remember(model.path, measurer, resources) { OverlayLabels(measurer, model.path, resources) }
     val sunLabel = remember(model.sunLabel, measurer) { measurer.measure(model.sunLabel, SunLabelStyle) }
     val above = remember { Path() }
     val below = remember { Path() }

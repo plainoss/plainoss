@@ -8,7 +8,7 @@ THE SKY, AT A GLANCE
 The home screen is the sky itself, coloured by the sun's real height. Slide the time ribbon to move through night, twilight, blue hour, golden hour and daylight, and see the sun travel along today's arc. One tap brings you back to now.
 
 SUN DIRECTIONS ON THE MAP
-Search an address, use your location or drop a pin. Choose a street, light, dark or satellite map. The map shows the directions of sunrise, sunset and the sun right now, plus the sun's path around the pin.
+Search an address, use your location or drop a pin. Choose a street, dark or satellite map. The map shows the directions of sunrise, sunset and the sun right now, plus the sun's path around the pin.
 
 SHADOWS FOR ANY HEIGHT
 Enter the height of a pole, tree or wall in meters or feet. See the length and direction of its shadow at the chosen time, the hourly shadow sweep over the day and the path of the shadow's tip.

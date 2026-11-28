@@ -43,6 +43,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -52,6 +53,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import app.plainoss.suntracker.AppUiState
 import app.plainoss.suntracker.LocatingStatus
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.SunUiActions
 import app.plainoss.suntracker.geo.GeoPoint
 import app.plainoss.suntracker.state.Place
@@ -125,12 +127,12 @@ fun LocationSearchContent(
             value = query,
             onValueChange = { query = it },
             singleLine = true,
-            placeholder = { Text(if (ui.canSearchAddresses) "Search a place or coordinates" else "Coordinates, e.g. 48.14, 11.58") },
+            placeholder = { Text(stringResource(if (ui.canSearchAddresses) R.string.place_search_hint else R.string.place_search_hint_coordinates)) },
             leadingIcon = { Icon(AppIcons.Search, contentDescription = null) },
             trailingIcon = {
                 when {
                     loading -> CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-                    query.isNotEmpty() -> IconButton(onClick = { query = "" }) { Icon(AppIcons.Close, contentDescription = "Clear search") }
+                    query.isNotEmpty() -> IconButton(onClick = { query = "" }) { Icon(AppIcons.Close, contentDescription = stringResource(R.string.place_clear_search)) }
                 }
             },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -152,7 +154,7 @@ fun LocationSearchContent(
                     onRequestLocationPermission()
                 }
             }
-            if (!ui.canSearchAddresses) item { Notice("Address search isn't available on this device. Enter coordinates or pick on the map.") }
+            if (!ui.canSearchAddresses) item { Notice(stringResource(R.string.place_search_unavailable)) }
             val select = { place: Place, source: PlaceSource ->
                 actions.selectPlace(place, source)
                 onPlaceChosen()
@@ -160,7 +162,7 @@ fun LocationSearchContent(
             when (val s = state) {
                 SearchState.Idle -> savedPlaces(ui, actions, select)
                 is SearchState.Results -> {
-                    item { SectionHeader("Results") }
+                    item { SectionHeader(stringResource(R.string.place_results)) }
                     itemsIndexed(s.places, key = { _, p -> "result-${p.key}" }) { i, place ->
                         PlaceRow(
                             place = place,
@@ -173,10 +175,10 @@ fun LocationSearchContent(
                         )
                     }
                 }
-                is SearchState.NoResults -> item { Notice(SearchModel.noResultsMessage(s.query, ui.canSearchAddresses)) }
+                is SearchState.NoResults -> item { Notice(stringResource(SearchModel.noResultsMessage(s.query, ui.canSearchAddresses), s.query.trim())) }
                 is SearchState.Failed -> item {
-                    Notice("Search didn't work this time. Check your connection and try again.") {
-                        TextButton(onClick = { immediate = true; attempt++ }) { Text("Try again") }
+                    Notice(stringResource(R.string.place_search_failed)) {
+                        TextButton(onClick = { immediate = true; attempt++ }) { Text(stringResource(R.string.place_try_again)) }
                     }
                 }
             }
@@ -210,11 +212,11 @@ private fun rememberDeviceLocationCloser(ui: AppUiState, onPlaceChosen: () -> Un
 
 private fun LazyListScope.savedPlaces(ui: AppUiState, actions: SunUiActions, select: (Place, PlaceSource) -> Unit) {
     if (ui.favorites.isEmpty() && ui.recents.isEmpty()) {
-        item { Notice("Places you pick show up here. Star one to keep it at the top.") }
+        item { Notice(stringResource(R.string.place_saved_empty)) }
         return
     }
     if (ui.favorites.isNotEmpty()) {
-        item { SectionHeader("Favorites") }
+        item { SectionHeader(stringResource(R.string.place_favorites)) }
         itemsIndexed(ui.favorites, key = { _, p -> "favorite-${p.key}" }) { _, place ->
             PlaceRow(
                 place = place,
@@ -227,7 +229,7 @@ private fun LazyListScope.savedPlaces(ui: AppUiState, actions: SunUiActions, sel
         }
     }
     if (ui.recents.isNotEmpty()) {
-        item { SectionHeader("Recent") }
+        item { SectionHeader(stringResource(R.string.place_recent)) }
         itemsIndexed(ui.recents, key = { _, p -> "recent-${p.key}" }) { _, place ->
             PlaceRow(
                 place = place,
@@ -252,16 +254,18 @@ private fun UseMyLocationRow(locating: LocatingStatus, onClick: () -> Unit) {
             .clickable(enabled = !busy, onClick = onClick),
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         leadingContent = { Icon(AppIcons.MyLocation, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
-        headlineContent = { Text("Use my location") },
+        headlineContent = { Text(stringResource(R.string.place_use_my_location)) },
         supportingContent = {
             Text(
-                when (locating) {
-                    LocatingStatus.Locating -> "Finding where you are…"
-                    LocatingStatus.PermissionMissing -> "Allow location access to use where you are."
-                    LocatingStatus.Disabled -> "Location is turned off in system settings."
-                    LocatingStatus.Unavailable -> "Couldn't get a fix. Try again outdoors."
-                    LocatingStatus.Idle -> "Sun times for where you are now"
-                },
+                stringResource(
+                    when (locating) {
+                        LocatingStatus.Locating -> R.string.place_locating
+                        LocatingStatus.PermissionMissing -> R.string.place_location_permission_missing
+                        LocatingStatus.Disabled -> R.string.place_location_disabled
+                        LocatingStatus.Unavailable -> R.string.place_location_unavailable
+                        LocatingStatus.Idle -> R.string.place_location_idle
+                    },
+                ),
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
         },

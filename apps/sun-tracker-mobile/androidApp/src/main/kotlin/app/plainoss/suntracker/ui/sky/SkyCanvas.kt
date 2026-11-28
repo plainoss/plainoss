@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
@@ -40,6 +41,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.plainoss.suntracker.R
+import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.core.SolarCalculator
 import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.core.SunPosition
@@ -140,6 +143,11 @@ internal fun SkyCanvas(
     val sunrise = skyDay.today.sunrise
     val noon = skyDay.today.solarNoonMillis
     val sunset = skyDay.today.sunset
+    val showSunrise = stringResource(R.string.sky_action_show_sunrise)
+    val showNoon = stringResource(R.string.sky_action_show_solar_noon)
+    val showSunset = stringResource(R.string.sky_action_show_sunset)
+    // Compass letters in the device language, from the shared format labels.
+    val cardinals = Format.labels.let { listOf(0.0 to it.north, 90.0 to it.east, 180.0 to it.south, 270.0 to it.west) }
 
     Canvas(
         modifier
@@ -153,9 +161,9 @@ internal fun SkyCanvas(
             .semantics {
                 contentDescription = description
                 customActions = listOfNotNull(
-                    sunrise?.let { CustomAccessibilityAction("Show sunrise") { onArcTap(it); true } },
-                    CustomAccessibilityAction("Show solar noon") { onArcTap(noon); true },
-                    sunset?.let { CustomAccessibilityAction("Show sunset") { onArcTap(it); true } },
+                    sunrise?.let { CustomAccessibilityAction(showSunrise) { onArcTap(it); true } },
+                    CustomAccessibilityAction(showNoon) { onArcTap(noon); true },
+                    sunset?.let { CustomAccessibilityAction(showSunset) { onArcTap(it); true } },
                 )
             },
     ) {
@@ -187,7 +195,7 @@ internal fun SkyCanvas(
         labels.forEach { drawHorizonLabel(measurer, it.text, frame.x(it.azimuth), horizon, frame.isInField(it.azimuth)) }
         // Compass letters just above the horizon: the view faces the sun (south in the northern
         // hemisphere, north in the southern), so east swaps sides between hemispheres.
-        Cardinals.forEach { (azimuth, letter) ->
+        cardinals.forEach { (azimuth, letter) ->
             if (frame.isInField(azimuth)) drawCardinal(measurer, letter, frame.x(azimuth), horizon)
         }
         if (!frame.isInField(sun.azimuth)) drawEdgeMarker(sunX < size.width / 2, sunY.coerceIn(layout.arcTop, horizon))
@@ -233,9 +241,6 @@ private val LabelStyle = TextStyle(
     shadow = Shadow(Color.Black.copy(alpha = 0.5f), Offset(0f, 1f), blurRadius = 3f),
 )
 
-/** A tick on the horizon and the event time just below it, on the hills where it stays legible. */
-private val Cardinals = listOf(0.0 to "N", 90.0 to "E", 180.0 to "S", 270.0 to "W")
-
 private val CardinalStyle = TextStyle(color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp)
 
 private fun DrawScope.drawCardinal(measurer: TextMeasurer, letter: String, x: Float, horizon: Float) {
@@ -244,6 +249,7 @@ private fun DrawScope.drawCardinal(measurer: TextMeasurer, letter: String, x: Fl
     drawText(layout, topLeft = Offset(left, horizon - layout.size.height - 8.dp.toPx()))
 }
 
+/** A tick on the horizon and the event time just below it, on the hills where it stays legible. */
 private fun DrawScope.drawHorizonLabel(measurer: TextMeasurer, text: String, x: Float, horizon: Float, visible: Boolean) {
     if (!visible) return
     drawLine(Color.White.copy(alpha = 0.7f), Offset(x, horizon - 5.dp.toPx()), Offset(x, horizon + 3.dp.toPx()), 1.5.dp.toPx(), StrokeCap.Round)

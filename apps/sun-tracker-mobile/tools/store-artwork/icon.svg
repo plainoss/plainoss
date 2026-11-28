@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <!-- Mirrors res/drawable/ic_launcher_background.xml and ic_launcher_foreground.xml. -->
+  <defs>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="54" y1="0" x2="54" y2="72">
+      <stop offset="0" stop-color="#141F4A"/><stop offset="0.5" stop-color="#4F4D93"/>
+      <stop offset="0.82" stop-color="#E9876A"/><stop offset="1" stop-color="#F8C27E"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" fill="url(#sky)"/>
+  <path d="M30,70 A24,24 0 0 1 78,70" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="0" y="70" width="108" height="38" fill="#1A1830"/>
+  <path d="M20,70 L88,70" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="64.5" cy="49" r="8" fill="#FFC34D" stroke="#FFFFFF" stroke-width="2"/>
+</svg>

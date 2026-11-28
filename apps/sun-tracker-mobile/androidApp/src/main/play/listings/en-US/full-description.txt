@@ -1,0 +1,30 @@
+Simple tools. Free and open source. No ads, bloat or other annoyances.
+
+That's the PlainOSS approach: useful tools without the unnecessary fuss. No account required.
+
+Sun Tracker shows where the sun is right now and where it will be at any time on any day, anywhere. Plan a photo for golden hour, place a garden bed or solar panel, check when the balcony gets sun, or just watch the light change.
+
+THE SKY, AT A GLANCE
+The home screen is the sky itself, coloured by the sun's real height. Slide the time ribbon to move through night, twilight, blue hour, golden hour and daylight, and see the sun travel along today's arc. One tap brings you back to now.
+
+SUN DIRECTIONS ON THE MAP
+Search an address, use your location or drop a pin. Choose a street, light, dark or satellite map. The map shows the directions of sunrise, sunset and the sun right now, plus the sun's path around the pin.
+
+SHADOWS FOR ANY HEIGHT
+Enter the height of a pole, tree or wall in meters or feet. See the length and direction of its shadow at the chosen time, the hourly shadow sweep over the day and the path of the shadow's tip.
+
+EVERY SUN TIME
+Astronomical, nautical and civil dawn, blue hour, sunrise, golden hour, solar noon with the sun's highest angle, and the same in the evening. Day length and how it changes from yesterday. An altitude chart shows the whole day; a year chart shows sunrise, sunset and twilight for every day, with solstices and equinoxes. Drag along the year to jump to any date. Polar night and midnight sun are handled.
+
+AR SUN PATH
+Hold up your phone to see today's sun path over the camera view, with hour marks, sunrise and sunset points and an arrow that leads you to the sun. Works with your phone's compass; no special AR hardware needed.
+
+PRIVATE BY DESIGN
+No account, no ads, no tracking in the app. Sun calculations run on your device. Your places and settings stay on your device. Location and camera access are optional, and camera images never leave your phone. Maps are provided by Google Maps, and address search uses your phone's built-in geocoder.
+
+ACCURACY
+Positions use the NOAA solar algorithm, accurate to well under a tenth of a degree. The AR view depends on your phone's compass, which can be disturbed by metal and electronics nearby. Not for navigation or safety-critical use.
+
+OPEN SOURCE
+View the source code, report issues or contribute on GitHub:
+https://github.com/plainoss/plainoss

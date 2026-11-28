@@ -7,6 +7,8 @@ import {
   localSdkPath,
   resolveJava,
   resolveSdk,
+  projectFor,
+  selectApp,
   wrapperArguments,
 } from "./android";
 
@@ -120,4 +122,20 @@ test("wrapper invocation preserves device and arbitrary arguments without shell 
   );
   assert.deepEqual(args.slice(-3), [":androidApp:installDebug", ...extra]);
   assert.ok(args.includes("org.gradle.wrapper.GradleWrapperMain"));
+});
+
+test("--app selects the Gradle project and is not passed to Gradle", () => {
+  assert.deepEqual(selectApp(["--app", "sun-tracker", "--info"]), {
+    app: "sun-tracker",
+    rest: ["--info"],
+  });
+  assert.deepEqual(selectApp(["--info"]), {
+    app: "ar-ruler",
+    rest: ["--info"],
+  });
+  assert.ok(
+    projectFor("sun-tracker").endsWith(path.join("apps", "sun-tracker-mobile")),
+  );
+  assert.throws(() => projectFor("unknown"), /Unknown app/);
+  assert.throws(() => selectApp(["--app"]), /needs a value/);
 });

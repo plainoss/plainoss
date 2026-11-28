@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1C2A5E"/><stop offset="0.5" stop-color="#5A5594"/>
+      <stop offset="0.78" stop-color="#E58A6A"/><stop offset="1" stop-color="#F7C080"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFE2A0" stop-opacity="0.75"/><stop offset="1" stop-color="#FFE2A0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="500" fill="url(#sky)"/>
+  <!-- The day's arc over a layered horizon, sun in golden hour. -->
+  <path d="M520,400 C600,140 900,140 980,400" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="930" cy="292" r="90" fill="url(#glow)"/>
+  <circle cx="930" cy="292" r="24" fill="#FFC34D" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M0,410 C140,385 300,420 470,398 C640,376 820,412 1024,392 L1024,500 L0,500 Z" fill="#5B4B5A"/>
+  <path d="M0,440 C180,418 360,452 560,430 C760,408 900,446 1024,428 L1024,500 L0,500 Z" fill="#3A2F3D"/>
+  <path d="M0,472 C220,456 420,482 640,464 C820,450 940,474 1024,462 L1024,500 L0,500 Z" fill="#221C28"/>
+  <text x="64" y="200" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="84" font-weight="300" fill="#FFFFFF" letter-spacing="-2">Sun Tracker</text>
+  <text x="68" y="262" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="32" fill="#FFFFFF" fill-opacity="0.88">Where the sun is, and where it will be.</text>
+  <text x="68" y="312" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="24" fill="#FFFFFF" fill-opacity="0.72">Sky · Shadows · Sun times · AR sun path</text>
+</svg>

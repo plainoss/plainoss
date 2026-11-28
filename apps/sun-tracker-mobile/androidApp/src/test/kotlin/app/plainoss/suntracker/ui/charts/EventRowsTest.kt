@@ -4,6 +4,7 @@ import app.plainoss.suntracker.core.SolarCalculator
 import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.core.SunDay
 import app.plainoss.suntracker.core.SunEvent
+import app.plainoss.suntracker.core.SunPhase
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -34,11 +35,16 @@ class EventRowsTest {
     @Test
     fun detailsDescribeAltitudeAndPhaseLength() {
         val byKey = munichRows.associateBy { it.key }
-        assertEquals("Sun at −18°", byKey.getValue("AstronomicalDawn").detail)
-        assertTrue(byKey.getValue("CivilDawn").detail.startsWith("Sun at −6° · blue hour "))
-        assertTrue(byKey.getValue("GoldenHourEveningStart").detail.startsWith("Sun at 6° · golden hour "))
-        assertTrue(byKey.getValue("Sunrise").detail.startsWith("On the horizon, "))
-        assertTrue(byKey.getValue(EventRows.NOON_KEY).detail.startsWith("Highest at "))
+        assertEquals(EventDetail.Altitude(-18.0), byKey.getValue("AstronomicalDawn").detail)
+        val civilDawn = byKey.getValue("CivilDawn").detail as EventDetail.Altitude
+        assertEquals(-6.0, civilDawn.altitude)
+        assertEquals(SunPhase.BlueHour, civilDawn.phase)
+        assertTrue(civilDawn.phaseMillis > 0)
+        val goldenEvening = byKey.getValue("GoldenHourEveningStart").detail as EventDetail.Altitude
+        assertEquals(6.0, goldenEvening.altitude)
+        assertEquals(SunPhase.GoldenHour, goldenEvening.phase)
+        assertNotNull((byKey.getValue("Sunrise").detail as EventDetail.Horizon).azimuth)
+        assertEquals(munichDay.noonAltitude, (byKey.getValue(EventRows.NOON_KEY).detail as EventDetail.Noon).altitude)
     }
 
     @Test
@@ -47,8 +53,8 @@ class EventRowsTest {
         val rows = rows(day, 69.6492, 18.9553)
         val sunrise = rows.first { it.event == SunEvent.Sunrise }
         assertNull(sunrise.timeMillis)
-        assertEquals(EventRows.MISSING_TEXT, sunrise.detail)
-        assertEquals(1, rows.count { it.detail == EventRows.MISSING_TEXT })
+        assertEquals(EventDetail.Missing, sunrise.detail)
+        assertEquals(1, rows.count { it.detail == EventDetail.Missing })
         assertNotNull(rows.first { it.event == SunEvent.NauticalDawn }.timeMillis)
     }
 
@@ -59,13 +65,6 @@ class EventRowsTest {
         assertEquals(SunEvent.GoldenHourEveningStart, munichRows[next].event)
         assertEquals(-1, EventRows.nextIndex(munichRows, munichDay.dayEndMillis))
         assertEquals(0, EventRows.nextIndex(munichRows, munichDay.dayStartMillis))
-    }
-
-    @Test
-    fun relativeLabels() {
-        assertEquals("in less than a minute", relativeLabel(30_000L))
-        assertEquals("in 1 h 12 min", relativeLabel(72 * 60_000L))
-        assertEquals("in 5 min", relativeLabel(5 * 60_000L))
     }
 
     @Test

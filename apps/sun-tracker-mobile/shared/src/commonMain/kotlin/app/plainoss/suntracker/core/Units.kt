@@ -14,23 +14,46 @@ enum class LengthUnit(val metersPerUnit: Double, val symbol: String) {
     fun toMeters(value: Double): Double = value * metersPerUnit
 }
 
-object Format {
-    private val compass16 = listOf(
+/**
+ * The words [Format] puts into text. English by default; the app replaces them with the
+ * device language's words at start-up.
+ */
+data class FormatLabels(
+    /** The 16 compass points clockwise from north. */
+    val compass16: List<String> = listOf(
         "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
         "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW",
-    )
+    ),
+    val hours: String = "h",
+    val minutes: String = "min",
+    val seconds: String = "s",
+) {
+    init {
+        require(compass16.size == 16) { "Need 16 compass points" }
+    }
 
-    fun compass(azimuth: Double): String = compass16[((norm360(azimuth) / 22.5).roundToInt()) % 16]
+    val north get() = compass16[0]
+    val east get() = compass16[4]
+    val south get() = compass16[8]
+    val west get() = compass16[12]
+}
+
+object Format {
+    /** Replaced by the app with the device language's words. */
+    var labels: FormatLabels = FormatLabels()
+
+    fun compass(azimuth: Double): String = labels.compass16[((norm360(azimuth) / 22.5).roundToInt()) % 16]
 
     /** "8 h 49 min" style duration. */
     fun duration(millis: Long): String {
         val totalMinutes = (abs(millis) / 60_000.0).roundToLong()
         val h = totalMinutes / 60
         val m = totalMinutes % 60
+        val l = labels
         return when {
-            h == 0L -> "$m min"
-            m == 0L -> "$h h"
-            else -> "$h h $m min"
+            h == 0L -> "$m ${l.minutes}"
+            m == 0L -> "$h ${l.hours}"
+            else -> "$h ${l.hours} $m ${l.minutes}"
         }
     }
 
@@ -40,7 +63,8 @@ object Format {
         val totalSeconds = (abs(millis) / 1_000.0).roundToLong()
         val m = totalSeconds / 60
         val s = totalSeconds % 60
-        return if (m == 0L) "$sign$s s" else "$sign$m min $s s"
+        val l = labels
+        return if (m == 0L) "$sign$s ${l.seconds}" else "$sign$m ${l.minutes} $s ${l.seconds}"
     }
 
     fun degrees(value: Double, decimals: Int = 1): String = "${fixed(value, decimals)}°"
@@ -64,7 +88,8 @@ object Format {
     }
 
     fun coordinates(latitude: Double, longitude: Double): String {
-        fun part(v: Double, pos: Char, neg: Char) = "${degrees(abs(v), 4)} ${if (v >= 0) pos else neg}"
-        return "${part(latitude, 'N', 'S')}, ${part(longitude, 'E', 'W')}"
+        val l = labels
+        fun part(v: Double, pos: String, neg: String) = "${degrees(abs(v), 4)} ${if (v >= 0) pos else neg}"
+        return "${part(latitude, l.north, l.south)}, ${part(longitude, l.east, l.west)}"
     }
 }

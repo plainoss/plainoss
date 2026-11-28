@@ -18,11 +18,7 @@ Address search and place names use Android's built-in geocoder (`android.locatio
 
 ## Google Maps
 
-When Google Play services is installed, the Map tab uses the Google Maps SDK for Android, provided by Google. Google receives the map areas you view, your IP address and device and diagnostic information needed to provide the map, under the [Google Privacy Policy](https://policies.google.com/privacy) and [Google Maps Platform terms](https://cloud.google.com/maps-platform/terms). Sun Tracker does not send your saved places or location history to Google; the pin and sun overlay are drawn on your device. On phones without Google Play services the app uses the open map described below instead.
-
-## Map tiles
-
-The map loads vector tiles from [OpenFreeMap](https://openfreemap.org). If you choose the Satellite map style, it also loads imagery tiles from [EOX](https://s2maps.eu) (Sentinel-2 cloudless). Like any website, these tile servers receive your IP address and the map areas being viewed. The app sends no identifiers, location history or account information with these requests. Each provider's practices are described on its website. Map data © OpenStreetMap contributors; satellite imagery contains modified Copernicus Sentinel data.
+When Google Play services is installed, the Map tab uses the Google Maps SDK for Android, provided by Google. Google receives the map areas you view, your IP address and device and diagnostic information needed to provide the map, under the [Google Privacy Policy](https://policies.google.com/privacy) and [Google Maps Platform terms](https://cloud.google.com/maps-platform/terms). Sun Tracker does not send your saved places or location history to Google; the pin and sun overlay are drawn on your device. On phones without Google Play services the app shows no map and loads no map data.
 
 ## Camera
 
@@ -34,7 +30,7 @@ The app stores your current place, up to eight recent places, your favourite pla
 
 ## Accounts, advertising and analytics
 
-Sun Tracker does not require an account. PlainOSS includes no advertising or analytics SDK and operates no server that collects data from this app. Google Play, Android, Google Maps, the geocoding provider and the map tile providers may process data independently of PlainOSS as described above.
+Sun Tracker does not require an account. PlainOSS includes no advertising or analytics SDK and operates no server that collects data from this app. Google Play, Android, Google Maps and the geocoding provider may process data independently of PlainOSS as described above.
 
 ## Contact and updates
 

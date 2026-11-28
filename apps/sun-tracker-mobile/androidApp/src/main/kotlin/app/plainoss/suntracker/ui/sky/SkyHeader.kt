@@ -26,11 +26,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.state.Place
 import app.plainoss.suntracker.ui.components.AppIcons
 import app.plainoss.suntracker.ui.components.LocationChip
@@ -56,7 +58,7 @@ internal fun SkyTopBar(
         ) {
             Icon(
                 if (isFavorite) AppIcons.Star else AppIcons.StarOutline,
-                contentDescription = if (isFavorite) "Remove ${place.name} from favourites" else "Add ${place.name} to favourites",
+                contentDescription = stringResource(if (isFavorite) R.string.sky_favorite_remove else R.string.sky_favorite_add, place.name),
             )
         }
     }
@@ -71,7 +73,7 @@ internal fun LocatingHint(chrome: SkyChrome, modifier: Modifier = Modifier) {
     ) {
         CircularProgressIndicator(Modifier.size(14.dp), color = chrome.content, strokeWidth = 2.dp)
         Spacer(Modifier.width(8.dp))
-        Text("Finding your location…", style = MaterialTheme.typography.labelLarge, color = chrome.content)
+        Text(stringResource(R.string.sky_locating), style = MaterialTheme.typography.labelLarge, color = chrome.content)
     }
 }
 
@@ -92,9 +94,9 @@ internal fun FallbackPlaceCard(
         contentColor = chrome.content,
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("See the sun where you are", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+            Text(stringResource(R.string.sky_fallback_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             Text(
-                "Showing ${place.name} until you share your location or pick a place.",
+                stringResource(R.string.sky_fallback_body, place.name),
                 style = MaterialTheme.typography.bodyMedium,
                 color = chrome.content.copy(alpha = 0.8f),
             )
@@ -111,12 +113,12 @@ internal fun FallbackPlaceCard(
                 ) {
                     Icon(AppIcons.MyLocation, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Use my location")
+                    Text(stringResource(R.string.sky_use_my_location))
                 }
                 OutlinedButton(onClick = onSearch, colors = ButtonDefaults.outlinedButtonColors(contentColor = chrome.content)) {
                     Icon(AppIcons.Search, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Search")
+                    Text(stringResource(R.string.sky_search))
                 }
             }
         }

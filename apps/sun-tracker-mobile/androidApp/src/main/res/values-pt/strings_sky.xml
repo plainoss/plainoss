@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light phases: names of the stretches of the day by how high the sun is. Shown as titles and labels. -->
+    <string name="phase_night">Noite</string>
+    <string name="phase_astronomical_twilight">Crepúsculo astronômico</string>
+    <string name="phase_nautical_twilight">Crepúsculo náutico</string>
+    <string name="phase_blue_hour">Hora azul</string>
+    <string name="phase_golden_hour">Hora dourada</string>
+    <string name="phase_daylight">Dia</string>
+
+    <!-- The same light phase names as they read in the middle of a sentence (lowercase in English),
+         e.g. the last part of "Sun at 14° altitude, south-southwest, golden hour". -->
+    <string name="phase_night_in_sentence">noite</string>
+    <string name="phase_astronomical_twilight_in_sentence">crepúsculo astronômico</string>
+    <string name="phase_nautical_twilight_in_sentence">crepúsculo náutico</string>
+    <string name="phase_blue_hour_in_sentence">hora azul</string>
+    <string name="phase_golden_hour_in_sentence">hora dourada</string>
+    <string name="phase_daylight_in_sentence">dia</string>
+
+    <!-- Sun events: moments when the sun crosses a phase boundary, listed with their time of day. -->
+    <string name="event_astronomical_dawn">Aurora astronômica</string>
+    <string name="event_nautical_dawn">Aurora náutica</string>
+    <string name="event_civil_dawn">Aurora civil</string>
+    <!-- Morning moment when the blue hour is over. -->
+    <string name="event_blue_hour_morning_end">Fim da hora azul</string>
+    <string name="event_sunrise">Nascer do sol</string>
+    <!-- Morning moment when the golden hour is over. -->
+    <string name="event_golden_hour_morning_end">Fim da hora dourada</string>
+    <!-- Evening moment when the golden hour starts. -->
+    <string name="event_golden_hour_evening_start">Início da hora dourada</string>
+    <string name="event_sunset">Pôr do sol</string>
+    <!-- Evening moment when the blue hour starts. -->
+    <string name="event_blue_hour_evening_start">Início da hora azul</string>
+    <string name="event_civil_dusk">Fim do crepúsculo civil</string>
+    <string name="event_nautical_dusk">Fim do crepúsculo náutico</string>
+    <string name="event_astronomical_dusk">Fim do crepúsculo astronômico</string>
+    <!-- The moment the sun is highest in the sky. -->
+    <string name="event_solar_noon">Meio-dia solar</string>
+
+    <!-- Sky tab: top bar and location prompts -->
+    <!-- Screen reader label of the star button. %1$s is a place name, e.g. "Munich". -->
+    <string name="sky_favorite_add">Adicionar %1$s aos favoritos</string>
+    <!-- Screen reader label of the star button. %1$s is a place name, e.g. "Munich". -->
+    <string name="sky_favorite_remove">Remover %1$s dos favoritos</string>
+    <string name="sky_locating">Localizando você…</string>
+    <string name="sky_fallback_title">Veja o sol onde você está</string>
+    <!-- %1$s is the place shown until the user picks one, e.g. "Munich". -->
+    <string name="sky_fallback_body">Mostrando %1$s até você compartilhar sua localização ou escolher um local.</string>
+    <!-- Button that asks for the device location. -->
+    <string name="sky_use_my_location">Usar minha localização</string>
+    <!-- Button that opens the place search. -->
+    <string name="sky_search">Pesquisar</string>
+
+    <!-- Sky tab: readout under the large time -->
+    <!-- Sun altitude above the horizon. %1$s is an angle, e.g. "14.2°". -->
+    <string name="sky_altitude_above">%1$s acima</string>
+    <!-- Sun altitude below the horizon. %1$s is an angle, e.g. "6.3°". -->
+    <string name="sky_altitude_below">%1$s abaixo</string>
+    <!-- Length of the shadow of the pole. %1$s is a length with unit, e.g. "2.40 m". -->
+    <string name="sky_shadow">Sombra de %1$s</string>
+
+    <!-- Sky tab: screen reader actions on the sky picture that move the time to an event. -->
+    <string name="sky_action_show_sunrise">Mostrar nascer do sol</string>
+    <string name="sky_action_show_solar_noon">Mostrar meio-dia solar</string>
+    <string name="sky_action_show_sunset">Mostrar pôr do sol</string>
+    <!-- Screen reader summary of the sky picture above the horizon. %1$d is the altitude in whole degrees,
+         %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
+    <string name="sky_description_above">Sol a %1$d° de altitude, %2$s, %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$d is how far below in whole degrees,
+         %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
+    <string name="sky_description_below">Sol %1$d° abaixo do horizonte, %2$s, %3$s</string>
+    <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
+    <string-array name="sky_compass_names">
+        <item>norte</item>
+        <item>norte-nordeste</item>
+        <item>nordeste</item>
+        <item>leste-nordeste</item>
+        <item>leste</item>
+        <item>leste-sudeste</item>
+        <item>sudeste</item>
+        <item>sul-sudeste</item>
+        <item>sul</item>
+        <item>sul-sudoeste</item>
+        <item>sudoeste</item>
+        <item>oeste-sudoeste</item>
+        <item>oeste</item>
+        <item>oeste-noroeste</item>
+        <item>noroeste</item>
+        <item>norte-noroeste</item>
+    </string-array>
+
+    <!-- Sky tab: details panel at the bottom -->
+    <!-- Screen reader click labels of the details panel. -->
+    <string name="sky_details_show">Mostrar detalhes do sol</string>
+    <string name="sky_details_hide">Ocultar detalhes do sol</string>
+    <!-- Screen reader state of the details panel. -->
+    <string name="sky_details_expanded">Expandido</string>
+    <string name="sky_details_collapsed">Recolhido</string>
+    <!-- Shown instead of a sunrise or sunset time when there is none today. -->
+    <string name="sky_peek_none">nenhum</string>
+    <!-- Short label in front of the day length, e.g. "Day 8 h 45 min". -->
+    <string name="sky_peek_day">Dia</string>
+    <!-- %1$s is a countdown such as "Sunset in 1 h 12 min" or "Sunrise on Fri, 15 Jan". -->
+    <string name="sky_next_event">Próximo: %1$s</string>
+    <string name="sky_detail_day_length">Duração do dia</string>
+    <!-- %1$s is a signed change, e.g. "−2 min 3 s". -->
+    <string name="sky_detail_day_length_change">%1$s vs. ontem</string>
+    <!-- Sun altitude at solar noon. %1$s is an angle, e.g. "19.6°". -->
+    <string name="sky_detail_noon_altitude">Sol a %1$s</string>
+    <!-- Shown when there is no golden or blue hour today. -->
+    <string name="sky_detail_none_today">Nenhuma hoje</string>
+    <string name="sky_countdown_sunrise_soon">Nascer do sol em menos de um minuto</string>
+    <string name="sky_countdown_sunset_soon">Pôr do sol em menos de um minuto</string>
+    <!-- %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="sky_countdown_sunrise_in">Nascer do sol em %1$s</string>
+    <!-- %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="sky_countdown_sunset_in">Pôr do sol em %1$s</string>
+    <!-- %1$s is a date, e.g. "Fri, 15 Jan". -->
+    <string name="sky_countdown_sunrise_on">Nascer do sol: %1$s</string>
+    <!-- %1$s is a date, e.g. "Fri, 15 Jan". -->
+    <string name="sky_countdown_sunset_on">Pôr do sol: %1$s</string>
+    <!-- Day length on a day when the sun never sets. -->
+    <string name="sky_day_length_midnight_sun">24 h, sol da meia-noite</string>
+    <!-- Day length on a day when the sun never rises. -->
+    <string name="sky_day_length_polar_night">Nenhuma, noite polar</string>
+    <string name="sky_polar_midnight_sun">O sol não se põe hoje</string>
+    <string name="sky_polar_polar_night">O sol não nasce hoje</string>
+    <!-- Heading above the list of the day's sun events. -->
+    <string name="sky_sun_events_title">Eventos do sol</string>
+
+    <!-- Charts: sun altitude over the day -->
+    <string name="chart_altitude_title">Altitude do sol</string>
+    <!-- %1$s is the highest altitude (e.g. "19.6°"), %2$s the time it is reached (e.g. "12:07"). -->
+    <string name="chart_altitude_subtitle">Máxima de %1$s às %2$s</string>
+    <!-- Screen reader summary of the chart. %1$s day length (e.g. "8 h 45 min"), %2$s highest altitude (e.g. "20°"),
+         %3$s time of solar noon (e.g. "12:07"), %4$s the selected time (e.g. "14:30"), %5$s the altitude then (e.g. "14°"). -->
+    <string name="chart_altitude_description">Gráfico da altitude do sol. Duração do dia %1$s, sol mais alto a %2$s às %3$s. Às %4$s, o sol está a %5$s.</string>
+
+    <!-- Charts: list of the day's sun events -->
+    <!-- Screen reader click label of an event row. %1$s is an event name, e.g. "Sunset". -->
+    <string name="chart_event_show_on_dial">Mostrar %1$s no mostrador</string>
+    <!-- Shown under an event that does not happen today, e.g. sunrise during the polar night. -->
+    <string name="chart_event_missing">Não ocorre hoje nesta latitude</string>
+    <!-- Under "Solar noon". %1$s the highest altitude (e.g. "19.6°"), %2$s a compass point (e.g. "S"). -->
+    <string name="chart_event_detail_noon">Máxima de %1$s, %2$s</string>
+    <!-- Under sunrise or sunset. %1$s is a compass point, e.g. "SE". -->
+    <string name="chart_event_detail_horizon">No horizonte, %1$s</string>
+    <!-- Under sunrise or sunset when the event does not happen today. -->
+    <string name="chart_event_detail_horizon_unknown">Sol no horizonte</string>
+    <!-- Sun altitude at an event. %1$s is an angle, e.g. "−6°". -->
+    <string name="chart_event_detail_altitude">Sol a %1$s</string>
+    <!-- Sun altitude at an event that starts the blue hour, and how long it lasts.
+         %1$s is an angle (e.g. "−6°"), %2$s a duration (e.g. "23 min"). -->
+    <string name="chart_event_detail_blue_hour">Sol a %1$s · hora azul de %2$s</string>
+    <!-- Sun altitude at an event that starts the golden hour, and how long it lasts.
+         %1$s is an angle (e.g. "6°"), %2$s a duration (e.g. "48 min"). -->
+    <string name="chart_event_detail_golden_hour">Sol a %1$s · hora dourada de %2$s</string>
+    <!-- Time left until the next event, shown under its time. -->
+    <string name="chart_relative_soon">em menos de um minuto</string>
+    <!-- Time left until the next event. %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="chart_relative_in">em %1$s</string>
+
+    <!-- Charts: sun graph for the whole year -->
+    <!-- %1$d is a year, e.g. 2026. -->
+    <string name="chart_year_title">Luz do sol em %1$d</string>
+    <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
+         %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
+    <string name="chart_year_subtitle">Mais curto %1$s · %2$s, mais longo %3$s · %4$s</string>
+    <string name="chart_year_computing">Calculando o ano inteiro…</string>
+    <string name="chart_year_calculating">Calculando o ano…</string>
+    <!-- Screen reader summary of the year graph. %1$d year, %2$s date of the shortest day, %3$s its day length,
+         %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
+    <string name="chart_year_description">Gráfico do sol de %1$d, hora local do dia ao longo dos meses. Dia mais curto %2$s, com %3$s de luz, mais longo %4$s, com %5$s. Selecionado: %6$s. Toque ou arraste para escolher uma data.</string>
+    <!-- Legend of the year graph: short names of the light levels, darkest first
+         (night, astronomical, nautical and civil twilight, daylight). -->
+    <string name="chart_legend_night">Noite</string>
+    <string name="chart_legend_astronomical">Astronômico</string>
+    <string name="chart_legend_nautical">Náutico</string>
+    <string name="chart_legend_civil">Civil</string>
+    <string name="chart_legend_daylight">Dia</string>
+    <string name="chart_season_march_equinox">Equinócio de março</string>
+    <string name="chart_season_june_solstice">Solstício de junho</string>
+    <string name="chart_season_september_equinox">Equinócio de setembro</string>
+    <string name="chart_season_december_solstice">Solstício de dezembro</string>
+    <!-- Season shortcut chip. %1$s a season (e.g. "June solstice"), %2$s its date (e.g. "21 Jun"). -->
+    <string name="chart_season_chip">%1$s · %2$s</string>
+</resources>

@@ -1,11 +1,13 @@
 package app.plainoss.suntracker.data
 
-/** Base map the user picked on the Map tab; remembered between launches. */
-enum class MapStyle(val label: String) {
-    Streets("Streets"),
-    Light("Light"),
-    Dark("Dark"),
-    Satellite("Satellite"),
+import androidx.annotation.StringRes
+import app.plainoss.suntracker.R
+
+/** Base map the user picked on the Map tab; remembered between launches by [name]. */
+enum class MapStyle(@StringRes val labelRes: Int) {
+    Streets(R.string.map_style_streets),
+    Dark(R.string.map_style_dark),
+    Satellite(R.string.map_style_satellite),
     ;
 
     companion object {

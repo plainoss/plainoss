@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App shell -->
+
+    <!-- Bottom navigation tab showing the sun's path across the sky. -->
+    <string name="tab_sky">आकाश</string>
+    <!-- Bottom navigation tab showing sun directions and shadows on a map. -->
+    <string name="tab_map">नकाशा</string>
+    <!-- Bottom navigation tab for the augmented reality camera view. Keep it very short. -->
+    <string name="tab_ar">AR</string>
+    <string name="app_location_disabled">स्थान बंद आहे. सिस्टम सेटिंग्जमध्ये ते सुरू करा किंवा एखादे ठिकाण शोधा.</string>
+    <string name="app_location_unavailable">स्थान मिळाले नाही. मोकळ्या जागेत पुन्हा प्रयत्न करा किंवा एखादे ठिकाण शोधा.</string>
+    <!-- Button that closes a dialog or panel without changing anything. -->
+    <string name="app_cancel">रद्द करा</string>
+    <!-- Screen reader label of the location button. %1$s: place name, %2$s: its address or region line. -->
+    <string name="app_location_chip">स्थान %1$s, %2$s. स्थान बदला.</string>
+
+    <!-- About footer -->
+
+    <!-- %1$s: app name, %2$s: version number such as 1.2.0. -->
+    <string name="about_version">%1$s %2$s</string>
+    <string name="about_summary">PlainOSS कडून मोफत आणि ओपन सोर्स. जाहिराती नाहीत, ट्रॅकिंग नाही: सूर्याची गणना तुमच्या फोनवरच होते.</string>
+    <!-- Data and algorithm credits. Keep product and organisation names as they are. -->
+    <string name="about_credits">सूर्याची स्थिती: NOAA सौर अल्गोरिदम. टाइम झोन: IANA tz डेटाबेस आणि timezone-boundary-builder (ODbL, © OpenStreetMap योगदानकर्ते).</string>
+    <string name="about_privacy_policy">गोपनीयता धोरण</string>
+    <string name="about_source_code">सोर्स कोड</string>
+    <string name="about_report_issue">समस्या नोंदवा</string>
+
+    <!-- Date bar and year strip -->
+
+    <string name="date_previous_day">मागील दिवस</string>
+    <string name="date_next_day">पुढील दिवस</string>
+    <string name="date_previous_month">मागील महिना</string>
+    <string name="date_next_month">पुढील महिना</string>
+    <string name="date_previous_year">मागील वर्ष</string>
+    <string name="date_next_year">पुढील वर्ष</string>
+    <!-- Screen reader label of the date button while the year strip is open. %1$s: full date, e.g. "Saturday, 28 November 2026". -->
+    <string name="date_button_hide_year">तारीख %1$s. वर्ष पट्टी लपवा.</string>
+    <!-- Screen reader label of the date button while the year strip is closed. %1$s: full date. -->
+    <string name="date_button_show_year">तारीख %1$s. दिवस निवडण्यासाठी वर्ष पट्टी दाखवा.</string>
+    <!-- Screen reader label of the date button that opens a calendar. %1$s: full date. -->
+    <string name="date_button_choose">तारीख %1$s. तारीख निवडा.</string>
+    <!-- Confirms the day picked in the calendar dialog. -->
+    <string name="date_show_day">दिवस दाखवा</string>
+    <!-- Opens a calendar to type or pick an exact date. -->
+    <string name="date_exact">अचूक तारीख</string>
+    <!-- Closes the year strip. -->
+    <string name="date_done">पूर्ण झाले</string>
+    <!-- Chip that returns to the current date and time. -->
+    <string name="date_now">आता</string>
+    <!-- Screen reader label of the Now chip. -->
+    <string name="date_back_to_now">आत्ताच्या वेळेवर परत जा</string>
+    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$d: the year. -->
+    <string name="date_year_strip">वर्ष %1$d. दिवस निवडण्यासाठी ड्रॅग करा.</string>
+
+    <!-- Time ribbon -->
+
+    <!-- Screen reader label of the draggable time ribbon. %1$s: time such as 14:05, %2$s: light phase such as "Golden hour". -->
+    <string name="ribbon_description">वेळ %1$s, %2$s. वेळ बदलण्यासाठी ड्रॅग करा.</string>
+    <string name="ribbon_back_hour">एक तास मागे</string>
+    <string name="ribbon_forward_hour">एक तास पुढे</string>
+    <string name="ribbon_back_ten_minutes">दहा मिनिटे मागे</string>
+    <string name="ribbon_forward_ten_minutes">दहा मिनिटे पुढे</string>
+
+    <!-- AR view -->
+
+    <!-- Screen reader text of the AR readout. %1$s: time, %2$s: light phase, %3$s: sun altitude such as 23°, %4$s: azimuth such as "215° SW". -->
+    <string name="ar_hud_description">%1$s, %2$s. सूर्याची उंची %3$s, दिगंश %4$s.</string>
+    <!-- Very short label for the sun's altitude (height above the horizon) in degrees. -->
+    <string name="ar_hud_altitude">उंची</string>
+    <!-- Very short label for the sun's azimuth (compass bearing) in degrees. -->
+    <string name="ar_hud_azimuth">दिगंश</string>
+    <string name="ar_no_compass">या फोनमध्ये होकायंत्र नाही, त्यामुळे तुम्ही फोन जिकडे रोखता तिकडे दृश्य फिरू शकत नाही.</string>
+    <string name="ar_compass_hint">होकायंत्र चुकीचे असू शकते. फोन 8 आकारात फिरवा किंवा सूर्याशी जुळवा.</string>
+    <string name="ar_hide_compass_hint">होकायंत्र सूचना लपवा</string>
+    <!-- Button that briefly guides the user towards the sun. -->
+    <string name="ar_find_sun">सूर्य शोधा</string>
+    <!-- Toggle that places a virtual pole and its shadow in the view. -->
+    <string name="ar_pole_shadow">खांबाची सावली</string>
+    <!-- Action that corrects the compass by pointing at the real sun. -->
+    <string name="ar_align">जुळवा</string>
+    <!-- State of the Align toggle once the compass was corrected. -->
+    <string name="ar_aligned">जुळवले</string>
+    <!-- "Set" must match the label of ar_align_set. -->
+    <string name="ar_align_instructions">क्रॉसहेअर खऱ्या सूर्यावर रोखा, नंतर “सेट करा” वर टॅप करा. थेट सूर्याकडे पाहू नका.</string>
+    <string name="ar_align_needs_sun">जुळवण्यासाठी आकाशात खरा सूर्य हवा. दिवसा पुन्हा प्रयत्न करा.</string>
+    <!-- %1$s: signed compass correction such as +12° or −7°. -->
+    <string name="ar_align_correction">सध्याची दुरुस्ती %1$s</string>
+    <!-- Removes the compass correction. -->
+    <string name="ar_align_reset">रीसेट करा</string>
+    <!-- Button that applies the compass correction. -->
+    <string name="ar_align_set">सेट करा</string>
+    <!-- Label next to the ring marking where the sun is right now. -->
+    <string name="ar_now">आता</string>
+    <!-- Label at the sunrise point of the sun path. %1$s: time such as 06:12. -->
+    <string name="ar_path_sunrise">सूर्योदय %1$s</string>
+    <!-- Label at the sunset point of the sun path. %1$s: time such as 20:41. -->
+    <string name="ar_path_sunset">सूर्यास्त %1$s</string>
+    <!-- Labels on an arrow at the screen edge, telling the user to turn the phone towards the sun. -->
+    <string name="ar_turn_up">वर वळा</string>
+    <string name="ar_turn_right">उजवीकडे वळा</string>
+    <string name="ar_turn_down">खाली वळा</string>
+    <string name="ar_turn_left">डावीकडे वळा</string>
+    <!-- Virtual pole readout. %1$s: pole height such as "2.00 m", %2$s: distance to the pole, %3$s: shadow length. -->
+    <string name="ar_pole_readout">%1$s खांब, %2$s पुढे · सावली %3$s</string>
+    <!-- Virtual pole readout when the sun is too low to cast a shadow. %1$s: pole height such as "2.00 m", %2$s: distance to the pole. -->
+    <string name="ar_pole_readout_no_shadow">%1$s खांब, %2$s पुढे · सावली नाही, सूर्य खूप खाली</string>
+
+    <!-- Spoken and shown description of where the sun is relative to where the camera points.
+         Numbers are whole degrees. -->
+    <!-- Without orientation sensors. %1$s: altitude such as 23°, %2$s: bearing such as 215°, %3$s: compass point such as SW. -->
+    <string name="ar_sun_unposed">सूर्य %1$s उंचीवर, दिशा %2$s %3$s.</string>
+    <!-- %1$s: one of the ar_sun_* sentences. -->
+    <string name="ar_sun_below_horizon">%1$s सूर्य क्षितिजाखाली आहे.</string>
+    <string name="ar_sun_ahead_level">सूर्य थेट समोर, तुमच्या नजरेच्या पातळीवर आहे.</string>
+    <!-- %1$d: degrees above the view. -->
+    <string name="ar_sun_ahead_up">सूर्य थेट समोर, %1$d° वर आहे.</string>
+    <!-- %1$d: degrees below the view. -->
+    <string name="ar_sun_ahead_down">सूर्य थेट समोर, %1$d° खाली आहे.</string>
+    <string name="ar_sun_behind_level">सूर्य तुमच्या मागे, तुमच्या नजरेच्या पातळीवर आहे.</string>
+    <!-- %1$d: degrees above the view. -->
+    <string name="ar_sun_behind_up">सूर्य तुमच्या मागे, %1$d° वर आहे.</string>
+    <!-- %1$d: degrees below the view. -->
+    <string name="ar_sun_behind_down">सूर्य तुमच्या मागे, %1$d° खाली आहे.</string>
+    <!-- %1$d: degrees to the right. -->
+    <string name="ar_sun_right_level">सूर्य तुमच्या उजवीकडे %1$d°, नजरेच्या पातळीवर आहे.</string>
+    <!-- %1$d: degrees to the right, %2$d: degrees above the view. -->
+    <string name="ar_sun_right_up">सूर्य तुमच्या उजवीकडे %1$d° आणि %2$d° वर आहे.</string>
+    <!-- %1$d: degrees to the right, %2$d: degrees below the view. -->
+    <string name="ar_sun_right_down">सूर्य तुमच्या उजवीकडे %1$d° आणि %2$d° खाली आहे.</string>
+    <!-- %1$d: degrees to the left. -->
+    <string name="ar_sun_left_level">सूर्य तुमच्या डावीकडे %1$d°, नजरेच्या पातळीवर आहे.</string>
+    <!-- %1$d: degrees to the left, %2$d: degrees above the view. -->
+    <string name="ar_sun_left_up">सूर्य तुमच्या डावीकडे %1$d° आणि %2$d° वर आहे.</string>
+    <!-- %1$d: degrees to the left, %2$d: degrees below the view. -->
+    <string name="ar_sun_left_down">सूर्य तुमच्या डावीकडे %1$d° आणि %2$d° खाली आहे.</string>
+
+    <!-- Camera access -->
+
+    <string name="ar_camera_title">तुमच्या आकाशात सूर्याचा मार्ग पाहा</string>
+    <string name="ar_camera_body">सूर्य कुठे असेल ते पाहण्यासाठी फोन आकाशाकडे रोखा. कॅमेऱ्याची प्रतिमा तुमच्या फोनबाहेर कधीही जात नाही.</string>
+    <!-- Continues to the system camera permission dialog. -->
+    <string name="ar_camera_continue">सुरू ठेवा</string>
+    <string name="ar_camera_use_drawn_sky">त्याऐवजी रेखाटलेले आकाश वापरा</string>
+    <!-- Notice: the user declined the camera, so a painted sky is shown instead. -->
+    <string name="ar_camera_off">कॅमेरा बंद · रेखाटलेले आकाश</string>
+    <!-- Notice: camera permission is blocked in system settings, so a painted sky is shown. -->
+    <string name="ar_camera_blocked">कॅमेरा अ‍ॅक्सेस बंद · रेखाटलेले आकाश</string>
+    <string name="ar_camera_none">कॅमेरा सापडला नाही · रेखाटलेले आकाश</string>
+    <string name="ar_camera_failed">कॅमेरा उपलब्ध नाही · रेखाटलेले आकाश</string>
+    <string name="ar_camera_use">कॅमेरा वापरा</string>
+    <!-- Opens the app\'s page in system settings. -->
+    <string name="ar_camera_open_settings">सेटिंग्ज उघडा</string>
+</resources>

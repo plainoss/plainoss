@@ -65,8 +65,7 @@ class GoogleMapController : MapController {
         setPadding(topPaddingPx.toInt(), bottomPaddingPx.toInt())
         val camera = CameraPosition.Builder()
             .target(LatLng(point.latitude, point.longitude))
-            // Google's world is 256 dp wide at zoom 0, MapLibre's 512 dp: one level apart.
-            .zoom((zoom + 1.0).toFloat().coerceAtMost(map.maxZoomLevel))
+            .zoom(zoom.toFloat().coerceAtMost(map.maxZoomLevel))
             .bearing(map.cameraPosition.bearing)
             .tilt(0f)
             .build()
@@ -101,9 +100,8 @@ class GoogleMapController : MapController {
 
     internal fun applyStyle(style: MapStyle) {
         val map = map ?: return
-        when (MapStyles.resolve(style, MapBackend.Google)) {
-            // Google's normal map is already light; it has no separate light style.
-            MapStyle.Streets, MapStyle.Light -> {
+        when (MapStyles.resolve(style)) {
+            MapStyle.Streets -> {
                 map.mapType = GoogleMap.MAP_TYPE_NORMAL
                 map.mapColorScheme = MapColorScheme.LIGHT
             }

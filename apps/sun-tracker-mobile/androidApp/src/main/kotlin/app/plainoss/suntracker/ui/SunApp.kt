@@ -2,6 +2,7 @@ package app.plainoss.suntracker.ui
 
 import android.content.res.Configuration
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -36,24 +37,25 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.core.view.WindowCompat
 import app.plainoss.suntracker.AppUiState
 import app.plainoss.suntracker.LocatingStatus
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.SunUiActions
 import app.plainoss.suntracker.data.MapStyle
 import app.plainoss.suntracker.ui.ar.ArScreen
 import app.plainoss.suntracker.ui.components.AppIcons
 import app.plainoss.suntracker.ui.map.LocationSearchSheet
-import app.plainoss.suntracker.ui.map.MapBackend
 import app.plainoss.suntracker.ui.map.MapScreen
 import app.plainoss.suntracker.ui.map.MapStyles
 import app.plainoss.suntracker.ui.sky.SkyScreen
 import app.plainoss.suntracker.ui.theme.LocalSunExtras
 
-enum class Tab(val label: String, val icon: ImageVector) {
-    Sky("Sky", AppIcons.Sun),
-    Map("Map", AppIcons.Map),
-    Ar("AR", AppIcons.Camera),
+enum class Tab(@StringRes val label: Int, val icon: ImageVector) {
+    Sky(R.string.tab_sky, AppIcons.Sun),
+    Map(R.string.tab_map, AppIcons.Map),
+    Ar(R.string.tab_ar, AppIcons.Camera),
 }
 
 /**
@@ -82,17 +84,19 @@ fun SunApp(
         val window = activity?.window ?: return@SideEffect
         if (view.isInEditMode || tab == Tab.Sky) return@SideEffect
         val darkBehindStatusBar = when (tab) {
-            Tab.Map -> MapStyles.resolve(ui.mapStyle, MapBackend.preferred(view.context)) in setOf(MapStyle.Dark, MapStyle.Satellite)
+            Tab.Map -> MapStyles.resolve(ui.mapStyle) in setOf(MapStyle.Dark, MapStyle.Satellite)
             Tab.Ar -> true
             else -> darkTheme
         }
         WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkBehindStatusBar
     }
 
+    val locationDisabled = stringResource(R.string.app_location_disabled)
+    val locationUnavailable = stringResource(R.string.app_location_unavailable)
     LaunchedEffect(ui.locating) {
         val message = when (ui.locating) {
-            LocatingStatus.Disabled -> "Location is turned off. Turn it on in system settings or search for a place."
-            LocatingStatus.Unavailable -> "Couldn't get a location fix. Try again outdoors or search for a place."
+            LocatingStatus.Disabled -> locationDisabled
+            LocatingStatus.Unavailable -> locationUnavailable
             LocatingStatus.PermissionMissing, LocatingStatus.Locating, LocatingStatus.Idle -> null
         }
         if (message != null) {
@@ -121,7 +125,7 @@ fun SunApp(
                             selected = tab == t,
                             onClick = { tab = t },
                             icon = { Icon(t.icon, contentDescription = null) },
-                            label = { Text(t.label) },
+                            label = { Text(stringResource(t.label)) },
                             modifier = Modifier.testTag("tab_${t.name}"),
                         )
                     }
@@ -138,7 +142,7 @@ fun SunApp(
                             selected = tab == t,
                             onClick = { tab = t },
                             icon = { Icon(t.icon, contentDescription = null) },
-                            label = { Text(t.label) },
+                            label = { Text(stringResource(t.label)) },
                             modifier = Modifier.testTag("tab_${t.name}"),
                         )
                     }

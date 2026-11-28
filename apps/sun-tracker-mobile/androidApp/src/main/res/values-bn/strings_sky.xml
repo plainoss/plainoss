@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light phases: names of the stretches of the day by how high the sun is. Shown as titles and labels. -->
+    <string name="phase_night">রাত</string>
+    <string name="phase_astronomical_twilight">জ্যোতির্বৈজ্ঞানিক গোধূলি</string>
+    <string name="phase_nautical_twilight">নৌ গোধূলি</string>
+    <string name="phase_blue_hour">ব্লু আওয়ার</string>
+    <string name="phase_golden_hour">গোল্ডেন আওয়ার</string>
+    <string name="phase_daylight">দিনের আলো</string>
+
+    <!-- The same light phase names as they read in the middle of a sentence (lowercase in English),
+         e.g. the last part of "Sun at 14° altitude, south-southwest, golden hour". -->
+    <string name="phase_night_in_sentence">রাত</string>
+    <string name="phase_astronomical_twilight_in_sentence">জ্যোতির্বৈজ্ঞানিক গোধূলি</string>
+    <string name="phase_nautical_twilight_in_sentence">নৌ গোধূলি</string>
+    <string name="phase_blue_hour_in_sentence">ব্লু আওয়ার</string>
+    <string name="phase_golden_hour_in_sentence">গোল্ডেন আওয়ার</string>
+    <string name="phase_daylight_in_sentence">দিনের আলো</string>
+
+    <!-- Sun events: moments when the sun crosses a phase boundary, listed with their time of day. -->
+    <string name="event_astronomical_dawn">জ্যোতির্বৈজ্ঞানিক ঊষা</string>
+    <string name="event_nautical_dawn">নৌ ঊষা</string>
+    <string name="event_civil_dawn">বেসামরিক ঊষা</string>
+    <!-- Morning moment when the blue hour is over. -->
+    <string name="event_blue_hour_morning_end">ব্লু আওয়ার শেষ</string>
+    <string name="event_sunrise">সূর্যোদয়</string>
+    <!-- Morning moment when the golden hour is over. -->
+    <string name="event_golden_hour_morning_end">গোল্ডেন আওয়ার শেষ</string>
+    <!-- Evening moment when the golden hour starts. -->
+    <string name="event_golden_hour_evening_start">গোল্ডেন আওয়ার শুরু</string>
+    <string name="event_sunset">সূর্যাস্ত</string>
+    <!-- Evening moment when the blue hour starts. -->
+    <string name="event_blue_hour_evening_start">ব্লু আওয়ার শুরু</string>
+    <string name="event_civil_dusk">বেসামরিক সন্ধ্যা</string>
+    <string name="event_nautical_dusk">নৌ সন্ধ্যা</string>
+    <string name="event_astronomical_dusk">জ্যোতির্বৈজ্ঞানিক সন্ধ্যা</string>
+    <!-- The moment the sun is highest in the sky. -->
+    <string name="event_solar_noon">সৌর মধ্যাহ্ন</string>
+
+    <!-- Sky tab: top bar and location prompts -->
+    <!-- Screen reader label of the star button. %1$s is a place name, e.g. "Munich". -->
+    <string name="sky_favorite_add">%1$s পছন্দসইতে যোগ করুন</string>
+    <!-- Screen reader label of the star button. %1$s is a place name, e.g. "Munich". -->
+    <string name="sky_favorite_remove">%1$s পছন্দসই থেকে সরান</string>
+    <string name="sky_locating">আপনার লোকেশন খোঁজা হচ্ছে…</string>
+    <string name="sky_fallback_title">আপনার জায়গা থেকে সূর্য দেখুন</string>
+    <!-- %1$s is the place shown until the user picks one, e.g. "Munich". -->
+    <string name="sky_fallback_body">আপনি লোকেশন শেয়ার না করা বা কোনো জায়গা বেছে না নেওয়া পর্যন্ত %1$s দেখানো হচ্ছে।</string>
+    <!-- Button that asks for the device location. -->
+    <string name="sky_use_my_location">আমার লোকেশন ব্যবহার করুন</string>
+    <!-- Button that opens the place search. -->
+    <string name="sky_search">খুঁজুন</string>
+
+    <!-- Sky tab: readout under the large time -->
+    <!-- Sun altitude above the horizon. %1$s is an angle, e.g. "14.2°". -->
+    <string name="sky_altitude_above">%1$s উপরে</string>
+    <!-- Sun altitude below the horizon. %1$s is an angle, e.g. "6.3°". -->
+    <string name="sky_altitude_below">%1$s নিচে</string>
+    <!-- Length of the shadow of the pole. %1$s is a length with unit, e.g. "2.40 m". -->
+    <string name="sky_shadow">ছায়া %1$s</string>
+
+    <!-- Sky tab: screen reader actions on the sky picture that move the time to an event. -->
+    <string name="sky_action_show_sunrise">সূর্যোদয় দেখান</string>
+    <string name="sky_action_show_solar_noon">সৌর মধ্যাহ্ন দেখান</string>
+    <string name="sky_action_show_sunset">সূর্যাস্ত দেখান</string>
+    <!-- Screen reader summary of the sky picture above the horizon. %1$d is the altitude in whole degrees,
+         %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
+    <string name="sky_description_above">সূর্য %1$d° উচ্চতায়, %2$s, %3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$d is how far below in whole degrees,
+         %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
+    <string name="sky_description_below">সূর্য দিগন্তের %1$d° নিচে, %2$s, %3$s</string>
+    <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
+    <string-array name="sky_compass_names">
+        <item>উত্তর</item>
+        <item>উত্তর-উত্তরপূর্ব</item>
+        <item>উত্তরপূর্ব</item>
+        <item>পূর্ব-উত্তরপূর্ব</item>
+        <item>পূর্ব</item>
+        <item>পূর্ব-দক্ষিণপূর্ব</item>
+        <item>দক্ষিণপূর্ব</item>
+        <item>দক্ষিণ-দক্ষিণপূর্ব</item>
+        <item>দক্ষিণ</item>
+        <item>দক্ষিণ-দক্ষিণপশ্চিম</item>
+        <item>দক্ষিণপশ্চিম</item>
+        <item>পশ্চিম-দক্ষিণপশ্চিম</item>
+        <item>পশ্চিম</item>
+        <item>পশ্চিম-উত্তরপশ্চিম</item>
+        <item>উত্তরপশ্চিম</item>
+        <item>উত্তর-উত্তরপশ্চিম</item>
+    </string-array>
+
+    <!-- Sky tab: details panel at the bottom -->
+    <!-- Screen reader click labels of the details panel. -->
+    <string name="sky_details_show">সূর্যের বিবরণ দেখান</string>
+    <string name="sky_details_hide">সূর্যের বিবরণ লুকান</string>
+    <!-- Screen reader state of the details panel. -->
+    <string name="sky_details_expanded">প্রসারিত</string>
+    <string name="sky_details_collapsed">সংকুচিত</string>
+    <!-- Shown instead of a sunrise or sunset time when there is none today. -->
+    <string name="sky_peek_none">নেই</string>
+    <!-- Short label in front of the day length, e.g. "Day 8 h 45 min". -->
+    <string name="sky_peek_day">দিন</string>
+    <!-- %1$s is a countdown such as "Sunset in 1 h 12 min" or "Sunrise on Fri, 15 Jan". -->
+    <string name="sky_next_event">পরবর্তী: %1$s</string>
+    <string name="sky_detail_day_length">দিনের দৈর্ঘ্য</string>
+    <!-- %1$s is a signed change, e.g. "−2 min 3 s". -->
+    <string name="sky_detail_day_length_change">গতকালের তুলনায় %1$s</string>
+    <!-- Sun altitude at solar noon. %1$s is an angle, e.g. "19.6°". -->
+    <string name="sky_detail_noon_altitude">সূর্য %1$s-এ</string>
+    <!-- Shown when there is no golden or blue hour today. -->
+    <string name="sky_detail_none_today">আজ নেই</string>
+    <string name="sky_countdown_sunrise_soon">এক মিনিটের মধ্যে সূর্যোদয়</string>
+    <string name="sky_countdown_sunset_soon">এক মিনিটের মধ্যে সূর্যাস্ত</string>
+    <!-- %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="sky_countdown_sunrise_in">%1$s পরে সূর্যোদয়</string>
+    <!-- %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="sky_countdown_sunset_in">%1$s পরে সূর্যাস্ত</string>
+    <!-- %1$s is a date, e.g. "Fri, 15 Jan". -->
+    <string name="sky_countdown_sunrise_on">%1$s তারিখে সূর্যোদয়</string>
+    <!-- %1$s is a date, e.g. "Fri, 15 Jan". -->
+    <string name="sky_countdown_sunset_on">%1$s তারিখে সূর্যাস্ত</string>
+    <!-- Day length on a day when the sun never sets. -->
+    <string name="sky_day_length_midnight_sun">24 ঘঃ, মধ্যরাতের সূর্য</string>
+    <!-- Day length on a day when the sun never rises. -->
+    <string name="sky_day_length_polar_night">নেই, মেরু রাত্রি</string>
+    <string name="sky_polar_midnight_sun">আজ সূর্য অস্ত যাবে না</string>
+    <string name="sky_polar_polar_night">আজ সূর্য উঠবে না</string>
+    <!-- Heading above the list of the day's sun events. -->
+    <string name="sky_sun_events_title">সূর্যের ঘটনাবলি</string>
+
+    <!-- Charts: sun altitude over the day -->
+    <string name="chart_altitude_title">সূর্যের উচ্চতা</string>
+    <!-- %1$s is the highest altitude (e.g. "19.6°"), %2$s the time it is reached (e.g. "12:07"). -->
+    <string name="chart_altitude_subtitle">সর্বোচ্চ %1$s, %2$s-এ</string>
+    <!-- Screen reader summary of the chart. %1$s day length (e.g. "8 h 45 min"), %2$s highest altitude (e.g. "20°"),
+         %3$s time of solar noon (e.g. "12:07"), %4$s the selected time (e.g. "14:30"), %5$s the altitude then (e.g. "14°"). -->
+    <string name="chart_altitude_description">সূর্যের উচ্চতার চার্ট। দিনের দৈর্ঘ্য %1$s, সূর্য সর্বোচ্চ %2$s, সময় %3$s। %4$s-এ সূর্য %5$s-এ আছে।</string>
+
+    <!-- Charts: list of the day's sun events -->
+    <!-- Screen reader click label of an event row. %1$s is an event name, e.g. "Sunset". -->
+    <string name="chart_event_show_on_dial">ডায়ালে %1$s দেখান</string>
+    <!-- Shown under an event that does not happen today, e.g. sunrise during the polar night. -->
+    <string name="chart_event_missing">এই অক্ষাংশে আজ ঘটবে না</string>
+    <!-- Under "Solar noon". %1$s the highest altitude (e.g. "19.6°"), %2$s a compass point (e.g. "S"). -->
+    <string name="chart_event_detail_noon">সর্বোচ্চ %1$s, %2$s</string>
+    <!-- Under sunrise or sunset. %1$s is a compass point, e.g. "SE". -->
+    <string name="chart_event_detail_horizon">দিগন্তে, %1$s</string>
+    <!-- Under sunrise or sunset when the event does not happen today. -->
+    <string name="chart_event_detail_horizon_unknown">সূর্য দিগন্তে</string>
+    <!-- Sun altitude at an event. %1$s is an angle, e.g. "−6°". -->
+    <string name="chart_event_detail_altitude">সূর্য %1$s-এ</string>
+    <!-- Sun altitude at an event that starts the blue hour, and how long it lasts.
+         %1$s is an angle (e.g. "−6°"), %2$s a duration (e.g. "23 min"). -->
+    <string name="chart_event_detail_blue_hour">সূর্য %1$s-এ · ব্লু আওয়ার %2$s</string>
+    <!-- Sun altitude at an event that starts the golden hour, and how long it lasts.
+         %1$s is an angle (e.g. "6°"), %2$s a duration (e.g. "48 min"). -->
+    <string name="chart_event_detail_golden_hour">সূর্য %1$s-এ · গোল্ডেন আওয়ার %2$s</string>
+    <!-- Time left until the next event, shown under its time. -->
+    <string name="chart_relative_soon">এক মিনিটের মধ্যে</string>
+    <!-- Time left until the next event. %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="chart_relative_in">%1$s পরে</string>
+
+    <!-- Charts: sun graph for the whole year -->
+    <!-- %1$d is a year, e.g. 2026. -->
+    <string name="chart_year_title">%1$d সালের সূর্যালোক</string>
+    <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
+         %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
+    <string name="chart_year_subtitle">সবচেয়ে ছোট %1$s · %2$s, সবচেয়ে বড় %3$s · %4$s</string>
+    <string name="chart_year_computing">পুরো বছরের হিসাব করা হচ্ছে…</string>
+    <string name="chart_year_calculating">বছরের হিসাব করা হচ্ছে…</string>
+    <!-- Screen reader summary of the year graph. %1$d year, %2$s date of the shortest day, %3$s its day length,
+         %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
+    <string name="chart_year_description">%1$d সালের সূর্য চার্ট, মাস অনুযায়ী দিনের স্থানীয় সময়। সবচেয়ে ছোট দিন %2$s, দিনের আলো %3$s; সবচেয়ে বড় দিন %4$s, দিনের আলো %5$s। নির্বাচিত তারিখ %6$s। তারিখ বেছে নিতে ট্যাপ করুন বা টেনে আনুন।</string>
+    <!-- Legend of the year graph: short names of the light levels, darkest first
+         (night, astronomical, nautical and civil twilight, daylight). -->
+    <string name="chart_legend_night">রাত</string>
+    <string name="chart_legend_astronomical">জ্যোতির্বৈজ্ঞানিক</string>
+    <string name="chart_legend_nautical">নৌ</string>
+    <string name="chart_legend_civil">বেসামরিক</string>
+    <string name="chart_legend_daylight">দিনের আলো</string>
+    <string name="chart_season_march_equinox">মার্চ বিষুব</string>
+    <string name="chart_season_june_solstice">জুন অয়নান্ত</string>
+    <string name="chart_season_september_equinox">সেপ্টেম্বর বিষুব</string>
+    <string name="chart_season_december_solstice">ডিসেম্বর অয়নান্ত</string>
+    <!-- Season shortcut chip. %1$s a season (e.g. "June solstice"), %2$s its date (e.g. "21 Jun"). -->
+    <string name="chart_season_chip">%1$s · %2$s</string>
+</resources>

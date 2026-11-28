@@ -1,0 +1,30 @@
+Aplikasi sederhana. Gratis dan open source. Tanpa iklan, fitur berlebihan, atau gangguan lainnya.
+
+Itulah pendekatan PlainOSS: alat yang berguna tanpa repot yang tidak perlu. Tidak perlu akun.
+
+Sun Tracker menunjukkan posisi matahari saat ini dan di mana matahari akan berada pada jam berapa pun, hari apa pun, di mana pun. Rencanakan foto saat golden hour, tentukan letak bedeng kebun atau panel surya, cek kapan balkon terkena sinar matahari, atau sekadar nikmati perubahan cahaya.
+
+LANGIT SEKILAS PANDANG
+Layar utama adalah langit itu sendiri, diwarnai sesuai ketinggian matahari yang sebenarnya. Geser pita waktu untuk menjelajahi malam, senja, blue hour, golden hour, dan siang hari, lalu lihat matahari bergerak di sepanjang busurnya hari ini. Satu ketukan membawa Anda kembali ke saat ini.
+
+ARAH MATAHARI DI PETA
+Cari alamat, gunakan lokasi Anda, atau letakkan pin. Pilih peta jalan, terang, gelap, atau satelit. Peta menampilkan arah matahari terbit, matahari terbenam, dan matahari saat ini, serta lintasan matahari di sekitar pin.
+
+BAYANGAN UNTUK KETINGGIAN APA PUN
+Masukkan tinggi tiang, pohon, atau dinding dalam meter atau kaki. Lihat panjang dan arah bayangannya pada waktu yang dipilih, pergerakan bayangan per jam sepanjang hari, dan lintasan ujung bayangan.
+
+SEMUA WAKTU MATAHARI
+Fajar astronomis, nautika, dan sipil, blue hour, matahari terbit, golden hour, tengah hari matahari beserta sudut tertinggi matahari, dan semuanya juga untuk sore hari. Panjang hari dan perubahannya dibandingkan kemarin. Grafik ketinggian menampilkan sepanjang hari; grafik tahunan menampilkan matahari terbit, terbenam, dan senja untuk setiap hari, lengkap dengan titik balik matahari dan ekuinoks. Geser di sepanjang tahun untuk melompat ke tanggal mana pun. Malam kutub dan matahari tengah malam juga didukung.
+
+JALUR MATAHARI AR
+Angkat ponsel Anda untuk melihat jalur matahari hari ini di atas tampilan kamera, lengkap dengan tanda jam, titik matahari terbit dan terbenam, serta panah yang menuntun Anda ke matahari. Bekerja dengan kompas ponsel; tidak perlu perangkat keras AR khusus.
+
+PRIVASI SEJAK AWAL
+Tanpa akun, tanpa iklan, tanpa pelacakan di aplikasi. Perhitungan matahari berjalan di perangkat Anda. Tempat dan pengaturan Anda tetap tersimpan di perangkat Anda. Akses lokasi dan kamera bersifat opsional, dan gambar kamera tidak pernah keluar dari ponsel Anda. Peta disediakan oleh Google Maps, dan pencarian alamat menggunakan geocoder bawaan ponsel Anda.
+
+AKURASI
+Posisi dihitung dengan algoritma matahari NOAA, dengan kesalahan jauh di bawah sepersepuluh derajat. Tampilan AR bergantung pada kompas ponsel Anda, yang dapat terganggu oleh benda logam dan perangkat elektronik di dekatnya. Bukan untuk navigasi atau penggunaan yang berkaitan dengan keselamatan.
+
+OPEN SOURCE
+Lihat kode sumber, laporkan masalah, atau berkontribusi di GitHub:
+https://github.com/plainoss/plainoss

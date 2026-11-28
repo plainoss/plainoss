@@ -1,6 +1,8 @@
 package app.plainoss.suntracker.ui.components
 
 import androidx.compose.foundation.Canvas
+import app.plainoss.suntracker.ui.i18n.monthInitial
+import app.plainoss.suntracker.ui.i18n.shortLabelWithYear
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -21,6 +23,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
@@ -34,6 +37,7 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.core.Seasons
 import app.plainoss.suntracker.state.Place
@@ -93,7 +97,12 @@ fun YearStrip(
         if (date != currentSelected) currentOnSelect(date)
     }
 
-    val label = "${selected.shortLabel()} ${selected.year}"
+    val label = selected.shortLabelWithYear()
+    val description = stringResource(R.string.date_year_strip, year)
+    val previousDay = stringResource(R.string.date_previous_day)
+    val nextDay = stringResource(R.string.date_next_day)
+    val previousMonth = stringResource(R.string.date_previous_month)
+    val nextMonth = stringResource(R.string.date_next_month)
     Box(
         modifier
             .fillMaxWidth()
@@ -101,7 +110,7 @@ fun YearStrip(
             .clip(RoundedCornerShape(12.dp))
             .testTag("year_strip")
             .semantics {
-                contentDescription = "Year $year. Drag to choose a day."
+                contentDescription = description
                 stateDescription = label
                 progressBarRangeInfo = ProgressBarRangeInfo((selected.dayOfYear - 1).toFloat(), 0f..(days - 1).toFloat(), steps = days - 2)
                 setProgress { value ->
@@ -109,10 +118,10 @@ fun YearStrip(
                     true
                 }
                 customActions = listOf(
-                    CustomAccessibilityAction("Previous day") { onSelect(selected.minus(DatePeriod(days = 1))); true },
-                    CustomAccessibilityAction("Next day") { onSelect(selected.plus(DatePeriod(days = 1))); true },
-                    CustomAccessibilityAction("Previous month") { onSelect(selected.minus(DatePeriod(months = 1))); true },
-                    CustomAccessibilityAction("Next month") { onSelect(selected.plus(DatePeriod(months = 1))); true },
+                    CustomAccessibilityAction(previousDay) { onSelect(selected.minus(DatePeriod(days = 1))); true },
+                    CustomAccessibilityAction(nextDay) { onSelect(selected.plus(DatePeriod(days = 1))); true },
+                    CustomAccessibilityAction(previousMonth) { onSelect(selected.minus(DatePeriod(months = 1))); true },
+                    CustomAccessibilityAction(nextMonth) { onSelect(selected.plus(DatePeriod(months = 1))); true },
                 )
             }
             .pointerInput(year, days) {
@@ -158,7 +167,7 @@ fun YearStrip(
                 val start = LocalDate(year, month, 1).toEpochDays() - first.toEpochDays()
                 val end = (if (month == 12) LocalDate(year + 1, 1, 1) else LocalDate(year, month + 1, 1)).toEpochDays() - first.toEpochDays()
                 if (month > 1) drawLine(contentColor.copy(alpha = 0.18f), Offset(x(start.toInt()), top), Offset(x(start.toInt()), bottom), 1.dp.toPx())
-                val text = measurer.measure("JFMAMJJASOND"[month - 1].toString(), style)
+                val text = measurer.measure(monthInitial(month), style)
                 drawText(text, topLeft = Offset((x(start.toInt()) + x(end.toInt())) / 2 - text.size.width / 2f, bottom + 2.dp.toPx()))
             }
             // Solstices and equinoxes.

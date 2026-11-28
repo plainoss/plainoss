@@ -1,20 +1,21 @@
 package app.plainoss.suntracker.ui.map
 
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.LengthUnit
 import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.geo.GeoPoint
 import app.plainoss.suntracker.state.Place
 import app.plainoss.suntracker.state.PlaceSource
 import app.plainoss.suntracker.state.SunState
-import kotlinx.datetime.LocalDate
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toInstant
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toInstant
 
 class DayOverlayTest {
     private val munich = Place("Munich", "Bavaria", GeoPoint(48.1374, 11.5755), "Europe/Berlin")
@@ -67,17 +68,20 @@ class DayOverlayTest {
     @Test
     fun summaryNamesBearingsAndShadow() {
         val s = state(munich, LocalDate(2026, 12, 21), 12)
-        val text = DayOverlay.summary(s, DayOverlay.of(s))
-        assertTrue(text.startsWith("Sunrise bearing 12"), text)
-        assertTrue(text.contains("sunset bearing 23"), text)
-        assertTrue(text.contains("toward north"), text)
-        assertTrue(text.endsWith("."))
+        assertEquals(R.string.map_overlay_summary, DayOverlay.summaryRes(s, DayOverlay.of(s)))
+        assertEquals(0, MapGeometry.windIndex(s.shadow!!.azimuth)) // north
     }
 
     @Test
     fun summaryAtNight() {
         val s = state(munich, LocalDate(2026, 12, 21), 22)
-        assertTrue(DayOverlay.summary(s, DayOverlay.of(s)).contains("sun is below the horizon"))
+        assertEquals(R.string.map_overlay_summary_night, DayOverlay.summaryRes(s, DayOverlay.of(s)))
+    }
+
+    @Test
+    fun summaryInPolarNight() {
+        val s = state(tromso, LocalDate(2026, 12, 21), 12)
+        assertEquals(R.string.map_overlay_summary_no_events_night, DayOverlay.summaryRes(s, DayOverlay.of(s)))
     }
 
     @Test

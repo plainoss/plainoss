@@ -15,9 +15,11 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.state.Place
 import app.plainoss.suntracker.ui.components.AppIcons
@@ -42,13 +44,14 @@ fun PlaceRow(
     onRemove: (() -> Unit)? = null,
 ) {
     // The sun day takes a few hundred solar positions, so it is computed off the main thread.
-    val preview by produceState<String?>(null, place.key, place.zoneId, date) {
+    val preview by produceState<SunPreview?>(null, place.key, place.zoneId, date) {
         value = withContext(Dispatchers.Default) {
             SearchModel.sunPreview(SunCalendar.sunDay(date, place.point.latitude, place.point.longitude, place.zoneId), place.zoneId)
         }
     }
+    val showLabel = stringResource(R.string.place_show_sun_for, place.name)
     ListItem(
-        modifier = modifier.clickable(onClickLabel = "Show sun for ${place.name}", onClick = onClick),
+        modifier = modifier.clickable(onClickLabel = showLabel, onClick = onClick),
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         leadingContent = { Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
         headlineContent = { Text(place.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
@@ -56,11 +59,17 @@ fun PlaceRow(
             Column {
                 Text(place.detail, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 preview?.let {
+                    val (text, spoken) = when (it) {
+                        SunPreview.UpAllDay -> stringResource(R.string.place_sun_up_all_day).let { s -> s to s }
+                        SunPreview.DownAllDay -> stringResource(R.string.place_sun_down_all_day).let { s -> s to s }
+                        is SunPreview.Times -> stringResource(R.string.place_sun_times, it.sunrise, it.sunset) to
+                            stringResource(R.string.place_sun_times_spoken, it.sunrise, it.sunset)
+                    }
                     Text(
-                        it,
+                        text,
                         style = MaterialTheme.typography.labelMedium.merge(TabularNumbers),
                         color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.semantics { contentDescription = SearchModel.spokenPreview(it) },
+                        modifier = Modifier.semantics { contentDescription = spoken },
                     )
                 }
             }
@@ -70,13 +79,13 @@ fun PlaceRow(
                 IconButton(onClick = onToggleFavorite) {
                     Icon(
                         if (isFavorite) AppIcons.Star else AppIcons.StarOutline,
-                        contentDescription = if (isFavorite) "Remove ${place.name} from favorites" else "Add ${place.name} to favorites",
+                        contentDescription = stringResource(if (isFavorite) R.string.place_remove_favorite else R.string.place_add_favorite, place.name),
                         tint = if (isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 if (onRemove != null) {
                     IconButton(onClick = onRemove) {
-                        Icon(AppIcons.Close, contentDescription = "Remove ${place.name} from recents")
+                        Icon(AppIcons.Close, contentDescription = stringResource(R.string.place_remove_recent, place.name))
                     }
                 }
             }

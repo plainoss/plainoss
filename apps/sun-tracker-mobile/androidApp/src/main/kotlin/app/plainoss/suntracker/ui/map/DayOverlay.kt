@@ -1,5 +1,8 @@
 package app.plainoss.suntracker.ui.map
 
+import android.content.res.Resources
+import androidx.annotation.StringRes
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.core.ShadowSweep
 import app.plainoss.suntracker.core.SolarCalculator
@@ -77,19 +80,29 @@ data class DayOverlay(
         /** About a building's width; at this scale map tiles still show streets and blocks. */
         const val MIN_FIT_METERS = 15.0
 
-        /** Spoken summary of the overlay, e.g. "Sunrise bearing 121°, sunset bearing 239°, shadow 3.40 m toward north." */
-        fun summary(state: SunState, day: DayOverlay): String {
-            val parts = buildList {
-                day.sunrise?.let { add("Sunrise bearing ${Format.degrees(it.azimuth, 0)} at ${it.time}") }
-                day.sunset?.let { add("sunset bearing ${Format.degrees(it.azimuth, 0)} at ${it.time}") }
-                val shadow = state.shadow
-                if (shadow == null) {
-                    add("sun is below the horizon")
-                } else {
-                    add("shadow ${Format.length(shadow.length, state.unit)} toward ${MapGeometry.windName(shadow.azimuth)}")
+        /** Which sentence [summary] uses, by which of sunrise, sunset and shadow exist. */
+        @StringRes
+        internal fun summaryRes(state: SunState, day: DayOverlay): Int {
+            val lit = state.shadow != null
+            return when {
+                day.sunrise != null && day.sunset != null -> if (lit) R.string.map_overlay_summary else R.string.map_overlay_summary_night
+                day.sunrise != null -> if (lit) R.string.map_overlay_summary_sunrise_only else R.string.map_overlay_summary_sunrise_only_night
+                day.sunset != null -> if (lit) R.string.map_overlay_summary_sunset_only else R.string.map_overlay_summary_sunset_only_night
+                else -> if (lit) R.string.map_overlay_summary_no_events else R.string.map_overlay_summary_no_events_night
+            }
+        }
+
+        /** Spoken summary of the overlay, e.g. "Sunrise bearing 121° at 07:36, sunset bearing 239° at 16:26, shadow 3.40 m toward north." */
+        fun summary(resources: Resources, state: SunState, day: DayOverlay): String {
+            val args = buildList {
+                day.sunrise?.let { add(Format.degrees(it.azimuth, 0)); add(it.time) }
+                day.sunset?.let { add(Format.degrees(it.azimuth, 0)); add(it.time) }
+                state.shadow?.let {
+                    add(Format.length(it.length, state.unit))
+                    add(resources.getStringArray(R.array.map_wind_names)[MapGeometry.windIndex(it.azimuth)])
                 }
             }
-            return parts.joinToString(", ").replaceFirstChar { it.uppercase() } + "."
+            return resources.getString(summaryRes(state, day), *args.toTypedArray())
         }
     }
 }

@@ -29,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -38,6 +39,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.state.SunState
 import app.plainoss.suntracker.ui.components.AppIcons
@@ -54,12 +56,13 @@ fun ArHud(state: SunState, modifier: Modifier = Modifier) {
     val phase = Names.phase(state.phase)
     val altitude = Format.degrees(sun.altitude, 0)
     val azimuth = "${Format.degrees(sun.azimuth, 0)} ${Format.compass(sun.azimuth)}"
+    val description = stringResource(R.string.ar_hud_description, state.timeText(), phase, altitude, azimuth)
     Surface(
         color = HudBackground,
         contentColor = Color.White,
         shape = RoundedCornerShape(50),
         modifier = modifier.clearAndSetSemantics {
-            contentDescription = "${state.timeText()}, $phase. Sun altitude $altitude, azimuth $azimuth."
+            contentDescription = description
         },
     ) {
         Row(
@@ -73,8 +76,8 @@ fun ArHud(state: SunState, modifier: Modifier = Modifier) {
                 Spacer(Modifier.width(6.dp))
                 Text(phase, style = MaterialTheme.typography.labelLarge)
             }
-            HudValue("Alt", altitude)
-            HudValue("Az", azimuth)
+            HudValue(stringResource(R.string.ar_hud_altitude), altitude)
+            HudValue(stringResource(R.string.ar_hud_azimuth), azimuth)
         }
     }
 }
@@ -96,7 +99,14 @@ private fun HudValue(label: String, value: String) {
  */
 @Composable
 fun SunDirectionLine(poses: PoseSource, sun: Direction, announce: Boolean, modifier: Modifier = Modifier) {
-    val text by remember(poses, sun) { derivedStateOf { SunGuidance.describe(poses.pose, sun.azimuth, sun.altitude) } }
+    val phrase by remember(poses, sun) { derivedStateOf { poses.pose?.let { SunGuidance.describe(it, sun.azimuth, sun.altitude) } } }
+    val position = phrase?.let { stringResource(it.id, *it.args.toTypedArray()) } ?: stringResource(
+        R.string.ar_sun_unposed,
+        Format.degrees(sun.altitude, 0),
+        Format.degrees(sun.azimuth, 0),
+        Format.compass(sun.azimuth),
+    )
+    val text = if (sun.altitude < 0) stringResource(R.string.ar_sun_below_horizon, position) else position
     Text(
         text,
         style = MaterialTheme.typography.bodyMedium,
@@ -127,7 +137,7 @@ fun ArHints(
         AnimatedVisibility(compassUnreliable && !sensorsMissing, enter = fadeIn(), exit = fadeOut()) {
             CompassHint(onAlign, onDismissCompass)
         }
-        if (sensorsMissing) HintChip("This phone has no compass, so the view can't follow where you point.", live = false)
+        if (sensorsMissing) HintChip(stringResource(R.string.ar_no_compass), live = false)
         if (poleText != null) HintChip(poleText, live = false, icon = true)
     }
 }
@@ -146,15 +156,15 @@ private fun CompassHint(onAlign: () -> Unit, onDismiss: () -> Unit) {
     ) {
         Row(Modifier.padding(start = 14.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                "Compass may be off. Wave the phone in a figure 8, or align with the sun.",
+                stringResource(R.string.ar_compass_hint),
                 style = MaterialTheme.typography.labelLarge,
                 modifier = Modifier.weight(1f, fill = false).padding(vertical = 8.dp),
             )
             TextButton(onClick = onAlign, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Align", color = Color(0xFF2A1A00), fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.ar_align), color = Color(0xFF2A1A00), fontWeight = FontWeight.SemiBold)
             }
             IconButton(onClick = onDismiss) {
-                Icon(AppIcons.Close, contentDescription = "Hide compass hint", modifier = Modifier.size(18.dp))
+                Icon(AppIcons.Close, contentDescription = stringResource(R.string.ar_hide_compass_hint), modifier = Modifier.size(18.dp))
             }
         }
     }

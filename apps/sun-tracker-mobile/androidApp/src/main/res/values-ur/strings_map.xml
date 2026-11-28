@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Map tab: base map styles -->
+    <string name="map_style_streets">سڑکیں</string>
+    <string name="map_style_dark">گہرا</string>
+    <string name="map_style_satellite">سیٹلائٹ</string>
+    <!-- Title of the menu that switches the base map. -->
+    <string name="map_style_title">نقشے کا انداز</string>
+    <!-- Screen reader label of the map style button. %1$s: the current style, e.g. "Streets". -->
+    <string name="map_style_button_description">نقشے کا انداز: %1$s۔ نقشے کا انداز تبدیل کریں۔</string>
+
+    <!-- Map tab: map and its buttons -->
+    <!-- Screen reader description of the map area. -->
+    <string name="map_description">نقشہ۔ پن کو منتقل کرنے کے لیے اسے گھسیٹیں یا کسی جگہ پر دیر تک دبائیں۔</string>
+    <string name="map_move_pin">پن منتقل کریں</string>
+    <string name="map_stop_moving_pin">پن منتقل کرنا بند کریں</string>
+    <!-- Shown when map tiles cannot load; the sun drawings on top still work. -->
+    <string name="map_offline">نقشہ آف لائن ہے — سورج کی تہیں اب بھی کام کر رہی ہیں</string>
+    <string name="map_retry">دوبارہ کوشش کریں</string>
+    <string name="map_sun_below_horizon">سورج افق سے نیچے ہے</string>
+    <!-- Button that rotates the map so north points up. -->
+    <string name="map_north_up">نقشے کا شمال اوپر کریں</string>
+    <!-- Button that moves the map back to the location pin. -->
+    <string name="map_show_pin">پن دکھائیں</string>
+    <string name="map_use_my_location">میرا مقام استعمال کریں</string>
+
+    <!-- Map tab: bar shown while choosing a new pin position -->
+    <string name="map_pin_pan_hint">پن رکھنے کے لیے نقشہ سرکائیں</string>
+    <string name="map_pin_confirm_question">پن یہاں منتقل کریں؟</string>
+    <string name="map_pin_cancel">منسوخ کریں</string>
+    <string name="map_pin_set_here">مقام یہاں سیٹ کریں</string>
+
+    <!-- Map tab: bottom card -->
+    <!-- Sun position line. %1$s: altitude angle, e.g. "23.4°"; %2$s: azimuth angle, e.g. "181.2°"; %3$s: compass point abbreviation, e.g. "S". -->
+    <string name="map_sun_position">بلندی %1$s · سمت %2$s %3$s</string>
+    <!-- Short shadow line. %1$s: length with unit, e.g. "3.40 m"; %2$s: compass point abbreviation, e.g. "N". -->
+    <string name="map_shadow_short">سایہ %1$s، %2$s کی طرف</string>
+    <string name="map_show_shadow_details">سائے کی تفصیلات دکھائیں</string>
+    <string name="map_hide_shadow_details">سائے کی تفصیلات چھپائیں</string>
+
+    <!-- Map tab: shadow panel. "Pole" is an upright stick or post whose shadow the app shows. -->
+    <string name="map_shadow_title">سایہ</string>
+    <!-- Shown instead of a shadow length when the sun is down. -->
+    <string name="map_no_shadow">کوئی سایہ نہیں</string>
+    <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
+    <string name="map_shadow_toward">سمت %1$s %2$s</string>
+    <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
+    <string name="map_shadow_ratio">اونچائی : سایہ  1 : %1$s</string>
+    <string name="map_pole_height">کھمبے کی اونچائی</string>
+    <!-- Screen reader label of the pole height text field when the unit is metres. -->
+    <string name="map_pole_height_in_metres">کھمبے کی اونچائی میٹر میں</string>
+    <!-- Screen reader label of the pole height text field when the unit is feet. -->
+    <string name="map_pole_height_in_feet">کھمبے کی اونچائی فٹ میں</string>
+    <!-- Screen reader name of the length units. -->
+    <string name="map_unit_metres">میٹر</string>
+    <string name="map_unit_feet">فٹ</string>
+    <!-- Spoken pole height. %1$s: a decimal number, e.g. "1.8". -->
+    <string name="map_height_metres">%1$s میٹر</string>
+    <!-- Spoken pole height. %1$s: a decimal number, e.g. "6". -->
+    <string name="map_height_feet">%1$s فٹ</string>
+    <!-- Height preset chip for the height of a person. %1$s: the height with unit, e.g. "1.8 m". -->
+    <string name="map_pole_preset_person">انسان %1$s</string>
+    <string name="map_pole_height_empty">اونچائی درج کریں</string>
+    <string name="map_pole_height_not_a_number">کوئی عدد درج کریں</string>
+    <!-- Pole height out of range. %1$s: the allowed range with unit, e.g. "0.1–500 m". -->
+    <string name="map_pole_height_out_of_range">%1$s استعمال کریں</string>
+
+    <!-- Map tab: spoken summary of the sun drawing on the map. Bearings are angles like "121°"; times are like "07:36"; lengths are like "3.40 m"; directions are words from map_wind_names. -->
+    <!-- %1$s: sunrise bearing; %2$s: sunrise time; %3$s: sunset bearing; %4$s: sunset time; %5$s: shadow length; %6$s: shadow direction. -->
+    <string name="map_overlay_summary">طلوعِ آفتاب کی سمت %1$s، وقت %2$s؛ غروبِ آفتاب کی سمت %3$s، وقت %4$s؛ سایہ %5$s، %6$s کی طرف۔</string>
+    <!-- %1$s: sunrise bearing; %2$s: sunrise time; %3$s: sunset bearing; %4$s: sunset time. -->
+    <string name="map_overlay_summary_night">طلوعِ آفتاب کی سمت %1$s، وقت %2$s؛ غروبِ آفتاب کی سمت %3$s، وقت %4$s؛ سورج افق سے نیچے ہے۔</string>
+    <!-- Day with a sunrise but no sunset. %1$s: sunrise bearing; %2$s: sunrise time; %3$s: shadow length; %4$s: shadow direction. -->
+    <string name="map_overlay_summary_sunrise_only">طلوعِ آفتاب کی سمت %1$s، وقت %2$s؛ سایہ %3$s، %4$s کی طرف۔</string>
+    <!-- Day with a sunrise but no sunset. %1$s: sunrise bearing; %2$s: sunrise time. -->
+    <string name="map_overlay_summary_sunrise_only_night">طلوعِ آفتاب کی سمت %1$s، وقت %2$s؛ سورج افق سے نیچے ہے۔</string>
+    <!-- Day with a sunset but no sunrise. %1$s: sunset bearing; %2$s: sunset time; %3$s: shadow length; %4$s: shadow direction. -->
+    <string name="map_overlay_summary_sunset_only">غروبِ آفتاب کی سمت %1$s، وقت %2$s؛ سایہ %3$s، %4$s کی طرف۔</string>
+    <!-- Day with a sunset but no sunrise. %1$s: sunset bearing; %2$s: sunset time. -->
+    <string name="map_overlay_summary_sunset_only_night">غروبِ آفتاب کی سمت %1$s، وقت %2$s؛ سورج افق سے نیچے ہے۔</string>
+    <!-- Day without sunrise or sunset (midnight sun). %1$s: shadow length; %2$s: shadow direction. -->
+    <string name="map_overlay_summary_no_events">سایہ %1$s، %2$s کی طرف۔</string>
+    <!-- Day without sunrise or sunset (polar night). -->
+    <string name="map_overlay_summary_no_events_night">سورج افق سے نیچے ہے۔</string>
+    <!-- The eight wind directions clockwise from north, as spoken words used in map_overlay_summary*. -->
+    <string-array name="map_wind_names">
+        <item>شمال</item>
+        <item>شمال مشرق</item>
+        <item>مشرق</item>
+        <item>جنوب مشرق</item>
+        <item>جنوب</item>
+        <item>جنوب مغرب</item>
+        <item>مغرب</item>
+        <item>شمال مغرب</item>
+    </string-array>
+
+    <!-- Place search sheet -->
+    <string name="place_search_hint">کوئی جگہ یا کوآرڈینیٹس تلاش کریں</string>
+    <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
+    <string name="place_search_hint_coordinates">کوآرڈینیٹس، مثلاً 48.14, 11.58</string>
+    <string name="place_clear_search">تلاش صاف کریں</string>
+    <string name="place_search_unavailable">اس آلے پر پتے کی تلاش دستیاب نہیں۔ کوآرڈینیٹس درج کریں یا نقشے پر منتخب کریں۔</string>
+    <!-- Section header above search results. -->
+    <string name="place_results">نتائج</string>
+    <!-- Section header above favorite places. -->
+    <string name="place_favorites">پسندیدہ</string>
+    <!-- Section header above recently used places. -->
+    <string name="place_recent">حالیہ</string>
+    <string name="place_search_failed">اس بار تلاش کام نہیں کر سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="place_try_again">دوبارہ کوشش کریں</string>
+    <string name="place_saved_empty">آپ کی منتخب کردہ جگہیں یہاں نظر آئیں گی۔ کسی جگہ کو سب سے اوپر رکھنے کے لیے اسے ستارہ لگائیں۔</string>
+    <string name="place_use_my_location">میرا مقام استعمال کریں</string>
+    <string name="place_locating">آپ کا مقام معلوم کیا جا رہا ہے…</string>
+    <string name="place_location_permission_missing">اپنا موجودہ مقام استعمال کرنے کے لیے مقام تک رسائی کی اجازت دیں۔</string>
+    <string name="place_location_disabled">سسٹم کی ترتیبات میں مقام بند ہے۔</string>
+    <!-- The device could not determine its position. -->
+    <string name="place_location_unavailable">مقام معلوم نہیں ہو سکا۔ کھلی جگہ پر دوبارہ کوشش کریں۔</string>
+    <string name="place_location_idle">آپ کے موجودہ مقام کے لیے سورج کے اوقات</string>
+    <!-- Keep the numbers as they are. -->
+    <string name="place_no_results_coordinates">یہ کوآرڈینیٹس استعمال نہیں ہو سکے۔ عرض بلد، طول بلد اس طرح درج کریں: 48.14, 11.58۔</string>
+    <!-- Keep the numbers as they are. -->
+    <string name="place_no_results_no_search">اس آلے پر پتے کی تلاش دستیاب نہیں۔ 48.14, 11.58 جیسے کوآرڈینیٹس درج کریں یا نقشے پر منتخب کریں۔</string>
+    <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
+    <string name="place_no_results">“%1$s” کے لیے کوئی جگہ نہیں ملی۔ ہجے چیک کریں یا 48.14, 11.58 جیسے کوآرڈینیٹس درج کریں۔</string>
+
+    <!-- Place row in search results, favorites and recents -->
+    <string name="place_sun_up_all_day">سورج سارا دن نکلا رہتا ہے</string>
+    <string name="place_sun_down_all_day">سورج سارا دن نہیں نکلتا</string>
+    <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
+    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
+    <string name="place_sun_times_spoken">طلوعِ آفتاب %1$s  غروبِ آفتاب %2$s</string>
+    <!-- Screen reader action on a place row. %1$s: place name. -->
+    <string name="place_show_sun_for">%1$s کے لیے سورج دکھائیں</string>
+    <!-- %1$s: place name. -->
+    <string name="place_add_favorite">%1$s کو پسندیدہ میں شامل کریں</string>
+    <!-- %1$s: place name. -->
+    <string name="place_remove_favorite">%1$s کو پسندیدہ سے ہٹائیں</string>
+    <!-- %1$s: place name. -->
+    <string name="place_remove_recent">%1$s کو حالیہ سے ہٹائیں</string>
+
+    <!-- Names for places without an address from the geocoder -->
+    <string name="place_current_location">موجودہ مقام</string>
+    <!-- A place the user picked on the map. -->
+    <string name="place_dropped_pin">رکھا گیا پن</string>
+    <string name="place_unnamed">بے نام جگہ</string>
+    <!-- Shown instead of the map on phones without Google Play services. -->
+    <string name="map_unavailable">نقشے کے لیے Google Play سروسز درکار ہیں، جو اس فون میں نہیں ہیں۔ سورج کے اوقات، سمتیں اور سائے پھر بھی کام کرتے ہیں۔</string>
+</resources>

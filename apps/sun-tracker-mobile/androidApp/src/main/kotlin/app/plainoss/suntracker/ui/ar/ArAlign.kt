@@ -22,11 +22,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.ui.theme.PhaseColors
 import kotlin.math.abs
@@ -70,27 +72,23 @@ fun AlignPanel(
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-                if (sunUp) {
-                    "Point the crosshair at the real sun, then tap Set. Don't look straight at the sun."
-                } else {
-                    "Aligning needs the real sun in the sky. Try again in daylight."
-                },
+                stringResource(if (sunUp) R.string.ar_align_instructions else R.string.ar_align_needs_sun),
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
             if (abs(currentOffset) >= 0.5) {
                 Text(
-                    "Current correction ${signedDegrees(currentOffset)}",
+                    stringResource(R.string.ar_align_correction, signedDegrees(currentOffset)),
                     style = MaterialTheme.typography.labelMedium,
                     color = Color.White.copy(alpha = 0.7f),
                 )
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
-                TextButton(onClick = onCancel, modifier = Modifier.heightIn(min = 48.dp)) { Text("Cancel", color = Color.White) }
+                TextButton(onClick = onCancel, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.app_cancel), color = Color.White) }
                 if (abs(currentOffset) >= 0.5) {
                     TextButton(onClick = onReset, modifier = Modifier.heightIn(min = 48.dp).testTag("ar_align_reset")) {
-                        Text("Reset", color = Color.White)
+                        Text(stringResource(R.string.ar_align_reset), color = Color.White)
                     }
                 }
                 Button(
@@ -98,7 +96,7 @@ fun AlignPanel(
                     enabled = sunUp,
                     colors = ButtonDefaults.buttonColors(containerColor = PhaseColors.Sun, contentColor = Color(0xFF2A1A00)),
                     modifier = Modifier.heightIn(min = 48.dp).testTag("ar_align_set"),
-                ) { Text("Set") }
+                ) { Text(stringResource(R.string.ar_align_set)) }
             }
         }
     }

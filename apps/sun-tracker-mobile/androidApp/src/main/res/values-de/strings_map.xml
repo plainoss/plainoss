@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Map tab: base map styles -->
+    <string name="map_style_streets">Straßen</string>
+    <string name="map_style_dark">Dunkel</string>
+    <string name="map_style_satellite">Satellit</string>
+    <!-- Title of the menu that switches the base map. -->
+    <string name="map_style_title">Kartenstil</string>
+    <!-- Screen reader label of the map style button. %1$s: the current style, e.g. "Streets". -->
+    <string name="map_style_button_description">Kartenstil: %1$s. Kartenstil ändern.</string>
+
+    <!-- Map tab: map and its buttons -->
+    <!-- Screen reader description of the map area. -->
+    <string name="map_description">Karte. Ziehe die Markierung oder tippe lange auf eine Stelle, um sie dorthin zu verschieben.</string>
+    <string name="map_move_pin">Markierung verschieben</string>
+    <string name="map_stop_moving_pin">Verschieben beenden</string>
+    <!-- Shown when map tiles cannot load; the sun drawings on top still work. -->
+    <string name="map_offline">Karte offline – Sonnenanzeigen funktionieren weiter</string>
+    <string name="map_retry">Wiederholen</string>
+    <string name="map_sun_below_horizon">Sonne ist unter dem Horizont</string>
+    <!-- Button that rotates the map so north points up. -->
+    <string name="map_north_up">Karte nach Norden ausrichten</string>
+    <!-- Button that moves the map back to the location pin. -->
+    <string name="map_show_pin">Markierung zeigen</string>
+    <string name="map_use_my_location">Meinen Standort verwenden</string>
+
+    <!-- Map tab: bar shown while choosing a new pin position -->
+    <string name="map_pin_pan_hint">Karte verschieben, um die Markierung zu setzen</string>
+    <string name="map_pin_confirm_question">Markierung hierher verschieben?</string>
+    <string name="map_pin_cancel">Abbrechen</string>
+    <string name="map_pin_set_here">Standort hier festlegen</string>
+
+    <!-- Map tab: bottom card -->
+    <!-- Sun position line. %1$s: altitude angle, e.g. "23.4°"; %2$s: azimuth angle, e.g. "181.2°"; %3$s: compass point abbreviation, e.g. "S". -->
+    <string name="map_sun_position">Höhe %1$s · Azimut %2$s %3$s</string>
+    <!-- Short shadow line. %1$s: length with unit, e.g. "3.40 m"; %2$s: compass point abbreviation, e.g. "N". -->
+    <string name="map_shadow_short">Schatten %1$s nach %2$s</string>
+    <string name="map_show_shadow_details">Schattendetails einblenden</string>
+    <string name="map_hide_shadow_details">Schattendetails ausblenden</string>
+
+    <!-- Map tab: shadow panel. "Pole" is an upright stick or post whose shadow the app shows. -->
+    <string name="map_shadow_title">Schatten</string>
+    <!-- Shown instead of a shadow length when the sun is down. -->
+    <string name="map_no_shadow">Kein Schatten</string>
+    <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
+    <string name="map_shadow_toward">Richtung %1$s %2$s</string>
+    <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
+    <string name="map_shadow_ratio">Höhe : Schatten  1 : %1$s</string>
+    <string name="map_pole_height">Stabhöhe</string>
+    <!-- Screen reader label of the pole height text field when the unit is metres. -->
+    <string name="map_pole_height_in_metres">Stabhöhe in Metern</string>
+    <!-- Screen reader label of the pole height text field when the unit is feet. -->
+    <string name="map_pole_height_in_feet">Stabhöhe in Fuß</string>
+    <!-- Screen reader name of the length units. -->
+    <string name="map_unit_metres">Meter</string>
+    <string name="map_unit_feet">Fuß</string>
+    <!-- Spoken pole height. %1$s: a decimal number, e.g. "1.8". -->
+    <string name="map_height_metres">%1$s Meter</string>
+    <!-- Spoken pole height. %1$s: a decimal number, e.g. "6". -->
+    <string name="map_height_feet">%1$s Fuß</string>
+    <!-- Height preset chip for the height of a person. %1$s: the height with unit, e.g. "1.8 m". -->
+    <string name="map_pole_preset_person">Person %1$s</string>
+    <string name="map_pole_height_empty">Höhe eingeben</string>
+    <string name="map_pole_height_not_a_number">Zahl eingeben</string>
+    <!-- Pole height out of range. %1$s: the allowed range with unit, e.g. "0.1–500 m". -->
+    <string name="map_pole_height_out_of_range">Zulässig: %1$s</string>
+
+    <!-- Map tab: spoken summary of the sun drawing on the map. Bearings are angles like "121°"; times are like "07:36"; lengths are like "3.40 m"; directions are words from map_wind_names. -->
+    <!-- %1$s: sunrise bearing; %2$s: sunrise time; %3$s: sunset bearing; %4$s: sunset time; %5$s: shadow length; %6$s: shadow direction. -->
+    <string name="map_overlay_summary">Sonnenaufgang Richtung %1$s um %2$s, Sonnenuntergang Richtung %3$s um %4$s, Schatten %5$s nach %6$s.</string>
+    <!-- %1$s: sunrise bearing; %2$s: sunrise time; %3$s: sunset bearing; %4$s: sunset time. -->
+    <string name="map_overlay_summary_night">Sonnenaufgang Richtung %1$s um %2$s, Sonnenuntergang Richtung %3$s um %4$s, die Sonne ist unter dem Horizont.</string>
+    <!-- Day with a sunrise but no sunset. %1$s: sunrise bearing; %2$s: sunrise time; %3$s: shadow length; %4$s: shadow direction. -->
+    <string name="map_overlay_summary_sunrise_only">Sonnenaufgang Richtung %1$s um %2$s, Schatten %3$s nach %4$s.</string>
+    <!-- Day with a sunrise but no sunset. %1$s: sunrise bearing; %2$s: sunrise time. -->
+    <string name="map_overlay_summary_sunrise_only_night">Sonnenaufgang Richtung %1$s um %2$s, die Sonne ist unter dem Horizont.</string>
+    <!-- Day with a sunset but no sunrise. %1$s: sunset bearing; %2$s: sunset time; %3$s: shadow length; %4$s: shadow direction. -->
+    <string name="map_overlay_summary_sunset_only">Sonnenuntergang Richtung %1$s um %2$s, Schatten %3$s nach %4$s.</string>
+    <!-- Day with a sunset but no sunrise. %1$s: sunset bearing; %2$s: sunset time. -->
+    <string name="map_overlay_summary_sunset_only_night">Sonnenuntergang Richtung %1$s um %2$s, die Sonne ist unter dem Horizont.</string>
+    <!-- Day without sunrise or sunset (midnight sun). %1$s: shadow length; %2$s: shadow direction. -->
+    <string name="map_overlay_summary_no_events">Schatten %1$s nach %2$s.</string>
+    <!-- Day without sunrise or sunset (polar night). -->
+    <string name="map_overlay_summary_no_events_night">Die Sonne ist unter dem Horizont.</string>
+    <!-- The eight wind directions clockwise from north, as spoken words used in map_overlay_summary*. -->
+    <string-array name="map_wind_names">
+        <item>Norden</item>
+        <item>Nordosten</item>
+        <item>Osten</item>
+        <item>Südosten</item>
+        <item>Süden</item>
+        <item>Südwesten</item>
+        <item>Westen</item>
+        <item>Nordwesten</item>
+    </string-array>
+
+    <!-- Place search sheet -->
+    <string name="place_search_hint">Ort oder Koordinaten suchen</string>
+    <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
+    <string name="place_search_hint_coordinates">Koordinaten, z. B. 48.14, 11.58</string>
+    <string name="place_clear_search">Suche löschen</string>
+    <string name="place_search_unavailable">Die Adresssuche ist auf diesem Gerät nicht verfügbar. Gib Koordinaten ein oder wähle einen Punkt auf der Karte.</string>
+    <!-- Section header above search results. -->
+    <string name="place_results">Ergebnisse</string>
+    <!-- Section header above favorite places. -->
+    <string name="place_favorites">Favoriten</string>
+    <!-- Section header above recently used places. -->
+    <string name="place_recent">Zuletzt verwendet</string>
+    <string name="place_search_failed">Die Suche hat nicht geklappt. Prüfe deine Verbindung und versuche es noch einmal.</string>
+    <string name="place_try_again">Erneut versuchen</string>
+    <string name="place_saved_empty">Hier erscheinen die Orte, die du auswählst. Markiere einen mit einem Stern, damit er oben bleibt.</string>
+    <string name="place_use_my_location">Meinen Standort verwenden</string>
+    <string name="place_locating">Standort wird ermittelt…</string>
+    <string name="place_location_permission_missing">Erlaube den Standortzugriff, um deinen Standort zu verwenden.</string>
+    <string name="place_location_disabled">Der Standort ist in den Systemeinstellungen deaktiviert.</string>
+    <!-- The device could not determine its position. -->
+    <string name="place_location_unavailable">Standort konnte nicht ermittelt werden. Versuche es im Freien noch einmal.</string>
+    <string name="place_location_idle">Sonnenzeiten für deinen aktuellen Standort</string>
+    <!-- Keep the numbers as they are. -->
+    <string name="place_no_results_coordinates">Diese Koordinaten sind ungültig. Gib Breite, Länge ein, z. B. 48.14, 11.58.</string>
+    <!-- Keep the numbers as they are. -->
+    <string name="place_no_results_no_search">Die Adresssuche ist auf diesem Gerät nicht verfügbar. Gib Koordinaten wie 48.14, 11.58 ein oder wähle einen Punkt auf der Karte.</string>
+    <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
+    <string name="place_no_results">Keine Orte für „%1$s“ gefunden. Prüfe die Schreibweise oder gib Koordinaten wie 48.14, 11.58 ein.</string>
+
+    <!-- Place row in search results, favorites and recents -->
+    <string name="place_sun_up_all_day">Sonne geht nicht unter</string>
+    <string name="place_sun_down_all_day">Sonne geht nicht auf</string>
+    <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
+    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
+    <string name="place_sun_times_spoken">Sonnenaufgang %1$s  Sonnenuntergang %2$s</string>
+    <!-- Screen reader action on a place row. %1$s: place name. -->
+    <string name="place_show_sun_for">Sonne für %1$s anzeigen</string>
+    <!-- %1$s: place name. -->
+    <string name="place_add_favorite">%1$s zu Favoriten hinzufügen</string>
+    <!-- %1$s: place name. -->
+    <string name="place_remove_favorite">%1$s aus Favoriten entfernen</string>
+    <!-- %1$s: place name. -->
+    <string name="place_remove_recent">%1$s aus „Zuletzt verwendet“ entfernen</string>
+
+    <!-- Names for places without an address from the geocoder -->
+    <string name="place_current_location">Aktueller Standort</string>
+    <!-- A place the user picked on the map. -->
+    <string name="place_dropped_pin">Markierter Ort</string>
+    <string name="place_unnamed">Unbenannter Ort</string>
+    <!-- Shown instead of the map on phones without Google Play services. -->
+    <string name="map_unavailable">Die Karte braucht Google Play-Dienste, die auf diesem Telefon fehlen. Sonnenzeiten, Richtungen und Schatten funktionieren trotzdem.</string>
+</resources>

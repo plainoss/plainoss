@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App shell -->
+
+    <!-- Bottom navigation tab showing the sun's path across the sky. -->
+    <string name="tab_sky">Sky</string>
+    <!-- Bottom navigation tab showing sun directions and shadows on a map. -->
+    <string name="tab_map">Map</string>
+    <!-- Bottom navigation tab for the augmented reality camera view. Keep it very short. -->
+    <string name="tab_ar">AR</string>
+    <string name="app_location_disabled">Location is turned off. Turn it on in system settings or search for a place.</string>
+    <string name="app_location_unavailable">Couldn\'t get a location fix. Try again outdoors or search for a place.</string>
+    <!-- Button that closes a dialog or panel without changing anything. -->
+    <string name="app_cancel">Cancel</string>
+    <!-- Screen reader label of the location button. %1$s: place name, %2$s: its address or region line. -->
+    <string name="app_location_chip">Location %1$s, %2$s. Change location.</string>
+
+    <!-- About footer -->
+
+    <!-- %1$s: app name, %2$s: version number such as 1.2.0. -->
+    <string name="about_version">%1$s %2$s</string>
+    <string name="about_summary">Free and open source by PlainOSS. No ads, no tracking: sun calculations run on your phone.</string>
+    <!-- Data and algorithm credits. Keep product and organisation names as they are. -->
+    <string name="about_credits">Sun positions: NOAA solar algorithm. Time zones: IANA tz database and timezone-boundary-builder (ODbL, © OpenStreetMap contributors).</string>
+    <string name="about_privacy_policy">Privacy policy</string>
+    <string name="about_source_code">Source code</string>
+    <string name="about_report_issue">Report an issue</string>
+
+    <!-- Date bar and year strip -->
+
+    <string name="date_previous_day">Previous day</string>
+    <string name="date_next_day">Next day</string>
+    <string name="date_previous_month">Previous month</string>
+    <string name="date_next_month">Next month</string>
+    <string name="date_previous_year">Previous year</string>
+    <string name="date_next_year">Next year</string>
+    <!-- Screen reader label of the date button while the year strip is open. %1$s: full date, e.g. "Saturday, 28 November 2026". -->
+    <string name="date_button_hide_year">Date %1$s. Hide the year to choose a day.</string>
+    <!-- Screen reader label of the date button while the year strip is closed. %1$s: full date. -->
+    <string name="date_button_show_year">Date %1$s. Show the year to choose a day.</string>
+    <!-- Screen reader label of the date button that opens a calendar. %1$s: full date. -->
+    <string name="date_button_choose">Date %1$s. Choose a date.</string>
+    <!-- Confirms the day picked in the calendar dialog. -->
+    <string name="date_show_day">Show day</string>
+    <!-- Opens a calendar to type or pick an exact date. -->
+    <string name="date_exact">Exact date</string>
+    <!-- Closes the year strip. -->
+    <string name="date_done">Done</string>
+    <!-- Chip that returns to the current date and time. -->
+    <string name="date_now">Now</string>
+    <!-- Screen reader label of the Now chip. -->
+    <string name="date_back_to_now">Back to now</string>
+    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$d: the year. -->
+    <string name="date_year_strip">Year %1$d. Drag to choose a day.</string>
+
+    <!-- Time ribbon -->
+
+    <!-- Screen reader label of the draggable time ribbon. %1$s: time such as 14:05, %2$s: light phase such as "Golden hour". -->
+    <string name="ribbon_description">Time %1$s, %2$s. Drag to change the time.</string>
+    <string name="ribbon_back_hour">Back one hour</string>
+    <string name="ribbon_forward_hour">Forward one hour</string>
+    <string name="ribbon_back_ten_minutes">Back ten minutes</string>
+    <string name="ribbon_forward_ten_minutes">Forward ten minutes</string>
+
+    <!-- AR view -->
+
+    <!-- Screen reader text of the AR readout. %1$s: time, %2$s: light phase, %3$s: sun altitude such as 23°, %4$s: azimuth such as "215° SW". -->
+    <string name="ar_hud_description">%1$s, %2$s. Sun altitude %3$s, azimuth %4$s.</string>
+    <!-- Very short label for the sun's altitude (height above the horizon) in degrees. -->
+    <string name="ar_hud_altitude">Alt</string>
+    <!-- Very short label for the sun's azimuth (compass bearing) in degrees. -->
+    <string name="ar_hud_azimuth">Az</string>
+    <string name="ar_no_compass">This phone has no compass, so the view can\'t follow where you point.</string>
+    <string name="ar_compass_hint">Compass may be off. Wave the phone in a figure 8, or align with the sun.</string>
+    <string name="ar_hide_compass_hint">Hide compass hint</string>
+    <!-- Button that briefly guides the user towards the sun. -->
+    <string name="ar_find_sun">Find sun</string>
+    <!-- Toggle that places a virtual pole and its shadow in the view. -->
+    <string name="ar_pole_shadow">Pole shadow</string>
+    <!-- Action that corrects the compass by pointing at the real sun. -->
+    <string name="ar_align">Align</string>
+    <!-- State of the Align toggle once the compass was corrected. -->
+    <string name="ar_aligned">Aligned</string>
+    <!-- "Set" must match the label of ar_align_set. -->
+    <string name="ar_align_instructions">Point the crosshair at the real sun, then tap Set. Don\'t look straight at the sun.</string>
+    <string name="ar_align_needs_sun">Aligning needs the real sun in the sky. Try again in daylight.</string>
+    <!-- %1$s: signed compass correction such as +12° or −7°. -->
+    <string name="ar_align_correction">Current correction %1$s</string>
+    <!-- Removes the compass correction. -->
+    <string name="ar_align_reset">Reset</string>
+    <!-- Button that applies the compass correction. -->
+    <string name="ar_align_set">Set</string>
+    <!-- Label next to the ring marking where the sun is right now. -->
+    <string name="ar_now">Now</string>
+    <!-- Label at the sunrise point of the sun path. %1$s: time such as 06:12. -->
+    <string name="ar_path_sunrise">Sunrise %1$s</string>
+    <!-- Label at the sunset point of the sun path. %1$s: time such as 20:41. -->
+    <string name="ar_path_sunset">Sunset %1$s</string>
+    <!-- Labels on an arrow at the screen edge, telling the user to turn the phone towards the sun. -->
+    <string name="ar_turn_up">Turn up</string>
+    <string name="ar_turn_right">Turn right</string>
+    <string name="ar_turn_down">Turn down</string>
+    <string name="ar_turn_left">Turn left</string>
+    <!-- Virtual pole readout. %1$s: pole height such as "2.00 m", %2$s: distance to the pole, %3$s: shadow length. -->
+    <string name="ar_pole_readout">%1$s pole %2$s ahead · shadow %3$s</string>
+    <!-- Virtual pole readout when the sun is too low to cast a shadow. %1$s: pole height such as "2.00 m", %2$s: distance to the pole. -->
+    <string name="ar_pole_readout_no_shadow">%1$s pole %2$s ahead · no shadow, sun too low</string>
+
+    <!-- Spoken and shown description of where the sun is relative to where the camera points.
+         Numbers are whole degrees. -->
+    <!-- Without orientation sensors. %1$s: altitude such as 23°, %2$s: bearing such as 215°, %3$s: compass point such as SW. -->
+    <string name="ar_sun_unposed">Sun at %1$s altitude, bearing %2$s %3$s.</string>
+    <!-- %1$s: one of the ar_sun_* sentences. -->
+    <string name="ar_sun_below_horizon">%1$s The sun is below the horizon.</string>
+    <string name="ar_sun_ahead_level">Sun is straight ahead and level with your view.</string>
+    <!-- %1$d: degrees above the view. -->
+    <string name="ar_sun_ahead_up">Sun is straight ahead and %1$d° up.</string>
+    <!-- %1$d: degrees below the view. -->
+    <string name="ar_sun_ahead_down">Sun is straight ahead and %1$d° down.</string>
+    <string name="ar_sun_behind_level">Sun is behind you and level with your view.</string>
+    <!-- %1$d: degrees above the view. -->
+    <string name="ar_sun_behind_up">Sun is behind you and %1$d° up.</string>
+    <!-- %1$d: degrees below the view. -->
+    <string name="ar_sun_behind_down">Sun is behind you and %1$d° down.</string>
+    <!-- %1$d: degrees to the right. -->
+    <string name="ar_sun_right_level">Sun is %1$d° to your right and level with your view.</string>
+    <!-- %1$d: degrees to the right, %2$d: degrees above the view. -->
+    <string name="ar_sun_right_up">Sun is %1$d° to your right and %2$d° up.</string>
+    <!-- %1$d: degrees to the right, %2$d: degrees below the view. -->
+    <string name="ar_sun_right_down">Sun is %1$d° to your right and %2$d° down.</string>
+    <!-- %1$d: degrees to the left. -->
+    <string name="ar_sun_left_level">Sun is %1$d° to your left and level with your view.</string>
+    <!-- %1$d: degrees to the left, %2$d: degrees above the view. -->
+    <string name="ar_sun_left_up">Sun is %1$d° to your left and %2$d° up.</string>
+    <!-- %1$d: degrees to the left, %2$d: degrees below the view. -->
+    <string name="ar_sun_left_down">Sun is %1$d° to your left and %2$d° down.</string>
+
+    <!-- Camera access -->
+
+    <string name="ar_camera_title">See the sun\'s path in your sky</string>
+    <string name="ar_camera_body">Point your phone at the sky to see where the sun will be. The camera image never leaves your phone.</string>
+    <!-- Continues to the system camera permission dialog. -->
+    <string name="ar_camera_continue">Continue</string>
+    <string name="ar_camera_use_drawn_sky">Use a drawn sky instead</string>
+    <!-- Notice: the user declined the camera, so a painted sky is shown instead. -->
+    <string name="ar_camera_off">Camera off · drawn sky</string>
+    <!-- Notice: camera permission is blocked in system settings, so a painted sky is shown. -->
+    <string name="ar_camera_blocked">Camera access is off · drawn sky</string>
+    <string name="ar_camera_none">No camera found · drawn sky</string>
+    <string name="ar_camera_failed">Camera unavailable · drawn sky</string>
+    <string name="ar_camera_use">Use camera</string>
+    <!-- Opens the app\'s page in system settings. -->
+    <string name="ar_camera_open_settings">Open settings</string>
+</resources>

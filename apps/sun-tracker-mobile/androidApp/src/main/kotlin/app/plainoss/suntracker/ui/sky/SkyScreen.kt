@@ -47,6 +47,7 @@ import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
@@ -58,7 +59,6 @@ import app.plainoss.suntracker.AppUiState
 import app.plainoss.suntracker.LocatingStatus
 import app.plainoss.suntracker.SunUiActions
 import app.plainoss.suntracker.sky.SkyPalette
-import app.plainoss.suntracker.ui.theme.Names
 import kotlin.math.roundToLong
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -159,7 +159,7 @@ fun SkyScreen(
             layout = layout,
             frame = frame,
             segments = segments,
-            description = skyDescription(sun.altitude, sun.azimuth, Names.phase(state.phase)),
+            description = skyDescription(LocalResources.current, sun.altitude, sun.azimuth, state.phase),
             reducedMotion = reducedMotion,
             onArcTap = glide,
             modifier = Modifier

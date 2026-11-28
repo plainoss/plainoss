@@ -1,8 +1,11 @@
 package app.plainoss.suntracker.ui.charts
 
+import android.content.res.Resources
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.core.SunDay
 import app.plainoss.suntracker.core.SunEvent
+import app.plainoss.suntracker.core.SunPhase
 import app.plainoss.suntracker.ui.theme.Names
 import kotlin.math.abs
 
@@ -15,21 +18,34 @@ import kotlin.math.abs
 internal data class EventRow(
     val key: String,
     val event: SunEvent?,
-    val name: String,
     val timeMillis: Long?,
-    val detail: String,
+    val detail: EventDetail,
 )
+
+/** What the second line of an [EventRow] says; [text] turns it into words. */
+internal sealed interface EventDetail {
+    /** The event does not happen today at this latitude. */
+    data object Missing : EventDetail
+
+    /** Solar noon: the highest [altitude] and where the sun stands then. */
+    data class Noon(val altitude: Double, val azimuth: Double) : EventDetail
+
+    /** Sunrise or sunset, at [azimuth], or null when it does not happen today. */
+    data class Horizon(val azimuth: Double?) : EventDetail
+
+    /** The sun's [altitude] at the event, and the [phase] it opens lasting [phaseMillis], if any. */
+    data class Altitude(val altitude: Double, val phase: SunPhase? = null, val phaseMillis: Long = 0) : EventDetail
+}
 
 internal object EventRows {
     const val NOON_KEY = "SolarNoon"
-    const val MISSING_TEXT = "Doesn't happen today at this latitude"
 
     /** Rows whose detail also names the light phase they open, paired with the event that closes it. */
     private val phaseStarts = mapOf(
-        SunEvent.CivilDawn to (SunEvent.BlueHourMorningEnd to "blue hour"),
-        SunEvent.BlueHourMorningEnd to (SunEvent.GoldenHourMorningEnd to "golden hour"),
-        SunEvent.GoldenHourEveningStart to (SunEvent.BlueHourEveningStart to "golden hour"),
-        SunEvent.BlueHourEveningStart to (SunEvent.CivilDusk to "blue hour"),
+        SunEvent.CivilDawn to (SunEvent.BlueHourMorningEnd to SunPhase.BlueHour),
+        SunEvent.BlueHourMorningEnd to (SunEvent.GoldenHourMorningEnd to SunPhase.GoldenHour),
+        SunEvent.GoldenHourEveningStart to (SunEvent.BlueHourEveningStart to SunPhase.GoldenHour),
+        SunEvent.BlueHourEveningStart to (SunEvent.CivilDusk to SunPhase.BlueHour),
     )
 
     /**
@@ -46,18 +62,17 @@ internal object EventRows {
             val time = day[event]
             val detail = if (time == null && !explained) {
                 explained = true
-                MISSING_TEXT
+                EventDetail.Missing
             } else {
                 detail(event, day, time, azimuthAt)
             }
-            return EventRow(event.name, event, Names.event(event), time, detail)
+            return EventRow(event.name, event, time, detail)
         }
         val noon = EventRow(
             key = NOON_KEY,
             event = null,
-            name = "Solar noon",
             timeMillis = day.solarNoonMillis,
-            detail = "Highest at ${signedDegrees(day.noonAltitude, 1)}, ${Format.compass(azimuthAt(day.solarNoonMillis))}",
+            detail = EventDetail.Noon(day.noonAltitude, azimuthAt(day.solarNoonMillis)),
         )
         return morning.map(::row) + noon + evening.map(::row)
     }
@@ -68,22 +83,43 @@ internal object EventRows {
         return next?.index ?: -1
     }
 
-    private fun detail(event: SunEvent, day: SunDay, time: Long?, azimuthAt: (Long) -> Double): String {
-        val where = when (event) {
-            SunEvent.Sunrise, SunEvent.Sunset ->
-                if (time == null) "Sun on the horizon" else "On the horizon, ${Format.compass(azimuthAt(time))}"
-            else -> "Sun at ${signedDegrees(event.altitude, 0)}"
-        }
-        val (end, phaseName) = phaseStarts[event] ?: return where
+    private fun detail(event: SunEvent, day: SunDay, time: Long?, azimuthAt: (Long) -> Double): EventDetail {
+        if (event == SunEvent.Sunrise || event == SunEvent.Sunset) return EventDetail.Horizon(time?.let(azimuthAt))
+        val where = EventDetail.Altitude(event.altitude)
+        val (end, phase) = phaseStarts[event] ?: return where
         val endTime = day[end]
         if (time == null || endTime == null || endTime <= time) return where
-        return "$where · $phaseName ${Format.duration(endTime - time)}"
+        return where.copy(phase = phase, phaseMillis = endTime - time)
+    }
+}
+
+/** The row's name, e.g. "Sunset" or "Solar noon". */
+internal fun EventRow.name(resources: Resources): String =
+    event?.let { Names.event(resources, it) } ?: resources.getString(R.string.event_solar_noon)
+
+/** The second line of a row, e.g. "Sun at −6° · blue hour 23 min". */
+internal fun EventDetail.text(resources: Resources): String = when (this) {
+    EventDetail.Missing -> resources.getString(R.string.chart_event_missing)
+    is EventDetail.Noon -> resources.getString(R.string.chart_event_detail_noon, signedDegrees(altitude, 1), Format.compass(azimuth))
+    is EventDetail.Horizon -> azimuth?.let { resources.getString(R.string.chart_event_detail_horizon, Format.compass(it)) }
+        ?: resources.getString(R.string.chart_event_detail_horizon_unknown)
+    is EventDetail.Altitude -> {
+        val degrees = signedDegrees(altitude, 0)
+        when (phase) {
+            SunPhase.BlueHour -> resources.getString(R.string.chart_event_detail_blue_hour, degrees, Format.duration(phaseMillis))
+            SunPhase.GoldenHour -> resources.getString(R.string.chart_event_detail_golden_hour, degrees, Format.duration(phaseMillis))
+            else -> resources.getString(R.string.chart_event_detail_altitude, degrees)
+        }
     }
 }
 
 /** "in 1 h 12 min" until an event [deltaMillis] ahead. */
-internal fun relativeLabel(deltaMillis: Long): String =
-    if (deltaMillis < 60_000L) "in less than a minute" else "in ${Format.duration(deltaMillis)}"
+internal fun relativeLabel(resources: Resources, deltaMillis: Long): String =
+    if (deltaMillis < 60_000L) {
+        resources.getString(R.string.chart_relative_soon)
+    } else {
+        resources.getString(R.string.chart_relative_in, Format.duration(deltaMillis))
+    }
 
 /** Degrees with a typographic minus, e.g. "−12°" or "19.6°". */
 internal fun signedDegrees(value: Double, decimals: Int): String {

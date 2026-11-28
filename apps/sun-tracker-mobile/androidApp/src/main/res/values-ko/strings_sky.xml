@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phase_night">밤</string>
+    <string name="phase_astronomical_twilight">천문 박명</string>
+    <string name="phase_nautical_twilight">항해 박명</string>
+    <string name="phase_blue_hour">블루 아워</string>
+    <string name="phase_golden_hour">골든 아워</string>
+    <string name="phase_daylight">낮</string>
+    <string name="phase_night_in_sentence">밤</string>
+    <string name="phase_astronomical_twilight_in_sentence">천문 박명</string>
+    <string name="phase_nautical_twilight_in_sentence">항해 박명</string>
+    <string name="phase_blue_hour_in_sentence">블루 아워</string>
+    <string name="phase_golden_hour_in_sentence">골든 아워</string>
+    <string name="phase_daylight_in_sentence">낮</string>
+    <string name="event_astronomical_dawn">천문 박명 시작</string>
+    <string name="event_nautical_dawn">항해 박명 시작</string>
+    <string name="event_civil_dawn">시민 박명 시작</string>
+    <string name="event_blue_hour_morning_end">블루 아워 종료</string>
+    <string name="event_sunrise">일출</string>
+    <string name="event_golden_hour_morning_end">골든 아워 종료</string>
+    <string name="event_golden_hour_evening_start">골든 아워 시작</string>
+    <string name="event_sunset">일몰</string>
+    <string name="event_blue_hour_evening_start">블루 아워 시작</string>
+    <string name="event_civil_dusk">시민 박명 종료</string>
+    <string name="event_nautical_dusk">항해 박명 종료</string>
+    <string name="event_astronomical_dusk">천문 박명 종료</string>
+    <string name="event_solar_noon">남중</string>
+    <string name="sky_favorite_add">즐겨찾기에 %1$s 추가</string>
+    <string name="sky_favorite_remove">즐겨찾기에서 %1$s 삭제</string>
+    <string name="sky_locating">위치를 찾는 중…</string>
+    <string name="sky_fallback_title">지금 있는 곳의 태양 보기</string>
+    <string name="sky_fallback_body">위치를 공유하거나 장소를 선택하기 전까지 %1$s 기준으로 표시합니다.</string>
+    <string name="sky_use_my_location">내 위치 사용</string>
+    <string name="sky_search">검색</string>
+    <string name="sky_altitude_above">고도 %1$s</string>
+    <string name="sky_altitude_below">지평선 아래 %1$s</string>
+    <string name="sky_shadow">그림자 %1$s</string>
+    <string name="sky_action_show_sunrise">일출 보기</string>
+    <string name="sky_action_show_solar_noon">남중 보기</string>
+    <string name="sky_action_show_sunset">일몰 보기</string>
+    <string name="sky_description_above">태양 고도 %1$d°, %2$s, %3$s</string>
+    <string name="sky_description_below">태양이 지평선 아래 %1$d°, %2$s, %3$s</string>
+    <string-array name="sky_compass_names">
+        <item>북쪽</item>
+        <item>북북동쪽</item>
+        <item>북동쪽</item>
+        <item>동북동쪽</item>
+        <item>동쪽</item>
+        <item>동남동쪽</item>
+        <item>남동쪽</item>
+        <item>남남동쪽</item>
+        <item>남쪽</item>
+        <item>남남서쪽</item>
+        <item>남서쪽</item>
+        <item>서남서쪽</item>
+        <item>서쪽</item>
+        <item>서북서쪽</item>
+        <item>북서쪽</item>
+        <item>북북서쪽</item>
+    </string-array>
+    <string name="sky_details_show">태양 세부정보 표시</string>
+    <string name="sky_details_hide">태양 세부정보 숨기기</string>
+    <string name="sky_details_expanded">펼쳐짐</string>
+    <string name="sky_details_collapsed">접힘</string>
+    <string name="sky_peek_none">없음</string>
+    <string name="sky_peek_day">낮</string>
+    <string name="sky_next_event">다음: %1$s</string>
+    <string name="sky_detail_day_length">낮 길이</string>
+    <string name="sky_detail_day_length_change">어제보다 %1$s</string>
+    <string name="sky_detail_noon_altitude">고도 %1$s</string>
+    <string name="sky_detail_none_today">오늘은 없음</string>
+    <string name="sky_countdown_sunrise_soon">1분 이내 일출</string>
+    <string name="sky_countdown_sunset_soon">1분 이내 일몰</string>
+    <string name="sky_countdown_sunrise_in">일출까지 %1$s</string>
+    <string name="sky_countdown_sunset_in">일몰까지 %1$s</string>
+    <string name="sky_countdown_sunrise_on">일출: %1$s</string>
+    <string name="sky_countdown_sunset_on">일몰: %1$s</string>
+    <string name="sky_day_length_midnight_sun">24시간, 백야</string>
+    <string name="sky_day_length_polar_night">없음, 극야</string>
+    <string name="sky_polar_midnight_sun">오늘은 해가 지지 않습니다</string>
+    <string name="sky_polar_polar_night">오늘은 해가 뜨지 않습니다</string>
+    <string name="sky_sun_events_title">태양 시각</string>
+    <string name="chart_altitude_title">태양 고도</string>
+    <string name="chart_altitude_subtitle">최고 %1$s · %2$s</string>
+    <string name="chart_altitude_description">태양 고도 차트. 낮 길이 %1$s, %3$s에 최고 고도 %2$s. %4$s의 태양 고도는 %5$s입니다.</string>
+    <string name="chart_event_show_on_dial">다이얼에 %1$s 표시</string>
+    <string name="chart_event_missing">이 위도에서는 오늘 일어나지 않습니다</string>
+    <string name="chart_event_detail_noon">최고 %1$s, %2$s</string>
+    <string name="chart_event_detail_horizon">지평선, %1$s</string>
+    <string name="chart_event_detail_horizon_unknown">지평선의 태양</string>
+    <string name="chart_event_detail_altitude">고도 %1$s</string>
+    <string name="chart_event_detail_blue_hour">고도 %1$s · 블루 아워 %2$s</string>
+    <string name="chart_event_detail_golden_hour">고도 %1$s · 골든 아워 %2$s</string>
+    <string name="chart_relative_soon">1분 이내</string>
+    <string name="chart_relative_in">%1$s 후</string>
+    <string name="chart_year_title">%1$d년 일조</string>
+    <string name="chart_year_subtitle">최단 %1$s · %2$s, 최장 %3$s · %4$s</string>
+    <string name="chart_year_computing">1년 전체를 계산하는 중…</string>
+    <string name="chart_year_calculating">연간 데이터 계산 중…</string>
+    <string name="chart_year_description">%1$d년 태양 그래프로, 월별 현지 시각을 보여 줍니다. 가장 짧은 날은 %2$s로 낮이 %3$s, 가장 긴 날은 %4$s로 %5$s입니다. 선택한 날짜 %6$s. 탭하거나 드래그해 날짜를 선택하세요.</string>
+    <string name="chart_legend_night">밤</string>
+    <string name="chart_legend_astronomical">천문</string>
+    <string name="chart_legend_nautical">항해</string>
+    <string name="chart_legend_civil">시민</string>
+    <string name="chart_legend_daylight">낮</string>
+    <string name="chart_season_march_equinox">춘분</string>
+    <string name="chart_season_june_solstice">하지</string>
+    <string name="chart_season_september_equinox">추분</string>
+    <string name="chart_season_december_solstice">동지</string>
+    <string name="chart_season_chip">%1$s · %2$s</string>
+</resources>

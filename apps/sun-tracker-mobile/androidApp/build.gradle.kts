@@ -10,22 +10,10 @@ val releaseCode = providers.environmentVariable("ANDROID_VERSION_CODE").orElse("
 require(releaseCode in 1..2100000000) { "ANDROID_VERSION_CODE must be between 1 and 2100000000" }
 val releaseName = providers.environmentVariable("ANDROID_VERSION_NAME").orElse("0.1.0").get()
 require(releaseName.isNotBlank()) { "ANDROID_VERSION_NAME must not be blank" }
-// Satellite imagery for the Map tab: an XYZ tile URL template ({z}/{x}/{y}), its attribution and
-// its native maximum zoom. The default is EOX Sentinel-2 cloudless 2016 (CC BY 4.0, no key,
-// 10 m pixels). A sharper keyed source (e.g. Esri World Imagery) can be set as Gradle properties
-// in ~/.gradle/gradle.properties or environment variables, so its key stays out of the repository.
-val satelliteTiles = providers.gradleProperty("sunTracker.satelliteTiles")
-    .orElse(providers.environmentVariable("SUN_TRACKER_SATELLITE_TILES"))
-    .orElse("https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg").get()
-val satelliteAttribution = providers.gradleProperty("sunTracker.satelliteAttribution")
-    .orElse(providers.environmentVariable("SUN_TRACKER_SATELLITE_ATTRIBUTION"))
-    .orElse("Sentinel-2 cloudless 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), CC BY 4.0").get()
-val satelliteMaxZoom = providers.gradleProperty("sunTracker.satelliteMaxZoom")
-    .orElse(providers.environmentVariable("SUN_TRACKER_SATELLITE_MAX_ZOOM")).orElse("14").get().toInt()
 // Google Maps SDK key for the Map tab. Create it in Google Cloud (Maps SDK for Android enabled,
 // restricted to this app's package names and signing certificates) and set it in
 // ~/.gradle/gradle.properties or the environment; never commit it. Without a key, or on phones
-// without Google Play services, the app uses MapLibre with OpenFreeMap instead.
+// without Google Play services, the Map tab shows the sun data without a base map.
 val mapsApiKey = providers.gradleProperty("sunTracker.mapsApiKey")
     .orElse(providers.environmentVariable("SUN_TRACKER_MAPS_API_KEY")).orElse("").get()
 
@@ -54,9 +42,6 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         versionCode = releaseCode
         versionName = releaseName
-        buildConfigField("String", "SATELLITE_TILES", quoted(satelliteTiles))
-        buildConfigField("String", "SATELLITE_ATTRIBUTION", quoted(satelliteAttribution))
-        buildConfigField("int", "SATELLITE_MAX_ZOOM", satelliteMaxZoom.toString())
         buildConfigField("String", "MAPS_API_KEY", quoted(mapsApiKey))
         manifestPlaceholders["mapsApiKey"] = mapsApiKey
     }
@@ -70,6 +55,16 @@ android {
                 keyPassword = signingValues.getValue("ANDROID_KEY_PASSWORD")
             }
         }
+    }
+
+    androidResources {
+        // English plus the 20 translated languages; drops libraries' other translations.
+        localeFilters += listOf(
+            "en", "ar", "bn", "de", "es", "fr", "hi", "in", "it", "ja", "ko",
+            "mr", "pt", "ru", "ta", "te", "tr", "ur", "vi", "zh-rCN", "zh-rTW",
+        )
+        // Lists the languages in Android's per-app language settings.
+        generateLocaleConfig = true
     }
 
     buildFeatures {
@@ -92,7 +87,9 @@ android {
             versionNameSuffix = "-debug"
         }
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (hasReleaseSigning) signingConfig = signingConfigs.getByName("upload")
             ndk.debugSymbolLevel = "FULL"
         }
@@ -144,7 +141,6 @@ dependencies {
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
     implementation(libs.androidx.datastore.preferences)
-    implementation(libs.maplibre.android)
     implementation(libs.google.play.services.maps)
     // Play services maps pulls in Fragment 1.0; permission results need 1.3 or newer.
     implementation(libs.androidx.fragment)

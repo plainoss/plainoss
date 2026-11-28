@@ -1,5 +1,7 @@
 package app.plainoss.suntracker.ui.theme
 
+import android.content.res.Resources
+import androidx.annotation.StringRes
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
@@ -7,12 +9,15 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.SunEvent
 import app.plainoss.suntracker.core.SunPhase
 
@@ -114,31 +119,56 @@ object PhaseColors {
     }
 }
 
-/** Human names used across the app. */
+/** Human names used across the app, from string resources. */
 object Names {
-    fun phase(phase: SunPhase): String = when (phase) {
-        SunPhase.Night -> "Night"
-        SunPhase.AstronomicalTwilight -> "Astronomical twilight"
-        SunPhase.NauticalTwilight -> "Nautical twilight"
-        SunPhase.BlueHour -> "Blue hour"
-        SunPhase.GoldenHour -> "Golden hour"
-        SunPhase.Daylight -> "Daylight"
+    @StringRes
+    fun phaseRes(phase: SunPhase): Int = when (phase) {
+        SunPhase.Night -> R.string.phase_night
+        SunPhase.AstronomicalTwilight -> R.string.phase_astronomical_twilight
+        SunPhase.NauticalTwilight -> R.string.phase_nautical_twilight
+        SunPhase.BlueHour -> R.string.phase_blue_hour
+        SunPhase.GoldenHour -> R.string.phase_golden_hour
+        SunPhase.Daylight -> R.string.phase_daylight
     }
 
-    fun event(event: SunEvent): String = when (event) {
-        SunEvent.AstronomicalDawn -> "Astronomical dawn"
-        SunEvent.NauticalDawn -> "Nautical dawn"
-        SunEvent.CivilDawn -> "Civil dawn"
-        SunEvent.BlueHourMorningEnd -> "Blue hour ends"
-        SunEvent.Sunrise -> "Sunrise"
-        SunEvent.GoldenHourMorningEnd -> "Golden hour ends"
-        SunEvent.GoldenHourEveningStart -> "Golden hour begins"
-        SunEvent.Sunset -> "Sunset"
-        SunEvent.BlueHourEveningStart -> "Blue hour begins"
-        SunEvent.CivilDusk -> "Civil dusk"
-        SunEvent.NauticalDusk -> "Nautical dusk"
-        SunEvent.AstronomicalDusk -> "Astronomical dusk"
+    /** The phase name as it reads in the middle of a sentence, e.g. "golden hour". */
+    @StringRes
+    fun phaseInSentenceRes(phase: SunPhase): Int = when (phase) {
+        SunPhase.Night -> R.string.phase_night_in_sentence
+        SunPhase.AstronomicalTwilight -> R.string.phase_astronomical_twilight_in_sentence
+        SunPhase.NauticalTwilight -> R.string.phase_nautical_twilight_in_sentence
+        SunPhase.BlueHour -> R.string.phase_blue_hour_in_sentence
+        SunPhase.GoldenHour -> R.string.phase_golden_hour_in_sentence
+        SunPhase.Daylight -> R.string.phase_daylight_in_sentence
     }
+
+    @StringRes
+    fun eventRes(event: SunEvent): Int = when (event) {
+        SunEvent.AstronomicalDawn -> R.string.event_astronomical_dawn
+        SunEvent.NauticalDawn -> R.string.event_nautical_dawn
+        SunEvent.CivilDawn -> R.string.event_civil_dawn
+        SunEvent.BlueHourMorningEnd -> R.string.event_blue_hour_morning_end
+        SunEvent.Sunrise -> R.string.event_sunrise
+        SunEvent.GoldenHourMorningEnd -> R.string.event_golden_hour_morning_end
+        SunEvent.GoldenHourEveningStart -> R.string.event_golden_hour_evening_start
+        SunEvent.Sunset -> R.string.event_sunset
+        SunEvent.BlueHourEveningStart -> R.string.event_blue_hour_evening_start
+        SunEvent.CivilDusk -> R.string.event_civil_dusk
+        SunEvent.NauticalDusk -> R.string.event_nautical_dusk
+        SunEvent.AstronomicalDusk -> R.string.event_astronomical_dusk
+    }
+
+    fun phase(resources: Resources, phase: SunPhase): String = resources.getString(phaseRes(phase))
+
+    fun event(resources: Resources, event: SunEvent): String = resources.getString(eventRes(event))
+
+    @Composable
+    @ReadOnlyComposable
+    fun phase(phase: SunPhase): String = stringResource(phaseRes(phase))
+
+    @Composable
+    @ReadOnlyComposable
+    fun event(event: SunEvent): String = stringResource(eventRes(event))
 }
 
 private val Display = FontFamily.SansSerif

@@ -5,9 +5,10 @@ Where the sun is, where it will be, and what shadow it throws, for any place and
 ## Features
 
 - **Sky**: the home screen is the sky, coloured by the sun's real altitude, with today's sun arc, the phase (night, twilight, blue hour, golden hour, daylight) and a details sheet with the next event.
-- **Map**: MapLibre map with OpenFreeMap tiles in Streets (default), Light or Dark style, plus a Satellite hybrid (imagery under roads and labels). Sunrise, sunset and current-sun bearings, the sun's path ring around the pin, and the pole shadow at true scale with an hourly sweep and tip trace. Long-press to move the pin.
+- **Map**: Google map in Streets (default), Dark or Satellite hybrid style. Sunrise, sunset and current-sun bearings, the sun's path ring around the pin, and the pole shadow at true scale with an hourly sweep and tip trace. Long-press to move the pin.
 - **Sun times** (in the Sky details): day length always visible, then an altitude chart, a year chart with solstices and equinoxes, and every event from astronomical dawn to astronomical dusk. Handles polar night, midnight sun and DST days.
 - **AR**: CameraX preview with the sun path, hour marks, sunrise and sunset points, an arrow to the sun and an optional ground shadow. Uses the rotation-vector sensor with magnetic declination correction; ARCore is not required.
+- **20 languages**: English, Arabic, Bengali, Chinese (Simplified and Traditional), French, German, Hindi, Indonesian, Italian, Japanese, Korean, Marathi, Portuguese, Russian, Spanish, Tamil, Telugu, Turkish, Urdu and Vietnamese, with right-to-left layouts for Arabic and Urdu. Dates, months and weekdays follow the device locale.
 - **One time control everywhere**: the phase-coloured time ribbon with momentum, snapping to sunrise, noon and sunset, plus a date bar whose year strip reaches any day of the year in one drag, and a Now chip.
 
 ## Architecture
@@ -31,31 +32,27 @@ Time zones: a place from the device uses the phone's zone. Searched and map-pick
 
 ### Google Maps
 
-With a Maps API key the Map tab uses the Google Maps SDK (Google's normal, dark and satellite/hybrid maps) on phones with Google Play services, and MapLibre everywhere else. Create the key in Google Cloud with **Maps SDK for Android** enabled and restrict it to the package names `app.plainoss.suntracker` and `app.plainoss.suntracker.debug` with your debug, upload and Play app-signing SHA-1 certificates. Then add it to `~/.gradle/gradle.properties` (never commit it) and set the same value as a CI secret for release builds:
+The Map tab uses the Google Maps SDK (Google's normal, dark and satellite/hybrid maps). It needs a Maps API key in the build and Google Play services on the phone; otherwise the tab shows the sun data and a note instead of the map. Create the key in Google Cloud with **Maps SDK for Android** enabled and restrict it to the package names `app.plainoss.suntracker` and `app.plainoss.suntracker.debug` with your debug, upload and Play app-signing SHA-1 certificates. Then add it to `~/.gradle/gradle.properties` (never commit it) and set the same value as a CI secret for release builds:
 
 ```properties
 sunTracker.mapsApiKey=YOUR_MAPS_API_KEY
 ```
 
-The current key is "Sun Tracker Android (Maps SDK)" in the `plainoss` Google Cloud project, restricted to Maps SDK for Android and, so far, to the debug app (`app.plainoss.suntracker.debug`) with the local debug certificate. Before a Play release, add `app.plainoss.suntracker` with the Play app-signing certificate's SHA-1 (Play Console → App integrity) and the upload key's SHA-1, and provide the key to the release build as `SUN_TRACKER_MAPS_API_KEY`.
+The current key is "Sun Tracker Android (Maps SDK)" in the `plainoss` Google Cloud project, restricted to Maps SDK for Android, to the debug app with the local debug certificate, and to `app.plainoss.suntracker` with the upload key's and the Play app-signing key's SHA-1. Release builds get it as `SUN_TRACKER_MAPS_API_KEY` or the Gradle property.
 
-Without a key the app builds and runs with MapLibre only. Google's logo must stay visible; the map's bottom padding keeps it above the card.
-
-### Satellite imagery (MapLibre)
-
-The default source is EOX Sentinel-2 cloudless 2016 (CC BY 4.0, no key), which is sharp only to about neighbourhood scale (10 m pixels). For street-level imagery, set a keyed XYZ source in `~/.gradle/gradle.properties` (never in the repository), for example Esri World Imagery with a free ArcGIS Location Platform key:
-
-```properties
-sunTracker.satelliteTiles=https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=YOUR_KEY
-sunTracker.satelliteAttribution=Esri, Maxar, Earthstar Geographics, and the GIS User Community
-sunTracker.satelliteMaxZoom=19
-```
-
-Update the privacy policy and the About credits when the provider changes.
+Without a key the app builds and runs without a map. Google's logo must stay visible; the map's bottom padding keeps it above the card.
 
 ## Privacy and network
 
-No account, ads or analytics. Network use is limited to map tiles (OpenFreeMap, and EOX imagery when Satellite is chosen) and the platform geocoder for address search. Location and camera are optional. See [the privacy policy](../../docs/sun-tracker-privacy.md).
+No account, ads or analytics. Network use is limited to Google Maps and the platform geocoder for address search. Location and camera are optional. See [the privacy policy](../../docs/sun-tracker-privacy.md).
+
+## Translations
+
+English strings live in `androidApp/src/main/res/values/strings_*.xml` with comments for translators; each language has the same files in `values-<locale>/`. After changing strings, update every language and run `python3 tools/check_translations.py`, which checks keys, placeholders, arrays and escaping. Store listings for each language are in `androidApp/src/main/play/listings/`.
+
+## Release size
+
+Release builds are shrunk with R8 and resource shrinking, and keep only the app's 21 locales. Upload `androidApp/build/outputs/mapping/release/mapping.txt` with each bundle so Play can deobfuscate crash reports.
 
 ## Build and test
 

@@ -44,12 +44,15 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import app.plainoss.suntracker.AppUiState
 import app.plainoss.suntracker.LocatingStatus
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.SunUiActions
 import app.plainoss.suntracker.geo.GeoPoint
 import app.plainoss.suntracker.state.PlaceSource
@@ -65,8 +68,9 @@ private val TopBarHeight = 64.dp
 private const val FIT_SHADOW_DP = 110.0
 
 /**
- * Map tab: a MapLibre map with the sun and pole-shadow overlay around the pin, a location
+ * Map tab: a Google map with the sun and pole-shadow overlay around the pin, a location
  * bar, recenter and north-up buttons, pin moving (long-press or move mode), and the bottom card.
+ * Without Google Play services the base map is replaced by a note; the sun data still shows.
  */
 @Composable
 fun MapScreen(
@@ -78,11 +82,9 @@ fun MapScreen(
 ) {
     val sun = ui.sun
     val context = LocalContext.current
-    val backend = remember { MapBackend.preferred(context) }
-    val controller: MapController = remember(backend) {
-        if (backend == MapBackend.Google) GoogleMapController() else MapLibreController()
-    }
-    val mapStyle = MapStyles.resolve(ui.mapStyle, backend)
+    val mapsAvailable = remember { GoogleMaps.isAvailable(context) }
+    val controller = remember { GoogleMapController() }
+    val mapStyle = MapStyles.resolve(ui.mapStyle)
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
     val topPaddingPx = with(density) { (WindowInsets.statusBars.getTop(this).toDp() + TopBarHeight).toPx() }
@@ -144,24 +146,18 @@ fun MapScreen(
             moving = false
             pending = point
         }
+        val mapDescription = stringResource(R.string.map_description)
         val mapModifier = Modifier
             .fillMaxSize()
-            .semantics { contentDescription = "Map. Drag the pin, or long-press a spot, to move it." }
-        when (controller) {
-            is GoogleMapController -> {
-                GoogleMapView(controller, mapStyle, onLongPress, mapModifier)
-                // Keeps Google's logo above the bottom card.
-                LaunchedEffect(controller.isReady, topPaddingPx, cardHeightPx) {
-                    controller.setPadding(topPaddingPx.toInt(), cardHeightPx)
-                }
+            .semantics { contentDescription = mapDescription }
+        if (mapsAvailable) {
+            GoogleMapView(controller, mapStyle, onLongPress, mapModifier)
+            // Keeps Google's logo above the bottom card.
+            LaunchedEffect(controller.isReady, topPaddingPx, cardHeightPx) {
+                controller.setPadding(topPaddingPx.toInt(), cardHeightPx)
             }
-            is MapLibreController -> MapLibreView(
-                controller = controller,
-                mapStyle = mapStyle,
-                attributionBottomPx = cardHeightPx,
-                onLongPress = onLongPress,
-                modifier = mapModifier,
-            )
+        } else {
+            MapUnavailable(Modifier.fillMaxSize().padding(bottom = with(density) { cardHeightPx.toDp() }))
         }
         SunOverlay(
             controller = controller,
@@ -190,8 +186,9 @@ fun MapScreen(
             onRecenter = ::recenter,
             onMyLocation = onRequestLocationPermission,
             locating = ui.locating == LocatingStatus.Locating,
+            showMapButtons = mapsAvailable,
             styleButton = {
-                MapStylePicker(mapStyle, MapStyles.available(backend), actions::setMapStyle)
+                MapStylePicker(mapStyle, MapStyles.available, actions::setMapStyle)
             },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
@@ -233,7 +230,7 @@ private fun TopBar(ui: AppUiState, moving: Boolean, onOpenSearch: () -> Unit, on
             onCheckedChange = { onToggleMove() },
             modifier = Modifier.size(48.dp),
         ) {
-            Icon(AppIcons.Pin, contentDescription = if (moving) "Stop moving the pin" else "Move pin")
+            Icon(AppIcons.Pin, contentDescription = stringResource(if (moving) R.string.map_stop_moving_pin else R.string.map_move_pin))
         }
     }
 }
@@ -247,12 +244,12 @@ private fun Notes(offline: Boolean, sunDown: Boolean, onRetry: () -> Unit) {
     ) {
         AnimatedVisibility(offline, enter = fadeIn(), exit = fadeOut()) {
             Pill {
-                Text("Map offline — sun overlays still work", style = MaterialTheme.typography.labelMedium)
-                TextButton(onClick = onRetry) { Text("Retry") }
+                Text(stringResource(R.string.map_offline), style = MaterialTheme.typography.labelMedium)
+                TextButton(onClick = onRetry) { Text(stringResource(R.string.map_retry)) }
             }
         }
         AnimatedVisibility(sunDown, enter = fadeIn(), exit = fadeOut()) {
-            Pill { Text("Sun is below the horizon", style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(vertical = 8.dp)) }
+            Pill { Text(stringResource(R.string.map_sun_below_horizon), style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(vertical = 8.dp)) }
         }
     }
 }
@@ -274,6 +271,7 @@ private fun MapButtons(
     onRecenter: () -> Unit,
     onMyLocation: () -> Unit,
     locating: Boolean,
+    showMapButtons: Boolean,
     styleButton: @Composable () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -283,22 +281,47 @@ private fun MapButtons(
             SmallFloatingActionButton(onClick = onNorth, modifier = Modifier.size(48.dp)) {
                 Icon(
                     AppIcons.Compass,
-                    contentDescription = "Turn map north up",
+                    contentDescription = stringResource(R.string.map_north_up),
                     modifier = Modifier.graphicsLayer { rotationZ = -bearing().toFloat() },
                 )
             }
         }
-        styleButton()
-        SmallFloatingActionButton(onClick = onRecenter, modifier = Modifier.size(48.dp).testTag("map_show_pin")) {
-            Icon(AppIcons.FocusPin, contentDescription = "Show pin")
+        if (showMapButtons) {
+            styleButton()
+            SmallFloatingActionButton(onClick = onRecenter, modifier = Modifier.size(48.dp).testTag("map_show_pin")) {
+                Icon(AppIcons.FocusPin, contentDescription = stringResource(R.string.map_show_pin))
+            }
         }
         // Moves the pin to where the phone is; the crosshair is the usual sign for that.
         SmallFloatingActionButton(onClick = onMyLocation, modifier = Modifier.size(48.dp).testTag("map_my_location")) {
             if (locating) {
                 CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
             } else {
-                Icon(AppIcons.MyLocation, contentDescription = "Use my location")
+                Icon(AppIcons.MyLocation, contentDescription = stringResource(R.string.map_use_my_location))
             }
+        }
+    }
+}
+
+/** Shown in place of the map on phones without Google Play services. */
+@Composable
+private fun MapUnavailable(modifier: Modifier = Modifier) {
+    Box(
+        modifier.background(MaterialTheme.colorScheme.surfaceContainer).testTag("map_unavailable"),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            Modifier.padding(32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Icon(AppIcons.Map, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                stringResource(R.string.map_unavailable),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
         }
     }
 }

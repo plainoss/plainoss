@@ -26,6 +26,8 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
@@ -37,6 +39,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.core.SunPhase
 import app.plainoss.suntracker.state.SunState
@@ -61,9 +64,13 @@ private class AltitudeFrame(size: Size, density: Density, private val top: Doubl
 @Composable
 internal fun AltitudeCard(model: DayModel, sun: SunState, onScrub: (Long) -> Unit, modifier: Modifier = Modifier) {
     val zone = model.place.zoneId
-    val noon = "${signedDegrees(model.day.noonAltitude, 1)} at ${SunCalendar.formatTime(model.day.solarNoonMillis, zone)}"
+    val subtitle = stringResource(
+        R.string.chart_altitude_subtitle,
+        signedDegrees(model.day.noonAltitude, 1),
+        SunCalendar.formatTime(model.day.solarNoonMillis, zone),
+    )
     ChartCard(modifier) {
-        CardTitle("Sun altitude", "Highest $noon")
+        CardTitle(stringResource(R.string.chart_altitude_title), subtitle)
         Spacer(Modifier.height(16.dp))
         AltitudeChart(model, sun, onScrub, Modifier.fillMaxWidth().height(200.dp))
     }
@@ -77,9 +84,14 @@ private fun AltitudeChart(model: DayModel, sun: SunState, onScrub: (Long) -> Uni
     val labelColor = MaterialTheme.colorScheme.onSurfaceVariant
     val curveColor = MaterialTheme.colorScheme.onSurface
     val altitudeNow = sun.sun.geometricAltitude
-    val description = "Sun altitude chart. Day length ${dayLengthText(model.day)}, sun highest at ${signedDegrees(model.day.noonAltitude, 0)} " +
-        "at ${SunCalendar.formatTime(model.day.solarNoonMillis, model.place.zoneId)}. " +
-        "At ${sun.timeText()} the sun is at ${signedDegrees(altitudeNow, 0)}."
+    val description = stringResource(
+        R.string.chart_altitude_description,
+        dayLengthText(LocalResources.current, model.day),
+        signedDegrees(model.day.noonAltitude, 0),
+        SunCalendar.formatTime(model.day.solarNoonMillis, model.place.zoneId),
+        sun.timeText(),
+        signedDegrees(altitudeNow, 0),
+    )
 
     fun scrubAt(x: Float, width: Float, height: Float, density: Density) {
         val frame = AltitudeFrame(Size(width, height), density, scrubber.day.altitudeTop)

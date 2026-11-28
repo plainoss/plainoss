@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light phases: names of the stretches of the day by how high the sun is. Shown as titles and labels. -->
+    <string name="phase_night">夜晚</string>
+    <string name="phase_astronomical_twilight">天文曙暮光</string>
+    <string name="phase_nautical_twilight">航海曙暮光</string>
+    <string name="phase_blue_hour">蓝调时刻</string>
+    <string name="phase_golden_hour">黄金时刻</string>
+    <string name="phase_daylight">白天</string>
+
+    <!-- The same light phase names as they read in the middle of a sentence (lowercase in English),
+         e.g. the last part of "Sun at 14° altitude, south-southwest, golden hour". -->
+    <string name="phase_night_in_sentence">夜晚</string>
+    <string name="phase_astronomical_twilight_in_sentence">天文曙暮光</string>
+    <string name="phase_nautical_twilight_in_sentence">航海曙暮光</string>
+    <string name="phase_blue_hour_in_sentence">蓝调时刻</string>
+    <string name="phase_golden_hour_in_sentence">黄金时刻</string>
+    <string name="phase_daylight_in_sentence">白天</string>
+
+    <!-- Sun events: moments when the sun crosses a phase boundary, listed with their time of day. -->
+    <string name="event_astronomical_dawn">天文晨光始</string>
+    <string name="event_nautical_dawn">航海晨光始</string>
+    <string name="event_civil_dawn">民用晨光始</string>
+    <!-- Morning moment when the blue hour is over. -->
+    <string name="event_blue_hour_morning_end">蓝调时刻结束</string>
+    <string name="event_sunrise">日出</string>
+    <!-- Morning moment when the golden hour is over. -->
+    <string name="event_golden_hour_morning_end">黄金时刻结束</string>
+    <!-- Evening moment when the golden hour starts. -->
+    <string name="event_golden_hour_evening_start">黄金时刻开始</string>
+    <string name="event_sunset">日落</string>
+    <!-- Evening moment when the blue hour starts. -->
+    <string name="event_blue_hour_evening_start">蓝调时刻开始</string>
+    <string name="event_civil_dusk">民用昏影终</string>
+    <string name="event_nautical_dusk">航海昏影终</string>
+    <string name="event_astronomical_dusk">天文昏影终</string>
+    <!-- The moment the sun is highest in the sky. -->
+    <string name="event_solar_noon">太阳正午</string>
+
+    <!-- Sky tab: top bar and location prompts -->
+    <!-- Screen reader label of the star button. %1$s is a place name, e.g. "Munich". -->
+    <string name="sky_favorite_add">将%1$s添加到收藏</string>
+    <!-- Screen reader label of the star button. %1$s is a place name, e.g. "Munich". -->
+    <string name="sky_favorite_remove">从收藏中移除%1$s</string>
+    <string name="sky_locating">正在获取你的位置…</string>
+    <string name="sky_fallback_title">查看你所在地的太阳</string>
+    <!-- %1$s is the place shown until the user picks one, e.g. "Munich". -->
+    <string name="sky_fallback_body">目前显示的是%1$s，分享你的位置或选择地点后即可切换。</string>
+    <!-- Button that asks for the device location. -->
+    <string name="sky_use_my_location">使用我的位置</string>
+    <!-- Button that opens the place search. -->
+    <string name="sky_search">搜索</string>
+
+    <!-- Sky tab: readout under the large time -->
+    <!-- Sun altitude above the horizon. %1$s is an angle, e.g. "14.2°". -->
+    <string name="sky_altitude_above">高 %1$s</string>
+    <!-- Sun altitude below the horizon. %1$s is an angle, e.g. "6.3°". -->
+    <string name="sky_altitude_below">低于地平线 %1$s</string>
+    <!-- Length of the shadow of the pole. %1$s is a length with unit, e.g. "2.40 m". -->
+    <string name="sky_shadow">影长 %1$s</string>
+
+    <!-- Sky tab: screen reader actions on the sky picture that move the time to an event. -->
+    <string name="sky_action_show_sunrise">显示日出</string>
+    <string name="sky_action_show_solar_noon">显示太阳正午</string>
+    <string name="sky_action_show_sunset">显示日落</string>
+    <!-- Screen reader summary of the sky picture above the horizon. %1$d is the altitude in whole degrees,
+         %2$s a spoken compass direction (e.g. "south-southwest"), %3$s a light phase (e.g. "golden hour"). -->
+    <string name="sky_description_above">太阳高度角 %1$d°，方位%2$s，%3$s</string>
+    <!-- Screen reader summary of the sky picture below the horizon. %1$d is how far below in whole degrees,
+         %2$s a spoken compass direction (e.g. "north"), %3$s a light phase (e.g. "nautical twilight"). -->
+    <string name="sky_description_below">太阳位于地平线以下 %1$d°，方位%2$s，%3$s</string>
+    <!-- The 16 compass directions clockwise from north, written out in full for screen readers. -->
+    <string-array name="sky_compass_names">
+        <item>北</item>
+        <item>北东北</item>
+        <item>东北</item>
+        <item>东东北</item>
+        <item>东</item>
+        <item>东东南</item>
+        <item>东南</item>
+        <item>南东南</item>
+        <item>南</item>
+        <item>南西南</item>
+        <item>西南</item>
+        <item>西西南</item>
+        <item>西</item>
+        <item>西西北</item>
+        <item>西北</item>
+        <item>北西北</item>
+    </string-array>
+
+    <!-- Sky tab: details panel at the bottom -->
+    <!-- Screen reader click labels of the details panel. -->
+    <string name="sky_details_show">显示太阳详情</string>
+    <string name="sky_details_hide">隐藏太阳详情</string>
+    <!-- Screen reader state of the details panel. -->
+    <string name="sky_details_expanded">已展开</string>
+    <string name="sky_details_collapsed">已收起</string>
+    <!-- Shown instead of a sunrise or sunset time when there is none today. -->
+    <string name="sky_peek_none">无</string>
+    <!-- Short label in front of the day length, e.g. "Day 8 h 45 min". -->
+    <string name="sky_peek_day">白昼</string>
+    <!-- %1$s is a countdown such as "Sunset in 1 h 12 min" or "Sunrise on Fri, 15 Jan". -->
+    <string name="sky_next_event">下一个：%1$s</string>
+    <string name="sky_detail_day_length">白昼时长</string>
+    <!-- %1$s is a signed change, e.g. "−2 min 3 s". -->
+    <string name="sky_detail_day_length_change">较昨天 %1$s</string>
+    <!-- Sun altitude at solar noon. %1$s is an angle, e.g. "19.6°". -->
+    <string name="sky_detail_noon_altitude">太阳高度 %1$s</string>
+    <!-- Shown when there is no golden or blue hour today. -->
+    <string name="sky_detail_none_today">今天没有</string>
+    <string name="sky_countdown_sunrise_soon">不到 1 分钟后日出</string>
+    <string name="sky_countdown_sunset_soon">不到 1 分钟后日落</string>
+    <!-- %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="sky_countdown_sunrise_in">%1$s后日出</string>
+    <!-- %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="sky_countdown_sunset_in">%1$s后日落</string>
+    <!-- %1$s is a date, e.g. "Fri, 15 Jan". -->
+    <string name="sky_countdown_sunrise_on">%1$s日出</string>
+    <!-- %1$s is a date, e.g. "Fri, 15 Jan". -->
+    <string name="sky_countdown_sunset_on">%1$s日落</string>
+    <!-- Day length on a day when the sun never sets. -->
+    <string name="sky_day_length_midnight_sun">24 小时，极昼</string>
+    <!-- Day length on a day when the sun never rises. -->
+    <string name="sky_day_length_polar_night">无，极夜</string>
+    <string name="sky_polar_midnight_sun">今天太阳不落</string>
+    <string name="sky_polar_polar_night">今天太阳不升</string>
+    <!-- Heading above the list of the day's sun events. -->
+    <string name="sky_sun_events_title">太阳事件</string>
+
+    <!-- Charts: sun altitude over the day -->
+    <string name="chart_altitude_title">太阳高度</string>
+    <!-- %1$s is the highest altitude (e.g. "19.6°"), %2$s the time it is reached (e.g. "12:07"). -->
+    <string name="chart_altitude_subtitle">最高 %1$s，于 %2$s</string>
+    <!-- Screen reader summary of the chart. %1$s day length (e.g. "8 h 45 min"), %2$s highest altitude (e.g. "20°"),
+         %3$s time of solar noon (e.g. "12:07"), %4$s the selected time (e.g. "14:30"), %5$s the altitude then (e.g. "14°"). -->
+    <string name="chart_altitude_description">太阳高度图。白昼时长 %1$s，太阳在 %3$s 达到最高 %2$s。%4$s 时太阳高度为 %5$s。</string>
+
+    <!-- Charts: list of the day's sun events -->
+    <!-- Screen reader click label of an event row. %1$s is an event name, e.g. "Sunset". -->
+    <string name="chart_event_show_on_dial">在表盘上显示%1$s</string>
+    <!-- Shown under an event that does not happen today, e.g. sunrise during the polar night. -->
+    <string name="chart_event_missing">在此纬度今天不会发生</string>
+    <!-- Under "Solar noon". %1$s the highest altitude (e.g. "19.6°"), %2$s a compass point (e.g. "S"). -->
+    <string name="chart_event_detail_noon">最高 %1$s，%2$s</string>
+    <!-- Under sunrise or sunset. %1$s is a compass point, e.g. "SE". -->
+    <string name="chart_event_detail_horizon">在地平线上，%1$s</string>
+    <!-- Under sunrise or sunset when the event does not happen today. -->
+    <string name="chart_event_detail_horizon_unknown">太阳在地平线上</string>
+    <!-- Sun altitude at an event. %1$s is an angle, e.g. "−6°". -->
+    <string name="chart_event_detail_altitude">太阳高度 %1$s</string>
+    <!-- Sun altitude at an event that starts the blue hour, and how long it lasts.
+         %1$s is an angle (e.g. "−6°"), %2$s a duration (e.g. "23 min"). -->
+    <string name="chart_event_detail_blue_hour">太阳高度 %1$s · 蓝调时刻 %2$s</string>
+    <!-- Sun altitude at an event that starts the golden hour, and how long it lasts.
+         %1$s is an angle (e.g. "6°"), %2$s a duration (e.g. "48 min"). -->
+    <string name="chart_event_detail_golden_hour">太阳高度 %1$s · 黄金时刻 %2$s</string>
+    <!-- Time left until the next event, shown under its time. -->
+    <string name="chart_relative_soon">不到 1 分钟后</string>
+    <!-- Time left until the next event. %1$s is a duration, e.g. "1 h 12 min". -->
+    <string name="chart_relative_in">%1$s后</string>
+
+    <!-- Charts: sun graph for the whole year -->
+    <!-- %1$d is a year, e.g. 2026. -->
+    <string name="chart_year_title">%1$d 年日照</string>
+    <!-- %1$s date of the shortest day (e.g. "21 Dec"), %2$s its day length (e.g. "8 h 1 min"),
+         %3$s date of the longest day (e.g. "21 Jun"), %4$s its day length (e.g. "16 h 27 min"). -->
+    <string name="chart_year_subtitle">最短 %1$s · %2$s，最长 %3$s · %4$s</string>
+    <string name="chart_year_computing">正在计算全年数据…</string>
+    <string name="chart_year_calculating">正在计算全年…</string>
+    <!-- Screen reader summary of the year graph. %1$d year, %2$s date of the shortest day, %3$s its day length,
+         %4$s date of the longest day, %5$s its day length, %6$s the selected date (e.g. "Sat, 28 Nov"). -->
+    <string name="chart_year_description">%1$d 年日照图，横轴为月份，纵轴为当地时间。最短的一天是 %2$s，日照 %3$s；最长的一天是 %4$s，日照 %5$s。已选择 %6$s。点按或拖动即可选择日期。</string>
+    <!-- Legend of the year graph: short names of the light levels, darkest first
+         (night, astronomical, nautical and civil twilight, daylight). -->
+    <string name="chart_legend_night">夜晚</string>
+    <string name="chart_legend_astronomical">天文</string>
+    <string name="chart_legend_nautical">航海</string>
+    <string name="chart_legend_civil">民用</string>
+    <string name="chart_legend_daylight">白天</string>
+    <string name="chart_season_march_equinox">春分</string>
+    <string name="chart_season_june_solstice">夏至</string>
+    <string name="chart_season_september_equinox">秋分</string>
+    <string name="chart_season_december_solstice">冬至</string>
+    <!-- Season shortcut chip. %1$s a season (e.g. "June solstice"), %2$s its date (e.g. "21 Jun"). -->
+    <string name="chart_season_chip">%1$s · %2$s</string>
+</resources>

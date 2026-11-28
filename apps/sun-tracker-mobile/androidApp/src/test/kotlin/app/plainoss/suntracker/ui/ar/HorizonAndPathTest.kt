@@ -57,8 +57,8 @@ class HorizonAndPathTest {
         assertEquals(24, path.hours.size)
         assertEquals("00:00", path.hours.first().label)
         assertEquals("13:00", path.hours[13].label)
-        assertTrue(path.sunrise!!.label.startsWith("Sunrise "))
-        assertTrue(path.sunset!!.label.startsWith("Sunset "))
+        assertTrue(path.sunrise!!.label.matches(Regex("""\d\d:\d\d""")))
+        assertTrue(path.sunset!!.label.matches(Regex("""\d\d:\d\d""")))
         assertEquals(day.noonAltitude, path.altitudes.max(), 0.3)
         assertNotNull(path.azimuths.firstOrNull())
     }

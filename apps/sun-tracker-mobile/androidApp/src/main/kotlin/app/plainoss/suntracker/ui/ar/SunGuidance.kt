@@ -1,6 +1,7 @@
 package app.plainoss.suntracker.ui.ar
 
-import app.plainoss.suntracker.core.Format
+import androidx.annotation.StringRes
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.sky.CameraPose
 import kotlin.math.abs
 import kotlin.math.cos
@@ -8,7 +9,15 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /** Which way to turn the phone towards an off-screen target. */
-enum class Turn(val label: String) { Up("Turn up"), Right("Turn right"), Down("Turn down"), Left("Turn left") }
+enum class Turn(@StringRes val label: Int) {
+    Up(R.string.ar_turn_up),
+    Right(R.string.ar_turn_right),
+    Down(R.string.ar_turn_down),
+    Left(R.string.ar_turn_left),
+}
+
+/** A sentence as a string resource and its format arguments, so callers resolve it in the device language. */
+data class Phrase(@StringRes val id: Int, val args: List<Any> = emptyList())
 
 /** Where to draw an edge arrow: its tip position in pixels and the turn it asks for. */
 data class EdgeArrow(val x: Double, val y: Double, val angleDegrees: Double, val turn: Turn)
@@ -44,25 +53,29 @@ object SunGuidance {
      * Describes the sun relative to where the camera points, e.g. "Sun is 40° to your right
      * and 12° up". Bearing differences are wrapped to ±180° so the shorter turn is named.
      */
-    fun describe(pose: CameraPose?, sunAzimuth: Double, sunAltitude: Double): String {
-        val position = if (sunAltitude < 0) " The sun is below the horizon." else ""
-        if (pose == null) {
-            return "Sun at ${Format.degrees(sunAltitude, 0)} altitude, bearing " +
-                "${Format.degrees(sunAzimuth, 0)} ${Format.compass(sunAzimuth)}.$position"
-        }
+    fun describe(pose: CameraPose, sunAzimuth: Double, sunAltitude: Double): Phrase {
         val side = wrap180(sunAzimuth - PoseMath.heading(pose)).roundToInt()
         val rise = (sunAltitude - PoseMath.pitch(pose)).roundToInt()
         val horizontal = when {
-            abs(side) <= 2 -> "straight ahead"
-            abs(side) >= 178 -> "behind you"
-            side > 0 -> "$side° to your right"
-            else -> "${-side}° to your left"
+            abs(side) <= 2 -> 0
+            abs(side) >= 178 -> 1
+            side > 0 -> 2
+            else -> 3
         }
         val vertical = when {
-            abs(rise) <= 2 -> "level with your view"
-            rise > 0 -> "$rise° up"
-            else -> "${-rise}° down"
+            abs(rise) <= 2 -> 0
+            rise > 0 -> 1
+            else -> 2
         }
-        return "Sun is $horizontal and $vertical.$position"
+        val args = listOfNotNull(abs(side).takeIf { horizontal >= 2 }, abs(rise).takeIf { vertical >= 1 })
+        return Phrase(PHRASES[horizontal][vertical], args)
     }
+
+    /** Rows: ahead, behind, right, left. Columns: level, up, down. */
+    private val PHRASES = listOf(
+        listOf(R.string.ar_sun_ahead_level, R.string.ar_sun_ahead_up, R.string.ar_sun_ahead_down),
+        listOf(R.string.ar_sun_behind_level, R.string.ar_sun_behind_up, R.string.ar_sun_behind_down),
+        listOf(R.string.ar_sun_right_level, R.string.ar_sun_right_up, R.string.ar_sun_right_down),
+        listOf(R.string.ar_sun_left_level, R.string.ar_sun_left_up, R.string.ar_sun_left_down),
+    )
 }

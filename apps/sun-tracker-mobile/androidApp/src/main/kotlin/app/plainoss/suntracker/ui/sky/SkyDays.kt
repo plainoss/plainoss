@@ -1,5 +1,7 @@
 package app.plainoss.suntracker.ui.sky
 
+import android.content.res.Resources
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.core.PhaseSpan
 import app.plainoss.suntracker.core.PhaseTimeline
@@ -8,7 +10,7 @@ import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.core.SunDay
 import app.plainoss.suntracker.core.SunPhase
 import app.plainoss.suntracker.state.Place
-import app.plainoss.suntracker.ui.components.shortLabel
+import app.plainoss.suntracker.ui.i18n.shortLabel
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
@@ -18,9 +20,7 @@ private const val MINUTE = 60_000L
 private const val DAY = 86_400_000L
 
 /** A sunrise or sunset moment. */
-data class HorizonEvent(val epochMillis: Long, val isSunrise: Boolean) {
-    val name: String get() = if (isSunrise) "Sunrise" else "Sunset"
-}
+data class HorizonEvent(val epochMillis: Long, val isSunrise: Boolean)
 
 fun SunDay.horizonEvents(): List<HorizonEvent> =
     listOfNotNull(sunrise?.let { HorizonEvent(it, true) }, sunset?.let { HorizonEvent(it, false) }).sortedBy { it.epochMillis }
@@ -75,26 +75,33 @@ fun nextHorizonEvent(events: List<HorizonEvent>, fromMillis: Long): HorizonEvent
 /**
  * "Sunset in 1 h 12 min" for events within a day, "Sunrise on Fri, 15 Jan" for later ones.
  */
-fun countdownText(event: HorizonEvent, fromMillis: Long, zoneId: String): String {
+fun countdownText(resources: Resources, event: HorizonEvent, fromMillis: Long, zoneId: String): String {
     val delta = event.epochMillis - fromMillis
+    val sunrise = event.isSunrise
     return when {
-        delta < MINUTE -> "${event.name} in under a minute"
-        delta < DAY -> "${event.name} in ${Format.duration(delta)}"
-        else -> "${event.name} on ${SunCalendar.localDate(event.epochMillis, zoneId).shortLabel()}"
+        delta < MINUTE -> resources.getString(if (sunrise) R.string.sky_countdown_sunrise_soon else R.string.sky_countdown_sunset_soon)
+        delta < DAY -> resources.getString(
+            if (sunrise) R.string.sky_countdown_sunrise_in else R.string.sky_countdown_sunset_in,
+            Format.duration(delta),
+        )
+        else -> resources.getString(
+            if (sunrise) R.string.sky_countdown_sunrise_on else R.string.sky_countdown_sunset_on,
+            SunCalendar.localDate(event.epochMillis, zoneId).shortLabel(),
+        )
     }
 }
 
 /** Day length with a plain-language note on polar days. */
-fun dayLengthText(day: SunDay): String = when (day.polar) {
-    PolarCondition.MidnightSun -> "24 h, midnight sun"
-    PolarCondition.PolarNight -> "None, polar night"
+fun dayLengthText(resources: Resources, day: SunDay): String = when (day.polar) {
+    PolarCondition.MidnightSun -> resources.getString(R.string.sky_day_length_midnight_sun)
+    PolarCondition.PolarNight -> resources.getString(R.string.sky_day_length_polar_night)
     PolarCondition.None -> Format.duration(day.dayLengthMillis)
 }
 
 /** Message for days without a sunrise or sunset, or null on ordinary days. */
-fun polarMessage(day: SunDay): String? = when (day.polar) {
-    PolarCondition.MidnightSun -> "Sun doesn't set today"
-    PolarCondition.PolarNight -> "Sun doesn't rise today"
+fun polarMessage(resources: Resources, day: SunDay): String? = when (day.polar) {
+    PolarCondition.MidnightSun -> resources.getString(R.string.sky_polar_midnight_sun)
+    PolarCondition.PolarNight -> resources.getString(R.string.sky_polar_polar_night)
     PolarCondition.None -> null
 }
 

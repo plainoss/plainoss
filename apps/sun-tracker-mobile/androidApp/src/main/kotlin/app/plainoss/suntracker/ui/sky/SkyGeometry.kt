@@ -1,8 +1,11 @@
 package app.plainoss.suntracker.ui.sky
 
-import app.plainoss.suntracker.core.Format
+import android.content.res.Resources
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.SolarCalculator
 import app.plainoss.suntracker.core.SunDay
+import app.plainoss.suntracker.core.SunPhase
+import app.plainoss.suntracker.ui.theme.Names
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.roundToInt
@@ -164,19 +167,15 @@ fun nearestArcTime(segments: List<ArcSegment>, x: Float, y: Float, maxDistance: 
     return best
 }
 
-private val compassWords = mapOf(
-    "N" to "north", "NNE" to "north-northeast", "NE" to "northeast", "ENE" to "east-northeast",
-    "E" to "east", "ESE" to "east-southeast", "SE" to "southeast", "SSE" to "south-southeast",
-    "S" to "south", "SSW" to "south-southwest", "SW" to "southwest", "WSW" to "west-southwest",
-    "W" to "west", "WNW" to "west-northwest", "NW" to "northwest", "NNW" to "north-northwest",
-)
-
 /** Spoken compass direction, e.g. "south-southwest", for screen readers. */
-fun compassName(azimuth: Double): String = compassWords.getValue(Format.compass(azimuth))
+fun compassName(resources: Resources, azimuth: Double): String {
+    val normalized = (azimuth % 360.0 + 360.0) % 360.0
+    return resources.getStringArray(R.array.sky_compass_names)[(normalized / 22.5).roundToInt() % 16]
+}
 
 /** Screen-reader summary of the sky, e.g. "Sun at 14° altitude, south-southwest, golden hour". */
-fun skyDescription(altitude: Double, azimuth: Double, phaseName: String): String {
+fun skyDescription(resources: Resources, altitude: Double, azimuth: Double, phase: SunPhase): String {
     val degrees = abs(altitude).roundToInt()
-    val where = if (altitude >= 0.0) "Sun at $degrees° altitude" else "Sun $degrees° below the horizon"
-    return "$where, ${compassName(azimuth)}, ${phaseName.lowercase()}"
+    val text = if (altitude >= 0.0) R.string.sky_description_above else R.string.sky_description_below
+    return resources.getString(text, degrees, compassName(resources, azimuth), resources.getString(Names.phaseInSentenceRes(phase)))
 }

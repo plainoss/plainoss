@@ -8,33 +8,24 @@ import app.plainoss.suntracker.geo.GeoPoint
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailability
 
-/** Which map library draws the Map tab. */
-enum class MapBackend {
-    /** Google Maps SDK: Google's map and imagery; needs an API key and Google Play services. */
-    Google,
+/** Whether this phone can show the map. */
+object GoogleMaps {
+    @Volatile private var cached: Boolean? = null
 
-    /** MapLibre with OpenFreeMap: open data, works on every phone. */
-    MapLibre,
-    ;
-
-    companion object {
-        @Volatile private var cached: MapBackend? = null
-
-        /**
-         * Google Maps when this build has a Maps API key and the phone has Google Play services,
-         * otherwise MapLibre. Decided once per process; the two are never mixed in one view.
-         */
-        fun preferred(context: Context): MapBackend = cached ?: run {
-            val playServices = runCatching {
-                GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(context) == ConnectionResult.SUCCESS
-            }.getOrDefault(false)
-            (if (BuildConfig.MAPS_API_KEY.isNotBlank() && playServices) Google else MapLibre).also { cached = it }
-        }
+    /**
+     * True when this build has a Maps API key and the phone has Google Play services. Without
+     * them the Map tab shows the sun data without a base map. Decided once per process.
+     */
+    fun isAvailable(context: Context): Boolean = cached ?: run {
+        val playServices = runCatching {
+            GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(context) == ConnectionResult.SUCCESS
+        }.getOrDefault(false)
+        (BuildConfig.MAPS_API_KEY.isNotBlank() && playServices).also { cached = it }
     }
 }
 
 /**
- * The live map as the Compose overlays see it, independent of the map library. Reading
+ * The live map as the Compose overlays see it. Reading
  * [cameraVersion] (directly or through [toScreen]) inside a draw block makes it redraw on
  * every camera change without recomposing the screen.
  */

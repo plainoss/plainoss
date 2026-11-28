@@ -1,5 +1,6 @@
 package app.plainoss.suntracker.ui.components
 
+import android.text.format.DateFormat
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationState
 import androidx.compose.animation.core.animateDecay
@@ -28,7 +29,9 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
@@ -40,11 +43,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.core.SolarCalculator
 import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.core.SunPhase
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.plus
+import kotlinx.datetime.toJavaLocalDate
+import java.time.format.DateTimeFormatter
 import app.plainoss.suntracker.state.SunState
 import app.plainoss.suntracker.ui.theme.Names
 import app.plainoss.suntracker.ui.theme.PhaseColors
@@ -138,7 +144,14 @@ fun TimeRibbon(
 
     val draggableState = rememberDraggableState { move(it) }
     val time = state.timeText()
-    val description = "Time $time, ${Names.phase(state.phase)}. Drag to change the time."
+    val description = stringResource(R.string.ribbon_description, time, Names.phase(state.phase))
+    val backHour = stringResource(R.string.ribbon_back_hour)
+    val forwardHour = stringResource(R.string.ribbon_forward_hour)
+    val backTenMinutes = stringResource(R.string.ribbon_back_ten_minutes)
+    val forwardTenMinutes = stringResource(R.string.ribbon_forward_ten_minutes)
+    val locale = LocalConfiguration.current.locales[0]
+    // Midnight ticks show the weekday and day, e.g. "Sat 28", in the device language.
+    val midnightFormat = remember(locale) { DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEd"), locale) }
 
     Canvas(
         modifier
@@ -155,10 +168,10 @@ fun TimeRibbon(
                 contentDescription = description
                 stateDescription = time
                 customActions = listOf(
-                    CustomAccessibilityAction("Back one hour") { onScrub(state.epochMillis - HOUR); true },
-                    CustomAccessibilityAction("Forward one hour") { onScrub(state.epochMillis + HOUR); true },
-                    CustomAccessibilityAction("Back ten minutes") { onScrub(state.epochMillis - 10 * 60_000L); true },
-                    CustomAccessibilityAction("Forward ten minutes") { onScrub(state.epochMillis + 10 * 60_000L); true },
+                    CustomAccessibilityAction(backHour) { onScrub(state.epochMillis - HOUR); true },
+                    CustomAccessibilityAction(forwardHour) { onScrub(state.epochMillis + HOUR); true },
+                    CustomAccessibilityAction(backTenMinutes) { onScrub(state.epochMillis - 10 * 60_000L); true },
+                    CustomAccessibilityAction(forwardTenMinutes) { onScrub(state.epochMillis + 10 * 60_000L); true },
                 )
             },
     ) {
@@ -201,7 +214,7 @@ fun TimeRibbon(
             )
             if (major) {
                 val text = if (local.hour == 0) {
-                    "${local.date.dayOfWeek.name.take(3).lowercase().replaceFirstChar { it.uppercase() }} ${local.date.day}"
+                    local.date.toJavaLocalDate().format(midnightFormat)
                 } else {
                     local.hour.toString().padStart(2, '0')
                 }

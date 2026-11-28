@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performCustomAccessibilityActionWithLabel
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import app.plainoss.suntracker.AppUiState
 import app.plainoss.suntracker.LocatingStatus
 import app.plainoss.suntracker.SunViewModel
@@ -44,7 +45,7 @@ class SkyScreenTest {
         val ui = Fixtures.state()
         show(ui)
         rule.onNodeWithTag(SkyTags.TIME, useUnmergedTree = true).assertTextEquals("14:30")
-        rule.onNodeWithTag(SkyTags.PHASE, useUnmergedTree = true).assertTextEquals(Names.phase(ui.sun.phase))
+        rule.onNodeWithTag(SkyTags.PHASE, useUnmergedTree = true).assertTextEquals(Names.phase(InstrumentationRegistry.getInstrumentation().targetContext.resources, ui.sun.phase))
     }
 
     @Test

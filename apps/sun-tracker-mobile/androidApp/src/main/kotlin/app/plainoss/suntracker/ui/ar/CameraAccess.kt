@@ -28,11 +28,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.ui.components.AppIcons
 import app.plainoss.suntracker.ui.theme.PhaseColors
 
@@ -82,7 +84,7 @@ fun CameraExplanation(onContinue: () -> Unit, onUseDrawnSky: () -> Unit, modifie
         Icon(AppIcons.Camera, contentDescription = null, tint = PhaseColors.Sun, modifier = Modifier.size(56.dp))
         Spacer(Modifier.height(24.dp))
         Text(
-            "See the sun's path in your sky",
+            stringResource(R.string.ar_camera_title),
             style = MaterialTheme.typography.headlineSmall,
             color = Color.White,
             textAlign = TextAlign.Center,
@@ -90,16 +92,16 @@ fun CameraExplanation(onContinue: () -> Unit, onUseDrawnSky: () -> Unit, modifie
         )
         Spacer(Modifier.height(12.dp))
         Text(
-            "Point your phone at the sky to see where the sun will be. The camera image never leaves your phone.",
+            stringResource(R.string.ar_camera_body),
             style = MaterialTheme.typography.bodyLarge,
             color = Color.White.copy(alpha = 0.8f),
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(max = 360.dp),
         )
         Spacer(Modifier.height(32.dp))
-        Button(onClick = onContinue, modifier = Modifier.widthIn(min = 200.dp)) { Text("Continue") }
+        Button(onClick = onContinue, modifier = Modifier.widthIn(min = 200.dp)) { Text(stringResource(R.string.ar_camera_continue)) }
         Spacer(Modifier.height(8.dp))
-        TextButton(onClick = onUseDrawnSky) { Text("Use a drawn sky instead", color = Color.White) }
+        TextButton(onClick = onUseDrawnSky) { Text(stringResource(R.string.ar_camera_use_drawn_sky), color = Color.White) }
     }
 }
 
@@ -107,17 +109,17 @@ fun CameraExplanation(onContinue: () -> Unit, onUseDrawnSky: () -> Unit, modifie
 @Composable
 fun DrawnSkyNotice(access: CameraAccess, onAllowCamera: () -> Unit, onOpenSettings: () -> Unit, modifier: Modifier = Modifier) {
     val (message, action) = when (access) {
-        CameraAccess.Declined, CameraAccess.NeedsExplanation -> "Camera off · drawn sky" to ("Use camera" to onAllowCamera)
-        CameraAccess.Blocked -> "Camera access is off · drawn sky" to ("Open settings" to onOpenSettings)
-        CameraAccess.NoCamera -> "No camera found · drawn sky" to null
-        CameraAccess.Failed -> "Camera unavailable · drawn sky" to null
+        CameraAccess.Declined, CameraAccess.NeedsExplanation -> R.string.ar_camera_off to (R.string.ar_camera_use to onAllowCamera)
+        CameraAccess.Blocked -> R.string.ar_camera_blocked to (R.string.ar_camera_open_settings to onOpenSettings)
+        CameraAccess.NoCamera -> R.string.ar_camera_none to null
+        CameraAccess.Failed -> R.string.ar_camera_failed to null
         CameraAccess.Granted -> return
     }
     Surface(color = Color.Black.copy(alpha = 0.55f), contentColor = Color.White, shape = RoundedCornerShape(50), modifier = modifier) {
         Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(message, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(vertical = 14.dp))
+            Text(stringResource(message), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(vertical = 14.dp))
             if (action != null) {
-                TextButton(onClick = action.second) { Text(action.first, color = PhaseColors.Sun) }
+                TextButton(onClick = action.second) { Text(stringResource(action.first), color = PhaseColors.Sun) }
             } else {
                 Spacer(Modifier.size(12.dp))
             }

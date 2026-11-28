@@ -4,7 +4,7 @@ import app.plainoss.suntracker.core.SolarCalculator
 import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.core.SunDay
 
-/** A labelled moment on the sun path, such as an hour tick or sunrise. */
+/** A moment on the sun path, such as an hour tick or sunrise, labelled with its local clock time. */
 data class PathMark(val epochMillis: Long, val direction: Direction, val label: String)
 
 /**
@@ -42,8 +42,8 @@ class SunPath(
                 azimuths = DoubleArray(positions.size) { positions[it].azimuth },
                 altitudes = DoubleArray(positions.size) { positions[it].altitude },
                 hours = hours,
-                sunrise = day.sunrise?.let { mark(it, "Sunrise ${SunCalendar.formatTime(it, zoneId)}") },
-                sunset = day.sunset?.let { mark(it, "Sunset ${SunCalendar.formatTime(it, zoneId)}") },
+                sunrise = day.sunrise?.let { mark(it, SunCalendar.formatTime(it, zoneId)) },
+                sunset = day.sunset?.let { mark(it, SunCalendar.formatTime(it, zoneId)) },
             )
         }
     }

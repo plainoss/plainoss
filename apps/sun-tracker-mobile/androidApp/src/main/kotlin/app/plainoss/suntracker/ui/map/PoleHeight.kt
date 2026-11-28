@@ -15,8 +15,8 @@ sealed interface HeightInput {
     data object OutOfRange : HeightInput
 }
 
-/** A one-tap pole height. */
-data class HeightPreset(val label: String, val meters: Double)
+/** A one-tap pole height; [label] is the length with unit, e.g. "1.8 m", shown as "Person 1.8 m" when [person]. */
+data class HeightPreset(val label: String, val meters: Double, val person: Boolean = false)
 
 /**
  * Pole height conversions for the shadow panel. The slider is logarithmic so that both a
@@ -68,22 +68,16 @@ object PoleHeight {
     /** "0.1–500 m" or "0.33–1640.42 ft". */
     fun rangeText(unit: LengthUnit): String = "${format(MIN, unit)}–${format(MAX, unit)} ${unit.symbol}"
 
-    /** Unit name for screen readers. */
-    fun spokenUnit(unit: LengthUnit): String = when (unit) {
-        LengthUnit.Meters -> "metres"
-        LengthUnit.Feet -> "feet"
-    }
-
     fun presets(unit: LengthUnit): List<HeightPreset> = when (unit) {
         LengthUnit.Meters -> listOf(
             HeightPreset("1 m", 1.0),
-            HeightPreset("Person 1.8 m", 1.8),
+            HeightPreset("1.8 m", 1.8, person = true),
             HeightPreset("3 m", 3.0),
             HeightPreset("10 m", 10.0),
         )
         LengthUnit.Feet -> listOf(
             HeightPreset("3 ft", unit.toMeters(3.0)),
-            HeightPreset("Person 6 ft", unit.toMeters(6.0)),
+            HeightPreset("6 ft", unit.toMeters(6.0), person = true),
             HeightPreset("10 ft", unit.toMeters(10.0)),
             HeightPreset("30 ft", unit.toMeters(30.0)),
         )

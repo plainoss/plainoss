@@ -36,10 +36,12 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.plainoss.suntracker.AppUiState
+import app.plainoss.suntracker.R
 import app.plainoss.suntracker.SunUiActions
 import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.core.SolarCalculator
@@ -250,12 +252,14 @@ private fun BoxScope.ArView(
     )
 }
 
-/** "2.00 m pole · shadow 3.41 m", honest about a sun too low for a shadow. */
+/** "2.00 m pole 5.00 m ahead · shadow 3.41 m", honest about a sun too low for a shadow. */
+@Composable
 private fun poleReadout(ui: AppUiState): String {
     val sun = ui.sun
     val pole = Format.length(sun.poleHeightMeters, sun.unit)
-    val shadow = sun.shadow?.let { "shadow ${Format.length(it.length, sun.unit)}" } ?: "no shadow, sun too low"
-    return "$pole pole ${Format.length(GroundPlane.POLE_DISTANCE_M, sun.unit)} ahead · $shadow"
+    val distance = Format.length(GroundPlane.POLE_DISTANCE_M, sun.unit)
+    return sun.shadow?.let { stringResource(R.string.ar_pole_readout, pole, distance, Format.length(it.length, sun.unit)) }
+        ?: stringResource(R.string.ar_pole_readout_no_shadow, pole, distance)
 }
 
 /** Keeps the display awake while the AR view is shown. */

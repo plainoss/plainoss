@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ar_status_starting">Memulai kamera…</string>
+    <string name="ar_status_updating">Memperbarui pengukuran…</string>
+    <string name="ar_status_permission_needed">Izin kamera diperlukan untuk mengukur dengan AR.</string>
+    <string name="ar_status_checking_support">Memeriksa dukungan AR…</string>
+    <string name="ar_status_install_services">Instal Google Play Services for AR untuk mulai mengukur.</string>
+    <string name="ar_status_find_surface">Gerakkan ponsel perlahan untuk menemukan permukaan.</string>
+    <string name="ar_status_anchor_lost">Pelacakan titik yang diletakkan hilang. Kembali ke arahnya, atau urungkan titik itu.</string>
+    <string name="ar_status_aim_textured">Bidik permukaan bertekstur, lalu gerakkan ponsel perlahan.</string>
+    <string name="ar_status_point_selected">Titik %1$s dipilih · bidik dan ketuk Pindahkan</string>
+    <string name="ar_status_surface_found">Permukaan ditemukan · ketuk + untuk meletakkan titik</string>
+
+    <string name="ar_error_unsupported">Perangkat ini tidak mendukung ARCore. Anda tetap bisa menjelajahi contoh pengukuran.</string>
+    <string name="ar_error_check_failed">Tidak dapat memeriksa dukungan AR. Periksa koneksi Anda, lalu coba lagi.</string>
+    <string name="ar_error_install_declined">Google Play Services for AR diperlukan. Ketuk Coba lagi untuk menginstalnya.</string>
+    <string name="ar_error_install_update">Instal atau perbarui Google Play Services for AR, lalu coba lagi.</string>
+    <string name="ar_error_app_too_old">Aplikasi ini perlu diperbarui agar dapat bekerja dengan Google Play Services for AR.</string>
+    <string name="ar_error_camera_unavailable">Kamera tidak tersedia. Tutup aplikasi kamera lain, lalu ketuk Coba lagi.</string>
+    <string name="ar_error_camera_disabled">Akses kamera dinonaktifkan. Izinkan akses kamera di setelan Android, lalu coba lagi.</string>
+    <string name="ar_error_start_failed">Tidak dapat memulai AR. Ketuk Coba lagi untuk mencoba kembali.</string>
+    <string name="ar_error_display_failed">Tidak dapat menyiapkan tampilan kamera. Ketuk Coba lagi untuk mencoba kembali.</string>
+    <string name="ar_error_tracking_unrecoverable">Pelacakan tidak dapat dipulihkan. Ketuk Coba lagi untuk memulai pengukuran baru.</string>
+    <string name="ar_error_tracking_interrupted">Pelacakan AR terganggu. Ketuk Coba lagi untuk memulai pengukuran baru.</string>
+
+    <string name="ar_place_wait_tracking">Tunggu hingga pelacakan pulih sebelum meletakkan titik.</string>
+    <string name="ar_place_no_surface">Belum ada permukaan di sini. Gerakkan perlahan, lalu coba lagi.</string>
+    <string name="ar_place_surface_lost">Permukaan keluar dari pelacakan. Tahan perangkat dengan stabil, lalu coba lagi.</string>
+    <string name="ar_place_limit_reached">AR telah mencapai batas titik. Simpan pengukuran ini, lalu hapus.</string>
+    <string name="ar_place_surface_changed">Permukaan berubah. Tahan perangkat dengan stabil, lalu coba lagi.</string>
+    <string name="ar_place_max_points">Pengukuran ini memiliki %1$s titik. Simpan, lalu mulai pengukuran baru.</string>
+
+    <string name="ar_tracking_light">Perlu cahaya lebih terang. Pastikan akses kamera diaktifkan.</string>
+    <string name="ar_tracking_motion">Gerakkan ponsel lebih perlahan.</string>
+    <string name="ar_tracking_features">Bidik permukaan dengan lebih banyak tekstur atau detail.</string>
+    <string name="ar_tracking_camera_busy">Aplikasi lain sedang menggunakan kamera. Kembali ke sini untuk melanjutkan.</string>
+    <string name="ar_tracking_bad_state">Pelacakan hilang. Ketuk Coba lagi untuk memulai ulang AR.</string>
+
+    <string name="ar_camera_description">Kamera AR langsung</string>
+</resources>

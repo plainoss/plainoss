@@ -1,5 +1,9 @@
 package app.plainoss.arruler.ui
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import app.plainoss.arruler.R
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -40,25 +44,25 @@ internal fun HistorySheet(
     renaming?.let { record ->
         AlertDialog(
             onDismissRequest = { renaming = null },
-            title = { Text("Rename measurement") },
+            title = { Text(stringResource(R.string.history_rename_title)) },
             text = {
                 OutlinedTextField(value = name, onValueChange = { name = it.take(80) },
-                    label = { Text("Name") }, singleLine = true)
+                    label = { Text(stringResource(R.string.history_rename_label)) }, singleLine = true)
             },
             confirmButton = {
                 TextButton(enabled = name.isNotBlank(), onClick = {
                     onRename(record.id, name.trim())
                     renaming = null
-                }) { Text("Save name") }
+                }) { Text(stringResource(R.string.history_rename_save)) }
             },
-            dismissButton = { TextButton(onClick = { renaming = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { renaming = null }) { Text(stringResource(R.string.common_cancel)) } },
         )
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
         SheetTitle(
-            "Your measurements",
-            if (limit == null) "Saved on this device · ${records.size} · choose a limit in settings"
-            else "Saved on this device · ${records.size} of $limit",
+            stringResource(R.string.history_title),
+            if (limit == null) stringResource(R.string.history_subtitle_no_limit, records.size.toString())
+            else stringResource(R.string.history_subtitle, records.size.toString(), limit.toString()),
         )
         if (records.isEmpty()) {
             Column(
@@ -67,24 +71,33 @@ internal fun HistorySheet(
             ) {
                 RulerMark(Modifier.size(48.dp), Lime)
                 Text(
-                    "A clean slate",
+                    stringResource(R.string.history_empty_title),
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(top = 20.dp),
                 )
                 Text(
-                    "Save a measurement and you’ll find it here.",
+                    stringResource(R.string.history_empty_body),
                     color = Muted,
                     modifier = Modifier.padding(top = 8.dp, bottom = 32.dp),
                 )
             }
         } else {
-            val allText =
-                records.joinToString("\n") { "${it.mode.label}: ${it.formatted} (${it.label})" }
+            val resources = LocalResources.current
+            val recordText = { record: MeasurementRecord ->
+                resources.getString(
+                    R.string.share_record_text,
+                    resources.getString(record.mode.labelRes),
+                    record.formatted,
+                    record.label,
+                )
+            }
+            // Lines of a list, not fragments of a sentence.
+            val allText = { records.joinToString("\n", transform = recordText) }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                TextButton(onClick = { share(allText) }) { Text("Share all text") }
-                TextButton(onClick = { copy(allText) }) { Text("Copy all") }
+                TextButton(onClick = { share(allText()) }) { Text(stringResource(R.string.history_share_all)) }
+                TextButton(onClick = { copy(allText()) }) { Text(stringResource(R.string.history_copy_all)) }
                 TextButton(onClick = onClear) {
-                    Text("Clear history", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.history_clear), color = MaterialTheme.colorScheme.error)
                 }
             }
             LazyColumn(
@@ -96,7 +109,7 @@ internal fun HistorySheet(
                     Surface(shape = RoundedCornerShape(20.dp), color = Ink) {
                         Column(Modifier.fillMaxWidth().padding(16.dp)) {
                             Box(Modifier.fillMaxWidth().clickable(enabled = record.hasPhoto,
-                                onClickLabel = "Open measurement photo", onClick = { viewing = record.id })) {
+                                onClickLabel = stringResource(R.string.history_open_photo), onClick = { viewing = record.id })) {
                                 HistoryPhoto(store, record)
                             }
                             Row(
@@ -126,31 +139,32 @@ internal fun HistorySheet(
                                 style = MaterialTheme.typography.headlineMedium,
                             )
                             Row {
-                                TextButton(onClick = { renaming = record; name = record.label }) { Text("Rename") }
-                                if (record.hasPhoto) TextButton(onClick = { sharePhoto(record) }) { Text("Share photo") }
+                                TextButton(onClick = { renaming = record; name = record.label }) { Text(stringResource(R.string.history_rename)) }
+                                if (record.hasPhoto) TextButton(onClick = { sharePhoto(record) }) { Text(stringResource(R.string.share_photo)) }
                             }
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
-                                    "${record.mode.label} · ${record.points.size} points",
+                                    pluralStringResource(
+                                        R.plurals.history_record_summary,
+                                        record.points.size,
+                                        stringResource(record.mode.labelRes),
+                                        record.points.size.toString(),
+                                    ),
                                     color = Muted,
                                     fontSize = 12.sp,
                                     modifier = Modifier.weight(1f),
                                 )
-                                TextButton(onClick = { copy(record.formatted) }) { Text("Copy") }
-                                TextButton(
-                                    onClick = {
-                                        share(
-                                            "${record.mode.label}: ${record.formatted} (${record.label})"
-                                        )
-                                    }
-                                ) {
-                                    Text("Share text")
+                                TextButton(onClick = { copy(record.formatted) }) { Text(stringResource(R.string.common_copy)) }
+                                TextButton(onClick = { share(recordText(record)) }) {
+                                    Text(stringResource(R.string.share_text))
                                 }
+                                val deleteDescription =
+                                    stringResource(R.string.history_delete_description, record.formatted)
                                 IconButton(
                                     onClick = { onDelete(record.id) },
                                     modifier =
                                         Modifier.semantics {
-                                            contentDescription = "Delete ${record.formatted}"
+                                            contentDescription = deleteDescription
                                         },
                                 ) {
                                     Glyph("clear", Modifier.size(18.dp), Muted)

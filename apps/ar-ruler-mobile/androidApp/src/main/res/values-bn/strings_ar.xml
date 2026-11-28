@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ar_status_starting">ক্যামেরা চালু হচ্ছে…</string>
+    <string name="ar_status_updating">মাপ আপডেট হচ্ছে…</string>
+    <string name="ar_status_permission_needed">AR-এ মাপতে ক্যামেরার অনুমতি দরকার।</string>
+    <string name="ar_status_checking_support">AR সমর্থন যাচাই করা হচ্ছে…</string>
+    <string name="ar_status_install_services">মাপা শুরু করতে Google Play Services for AR ইনস্টল করুন।</string>
+    <string name="ar_status_find_surface">একটি তল খুঁজে পেতে ধীরে ধীরে ফোন সরান।</string>
+    <string name="ar_status_anchor_lost">বসানো একটি পয়েন্টের ট্র্যাকিং হারিয়ে গেছে। আবার সেটির দিকে যান, অথবা আনডু করুন।</string>
+    <string name="ar_status_aim_textured">টেক্সচারযুক্ত তলে তাক করুন এবং ফোন ধীরে ধীরে সরান।</string>
+    <string name="ar_status_point_selected">পয়েন্ট %1$s নির্বাচিত · তাক করে “সরান” ট্যাপ করুন</string>
+    <string name="ar_status_surface_found">তল পাওয়া গেছে · পয়েন্ট বসাতে + ট্যাপ করুন</string>
+    <string name="ar_error_unsupported">এই ডিভাইস ARCore সমর্থন করে না। তবুও আপনি নমুনা মাপগুলো দেখতে পারেন।</string>
+    <string name="ar_error_check_failed">AR সমর্থন যাচাই করা যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="ar_error_install_declined">Google Play Services for AR প্রয়োজন। ইনস্টল করতে “আবার চেষ্টা করুন” বোতামে ট্যাপ করুন।</string>
+    <string name="ar_error_install_update">Google Play Services for AR ইনস্টল বা আপডেট করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="ar_error_app_too_old">Google Play Services for AR-এর সঙ্গে কাজ করতে এই অ্যাপটি আপডেট করা দরকার।</string>
+    <string name="ar_error_camera_unavailable">ক্যামেরা পাওয়া যাচ্ছে না। অন্য ক্যামেরা অ্যাপ বন্ধ করে “আবার চেষ্টা করুন” বোতামে ট্যাপ করুন।</string>
+    <string name="ar_error_camera_disabled">ক্যামেরার অনুমতি বন্ধ আছে। Android সেটিংসে ক্যামেরার অনুমতি দিন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="ar_error_start_failed">AR চালু করা যায়নি। “আবার চেষ্টা করুন” বোতামে ট্যাপ করুন।</string>
+    <string name="ar_error_display_failed">ক্যামেরার ডিসপ্লে চালু করা যায়নি। “আবার চেষ্টা করুন” বোতামে ট্যাপ করুন।</string>
+    <string name="ar_error_tracking_unrecoverable">ট্র্যাকিং আর ফিরে আসেনি। নতুন মাপ শুরু করতে “আবার চেষ্টা করুন” বোতামে ট্যাপ করুন।</string>
+    <string name="ar_error_tracking_interrupted">AR ট্র্যাকিং বাধা পেয়েছে। নতুন মাপ শুরু করতে “আবার চেষ্টা করুন” বোতামে ট্যাপ করুন।</string>
+    <string name="ar_place_wait_tracking">পয়েন্ট বসানোর আগে ট্র্যাকিং ফিরে আসা পর্যন্ত অপেক্ষা করুন।</string>
+    <string name="ar_place_no_surface">এখানে এখনো কোনো তল পাওয়া যায়নি। ফোন ধীরে ধীরে সরিয়ে আবার চেষ্টা করুন।</string>
+    <string name="ar_place_surface_lost">তলটি ট্র্যাকিংয়ের বাইরে চলে গেছে। ফোন স্থির রেখে আবার চেষ্টা করুন।</string>
+    <string name="ar_place_limit_reached">AR তার পয়েন্টের সীমায় পৌঁছেছে। এই মাপটি সেভ করে তারপর মুছুন।</string>
+    <string name="ar_place_surface_changed">তলটি বদলে গেছে। ফোন স্থির রেখে আবার চেষ্টা করুন।</string>
+    <string name="ar_place_max_points">এই মাপে %1$sটি পয়েন্ট আছে। এটি সেভ করে নতুন মাপ শুরু করুন।</string>
+    <string name="ar_tracking_light">আরও আলো দরকার। ক্যামেরার অনুমতি চালু আছে কি না দেখুন।</string>
+    <string name="ar_tracking_motion">ফোন আরও ধীরে সরান।</string>
+    <string name="ar_tracking_features">আরও টেক্সচার বা খুঁটিনাটি আছে এমন তলে তাক করুন।</string>
+    <string name="ar_tracking_camera_busy">অন্য একটি অ্যাপ ক্যামেরা ব্যবহার করছে। চালিয়ে যেতে এখানে ফিরে আসুন।</string>
+    <string name="ar_tracking_bad_state">ট্র্যাকিং হারিয়ে গেছে। AR আবার চালু করতে “আবার চেষ্টা করুন” বোতামে ট্যাপ করুন।</string>
+    <string name="ar_camera_description">লাইভ AR ক্যামেরা</string>
+</resources>

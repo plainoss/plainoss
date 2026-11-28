@@ -1,5 +1,7 @@
 package app.plainoss.arruler.ar
 
+import app.plainoss.arruler.R
+import app.plainoss.arruler.UiText
 import app.plainoss.arruler.core.ClipPoint
 import app.plainoss.arruler.core.MeasurementMode
 import app.plainoss.arruler.core.Point3D
@@ -14,7 +16,7 @@ data class ArFrame(
     val target: Point3D? = null,
     val targetScreen: ScreenPoint? = null,
     val tracking: Boolean = false,
-    val status: String = "Starting camera…",
+    val status: UiText = UiText(R.string.ar_status_starting),
     val width: Int = 0,
     val height: Int = 0,
     val anchorsTracking: Boolean = true,

@@ -31,6 +31,9 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
@@ -46,6 +49,9 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.net.toUri
 import app.plainoss.arruler.BuildConfig
 import app.plainoss.arruler.MeasurementStore
+import app.plainoss.arruler.R
+import app.plainoss.arruler.UiText
+import app.plainoss.arruler.resolve
 import app.plainoss.arruler.measurementImageShareIntent
 import app.plainoss.arruler.ar.ArController
 import app.plainoss.arruler.ar.ArFrame
@@ -70,7 +76,7 @@ fun RulerApp(
     frame: ArFrame,
     store: MeasurementStore,
     cameraGranted: Boolean,
-    cameraError: String?,
+    cameraError: UiText?,
     practiceEnabled: Boolean,
     onPermissionResult: (Boolean) -> Unit,
     onPracticeChange: (Boolean) -> Unit,
@@ -79,6 +85,7 @@ fun RulerApp(
     val practice = BuildConfig.DEBUG && practiceEnabled
     MaterialTheme(colorScheme = RulerColors) {
         val context = LocalContext.current
+        val resources = LocalResources.current
         val haptics = LocalHapticFeedback.current
         val scope = rememberCoroutineScope()
         val snackbar = remember { SnackbarHostState() }
@@ -194,13 +201,13 @@ fun RulerApp(
             when {
                 practice || snapshot.points.isEmpty() -> null
                 !canMeasure ->
-                    if (snapshot.isReady) "Tracking paused · showing last measurement"
-                    else "Tracking paused · aim back at the point"
-                overlayProjection.isOutsideView -> "Line outside view · aim back at your points"
-                cameraProjection.isOutsideView -> "Line behind controls · aim back at your points"
+                    if (snapshot.isReady) stringResource(R.string.measure_notice_paused_ready)
+                    else stringResource(R.string.measure_notice_paused_aim)
+                overlayProjection.isOutsideView -> stringResource(R.string.measure_notice_outside_view)
+                cameraProjection.isOutsideView -> stringResource(R.string.measure_notice_behind_controls)
                 overlayProjection.isEdgeOn ->
-                    if (preview.value == 0.0) "These points overlap · move one point"
-                    else "Move sideways to see the measurement line"
+                    if (preview.value == 0.0) stringResource(R.string.measure_notice_overlap)
+                    else stringResource(R.string.measure_notice_edge_on)
                 else -> null
             }
         val notify: (String) -> Unit = { message ->
@@ -208,8 +215,8 @@ fun RulerApp(
         }
         val copy: (String) -> Unit = { text ->
             (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
-                .setPrimaryClip(ClipData.newPlainText("AR Ruler measurement", text))
-            notify("Copied to clipboard")
+                .setPrimaryClip(ClipData.newPlainText(resources.getString(R.string.share_clip_label), text))
+            notify(resources.getString(R.string.share_copied))
         }
         val share: (String) -> Unit = { text ->
             context.startActivity(
@@ -218,7 +225,7 @@ fun RulerApp(
                         type = "text/plain"
                         putExtra(Intent.EXTRA_TEXT, text)
                     },
-                    "Share measurements",
+                    resources.getString(R.string.share_text_chooser),
                 )
             )
         }
@@ -230,7 +237,7 @@ fun RulerApp(
                         val intent = withContext(Dispatchers.IO) {
                             measurementImageShareIntent(context, store, record)
                         }
-                        context.startActivity(Intent.createChooser(intent, "Share measurement photo"))
+                        context.startActivity(Intent.createChooser(intent, resources.getString(R.string.share_photo_chooser)))
                     } catch (error: Exception) {
                         if (error is CancellationException) throw error
                         photoShareError = true
@@ -298,7 +305,7 @@ fun RulerApp(
                     pendingLimit = null
                 } catch (error: Exception) {
                     if (error is CancellationException) throw error
-                    notify("Could not update history. Please try again.")
+                    notify(resources.getString(R.string.history_update_failed))
                 } finally {
                     saving = false
                 }
@@ -307,7 +314,7 @@ fun RulerApp(
         val save: () -> Unit = {
             if (choosingInitialLimit) {
                 sheet = "settings"
-                notify("Choose your history limit before saving")
+                notify(resources.getString(R.string.history_choose_limit_first))
             } else if (!saving && snapshot.canSave && canMeasure && selectedPoint == null) {
                 saving = true
                 scope.launch {
@@ -333,11 +340,14 @@ fun RulerApp(
                             id = id, timestamp = System.currentTimeMillis(), mode = capturedSnapshot.mode,
                             value = capturedSnapshot.value, unit = unit, angleUnit = angleUnit,
                             points = capturedSnapshot.points.toList(),
-                            label = if (practice) "Practice" else "AR measurement",
+                            // Localized when created; saved names are never translated afterwards.
+                            label = resources.getString(
+                                if (practice) R.string.dev_practice_name else R.string.measure_default_name
+                            ),
                             hasPhoto = capture != null,
                         )
                         val retained = withContext(Dispatchers.IO) {
-                            val photo = capture?.let { measurementPhoto(it, record, photoDensity) }
+                            val photo = capture?.let { measurementPhoto(it, record, photoDensity, resources) }
                             try {
                                 // Rendering may outlive composition cancellation. Do not start a
                                 // new transaction after cancellation; an already-started one finishes
@@ -350,10 +360,10 @@ fun RulerApp(
                         }
                         history = retained
                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        notify("Saved ${record.formatted}")
+                        notify(resources.getString(R.string.measure_saved, record.formatted))
                     } catch (error: Exception) {
                         if (error is CancellationException && error !is kotlinx.coroutines.TimeoutCancellationException) throw error
-                        notify("Could not save measurement and photo. Hold steady and try again.")
+                        notify(resources.getString(R.string.measure_save_failed))
                     } finally {
                         saving = false
                     }
@@ -378,8 +388,10 @@ fun RulerApp(
                     .coerceIn(48.dp, 240.dp)
             val guidance =
                 if (practice) {
-                    if (snapshot.points.isEmpty()) "Tap the grid to place a point" else null
-                } else if (!snapshot.canSave || mode == MeasurementMode.DISTANCE) instruction(snapshot, frame) else null
+                    if (snapshot.points.isEmpty()) stringResource(R.string.dev_practice_place) else null
+                } else if (!snapshot.canSave || mode == MeasurementMode.DISTANCE) {
+                    instruction(snapshot, frame).resolve()
+                } else null
             // Keep the same SurfaceView attached while practice mode pauses its camera.
             if (cameraGranted)
                 AndroidView(
@@ -414,7 +426,9 @@ fun RulerApp(
                     cameraProjection,
                     viewingArea,
                     preview.segments.associate { segment ->
-                        segment.startIndex to "${segment.startIndex + 1}–${segment.endIndex + 1}: ${formatDistance(segment.length, unit)}"
+                        segment.startIndex to stringResource(R.string.measure_segment_label,
+                            "${segment.startIndex + 1}", "${segment.endIndex + 1}",
+                            formatDistance(segment.length, unit))
                     },
                     areaClosed = snapshot.areaClosed,
                     canCloseArea = snapshot.canCloseArea && selectedPoint == null,
@@ -448,15 +462,15 @@ fun RulerApp(
                     RulerMark(Modifier.size(30.dp), Lime)
                     Column(Modifier.weight(1f)) {
                         Text(
-                            "AR Ruler",
+                            stringResource(R.string.app_name),
                             fontSize = 22.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = Color.White,
                         )
-                        Text("PLAINOSS", fontSize = 10.sp, letterSpacing = 2.sp, color = Muted)
+                        Text(stringResource(R.string.brand_name), fontSize = 10.sp, letterSpacing = 2.sp, color = Muted)
                     }
-                    SmallAction("Saved measurements", "history") { sheet = "history" }
-                    SmallAction("Settings and help", "more") { sheet = "settings" }
+                    SmallAction(stringResource(R.string.main_history_description), "history") { sheet = "history" }
+                    SmallAction(stringResource(R.string.main_settings_description), "more") { sheet = "settings" }
                 }
                 Row(
                     Modifier.fillMaxWidth()
@@ -481,12 +495,13 @@ fun RulerApp(
                             Spacer(Modifier.width(8.dp))
                             Text(
                                 when {
-                                    practice -> "Practice canvas"
-                                    !cameraGranted -> "Camera access needed"
-                                    cameraError != null -> "Camera unavailable"
-                                    snapshot.points.isNotEmpty() && !canMeasure -> "Tracking paused"
-                                    canMeasure && target != null -> "Surface found"
-                                    else -> "Finding a surface"
+                                    practice -> stringResource(R.string.dev_practice_canvas)
+                                    !cameraGranted -> stringResource(R.string.main_status_camera_needed)
+                                    cameraError != null -> stringResource(R.string.main_status_camera_unavailable)
+                                    snapshot.points.isNotEmpty() && !canMeasure ->
+                                        stringResource(R.string.main_status_tracking_paused)
+                                    canMeasure && target != null -> stringResource(R.string.main_status_surface_found)
+                                    else -> stringResource(R.string.main_status_finding_surface)
                                 },
                                 fontSize = 12.sp,
                                 color = Muted,
@@ -516,15 +531,15 @@ fun RulerApp(
                                 Glyph("camera", Modifier.size(36.dp), Lime)
                                 Spacer(Modifier.height(16.dp))
                                 Text(
-                                    if (cameraGranted) "Camera AR is unavailable"
-                                    else "Measure with your camera",
+                                    if (cameraGranted) stringResource(R.string.camera_unavailable_title)
+                                    else stringResource(R.string.camera_permission_title),
                                     style = MaterialTheme.typography.titleLarge,
                                     textAlign = TextAlign.Center,
                                 )
                                 Spacer(Modifier.height(10.dp))
                                 Text(
-                                    cameraError
-                                        ?: "Allow camera access to place points on real surfaces. Your camera stays on this device.",
+                                    cameraError?.resolve()
+                                        ?: stringResource(R.string.camera_permission_body),
                                     color = Muted,
                                     textAlign = TextAlign.Center,
                                 )
@@ -534,7 +549,7 @@ fun RulerApp(
                                         if (cameraGranted) onRetryCamera() else requestCamera()
                                     }
                                 ) {
-                                    Text(if (cameraGranted) "Retry" else "Allow camera")
+                                    Text(stringResource(if (cameraGranted) R.string.camera_retry else R.string.camera_allow))
                                 }
                                 if (!cameraGranted && permissionAttempted)
                                     TextButton(
@@ -547,11 +562,11 @@ fun RulerApp(
                                             )
                                         }
                                     ) {
-                                        Text("Open app settings")
+                                        Text(stringResource(R.string.camera_open_settings))
                                     }
                                 if (BuildConfig.DEBUG) {
                                     TextButton(onClick = { onPracticeChange(true) }) {
-                                        Text("Developer practice canvas")
+                                        Text(stringResource(R.string.dev_practice_canvas_title))
                                     }
                                 }
                             }
@@ -708,18 +723,18 @@ fun RulerApp(
                             Modifier.padding(horizontal = 24.dp)
                                 .verticalScroll(rememberScrollState())
                         ) {
-                            SheetTitle("Make it yours", "Simple tools. Nothing extra.")
+                            SheetTitle(stringResource(R.string.settings_title), stringResource(R.string.settings_subtitle))
                             Text(
-                                "Camera measurements use Google Play Services for AR (ARCore), provided by Google. Google's Privacy Policy governs that service.",
+                                stringResource(R.string.settings_arcore_notice),
                                 color = Muted,
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             TextButton(onClick = {
                                 context.startActivity(Intent(Intent.ACTION_VIEW, "https://policies.google.com/privacy".toUri()))
-                            }) { Text("Google Privacy Policy") }
+                            }) { Text(stringResource(R.string.settings_google_privacy)) }
                             TextButton(onClick = {
                                 context.startActivity(Intent(Intent.ACTION_VIEW, "https://github.com/plainoss/plainoss/blob/main/docs/ar-ruler-privacy.md".toUri()))
-                            }) { Text("AR Ruler privacy policy") }
+                            }) { Text(stringResource(R.string.settings_app_privacy)) }
                             if (BuildConfig.DEBUG) HorizontalDivider(Modifier.padding(vertical = 16.dp))
                             if (BuildConfig.DEBUG) Row(
                                 Modifier.fillMaxWidth(),
@@ -727,20 +742,21 @@ fun RulerApp(
                             ) {
                                 Column(Modifier.weight(1f)) {
                                     Text(
-                                        "Developer practice canvas",
+                                        stringResource(R.string.dev_practice_canvas_title),
                                         style = MaterialTheme.typography.titleMedium,
                                     )
                                     Text(
-                                        "Debug builds only",
+                                        stringResource(R.string.dev_debug_only),
                                         color = Muted,
                                         fontSize = 13.sp,
                                     )
                                 }
+                                val practiceDescription = stringResource(R.string.dev_practice_canvas)
                                 Switch(
                                     practice,
                                     modifier =
                                         Modifier.semantics {
-                                            contentDescription = "Practice canvas"
+                                            contentDescription = practiceDescription
                                         },
                                     onCheckedChange = {
                                         onPracticeChange(it)
@@ -753,13 +769,14 @@ fun RulerApp(
                                     Modifier.fillMaxWidth(),
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
-                                    Text("Snap to 0.5 m grid", Modifier.weight(1f))
+                                    Text(stringResource(R.string.dev_snap_grid), Modifier.weight(1f))
+                                    val snapDescription = stringResource(R.string.dev_snap_grid_description)
                                     Switch(
                                         snap,
                                         onCheckedChange = { snap = it },
                                         modifier =
                                             Modifier.semantics {
-                                                contentDescription = "Snap to 0.5 meter grid"
+                                                contentDescription = snapDescription
                                             },
                                     )
                                 }
@@ -769,7 +786,7 @@ fun RulerApp(
                                 else updateHistory(history, selected)
                             }
                             HorizontalDivider(Modifier.padding(vertical = 16.dp))
-                            Text("Angle units", style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.settings_angle_units), style = MaterialTheme.typography.titleMedium)
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 AngleUnit.entries.forEach { candidate ->
                                     FilterChip(
@@ -780,8 +797,10 @@ fun RulerApp(
                                         },
                                         label = {
                                             Text(
-                                                if (candidate == AngleUnit.DEGREES) "Degrees °"
-                                                else "Radians"
+                                                stringResource(
+                                                    if (candidate == AngleUnit.DEGREES) R.string.unit_degrees
+                                                    else R.string.unit_radians
+                                                )
                                             )
                                         },
                                     )
@@ -789,9 +808,9 @@ fun RulerApp(
                             }
                             if (BuildConfig.DEBUG) {
                                 Spacer(Modifier.height(16.dp))
-                                Text("Developer samples", style = MaterialTheme.typography.titleMedium)
+                                Text(stringResource(R.string.dev_samples_title), style = MaterialTheme.typography.titleMedium)
                                 Text(
-                                    "Samples open in the practice canvas.",
+                                    stringResource(R.string.dev_samples_body),
                                     color = Muted,
                                     fontSize = 13.sp,
                                 )
@@ -811,9 +830,9 @@ fun RulerApp(
                                 }
                             }
                             HorizontalDivider(Modifier.padding(vertical = 16.dp))
-                            Text("A little guidance", style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.settings_guidance_title), style = MaterialTheme.typography.titleMedium)
                             Text(
-                                "Move your phone slowly over a well-lit, textured floor, table or wall. When the target turns green, aim at your starting point and press +. Move to the next point and repeat.\n\nDistance uses pairs of points: after completing one distance, press + twice to add another without clearing the first. Save keeps all completed distances together in one photo. Finish the current pair or Undo its starting point before saving. Path adds connected segments, each labelled with its length; the result panel shows the total. For Area, place at least three corners in order on one flat surface, then tap the first point or Close area. The filled shape remains translucent so you can see the surface. Press + after closing to start a new area. Angle uses three points, with the second as the vertex.\n\nTap a placed point or its number in Move point to select it. Aim at its new position and tap Move. Tap Cancel or the selected point again to cancel. Undo reopens a closed area before removing corners. Otherwise it removes the last point. Clear starts again. Save keeps a measurement in history. Units change the display without changing your points.\n\nAR provides an estimate. Reflective or plain surfaces and lost tracking can reduce accuracy.\n\nAll measurements stay on your device. No account, ads or analytics. History keeps the latest 20 saves by default; choose a larger limit in settings. Saving a camera measurement also saves a photo with its measurement overlay on this device. Share photo in history or the enlarged viewer sends the saved image with its overlay through Android’s sharing tools. Share text sends the result instead. Delete a record or clear history to remove its photo.",
+                                stringResource(R.string.settings_guidance_body),
                                 color = Muted,
                                 style = MaterialTheme.typography.bodyMedium,
                                 modifier = Modifier.padding(top = 10.dp, bottom = 32.dp),
@@ -823,18 +842,21 @@ fun RulerApp(
             }
         pendingLimit?.let { limit ->
             AlertDialog(onDismissRequest = { pendingLimit = null },
-                title = { Text("Keep the latest $limit measurements?") },
-                text = { Text("This deletes ${history.size - limit} older measurements and their photos.") },
-                confirmButton = { TextButton(enabled = !saving, onClick = { updateHistory(history, limit) }) { Text("Delete older records") } },
-                dismissButton = { TextButton(onClick = { pendingLimit = null }) { Text("Cancel") } },
+                title = { Text(pluralStringResource(R.plurals.settings_limit_confirm_title, limit, limit.toString())) },
+                text = {
+                    val deleted = history.size - limit
+                    Text(pluralStringResource(R.plurals.settings_limit_confirm_body, deleted, deleted.toString()))
+                },
+                confirmButton = { TextButton(enabled = !saving, onClick = { updateHistory(history, limit) }) { Text(stringResource(R.string.settings_limit_confirm_action)) } },
+                dismissButton = { TextButton(onClick = { pendingLimit = null }) { Text(stringResource(R.string.common_cancel)) } },
             )
         }
         if (showClearHistory)
             AlertDialog(
                 onDismissRequest = { showClearHistory = false },
-                title = { Text("Clear saved measurements?") },
+                title = { Text(stringResource(R.string.history_clear_title)) },
                 text = {
-                    Text("This removes all ${history.size} saved measurements and their photos from this device.")
+                    Text(pluralStringResource(R.plurals.history_clear_body, history.size, history.size.toString()))
                 },
                 confirmButton = {
                     TextButton(
@@ -843,18 +865,18 @@ fun RulerApp(
                             showClearHistory = false
                         }
                     ) {
-                        Text("Clear history")
+                        Text(stringResource(R.string.history_clear))
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { showClearHistory = false }) { Text("Cancel") }
+                    TextButton(onClick = { showClearHistory = false }) { Text(stringResource(R.string.common_cancel)) }
                 },
             )
         if (photoShareError) {
             AlertDialog(onDismissRequest = { photoShareError = false },
-                title = { Text("Could not share photo") },
-                text = { Text("The photo is unavailable or could not be prepared. You can still share the measurement as text.") },
-                confirmButton = { TextButton(onClick = { photoShareError = false }) { Text("OK") } },
+                title = { Text(stringResource(R.string.share_photo_error_title)) },
+                text = { Text(stringResource(R.string.share_photo_error_body)) },
+                confirmButton = { TextButton(onClick = { photoShareError = false }) { Text(stringResource(R.string.common_ok)) } },
             )
         }
         if (saving) {
@@ -865,7 +887,7 @@ fun RulerApp(
                     Row(Modifier.padding(24.dp), verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(Modifier.size(24.dp))
                         Spacer(Modifier.width(16.dp))
-                        Text("Saving…")
+                        Text(stringResource(R.string.measure_saving))
                     }
                 }
             }
@@ -873,24 +895,24 @@ fun RulerApp(
     }
 }
 
-private fun instruction(snapshot: MeasurementSnapshot, frame: ArFrame): String =
+private fun instruction(snapshot: MeasurementSnapshot, frame: ArFrame): UiText =
     when {
         !frame.tracking || !frame.anchorsTracking -> frame.status
         frame.selectedPointIndex != null ->
-            "Move point ${frame.selectedPointIndex + 1}: aim, then tap Move"
+            UiText(R.string.measure_guide_move_point, listOf("${frame.selectedPointIndex + 1}"))
         snapshot.mode == MeasurementMode.AREA && snapshot.areaClosed ->
-            "Area closed · Save it or press + to start another"
-        snapshot.canCloseArea -> "Tap the first point or Close area to finish"
-        frame.target == null -> "Move slowly over a textured surface"
+            UiText(R.string.measure_guide_area_closed)
+        snapshot.canCloseArea -> UiText(R.string.measure_hint_close_area)
+        frame.target == null -> UiText(R.string.measure_guide_find_surface)
         snapshot.mode == MeasurementMode.DISTANCE && snapshot.isComplete ->
-            "Save all distances, or press + to start another"
+            UiText(R.string.measure_guide_distances_done)
         snapshot.mode == MeasurementMode.DISTANCE && snapshot.points.size % 2 == 1 ->
-            "Place the end of distance ${snapshot.points.size / 2 + 1}"
-        snapshot.isComplete -> "Measurement ready. Save it or start a new one."
-        snapshot.points.isEmpty() -> "Aim at your starting point, then press +"
+            UiText(R.string.measure_guide_distance_end, listOf("${snapshot.points.size / 2 + 1}"))
+        snapshot.isComplete -> UiText(R.string.measure_guide_ready)
+        snapshot.points.isEmpty() -> UiText(R.string.measure_guide_start)
         snapshot.mode == MeasurementMode.ANGLE && snapshot.points.size == 1 ->
-            "Place the vertex of your angle"
-        snapshot.mode == MeasurementMode.ANGLE -> "Place the end of the second arm"
-        snapshot.mode == MeasurementMode.AREA -> "Place the next corner on the same flat surface"
-        else -> "Aim at the next point, then press +"
+            UiText(R.string.measure_guide_angle_vertex)
+        snapshot.mode == MeasurementMode.ANGLE -> UiText(R.string.measure_guide_angle_arm)
+        snapshot.mode == MeasurementMode.AREA -> UiText(R.string.measure_guide_area_corner)
+        else -> UiText(R.string.measure_guide_next)
     }

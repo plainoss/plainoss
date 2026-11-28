@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,6 +25,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import app.plainoss.arruler.R
 import app.plainoss.arruler.core.*
 
 @Composable
@@ -53,6 +57,9 @@ internal fun MetricCard(
     val drawingArea = snapshot.mode == MeasurementMode.AREA && !snapshot.areaClosed
     val drawingDistance = snapshot.mode == MeasurementMode.DISTANCE && snapshot.points.size % 2 == 1
     val showPreview = hasPreview && (!snapshot.isReady || editing || drawingArea || drawingDistance)
+    val modeLabel = stringResource(snapshot.mode.labelRes)
+    val expandedState = stringResource(R.string.measure_details_expanded)
+    val collapsedState = stringResource(R.string.measure_details_collapsed)
     Surface(
         modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
@@ -63,34 +70,43 @@ internal fun MetricCard(
                 Column(
                     Modifier.weight(1f)
                         .clip(RoundedCornerShape(12.dp))
-                        .semantics { stateDescription = if (expanded) "Expanded" else "Collapsed" }
+                        .semantics { stateDescription = if (expanded) expandedState else collapsedState }
                         .clickable(
                             role = Role.Button,
                             onClickLabel =
-                                if (expanded) "Collapse measurement details"
-                                else "Expand measurement details",
+                                if (expanded) stringResource(R.string.measure_details_collapse)
+                                else stringResource(R.string.measure_details_expand),
                             onClick = toggleExpanded,
                         )
                         .heightIn(min = 52.dp)
                         .padding(horizontal = 2.dp),
                     verticalArrangement = Arrangement.Center,
                 ) {
+                    val heading = when {
+                        showPreview -> stringResource(R.string.measure_header_preview, modeLabel)
+                        snapshot.mode == MeasurementMode.AREA && snapshot.areaClosed ->
+                            stringResource(R.string.measure_header_area_closed)
+                        drawingArea -> stringResource(R.string.measure_header_area_drawing)
+                        snapshot.mode == MeasurementMode.PATH ->
+                            stringResource(R.string.measure_header_path_total)
+                        else -> modeLabel
+                    }
                     Text(
-                        when {
-                            showPreview -> "${snapshot.mode.label} · preview"
-                            snapshot.mode == MeasurementMode.AREA && snapshot.areaClosed ->
-                                "Area · closed"
-                            drawingArea -> "Area · drawing"
-                            snapshot.mode == MeasurementMode.PATH -> "Path · total"
-                            else -> snapshot.mode.label
-                        } + if (expanded) " · Hide details ▴" else " · Details ▾",
+                        stringResource(
+                            if (expanded) R.string.measure_header_expanded
+                            else R.string.measure_header_collapsed,
+                            heading,
+                        ),
                         fontSize = 12.sp,
                         color = Muted,
                     )
                     Text(
                         when {
                             snapshot.mode == MeasurementMode.DISTANCE && showPreview -> formatDistance(preview.value, unit)
-                            snapshot.mode == MeasurementMode.DISTANCE && snapshot.segments.size > 1 -> "${snapshot.segments.size} distances"
+                            snapshot.mode == MeasurementMode.DISTANCE && snapshot.segments.size > 1 ->
+                                snapshot.segments.size.let { count ->
+                                    pluralStringResource(R.plurals.measure_distance_count, count, count.toString())
+                                }
                             else -> (if (showPreview) preview else snapshot).formatted(unit, angleUnit)
                         },
                         fontSize = 26.sp,
@@ -109,16 +125,16 @@ internal fun MetricCard(
                             !editing,
                     contentPadding = PaddingValues(horizontal = 16.dp),
                 ) {
-                    Text(if (drawingArea) "Close area" else "Save")
+                    Text(stringResource(if (drawingArea) R.string.measure_close_area else R.string.measure_save))
                 }
             }
             val hint = notice ?: when {
                 editing ->
-                    if (practice) "Tap the grid to move point ${selectedPoint!! + 1}"
-                    else "Aim at the new position, then tap Move"
+                    if (practice) stringResource(R.string.dev_practice_move, "${selectedPoint!! + 1}")
+                    else stringResource(R.string.measure_hint_move)
                 drawingArea ->
-                    if (snapshot.canCloseArea) "Tap the first point or Close area to finish"
-                    else "Place at least 3 corners to close an area"
+                    if (snapshot.canCloseArea) stringResource(R.string.measure_hint_close_area)
+                    else stringResource(R.string.measure_hint_area_min)
                 else -> guidance
             }
             if (hint != null || editing) {
@@ -130,7 +146,7 @@ internal fun MetricCard(
                             color = Muted,
                             modifier = Modifier.weight(1f),
                         )
-                    if (editing) TextButton(onClick = cancelMove) { Text("Cancel") }
+                    if (editing) TextButton(onClick = cancelMove) { Text(stringResource(R.string.common_cancel)) }
                 }
             }
             if (expanded) Column(
@@ -140,15 +156,20 @@ internal fun MetricCard(
                 ModeSelector(snapshot.mode, onModeChange)
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "${snapshot.points.size} points",
+                        pluralStringResource(
+                            R.plurals.measure_point_count,
+                            snapshot.points.size,
+                            snapshot.points.size.toString(),
+                        ),
                         fontSize = 12.sp,
                         color = Muted,
                         modifier = Modifier.weight(1f),
                     )
+                    val copyDescription = stringResource(R.string.measure_copy_description)
                     TextButton(
                         onClick = copy,
                         enabled = snapshot.canSave && !editing,
-                        modifier = Modifier.semantics { contentDescription = "Copy measurement" },
+                        modifier = Modifier.semantics { contentDescription = copyDescription },
                     ) {
                         Glyph(
                             "copy",
@@ -156,53 +177,64 @@ internal fun MetricCard(
                             if (snapshot.canSave && !editing) Muted else Muted.copy(alpha = .3f),
                         )
                         Spacer(Modifier.width(6.dp))
-                        Text("Copy")
+                        Text(stringResource(R.string.common_copy))
                     }
                 }
                 if (snapshot.mode == MeasurementMode.AREA && snapshot.areaClosed) {
-                    Text("Area closed · press + to start another", fontSize = 12.sp, color = Muted)
+                    Text(stringResource(R.string.measure_area_closed_detail), fontSize = 12.sp, color = Muted)
                 } else if (hasPreview && snapshot.isReady && !editing) {
                     Text(
-                        "With next point  ${preview.formatted(unit, angleUnit)}",
+                        stringResource(R.string.measure_with_next_point, preview.formatted(unit, angleUnit)),
                         fontSize = 12.sp,
                         color = Muted,
                     )
                 }
                 if (snapshot.mode == MeasurementMode.AREA && snapshot.points.size >= 3) {
                     Text(
-                        "${if (snapshot.areaClosed) "Perimeter" else "Placed perimeter"}  ${formatDistance(snapshot.perimeter, unit)}",
+                        stringResource(
+                            if (snapshot.areaClosed) R.string.measure_perimeter
+                            else R.string.measure_perimeter_placed,
+                            formatDistance(snapshot.perimeter, unit),
+                        ),
                         fontSize = 12.sp,
                         color = Muted,
                     )
                 } else if (snapshot.mode == MeasurementMode.PATH && snapshot.points.size >= 2) {
                     Text(
-                        "${snapshot.points.size - 1} connected segments",
+                        pluralStringResource(
+                            R.plurals.measure_segment_count,
+                            snapshot.points.size - 1,
+                            (snapshot.points.size - 1).toString(),
+                        ),
                         fontSize = 12.sp,
                         color = Muted,
                     )
                 } else if (snapshot.mode == MeasurementMode.ANGLE) {
-                    Text("The second point is the vertex", fontSize = 12.sp, color = Muted)
+                    Text(stringResource(R.string.measure_angle_vertex_hint), fontSize = 12.sp, color = Muted)
                 }
                 snapshot.segments.forEach { segment ->
-                    Text("${segment.startIndex + 1}–${segment.endIndex + 1}  ${formatDistance(segment.length, unit)}",
+                    Text(stringResource(R.string.measure_segment_row, "${segment.startIndex + 1}",
+                        "${segment.endIndex + 1}", formatDistance(segment.length, unit)),
                         fontSize = 12.sp, color = Muted)
                 }
                 if (snapshot.points.isNotEmpty()) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text("Move point", fontSize = 12.sp, color = Muted)
+                        Text(stringResource(R.string.measure_move_point_label), fontSize = 12.sp, color = Muted)
                         Spacer(Modifier.width(8.dp))
                         Row(
                             Modifier.weight(1f).horizontalScroll(rememberScrollState()),
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             snapshot.points.indices.forEach { index ->
+                                val chipDescription =
+                                    stringResource(R.string.measure_move_point_description, "${index + 1}")
                                 FilterChip(
                                     selected = selectedPoint == index,
                                     onClick = { selectPoint(index) },
                                     label = { Text("${index + 1}") },
                                     modifier =
                                         Modifier.semantics {
-                                            contentDescription = "Move point ${index + 1}"
+                                            contentDescription = chipDescription
                                         },
                                 )
                             }
@@ -231,7 +263,7 @@ internal fun ModeSelector(mode: MeasurementMode, onSelect: (MeasurementMode) -> 
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    candidate.label,
+                    stringResource(candidate.labelRes),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = if (candidate == mode) Lime else Muted,
@@ -252,6 +284,20 @@ internal fun CaptureRow(
     clear: () -> Unit,
     editing: Boolean = false,
 ) {
+    val undoDescription =
+        stringResource(
+            if (snapshot.mode == MeasurementMode.AREA && snapshot.areaClosed) R.string.measure_reopen_area
+            else R.string.measure_undo_description
+        )
+    val addDescription =
+        stringResource(
+            if (editing) R.string.measure_move_to_target
+            else if (snapshot.mode == MeasurementMode.AREA && snapshot.areaClosed)
+                R.string.measure_new_area_at_target
+            else if (practice) R.string.dev_practice_place_at_target
+            else R.string.measure_place_at_target
+        )
+    val clearDescription = stringResource(R.string.measure_clear_description)
     Row(
         Modifier.fillMaxWidth().padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -262,16 +308,11 @@ internal fun CaptureRow(
                 onClick = undo,
                 enabled = snapshot.points.isNotEmpty(),
                 modifier =
-                    Modifier.size(48.dp).semantics {
-                        contentDescription =
-                            if (snapshot.mode == MeasurementMode.AREA && snapshot.areaClosed)
-                                "Reopen area"
-                            else "Undo last point"
-                    },
+                    Modifier.size(48.dp).semantics { contentDescription = undoDescription },
             ) {
                 Glyph("undo", Modifier.size(22.dp), Muted)
             }
-            Text("Undo", fontSize = 11.sp, color = Muted)
+            Text(stringResource(R.string.measure_undo), fontSize = 11.sp, color = Muted)
         }
         Button(
             onClick = add,
@@ -280,18 +321,11 @@ internal fun CaptureRow(
             contentPadding = PaddingValues(0.dp),
             modifier =
                 Modifier.size(64.dp)
-                    .semantics {
-                        contentDescription =
-                            if (editing) "Move selected point to target"
-                            else if (snapshot.mode == MeasurementMode.AREA && snapshot.areaClosed)
-                                "Start a new area at target"
-                            else if (practice) "Place practice point at target"
-                            else "Place point at target"
-                    }
+                    .semantics { contentDescription = addDescription }
                     .border(2.dp, if (canAdd) Lime else Muted.copy(alpha = .4f), CircleShape)
                     .padding(5.dp),
         ) {
-            if (editing) Text("Move", color = if (canAdd) Ink else Muted, fontSize = 14.sp)
+            if (editing) Text(stringResource(R.string.measure_move), color = if (canAdd) Ink else Muted, fontSize = 14.sp)
             else Glyph("plus", Modifier.size(28.dp), if (canAdd) Ink else Muted)
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -299,11 +333,11 @@ internal fun CaptureRow(
                 onClick = clear,
                 enabled = snapshot.points.isNotEmpty(),
                 modifier =
-                    Modifier.size(48.dp).semantics { contentDescription = "Clear measurement" },
+                    Modifier.size(48.dp).semantics { contentDescription = clearDescription },
             ) {
                 Glyph("clear", Modifier.size(22.dp), Muted)
             }
-            Text("Clear", fontSize = 11.sp, color = Muted)
+            Text(stringResource(R.string.measure_clear), fontSize = 11.sp, color = Muted)
         }
     }
 }
@@ -335,10 +369,10 @@ internal fun SheetTitle(title: String, subtitle: String) {
 @Composable
 internal fun MeasurementUnitsSheet(unit: DistanceUnit, onSelect: (DistanceUnit) -> Unit) {
     Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState())) {
-        SheetTitle("Measurement units", "Your choice is saved for next time.")
+        SheetTitle(stringResource(R.string.unit_sheet_title), stringResource(R.string.unit_sheet_subtitle))
         DistanceUnit.entries.forEach { candidate ->
             ListItem(
-                headlineContent = { Text(unitName(candidate)) },
+                headlineContent = { Text(stringResource(candidate.nameRes)) },
                 supportingContent = { Text(candidate.symbol) },
                 leadingContent = { RadioButton(selected = candidate == unit, onClick = null) },
                 modifier = Modifier.clip(RoundedCornerShape(16.dp))
@@ -350,12 +384,25 @@ internal fun MeasurementUnitsSheet(unit: DistanceUnit, onSelect: (DistanceUnit) 
     }
 }
 
-internal fun unitName(unit: DistanceUnit): String =
-    when (unit) {
-        DistanceUnit.METERS -> "Meters"
-        DistanceUnit.CENTIMETERS -> "Centimeters"
-        DistanceUnit.MILLIMETERS -> "Millimeters"
-        DistanceUnit.INCHES -> "Inches"
-        DistanceUnit.FEET -> "Feet"
-        DistanceUnit.YARDS -> "Yards"
-    }
+@get:StringRes
+internal val DistanceUnit.nameRes: Int
+    get() =
+        when (this) {
+            DistanceUnit.METERS -> R.string.unit_meters
+            DistanceUnit.CENTIMETERS -> R.string.unit_centimeters
+            DistanceUnit.MILLIMETERS -> R.string.unit_millimeters
+            DistanceUnit.INCHES -> R.string.unit_inches
+            DistanceUnit.FEET -> R.string.unit_feet
+            DistanceUnit.YARDS -> R.string.unit_yards
+        }
+
+/** Localized mode name; the shared module's English label is not shown in the UI. */
+@get:StringRes
+internal val MeasurementMode.labelRes: Int
+    get() =
+        when (this) {
+            MeasurementMode.DISTANCE -> R.string.mode_distance
+            MeasurementMode.PATH -> R.string.mode_path
+            MeasurementMode.AREA -> R.string.mode_area
+            MeasurementMode.ANGLE -> R.string.mode_angle
+        }

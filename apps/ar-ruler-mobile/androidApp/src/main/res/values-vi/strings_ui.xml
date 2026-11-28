@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared buttons -->
+
+    <!-- Short button that closes a dialog or stops moving a point without changing anything. -->
+    <string name="common_cancel">Hủy</string>
+    <!-- Short button that copies a measurement result to the clipboard. -->
+    <string name="common_copy">Sao chép</string>
+    <!-- Short button that closes an error dialog. -->
+    <string name="common_ok">OK</string>
+
+    <!-- Measurement modes. Short labels in a segmented selector with four options side by side: keep them compact. -->
+
+    <!-- Mode that measures the straight distance between two points. -->
+    <string name="mode_distance">Khoảng cách</string>
+    <!-- Mode that measures the total length of several connected lines. -->
+    <string name="mode_path">Đường đi</string>
+    <!-- Mode that measures the surface area of a shape. -->
+    <string name="mode_area">Diện tích</string>
+    <!-- Mode that measures the angle between two lines. -->
+    <string name="mode_angle">Góc</string>
+
+    <!-- Unit names in the unit picker. The unit symbol (m, cm, in …) is shown separately. -->
+
+    <string name="unit_meters">Mét</string>
+    <string name="unit_centimeters">Xentimét</string>
+    <string name="unit_millimeters">Milimét</string>
+    <string name="unit_inches">Inch</string>
+    <string name="unit_feet">Feet</string>
+    <string name="unit_yards">Yard</string>
+    <!-- Short chip label for the angle unit, followed by its symbol. -->
+    <string name="unit_degrees">Độ °</string>
+    <!-- Short chip label for the angle unit radians. -->
+    <string name="unit_radians">Radian</string>
+    <!-- Title of the unit picker sheet. -->
+    <string name="unit_sheet_title">Đơn vị đo</string>
+    <string name="unit_sheet_subtitle">Lựa chọn của bạn sẽ được lưu cho lần sau.</string>
+
+    <!-- Main screen -->
+
+    <!-- Screen reader label of the top icon button that opens the measurement history. -->
+    <string name="main_history_description">Phép đo đã lưu</string>
+    <!-- Screen reader label of the top icon button that opens settings and help. -->
+    <string name="main_settings_description">Cài đặt và trợ giúp</string>
+    <!-- Short status chip at the top: the camera permission is missing. -->
+    <string name="main_status_camera_needed">Cần quyền truy cập camera</string>
+    <!-- Short status chip at the top: the AR camera could not start. -->
+    <string name="main_status_camera_unavailable">Không dùng được camera</string>
+    <!-- Short status chip at the top: AR tracking stopped while points are placed. -->
+    <string name="main_status_tracking_paused">Đã tạm dừng theo dõi</string>
+    <!-- Short status chip at the top: a surface is under the crosshair and a point can be placed. -->
+    <string name="main_status_surface_found">Đã tìm thấy bề mặt</string>
+    <!-- Short status chip at the top: still looking for a surface. -->
+    <string name="main_status_finding_surface">Đang tìm bề mặt</string>
+
+    <!-- Camera card, shown instead of the camera when access is missing or AR cannot start. -->
+
+    <string name="camera_unavailable_title">Không dùng được camera AR</string>
+    <string name="camera_permission_title">Đo bằng camera của bạn</string>
+    <string name="camera_permission_body">Cho phép truy cập camera để đặt điểm lên các bề mặt thật. Hình ảnh camera chỉ ở trên thiết bị này.</string>
+    <!-- Short button that tries to start the AR camera again. -->
+    <string name="camera_retry">Thử lại</string>
+    <!-- Short button that asks for the camera permission. -->
+    <string name="camera_allow">Cho phép camera</string>
+    <!-- Button that opens this app's page in Android settings. -->
+    <string name="camera_open_settings">Mở cài đặt ứng dụng</string>
+
+    <!-- Measurement panel -->
+
+    <!-- Screen reader state of the measurement panel when its details are shown. -->
+    <string name="measure_details_expanded">Đã mở rộng</string>
+    <!-- Screen reader state of the measurement panel when its details are hidden. -->
+    <string name="measure_details_collapsed">Đã thu gọn</string>
+    <!-- Screen reader action of the measurement panel ("double-tap to …"). -->
+    <string name="measure_details_collapse">Thu gọn chi tiết phép đo</string>
+    <!-- Screen reader action of the measurement panel ("double-tap to …"). -->
+    <string name="measure_details_expand">Mở rộng chi tiết phép đo</string>
+    <!-- Small panel heading while a measurement follows the crosshair. %1$s: mode name such as "Distance". -->
+    <string name="measure_header_preview">%1$s · xem trước</string>
+    <!-- Small panel heading after the area shape was closed. -->
+    <string name="measure_header_area_closed">Diện tích · đã khép</string>
+    <!-- Small panel heading while area corners are being placed. -->
+    <string name="measure_header_area_drawing">Diện tích · đang vẽ</string>
+    <!-- Small panel heading in Path mode; the large number below is the total length. -->
+    <string name="measure_header_path_total">Đường đi · tổng</string>
+    <!-- Small panel heading when the details are hidden; tapping shows them. %1$s: heading such as "Distance" or "Area · closed". Keep the arrow. -->
+    <string name="measure_header_collapsed">%1$s · Chi tiết ▾</string>
+    <!-- Small panel heading when the details are shown; tapping hides them. %1$s: heading such as "Distance" or "Area · closed". Keep the arrow. -->
+    <string name="measure_header_expanded">%1$s · Ẩn chi tiết ▴</string>
+    <!-- Large result text when several distances were measured at once. %1$s: number of distances. -->
+    <plurals name="measure_distance_count">
+        <item quantity="other">%1$s khoảng cách</item>
+    </plurals>
+    <!-- Short button that finishes the area shape. Also referred to by name in hints. -->
+    <string name="measure_close_area">Khép vùng</string>
+    <!-- Short button that saves the measurement to history. -->
+    <string name="measure_save">Lưu</string>
+    <!-- Hint while moving a point. "Move" is the name of the round button that confirms the new position. -->
+    <string name="measure_hint_move">Hướng vào vị trí mới, rồi chạm Dời</string>
+    <!-- Hint while drawing an area. "Close area" is the name of a button. -->
+    <string name="measure_hint_close_area">Chạm vào điểm đầu tiên hoặc Khép vùng để hoàn tất</string>
+    <string name="measure_hint_area_min">Đặt ít nhất 3 góc để khép vùng</string>
+    <!-- Count of placed points in the measurement details. %1$s: number of points. -->
+    <plurals name="measure_point_count">
+        <item quantity="other">%1$s điểm</item>
+    </plurals>
+    <!-- Screen reader label of the Copy button in the measurement details. -->
+    <string name="measure_copy_description">Sao chép phép đo</string>
+    <!-- "+" is the round button that places points; keep the symbol. -->
+    <string name="measure_area_closed_detail">Đã khép vùng · nhấn + để bắt đầu vùng mới</string>
+    <!-- Result if the point under the crosshair were added. %1$s: measurement such as "1.25 m". -->
+    <string name="measure_with_next_point">"Với điểm tiếp theo  %1$s"</string>
+    <!-- Perimeter of a closed area. %1$s: length such as "14 m". -->
+    <string name="measure_perimeter">"Chu vi  %1$s"</string>
+    <!-- Perimeter of the corners placed so far, before the area is closed. %1$s: length such as "14 m". -->
+    <string name="measure_perimeter_placed">"Chu vi hiện tại  %1$s"</string>
+    <!-- Number of lines in Path mode. %1$s: number of lines. -->
+    <plurals name="measure_segment_count">
+        <item quantity="other">%1$s đoạn nối liền</item>
+    </plurals>
+    <!-- In Angle mode, the second of three points is the corner of the angle. -->
+    <string name="measure_angle_vertex_hint">Điểm thứ hai là đỉnh góc</string>
+    <!-- One line of a detail list. %1$s and %2$s: numbers of the start and end point, %3$s: its length such as "3 m". -->
+    <string name="measure_segment_row">"%1$s–%2$s  %3$s"</string>
+    <!-- Length label drawn next to a line on the camera image and photo. %1$s and %2$s: numbers of the start and end point, %3$s: length such as "3 m". -->
+    <string name="measure_segment_label">%1$s–%2$s: %3$s</string>
+    <!-- Short label in front of numbered chips that select a point to move. -->
+    <string name="measure_move_point_label">Dời điểm</string>
+    <!-- Screen reader label of a numbered point chip. %1$s: point number. -->
+    <string name="measure_move_point_description">Dời điểm %1$s</string>
+
+    <!-- Measurement controls: Undo, the round + button and Clear. -->
+
+    <!-- Screen reader label of the Undo button after an area was closed: Undo opens the shape again. -->
+    <string name="measure_reopen_area">Mở lại vùng</string>
+    <!-- Screen reader label of the Undo button. -->
+    <string name="measure_undo_description">Hoàn tác điểm cuối</string>
+    <!-- Very short caption under the Undo icon button. -->
+    <string name="measure_undo">Hoàn tác</string>
+    <!-- Screen reader label of the round button while moving a point to the crosshair ("target"). -->
+    <string name="measure_move_to_target">Dời điểm đã chọn đến tâm ngắm</string>
+    <!-- Screen reader label of the round button after an area was closed. "target" is the crosshair. -->
+    <string name="measure_new_area_at_target">Bắt đầu vùng mới tại tâm ngắm</string>
+    <!-- Screen reader label of the round + button. "target" is the crosshair in the center. -->
+    <string name="measure_place_at_target">Đặt điểm tại tâm ngắm</string>
+    <!-- Very short text inside the round button while moving a point. -->
+    <string name="measure_move">Dời</string>
+    <!-- Screen reader label of the Clear button. -->
+    <string name="measure_clear_description">Xóa phép đo</string>
+    <!-- Very short caption under the Clear icon button: removes all points. -->
+    <string name="measure_clear">Xóa</string>
+
+    <!-- Notices in the measurement panel -->
+
+    <string name="measure_notice_paused_ready">Đã tạm dừng theo dõi · đang hiện phép đo gần nhất</string>
+    <string name="measure_notice_paused_aim">Đã tạm dừng theo dõi · hãy hướng lại vào điểm</string>
+    <string name="measure_notice_outside_view">Đường đo nằm ngoài khung hình · hãy hướng lại vào các điểm</string>
+    <!-- The line is hidden behind the panels at the top or bottom of the screen. -->
+    <string name="measure_notice_behind_controls">Đường đo bị các nút che · hãy hướng lại vào các điểm</string>
+    <string name="measure_notice_overlap">Các điểm này trùng nhau · hãy dời một điểm</string>
+    <!-- The line points straight at the camera, so it looks like a dot. -->
+    <string name="measure_notice_edge_on">Di chuyển sang ngang để thấy đường đo</string>
+
+    <!-- Step-by-step guidance in the measurement panel. "+" is the round button that places points; keep the symbol. "Move" is a button name. -->
+
+    <!-- %1$s: number of the point being moved. -->
+    <string name="measure_guide_move_point">Dời điểm %1$s: hướng vào, rồi chạm Dời</string>
+    <string name="measure_guide_area_closed">Đã khép vùng · Lưu lại hoặc nhấn + để bắt đầu vùng mới</string>
+    <string name="measure_guide_find_surface">Di chuyển chậm qua một bề mặt có họa tiết</string>
+    <string name="measure_guide_distances_done">Lưu tất cả khoảng cách, hoặc nhấn + để đo tiếp</string>
+    <!-- %1$s: number of the distance, such as 2 for the second distance. -->
+    <string name="measure_guide_distance_end">Đặt điểm cuối của khoảng cách %1$s</string>
+    <string name="measure_guide_ready">Phép đo đã sẵn sàng. Hãy lưu lại hoặc bắt đầu phép đo mới.</string>
+    <string name="measure_guide_start">Hướng vào điểm bắt đầu, rồi nhấn +</string>
+    <!-- The vertex is the corner point of the angle. -->
+    <string name="measure_guide_angle_vertex">Đặt đỉnh của góc</string>
+    <!-- An angle has two arms (lines) meeting at its corner. -->
+    <string name="measure_guide_angle_arm">Đặt điểm cuối của cạnh thứ hai</string>
+    <string name="measure_guide_area_corner">Đặt góc tiếp theo trên cùng bề mặt phẳng</string>
+    <string name="measure_guide_next">Hướng vào điểm tiếp theo, rồi nhấn +</string>
+
+    <!-- Saving -->
+
+    <!-- Default name of a new saved measurement; the user can rename it. -->
+    <string name="measure_default_name">Phép đo AR</string>
+    <!-- Short message after saving. %1$s: result such as "1.25 m". -->
+    <string name="measure_saved">Đã lưu %1$s</string>
+    <string name="measure_save_failed">Không lưu được phép đo và ảnh. Hãy giữ yên máy và thử lại.</string>
+    <!-- Progress dialog while a measurement and its photo are saved. -->
+    <string name="measure_saving">Đang lưu…</string>
+    <!-- Text drawn at the bottom of a saved photo in Path mode. %1$s: total length such as "7 m". -->
+    <string name="measure_photo_path_total">Tổng đường đi: %1$s</string>
+    <!-- Text drawn at the bottom of a saved photo. %1$s: mode name such as "Area", %2$s: result such as "12 m²". -->
+    <string name="measure_photo_summary">%1$s: %2$s</string>
+
+    <!-- History -->
+
+    <!-- Title of the history sheet. -->
+    <string name="history_title">Phép đo của bạn</string>
+    <!-- Subtitle of the history sheet before a history limit was chosen. %1$s: number of saved measurements. -->
+    <string name="history_subtitle_no_limit">Lưu trên thiết bị này · %1$s · chọn giới hạn trong cài đặt</string>
+    <!-- Subtitle of the history sheet. %1$s: number of saved measurements, %2$s: the maximum, such as "5 of 20". -->
+    <string name="history_subtitle">Lưu trên thiết bị này · %1$s/%2$s</string>
+    <!-- Title shown when the history is empty. -->
+    <string name="history_empty_title">Chưa có gì ở đây</string>
+    <string name="history_empty_body">Hãy lưu một phép đo, bạn sẽ thấy nó ở đây.</string>
+    <!-- Short button that shares all saved results as text. -->
+    <string name="history_share_all">Chia sẻ tất cả văn bản</string>
+    <!-- Short button that copies all saved results. -->
+    <string name="history_copy_all">Sao chép tất cả</string>
+    <!-- Short button and dialog confirm button that delete all saved measurements. -->
+    <string name="history_clear">Xóa lịch sử</string>
+    <!-- Screen reader action of a history photo ("double-tap to …"). -->
+    <string name="history_open_photo">Mở ảnh phép đo</string>
+    <!-- Short button that renames a saved measurement. -->
+    <string name="history_rename">Đổi tên</string>
+    <!-- Title of the rename dialog. -->
+    <string name="history_rename_title">Đổi tên phép đo</string>
+    <!-- Label of the text field in the rename dialog. -->
+    <string name="history_rename_label">Tên</string>
+    <!-- Short confirm button of the rename dialog. -->
+    <string name="history_rename_save">Lưu tên</string>
+    <!-- Line under a saved result. %1$s: mode name such as "Area", %2$s: number of points. -->
+    <plurals name="history_record_summary">
+        <item quantity="other">%1$s · %2$s điểm</item>
+    </plurals>
+    <!-- Screen reader label of the delete icon of a saved measurement. %1$s: its result such as "1.25 m". -->
+    <string name="history_delete_description">Xóa %1$s</string>
+    <!-- Screen reader description of a saved photo. %1$s: measurement name, %2$s: result such as "1.25 m". -->
+    <string name="history_photo_description">%1$s: %2$s</string>
+    <string name="history_photo_unavailable">Ảnh không khả dụng</string>
+    <string name="history_no_photo">Chưa lưu ảnh</string>
+    <!-- Line under the name in the enlarged photo. %1$s: mode name such as "Area", %2$s: result such as "12 m²". -->
+    <string name="history_photo_subtitle">%1$s · %2$s</string>
+    <!-- Short button that closes the enlarged photo. -->
+    <string name="history_close_photo">Đóng ảnh</string>
+    <!-- Title of the confirmation dialog for clearing the history. -->
+    <string name="history_clear_title">Xóa các phép đo đã lưu?</string>
+    <!-- %1$s: number of saved measurements. -->
+    <plurals name="history_clear_body">
+        <item quantity="other">Thao tác này sẽ xóa %1$s phép đo đã lưu cùng ảnh khỏi thiết bị này.</item>
+    </plurals>
+    <string name="history_update_failed">Không cập nhật được lịch sử. Vui lòng thử lại.</string>
+    <!-- Short message when saving is blocked until a history limit is chosen in settings. -->
+    <string name="history_choose_limit_first">Hãy chọn giới hạn lịch sử trước khi lưu</string>
+
+    <!-- Sharing -->
+
+    <!-- Short message after copying. -->
+    <string name="share_copied">Đã sao chép vào bộ nhớ tạm</string>
+    <!-- Clipboard label of copied measurements; some phones show it in their clipboard preview. -->
+    <string name="share_clip_label">Phép đo AR Ruler</string>
+    <!-- Title of Android's share sheet for text. -->
+    <string name="share_text_chooser">Chia sẻ phép đo</string>
+    <!-- Title of Android's share sheet for a photo. -->
+    <string name="share_photo_chooser">Chia sẻ ảnh phép đo</string>
+    <!-- Short button that shares the saved photo. -->
+    <string name="share_photo">Chia sẻ ảnh</string>
+    <!-- Short button that shares one result as text. -->
+    <string name="share_text">Chia sẻ văn bản</string>
+    <!-- One shared or copied measurement. %1$s: mode name such as "Area", %2$s: result such as "12 m²", %3$s: measurement name. -->
+    <string name="share_record_text">%1$s: %2$s (%3$s)</string>
+    <!-- Text sent with a shared photo. %1$s: measurement name, %2$s: mode name such as "Area", %3$s: result such as "12 m²". -->
+    <string name="share_photo_text">%1$s · %2$s: %3$s</string>
+    <!-- Clipboard label of a shared photo; some apps show it. -->
+    <string name="share_photo_clip_label">Ảnh phép đo</string>
+    <string name="share_photo_error_title">Không chia sẻ được ảnh</string>
+    <string name="share_photo_error_body">Ảnh không khả dụng hoặc không chuẩn bị được. Bạn vẫn có thể chia sẻ phép đo dưới dạng văn bản.</string>
+
+    <!-- Settings and help -->
+
+    <!-- Title of the settings and help sheet. -->
+    <string name="settings_title">Tùy chỉnh theo ý bạn</string>
+    <string name="settings_subtitle">Công cụ đơn giản. Không gì thừa.</string>
+    <!-- Keep "Google Play Services for AR" and "ARCore" as product names. -->
+    <string name="settings_arcore_notice">Phép đo bằng camera sử dụng Google Play Services for AR (ARCore) do Google cung cấp. Dịch vụ đó tuân theo Chính sách quyền riêng tư của Google.</string>
+    <!-- Link button to Google's privacy policy. -->
+    <string name="settings_google_privacy">Chính sách quyền riêng tư của Google</string>
+    <!-- Link button to this app's privacy policy. "AR Ruler" is the app name. -->
+    <string name="settings_app_privacy">Chính sách quyền riêng tư của AR Ruler</string>
+    <!-- Heading of the history limit setting. -->
+    <string name="settings_history_limit">Giới hạn lịch sử</string>
+    <!-- Shown when more measurements were saved than the default limit allows. %1$s: number of saved measurements. -->
+    <plurals name="settings_history_limit_choose">
+        <item quantity="other">Bạn có %1$s phép đo đã lưu. Hãy chọn giới hạn trước khi lưu tiếp.</item>
+    </plurals>
+    <!-- Explains the history limit. %1$s: the chosen limit, 20, 50, 100 or 200. -->
+    <plurals name="settings_history_limit_body">
+        <item quantity="other">Giữ %1$s phép đo gần nhất cùng ảnh. Khi đầy, các bản lưu cũ hơn sẽ bị xóa.</item>
+    </plurals>
+    <!-- Title of the dialog confirming a lower history limit. %1$s: the new limit, 20, 50, 100 or 200. -->
+    <plurals name="settings_limit_confirm_title">
+        <item quantity="other">Chỉ giữ %1$s phép đo gần nhất?</item>
+    </plurals>
+    <!-- %1$s: number of measurements that will be deleted. -->
+    <plurals name="settings_limit_confirm_body">
+        <item quantity="other">Thao tác này sẽ xóa %1$s phép đo cũ hơn cùng ảnh.</item>
+    </plurals>
+    <!-- Confirm button of the history limit dialog. -->
+    <string name="settings_limit_confirm_action">Xóa bản ghi cũ hơn</string>
+    <!-- Heading of the angle unit setting. -->
+    <string name="settings_angle_units">Đơn vị góc</string>
+    <!-- Heading of the help text. -->
+    <string name="settings_guidance_title">Đôi lời hướng dẫn</string>
+    <!-- Help text. "+", "Save", "Close area", "Move point", "Move", "Cancel", "Undo", "Clear", "Share photo" and "Share text" are the names of buttons and labels in the app: use the same translations as those. -->
+    <string name="settings_guidance_body">Di chuyển điện thoại chậm qua sàn nhà, mặt bàn hoặc tường có họa tiết và đủ ánh sáng. Khi tâm ngắm chuyển sang màu xanh lá, hãy hướng vào điểm bắt đầu và nhấn +. Di chuyển đến điểm tiếp theo và lặp lại.\n\nKhoảng cách dùng từng cặp điểm: sau khi đo xong một khoảng cách, nhấn + hai lần để thêm khoảng cách khác mà không xóa khoảng cách đầu. Lưu sẽ giữ tất cả khoảng cách đã hoàn tất chung trong một ảnh. Trước khi lưu, hãy hoàn tất cặp hiện tại hoặc Hoàn tác điểm bắt đầu của cặp đó. Đường đi thêm các đoạn nối liền, mỗi đoạn có ghi độ dài; bảng kết quả hiển thị tổng. Với Diện tích, hãy đặt ít nhất ba góc theo thứ tự trên cùng một bề mặt phẳng, rồi chạm vào điểm đầu tiên hoặc Khép vùng. Hình được tô vẫn bán trong suốt để bạn nhìn thấy bề mặt. Sau khi khép vùng, nhấn + để bắt đầu vùng mới. Góc dùng ba điểm, điểm thứ hai là đỉnh góc.\n\nChạm vào một điểm đã đặt hoặc số của điểm đó trong Dời điểm để chọn. Hướng vào vị trí mới và chạm Dời. Chạm Hủy hoặc chạm lại điểm đã chọn để hủy. Hoàn tác sẽ mở lại vùng đã khép trước khi xóa các góc; nếu không, nó xóa điểm cuối cùng. Xóa sẽ bắt đầu lại từ đầu. Lưu sẽ giữ phép đo trong lịch sử. Đổi đơn vị chỉ thay đổi cách hiển thị, không thay đổi các điểm của bạn.\n\nAR chỉ cho kết quả ước lượng. Bề mặt phản chiếu hoặc đồng màu, không họa tiết và việc mất theo dõi có thể làm giảm độ chính xác.\n\nMọi phép đo đều ở trên thiết bị của bạn. Không tài khoản, không quảng cáo, không phân tích. Theo mặc định, lịch sử giữ 20 bản lưu gần nhất; bạn có thể chọn giới hạn lớn hơn trong cài đặt. Khi lưu phép đo bằng camera, một ảnh có lớp số đo cũng được lưu trên thiết bị này. Chia sẻ ảnh trong lịch sử hoặc trong chế độ xem phóng to sẽ gửi ảnh đã lưu kèm lớp số đo qua công cụ chia sẻ của Android. Chia sẻ văn bản thì chỉ gửi kết quả. Xóa một bản ghi hoặc xóa lịch sử để xóa ảnh của bản ghi đó.</string>
+</resources>

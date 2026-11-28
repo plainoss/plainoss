@@ -193,7 +193,7 @@ class MeasurementHistoryTest {
             val frame = ArFrame(width = width, height = height, tracking = true, mode = mode,
                 clipPoints = listOf(ClipPoint(-.5, .5, 0.0, 1.0), ClipPoint(.5, .5, 0.0, 1.0),
                     ClipPoint(0.0, -.25, 0.0, 1.0)), areaClosed = mode == MeasurementMode.AREA)
-            val bitmap = measurementPhoto(ArController.Capture(frame, bytes), record().copy(mode = mode), Density(1f))
+            val bitmap = measurementPhoto(ArController.Capture(frame, bytes), record().copy(mode = mode), Density(1f), target.resources)
             try {
                 assertEquals("Top should be red, not GL's bottom blue", Color.RED, bitmap.getPixel(10, 10))
                 assertEquals(Color.BLUE, bitmap.getPixel(10, 300))

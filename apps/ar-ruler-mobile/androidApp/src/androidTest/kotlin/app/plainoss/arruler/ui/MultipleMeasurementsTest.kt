@@ -111,7 +111,7 @@ class MultipleMeasurementsTest {
                 DistanceUnit.METERS, AngleUnit.DEGREES, points, hasPhoto = true)
             val frame = ArFrame(points = points, tracking = true, width = width, height = height,
                 mode = mode, clipPoints = clipPoints)
-            val bitmap = measurementPhoto(ArController.Capture(frame, rgba), record, Density(1f))
+            val bitmap = measurementPhoto(ArController.Capture(frame, rgba), record, Density(1f), target.resources)
             try {
                 fun assertWhiteLabel(centerX: Int, baseline: Int) {
                     val pixels = (baseline - 20 until baseline).sumOf { y ->

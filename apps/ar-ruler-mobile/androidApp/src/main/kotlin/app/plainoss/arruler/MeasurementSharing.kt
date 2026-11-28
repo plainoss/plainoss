@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.content.FileProvider
 import app.plainoss.arruler.core.MeasurementRecord
+import app.plainoss.arruler.ui.labelRes
 import java.io.File
 import java.util.concurrent.TimeUnit
 
@@ -27,8 +28,16 @@ internal fun measurementImageShareIntent(context: Context, store: MeasurementSto
             putExtra(Intent.EXTRA_STREAM, uri)
             putExtra(Intent.EXTRA_SUBJECT, record.label)
             putExtra(Intent.EXTRA_TITLE, record.label)
-            putExtra(Intent.EXTRA_TEXT, "${record.label} · ${record.mode.label}: ${record.formatted}")
-            clipData = ClipData.newRawUri("Measurement photo", uri)
+            putExtra(
+                Intent.EXTRA_TEXT,
+                context.getString(
+                    R.string.share_photo_text,
+                    record.label,
+                    context.getString(record.mode.labelRes),
+                    record.formatted,
+                ),
+            )
+            clipData = ClipData.newRawUri(context.getString(R.string.share_photo_clip_label), uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
     } catch (error: Exception) {

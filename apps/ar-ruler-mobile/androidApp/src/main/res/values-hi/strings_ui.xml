@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">रद्द करें</string>
+    <string name="common_copy">कॉपी करें</string>
+    <string name="common_ok">ठीक है</string>
+
+    <string name="mode_distance">दूरी</string>
+    <string name="mode_path">पथ</string>
+    <string name="mode_area">क्षेत्रफल</string>
+    <string name="mode_angle">कोण</string>
+
+    <string name="unit_meters">मीटर</string>
+    <string name="unit_centimeters">सेंटीमीटर</string>
+    <string name="unit_millimeters">मिलीमीटर</string>
+    <string name="unit_inches">इंच</string>
+    <string name="unit_feet">फ़ीट</string>
+    <string name="unit_yards">गज़</string>
+    <string name="unit_degrees">डिग्री °</string>
+    <string name="unit_radians">रेडियन</string>
+    <string name="unit_sheet_title">माप की इकाइयां</string>
+    <string name="unit_sheet_subtitle">आपकी पसंद अगली बार के लिए याद रखी जाती है।</string>
+
+    <string name="main_history_description">सहेजे गए माप</string>
+    <string name="main_settings_description">सेटिंग और सहायता</string>
+    <string name="main_status_camera_needed">कैमरा ऐक्सेस ज़रूरी है</string>
+    <string name="main_status_camera_unavailable">कैमरा उपलब्ध नहीं</string>
+    <string name="main_status_tracking_paused">ट्रैकिंग रुकी हुई है</string>
+    <string name="main_status_surface_found">सतह मिल गई</string>
+    <string name="main_status_finding_surface">सतह ढूंढी जा रही है</string>
+
+    <string name="camera_unavailable_title">कैमरा AR उपलब्ध नहीं है</string>
+    <string name="camera_permission_title">कैमरे से मापें</string>
+    <string name="camera_permission_body">असली सतहों पर पॉइंट लगाने के लिए कैमरा ऐक्सेस की अनुमति दें। कैमरे की तस्वीर इसी डिवाइस पर रहती है।</string>
+    <string name="camera_retry">फिर से कोशिश करें</string>
+    <string name="camera_allow">कैमरे की अनुमति दें</string>
+    <string name="camera_open_settings">ऐप की सेटिंग खोलें</string>
+
+    <string name="measure_details_expanded">खुला हुआ</string>
+    <string name="measure_details_collapsed">छोटा किया गया</string>
+    <string name="measure_details_collapse">माप का विवरण छोटा करें</string>
+    <string name="measure_details_expand">माप का विवरण खोलें</string>
+    <string name="measure_header_preview">%1$s · झलक</string>
+    <string name="measure_header_area_closed">क्षेत्रफल · बंद</string>
+    <string name="measure_header_area_drawing">क्षेत्रफल · बनाया जा रहा है</string>
+    <string name="measure_header_path_total">पथ · कुल</string>
+    <string name="measure_header_collapsed">%1$s · विवरण ▾</string>
+    <string name="measure_header_expanded">%1$s · विवरण छिपाएं ▴</string>
+    <plurals name="measure_distance_count">
+        <item quantity="one">%1$s दूरी</item>
+        <item quantity="other">%1$s दूरियां</item>
+    </plurals>
+    <string name="measure_close_area">क्षेत्र बंद करें</string>
+    <string name="measure_save">सहेजें</string>
+    <string name="measure_hint_move">नई जगह पर निशाना लगाएं, फिर “खिसकाएं” पर टैप करें</string>
+    <string name="measure_hint_close_area">पूरा करने के लिए पहले पॉइंट या “क्षेत्र बंद करें” पर टैप करें</string>
+    <string name="measure_hint_area_min">क्षेत्र बंद करने के लिए कम से कम 3 कोने लगाएं</string>
+    <plurals name="measure_point_count">
+        <item quantity="one">%1$s पॉइंट</item>
+        <item quantity="other">%1$s पॉइंट</item>
+    </plurals>
+    <string name="measure_copy_description">माप कॉपी करें</string>
+    <string name="measure_area_closed_detail">क्षेत्र बंद हुआ · नया शुरू करने के लिए + दबाएं</string>
+    <string name="measure_with_next_point">"अगले पॉइंट के साथ  %1$s"</string>
+    <string name="measure_perimeter">"परिमाप  %1$s"</string>
+    <string name="measure_perimeter_placed">"अब तक का परिमाप  %1$s"</string>
+    <plurals name="measure_segment_count">
+        <item quantity="one">%1$s जुड़ा हुआ हिस्सा</item>
+        <item quantity="other">%1$s जुड़े हुए हिस्से</item>
+    </plurals>
+    <string name="measure_angle_vertex_hint">दूसरा पॉइंट कोण का शीर्ष है</string>
+    <string name="measure_segment_row">"%1$s–%2$s  %3$s"</string>
+    <string name="measure_segment_label">%1$s–%2$s: %3$s</string>
+    <string name="measure_move_point_label">पॉइंट खिसकाएं</string>
+    <string name="measure_move_point_description">पॉइंट %1$s खिसकाएं</string>
+
+    <string name="measure_reopen_area">क्षेत्र फिर से खोलें</string>
+    <string name="measure_undo_description">आख़िरी पॉइंट पूर्ववत करें</string>
+    <string name="measure_undo">पूर्ववत</string>
+    <string name="measure_move_to_target">चुने गए पॉइंट को निशाने पर ले जाएं</string>
+    <string name="measure_new_area_at_target">निशाने पर नया क्षेत्र शुरू करें</string>
+    <string name="measure_place_at_target">निशाने पर पॉइंट लगाएं</string>
+    <string name="measure_move">खिसकाएं</string>
+    <string name="measure_clear_description">माप मिटाएं</string>
+    <string name="measure_clear">मिटाएं</string>
+
+    <string name="measure_notice_paused_ready">ट्रैकिंग रुकी है · आख़िरी माप दिखाया जा रहा है</string>
+    <string name="measure_notice_paused_aim">ट्रैकिंग रुकी है · फिर से पॉइंट पर निशाना लगाएं</string>
+    <string name="measure_notice_outside_view">रेखा स्क्रीन से बाहर है · फिर से अपने पॉइंट पर निशाना लगाएं</string>
+    <string name="measure_notice_behind_controls">रेखा कंट्रोल के पीछे है · फिर से अपने पॉइंट पर निशाना लगाएं</string>
+    <string name="measure_notice_overlap">ये पॉइंट एक-दूसरे पर हैं · एक पॉइंट खिसकाएं</string>
+    <string name="measure_notice_edge_on">माप की रेखा देखने के लिए थोड़ा बगल में जाएं</string>
+
+    <string name="measure_guide_move_point">पॉइंट %1$s खिसकाएं: निशाना लगाएं, फिर “खिसकाएं” पर टैप करें</string>
+    <string name="measure_guide_area_closed">क्षेत्र बंद हुआ · इसे सहेजें या नया शुरू करने के लिए + दबाएं</string>
+    <string name="measure_guide_find_surface">बनावट वाली सतह पर फ़ोन धीरे-धीरे हिलाएं</string>
+    <string name="measure_guide_distances_done">सभी दूरियां सहेजें, या नई शुरू करने के लिए + दबाएं</string>
+    <string name="measure_guide_distance_end">दूरी %1$s का आख़िरी पॉइंट लगाएं</string>
+    <string name="measure_guide_ready">माप तैयार है। इसे सहेजें या नया माप शुरू करें।</string>
+    <string name="measure_guide_start">शुरुआती पॉइंट पर निशाना लगाएं, फिर + दबाएं</string>
+    <string name="measure_guide_angle_vertex">अपने कोण का शीर्ष लगाएं</string>
+    <string name="measure_guide_angle_arm">दूसरी भुजा का आख़िरी पॉइंट लगाएं</string>
+    <string name="measure_guide_area_corner">उसी समतल सतह पर अगला कोना लगाएं</string>
+    <string name="measure_guide_next">अगले पॉइंट पर निशाना लगाएं, फिर + दबाएं</string>
+
+    <string name="measure_default_name">AR माप</string>
+    <string name="measure_saved">%1$s सहेजा गया</string>
+    <string name="measure_save_failed">माप और फ़ोटो सहेजे नहीं जा सके। फ़ोन स्थिर रखें और फिर से कोशिश करें।</string>
+    <string name="measure_saving">सहेजा जा रहा है…</string>
+    <string name="measure_photo_path_total">कुल पथ: %1$s</string>
+    <string name="measure_photo_summary">%1$s: %2$s</string>
+
+    <string name="history_title">आपके माप</string>
+    <string name="history_subtitle_no_limit">इस डिवाइस पर सहेजे गए · %1$s · सेटिंग में सीमा चुनें</string>
+    <string name="history_subtitle">इस डिवाइस पर सहेजे गए · %2$s में से %1$s</string>
+    <string name="history_empty_title">अभी कुछ नहीं</string>
+    <string name="history_empty_body">कोई माप सहेजें, वह यहां दिखेगा।</string>
+    <string name="history_share_all">पूरा टेक्स्ट शेयर करें</string>
+    <string name="history_copy_all">सब कॉपी करें</string>
+    <string name="history_clear">हिस्ट्री साफ़ करें</string>
+    <string name="history_open_photo">माप की फ़ोटो खोलें</string>
+    <string name="history_rename">नाम बदलें</string>
+    <string name="history_rename_title">माप का नाम बदलें</string>
+    <string name="history_rename_label">नाम</string>
+    <string name="history_rename_save">नाम सहेजें</string>
+    <plurals name="history_record_summary">
+        <item quantity="one">%1$s · %2$s पॉइंट</item>
+        <item quantity="other">%1$s · %2$s पॉइंट</item>
+    </plurals>
+    <string name="history_delete_description">%1$s हटाएं</string>
+    <string name="history_photo_description">%1$s: %2$s</string>
+    <string name="history_photo_unavailable">फ़ोटो उपलब्ध नहीं</string>
+    <string name="history_no_photo">कोई फ़ोटो सहेजी नहीं गई</string>
+    <string name="history_photo_subtitle">%1$s · %2$s</string>
+    <string name="history_close_photo">फ़ोटो बंद करें</string>
+    <string name="history_clear_title">सहेजे गए माप साफ़ करें?</string>
+    <plurals name="history_clear_body">
+        <item quantity="one">इससे %1$s सहेजा गया माप और उसकी फ़ोटो इस डिवाइस से हट जाएंगे।</item>
+        <item quantity="other">इससे सभी %1$s सहेजे गए माप और उनकी फ़ोटो इस डिवाइस से हट जाएंगी।</item>
+    </plurals>
+    <string name="history_update_failed">हिस्ट्री अपडेट नहीं हो सकी। कृपया फिर से कोशिश करें।</string>
+    <string name="history_choose_limit_first">सहेजने से पहले हिस्ट्री की सीमा चुनें</string>
+
+    <string name="share_copied">क्लिपबोर्ड पर कॉपी किया गया</string>
+    <string name="share_clip_label">AR Ruler माप</string>
+    <string name="share_text_chooser">माप शेयर करें</string>
+    <string name="share_photo_chooser">माप की फ़ोटो शेयर करें</string>
+    <string name="share_photo">फ़ोटो शेयर करें</string>
+    <string name="share_text">टेक्स्ट शेयर करें</string>
+    <string name="share_record_text">%1$s: %2$s (%3$s)</string>
+    <string name="share_photo_text">%1$s · %2$s: %3$s</string>
+    <string name="share_photo_clip_label">माप की फ़ोटो</string>
+    <string name="share_photo_error_title">फ़ोटो शेयर नहीं हो सकी</string>
+    <string name="share_photo_error_body">फ़ोटो उपलब्ध नहीं है या तैयार नहीं हो सकी। आप फिर भी माप को टेक्स्ट के रूप में शेयर कर सकते हैं।</string>
+
+    <string name="settings_title">अपने हिसाब से</string>
+    <string name="settings_subtitle">सरल टूल। कुछ भी फ़ालतू नहीं।</string>
+    <string name="settings_arcore_notice">कैमरे से माप के लिए Google Play Services for AR (ARCore) का इस्तेमाल होता है, जो Google की ओर से दी जाती है। उस सेवा पर Google की निजता नीति लागू होती है।</string>
+    <string name="settings_google_privacy">Google की निजता नीति</string>
+    <string name="settings_app_privacy">AR Ruler की निजता नीति</string>
+    <string name="settings_history_limit">हिस्ट्री की सीमा</string>
+    <plurals name="settings_history_limit_choose">
+        <item quantity="one">आपके %1$s माप सहेजे गए हैं। फिर से सहेजने से पहले सीमा चुनें।</item>
+        <item quantity="other">आपके %1$s माप सहेजे गए हैं। फिर से सहेजने से पहले सीमा चुनें।</item>
+    </plurals>
+    <plurals name="settings_history_limit_body">
+        <item quantity="one">सबसे नए %1$s माप और उनकी फ़ोटो रखी जाती हैं। सीमा पूरी होने पर पुराने माप हटा दिए जाते हैं।</item>
+        <item quantity="other">सबसे नए %1$s माप और उनकी फ़ोटो रखी जाती हैं। सीमा पूरी होने पर पुराने माप हटा दिए जाते हैं।</item>
+    </plurals>
+    <plurals name="settings_limit_confirm_title">
+        <item quantity="one">सिर्फ़ सबसे नए %1$s माप रखें?</item>
+        <item quantity="other">सिर्फ़ सबसे नए %1$s माप रखें?</item>
+    </plurals>
+    <plurals name="settings_limit_confirm_body">
+        <item quantity="one">इससे %1$s पुराना माप और उसकी फ़ोटो मिट जाएंगे।</item>
+        <item quantity="other">इससे %1$s पुराने माप और उनकी फ़ोटो मिट जाएंगी।</item>
+    </plurals>
+    <string name="settings_limit_confirm_action">पुराने रिकॉर्ड हटाएं</string>
+    <string name="settings_angle_units">कोण की इकाइयां</string>
+    <string name="settings_guidance_title">थोड़ी मदद</string>
+    <string name="settings_guidance_body">अच्छी रोशनी वाले, बनावट वाले फ़र्श, टेबल या दीवार पर फ़ोन धीरे-धीरे हिलाएं। जब निशाना हरा हो जाए, तो शुरुआती पॉइंट पर निशाना लगाएं और + दबाएं। अगले पॉइंट पर जाएं और यही दोहराएं।\n\nदूरी में पॉइंट जोड़ियों में लगते हैं: एक दूरी पूरी करने के बाद, पहली दूरी मिटाए बिना दूसरी जोड़ने के लिए दो बार + दबाएं। “सहेजें” सभी पूरी दूरियों को एक ही फ़ोटो में साथ रखता है। सहेजने से पहले मौजूदा जोड़ी पूरी करें या “पूर्ववत” से उसका शुरुआती पॉइंट हटाएं। पथ जुड़े हुए हिस्से जोड़ता है, हर हिस्से पर उसकी लंबाई लिखी होती है; नतीजे वाले पैनल में कुल लंबाई दिखती है। क्षेत्रफल मोड में, एक ही समतल सतह पर क्रम से कम से कम तीन कोने लगाएं, फिर पहले पॉइंट या “क्षेत्र बंद करें” पर टैप करें। भरी हुई आकृति अर्ध-पारदर्शी रहती है, ताकि आप सतह देख सकें। बंद करने के बाद नया क्षेत्र शुरू करने के लिए + दबाएं। कोण में तीन पॉइंट लगते हैं, दूसरा पॉइंट शीर्ष होता है।\n\nकिसी लगाए गए पॉइंट को चुनने के लिए उस पर या “पॉइंट खिसकाएं” में उसके नंबर पर टैप करें। उसकी नई जगह पर निशाना लगाएं और “खिसकाएं” पर टैप करें। रद्द करने के लिए “रद्द करें” पर या चुने गए पॉइंट पर फिर से टैप करें। “पूर्ववत” पहले बंद क्षेत्र को फिर से खोलता है, उसके बाद कोने हटाता है। बाकी मामलों में यह आख़िरी पॉइंट हटाता है। “मिटाएं” से सब फिर से शुरू होता है। “सहेजें” माप को हिस्ट्री में रखता है। इकाइयां बदलने से सिर्फ़ दिखावट बदलती है, आपके पॉइंट नहीं।\n\nAR अनुमानित माप देता है। चमकदार या सादी सतहें और ट्रैकिंग टूटने से सटीकता कम हो सकती है।\n\nसभी माप आपके डिवाइस पर ही रहते हैं। न अकाउंट, न विज्ञापन, न एनालिटिक्स। हिस्ट्री डिफ़ॉल्ट रूप से सबसे नए 20 माप रखती है; सेटिंग में बड़ी सीमा चुनें। कैमरे से लिया गया माप सहेजने पर, माप दिखाने वाली एक फ़ोटो भी इस डिवाइस पर सहेजी जाती है। हिस्ट्री में या बड़ी फ़ोटो पर “फ़ोटो शेयर करें” माप वाली सहेजी गई फ़ोटो को Android के शेयरिंग टूल से भेजता है। “टेक्स्ट शेयर करें” इसके बजाय नतीजा भेजता है। किसी रिकॉर्ड की फ़ोटो हटाने के लिए रिकॉर्ड हटाएं या “हिस्ट्री साफ़ करें” चुनें।</string>
+</resources>

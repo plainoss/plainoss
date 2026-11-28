@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared buttons -->
+
+    <!-- Short button that closes a dialog or stops moving a point without changing anything. -->
+    <string name="common_cancel">İptal</string>
+    <!-- Short button that copies a measurement result to the clipboard. -->
+    <string name="common_copy">Kopyala</string>
+    <!-- Short button that closes an error dialog. -->
+    <string name="common_ok">Tamam</string>
+
+    <!-- Measurement modes. Short labels in a segmented selector with four options side by side: keep them compact. -->
+
+    <!-- Mode that measures the straight distance between two points. -->
+    <string name="mode_distance">Mesafe</string>
+    <!-- Mode that measures the total length of several connected lines. -->
+    <string name="mode_path">Yol</string>
+    <!-- Mode that measures the surface area of a shape. -->
+    <string name="mode_area">Alan</string>
+    <!-- Mode that measures the angle between two lines. -->
+    <string name="mode_angle">Açı</string>
+
+    <!-- Unit names in the unit picker. The unit symbol (m, cm, in …) is shown separately. -->
+
+    <string name="unit_meters">Metre</string>
+    <string name="unit_centimeters">Santimetre</string>
+    <string name="unit_millimeters">Milimetre</string>
+    <string name="unit_inches">İnç</string>
+    <string name="unit_feet">Fit</string>
+    <string name="unit_yards">Yarda</string>
+    <!-- Short chip label for the angle unit, followed by its symbol. -->
+    <string name="unit_degrees">Derece °</string>
+    <!-- Short chip label for the angle unit radians. -->
+    <string name="unit_radians">Radyan</string>
+    <!-- Title of the unit picker sheet. -->
+    <string name="unit_sheet_title">Ölçü birimleri</string>
+    <string name="unit_sheet_subtitle">Seçiminiz bir sonraki kullanım için kaydedilir.</string>
+
+    <!-- Main screen -->
+
+    <!-- Screen reader label of the top icon button that opens the measurement history. -->
+    <string name="main_history_description">Kaydedilen ölçümler</string>
+    <!-- Screen reader label of the top icon button that opens settings and help. -->
+    <string name="main_settings_description">Ayarlar ve yardım</string>
+    <!-- Short status chip at the top: the camera permission is missing. -->
+    <string name="main_status_camera_needed">Kamera erişimi gerekli</string>
+    <!-- Short status chip at the top: the AR camera could not start. -->
+    <string name="main_status_camera_unavailable">Kamera kullanılamıyor</string>
+    <!-- Short status chip at the top: AR tracking stopped while points are placed. -->
+    <string name="main_status_tracking_paused">İzleme duraklatıldı</string>
+    <!-- Short status chip at the top: a surface is under the crosshair and a point can be placed. -->
+    <string name="main_status_surface_found">Yüzey bulundu</string>
+    <!-- Short status chip at the top: still looking for a surface. -->
+    <string name="main_status_finding_surface">Yüzey aranıyor</string>
+
+    <!-- Camera card, shown instead of the camera when access is missing or AR cannot start. -->
+
+    <string name="camera_unavailable_title">AR kamera kullanılamıyor</string>
+    <string name="camera_permission_title">Kameranızla ölçün</string>
+    <string name="camera_permission_body">Gerçek yüzeylere nokta yerleştirmek için kamera erişimine izin verin. Kamera görüntüsü bu cihazdan çıkmaz.</string>
+    <!-- Short button that tries to start the AR camera again. -->
+    <string name="camera_retry">Yeniden dene</string>
+    <!-- Short button that asks for the camera permission. -->
+    <string name="camera_allow">Kameraya izin ver</string>
+    <!-- Button that opens this app's page in Android settings. -->
+    <string name="camera_open_settings">Uygulama ayarlarını aç</string>
+
+    <!-- Measurement panel -->
+
+    <!-- Screen reader state of the measurement panel when its details are shown. -->
+    <string name="measure_details_expanded">Genişletildi</string>
+    <!-- Screen reader state of the measurement panel when its details are hidden. -->
+    <string name="measure_details_collapsed">Daraltıldı</string>
+    <!-- Screen reader action of the measurement panel ("double-tap to …"). -->
+    <string name="measure_details_collapse">Ölçüm ayrıntılarını daralt</string>
+    <!-- Screen reader action of the measurement panel ("double-tap to …"). -->
+    <string name="measure_details_expand">Ölçüm ayrıntılarını genişlet</string>
+    <!-- Small panel heading while a measurement follows the crosshair. %1$s: mode name such as "Distance". -->
+    <string name="measure_header_preview">%1$s · önizleme</string>
+    <!-- Small panel heading after the area shape was closed. -->
+    <string name="measure_header_area_closed">Alan · kapalı</string>
+    <!-- Small panel heading while area corners are being placed. -->
+    <string name="measure_header_area_drawing">Alan · çiziliyor</string>
+    <!-- Small panel heading in Path mode; the large number below is the total length. -->
+    <string name="measure_header_path_total">Yol · toplam</string>
+    <!-- Small panel heading when the details are hidden; tapping shows them. %1$s: heading such as "Distance" or "Area · closed". Keep the arrow. -->
+    <string name="measure_header_collapsed">%1$s · Ayrıntılar ▾</string>
+    <!-- Small panel heading when the details are shown; tapping hides them. %1$s: heading such as "Distance" or "Area · closed". Keep the arrow. -->
+    <string name="measure_header_expanded">%1$s · Ayrıntıları gizle ▴</string>
+    <!-- Large result text when several distances were measured at once. %1$s: number of distances. -->
+    <plurals name="measure_distance_count">
+        <item quantity="one">%1$s mesafe</item>
+        <item quantity="other">%1$s mesafe</item>
+    </plurals>
+    <!-- Short button that finishes the area shape. Also referred to by name in hints. -->
+    <string name="measure_close_area">Alanı kapat</string>
+    <!-- Short button that saves the measurement to history. -->
+    <string name="measure_save">Kaydet</string>
+    <!-- Hint while moving a point. "Move" is the name of the round button that confirms the new position. -->
+    <string name="measure_hint_move">Yeni konuma doğrultun, ardından Taşı düğmesine dokunun</string>
+    <!-- Hint while drawing an area. "Close area" is the name of a button. -->
+    <string name="measure_hint_close_area">Bitirmek için ilk noktaya veya Alanı kapat düğmesine dokunun</string>
+    <string name="measure_hint_area_min">Alanı kapatmak için en az 3 köşe yerleştirin</string>
+    <!-- Count of placed points in the measurement details. %1$s: number of points. -->
+    <plurals name="measure_point_count">
+        <item quantity="one">%1$s nokta</item>
+        <item quantity="other">%1$s nokta</item>
+    </plurals>
+    <!-- Screen reader label of the Copy button in the measurement details. -->
+    <string name="measure_copy_description">Ölçümü kopyala</string>
+    <!-- "+" is the round button that places points; keep the symbol. -->
+    <string name="measure_area_closed_detail">Alan kapatıldı · yenisi için + düğmesine basın</string>
+    <!-- Result if the point under the crosshair were added. %1$s: measurement such as "1.25 m". -->
+    <string name="measure_with_next_point">"Sonraki noktayla  %1$s"</string>
+    <!-- Perimeter of a closed area. %1$s: length such as "14 m". -->
+    <string name="measure_perimeter">"Çevre  %1$s"</string>
+    <!-- Perimeter of the corners placed so far, before the area is closed. %1$s: length such as "14 m". -->
+    <string name="measure_perimeter_placed">"Şu ana kadarki çevre  %1$s"</string>
+    <!-- Number of lines in Path mode. %1$s: number of lines. -->
+    <plurals name="measure_segment_count">
+        <item quantity="one">%1$s bağlı parça</item>
+        <item quantity="other">%1$s bağlı parça</item>
+    </plurals>
+    <!-- In Angle mode, the second of three points is the corner of the angle. -->
+    <string name="measure_angle_vertex_hint">İkinci nokta açının köşesidir</string>
+    <!-- One line of a detail list. %1$s and %2$s: numbers of the start and end point, %3$s: its length such as "3 m". -->
+    <string name="measure_segment_row">"%1$s–%2$s  %3$s"</string>
+    <!-- Length label drawn next to a line on the camera image and photo. %1$s and %2$s: numbers of the start and end point, %3$s: length such as "3 m". -->
+    <string name="measure_segment_label">%1$s–%2$s: %3$s</string>
+    <!-- Short label in front of numbered chips that select a point to move. -->
+    <string name="measure_move_point_label">Noktayı taşı</string>
+    <!-- Screen reader label of a numbered point chip. %1$s: point number. -->
+    <string name="measure_move_point_description">%1$s numaralı noktayı taşı</string>
+
+    <!-- Measurement controls: Undo, the round + button and Clear. -->
+
+    <!-- Screen reader label of the Undo button after an area was closed: Undo opens the shape again. -->
+    <string name="measure_reopen_area">Alanı yeniden aç</string>
+    <!-- Screen reader label of the Undo button. -->
+    <string name="measure_undo_description">Son noktayı geri al</string>
+    <!-- Very short caption under the Undo icon button. -->
+    <string name="measure_undo">Geri al</string>
+    <!-- Screen reader label of the round button while moving a point to the crosshair ("target"). -->
+    <string name="measure_move_to_target">Seçili noktayı hedefe taşı</string>
+    <!-- Screen reader label of the round button after an area was closed. "target" is the crosshair. -->
+    <string name="measure_new_area_at_target">Hedefte yeni bir alan başlat</string>
+    <!-- Screen reader label of the round + button. "target" is the crosshair in the center. -->
+    <string name="measure_place_at_target">Hedefe nokta yerleştir</string>
+    <!-- Very short text inside the round button while moving a point. -->
+    <string name="measure_move">Taşı</string>
+    <!-- Screen reader label of the Clear button. -->
+    <string name="measure_clear_description">Ölçümü temizle</string>
+    <!-- Very short caption under the Clear icon button: removes all points. -->
+    <string name="measure_clear">Temizle</string>
+
+    <!-- Notices in the measurement panel -->
+
+    <string name="measure_notice_paused_ready">İzleme duraklatıldı · son ölçüm gösteriliyor</string>
+    <string name="measure_notice_paused_aim">İzleme duraklatıldı · tekrar noktaya doğrultun</string>
+    <string name="measure_notice_outside_view">Çizgi görüş alanı dışında · tekrar noktalarınıza doğrultun</string>
+    <!-- The line is hidden behind the panels at the top or bottom of the screen. -->
+    <string name="measure_notice_behind_controls">Çizgi kontrollerin arkasında · tekrar noktalarınıza doğrultun</string>
+    <string name="measure_notice_overlap">Bu noktalar üst üste · bir noktayı taşıyın</string>
+    <!-- The line points straight at the camera, so it looks like a dot. -->
+    <string name="measure_notice_edge_on">Ölçüm çizgisini görmek için yana doğru hareket edin</string>
+
+    <!-- Step-by-step guidance in the measurement panel. "+" is the round button that places points; keep the symbol. "Move" is a button name. -->
+
+    <!-- %1$s: number of the point being moved. -->
+    <string name="measure_guide_move_point">%1$s numaralı noktayı taşıyın: doğrultun, ardından Taşı düğmesine dokunun</string>
+    <string name="measure_guide_area_closed">Alan kapatıldı · Kaydedin veya yenisi için + düğmesine basın</string>
+    <string name="measure_guide_find_surface">Telefonu dokulu bir yüzey üzerinde yavaşça gezdirin</string>
+    <string name="measure_guide_distances_done">Tüm mesafeleri kaydedin veya yenisi için + düğmesine basın</string>
+    <!-- %1$s: number of the distance, such as 2 for the second distance. -->
+    <string name="measure_guide_distance_end">%1$s. mesafenin bitiş noktasını yerleştirin</string>
+    <string name="measure_guide_ready">Ölçüm hazır. Kaydedin veya yeni bir ölçüme başlayın.</string>
+    <string name="measure_guide_start">Başlangıç noktanıza doğrultun, ardından + düğmesine basın</string>
+    <!-- The vertex is the corner point of the angle. -->
+    <string name="measure_guide_angle_vertex">Açınızın köşe noktasını yerleştirin</string>
+    <!-- An angle has two arms (lines) meeting at its corner. -->
+    <string name="measure_guide_angle_arm">İkinci kolun ucunu yerleştirin</string>
+    <string name="measure_guide_area_corner">Sonraki köşeyi aynı düz yüzeye yerleştirin</string>
+    <string name="measure_guide_next">Sonraki noktaya doğrultun, ardından + düğmesine basın</string>
+
+    <!-- Saving -->
+
+    <!-- Default name of a new saved measurement; the user can rename it. -->
+    <string name="measure_default_name">AR ölçümü</string>
+    <!-- Short message after saving. %1$s: result such as "1.25 m". -->
+    <string name="measure_saved">Kaydedildi: %1$s</string>
+    <string name="measure_save_failed">Ölçüm ve fotoğraf kaydedilemedi. Telefonu sabit tutup tekrar deneyin.</string>
+    <!-- Progress dialog while a measurement and its photo are saved. -->
+    <string name="measure_saving">Kaydediliyor…</string>
+    <!-- Text drawn at the bottom of a saved photo in Path mode. %1$s: total length such as "7 m". -->
+    <string name="measure_photo_path_total">Yol toplamı: %1$s</string>
+    <!-- Text drawn at the bottom of a saved photo. %1$s: mode name such as "Area", %2$s: result such as "12 m²". -->
+    <string name="measure_photo_summary">%1$s: %2$s</string>
+
+    <!-- History -->
+
+    <!-- Title of the history sheet. -->
+    <string name="history_title">Ölçümleriniz</string>
+    <!-- Subtitle of the history sheet before a history limit was chosen. %1$s: number of saved measurements. -->
+    <string name="history_subtitle_no_limit">Bu cihazda kayıtlı · %1$s · ayarlardan bir sınır seçin</string>
+    <!-- Subtitle of the history sheet. %1$s: number of saved measurements, %2$s: the maximum, such as "5 of 20". -->
+    <string name="history_subtitle">Bu cihazda kayıtlı · %1$s / %2$s</string>
+    <!-- Title shown when the history is empty. -->
+    <string name="history_empty_title">Tertemiz bir sayfa</string>
+    <string name="history_empty_body">Bir ölçüm kaydettiğinizde onu burada bulursunuz.</string>
+    <!-- Short button that shares all saved results as text. -->
+    <string name="history_share_all">Tüm metni paylaş</string>
+    <!-- Short button that copies all saved results. -->
+    <string name="history_copy_all">Tümünü kopyala</string>
+    <!-- Short button and dialog confirm button that delete all saved measurements. -->
+    <string name="history_clear">Geçmişi temizle</string>
+    <!-- Screen reader action of a history photo ("double-tap to …"). -->
+    <string name="history_open_photo">Ölçüm fotoğrafını aç</string>
+    <!-- Short button that renames a saved measurement. -->
+    <string name="history_rename">Yeniden adlandır</string>
+    <!-- Title of the rename dialog. -->
+    <string name="history_rename_title">Ölçümü yeniden adlandır</string>
+    <!-- Label of the text field in the rename dialog. -->
+    <string name="history_rename_label">Ad</string>
+    <!-- Short confirm button of the rename dialog. -->
+    <string name="history_rename_save">Adı kaydet</string>
+    <!-- Line under a saved result. %1$s: mode name such as "Area", %2$s: number of points. -->
+    <plurals name="history_record_summary">
+        <item quantity="one">%1$s · %2$s nokta</item>
+        <item quantity="other">%1$s · %2$s nokta</item>
+    </plurals>
+    <!-- Screen reader label of the delete icon of a saved measurement. %1$s: its result such as "1.25 m". -->
+    <string name="history_delete_description">%1$s ölçümünü sil</string>
+    <!-- Screen reader description of a saved photo. %1$s: measurement name, %2$s: result such as "1.25 m". -->
+    <string name="history_photo_description">%1$s: %2$s</string>
+    <string name="history_photo_unavailable">Fotoğraf kullanılamıyor</string>
+    <string name="history_no_photo">Fotoğraf kaydedilmedi</string>
+    <!-- Line under the name in the enlarged photo. %1$s: mode name such as "Area", %2$s: result such as "12 m²". -->
+    <string name="history_photo_subtitle">%1$s · %2$s</string>
+    <!-- Short button that closes the enlarged photo. -->
+    <string name="history_close_photo">Fotoğrafı kapat</string>
+    <!-- Title of the confirmation dialog for clearing the history. -->
+    <string name="history_clear_title">Kaydedilen ölçümler silinsin mi?</string>
+    <!-- %1$s: number of saved measurements. -->
+    <plurals name="history_clear_body">
+        <item quantity="one">Bu işlem kaydedilen %1$s ölçümü ve fotoğrafını bu cihazdan kaldırır.</item>
+        <item quantity="other">Bu işlem kaydedilen %1$s ölçümün tamamını ve fotoğraflarını bu cihazdan kaldırır.</item>
+    </plurals>
+    <string name="history_update_failed">Geçmiş güncellenemedi. Lütfen tekrar deneyin.</string>
+    <!-- Short message when saving is blocked until a history limit is chosen in settings. -->
+    <string name="history_choose_limit_first">Kaydetmeden önce geçmiş sınırınızı seçin</string>
+
+    <!-- Sharing -->
+
+    <!-- Short message after copying. -->
+    <string name="share_copied">Panoya kopyalandı</string>
+    <!-- Clipboard label of copied measurements; some phones show it in their clipboard preview. -->
+    <string name="share_clip_label">AR Ruler ölçümü</string>
+    <!-- Title of Android's share sheet for text. -->
+    <string name="share_text_chooser">Ölçümleri paylaş</string>
+    <!-- Title of Android's share sheet for a photo. -->
+    <string name="share_photo_chooser">Ölçüm fotoğrafını paylaş</string>
+    <!-- Short button that shares the saved photo. -->
+    <string name="share_photo">Fotoğrafı paylaş</string>
+    <!-- Short button that shares one result as text. -->
+    <string name="share_text">Metni paylaş</string>
+    <!-- One shared or copied measurement. %1$s: mode name such as "Area", %2$s: result such as "12 m²", %3$s: measurement name. -->
+    <string name="share_record_text">%1$s: %2$s (%3$s)</string>
+    <!-- Text sent with a shared photo. %1$s: measurement name, %2$s: mode name such as "Area", %3$s: result such as "12 m²". -->
+    <string name="share_photo_text">%1$s · %2$s: %3$s</string>
+    <!-- Clipboard label of a shared photo; some apps show it. -->
+    <string name="share_photo_clip_label">Ölçüm fotoğrafı</string>
+    <string name="share_photo_error_title">Fotoğraf paylaşılamadı</string>
+    <string name="share_photo_error_body">Fotoğraf kullanılamıyor veya hazırlanamadı. Ölçümü yine de metin olarak paylaşabilirsiniz.</string>
+
+    <!-- Settings and help -->
+
+    <!-- Title of the settings and help sheet. -->
+    <string name="settings_title">Kendinize göre ayarlayın</string>
+    <string name="settings_subtitle">Basit araçlar. Fazlası yok.</string>
+    <!-- Keep "Google Play Services for AR" and "ARCore" as product names. -->
+    <string name="settings_arcore_notice">Kamera ölçümleri, Google tarafından sağlanan Google Play Services for AR (ARCore) hizmetini kullanır. Bu hizmet Google\'ın Gizlilik Politikası\'na tabidir.</string>
+    <!-- Link button to Google's privacy policy. -->
+    <string name="settings_google_privacy">Google Gizlilik Politikası</string>
+    <!-- Link button to this app's privacy policy. "AR Ruler" is the app name. -->
+    <string name="settings_app_privacy">AR Ruler gizlilik politikası</string>
+    <!-- Heading of the history limit setting. -->
+    <string name="settings_history_limit">Geçmiş sınırı</string>
+    <!-- Shown when more measurements were saved than the default limit allows. %1$s: number of saved measurements. -->
+    <plurals name="settings_history_limit_choose">
+        <item quantity="one">%1$s kayıtlı ölçümünüz var. Yeniden kaydetmeden önce bir sınır seçin.</item>
+        <item quantity="other">%1$s kayıtlı ölçümünüz var. Yeniden kaydetmeden önce bir sınır seçin.</item>
+    </plurals>
+    <!-- Explains the history limit. %1$s: the chosen limit, 20, 50, 100 or 200. -->
+    <plurals name="settings_history_limit_body">
+        <item quantity="one">Son %1$s ölçüm ve fotoğrafları saklanır. Sınır dolunca eski kayıtlar kaldırılır.</item>
+        <item quantity="other">Son %1$s ölçüm ve fotoğrafları saklanır. Sınır dolunca eski kayıtlar kaldırılır.</item>
+    </plurals>
+    <!-- Title of the dialog confirming a lower history limit. %1$s: the new limit, 20, 50, 100 or 200. -->
+    <plurals name="settings_limit_confirm_title">
+        <item quantity="one">Yalnızca son %1$s ölçüm saklansın mı?</item>
+        <item quantity="other">Yalnızca son %1$s ölçüm saklansın mı?</item>
+    </plurals>
+    <!-- %1$s: number of measurements that will be deleted. -->
+    <plurals name="settings_limit_confirm_body">
+        <item quantity="one">Bu işlem %1$s eski ölçümü ve fotoğrafını siler.</item>
+        <item quantity="other">Bu işlem %1$s eski ölçümü ve fotoğraflarını siler.</item>
+    </plurals>
+    <!-- Confirm button of the history limit dialog. -->
+    <string name="settings_limit_confirm_action">Eski kayıtları sil</string>
+    <!-- Heading of the angle unit setting. -->
+    <string name="settings_angle_units">Açı birimleri</string>
+    <!-- Heading of the help text. -->
+    <string name="settings_guidance_title">Kısa bir rehber</string>
+    <!-- Help text. "+", "Save", "Close area", "Move point", "Move", "Cancel", "Undo", "Clear", "Share photo" and "Share text" are the names of buttons and labels in the app: use the same translations as those. -->
+    <string name="settings_guidance_body">Telefonunuzu iyi aydınlatılmış, dokulu bir zemin, masa veya duvar üzerinde yavaşça gezdirin. Hedef yeşile döndüğünde başlangıç noktanıza doğrultun ve + düğmesine basın. Sonraki noktaya geçip aynı adımı tekrarlayın.\n\nMesafe nokta çiftleriyle çalışır: bir mesafeyi tamamladıktan sonra ilkini silmeden yenisini eklemek için + düğmesine iki kez basın. Kaydet, tamamlanan tüm mesafeleri tek bir fotoğrafta birlikte saklar. Kaydetmeden önce mevcut çifti tamamlayın veya başlangıç noktasını Geri al ile kaldırın. Yol, her biri uzunluğuyla etiketlenen bağlı parçalar ekler; sonuç panelinde toplam gösterilir. Alan için tek bir düz yüzeye sırayla en az üç köşe yerleştirin, ardından ilk noktaya veya Alanı kapat düğmesine dokunun. Yüzeyi görebilmeniz için doldurulan şekil yarı saydam kalır. Kapattıktan sonra yeni bir alan başlatmak için + düğmesine basın. Açı üç nokta kullanır; ikinci nokta açının köşesidir.\n\nYerleştirilmiş bir noktayı seçmek için noktaya veya Noktayı taşı bölümündeki numarasına dokunun. Yeni konumuna doğrultun ve Taşı düğmesine dokunun. Vazgeçmek için İptal düğmesine veya seçili noktaya tekrar dokunun. Geri al, köşeleri kaldırmadan önce kapalı bir alanı yeniden açar. Aksi halde son noktayı kaldırır. Temizle ile baştan başlarsınız. Kaydet, ölçümü geçmişte saklar. Birimler, noktalarınızı değiştirmeden yalnızca gösterimi değiştirir.\n\nAR yalnızca tahmini bir değer verir. Yansıtıcı veya düz renkli yüzeyler ve izlemenin kaybolması doğruluğu azaltabilir.\n\nTüm ölçümler cihazınızda kalır. Hesap, reklam veya analiz yok. Geçmiş varsayılan olarak son 20 kaydı saklar; ayarlardan daha yüksek bir sınır seçebilirsiniz. Bir kamera ölçümü kaydedildiğinde, ölçüm çizimini içeren bir fotoğraf da bu cihaza kaydedilir. Geçmişteki veya büyütülmüş görünümdeki Fotoğrafı paylaş, kaydedilen görüntüyü ölçüm çizimiyle birlikte Android\'in paylaşım araçlarıyla gönderir. Metni paylaş ise yalnızca sonucu gönderir. Bir kaydın fotoğrafını kaldırmak için kaydı silin veya geçmişi temizleyin.</string>
+</resources>

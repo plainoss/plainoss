@@ -21,6 +21,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import app.plainoss.arruler.R
 import app.plainoss.arruler.ar.ArFrame
 import app.plainoss.arruler.core.*
 
@@ -192,6 +194,14 @@ internal fun PracticeCanvas(
     onTap: (Point3D) -> Unit,
 ) {
     val paint = remember { Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER } }
+    val canvasDescription = stringResource(R.string.dev_practice_canvas_description)
+    // Resolved in composition, not in the draw pass.
+    val segmentLabels = snapshot.segments.map { segment ->
+        stringResource(R.string.measure_segment_label, "${segment.startIndex + 1}",
+            "${segment.endIndex + 1}", formatDistance(segment.length, unit))
+    }
+    val gridLabel = stringResource(
+        if (snap) R.string.dev_grid_snap_on else R.string.dev_grid_snap_off, formatDistance(.5, unit))
     BoxWithConstraints(Modifier.fillMaxSize().background(Ink)) {
         val density = androidx.compose.ui.platform.LocalDensity.current
         val widthPx = with(density) { maxWidth.toPx() }
@@ -215,7 +225,7 @@ internal fun PracticeCanvas(
         fun project(p: Point3D) =
             Offset(origin.x + p.x.toFloat() * scale, origin.y + (p.z - p.y * .55).toFloat() * scale)
         Canvas(
-            Modifier.fillMaxSize().semantics { contentDescription = "Practice measurement canvas" }
+            Modifier.fillMaxSize().semantics { contentDescription = canvasDescription }
                 .pointerInput(snapshot, snap, scale, selectedPoint) {
                 detectTapGestures { tap ->
                     val hit =
@@ -268,13 +278,13 @@ internal fun PracticeCanvas(
             (0 until points.lastIndex step step).forEach { index ->
                 drawLine(Lime, points[index], points[index + 1], 3.dp.toPx())
             }
-            snapshot.segments.forEach { segment ->
+            snapshot.segments.forEachIndexed { segmentIndex, segment ->
                 val mid = (points[segment.startIndex] + points[segment.endIndex]) / 2f
                 paint.textSize = 16.sp.toPx()
                 paint.color = android.graphics.Color.WHITE
                 paint.setShadowLayer(6.dp.toPx(), 0f, 1f, android.graphics.Color.BLACK)
                 drawContext.canvas.nativeCanvas.drawText(
-                    "${segment.startIndex + 1}–${segment.endIndex + 1}: ${formatDistance(segment.length, unit)}",
+                    segmentLabels[segmentIndex],
                     mid.x, mid.y - 20.dp.toPx(), paint)
             }
             paint.textSize = 12.sp.toPx()
@@ -292,7 +302,7 @@ internal fun PracticeCanvas(
             drawCircle(Lime.copy(alpha = .7f), 13.dp.toPx(), t, style = Stroke(1.dp.toPx()))
             paint.color = android.graphics.Color.rgb(178, 189, 181)
             drawContext.canvas.nativeCanvas.drawText(
-                "Grid: ${formatDistance(.5, unit)} · ${if (snap) "snap on" else "snap off"}",
+                gridLabel,
                 size.width / 2,
                 size.height * .24f,
                 paint,

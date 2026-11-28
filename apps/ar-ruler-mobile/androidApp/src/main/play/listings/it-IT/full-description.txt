@@ -1,0 +1,29 @@
+Strumenti semplici. Gratuiti e open source. Niente pubblicità, niente fronzoli, niente seccature.
+
+È l'approccio PlainOSS: strumenti utili, senza complicazioni inutili. Nessun account richiesto.
+
+AR Ruler ti aiuta a stimare le misure di tutti i giorni con la fotocamera del tuo Android. Posiziona i punti su una superficie rilevata, regolali e conserva i risultati che ti servono.
+
+QUATTRO MODI DI MISURARE
+• Distanza: misura tra due punti.
+• Percorso: somma segmenti collegati.
+• Area: segna i vertici di una superficie piana e chiudi la forma.
+• Angolo: posiziona tre punti, con quello centrale come vertice.
+
+MENO INGOMBRI, PIÙ FOTOCAMERA
+Il risultato e il pulsante Salva restano sempre a portata di mano. Espandi i dettagli quando vuoi cambiare modalità, copiare un risultato o regolare singoli punti. Annulla un passaggio o cancella la misura e ricomincia.
+
+CONSERVA I NUMERI CHE CONTANO
+Ogni misura salvata con la fotocamera include una foto con la misura sovrapposta, così vedi cosa hai misurato. Tocca le foto per ingrandirle, rinomina le voci oppure elimina voci e foto singolarmente o cancellando la cronologia. Per impostazione predefinita vengono conservati 20 salvataggi; nelle impostazioni puoi scegliere 50, 100 o 200. Copia un risultato, condividi il testo della misura o una foto salvata con la misura sovrapposta tramite le funzioni di condivisione di Android. Passa tra metri, centimetri, millimetri, pollici, piedi e iarde; usa gradi o radianti per gli angoli. Le unità scelte vengono ricordate.
+
+NESSUN ACCOUNT. NIENTE PUBBLICITÀ.
+PlainOSS non aggiunge SDK pubblicitari o di analisi. Misure, cronologia e preferenze restano sul tuo dispositivo, a meno che tu non scelga di copiarle o condividerle. Le foto vengono salvate in privato sul tuo dispositivo quando tocchi Salva.
+
+PRIMA DI MISURARE
+Servono un dispositivo compatibile con ARCore e Google Play Services for AR. Il tracciamento funziona meglio con una buona illuminazione e su superfici con texture evidenti. La precisione varia in base alla scena, alla distanza e alla qualità del tracciamento. I risultati sono stime e non sostituiscono strumenti di misura di precisione o destinati a usi critici per la sicurezza.
+
+Google Play Services for AR è fornito da Google e segue proprie pratiche in materia di dati. Per i dettagli, leggi l'informativa sulla privacy collegata.
+
+OPEN SOURCE
+Consulta il codice sorgente, segnala problemi o contribuisci su GitHub:
+https://github.com/plainoss/plainoss

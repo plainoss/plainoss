@@ -89,13 +89,6 @@
         <item>வடக்கு-வடமேற்கு</item>
     </string-array>
 
-    <!-- Sky tab: details panel at the bottom -->
-    <!-- Screen reader click labels of the details panel. -->
-    <string name="sky_details_show">சூரிய விவரங்களைக் காட்டு</string>
-    <string name="sky_details_hide">சூரிய விவரங்களை மறை</string>
-    <!-- Screen reader state of the details panel. -->
-    <string name="sky_details_expanded">விரிக்கப்பட்டது</string>
-    <string name="sky_details_collapsed">சுருக்கப்பட்டது</string>
     <!-- Shown instead of a sunrise or sunset time when there is none today. -->
     <string name="sky_peek_none">இல்லை</string>
     <!-- Short label in front of the day length, e.g. "Day 8 h 45 min". -->

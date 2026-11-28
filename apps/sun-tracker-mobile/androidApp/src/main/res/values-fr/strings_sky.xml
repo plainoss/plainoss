@@ -89,13 +89,6 @@
         <item>nord-nord-ouest</item>
     </string-array>
 
-    <!-- Sky tab: details panel at the bottom -->
-    <!-- Screen reader click labels of the details panel. -->
-    <string name="sky_details_show">Afficher les détails du soleil</string>
-    <string name="sky_details_hide">Masquer les détails du soleil</string>
-    <!-- Screen reader state of the details panel. -->
-    <string name="sky_details_expanded">Développé</string>
-    <string name="sky_details_collapsed">Réduit</string>
     <!-- Shown instead of a sunrise or sunset time when there is none today. -->
     <string name="sky_peek_none">aucun</string>
     <!-- Short label in front of the day length, e.g. "Day 8 h 45 min". -->

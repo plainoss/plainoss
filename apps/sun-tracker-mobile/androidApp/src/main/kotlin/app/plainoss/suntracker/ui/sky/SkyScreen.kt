@@ -8,9 +8,13 @@ import android.provider.Settings
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -27,6 +31,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -35,14 +40,16 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.windowInsetsTopHeight
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.unit.toSize
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -121,8 +128,7 @@ fun SkyScreen(
     )
     val reducedMotion = rememberReducedMotion()
     val glide = rememberTimeGlide(state.epochMillis, actions::scrubTo, reducedMotion)
-    var expanded by rememberSaveable { mutableStateOf(false) }
-    SkyStatusBarIcons(darkSky = palette.isDark)
+    val scroll = rememberScrollState()
 
     // Past tomorrow only on polar days; searched off the main thread since it can span months.
     val laterEvent by produceState<HorizonEvent?>(null, skyDay) {
@@ -134,92 +140,158 @@ fun SkyScreen(
     }
     val nextEvent = nextHorizonEvent(skyDay.horizonEvents + listOfNotNull(laterEvent), state.epochMillis)
 
-    // Layout measurements, in the sky canvas's coordinates, that the scene is drawn against.
-    var skyOrigin by remember { mutableStateOf<Rect?>(null) }
-    var arcBounds by remember { mutableStateOf<Rect?>(null) }
-    var heroBottom by remember { mutableFloatStateOf(0f) }
-    var panelHeight by remember { mutableIntStateOf(0) }
+    // Sky geometry measured relative to the sky canvas, so scrolling the page never changes it.
     val density = LocalDensity.current
-    val layout = skyLayout(skyOrigin, arcBounds, heroBottom, density)
-    // Landscape: the details panel sits on the right, the sky scene and arc use the left part.
-    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
-    val skyWidth = if (landscape) arcBounds?.let { it.right - (skyOrigin?.left ?: 0f) } else skyOrigin?.width
+    val measure = remember { SkyMeasure() }
+    var measured by remember { mutableStateOf<SkyMeasured?>(null) }
+    val remeasure = { measured = measure.result(density) }
+    val layout = measured?.layout
+    val skyWidth = measured?.skyWidth
     val frame = remember(skyDay, layout, skyWidth) {
         if (layout != null && skyWidth != null) SkyFrame.forTrack(skyDay.track, state.latitude, skyWidth, layout.arcTop, layout.horizon) else null
     }
     val segments = remember(skyDay, frame) { frame?.let { arcSegments(skyDay.track, it) }.orEmpty() }
+    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    var dockHeight by remember { mutableIntStateOf(0) }
+    var summaryHeight by remember { mutableIntStateOf(0) }
+    val dockDp = with(density) { dockHeight.toDp() }
 
-    Box(modifier.fillMaxSize().semantics { isTraversalGroup = true }) {
-        SkyCanvas(
-            place = state.place,
-            sun = sun,
-            skyDay = skyDay,
-            sky = sky,
-            darkSky = palette.isDark,
-            layout = layout,
-            frame = frame,
-            segments = segments,
-            description = skyDescription(LocalResources.current, sun.altitude, sun.azimuth, state.phase),
-            reducedMotion = reducedMotion,
-            onArcTap = glide,
-            modifier = Modifier
-                .fillMaxSize()
-                .onPlaced { skyOrigin = it.boundsInRoot() }
-                .semantics { traversalIndex = 1f },
-        )
-        Column(
-            Modifier
-                .fillMaxHeight()
-                .fillMaxWidth(if (landscape) LANDSCAPE_SKY_SHARE else 1f)
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
-                .semantics { isTraversalGroup = true; traversalIndex = 0f },
-        ) {
-            SkyTopBar(state.place, ui.isFavorite, chrome, onOpenSearch, onToggleFavorite = { actions.toggleFavorite(state.place) })
-            val locating = ui.locating == LocatingStatus.Locating
-            if (locating) LocatingHint(chrome)
-            // The open details sheet covers the hero; fade it so it does not show through.
-            val heroAlpha by animateFloatAsState(if (expanded) 0f else 1f, label = "heroAlpha")
-            if (!landscape) {
-                if (ui.isFallbackPlace) FallbackPlaceCard(state.place, locating, chrome, onRequestLocationPermission, onOpenSearch)
-                SkyHero(state, chrome, Modifier.onPlaced { heroBottom = it.boundsInRoot().bottom }.graphicsLayer { alpha = heroAlpha })
+    @Composable
+    fun Sky(modifier: Modifier) = SkyCanvas(
+        place = state.place,
+        sun = sun,
+        skyDay = skyDay,
+        sky = sky,
+        darkSky = palette.isDark,
+        layout = layout,
+        frame = frame,
+        segments = segments,
+        description = skyDescription(LocalResources.current, sun.altitude, sun.azimuth, state.phase),
+        reducedMotion = reducedMotion,
+        onArcTap = glide,
+        modifier = modifier.onPlaced { measure.sky = it.unclippedBounds(); remeasure() },
+    )
+
+    val locating = ui.locating == LocatingStatus.Locating
+    val arcArea = Modifier.onPlaced { measure.arc = it.unclippedBounds(); remeasure() }
+    val heroBottom = Modifier.onPlaced { measure.heroBottom = it.unclippedBounds().bottom; remeasure() }
+    val card = @Composable { cardModifier: Modifier ->
+        SkyDetailsCard(state, skyDay, nextEvent, actions, cardModifier, onSummaryHeightChange = { summaryHeight = it })
+    }
+
+    BoxWithConstraints(modifier.fillMaxSize().semantics { isTraversalGroup = true }) {
+        val statusBarPx = WindowInsets.statusBars.getTop(density)
+        if (!landscape) {
+            // The sky fills the screen above the dock, leaving the details card's summary in view;
+            // scrolling reveals the rest of the card.
+            val summaryDp = with(density) { summaryHeight.toDp() }
+            val pageHeight = (maxHeight - dockDp - summaryDp).coerceAtLeast(MinSkyPage)
+            val cardTopPx = with(density) { pageHeight.toPx() }
+            // The dark card under the status bar needs light icons; read lazily so scrolling
+            // recomposes only when the answer changes.
+            val cardUnderStatusBar by remember(cardTopPx, statusBarPx) { derivedStateOf { scroll.value > cardTopPx - statusBarPx } }
+            SkyStatusBarIcons(darkSky = palette.isDark || cardUnderStatusBar)
+            Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
+                Box(Modifier.fillMaxWidth().height(pageHeight + CardCorner).semantics { traversalIndex = 1f }) {
+                    Sky(Modifier.fillMaxSize())
+                    Column(
+                        Modifier
+                            .fillMaxSize()
+                            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
+                            .semantics { isTraversalGroup = true; traversalIndex = 0f },
+                    ) {
+                        SkyTopBar(state.place, ui.isFavorite, chrome, onOpenSearch, onToggleFavorite = { actions.toggleFavorite(state.place) })
+                        if (locating) LocatingHint(chrome)
+                        if (ui.isFallbackPlace) FallbackPlaceCard(state.place, locating, chrome, onRequestLocationPermission, onOpenSearch)
+                        SkyHero(state, chrome, heroBottom)
+                        Spacer(Modifier.weight(1f).fillMaxWidth().then(arcArea))
+                        // The card's rounded top overlaps the sky by this much.
+                        Spacer(Modifier.height(CardCorner))
+                    }
+                }
+                card(Modifier.offset(y = -CardCorner).semantics { traversalIndex = 2f })
+                // Keeps the end of the card clear of the dock (less the card's overlap).
+                Spacer(Modifier.height((dockDp - CardCorner).coerceAtLeast(0.dp)))
             }
-            Spacer(Modifier.weight(1f).fillMaxWidth().onPlaced { arcBounds = it.boundsInRoot() })
-            if (!landscape) Spacer(Modifier.height(with(density) { panelHeight.toDp() }))
-        }
-        if (landscape) {
-            // Landscape: time and the place prompt sit above the details panel on the right,
-            // leaving the left side's full height to the sky and the sun's arc.
+            // Once the page scrolls, text would slide under the status bar icons: back them with
+            // the sky's top colour, or the card's ink once the card reaches the top.
+            val scrolled by remember { derivedStateOf { scroll.value > 0 } }
+            if (scrolled) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .windowInsetsTopHeight(WindowInsets.statusBars)
+                        .drawBehind { drawRect(if (cardUnderStatusBar) PanelInk else sky.zenith) },
+                )
+            }
+        } else {
+            // Landscape: the sky and its arc keep the left side; the right column scrolls.
+            SkyStatusBarIcons(darkSky = palette.isDark)
+            Sky(Modifier.fillMaxSize().semantics { traversalIndex = 1f })
+            Column(
+                Modifier
+                    .fillMaxHeight()
+                    .fillMaxWidth(LANDSCAPE_SKY_SHARE)
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
+                    .semantics { isTraversalGroup = true; traversalIndex = 0f },
+            ) {
+                SkyTopBar(state.place, ui.isFavorite, chrome, onOpenSearch, onToggleFavorite = { actions.toggleFavorite(state.place) })
+                if (locating) LocatingHint(chrome)
+                Spacer(Modifier.weight(1f).fillMaxWidth().then(arcArea))
+            }
             Column(
                 Modifier
                     .align(Alignment.TopEnd)
+                    .fillMaxHeight()
                     .fillMaxWidth(1f - LANDSCAPE_SKY_SHARE)
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.End))
-                    .padding(bottom = with(density) { panelHeight.toDp() })
+                    .verticalScroll(scroll)
                     .semantics { isTraversalGroup = true; traversalIndex = 0.5f },
             ) {
                 if (ui.isFallbackPlace) {
-                    FallbackPlaceCard(state.place, ui.locating == LocatingStatus.Locating, chrome, onRequestLocationPermission, onOpenSearch)
+                    FallbackPlaceCard(state.place, locating, chrome, onRequestLocationPermission, onOpenSearch)
                 } else {
-                    SkyHero(state, chrome, Modifier.graphicsLayer { alpha = if (expanded) 0f else 1f })
+                    // Not measured here: the hero scrolls in this column, the scrim covers the left sky.
+                    SkyHero(state, chrome)
                 }
+                card(Modifier.semantics { traversalIndex = 2f })
+                Spacer(Modifier.height(dockDp))
             }
         }
-        SkyDetailsPanel(
+        SkyControlDock(
             state = state,
-            skyDay = skyDay,
-            nextEvent = nextEvent,
-            expanded = expanded,
-            onExpandedChange = { expanded = it },
             actions = actions,
-            onCollapsedHeightChange = { panelHeight = it },
             modifier = Modifier
                 .align(if (landscape) Alignment.BottomEnd else Alignment.BottomCenter)
                 .fillMaxWidth(if (landscape) 1f - LANDSCAPE_SKY_SHARE else 1f)
-                .then(if (landscape) Modifier.windowInsetsPadding(WindowInsets.statusBars.only(WindowInsetsSides.Top)) else Modifier)
-                .semantics { traversalIndex = 2f },
+                .onSizeChanged { dockHeight = it.height }
+                .semantics { traversalIndex = 3f },
         )
     }
 }
+
+/** Lowest the sky page may get, so large fonts or the open year strip never crush the arc. */
+private val MinSkyPage = 360.dp
+
+/** Root bounds of the sky canvas, the arc area and the hero, collected as they are placed. */
+private class SkyMeasure {
+    var sky: Rect? = null
+    var arc: Rect? = null
+    var heroBottom = 0f
+
+    /** The drawing geometry relative to the sky canvas; equal while only the page scrolls. */
+    fun result(density: Density): SkyMeasured? {
+        val origin = sky ?: return null
+        val area = arc ?: return null
+        val layout = skyLayout(origin, area, heroBottom, density) ?: return null
+        return SkyMeasured(layout, skyWidth = area.right - origin.left)
+    }
+}
+
+/** Bounds in the root without clipping to the window, so they stay true while scrolled out of view. */
+private fun LayoutCoordinates.unclippedBounds(): Rect = Rect(positionInRoot(), size.toSize())
+
+private data class SkyMeasured(val layout: SkyLayout, val skyWidth: Float)
 
 /**
  * Turns the measured hero and sky-area bounds into drawing positions. The horizon sits a

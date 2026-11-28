@@ -89,13 +89,6 @@
         <item>north-northwest</item>
     </string-array>
 
-    <!-- Sky tab: details panel at the bottom -->
-    <!-- Screen reader click labels of the details panel. -->
-    <string name="sky_details_show">Show sun details</string>
-    <string name="sky_details_hide">Hide sun details</string>
-    <!-- Screen reader state of the details panel. -->
-    <string name="sky_details_expanded">Expanded</string>
-    <string name="sky_details_collapsed">Collapsed</string>
     <!-- Shown instead of a sunrise or sunset time when there is none today. -->
     <string name="sky_peek_none">none</string>
     <!-- Short label in front of the day length, e.g. "Day 8 h 45 min". -->

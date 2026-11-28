@@ -58,10 +58,6 @@
         <item>nordovest</item>
         <item>nord-nordovest</item>
     </string-array>
-    <string name="sky_details_show">Mostra dettagli del sole</string>
-    <string name="sky_details_hide">Nascondi dettagli del sole</string>
-    <string name="sky_details_expanded">Espanso</string>
-    <string name="sky_details_collapsed">Compresso</string>
     <string name="sky_peek_none">nessuno</string>
     <string name="sky_peek_day">Giorno</string>
     <string name="sky_next_event">Prossimo: %1$s</string>

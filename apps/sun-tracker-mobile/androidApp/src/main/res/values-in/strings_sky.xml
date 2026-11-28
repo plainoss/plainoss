@@ -58,10 +58,6 @@
         <item>barat laut</item>
         <item>utara-barat laut</item>
     </string-array>
-    <string name="sky_details_show">Tampilkan detail matahari</string>
-    <string name="sky_details_hide">Sembunyikan detail matahari</string>
-    <string name="sky_details_expanded">Diluaskan</string>
-    <string name="sky_details_collapsed">Diciutkan</string>
     <string name="sky_peek_none">tidak ada</string>
     <string name="sky_peek_day">Siang</string>
     <string name="sky_next_event">Berikutnya: %1$s</string>

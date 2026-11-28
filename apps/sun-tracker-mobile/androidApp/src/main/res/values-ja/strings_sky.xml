@@ -58,10 +58,6 @@
         <item>北西</item>
         <item>北北西</item>
     </string-array>
-    <string name="sky_details_show">太陽の詳細を表示</string>
-    <string name="sky_details_hide">太陽の詳細を非表示</string>
-    <string name="sky_details_expanded">展開</string>
-    <string name="sky_details_collapsed">折りたたみ</string>
     <string name="sky_peek_none">なし</string>
     <string name="sky_peek_day">昼</string>
     <string name="sky_next_event">次: %1$s</string>

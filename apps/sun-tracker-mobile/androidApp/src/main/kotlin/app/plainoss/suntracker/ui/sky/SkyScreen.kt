@@ -43,9 +43,13 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.windowInsetsTopHeight
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.unit.toSize
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -165,12 +169,12 @@ fun SkyScreen(
         description = skyDescription(LocalResources.current, sun.altitude, sun.azimuth, state.phase),
         reducedMotion = reducedMotion,
         onArcTap = glide,
-        modifier = modifier.onPlaced { measure.sky = it.boundsInRoot(); remeasure() },
+        modifier = modifier.onPlaced { measure.sky = it.unclippedBounds(); remeasure() },
     )
 
     val locating = ui.locating == LocatingStatus.Locating
-    val arcArea = Modifier.onPlaced { measure.arc = it.boundsInRoot(); remeasure() }
-    val heroBottom = Modifier.onPlaced { measure.heroBottom = it.boundsInRoot().bottom; remeasure() }
+    val arcArea = Modifier.onPlaced { measure.arc = it.unclippedBounds(); remeasure() }
+    val heroBottom = Modifier.onPlaced { measure.heroBottom = it.unclippedBounds().bottom; remeasure() }
     val card = @Composable { cardModifier: Modifier ->
         SkyDetailsCard(state, skyDay, nextEvent, actions, cardModifier, onSummaryHeightChange = { summaryHeight = it })
     }
@@ -208,6 +212,17 @@ fun SkyScreen(
                 card(Modifier.offset(y = -CardCorner).semantics { traversalIndex = 2f })
                 // Keeps the end of the card clear of the dock (less the card's overlap).
                 Spacer(Modifier.height((dockDp - CardCorner).coerceAtLeast(0.dp)))
+            }
+            // Once the page scrolls, text would slide under the status bar icons: back them with
+            // the sky's top colour, or the card's ink once the card reaches the top.
+            val scrolled by remember { derivedStateOf { scroll.value > 0 } }
+            if (scrolled) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .windowInsetsTopHeight(WindowInsets.statusBars)
+                        .drawBehind { drawRect(if (cardUnderStatusBar) PanelInk else sky.zenith) },
+                )
             }
         } else {
             // Landscape: the sky and its arc keep the left side; the right column scrolls.
@@ -272,6 +287,9 @@ private class SkyMeasure {
         return SkyMeasured(layout, skyWidth = area.right - origin.left)
     }
 }
+
+/** Bounds in the root without clipping to the window, so they stay true while scrolled out of view. */
+private fun LayoutCoordinates.unclippedBounds(): Rect = Rect(positionInRoot(), size.toSize())
 
 private data class SkyMeasured(val layout: SkyLayout, val skyWidth: Float)
 

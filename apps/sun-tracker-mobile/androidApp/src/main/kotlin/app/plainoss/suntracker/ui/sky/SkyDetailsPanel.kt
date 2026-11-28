@@ -47,7 +47,7 @@ import app.plainoss.suntracker.ui.theme.TabularNumbers
 internal val PanelInk = Color(0xFF0B0F1E)
 internal val PanelContent = Color(0xFFF1F3FA)
 
-/** Nearly opaque: the details card always continues behind the dock. */
+/** Nearly opaque, with a hint of the sky behind the card's rounded top. */
 private const val PANEL_ALPHA = 0.96f
 
 /** Corner radius of the details card where it meets the sky. */
@@ -59,7 +59,8 @@ internal val CardCorner = 28.dp
  */
 @Composable
 internal fun SkyControlDock(state: SunState, actions: SunUiActions, modifier: Modifier = Modifier) {
-    Surface(modifier, color = PanelInk.copy(alpha = PANEL_ALPHA), contentColor = PanelContent) {
+    // Opaque: the card scrolls underneath it.
+    Surface(modifier, color = PanelInk, contentColor = PanelContent) {
         Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal = 12.dp)) {
             TimeRibbon(state, actions::scrubTo, Modifier.padding(top = 4.dp), contentColor = PanelContent)
             DateBar(

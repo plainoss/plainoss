@@ -9,7 +9,7 @@ PlainOSS is a monorepo housing a collection of standalone, single-purpose utilit
 - **Multi-App Monorepo**: Each tool has independent web and native mobile projects, with platform releases built separately. Web apps deploy independently (e.g. `suntracker.plainoss.app`, `arruler.plainoss.app`).
 - **Core Separation**: Web mathematical engines live in `packages/core` with pure TypeScript and hermetic unit tests. Native apps keep portable Kotlin logic and tests in their Kotlin Multiplatform `shared` modules. Equivalent engines follow the same behavior and reference cases across both languages.
 - **Modern Web Standards**: Built using Google Chrome's `modern-web-guidance` and Web Baseline standards (native dialogs, popovers, container queries, CSS `:has()`, view transitions).
-- **Modern Mobile**: Native apps use Kotlin Multiplatform in `apps/<tool>-mobile`, starting with Android, Jetpack Compose Material 3, and native platform APIs. iOS targets and platform adapters are added when needed. [AR Ruler Mobile](apps/ar-ruler-mobile/README.md) is the first implementation, with native camera and ARCore integration.
+- **Modern Mobile**: Native apps use Kotlin Multiplatform in `apps/<tool>-mobile`, starting with Android, Jetpack Compose Material 3, and native platform APIs. iOS targets and platform adapters are added when needed. [AR Ruler Mobile](apps/ar-ruler-mobile/README.md) is the first implementation, with native camera and ARCore integration; [Sun Tracker Mobile](apps/sun-tracker-mobile/README.md) adds maps, sensor-based AR and a NOAA sun engine.
 - **Agent-Driven**: Structured for seamless collaboration with AI coding agents with sub-2s verification loops and strict typing.
 
 ## Repository Layout
@@ -63,6 +63,10 @@ pnpm run android:check
 # Install AR Ruler's Android app on a connected device
 pnpm run android:install
 
+# The same for Sun Tracker (also runs its app unit tests via Gradle)
+pnpm run sun-tracker:check
+pnpm run sun-tracker:install
+
 # Scaffold a new tool (Core engine + Web app + Mobile app)
 pnpm run scaffold-tool <tool-name>
 ```
@@ -71,7 +75,7 @@ pnpm run scaffold-tool <tool-name>
 
 See [.agents/TOOL_BLUEPRINT.md](.agents/TOOL_BLUEPRINT.md) for the exact step-by-step process.
 
-The scaffolder creates a TypeScript core, web app, and Kotlin Multiplatform project in `apps/<tool>-mobile`. Each native Gradle project builds independently of pnpm/Turbo. Open its directory in Android Studio, or run its checked-in Gradle wrapper to test `shared` and build `androidApp`. The root `android:*` commands are shortcuts for AR Ruler; see its [README](apps/ar-ruler-mobile/README.md) for setup and device testing.
+The scaffolder creates a TypeScript core, web app, and Kotlin Multiplatform project in `apps/<tool>-mobile`. Each native Gradle project builds independently of pnpm/Turbo. Open its directory in Android Studio, or run its checked-in Gradle wrapper to test `shared` and build `androidApp`. The root `android:*` commands are shortcuts for AR Ruler and `sun-tracker:*` for Sun Tracker (`tsx tools/android.ts <action> --app <name>` selects any app); see its [README](apps/ar-ruler-mobile/README.md) for setup and device testing.
 
 ## Android releases
 

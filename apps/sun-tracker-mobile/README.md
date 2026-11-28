@@ -1,0 +1,92 @@
+# Sun Tracker Mobile
+
+Where the sun is, where it will be, and what shadow it throws, for any place and time. Android-first Kotlin Multiplatform app with a native Compose Material 3 interface. Release application ID: `app.plainoss.suntracker` (debug: `app.plainoss.suntracker.debug`). Minimum Android version: 8.0 (API 26).
+
+## Features
+
+- **Sky**: the home screen is the sky, coloured by the sun's real altitude, with today's sun arc, the phase (night, twilight, blue hour, golden hour, daylight) and a details sheet with the next event.
+- **Map**: MapLibre map with OpenFreeMap tiles in Streets (default), Light or Dark style, plus a Satellite hybrid (imagery under roads and labels). Sunrise, sunset and current-sun bearings, the sun's path ring around the pin, and the pole shadow at true scale with an hourly sweep and tip trace. Long-press to move the pin.
+- **Sun times** (in the Sky details): day length always visible, then an altitude chart, a year chart with solstices and equinoxes, and every event from astronomical dawn to astronomical dusk. Handles polar night, midnight sun and DST days.
+- **AR**: CameraX preview with the sun path, hour marks, sunrise and sunset points, an arrow to the sun and an optional ground shadow. Uses the rotation-vector sensor with magnetic declination correction; ARCore is not required.
+- **One time control everywhere**: the phase-coloured time ribbon with momentum, snapping to sunrise, noon and sunset, plus a date bar whose year strip reaches any day of the year in one drag, and a Now chip.
+
+## Architecture
+
+```
+shared/src/commonMain/kotlin/app/plainoss/suntracker/
+├── core/   SolarCalculator (NOAA), SunEvents, SunPhase/PhaseTimeline, Shadow/ShadowSweep,
+│           SunCalendar (zone-aware days, year series), Seasons, Units/Format
+├── geo/    GeoPoint, TimeZoneMap (offline boundary quadtree), TimeZoneResolver fallback
+├── sky/    SkyProjection (az/alt → screen for a camera pose), SkyPalette
+└── state/  SunState, Place, SunActions (pure reducers)
+androidApp/src/main/kotlin/app/plainoss/suntracker/
+├── SunViewModel.kt   shared state, clock, persistence, location
+├── data/             DataStore places/settings, LocationManager + Geocoder
+└── ui/               SunApp (tabs), sky/, map/, ar/, charts/, components/, theme/
+```
+
+All astronomy is in `shared` and covered by `commonTest` reference cases from the NOAA Solar Calculator and published equinox/solstice times. Sunrise, sunset and twilight use the geometric altitude thresholds (−0.833°, −6°, −12°, −18°); displayed altitudes include atmospheric refraction. Platform code (sensors, camera, map, permissions, persistence) stays in `androidApp`, so an iOS app can reuse `shared` unchanged.
+
+Time zones: a place from the device uses the phone's zone. Searched and map-picked places use a bundled offline boundary map (`androidApp/src/main/assets/tzmap.bin`, about 1 km at borders) built from [timezone-boundary-builder](https://github.com/evansiroky/timezone-boundary-builder) (ODbL, © OpenStreetMap contributors). Open ocean uses the nautical zone for the longitude. To rebuild it for a new release, download `timezones-with-oceans.geojson.zip`, unzip it and run `python3 -I tools/build_tz_map.py combined-with-oceans.json androidApp/src/main/assets/tzmap.bin <release>` (needs numpy and Pillow).
+
+### Google Maps
+
+With a Maps API key the Map tab uses the Google Maps SDK (Google's normal, dark and satellite/hybrid maps) on phones with Google Play services, and MapLibre everywhere else. Create the key in Google Cloud with **Maps SDK for Android** enabled and restrict it to the package names `app.plainoss.suntracker` and `app.plainoss.suntracker.debug` with your debug, upload and Play app-signing SHA-1 certificates. Then add it to `~/.gradle/gradle.properties` (never commit it) and set the same value as a CI secret for release builds:
+
+```properties
+sunTracker.mapsApiKey=YOUR_MAPS_API_KEY
+```
+
+The current key is "Sun Tracker Android (Maps SDK)" in the `plainoss` Google Cloud project, restricted to Maps SDK for Android and, so far, to the debug app (`app.plainoss.suntracker.debug`) with the local debug certificate. Before a Play release, add `app.plainoss.suntracker` with the Play app-signing certificate's SHA-1 (Play Console → App integrity) and the upload key's SHA-1, and provide the key to the release build as `SUN_TRACKER_MAPS_API_KEY`.
+
+Without a key the app builds and runs with MapLibre only. Google's logo must stay visible; the map's bottom padding keeps it above the card.
+
+### Satellite imagery (MapLibre)
+
+The default source is EOX Sentinel-2 cloudless 2016 (CC BY 4.0, no key), which is sharp only to about neighbourhood scale (10 m pixels). For street-level imagery, set a keyed XYZ source in `~/.gradle/gradle.properties` (never in the repository), for example Esri World Imagery with a free ArcGIS Location Platform key:
+
+```properties
+sunTracker.satelliteTiles=https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=YOUR_KEY
+sunTracker.satelliteAttribution=Esri, Maxar, Earthstar Geographics, and the GIS User Community
+sunTracker.satelliteMaxZoom=19
+```
+
+Update the privacy policy and the About credits when the provider changes.
+
+## Privacy and network
+
+No account, ads or analytics. Network use is limited to map tiles (OpenFreeMap, and EOX imagery when Satellite is chosen) and the platform geocoder for address search. Location and camera are optional. See [the privacy policy](../../docs/sun-tracker-privacy.md).
+
+## Build and test
+
+Install JDK 17 or 21 and Android SDK Platform 37. Set `ANDROID_HOME`, or create an untracked `local.properties` with `sdk.dir=/absolute/path/to/Android/sdk`.
+
+From the repository root:
+
+```bash
+pnpm run sun-tracker:check
+pnpm run sun-tracker:install
+```
+
+Or from this directory:
+
+```bash
+./gradlew :shared:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug
+./gradlew :androidApp:connectedDebugAndroidTest   # Compose UI tests on a device or emulator
+```
+
+The debug APK is written to `androidApp/build/outputs/apk/debug/androidApp-debug.apk`.
+
+## Device checks before a release
+
+1. First launch without location permission shows the fallback card; granting it moves to your place and the Sky colours match the real sky.
+2. Scrub the ribbon across midnight and through sunrise; the haptic snap fires and the Now chip returns to the present.
+3. Search an address, pick a recent and a favourite, long-press the map to drop a pin; times and zone match a reference such as timeanddate.com.
+4. Set a 10 m pole and compare the shadow direction on the map with a real shadow at midday.
+5. Open AR outdoors; after a figure-8 calibration the sun disc sits on the real sun within a few degrees. Deny camera permission and check the drawn-sky fallback.
+6. Check Tromsø in December (polar night) and June (midnight sun), and a DST change day.
+7. Repeat in dark theme, at 200 % font size, and with TalkBack.
+
+## Release
+
+Listing text, release notes and graphics are in `androidApp/src/main/play/`. The icon and feature graphic are rendered from `tools/store-artwork/*.svg`, and the screenshots are real emulator captures cropped to Play's 2:1 limit: `python3 -I tools/store-artwork/render.py <sky> <map> <charts> <year-strip> <night>`. Store graphics, the Play Console app, Data safety form and a publishing workflow are set up like AR Ruler's; see [Android releases](../../docs/android-releases.md).

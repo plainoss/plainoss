@@ -120,3 +120,51 @@ jobs:
             release-check/verification.txt
             release-check/release.json
           if-no-files-found: ignore
+
+  verify-sun-tracker:
+    name: Sun Tracker Build, Lint & Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/sun-tracker-mobile
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-37.0 build-tools;36.0.0"
+          log-accepted-android-sdk-licenses: false
+
+      - name: Setup Gradle and validate wrapper
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Verify shared engine, app unit tests, lint and builds
+        run: ./gradlew :shared:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest
+
+      - name: Upload installable debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: sun-tracker-mobile-debug-apk
+          path: apps/sun-tracker-mobile/androidApp/build/outputs/apk/debug/androidApp-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload verification reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: sun-tracker-mobile-verification-reports
+          path: |
+            apps/sun-tracker-mobile/shared/build/reports/
+            apps/sun-tracker-mobile/androidApp/build/reports/
+          if-no-files-found: ignore

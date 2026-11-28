@@ -10,7 +10,26 @@ interface JavaInstallation {
   major: number;
 }
 
-const projectDir = path.resolve(__dirname, "../apps/ar-ruler-mobile");
+const apps = ["ar-ruler", "sun-tracker"] as const;
+type App = (typeof apps)[number];
+
+/** Gradle project for an app; `--app <name>` selects it, AR Ruler stays the default. */
+export function projectFor(app: string): string {
+  if (!(apps as readonly string[]).includes(app)) {
+    throw new Error(`Unknown app "${app}". Choose one of: ${apps.join(", ")}.`);
+  }
+  return path.resolve(__dirname, `../apps/${app as App}-mobile`);
+}
+
+/** Splits `--app <name>` out of the arguments passed through to Gradle. */
+export function selectApp(args: string[]): { app: string; rest: string[] } {
+  const index = args.indexOf("--app");
+  if (index < 0) return { app: "ar-ruler", rest: args };
+  const app = args[index + 1];
+  if (!app)
+    throw new Error("--app needs a value, for example --app sun-tracker.");
+  return { app, rest: [...args.slice(0, index), ...args.slice(index + 2)] };
+}
 const javaBinary = process.platform === "win32" ? "java.exe" : "java";
 const javacBinary = process.platform === "win32" ? "javac.exe" : "javac";
 const tasks = {
@@ -197,7 +216,7 @@ export function resolveSdk(
   }
   throw new Error(
     "No Android SDK found. Install Android SDK Platform 37 with Android Studio, then set ANDROID_HOME " +
-      "to the SDK directory, or set sdk.dir in apps/ar-ruler-mobile/local.properties.",
+      "to the SDK directory, or set sdk.dir in apps/<app>-mobile/local.properties.",
   );
 }
 
@@ -220,15 +239,17 @@ export function wrapperArguments(
 }
 
 function main(): void {
-  const [action, ...args] = process.argv.slice(2);
+  const [action, ...rawArgs] = process.argv.slice(2);
   if (!action || (action !== "--version" && !Object.hasOwn(tasks, action))) {
     console.error(
-      "Usage: tsx tools/android.ts <build|check|install|--version> [Gradle arguments…]",
+      "Usage: tsx tools/android.ts <build|check|install|--version> [--app ar-ruler|sun-tracker] [Gradle arguments…]",
     );
     process.exitCode = 1;
     return;
   }
   try {
+    const { app, rest: args } = selectApp(rawArgs);
+    const projectDir = projectFor(app);
     const java = resolveJava();
     const sdk = resolveSdk(projectDir);
     console.log(`Android: JDK ${java.major} (${java.home})`);

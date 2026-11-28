@@ -1,0 +1,1 @@
+First release: sky view, map with sun directions and pole shadows, all sunrise, sunset and twilight times, year chart and an AR sun path.

@@ -58,10 +58,6 @@
         <item>उत्तर-पश्चिम</item>
         <item>उत्तर-उत्तर-पश्चिम</item>
     </string-array>
-    <string name="sky_details_show">सूरज की जानकारी दिखाएं</string>
-    <string name="sky_details_hide">सूरज की जानकारी छिपाएं</string>
-    <string name="sky_details_expanded">खुला है</string>
-    <string name="sky_details_collapsed">बंद है</string>
     <string name="sky_peek_none">नहीं</string>
     <string name="sky_peek_day">दिन</string>
     <string name="sky_next_event">अगला: %1$s</string>

@@ -89,13 +89,6 @@
         <item>bắc tây bắc</item>
     </string-array>
 
-    <!-- Sky tab: details panel at the bottom -->
-    <!-- Screen reader click labels of the details panel. -->
-    <string name="sky_details_show">Hiện chi tiết mặt trời</string>
-    <string name="sky_details_hide">Ẩn chi tiết mặt trời</string>
-    <!-- Screen reader state of the details panel. -->
-    <string name="sky_details_expanded">Đã mở rộng</string>
-    <string name="sky_details_collapsed">Đã thu gọn</string>
     <!-- Shown instead of a sunrise or sunset time when there is none today. -->
     <string name="sky_peek_none">không có</string>
     <!-- Short label in front of the day length, e.g. "Day 8 h 45 min". -->

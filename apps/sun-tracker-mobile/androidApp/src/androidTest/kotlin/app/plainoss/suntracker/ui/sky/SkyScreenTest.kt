@@ -8,7 +8,10 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performCustomAccessibilityActionWithLabel
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -98,20 +101,18 @@ class SkyScreenTest {
     }
 
     @Test
-    fun detailsExpandOnTap() {
+    fun detailsAreRevealedByScrolling() {
         show()
-        rule.onNodeWithText("Day length").assertDoesNotExist()
-        rule.onNodeWithTag(SkyTags.DETAILS).performClick()
+        // The summary peeks above the dock; the rows below it come into view as the page scrolls.
+        rule.onNodeWithTag(SkyTags.DETAILS).assertIsDisplayed()
+        rule.onNodeWithText("Golden hour").performScrollTo().assertIsDisplayed()
         rule.onNodeWithText("Day length").assertIsDisplayed()
-        rule.onNodeWithText("Golden hour").assertIsDisplayed()
     }
 
     @Test
-    fun expandedDetailsIncludeTheDayAndYearCharts() {
+    fun scrollingRevealsTheDayAndYearCharts() {
         show()
-        rule.onNodeWithTag(SkyTags.CHARTS).assertDoesNotExist()
-        rule.onNodeWithTag(SkyTags.DETAILS).performClick()
-        rule.onNodeWithTag(SkyTags.CHARTS).assertExists()
+        rule.onNodeWithTag(SkyTags.CHARTS).performScrollTo()
         rule.onNodeWithTag("chart_altitude", useUnmergedTree = true).assertExists()
         rule.onNodeWithTag("chart_event_Sunrise", useUnmergedTree = true).assertExists()
         rule.onNodeWithTag("chart_year", useUnmergedTree = true).assertExists()
@@ -121,8 +122,7 @@ class SkyScreenTest {
     fun dayLengthIsVisibleWithoutOpeningDetails() {
         // Munich, 28 Nov 2026: 8 h 45 min of daylight.
         show()
-        rule.onNodeWithTag(SkyTags.DAY_LENGTH).assertIsDisplayed()
-        rule.onNodeWithText("8 h 45 min").assertIsDisplayed()
+        rule.onNodeWithTag(SkyTags.DAY_LENGTH).assertIsDisplayed().assert(hasText("8 h 45 min", substring = true))
     }
 
     @Test

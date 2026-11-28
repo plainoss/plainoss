@@ -89,13 +89,6 @@
         <item>北北西</item>
     </string-array>
 
-    <!-- Sky tab: details panel at the bottom -->
-    <!-- Screen reader click labels of the details panel. -->
-    <string name="sky_details_show">顯示太陽詳細資料</string>
-    <string name="sky_details_hide">隱藏太陽詳細資料</string>
-    <!-- Screen reader state of the details panel. -->
-    <string name="sky_details_expanded">已展開</string>
-    <string name="sky_details_collapsed">已收合</string>
     <!-- Shown instead of a sunrise or sunset time when there is none today. -->
     <string name="sky_peek_none">無</string>
     <!-- Short label in front of the day length, e.g. "Day 8 h 45 min". -->

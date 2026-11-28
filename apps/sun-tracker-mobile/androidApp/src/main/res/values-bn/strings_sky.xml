@@ -89,13 +89,6 @@
         <item>উত্তর-উত্তরপশ্চিম</item>
     </string-array>
 
-    <!-- Sky tab: details panel at the bottom -->
-    <!-- Screen reader click labels of the details panel. -->
-    <string name="sky_details_show">সূর্যের বিবরণ দেখান</string>
-    <string name="sky_details_hide">সূর্যের বিবরণ লুকান</string>
-    <!-- Screen reader state of the details panel. -->
-    <string name="sky_details_expanded">প্রসারিত</string>
-    <string name="sky_details_collapsed">সংকুচিত</string>
     <!-- Shown instead of a sunrise or sunset time when there is none today. -->
     <string name="sky_peek_none">নেই</string>
     <!-- Short label in front of the day length, e.g. "Day 8 h 45 min". -->

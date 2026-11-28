@@ -89,13 +89,6 @@
         <item>उत्तर-वायव्य</item>
     </string-array>
 
-    <!-- Sky tab: details panel at the bottom -->
-    <!-- Screen reader click labels of the details panel. -->
-    <string name="sky_details_show">सूर्याचे तपशील दाखवा</string>
-    <string name="sky_details_hide">सूर्याचे तपशील लपवा</string>
-    <!-- Screen reader state of the details panel. -->
-    <string name="sky_details_expanded">विस्तारित</string>
-    <string name="sky_details_collapsed">संकुचित</string>
     <!-- Shown instead of a sunrise or sunset time when there is none today. -->
     <string name="sky_peek_none">नाही</string>
     <!-- Short label in front of the day length, e.g. "Day 8 h 45 min". -->

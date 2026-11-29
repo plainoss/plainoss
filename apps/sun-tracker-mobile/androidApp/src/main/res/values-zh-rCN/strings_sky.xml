@@ -121,14 +121,6 @@
     <!-- Heading above the list of the day's sun events. -->
     <string name="sky_sun_events_title">太阳事件</string>
 
-    <!-- Charts: sun altitude over the day -->
-    <string name="chart_altitude_title">太阳高度</string>
-    <!-- %1$s is the highest altitude (e.g. "19.6°"), %2$s the time it is reached (e.g. "12:07"). -->
-    <string name="chart_altitude_subtitle">最高 %1$s，于 %2$s</string>
-    <!-- Screen reader summary of the chart. %1$s day length (e.g. "8 h 45 min"), %2$s highest altitude (e.g. "20°"),
-         %3$s time of solar noon (e.g. "12:07"), %4$s the selected time (e.g. "14:30"), %5$s the altitude then (e.g. "14°"). -->
-    <string name="chart_altitude_description">太阳高度图。白昼时长 %1$s，太阳在 %3$s 达到最高 %2$s。%4$s 时太阳高度为 %5$s。</string>
-
     <!-- Charts: list of the day's sun events -->
     <!-- Screen reader click label of an event row. %1$s is an event name, e.g. "Sunset". -->
     <string name="chart_event_show_on_dial">在表盘上显示%1$s</string>

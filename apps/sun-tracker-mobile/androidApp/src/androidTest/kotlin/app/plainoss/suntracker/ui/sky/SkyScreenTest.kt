@@ -113,7 +113,6 @@ class SkyScreenTest {
     fun scrollingRevealsTheDayAndYearCharts() {
         show()
         rule.onNodeWithTag(SkyTags.CHARTS).performScrollTo()
-        rule.onNodeWithTag("chart_altitude", useUnmergedTree = true).assertExists()
         rule.onNodeWithTag("chart_event_Sunrise", useUnmergedTree = true).assertExists()
         rule.onNodeWithTag("chart_year", useUnmergedTree = true).assertExists()
     }

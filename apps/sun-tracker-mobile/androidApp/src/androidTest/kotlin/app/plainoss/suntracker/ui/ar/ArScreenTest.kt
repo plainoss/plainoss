@@ -5,8 +5,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotSelected
-import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -89,16 +87,6 @@ class ArScreenTest {
         show(CameraAccess.Declined, FakePoses(null))
         compose.onNode(hasContentDescription("Sun altitude", substring = true)).assertIsDisplayed()
         compose.onNodeWithText("Sun at", substring = true).assertIsDisplayed()
-    }
-
-    @Test
-    fun poleShadowToggleShowsTheReadout() {
-        show(CameraAccess.Declined, FakePoses(CameraPose.fromHeadingPitch(sun.azimuth, 0.0)))
-        compose.onNodeWithTag("ar_shadow_toggle").assertIsNotSelected().performClick()
-        compose.onNodeWithTag("ar_shadow_toggle").assertIsSelected()
-        compose.onNodeWithText("2.00 m pole", substring = true).assertIsDisplayed()
-        compose.onNodeWithTag("ar_shadow_toggle").performClick()
-        compose.onNodeWithText("2.00 m pole", substring = true).assertDoesNotExist()
     }
 
     @Test

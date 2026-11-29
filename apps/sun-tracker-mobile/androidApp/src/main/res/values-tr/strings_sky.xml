@@ -121,14 +121,6 @@
     <!-- Heading above the list of the day's sun events. -->
     <string name="sky_sun_events_title">Güneş olayları</string>
 
-    <!-- Charts: sun altitude over the day -->
-    <string name="chart_altitude_title">Güneş yüksekliği</string>
-    <!-- %1$s is the highest altitude (e.g. "19.6°"), %2$s the time it is reached (e.g. "12:07"). -->
-    <string name="chart_altitude_subtitle">En yüksek %1$s, saat %2$s</string>
-    <!-- Screen reader summary of the chart. %1$s day length (e.g. "8 h 45 min"), %2$s highest altitude (e.g. "20°"),
-         %3$s time of solar noon (e.g. "12:07"), %4$s the selected time (e.g. "14:30"), %5$s the altitude then (e.g. "14°"). -->
-    <string name="chart_altitude_description">Güneş yüksekliği grafiği. Gün uzunluğu %1$s; en yüksek nokta %2$s, saat %3$s. Saat %4$s itibarıyla güneş %5$s yükseklikte.</string>
-
     <!-- Charts: list of the day's sun events -->
     <!-- Screen reader click label of an event row. %1$s is an event name, e.g. "Sunset". -->
     <string name="chart_event_show_on_dial">Kadranda göster: %1$s</string>

@@ -42,10 +42,8 @@ import app.plainoss.suntracker.ui.theme.PhaseColors
 fun ArControls(
     ui: AppUiState,
     actions: SunUiActions,
-    poleOn: Boolean,
     aligned: Boolean,
     compact: Boolean,
-    onTogglePole: () -> Unit,
     onFindSun: () -> Unit,
     onAlign: () -> Unit,
     modifier: Modifier = Modifier,
@@ -60,7 +58,6 @@ fun ArControls(
             Spacer(Modifier.width(8.dp))
             Text(stringResource(R.string.ar_find_sun))
         }
-        ArChip(stringResource(R.string.ar_pole_shadow), AppIcons.Pole, selected = poleOn, onClick = onTogglePole, tag = "ar_shadow_toggle")
         ArChip(stringResource(if (aligned) R.string.ar_aligned else R.string.ar_align), AppIcons.Compass, selected = aligned, onClick = onAlign, tag = "ar_align")
     }
     Column(modifier.fillMaxWidth()) {

@@ -15,11 +15,9 @@ private const val NOW_REFRESH_MILLIS = 30_000L
 /**
  * Builds the overlay content for [state]. The day's path is sampled only when the place or
  * date changes; scrubbing the time just moves the sun and its label.
- *
- * @param poleAnchor azimuth the virtual pole stands at, or null when the pole is hidden.
  */
 @Composable
-fun rememberOverlayModel(state: SunState, paintSky: Boolean, poleAnchor: Double?, clock: () -> Long): OverlayModel {
+fun rememberOverlayModel(state: SunState, paintSky: Boolean, clock: () -> Long): OverlayModel {
     val path = remember(state.place.key, state.date) { SunPath.of(state.day, state.latitude, state.longitude, state.zoneId) }
     val now by produceState(clock(), clock) {
         while (true) {
@@ -31,9 +29,6 @@ fun rememberOverlayModel(state: SunState, paintSky: Boolean, poleAnchor: Double?
     val nowSun = remember(state.followNow, now, state.place.key) {
         if (state.followNow) null else SolarCalculator.position(now, state.latitude, state.longitude).let { Direction(it.azimuth, it.altitude) }
     }?.takeUnless { abs(wrap180(it.azimuth - sun.azimuth)) < 0.3 && abs(it.altitude - sun.altitude) < 0.3 }
-    val pole = remember(poleAnchor, state.poleHeightMeters, state.shadow) {
-        poleAnchor?.let { GroundPlane.pole(it, state.poleHeightMeters, state.shadow) }
-    }
     val sky = if (paintSky) PaintedSky.from(SkyPalette.forAltitude(state.sun.altitude)) else null
-    return OverlayModel(path, sun, state.timeText(), nowSun, pole, sky)
+    return OverlayModel(path, sun, state.timeText(), nowSun, sky)
 }

@@ -1,1 +1,1 @@
-Kini tersedia dalam 20 bahasa: Arab, Bengali, Tionghoa, Prancis, Jerman, Hindi, Indonesia, Italia, Jepang, Korea, Marathi, Portugis, Rusia, Spanyol, Tamil, Telugu, Turki, Urdu, dan Vietnam, ditambah Inggris. Ukuran unduhan lebih kecil.
+Halaman Langit dan tampilan AR lebih rapi: grafik ketinggian matahari dan bayangan tiang virtual telah dihapus.

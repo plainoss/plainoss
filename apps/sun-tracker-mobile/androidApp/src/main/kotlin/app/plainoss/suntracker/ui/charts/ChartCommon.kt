@@ -14,14 +14,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.runtime.State
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedback
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -61,36 +55,4 @@ internal fun FadingText(text: String, style: TextStyle, modifier: Modifier = Mod
         modifier = modifier,
         label = "fadingText",
     ) { Text(it, style = style, color = color) }
-}
-
-private const val SNAP_WINDOW_MILLIS = 4 * 60_000L
-
-/**
- * Shared scrubbing behaviour of the dial and the altitude chart: gently snaps to sunrise, solar noon
- * and sunset within a few minutes and gives a haptic tick for every event passed. Reads the latest
- * day and callback, so it can live in a long-running pointer handler.
- */
-internal class Scrubber(
-    private val haptics: HapticFeedback,
-    private val model: State<DayModel>,
-    private val onScrub: State<(Long) -> Unit>,
-) {
-    val day: DayModel get() = model.value
-
-    /** Scrubs from [from] towards [candidate] and returns the time it settled on. */
-    fun scrub(candidate: Long, from: Long): Long {
-        val m = model.value
-        val to = ScrubMath.snap(candidate, m.snapTargets, SNAP_WINDOW_MILLIS)
-        if (ScrubMath.crossesAny(from, to, m.eventTimes)) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
-        if (to != from) onScrub.value(to)
-        return to
-    }
-}
-
-@Composable
-internal fun rememberScrubber(model: DayModel, onScrub: (Long) -> Unit): Scrubber {
-    val haptics = LocalHapticFeedback.current
-    val currentModel = rememberUpdatedState(model)
-    val currentOnScrub = rememberUpdatedState(onScrub)
-    return remember(haptics) { Scrubber(haptics, currentModel, currentOnScrub) }
 }

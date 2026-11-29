@@ -40,7 +40,6 @@
     <string name="ar_compass_hint">La bussola potrebbe essere imprecisa. Muovi il telefono disegnando un 8 o allinea con il sole.</string>
     <string name="ar_hide_compass_hint">Nascondi suggerimento bussola</string>
     <string name="ar_find_sun">Trova il sole</string>
-    <string name="ar_pole_shadow">Ombra del palo</string>
     <string name="ar_align">Allinea</string>
     <string name="ar_aligned">Allineata</string>
     <string name="ar_align_instructions">Punta il mirino sul sole vero, poi tocca Imposta. Non guardare direttamente il sole.</string>
@@ -55,8 +54,6 @@
     <string name="ar_turn_right">Gira a destra</string>
     <string name="ar_turn_down">Inclina giù</string>
     <string name="ar_turn_left">Gira a sinistra</string>
-    <string name="ar_pole_readout">Palo di %1$s a %2$s · ombra %3$s</string>
-    <string name="ar_pole_readout_no_shadow">Palo di %1$s a %2$s · nessuna ombra, sole troppo basso</string>
     <string name="ar_sun_unposed">Sole a %1$s di altezza, direzione %2$s %3$s.</string>
     <string name="ar_sun_below_horizon">%1$s Il sole è sotto l\'orizzonte.</string>
     <string name="ar_sun_ahead_level">Il sole è proprio davanti a te, all\'altezza dello sguardo.</string>

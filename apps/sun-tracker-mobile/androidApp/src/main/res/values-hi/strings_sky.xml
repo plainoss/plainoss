@@ -76,9 +76,6 @@
     <string name="sky_polar_midnight_sun">आज सूरज नहीं डूबेगा</string>
     <string name="sky_polar_polar_night">आज सूरज नहीं उगेगा</string>
     <string name="sky_sun_events_title">सूरज का समय</string>
-    <string name="chart_altitude_title">सूरज की ऊंचाई</string>
-    <string name="chart_altitude_subtitle">सबसे ऊंचा %1$s, %2$s बजे</string>
-    <string name="chart_altitude_description">सूरज की ऊंचाई का चार्ट। दिन की अवधि %1$s, सूरज %3$s बजे सबसे ऊंचा, %2$s पर। %4$s बजे सूरज %5$s पर है।</string>
     <string name="chart_event_show_on_dial">%1$s को डायल पर दिखाएं</string>
     <string name="chart_event_missing">इस अक्षांश पर आज ऐसा नहीं होता</string>
     <string name="chart_event_detail_noon">सबसे ऊंचा %1$s, %2$s</string>

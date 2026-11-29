@@ -40,7 +40,6 @@
     <string name="ar_compass_hint">Kompas mungkin tidak akurat. Gerakkan ponsel membentuk angka 8, atau sejajarkan dengan matahari.</string>
     <string name="ar_hide_compass_hint">Sembunyikan petunjuk kompas</string>
     <string name="ar_find_sun">Cari matahari</string>
-    <string name="ar_pole_shadow">Bayangan tiang</string>
     <string name="ar_align">Sejajarkan</string>
     <string name="ar_aligned">Sejajar</string>
     <string name="ar_align_instructions">Arahkan bidikan ke matahari sungguhan, lalu ketuk Setel. Jangan menatap langsung ke matahari.</string>
@@ -55,8 +54,6 @@
     <string name="ar_turn_right">Ke kanan</string>
     <string name="ar_turn_down">Ke bawah</string>
     <string name="ar_turn_left">Ke kiri</string>
-    <string name="ar_pole_readout">Tiang %1$s, %2$s di depan · bayangan %3$s</string>
-    <string name="ar_pole_readout_no_shadow">Tiang %1$s, %2$s di depan · tanpa bayangan, matahari terlalu rendah</string>
     <string name="ar_sun_unposed">Matahari pada ketinggian %1$s, arah %2$s %3$s.</string>
     <string name="ar_sun_below_horizon">%1$s Matahari di bawah cakrawala.</string>
     <string name="ar_sun_ahead_level">Matahari tepat di depan Anda, sejajar dengan pandangan.</string>

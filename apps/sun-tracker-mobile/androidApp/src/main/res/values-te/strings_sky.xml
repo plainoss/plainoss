@@ -121,14 +121,6 @@
     <!-- Heading above the list of the day's sun events. -->
     <string name="sky_sun_events_title">సూర్య ఘటనలు</string>
 
-    <!-- Charts: sun altitude over the day -->
-    <string name="chart_altitude_title">సూర్యుని ఎత్తు</string>
-    <!-- %1$s is the highest altitude (e.g. "19.6°"), %2$s the time it is reached (e.g. "12:07"). -->
-    <string name="chart_altitude_subtitle">%2$sకి గరిష్ఠం %1$s</string>
-    <!-- Screen reader summary of the chart. %1$s day length (e.g. "8 h 45 min"), %2$s highest altitude (e.g. "20°"),
-         %3$s time of solar noon (e.g. "12:07"), %4$s the selected time (e.g. "14:30"), %5$s the altitude then (e.g. "14°"). -->
-    <string name="chart_altitude_description">సూర్యుని ఎత్తు చార్ట్. పగటి నిడివి %1$s, %3$sకి సూర్యుడు గరిష్ఠంగా %2$s ఎత్తులో. %4$sకి సూర్యుడు %5$s ఎత్తులో ఉన్నాడు.</string>
-
     <!-- Charts: list of the day's sun events -->
     <!-- Screen reader click label of an event row. %1$s is an event name, e.g. "Sunset". -->
     <string name="chart_event_show_on_dial">%1$sను డయల్‌పై చూపండి</string>

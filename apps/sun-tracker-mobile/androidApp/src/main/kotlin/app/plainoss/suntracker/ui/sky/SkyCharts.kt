@@ -19,7 +19,6 @@ import androidx.compose.ui.unit.dp
 import app.plainoss.suntracker.R
 import app.plainoss.suntracker.SunUiActions
 import app.plainoss.suntracker.state.SunState
-import app.plainoss.suntracker.ui.charts.AltitudeCard
 import app.plainoss.suntracker.ui.charts.DayModel
 import app.plainoss.suntracker.ui.charts.EventColumn
 import app.plainoss.suntracker.ui.charts.YearBands
@@ -31,8 +30,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * The day and year charts inside the Sky details sheet: the day's altitude curve, every sun
- * event, and the year's sun graph. Always drawn in the dark theme so they sit on the ink sheet.
+ * The day and year charts inside the Sky details sheet: the year's sun graph and every sun
+ * event of the day. Always drawn in the dark theme so they sit on the ink sheet.
  */
 @Composable
 internal fun SkyCharts(state: SunState, actions: SunUiActions, modifier: Modifier = Modifier) {
@@ -45,7 +44,6 @@ internal fun SkyCharts(state: SunState, actions: SunUiActions, modifier: Modifie
     }
     SunTheme(dark = true) {
         Column(modifier.testTag(SkyTags.CHARTS), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            AltitudeCard(model, state, actions::scrubTo, Modifier.fillMaxWidth())
             YearCard(yearGraph, state, actions::selectDate, Modifier.fillMaxWidth())
             // The long list goes last so both charts stay near the top of the sheet.
             SectionTitle(stringResource(R.string.sky_sun_events_title))

@@ -119,12 +119,11 @@ fun SunDirectionLine(poses: PoseSource, sun: Direction, announce: Boolean, modif
     )
 }
 
-/** Hints shown under the HUD: compass calibration, missing sensors and the pole readout. */
+/** Hints shown under the HUD: compass calibration and missing sensors. */
 @Composable
 fun ArHints(
     compassUnreliable: Boolean,
     sensorsMissing: Boolean,
-    poleText: String?,
     onAlign: () -> Unit,
     onDismissCompass: () -> Unit,
     modifier: Modifier = Modifier,
@@ -138,7 +137,6 @@ fun ArHints(
             CompassHint(onAlign, onDismissCompass)
         }
         if (sensorsMissing) HintChip(stringResource(R.string.ar_no_compass), live = false)
-        if (poleText != null) HintChip(poleText, live = false, icon = true)
     }
 }
 
@@ -171,7 +169,7 @@ private fun CompassHint(onAlign: () -> Unit, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun HintChip(text: String, live: Boolean, icon: Boolean = false) {
+private fun HintChip(text: String, live: Boolean) {
     Surface(
         color = if (live) Color(0xE6FFB547) else HudBackground,
         contentColor = if (live) Color(0xFF2A1A00) else Color.White,
@@ -179,10 +177,6 @@ private fun HintChip(text: String, live: Boolean, icon: Boolean = false) {
         modifier = Modifier.semantics { if (live) liveRegion = LiveRegionMode.Polite },
     ) {
         Row(Modifier.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (icon) {
-                Icon(AppIcons.Pole, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(6.dp))
-            }
             Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
         }
     }

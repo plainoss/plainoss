@@ -49,12 +49,4 @@ class YearBandsTest {
         assertEquals(10, graph.dayIndexAt(10.5f, 365f))
         assertEquals(364, graph.dayIndexAt(400f, 365f))
     }
-
-    @Test
-    fun altitudeScaleLeavesHeadroom() {
-        assertEquals(10.0, DayModel.altitudeTop(-3.0))
-        assertEquals(30.0, DayModel.altitudeTop(19.6))
-        assertEquals(70.0, DayModel.altitudeTop(64.9))
-        assertEquals(90.0, DayModel.altitudeTop(88.0))
-    }
 }

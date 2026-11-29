@@ -76,9 +76,6 @@
     <string name="sky_polar_midnight_sun">오늘은 해가 지지 않습니다</string>
     <string name="sky_polar_polar_night">오늘은 해가 뜨지 않습니다</string>
     <string name="sky_sun_events_title">태양 시각</string>
-    <string name="chart_altitude_title">태양 고도</string>
-    <string name="chart_altitude_subtitle">최고 %1$s · %2$s</string>
-    <string name="chart_altitude_description">태양 고도 차트. 낮 길이 %1$s, %3$s에 최고 고도 %2$s. %4$s의 태양 고도는 %5$s입니다.</string>
     <string name="chart_event_show_on_dial">다이얼에 %1$s 표시</string>
     <string name="chart_event_missing">이 위도에서는 오늘 일어나지 않습니다</string>
     <string name="chart_event_detail_noon">최고 %1$s, %2$s</string>

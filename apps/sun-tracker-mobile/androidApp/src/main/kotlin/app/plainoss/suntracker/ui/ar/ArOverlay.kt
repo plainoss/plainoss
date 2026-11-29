@@ -49,7 +49,6 @@ data class OverlayModel(
     val sun: Direction,
     val sunLabel: String,
     val nowSun: Direction?,
-    val pole: PoleScene?,
     val paintedSky: PaintedSky?,
 )
 
@@ -80,7 +79,7 @@ private class OverlayLabels(private val measurer: TextMeasurer, path: SunPath, r
 
 /**
  * The AR overlay: horizon and compass tape, the day's sun path with hour ticks and
- * sunrise/sunset, the sun itself, an optional pole with its shadow, and an edge arrow when
+ * sunrise/sunset, the sun itself, and an edge arrow when
  * the sun is out of view. [poses] and [pulse] are read only while drawing.
  *
  * @param verticalFov field of view in degrees for a canvas of the given width and height.
@@ -113,7 +112,6 @@ fun ArOverlay(
 
         horizon?.let { drawHorizon(it, frame, labels) }
         drawSunPath(model.path, frame, labels, above, below)
-        model.pole?.let { drawPole(it, frame) }
         model.nowSun?.let { now -> frame.at(now)?.let { drawNowRing(it, labels.now) } }
         val p = pulse()
         if (sun != null && sun.x in 0f..size.width && sun.y in 0f..size.height) {
@@ -202,18 +200,6 @@ private fun DrawScope.drawSunPath(path: SunPath, frame: Frame, labels: OverlayLa
         drawCircle(Color.White, 6.dp.toPx(), p, style = Stroke(1.5.dp.toPx()))
         if (text != null) drawText(text, topLeft = p + Offset(-text.size.width / 2f, 10.dp.toPx()))
     }
-}
-
-private fun DrawScope.drawPole(pole: PoleScene, frame: Frame) {
-    val base = frame.at(pole.base) ?: return
-    pole.shadowTip?.let(frame::at)?.let { tip ->
-        drawLine(Color.Black.copy(alpha = 0.5f), base, tip, strokeWidth = 7.dp.toPx(), cap = StrokeCap.Round)
-    }
-    frame.at(pole.top)?.let { top ->
-        drawLine(Color.Black.copy(alpha = 0.4f), base, top, strokeWidth = 7.dp.toPx(), cap = StrokeCap.Round)
-        drawLine(Color.White, base, top, strokeWidth = 4.dp.toPx(), cap = StrokeCap.Round)
-    }
-    drawCircle(Color.White, 4.dp.toPx(), base)
 }
 
 private fun DrawScope.drawNowRing(at: Offset, label: TextLayoutResult) {

@@ -1,1 +1,1 @@
-Artık 20 dilde: Arapça, Bengalce, Çince, Fransızca, Almanca, Hintçe, Endonezce, İtalyanca, Japonca, Korece, Marathice, Portekizce, Rusça, İspanyolca, Tamilce, Teluguca, Türkçe, Urduca ve Vietnamca, ayrıca İngilizce. İndirme boyutu küçüldü.
+Daha sade Gökyüzü sayfası ve AR görünümü: güneş yüksekliği grafiği ve sanal direk gölgesi kaldırıldı.

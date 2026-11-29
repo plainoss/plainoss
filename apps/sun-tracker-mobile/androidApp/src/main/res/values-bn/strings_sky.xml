@@ -121,14 +121,6 @@
     <!-- Heading above the list of the day's sun events. -->
     <string name="sky_sun_events_title">সূর্যের ঘটনাবলি</string>
 
-    <!-- Charts: sun altitude over the day -->
-    <string name="chart_altitude_title">সূর্যের উচ্চতা</string>
-    <!-- %1$s is the highest altitude (e.g. "19.6°"), %2$s the time it is reached (e.g. "12:07"). -->
-    <string name="chart_altitude_subtitle">সর্বোচ্চ %1$s, %2$s-এ</string>
-    <!-- Screen reader summary of the chart. %1$s day length (e.g. "8 h 45 min"), %2$s highest altitude (e.g. "20°"),
-         %3$s time of solar noon (e.g. "12:07"), %4$s the selected time (e.g. "14:30"), %5$s the altitude then (e.g. "14°"). -->
-    <string name="chart_altitude_description">সূর্যের উচ্চতার চার্ট। দিনের দৈর্ঘ্য %1$s, সূর্য সর্বোচ্চ %2$s, সময় %3$s। %4$s-এ সূর্য %5$s-এ আছে।</string>
-
     <!-- Charts: list of the day's sun events -->
     <!-- Screen reader click label of an event row. %1$s is an event name, e.g. "Sunset". -->
     <string name="chart_event_show_on_dial">ডায়ালে %1$s দেখান</string>

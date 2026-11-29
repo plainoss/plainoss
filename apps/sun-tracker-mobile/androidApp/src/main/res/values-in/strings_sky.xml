@@ -76,9 +76,6 @@
     <string name="sky_polar_midnight_sun">Matahari tidak terbenam hari ini</string>
     <string name="sky_polar_polar_night">Matahari tidak terbit hari ini</string>
     <string name="sky_sun_events_title">Waktu matahari</string>
-    <string name="chart_altitude_title">Ketinggian matahari</string>
-    <string name="chart_altitude_subtitle">Tertinggi %1$s pukul %2$s</string>
-    <string name="chart_altitude_description">Grafik ketinggian matahari. Panjang siang %1$s, matahari tertinggi %2$s pukul %3$s. Pukul %4$s matahari pada %5$s.</string>
     <string name="chart_event_show_on_dial">Tampilkan %1$s di dial</string>
     <string name="chart_event_missing">Tidak terjadi hari ini di lintang ini</string>
     <string name="chart_event_detail_noon">Tertinggi %1$s, %2$s</string>

@@ -1,1 +1,1 @@
-Ahora en 20 idiomas: árabe, bengalí, chino, francés, alemán, hindi, indonesio, italiano, japonés, coreano, maratí, portugués, ruso, español, tamil, telugu, turco, urdu y vietnamita, además de inglés. Descarga más liviana.
+Página del cielo y vista RA más limpias: se quitaron el gráfico de altura del sol y la sombra del poste virtual.

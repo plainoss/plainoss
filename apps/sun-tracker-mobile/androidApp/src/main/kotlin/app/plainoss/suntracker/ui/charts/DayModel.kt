@@ -9,13 +9,9 @@ import app.plainoss.suntracker.state.Place
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
-import kotlin.math.ceil
-import kotlin.math.max
 
 /** A phase stretch on the local clock of the day. */
 internal data class MinuteSpan(val phase: SunPhase, val start: Float, val end: Float)
-
-internal data class AltitudeSample(val minute: Float, val altitude: Double)
 
 /**
  * Everything the charts draw for one place and date. Building it costs a few milliseconds,
@@ -36,26 +32,4 @@ internal class DayModel(val place: Place, val date: LocalDate) {
         .map { MinuteSpan(it.phase, clock.minuteOf(it.startMillis), clock.minuteOf(it.endMillis)) }
 
     val rows: List<EventRow> = EventRows.build(day) { SolarCalculator.position(it, latitude, longitude).azimuth }
-
-    /** Instants the dial and charts gently snap to. */
-    val snapTargets: List<Long> = listOfNotNull(day.sunrise, day.solarNoonMillis, day.sunset)
-
-    /** Every event of the day, for haptic ticks while scrubbing. */
-    val eventTimes: List<Long> = rows.mapNotNull { it.timeMillis }.sorted()
-
-    /** Altitude every [ALTITUDE_STEP_MILLIS] through the day, laid out on the local clock. */
-    val altitude: List<AltitudeSample> =
-        (clock.startMillis..clock.endMillis step ALTITUDE_STEP_MILLIS).map {
-            AltitudeSample(clock.minuteOf(it), SolarCalculator.position(it, latitude, longitude).geometricAltitude)
-        }
-
-    /** Upper end of the altitude chart: a round number with some headroom above the noon sun. */
-    val altitudeTop: Double = altitudeTop(day.noonAltitude)
-
-    companion object {
-        const val ALTITUDE_STEP_MILLIS = 10 * 60_000L
-        const val ALTITUDE_BOTTOM = -30.0
-
-        fun altitudeTop(noonAltitude: Double): Double = max(10.0, ceil((noonAltitude + 5.0) / 10.0) * 10.0).coerceAtMost(90.0)
-    }
 }

@@ -75,8 +75,6 @@
     <string name="ar_hide_compass_hint">కంపాస్ సూచనను దాచండి</string>
     <!-- Button that briefly guides the user towards the sun. -->
     <string name="ar_find_sun">సూర్యుడిని కనుగొనండి</string>
-    <!-- Toggle that places a virtual pole and its shadow in the view. -->
-    <string name="ar_pole_shadow">స్తంభం నీడ</string>
     <!-- Action that corrects the compass by pointing at the real sun. -->
     <string name="ar_align">సమలేఖనం</string>
     <!-- State of the Align toggle once the compass was corrected. -->
@@ -101,10 +99,6 @@
     <string name="ar_turn_right">కుడికి తిప్పండి</string>
     <string name="ar_turn_down">కిందికి తిప్పండి</string>
     <string name="ar_turn_left">ఎడమకు తిప్పండి</string>
-    <!-- Virtual pole readout. %1$s: pole height such as "2.00 m", %2$s: distance to the pole, %3$s: shadow length. -->
-    <string name="ar_pole_readout">%1$s స్తంభం, %2$s ముందు · నీడ %3$s</string>
-    <!-- Virtual pole readout when the sun is too low to cast a shadow. %1$s: pole height such as "2.00 m", %2$s: distance to the pole. -->
-    <string name="ar_pole_readout_no_shadow">%1$s స్తంభం, %2$s ముందు · నీడ లేదు, సూర్యుడు చాలా కింద ఉన్నాడు</string>
 
     <!-- Spoken and shown description of where the sun is relative to where the camera points.
          Numbers are whole degrees. -->

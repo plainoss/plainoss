@@ -1,1 +1,1 @@
-Désormais disponible en 20 langues : arabe, bengali, chinois, français, allemand, hindi, indonésien, italien, japonais, coréen, marathi, portugais, russe, espagnol, tamoul, télougou, turc, ourdou et vietnamien, ainsi qu'en anglais. Téléchargement plus léger.
+Page Ciel et vue RA épurées : le graphique de hauteur du soleil et l'ombre du poteau virtuel ont été retirés.

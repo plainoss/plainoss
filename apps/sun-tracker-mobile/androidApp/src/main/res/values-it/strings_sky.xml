@@ -76,9 +76,6 @@
     <string name="sky_polar_midnight_sun">Oggi il sole non tramonta</string>
     <string name="sky_polar_polar_night">Oggi il sole non sorge</string>
     <string name="sky_sun_events_title">Eventi solari</string>
-    <string name="chart_altitude_title">Altezza del sole</string>
-    <string name="chart_altitude_subtitle">Massima %1$s alle %2$s</string>
-    <string name="chart_altitude_description">Grafico dell\'altezza del sole. Durata del giorno %1$s, sole più alto a %2$s alle %3$s. Alle %4$s il sole è a %5$s.</string>
     <string name="chart_event_show_on_dial">Mostra %1$s sul quadrante</string>
     <string name="chart_event_missing">Oggi non avviene a questa latitudine</string>
     <string name="chart_event_detail_noon">Massima %1$s, %2$s</string>

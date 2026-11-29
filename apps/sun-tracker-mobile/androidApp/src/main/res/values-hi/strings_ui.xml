@@ -40,7 +40,6 @@
     <string name="ar_compass_hint">कंपास गलत हो सकता है। फ़ोन को 8 के आकार में घुमाएं या सूरज से मिलान करें।</string>
     <string name="ar_hide_compass_hint">कंपास संकेत छिपाएं</string>
     <string name="ar_find_sun">सूरज ढूंढें</string>
-    <string name="ar_pole_shadow">खंभे की छाया</string>
     <string name="ar_align">मिलान करें</string>
     <string name="ar_aligned">मिलान हो गया</string>
     <string name="ar_align_instructions">क्रॉसहेयर को असली सूरज पर रखें, फिर सेट करें पर टैप करें। सीधे सूरज की ओर न देखें।</string>
@@ -55,8 +54,6 @@
     <string name="ar_turn_right">दाएं घुमाएं</string>
     <string name="ar_turn_down">नीचे करें</string>
     <string name="ar_turn_left">बाएं घुमाएं</string>
-    <string name="ar_pole_readout">%1$s खंभा, %2$s आगे · छाया %3$s</string>
-    <string name="ar_pole_readout_no_shadow">%1$s खंभा, %2$s आगे · छाया नहीं, सूरज बहुत नीचे</string>
     <string name="ar_sun_unposed">सूरज %1$s की ऊंचाई पर, दिशा %2$s %3$s।</string>
     <string name="ar_sun_below_horizon">%1$s सूरज क्षितिज के नीचे है।</string>
     <string name="ar_sun_ahead_level">सूरज ठीक सामने है, आपकी नज़र की सीध में।</string>

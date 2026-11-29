@@ -75,8 +75,6 @@
     <string name="ar_hide_compass_hint">Kompasshinweis ausblenden</string>
     <!-- Button that briefly guides the user towards the sun. -->
     <string name="ar_find_sun">Sonne finden</string>
-    <!-- Toggle that places a virtual pole and its shadow in the view. -->
-    <string name="ar_pole_shadow">Stabschatten</string>
     <!-- Action that corrects the compass by pointing at the real sun. -->
     <string name="ar_align">Ausrichten</string>
     <!-- State of the Align toggle once the compass was corrected. -->
@@ -101,10 +99,6 @@
     <string name="ar_turn_right">Nach rechts</string>
     <string name="ar_turn_down">Nach unten</string>
     <string name="ar_turn_left">Nach links</string>
-    <!-- Virtual pole readout. %1$s: pole height such as "2.00 m", %2$s: distance to the pole, %3$s: shadow length. -->
-    <string name="ar_pole_readout">Stab %1$s, %2$s entfernt · Schatten %3$s</string>
-    <!-- Virtual pole readout when the sun is too low to cast a shadow. %1$s: pole height such as "2.00 m", %2$s: distance to the pole. -->
-    <string name="ar_pole_readout_no_shadow">Stab %1$s, %2$s entfernt · kein Schatten, Sonne zu tief</string>
 
     <!-- Spoken and shown description of where the sun is relative to where the camera points.
          Numbers are whole degrees. -->

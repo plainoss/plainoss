@@ -75,8 +75,6 @@
     <string name="ar_hide_compass_hint">قطب نما کا مشورہ چھپائیں</string>
     <!-- Button that briefly guides the user towards the sun. -->
     <string name="ar_find_sun">سورج تلاش کریں</string>
-    <!-- Toggle that places a virtual pole and its shadow in the view. -->
-    <string name="ar_pole_shadow">کھمبے کا سایہ</string>
     <!-- Action that corrects the compass by pointing at the real sun. -->
     <string name="ar_align">ہم آہنگ کریں</string>
     <!-- State of the Align toggle once the compass was corrected. -->
@@ -101,10 +99,6 @@
     <string name="ar_turn_right">دائیں گھمائیں</string>
     <string name="ar_turn_down">نیچے گھمائیں</string>
     <string name="ar_turn_left">بائیں گھمائیں</string>
-    <!-- Virtual pole readout. %1$s: pole height such as "2.00 m", %2$s: distance to the pole, %3$s: shadow length. -->
-    <string name="ar_pole_readout">%1$s کھمبا، %2$s آگے · سایہ %3$s</string>
-    <!-- Virtual pole readout when the sun is too low to cast a shadow. %1$s: pole height such as "2.00 m", %2$s: distance to the pole. -->
-    <string name="ar_pole_readout_no_shadow">%1$s کھمبا، %2$s آگے · کوئی سایہ نہیں، سورج بہت نیچا ہے</string>
 
     <!-- Spoken and shown description of where the sun is relative to where the camera points.
          Numbers are whole degrees. -->

@@ -76,9 +76,6 @@
     <string name="sky_polar_midnight_sun">今日は日が沈みません</string>
     <string name="sky_polar_polar_night">今日は日が昇りません</string>
     <string name="sky_sun_events_title">太陽の時刻</string>
-    <string name="chart_altitude_title">太陽高度</string>
-    <string name="chart_altitude_subtitle">最高 %1$s（%2$s）</string>
-    <string name="chart_altitude_description">太陽高度のグラフ。昼の長さは%1$s、%3$sに最高高度%2$s。%4$sの太陽高度は%5$sです。</string>
     <string name="chart_event_show_on_dial">%1$sをダイヤルに表示</string>
     <string name="chart_event_missing">この緯度では今日は起こりません</string>
     <string name="chart_event_detail_noon">最高 %1$s、%2$s</string>

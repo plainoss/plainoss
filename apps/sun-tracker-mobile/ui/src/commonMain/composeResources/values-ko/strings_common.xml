@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="format_hours">%1$d시간</string>
+    <string name="format_minutes">%1$d분</string>
+    <string name="format_seconds">%1$d초</string>
+    <string-array name="format_compass_points">
+        <item>북</item>
+        <item>북북동</item>
+        <item>북동</item>
+        <item>동북동</item>
+        <item>동</item>
+        <item>동남동</item>
+        <item>남동</item>
+        <item>남남동</item>
+        <item>남</item>
+        <item>남남서</item>
+        <item>남서</item>
+        <item>서남서</item>
+        <item>서</item>
+        <item>서북서</item>
+        <item>북서</item>
+        <item>북북서</item>
+    </string-array>
+</resources>

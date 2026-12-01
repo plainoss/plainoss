@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">AR Ruler</string>
-    <!-- Publisher wordmark under the app name. -->
-    <string name="brand_name" translatable="false">PLAINOSS</string>
-</resources>

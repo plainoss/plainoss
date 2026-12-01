@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- A number of hours, minutes or seconds in durations such as "8 h 49 min" and "+2 min 3 s"; %1$d is the number. -->
+    <string name="format_hours">%1$d giờ</string>
+    <string name="format_minutes">%1$d phút</string>
+    <string name="format_seconds">%1$d giây</string>
+    <!-- The 16 compass points clockwise from north, as abbreviations. -->
+    <string-array name="format_compass_points">
+        <item>B</item>
+        <item>BĐB</item>
+        <item>ĐB</item>
+        <item>ĐĐB</item>
+        <item>Đ</item>
+        <item>ĐĐN</item>
+        <item>ĐN</item>
+        <item>NĐN</item>
+        <item>N</item>
+        <item>NTN</item>
+        <item>TN</item>
+        <item>TTN</item>
+        <item>T</item>
+        <item>TTB</item>
+        <item>TB</item>
+        <item>BTB</item>
+    </string-array>
+</resources>

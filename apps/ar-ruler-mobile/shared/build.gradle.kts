@@ -22,6 +22,10 @@ kotlin {
         }
     }
 
+    // iOS targets keep the engine ready for an iOS app; they build on macOS hosts only.
+    iosArm64()
+    iosSimulatorArm64()
+
     sourceSets {
         commonTest.dependencies {
             implementation(kotlin("test"))

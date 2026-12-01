@@ -10,9 +10,13 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
-import androidx.annotation.StringRes
-import app.plainoss.arruler.R
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.viewinterop.AndroidView
 import app.plainoss.arruler.UiText
+import app.plainoss.arruler.platform.ArCapture
+import app.plainoss.arruler.platform.ArSession
+import app.plainoss.arruler.resources.*
 import app.plainoss.arruler.core.ClipPoint
 import app.plainoss.arruler.core.MeasurementMode
 import app.plainoss.arruler.core.Point3D
@@ -48,17 +52,20 @@ import java.util.concurrent.atomic.AtomicLong
 import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
 import kotlin.concurrent.thread
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Android-only AR adapter. Lifecycle and callbacks belong to the main thread; frame, hit-test, and
  * anchor operations belong exclusively to the GL thread. The shared module stays ARCore-free.
  */
-class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
-    data class Capture(val frame: ArFrame, val rgba: ByteArray)
+class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArSession {
+    /** The camera image as bottom-up RGBA rows, as GL reads it, with the frame it shows. */
+    class Capture(override val frame: ArFrame, val rgba: ByteArray) : ArCapture
     private val captureGeneration = AtomicLong(0L)
-    private val captureRequest = AtomicReference<((Result<Capture>) -> Unit)?>(null)
+    private val captureRequest = AtomicReference<((Result<ArCapture>) -> Unit)?>(null)
 
-    fun requestCapture(callback: (Result<Capture>) -> Unit) {
+    override fun requestCapture(callback: (Result<ArCapture>) -> Unit) {
         checkMainThread()
         check(sessionRunning && !destroyed) { "Camera is unavailable" }
         val generation = captureGeneration.get()
@@ -70,7 +77,7 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
         }) { "A photo is already pending" }
     }
 
-    fun cancelCapture() {
+    override fun cancelCapture() {
         captureGeneration.incrementAndGet()
         captureRequest.getAndSet(null)?.invoke(Result.failure(IllegalStateException("Capture cancelled")))
     }
@@ -79,7 +86,7 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
     var onError: ((UiText) -> Unit)? = null
     var onPointAdded: (() -> Unit)? = null
 
-    @Volatile var mode: MeasurementMode = MeasurementMode.DISTANCE
+    @Volatile override var mode: MeasurementMode = MeasurementMode.DISTANCE
 
     private val main = Handler(Looper.getMainLooper())
     private val commands = ConcurrentLinkedQueue<Command>()
@@ -130,7 +137,6 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
             cameraView.preserveEGLContextOnPause = true
             cameraView.setRenderer(this)
             cameraView.renderMode = GLSurfaceView.RENDERMODE_CONTINUOUSLY
-            cameraView.contentDescription = activity.getString(R.string.ar_camera_description)
             // GLSurfaceView starts unpaused. Explicitly synchronize it with the session before it
             // is attached; update() must never race Session.pause().
             cameraView.onPause()
@@ -140,6 +146,16 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
                 surfaceRunning = true
             }
         }
+    }
+
+    @Composable
+    override fun CameraView(modifier: Modifier) {
+        val description = stringResource(Res.string.ar_camera_description)
+        AndroidView(
+            factory = { createView() },
+            modifier = modifier,
+            update = { it.contentDescription = description },
+        )
     }
 
     /** Call after camera permission is granted, from onResume and from an explicit Retry action. */
@@ -181,21 +197,21 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
     }
 
     /** Add the surface currently under the center crosshair. Re-hit-tested on the next frame. */
-    fun requestAddPoint() {
+    override fun requestAddPoint() {
         if (sessionRunning) enqueue(Command.Add(null, null))
     }
 
     /** x and y are physical pixels relative to the GLSurfaceView, not the whole activity. */
-    fun requestAddPoint(x: Float, y: Float) {
+    override fun requestAddPoint(x: Float, y: Float) {
         if (sessionRunning && x.isFinite() && y.isFinite()) enqueue(Command.Add(x, y))
     }
 
     /** Close the current polygon without adding a duplicate anchor at its first corner. */
-    fun closeArea() {
+    override fun closeArea() {
         if (sessionRunning) enqueue(Command.CloseArea)
     }
 
-    fun undo() {
+    override fun undo() {
         if (destroyed) return
         val revision = enqueue(Command.Undo)
         publishCommandState(revision) {
@@ -213,14 +229,14 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
                 selectedPointIndex = null,
                 tracking = false,
                 anchorsTracking = false,
-                status = UiText(R.string.ar_status_updating),
+                status = UiText(Res.string.ar_status_updating),
                 mode = mode,
                 areaClosed = false,
             )
         }
     }
 
-    fun clear() {
+    override fun clear() {
         if (destroyed) return
         val revision = enqueue(Command.Clear)
         publishCommandState(revision) {
@@ -238,11 +254,11 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
         }
     }
 
-    fun requestSelectPoint(index: Int) {
+    override fun requestSelectPoint(index: Int) {
         if (!destroyed) enqueue(Command.Select(index))
     }
 
-    fun requestCancelSelection() {
+    override fun requestCancelSelection() {
         if (!destroyed) enqueue(Command.CancelSelection)
     }
 
@@ -269,7 +285,7 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
             activity.checkSelfPermission(Manifest.permission.CAMERA) !=
                 PackageManager.PERMISSION_GRANTED
         ) {
-            publishUnavailable(R.string.ar_status_permission_needed)
+            publishUnavailable(Res.string.ar_status_permission_needed)
             return
         }
         try {
@@ -280,27 +296,27 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
                         val availability = apk.checkAvailability(activity)
                         when {
                             availability.isUnsupported -> {
-                                reportError(R.string.ar_error_unsupported)
+                                reportError(Res.string.ar_error_unsupported)
                                 return
                             }
                             availability.isTransient -> {
-                                publishUnavailable(R.string.ar_status_checking_support)
+                                publishUnavailable(Res.string.ar_status_checking_support)
                                 if (++availabilityChecks <= MAX_AVAILABILITY_CHECKS) {
                                     main.postDelayed(checkAvailabilityAgain, 250L)
                                 } else {
-                                    reportError(R.string.ar_error_check_failed)
+                                    reportError(Res.string.ar_error_check_failed)
                                 }
                                 return
                             }
                             availability.isUnknown -> {
-                                reportError(R.string.ar_error_check_failed)
+                                reportError(Res.string.ar_error_check_failed)
                                 return
                             }
                         }
                         when (apk.requestInstall(activity, !installRequested)) {
                             ArCoreApk.InstallStatus.INSTALL_REQUESTED -> {
                                 installRequested = true
-                                publishUnavailable(R.string.ar_status_install_services)
+                                publishUnavailable(Res.string.ar_status_install_services)
                                 return
                             }
                             ArCoreApk.InstallStatus.INSTALLED -> Unit
@@ -340,26 +356,26 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
                     surfaceRunning = true
                 }
             }
-            publishUnavailable(R.string.ar_status_find_surface)
+            publishUnavailable(Res.string.ar_status_find_surface)
         } catch (error: Exception) {
             Log.e(TAG, "Could not resume the AR session", error)
             if (error is UnavailableUserDeclinedInstallationException) installRequested = false
             reportError(
                 when (error) {
                     is UnavailableUserDeclinedInstallationException ->
-                        R.string.ar_error_install_declined
+                        Res.string.ar_error_install_declined
                     is UnavailableArcoreNotInstalledException,
                     is UnavailableApkTooOldException ->
-                        R.string.ar_error_install_update
+                        Res.string.ar_error_install_update
                     is UnavailableSdkTooOldException ->
-                        R.string.ar_error_app_too_old
+                        Res.string.ar_error_app_too_old
                     is UnavailableDeviceNotCompatibleException ->
-                        R.string.ar_error_unsupported
+                        Res.string.ar_error_unsupported
                     is CameraNotAvailableException ->
-                        R.string.ar_error_camera_unavailable
+                        Res.string.ar_error_camera_unavailable
                     is SecurityException ->
-                        R.string.ar_error_camera_disabled
-                    else -> R.string.ar_error_start_failed
+                        Res.string.ar_error_camera_disabled
+                    else -> Res.string.ar_error_start_failed
                 }
             )
         }
@@ -389,7 +405,7 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
             displayGeometryDirty = true
             forceFrame = true
         } catch (error: RuntimeException) {
-            failRendering(R.string.ar_error_display_failed, "Could not initialize the camera display", error)
+            failRendering(Res.string.ar_error_display_failed, "Could not initialize the camera display", error)
         }
     }
 
@@ -429,7 +445,7 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
                 !cameraTracking && camera.trackingFailureReason == TrackingFailureReason.BAD_STATE
             ) {
                 failRendering(
-                    R.string.ar_error_tracking_unrecoverable,
+                    Res.string.ar_error_tracking_unrecoverable,
                     "Tracking could not recover",
                     IllegalStateException("ARCore reported a bad tracking state"),
                     resetSession = true,
@@ -463,12 +479,12 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
                 when {
                     !cameraTracking -> trackingMessage(camera)
                     !anchorsTracking ->
-                        UiText(R.string.ar_status_anchor_lost)
+                        UiText(Res.string.ar_status_anchor_lost)
                     placementMessage != null && now < placementMessageUntil -> placementMessage!!
-                    target == null -> UiText(R.string.ar_status_aim_textured)
+                    target == null -> UiText(Res.string.ar_status_aim_textured)
                     selectedPointIndex != null ->
-                        UiText(R.string.ar_status_point_selected, listOf("${selectedPointIndex!! + 1}"))
-                    else -> UiText(R.string.ar_status_surface_found)
+                        UiText(Res.string.ar_status_point_selected, listOf("${selectedPointIndex!! + 1}"))
+                    else -> UiText(Res.string.ar_status_surface_found)
                 }
             val snapshot =
                 ArFrame(
@@ -518,13 +534,13 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
             }
         } catch (error: CameraNotAvailableException) {
             failRendering(
-                R.string.ar_error_camera_unavailable,
+                Res.string.ar_error_camera_unavailable,
                 "The camera is unavailable",
                 error,
             )
         } catch (error: Exception) {
             failRendering(
-                R.string.ar_error_tracking_interrupted,
+                Res.string.ar_error_tracking_interrupted,
                 "AR tracking was interrupted",
                 error,
                 resetSession = true,
@@ -570,7 +586,7 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
                         !cameraTracking ||
                             anchors.any { it.trackingState != TrackingState.TRACKING }
                     ) {
-                        showPlacementMessage(UiText(R.string.ar_place_wait_tracking))
+                        showPlacementMessage(UiText(Res.string.ar_place_wait_tracking))
                         continue
                     }
                     val x = command.x ?: (width / 2f)
@@ -578,7 +594,7 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
                     if (x !in 0f..width.toFloat() || y !in 0f..height.toFloat()) continue
                     val hit = findHit(frame, x, y)
                     if (hit == null) {
-                        showPlacementMessage(UiText(R.string.ar_place_no_surface))
+                        showPlacementMessage(UiText(Res.string.ar_place_no_surface))
                         continue
                     }
                     if (!hit.hitPose.toPoint().isFinite) continue
@@ -587,13 +603,13 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
                         try {
                             hit.createAnchor()
                         } catch (_: NotTrackingException) {
-                            showPlacementMessage(UiText(R.string.ar_place_surface_lost))
+                            showPlacementMessage(UiText(Res.string.ar_place_surface_lost))
                             continue
                         } catch (_: ResourceExhaustedException) {
-                            showPlacementMessage(UiText(R.string.ar_place_limit_reached))
+                            showPlacementMessage(UiText(Res.string.ar_place_limit_reached))
                             continue
                         } catch (_: DeadlineExceededException) {
-                            showPlacementMessage(UiText(R.string.ar_place_surface_changed))
+                            showPlacementMessage(UiText(Res.string.ar_place_surface_changed))
                             continue
                         }
                     val replacingIndex = selectedPointIndex
@@ -614,7 +630,7 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
                     if (anchors.size >= MAX_ANCHORS) {
                         anchor.detach()
                         showPlacementMessage(
-                            UiText(R.string.ar_place_max_points, listOf(MAX_ANCHORS.toString()))
+                            UiText(Res.string.ar_place_max_points, listOf(MAX_ANCHORS.toString()))
                         )
                         continue
                     }
@@ -674,16 +690,16 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
 
     private fun trackingMessage(camera: Camera): UiText =
         UiText(when (camera.trackingFailureReason) {
-            TrackingFailureReason.INSUFFICIENT_LIGHT -> R.string.ar_tracking_light
-            TrackingFailureReason.EXCESSIVE_MOTION -> R.string.ar_tracking_motion
-            TrackingFailureReason.INSUFFICIENT_FEATURES -> R.string.ar_tracking_features
-            TrackingFailureReason.CAMERA_UNAVAILABLE -> R.string.ar_tracking_camera_busy
-            TrackingFailureReason.BAD_STATE -> R.string.ar_tracking_bad_state
-            else -> R.string.ar_status_find_surface
+            TrackingFailureReason.INSUFFICIENT_LIGHT -> Res.string.ar_tracking_light
+            TrackingFailureReason.EXCESSIVE_MOTION -> Res.string.ar_tracking_motion
+            TrackingFailureReason.INSUFFICIENT_FEATURES -> Res.string.ar_tracking_features
+            TrackingFailureReason.CAMERA_UNAVAILABLE -> Res.string.ar_tracking_camera_busy
+            TrackingFailureReason.BAD_STATE -> Res.string.ar_tracking_bad_state
+            else -> Res.string.ar_status_find_surface
         })
 
     private fun failRendering(
-        @StringRes message: Int,
+        message: StringResource,
         logMessage: String,
         error: Exception,
         resetSession: Boolean = false,
@@ -718,7 +734,7 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
         }
     }
 
-    private fun publishUnavailable(@StringRes message: Int) {
+    private fun publishUnavailable(message: StringResource) {
         lastPublished =
             lastPublished.copy(
                 target = null,
@@ -733,7 +749,7 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer {
         onFrame?.invoke(lastPublished)
     }
 
-    private fun reportError(@StringRes message: Int) {
+    private fun reportError(message: StringResource) {
         publishUnavailable(message)
         onError?.invoke(UiText(message))
     }

@@ -2,7 +2,11 @@
 """Checks translated string resources against the English ones.
 
 For every values-<locale>/strings_*.xml file it reports missing or extra keys, placeholder
-mismatches (%1$s, %d, ...), string-array size mismatches, unescaped apostrophes and XML errors.
+mismatches (%1$s, %d, ...), string-array size mismatches, apostrophe escaping and XML errors.
+It covers Android resources (androidApp/src/main/res, apostrophes escaped as \') and Compose
+Multiplatform resources (ui/src/commonMain/composeResources, plain apostrophes, since Compose
+shows a backslash literally). The ui module's build adds the values-id and values-b+zh+Hant
+copies Compose needs, so they are not in the source tree.
 
 It also checks every Play store listing and release note against Google Play's length limits.
 
@@ -20,12 +24,10 @@ if len(sys.argv) < 2:
 APP = Path(sys.argv[1]).resolve()
 LOCALES = sys.argv[2:]
 RES = APP / "androidApp/src/main/res"
+COMPOSE_RES = APP / "ui/src/commonMain/composeResources"
 PLAY = APP / "androidApp/src/main/play"
 if not (RES / "values").is_dir():
     sys.exit(f"{RES / 'values'} not found: is {APP} an app directory?")
-# Android resources plus Compose Multiplatform resources of shared UI modules. Compose
-# resources do not need apostrophes escaped, so translators use the typographic ’ there.
-RES_DIRS = [RES] + sorted(p.parent for p in APP.glob("*/src/commonMain/composeResources/values"))
 PLAY_LIMITS = {"title.txt": 30, "short-description.txt": 80, "full-description.txt": 4000, "default.txt": 500}
 PLACEHOLDER = re.compile(r"%(\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[sdfxXc%]")
 
@@ -50,37 +52,36 @@ def placeholders(text: str) -> list:
     return sorted(m.group(0) for m in PLACEHOLDER.finditer(text) if m.group(0) != "%%")
 
 
-def raw_apostrophe_problems(path: Path) -> list:
+def raw_apostrophe_problems(path: Path, escaped: bool) -> list:
     problems = []
     for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         body = re.sub(r"<[^>]+>", "", line)
-        if re.search(r"(?<!\\)'", body) and not line.strip().startswith("<!--"):
+        if line.strip().startswith("<!--"):
+            continue
+        if escaped and re.search(r"(?<!\\)'", body):
             problems.append(f"line {n}: unescaped apostrophe (use \\')")
+        if not escaped and "\\'" in body:
+            problems.append(f"line {n}: escaped apostrophe (Compose resources take a plain ')")
+        if not escaped and re.search(r'>"[^<]*"</(string|item)>', line):
+            problems.append(f"line {n}: value in double quotes (Compose shows them; spaces are kept without quotes)")
     return problems
 
 
-def check(locale: str) -> list:
+def check(res: Path, locale: str) -> list:
     problems = []
-    for res in RES_DIRS:
-        problems += check_dir(res, locale)
-    return problems
-
-
-def check_dir(res: Path, locale: str) -> list:
-    problems = []
+    escaped = res == RES
     for src in sorted(res.glob("values/strings_*.xml")):
         dst = res / f"values-{locale}" / src.name
-        where = dst.relative_to(APP)
         if not dst.exists():
-            problems.append(f"{where}: missing file")
+            problems.append(f"{dst.relative_to(res)}: missing file")
             continue
         try:
             en, tr = load(src), load(dst)
         except ET.ParseError as e:
-            problems.append(f"{where}: XML error {e}")
+            problems.append(f"{dst.relative_to(res)}: XML error {e}")
             continue
-        if res == RES:
-            problems += [f"{where}: {p}" for p in raw_apostrophe_problems(dst)]
+        where = dst.relative_to(res)
+        problems += [f"{where}: {p}" for p in raw_apostrophe_problems(dst, escaped)]
         for key in en.keys() - tr.keys():
             problems.append(f"{where}: missing {key}")
         for key in tr.keys() - en.keys():
@@ -118,14 +119,30 @@ def check_play() -> list:
 
 
 def main() -> int:
-    locales = LOCALES or sorted(p.name[len("values-"):] for p in RES.glob("values-*") if p.name != "values-night")
     total = 0
-    for locale in locales:
-        problems = check(locale)
-        total += len(problems)
-        print(f"{locale}: {'ok' if not problems else f'{len(problems)} problem(s)'}")
-        for p in problems:
-            print("  " + p)
+    for res in (RES, COMPOSE_RES):
+        if not (res / "values").is_dir():
+            continue
+        found = sorted(p.name[len("values-"):] for p in res.glob("values-*") if p.name != "values-night")
+        locales = [l for l in found if l in LOCALES] if LOCALES else found
+        print(f"{res.relative_to(APP)}:")
+        problems = []
+        if res == RES:
+            # English strings must carry the escaping their own format expects, too.
+            problems += [f"values/{f.name}: {p}" for f in sorted(res.glob("values/strings_*.xml")) for p in raw_apostrophe_problems(f, True)]
+        else:
+            problems += [f"values/{f.name}: {p}" for f in sorted(res.glob("values/strings_*.xml")) for p in raw_apostrophe_problems(f, False)]
+        if problems:
+            total += len(problems)
+            print(f"  values: {len(problems)} problem(s)")
+            for p in problems:
+                print("    " + p)
+        for locale in locales:
+            problems = check(res, locale)
+            total += len(problems)
+            print(f"  {locale}: {'ok' if not problems else f'{len(problems)} problem(s)'}")
+            for p in problems:
+                print("    " + p)
     if not LOCALES:
         problems = check_play()
         total += len(problems)

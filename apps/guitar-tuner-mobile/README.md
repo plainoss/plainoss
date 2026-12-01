@@ -7,10 +7,10 @@ Guitar, bass and ukulele tuner. Kotlin Multiplatform: Android today, with the en
 | Module       | What it holds                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `shared`     | Pure Kotlin, no platform imports. `dsp/` FFT, McLeod pitch method (MPM), `PitchTracker` (noise gate, onset skip, median + EMA smoothing, note hysteresis, 1 s hold). `music/` notes, tunings, custom tuning codec. `tone/` sine and Karplus–Strong reference tones. `state/` `TunerEngine` (target string, flat/sharp/in tune, lock after 450 ms in tune, un-lock on drift, auto-advance) and `TunerController` (settings, persistence, listening). `audio/` the `AudioInput` and `TonePlayer` interfaces. |
-| `sharedUi`   | Compose Multiplatform screens and the four displays (Dial, Strobe, Field, Trace), headstock string picker, tunings sheet, custom tuning editor, settings, reference tones. Strings in `composeResources/values*/strings_*.xml`.                                                                                                                                                                                                                                                                            |
+| `ui`   | Compose Multiplatform screens and the four displays (Dial, Strobe, Field, Trace), headstock string picker, tunings sheet, custom tuning editor, settings, reference tones. Strings in `composeResources/values*/strings_*.xml`.                                                                                                                                                                                                                                                                            |
 | `androidApp` | `MainActivity` (microphone permission, keep-screen-on, back), `AndroidAudioInput` (`AudioRecord`, float PCM, `UNPROCESSED` source when available), `AndroidTonePlayer` (`AudioTrack`), `DataStoreSettingsStore`, Play listing.                                                                                                                                                                                                                                                                             |
 
-Unlike AR Ruler and Sun Tracker, the UI lives in a Compose Multiplatform module rather than in `androidApp`: almost all of it is custom Canvas drawing, which is shared well, so iOS reuses it unchanged.
+Like AR Ruler and Sun Tracker, the UI lives in the Compose Multiplatform `ui` module, so iOS reuses it unchanged.
 
 ## Pitch engine
 
@@ -28,7 +28,7 @@ Use JDK 17 or 21.
 
 ```bash
 ./gradlew :shared:jvmTest              # engine, tracker, tuner rules, end-to-end controller
-./gradlew :sharedUi:jvmTest            # renders each display to sharedUi/build/screens/
+./gradlew :ui:jvmTest            # renders each display to ui/build/screens/
 ./gradlew :androidApp:lintDebug :androidApp:assembleDebug
 python3 ../../tools/check_android_translations.py .
 ```

@@ -7,14 +7,25 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import app.plainoss.suntracker.data.PlaceStore
+import app.plainoss.suntracker.platform.AndroidPlaceLookup
+import app.plainoss.suntracker.platform.AndroidSunPlatform
+import app.plainoss.suntracker.platform.LocalSunPlatform
+import app.plainoss.suntracker.platform.SettingsStore
 import app.plainoss.suntracker.ui.SunApp
-import app.plainoss.suntracker.ui.i18n.applyFormatLabels
 import app.plainoss.suntracker.ui.theme.SunTheme
 
 class MainActivity : ComponentActivity() {
-    private val viewModel: SunViewModel by viewModels()
+    private val viewModel: SunViewModel by viewModels {
+        viewModelFactory {
+            initializer { SunViewModel(PlaceStore(SettingsStore.get(applicationContext)), AndroidPlaceLookup(applicationContext)) }
+        }
+    }
 
     private val locationPermission = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
         if (grants.values.any { it }) viewModel.useDeviceLocation()
@@ -22,17 +33,19 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        applyFormatLabels(resources)
         enableEdgeToEdge()
+        val platform = AndroidSunPlatform(this)
         setContent {
             val ui by viewModel.state.collectAsStateWithLifecycle()
-            SunTheme {
-                SunApp(
-                    ui = ui,
-                    actions = viewModel,
-                    onRequestLocationPermission = ::requestLocation,
-                    onDismissLocatingStatus = viewModel::dismissLocatingStatus,
-                )
+            CompositionLocalProvider(LocalSunPlatform provides platform) {
+                SunTheme {
+                    SunApp(
+                        ui = ui,
+                        actions = viewModel,
+                        onRequestLocationPermission = ::requestLocation,
+                        onDismissLocatingStatus = viewModel::dismissLocatingStatus,
+                    )
+                }
             }
         }
     }

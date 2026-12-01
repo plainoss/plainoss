@@ -5,7 +5,7 @@ The screenshots are real renders of the app driven through its pitch engine by s
 strings (no fabricated UI). Render them first, then run this script on macOS:
 
     cd apps/guitar-tuner-mobile
-    ./gradlew :sharedUi:jvmTest -Ptuner.storeShots=true --tests '*StoreScreenshot*'
+    ./gradlew :ui:jvmTest -Ptuner.storeShots=true --tests '*StoreScreenshot*'
     python3 ../../tools/store-artwork/tuner-cards.py
 
 Output: apps/guitar-tuner-mobile/androidApp/src/main/play/listings/en-US/graphics/
@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "apps/guitar-tuner-mobile"
-SHOTS = APP / "sharedUi/build/store"
+SHOTS = APP / "ui/build/store"
 OUT = APP / "androidApp/src/main/play/listings/en-US/graphics"
 
 BG = (14, 17, 20)

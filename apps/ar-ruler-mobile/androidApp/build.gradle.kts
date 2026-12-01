@@ -14,8 +14,11 @@ val signingVariables = listOf("ANDROID_KEYSTORE_PATH", "ANDROID_KEYSTORE_PASSWOR
 val signingValues = signingVariables.associateWith { providers.environmentVariable(it).orNull }
 val hasReleaseSigning = signingValues.values.all { !it.isNullOrBlank() }
 val validateReleaseCredentials = tasks.register("validateReleaseCredentials") {
+    // Plain local values keep the task compatible with the configuration cache.
+    val signingReady = hasReleaseSigning
+    val required = signingVariables.joinToString()
     doLast {
-        check(hasReleaseSigning) { "Release signing requires: ${signingVariables.joinToString()}" }
+        check(signingReady) { "Release signing requires: $required" }
     }
 }
 
@@ -109,19 +112,15 @@ kotlin {
 }
 
 dependencies {
-    implementation(project(":shared"))
+    implementation(project(":ui"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-    // Compose still pulls Espresso 3.5, whose input injection fails on Android 17.
-    androidTestImplementation(libs.androidx.test.espresso.core)
+    // Storage, photo and sharing tests; the interface's UI tests live in :ui.
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.junit)
-    debugImplementation("androidx.compose.ui:ui-test-manifest")
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.material3)

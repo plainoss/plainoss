@@ -39,7 +39,6 @@ android {
         applicationId = "app.plainoss.suntracker"
         minSdk = 26
         targetSdk = 36
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         versionCode = releaseCode
         versionName = releaseName
         buildConfigField("String", "MAPS_API_KEY", quoted(mapsApiKey))
@@ -119,20 +118,12 @@ kotlin {
 }
 
 dependencies {
-    implementation(project(":shared"))
+    implementation(project(":ui"))
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-    // Compose still pulls Espresso 3.5, whose input injection fails on Android 17.
-    androidTestImplementation(libs.androidx.test.espresso.core)
-    androidTestImplementation(libs.androidx.test.runner)
-    androidTestImplementation(libs.androidx.test.junit)
-    debugImplementation("androidx.compose.ui:ui-test-manifest")
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
@@ -140,11 +131,8 @@ dependencies {
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
-    implementation(libs.androidx.datastore.preferences)
     implementation(libs.google.play.services.maps)
     // Play services maps pulls in Fragment 1.0; permission results need 1.3 or newer.
     implementation(libs.androidx.fragment)
     testImplementation(kotlin("test-junit"))
-    testImplementation(libs.kotlinx.coroutines.test)
-    debugImplementation(libs.androidx.compose.ui.tooling)
 }

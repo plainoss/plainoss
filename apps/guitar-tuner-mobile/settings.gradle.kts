@@ -16,6 +16,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "guitar-tuner-mobile"
 
-// shared: pitch engine and tuner logic (pure Kotlin). sharedUi: Compose Multiplatform screens,
+// shared: pitch engine and tuner logic (pure Kotlin). ui: Compose Multiplatform screens,
 // reused by a future iOS app. androidApp: activity, microphone, audio output and storage.
-include(":shared", ":sharedUi", ":androidApp")
+include(":shared", ":ui", ":androidApp")

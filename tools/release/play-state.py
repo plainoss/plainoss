@@ -3,19 +3,31 @@
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
 import urllib.request
 
 
-def inspect(directory, verify=False):
+def _release_apps():
+    spec = importlib.util.spec_from_file_location("release_apps", Path(__file__).with_name("release_apps.py"))
+    result = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(result)
+    return result
+
+
+release_apps = _release_apps()
+
+
+def inspect(directory, verify=False, app=None):
+    config = release_apps.app(app)
     metadata = json.loads((directory / "release.json").read_text())
     bundle = directory / "androidApp-release.aab"
     checksum = hashlib.sha256(bundle.read_bytes()).hexdigest()
     if checksum != metadata["sha256"] or metadata["commit"] != os.environ["GITHUB_SHA"]:
         raise ValueError("Artifact checksum or source commit mismatch")
-    base = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/app.plainoss.arruler"
+    base = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/" + config["applicationId"]
 
     def api(method, suffix="", body=None, collection="/edits"):
         request = urllib.request.Request(base + collection + suffix, method=method,
@@ -55,7 +67,7 @@ def inspect(directory, verify=False):
         elif existing:
             # Recover a committed upload whose track update did not finish. Use the
             # same checksum and version; do not try uploading the bundle again.
-            notes_file = Path("apps/ar-ruler-mobile/androidApp/src/main/play/release-notes/en-US/internal.txt")
+            notes_file = Path(config["notes"])
             release = {"name": metadata["versionName"], "versionCodes": [str(code)],
                        "status": os.environ.get("PLAY_RELEASE_STATUS", "completed"),
                        "releaseNotes": [{"language": "en-US", "text": notes_file.read_text().strip()}]}
@@ -83,5 +95,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--verify", action="store_true")
+    release_apps.add_argument(parser)
     args = parser.parse_args()
-    inspect(args.directory, args.verify)
+    inspect(args.directory, args.verify, args.app)

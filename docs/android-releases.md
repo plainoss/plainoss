@@ -1,5 +1,7 @@
 # AR Ruler Android releases
 
+Speedometer uses the same pipeline with its own workflows, environments and switches; see [Speedometer releases](speedometer-releases.md). The release helpers in `tools/release/` default to AR Ruler; `--app speedometer` or `RELEASE_APP=speedometer` selects Speedometer.
+
 Application: `app.plainoss.arruler`; debug installs use `.debug`. Native project: `apps/ar-ruler-mobile`. Android SDK levels are already 36. Gradle Play Publisher 3.12.1 is pinned for the Gradle 8.14.3/AGP 8.11.1 toolchain; GPP 4.1.1 requires Gradle 9.1 and is not compatible with this setup.
 
 ## Configured resources

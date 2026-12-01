@@ -43,9 +43,11 @@ class ProductionTest(unittest.TestCase):
         self.calls = []
         self.commit_error = False
         self.cleanup_error = False
+        self.apps = set()
 
-    def api(self, method, suffix, body=None):
+    def api(self, method, suffix, body=None, app=None):
         self.calls.append((method, suffix, body))
+        self.apps.add(app)
         if suffix == "/edits":
             return {"id": "edit"}
         if suffix.endswith("/bundles"):
@@ -61,9 +63,24 @@ class ProductionTest(unittest.TestCase):
                                   "releaseLifecycleState": "RELEASE_LIFECYCLE_STATE_IN_REVIEW"}]}
         return {}
 
-    def promote(self):
+    def promote(self, app=None):
         with patch.object(production, "api", self.api), patch.dict(os.environ, {}, clear=True):
-            return production.promote(self.directory, self.code, "certificate")
+            return production.promote(self.directory, self.code, "certificate", app)
+
+    def test_defaults_to_ar_ruler(self):
+        self.promote()
+        self.assertEqual(self.apps, {"ar-ruler"})
+
+    def test_promotes_speedometer_only_with_its_own_artifact(self):
+        with self.assertRaisesRegex(ValueError, "mismatch"):
+            self.promote("speedometer")
+        self.assertEqual(self.calls, [])
+        (self.directory / "release.json").write_text(json.dumps(
+            {**self.metadata, "applicationId": "app.plainoss.speedometer"}))
+        self.assertEqual(self.promote("speedometer"), "submitted")
+        self.assertEqual(self.apps, {"speedometer"})
+        with self.assertRaisesRegex(ValueError, "mismatch"):
+            self.promote()
 
     def test_promotes_exact_bundle_despite_newer_internal_version(self):
         self.assertEqual(self.promote(), "submitted")
@@ -132,6 +149,30 @@ class ProductionTest(unittest.TestCase):
 
 
 class PlayErrorTest(unittest.TestCase):
+    def test_api_addresses_the_selected_application(self):
+        urls = []
+
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                pass
+
+            def read(self):
+                return b"{}"
+
+        def urlopen(request, **_):
+            urls.append(request.full_url)
+            return Response()
+        with patch.object(production.urllib.request, "urlopen", urlopen), patch.dict(
+                os.environ, {"PLAY_ACCESS_TOKEN": "test-token"}):
+            production.api("GET", "/edits/test/tracks")
+            production.api("GET", "/edits/test/tracks", app="speedometer")
+        self.assertEqual(urls, [
+            "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/app.plainoss.arruler/edits/test/tracks",
+            "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/app.plainoss.speedometer/edits/test/tracks"])
+
     def test_first_production_release_explains_console_bootstrap(self):
         error = urllib.error.HTTPError("https://example.test", 400, "Bad Request", {},
             io.BytesIO(b'{"error":{"message":"Only releases with status draft may be created on draft app."}}'))
@@ -165,11 +206,13 @@ class ArtifactTest(unittest.TestCase):
                          "commit": "tested-commit", "sha256": hashlib.sha256(b"tested").hexdigest()}
         self.publish_status = "success"
         self.downloads = 0
+        self.requests = []
         environment = patch.dict(os.environ, {"GITHUB_TRIGGERING_ACTOR": "developer"})
         environment.start()
         self.addCleanup(environment.stop)
 
     def gh(self, *args):
+        self.requests.append(args)
         if args[0] == "run":
             self.downloads += 1
             (self.directory / "release.json").write_text(json.dumps(self.metadata))
@@ -182,10 +225,36 @@ class ArtifactTest(unittest.TestCase):
         self.assertIn("ref=tested-commit", args[-1])
         return "Original release notes"
 
-    def download(self):
+    def download(self, app=None):
         with patch.object(artifact, "gh", self.gh), patch.dict(os.environ, {
                 "GITHUB_REPOSITORY": "plainoss/plainoss", "VERSION_OFFSET": "100001", "GITHUB_ACTOR": "developer"}):
-            return artifact.download(100003, self.directory)
+            return artifact.download(100003, self.directory, app=app)
+
+    def test_ar_ruler_is_the_default_source(self):
+        self.download()
+        joined = [" ".join(request) for request in self.requests]
+        self.assertTrue(any("workflows/publish-ar-ruler-internal.yml/runs" in r for r in joined))
+        self.assertTrue(any("--name ar-ruler-release-123" in r for r in joined))
+        self.assertTrue(any("apps/ar-ruler-mobile/androidApp/src/main/play/release-notes/en-US/internal.txt" in r
+                            for r in joined))
+
+    def test_speedometer_uses_its_own_workflow_artifact_and_notes(self):
+        self.run["path"] = artifact.workflow("speedometer")
+        self.metadata["applicationId"] = "app.plainoss.speedometer"
+        self.assertEqual(self.download("speedometer"), self.metadata)
+        joined = [" ".join(request) for request in self.requests]
+        self.assertTrue(any("workflows/publish-speedometer-internal.yml/runs" in r for r in joined))
+        self.assertTrue(any("--name speedometer-release-123" in r for r in joined))
+        self.assertTrue(any("apps/speedometer-mobile/androidApp/src/main/play/release-notes/en-US/default.txt" in r
+                            for r in joined))
+
+    def test_speedometer_rejects_ar_ruler_runs_and_artifacts(self):
+        with self.assertRaisesRegex(ValueError, "trusted"):
+            self.download("speedometer")
+        self.assertEqual(self.downloads, 0)
+        self.run["path"] = artifact.workflow("speedometer")
+        with self.assertRaisesRegex(ValueError, "identity"):
+            self.download("speedometer")
 
     def test_downloads_original_artifact_and_notes(self):
         self.assertEqual(self.download(), self.metadata)

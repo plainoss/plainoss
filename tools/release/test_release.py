@@ -18,6 +18,7 @@ def module(name):
 
 bundle = module("verify-bundle")
 play = module("play-state")
+apps = module("release_apps")
 
 
 def elf(headers):
@@ -48,6 +49,68 @@ class NativeAlignmentTest(unittest.TestCase):
                 (1, 6, 0, 0, 0, 0x4000, 0x4000, 0x4000),
                 (0x6474E552, 4, 0, 0, 0, 0x1000, 0x1000, 1),
             ]), "overlap.so")
+
+
+def manifest(permissions=(), service_type="location"):
+    android = "http://schemas.android.com/apk/res/android"
+    uses = "".join(f'<uses-permission android:name="{name}"/>' for name in permissions)
+    return bundle.ET.fromstring(
+        f'<manifest xmlns:android="{android}" package="app.plainoss.speedometer">{uses}'
+        f'<application><service android:name=".service.TripService" '
+        f'android:foregroundServiceType="{service_type}"/></application></manifest>')
+
+
+class AppConfigTest(unittest.TestCase):
+    def test_defaults_to_ar_ruler(self):
+        with patch.dict(os.environ, {}, clear=True):
+            config = apps.app()
+        self.assertEqual(config["applicationId"], "app.plainoss.arruler")
+        self.assertEqual(config["notes"], "apps/ar-ruler-mobile/androidApp/src/main/play/release-notes/en-US/internal.txt")
+        self.assertEqual(config["artifact"], "ar-ruler-release")
+
+    def test_selects_speedometer_by_argument_or_environment(self):
+        with patch.dict(os.environ, {"RELEASE_APP": "speedometer"}):
+            self.assertEqual(apps.app()["applicationId"], "app.plainoss.speedometer")
+        self.assertEqual(apps.app("speedometer")["workflow"], "publish-speedometer-internal.yml")
+
+    def test_every_app_has_its_project_and_release_notes(self):
+        root = Path(__file__).resolve().parents[2]
+        for name in apps.APPS:
+            with self.subTest(app=name):
+                config = apps.app(name)
+                self.assertTrue((root / config["project"] / "gradlew").is_file())
+                self.assertTrue((root / config["notes"]).read_text().strip())
+                self.assertLessEqual(len((root / config["notes"]).read_text().strip()), 500)
+                self.assertTrue((root / ".github/workflows" / config["workflow"]).is_file())
+                self.assertIn(name, bundle.APP_CHECKS)
+
+    def test_rejects_unknown_app(self):
+        with self.assertRaisesRegex(ValueError, "Unknown release app"):
+            apps.app("other")
+
+
+class SpeedometerManifestTest(unittest.TestCase):
+    def test_accepts_offline_foreground_location_app(self):
+        bundle.check_speedometer(manifest(["android.permission.ACCESS_FINE_LOCATION",
+                                           "android.permission.FOREGROUND_SERVICE_LOCATION"]))
+
+    def test_rejects_network_and_background_location(self):
+        for permission in ["android.permission.INTERNET", "android.permission.ACCESS_BACKGROUND_LOCATION"]:
+            with self.subTest(permission=permission), self.assertRaisesRegex(ValueError, permission):
+                bundle.check_speedometer(manifest([permission]))
+
+    def test_accepts_compiled_flag_values_from_bundletool(self):
+        bundle.check_speedometer(manifest(service_type="0x00000008"))
+        bundle.check_speedometer(manifest(service_type="0x00000009"))
+
+    def test_requires_location_foreground_service(self):
+        for service_type in ["dataSync", "0x00000001", ""]:
+            with self.subTest(type=service_type), self.assertRaisesRegex(ValueError, "foreground service"):
+                bundle.check_speedometer(manifest(service_type=service_type))
+
+    def test_ar_ruler_checks_do_not_accept_speedometer(self):
+        with self.assertRaisesRegex(ValueError, "ARCore"):
+            bundle.check_ar_ruler(manifest())
 
 
 class Response:
@@ -92,9 +155,26 @@ class PlayRetryTest(unittest.TestCase):
             return Response({"releases": self.production})
         return Response({"id": "edit"})
 
-    def inspect(self, verify=False):
+    def inspect(self, verify=False, app=None):
         with patch.object(play.urllib.request, "urlopen", self.api):
-            play.inspect(self.directory, verify)
+            play.inspect(self.directory, verify, app)
+
+    def test_defaults_to_ar_ruler_application(self):
+        self.inspect()
+        self.assertTrue(all("/applications/app.plainoss.arruler/" in url for _, url in self.calls))
+
+    def test_speedometer_uses_its_application_and_release_notes(self):
+        self.bundles = [{"versionCode": 100002, "sha256": self.checksum}]
+        read = []
+
+        def read_text(path):
+            read.append(str(path))
+            return json.dumps(self.metadata) if path.name == "release.json" else "Release notes"
+        with patch.object(Path, "read_text", autospec=True, side_effect=read_text):
+            self.inspect(app="speedometer")
+        self.assertTrue(self.calls)
+        self.assertTrue(all("/applications/app.plainoss.speedometer/" in url for _, url in self.calls))
+        self.assertIn("apps/speedometer-mobile/androidApp/src/main/play/release-notes/en-US/default.txt", read)
 
     def test_new_version_needs_upload(self):
         self.inspect()

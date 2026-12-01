@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -10,11 +11,21 @@ import urllib.error
 import urllib.request
 
 
-BASE = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/app.plainoss.arruler"
+def _release_apps():
+    spec = importlib.util.spec_from_file_location("release_apps", Path(__file__).with_name("release_apps.py"))
+    result = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(result)
+    return result
 
 
-def api(method, suffix, body=None):
-    request = urllib.request.Request(BASE + suffix, method=method,
+release_apps = _release_apps()
+
+
+API = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/"
+
+
+def api(method, suffix, body=None, app=None):
+    request = urllib.request.Request(API + release_apps.app(app)["applicationId"] + suffix, method=method,
         data=json.dumps(body).encode() if body is not None else None,
         headers={"Authorization": "Bearer " + os.environ["PLAY_ACCESS_TOKEN"],
                  "Content-Type": "application/json"})
@@ -33,10 +44,10 @@ def api(method, suffix, body=None):
         raise RuntimeError(f"Play API {method} failed ({error.code}): {detail}") from None
 
 
-def validate_artifact(directory, code, certificate):
+def validate_artifact(directory, code, certificate, app=None):
     metadata = json.loads((directory / "release.json").read_text())
     checksum = hashlib.sha256((directory / "androidApp-release.aab").read_bytes()).hexdigest()
-    if (metadata["applicationId"] != "app.plainoss.arruler" or metadata["versionCode"] != code or
+    if (metadata["applicationId"] != release_apps.app(app)["applicationId"] or metadata["versionCode"] != code or
             metadata["sha256"] != checksum or
             metadata["uploadCertificateSha256"].lower() != certificate.replace(":", "").lower()):
         raise ValueError("Artifact identity, checksum or upload certificate mismatch")
@@ -59,15 +70,16 @@ def production_action(tracks, code):
     return "submit"
 
 
-def promote(directory, code, certificate):
-    metadata = validate_artifact(directory, code, certificate)
+def promote(directory, code, certificate, app=None):
+    config = release_apps.app(app)
+    metadata = validate_artifact(directory, code, certificate, config["name"])
     notes = (directory / "production-notes.txt").read_text().strip()
     if not notes or len(notes) > 500:
         raise ValueError("Production release notes must contain 1–500 characters")
-    edit = api("POST", "/edits", {})["id"]
+    edit = api("POST", "/edits", {}, app=config["name"])["id"]
     committed = False
     try:
-        bundles = api("GET", f"/edits/{edit}/bundles").get("bundles", [])
+        bundles = api("GET", f"/edits/{edit}/bundles", app=config["name"]).get("bundles", [])
         existing = next((b for b in bundles if b["versionCode"] == code), None)
         if not existing:
             raise ValueError(f"Play's current bundles do not contain the exact tested bundle {code}. "
@@ -76,14 +88,14 @@ def promote(directory, code, certificate):
         if existing.get("sha256", "").lower() != metadata["sha256"]:
             raise ValueError(f"Play checksum differs from the exact tested bundle {code}; "
                              "refusing to submit different bytes")
-        state = production_action(api("GET", f"/edits/{edit}/tracks").get("tracks", []), code)
+        state = production_action(api("GET", f"/edits/{edit}/tracks", app=config["name"]).get("tracks", []), code)
         if state == "submit":
             release = {"name": metadata["versionName"], "versionCodes": [str(code)], "status": "completed",
                        "releaseNotes": [{"language": "en-US", "text": notes}]}
-            api("PUT", f"/edits/{edit}/tracks/production", {"track": "production", "releases": [release]})
-            api("POST", f"/edits/{edit}:validate")
+            api("PUT", f"/edits/{edit}/tracks/production", {"track": "production", "releases": [release]}, app=config["name"])
+            api("POST", f"/edits/{edit}:validate", app=config["name"])
             # Never cancel an existing Google review, or silently leave a draft.
-            api("POST", f"/edits/{edit}:commit?changesNotSentForReview=false&changesInReviewBehavior=ERROR_IF_IN_REVIEW")
+            api("POST", f"/edits/{edit}:commit?changesNotSentForReview=false&changesInReviewBehavior=ERROR_IF_IN_REVIEW", app=config["name"])
             committed = True
             state = "submitted"
     finally:
@@ -91,11 +103,11 @@ def promote(directory, code, certificate):
             # A timed-out commit may already have succeeded. Preserve its error;
             # a rerun reconciles committed production state before mutating it.
             try:
-                api("DELETE", f"/edits/{edit}")
+                api("DELETE", f"/edits/{edit}", app=config["name"])
             except Exception as error:
                 print(f"Edit cleanup failed: {error}")
     # Track status completed expresses rollout intent, not review/public availability.
-    summaries = api("GET", "/tracks/production/releases").get("releases", [])
+    summaries = api("GET", "/tracks/production/releases", app=config["name"]).get("releases", [])
     matching = [r for r in summaries if any(a["versionCode"] == code for a in r.get("activeArtifacts", []))]
     lifecycle = matching[0].get("releaseLifecycleState", "UNKNOWN") if len(matching) == 1 else "UNKNOWN"
     print(f"Production version {code}: {state}; Play lifecycle: {lifecycle}")
@@ -108,7 +120,7 @@ def promote(directory, code, certificate):
                          f"Source: {provenance['runUrl']}\n\n"
                          f"Commit: `{metadata['commit']}`\n\nSHA-256: `{metadata['sha256']}`\n\n"
                          f"Device testing confirmed by: {provenance['actor']}\n\n"
-                         "[Check review and publishing status](https://play.google.com/console/u/0/developers/4770520382078237373/app/4974369210017680707/publishing)\n")
+                         f"[Check review and publishing status]({config['console']})\n")
     return state
 
 
@@ -116,5 +128,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("version_code", type=int)
+    release_apps.add_argument(parser)
     args = parser.parse_args()
-    promote(args.directory, args.version_code, os.environ["ANDROID_UPLOAD_CERTIFICATE_SHA256"])
+    promote(args.directory, args.version_code, os.environ["ANDROID_UPLOAD_CERTIFICATE_SHA256"], args.app)

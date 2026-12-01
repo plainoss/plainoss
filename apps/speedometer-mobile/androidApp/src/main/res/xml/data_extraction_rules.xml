@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
-    <!-- Trips (files/trips/), odometer and settings (DataStore under files/) stay on this device. -->
+    <!-- Trips (files/trips/), trip checkpoints (files/checkpoint/), odometer and settings (DataStore under files/) stay on this device. -->
     <cloud-backup>
         <exclude domain="sharedpref" path="." />
         <exclude domain="file" path="." />

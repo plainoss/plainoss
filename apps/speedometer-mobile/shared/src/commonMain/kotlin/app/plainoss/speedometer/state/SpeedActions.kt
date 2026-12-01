@@ -8,6 +8,7 @@ import app.plainoss.speedometer.core.SpeedUnit
 import app.plainoss.speedometer.core.TripAccumulator
 import app.plainoss.speedometer.core.Units
 import app.plainoss.speedometer.trip.SpeedSeries
+import app.plainoss.speedometer.trip.TripCheckpoint
 import app.plainoss.speedometer.trip.TripSummary
 
 /** Result of [SpeedActions.endTrip]: the reset state and the finished trip (null when none was running). */
@@ -154,6 +155,49 @@ object SpeedActions {
             overLimit = session.overLimit,
         )
         return TripEnd(state.copy(trip = TripSession(), autoStartArmed = !state.moving), summary)
+    }
+
+    /**
+     * The running or paused trip as a [TripCheckpoint] at [nowMs] (elapsed clock) and
+     * [nowEpochMs] (wall clock); null when Idle. Pure: the live trip is not changed.
+     */
+    fun checkpoint(state: SpeedState, nowMs: Long, nowEpochMs: Long): TripCheckpoint? {
+        if (state.trip.status == TripStatus.Idle) return null
+        val session = state.trip.clockTo(nowMs).closeOver(nowMs)
+        val start = session.startMs ?: return null
+        val span = (nowMs - start).coerceAtLeast(0)
+        val series = session.series ?: SpeedSeries.trip(start)
+        return TripCheckpoint(
+            paused = session.status == TripStatus.Paused,
+            startEpochMs = nowEpochMs - span,
+            savedAtEpochMs = nowEpochMs,
+            spanMs = span,
+            stats = session.stats,
+            bucketMs = series.bucketMs,
+            series = series.points,
+            overLimit = session.overLimit,
+        )
+    }
+
+    /**
+     * Picks up a checkpointed trip after the process was killed, always as Paused so the
+     * user decides whether to go on. The time the app was gone (by wall clock, never
+     * negative) counts like a manual pause: it widens the span, not the duration. No-op
+     * unless Idle.
+     */
+    fun restoreTrip(state: SpeedState, checkpoint: TripCheckpoint, nowMs: Long, nowEpochMs: Long): SpeedState {
+        if (state.trip.status != TripStatus.Idle) return state
+        val gone = (nowEpochMs - checkpoint.savedAtEpochMs).coerceAtLeast(0)
+        val start = nowMs - checkpoint.spanMs - gone
+        val trip = TripSession(
+            status = TripStatus.Paused,
+            startMs = start,
+            clockMs = null,
+            stats = checkpoint.stats,
+            series = SpeedSeries(start, checkpoint.bucketMs, SpeedSeries.TRIP_MAX_POINTS, null, checkpoint.series),
+            overLimit = checkpoint.overLimit,
+        )
+        return state.copy(trip = trip, autoStartArmed = false)
     }
 
     /** Long-press on Max. */

@@ -5,16 +5,20 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import app.plainoss.speedometer.data.AppSettings
 import app.plainoss.speedometer.data.SettingsStore
+import app.plainoss.speedometer.data.TripCheckpointStore
 import app.plainoss.speedometer.data.TripStore
 import app.plainoss.speedometer.location.LocationAccess
 import app.plainoss.speedometer.location.LocationFeed
 import app.plainoss.speedometer.service.AlertSink
 import app.plainoss.speedometer.state.SpeedActions
 import app.plainoss.speedometer.state.SpeedState
+import app.plainoss.speedometer.state.TripRecovery
+import app.plainoss.speedometer.state.TripStatus
 import app.plainoss.speedometer.trip.TripSummary
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,11 +45,17 @@ data class FinishedTrip(val summary: TripSummary, val savedId: String? = null)
  *
  * GPS runs only while someone [hold]s the session: a started activity or the foreground
  * service. Engine state changes go through the pure [SpeedActions] reducers via [update].
+ *
+ * The trip in progress and an unsaved finished trip are checkpointed to [checkpoints] on
+ * every start, pause, resume and end, every 15 s while live, when a holder lets go and on
+ * [checkpoint], so they survive the process being killed; start-up recovers them with
+ * [TripRecovery].
  */
 class SpeedSession(
     private val scope: CoroutineScope,
     private val settingsStore: SettingsStore,
     private val tripStore: TripStore,
+    private val checkpoints: TripCheckpointStore,
     private val feed: LocationFeed,
     private val alerts: AlertSink,
     private val elapsedClock: () -> Long = SystemClock::elapsedRealtime,
@@ -82,8 +92,16 @@ class SpeedSession(
     private var fixJob: Job? = null
     private var savedOdometerM = 0.0
 
+    /** Checkpoint writes, applied one at a time in order. */
+    private val checkpointWrites = Channel<suspend () -> Unit>(Channel.UNLIMITED)
+
+    /** False until start-up recovery ran: writing earlier would overwrite what it needs to read. */
+    private var recovered = false
+    private var lastCheckpointMs: Long? = null
+
     init {
         scope.launch { playAlerts() }
+        scope.launch { for (write in checkpointWrites) runCatching { write() } }
         scope.launch { load() }
     }
 
@@ -109,6 +127,20 @@ class SpeedSession(
         if (!holders.remove(owner)) return
         reconcile()
         if (holders.isEmpty()) persistOdometer()
+        // The app leaving the screen is when Android is most likely to kill it.
+        checkpoint()
+    }
+
+    /**
+     * Saves the trip in progress now (it is also saved on its own), e.g. when the system
+     * trims memory or the service ends. No-op before start-up recovery.
+     */
+    fun checkpoint() {
+        if (!recovered) return
+        val now = now()
+        val checkpoint = SpeedActions.checkpoint(_state.value, now, wallClock())
+        lastCheckpointMs = now
+        checkpointWrites.trySend { checkpoints.writeActive(checkpoint) }
     }
 
     /** Re-reads permission and the location switch, e.g. on resume or after a permission result. */
@@ -181,8 +213,38 @@ class SpeedSession(
             _app.value = saved.app
             savedOdometerM = saved.odometerM
         }
+        recover()
         _ready.value = true
         persistSpeedSettings()
+    }
+
+    /** Picks up the trips a killed process left behind, then keeps their checkpoints current. */
+    private suspend fun recover() {
+        val active = runCatching { checkpoints.readActive() }.getOrNull()
+        val finished = runCatching { checkpoints.readFinished() }.getOrNull()
+        if (active != null || finished != null) {
+            val saveHistory = _app.value.saveHistory
+            val plan = TripRecovery.plan(_state.value, active, finished, now(), wallClock(), saveHistory)
+            _state.value = plan.state
+            val toHistory = plan.toHistory.toMutableList()
+            plan.finished?.let { summary ->
+                if (_finished.value == null) {
+                    _finished.value = FinishedTrip(summary)
+                } else if (saveHistory && !summary.isTrivial) {
+                    toHistory += summary
+                }
+            }
+            toHistory.forEach { runCatching { tripStore.save(it) } }
+        }
+        recovered = true
+        scope.launch { _state.map { it.trip.status }.distinctUntilChanged().collect { checkpoint() } }
+        scope.launch {
+            _finished.collect { finished ->
+                // Only a trip nobody saved yet needs the checkpoint; a saved one is in history.
+                val unsaved = finished?.takeIf { it.savedId == null }?.summary
+                checkpointWrites.trySend { checkpoints.writeFinished(unsaved) }
+            }
+        }
     }
 
     @OptIn(FlowPreview::class)
@@ -232,6 +294,8 @@ class SpeedSession(
             _state.update { SpeedActions.onTick(it, now) }
             if (ticks % LOCATION_CHECK_TICKS == 0L) _locationEnabled.value = feed.isLocationEnabled()
             if (++ticks % ODOMETER_SAVE_TICKS == 0L) persistOdometer()
+            val since = lastCheckpointMs
+            if (_state.value.trip.status != TripStatus.Idle && (since == null || now - since >= CHECKPOINT_INTERVAL_MS)) checkpoint()
             delay(TICK_MS)
         }
     }
@@ -249,6 +313,9 @@ class SpeedSession(
         private const val LOCATION_CHECK_TICKS = 3L
         private const val ODOMETER_SAVE_TICKS = 30L
         private const val ODOMETER_MIN_CHANGE_M = 1.0
+
+        /** How often the trip in progress is checkpointed while the session is live. */
+        const val CHECKPOINT_INTERVAL_MS = 15_000L
     }
 }
 

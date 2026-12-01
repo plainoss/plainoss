@@ -45,33 +45,12 @@ object TripCodec {
         trip.altMinM?.let { line("altMin", Units.fixed(it, 2)) }
         trip.altMaxM?.let { line("altMax", Units.fixed(it, 2)) }
         trip.limitMps?.let { line("limit", Units.fixed(it, 2)) }
-        if (trip.series.isNotEmpty()) {
-            var previous = 0L
-            line(
-                "series",
-                trip.series.joinToString(",") { p ->
-                    val delta = p.offsetMs - previous
-                    previous = p.offsetMs
-                    "$delta:${cms(p.minMps)}:${cms(p.maxMps)}:${cms(p.meanMps)}"
-                },
-            )
-        }
-        if (trip.overLimit.isNotEmpty()) {
-            line("over", trip.overLimit.joinToString(",") { "${it.startOffsetMs}-${it.endOffsetMs}" })
-        }
+        if (trip.series.isNotEmpty()) line("series", encodeSeries(trip.series, withCount = false))
+        if (trip.overLimit.isNotEmpty()) line("over", encodeOver(trip.overLimit))
     }
 
     fun decode(text: String?): TripSummary? {
-        val lines = text?.lineSequence()?.map { it.trim() }?.filter { it.isNotEmpty() }?.toList() ?: return null
-        val header = lines.firstOrNull()?.split(' ') ?: return null
-        if (header.size < 2 || header[0] != MAGIC) return null
-        val version = header[1].toIntOrNull() ?: return null
-        if (version < 1) return null
-        val fields = HashMap<String, String>()
-        for (line in lines.drop(1)) {
-            val eq = line.indexOf('=')
-            if (eq > 0) fields.getOrPut(line.substring(0, eq)) { line.substring(eq + 1) }
-        }
+        val fields = readFields(text, MAGIC) ?: return null
         fun long(key: String) = fields[key]?.toLongOrNull()?.takeIf { it >= 0 }
         fun double(key: String) = fields[key]?.toDoubleOrNull()?.takeIf { it.isFinite() }
 
@@ -97,8 +76,43 @@ object TripCodec {
         )
     }
 
-    /** All-or-nothing: offsets are delta coded, so one bad entry would shift the rest. */
-    private fun decodeSeries(value: String?): List<SeriesPoint> {
+    /**
+     * Header check plus `key=value` lines (the first occurrence of a key wins). Null when
+     * [text] is empty, the magic word differs or the version is not a number ≥ 1.
+     */
+    internal fun readFields(text: String?, magic: String): Map<String, String>? {
+        val lines = text?.lineSequence()?.map { it.trim() }?.filter { it.isNotEmpty() }?.toList() ?: return null
+        val header = lines.firstOrNull()?.split(' ') ?: return null
+        if (header.size < 2 || header[0] != magic) return null
+        val version = header[1].toIntOrNull() ?: return null
+        if (version < 1) return null
+        val fields = HashMap<String, String>()
+        for (line in lines.drop(1)) {
+            val eq = line.indexOf('=')
+            if (eq > 0) fields.getOrPut(line.substring(0, eq)) { line.substring(eq + 1) }
+        }
+        return fields
+    }
+
+    /** `Δoffset:min:max:mean[:count]` entries, speeds in cm/s. */
+    internal fun encodeSeries(points: List<SeriesPoint>, withCount: Boolean): String {
+        var previous = 0L
+        return points.joinToString(",") { p ->
+            val delta = p.offsetMs - previous
+            previous = p.offsetMs
+            val base = "$delta:${cms(p.minMps)}:${cms(p.maxMps)}:${cms(p.meanMps)}"
+            if (withCount) "$base:${p.count}" else base
+        }
+    }
+
+    internal fun encodeOver(segments: List<OverLimitSegment>): String =
+        segments.joinToString(",") { "${it.startOffsetMs}-${it.endOffsetMs}" }
+
+    /**
+     * All-or-nothing: offsets are delta coded, so one bad entry would shift the rest. With
+     * [readCount], a fifth field holds the bucket's sample count (missing or bad → 1).
+     */
+    internal fun decodeSeries(value: String?, readCount: Boolean = false): List<SeriesPoint> {
         if (value.isNullOrEmpty()) return emptyList()
         var offset = 0L
         val out = ArrayList<SeriesPoint>()
@@ -109,14 +123,15 @@ object TripCodec {
             val min = f[1].toLongOrNull() ?: return emptyList()
             val max = f[2].toLongOrNull() ?: return emptyList()
             val mean = f[3].toLongOrNull() ?: return emptyList()
+            val count = if (readCount) f.getOrNull(4)?.toIntOrNull()?.takeIf { it > 0 } ?: 1 else 1
             offset += delta
-            out += SeriesPoint(offset, min / 100.0, max / 100.0, mean / 100.0)
+            out += SeriesPoint(offset, min / 100.0, max / 100.0, mean / 100.0, count)
         }
         return out
     }
 
     /** Lenient: segments are independent, so bad ones are skipped. */
-    private fun decodeOver(value: String?): List<OverLimitSegment> {
+    internal fun decodeOver(value: String?): List<OverLimitSegment> {
         if (value.isNullOrEmpty()) return emptyList()
         return value.split(',').mapNotNull { entry ->
             val parts = entry.split('-')
@@ -127,7 +142,7 @@ object TripCodec {
         }
     }
 
-    private fun StringBuilder.line(key: String, value: String) {
+    internal fun StringBuilder.line(key: String, value: String) {
         append(key).append('=').append(value).append('\n')
     }
 

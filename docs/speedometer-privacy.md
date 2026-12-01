@@ -28,7 +28,7 @@ The speed alert can vibrate and play a short chime when you go over the limit yo
 
 ## Trips, odometer and settings
 
-When "Save trip history" is on (the default), each saved trip is stored as a file in private app storage on your device: start time, distance, duration, average and maximum speed, and a speed-over-time series for the chart. Up to 50 trips are kept. You can delete individual trips or turn history off in Settings. The odometer total, speed limit, units, gauge style, Float position and other preferences are also stored in private app storage. Clearing Android app storage or uninstalling the app removes all of this data. The app disables Android cloud backup and device transfer for its data, so trips are not included in backups.
+When "Save trip history" is on (the default), each saved trip is stored as a file in private app storage on your device: start time, distance, duration, average and maximum speed, and a speed-over-time series for the chart. Up to 50 trips are kept. You can delete individual trips or turn history off in Settings. While a trip is running, or its summary is still open, the same kind of data (never locations) is also kept in a temporary file in private app storage, so the trip is not lost if Android closes the app; the file is removed when the trip is saved, discarded or closed. The odometer total, speed limit, units, gauge style, Float position and other preferences are also stored in private app storage. Clearing Android app storage or uninstalling the app removes all of this data. The app disables Android cloud backup and device transfer for its data, so trips are not included in backups.
 
 ## Accounts, advertising and analytics
 

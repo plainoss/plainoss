@@ -83,6 +83,7 @@ class TripService : LifecycleService(), SavedStateRegistryOwner {
 
     override fun onDestroy() {
         app.surfaces.float.detach()
+        app.session.checkpoint()
         app.session.release(this)
         super.onDestroy()
     }

@@ -11,6 +11,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -103,6 +104,15 @@ fun SpeedChart(trip: TripSummary, unit: SpeedUnit, modifier: Modifier = Modifier
             clipRect(right = plot.left + (plot.right - plot.left) * reveal.value + 8.dp.toPx()) {
                 drawSeries(plot, trip.series, unit, colors, trip, mini = false)
             }
+            val at = trip.maxAtOffsetMs
+            val showMax = at != null && trip.maxMps > 0
+            val maxLayout = measurer.measure(maxLabel, maxStyle)
+            val mx = at?.let { plot.x(it) } ?: 0f
+            val my = plot.y(maxValue)
+            val maxW = maxLayout.size.width.toFloat()
+            val maxLeft = (mx - maxW / 2).coerceIn(plot.left, plot.right - maxW)
+            val maxBottom = my - 8.dp.toPx()
+            val maxRect = LabelRect(maxLeft, maxBottom - maxLayout.size.height, maxLeft + maxW, maxBottom)
             if (limit != null && limitLabel != null) {
                 val y = plot.y(limit)
                 drawLine(
@@ -113,18 +123,36 @@ fun SpeedChart(trip: TripSummary, unit: SpeedUnit, modifier: Modifier = Modifier
                     pathEffect = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 4.dp.toPx())),
                 )
                 val layout = measurer.measure(limitLabel, labelStyle)
-                drawText(layout, topLeft = Offset(plot.right - layout.size.width, y - layout.size.height - 2.dp.toPx()))
+                val marker = 6.dp.toPx()
+                val avoid = if (showMax) listOf(maxRect, LabelRect(mx - marker, my - marker, mx + marker, my + marker)) else emptyList()
+                val ink = trip.series.map { InkColumn(plot.x(it.offsetMs), plot.y(unit.fromMps(it.maxMps)), plot.y(unit.fromMps(it.minMps))) }
+                val spot = LabelPlacement.limitLabel(
+                    lineY = y,
+                    width = layout.size.width.toFloat(),
+                    height = layout.size.height.toFloat(),
+                    plot = LabelRect(plot.left + 4.dp.toPx(), plot.top, plot.right, plot.bottom),
+                    gap = 3.dp.toPx(),
+                    margin = 3.dp.toPx(),
+                    ink = ink,
+                    avoid = avoid,
+                )
+                if (!spot.clear) {
+                    // Nowhere free of the line: back the label with a chip in the card colour so it stays legible.
+                    val padX = 4.dp.toPx()
+                    val padY = 1.dp.toPx()
+                    drawRoundRect(
+                        colors.surface1.copy(alpha = 0.9f),
+                        Offset(spot.rect.left - padX, spot.rect.top - padY),
+                        Size(spot.rect.width + 2 * padX, spot.rect.height + 2 * padY),
+                        CornerRadius(4.dp.toPx()),
+                    )
+                }
+                drawText(layout, topLeft = Offset(spot.rect.left, spot.rect.top))
             }
-            val at = trip.maxAtOffsetMs
-            if (at != null && trip.maxMps > 0 && reveal.value >= 0.98f) {
-                val mx = plot.x(at)
-                val my = plot.y(maxValue)
+            if (showMax && reveal.value >= 0.98f) {
                 drawCircle(colors.background, 4.5.dp.toPx(), Offset(mx, my))
                 drawCircle(if (maxOver) colors.red else colors.amber, 4.5.dp.toPx(), Offset(mx, my), style = Stroke(2.dp.toPx()))
-                val layout = measurer.measure(maxLabel, maxStyle)
-                val w = layout.size.width.toFloat()
-                val x = (mx - w / 2).coerceIn(plot.left, plot.right - w)
-                drawText(layout, topLeft = Offset(x, my - 8.dp.toPx() - layout.size.height))
+                drawText(maxLayout, topLeft = Offset(maxRect.left, maxRect.top))
             }
         }
     }

@@ -11,7 +11,7 @@ GPS speed in large digits, floating over other apps, mirrored for the windshield
 - **HUD**: black full-brightness screen with horizontally mirrored digits for reading in the windshield. Tap to show Exit and the mirror toggle; double-tap toggles the mirror.
 - **Stats sheet** (swipe up): 90-second sparkline, max (long-press to reset), moving average, trip distance, moving time, altitude, heading, odometer and a "Speed only" toggle.
 - **Speed alert**: long-press the number to set a limit on a ruler dial. Over the limit the digits and bar turn red, the edge pulses and a "+N over" tag appears; optional vibration once per crossing and a chime at most every 30 s.
-- **Trips**: optional automatic start when moving and pause when stopped. The summary shows a speed-over-time chart (max marked, time over the limit shaded), distance, duration, average and max. History keeps the newest 50 trips on the device; history can be turned off.
+- **Trips**: optional automatic start when moving and pause when stopped. The summary shows a speed-over-time chart (max marked, time over the limit shaded), distance, duration, average and max. History keeps the newest 50 trips on the device; history can be turned off. A running trip and an open summary are checkpointed (no coordinates), so they survive Android killing the app: within 2 hours the trip comes back paused (or the summary reopens); an older one is finished at its last checkpoint and saved to history.
 - **20 languages**: English, Arabic, Bengali, Chinese (Simplified and Traditional), French, German, Hindi, Indonesian, Italian, Japanese, Korean, Marathi, Portuguese, Russian, Spanish, Tamil, Telugu, Turkish, Urdu and Vietnamese, with right-to-left layouts for Arabic and Urdu.
 - **Accessibility**: TalkBack announces the speed at most every 10 s and alerts immediately; all controls are labelled with 48 dp targets.
 
@@ -21,7 +21,7 @@ GPS speed in large digits, floating over other apps, mirrored for the windshield
 shared/src/commonMain/kotlin/app/plainoss/speedometer/
 ├── core/   LocationSample, SpeedFilter (1-D Kalman), MotionDetector, FixQuality,
 │           TripAccumulator, SpeedAlert, Units (km/h, mph, knots; default by country), Geo
-├── trip/   TripSummary, SpeedSeries (peak-preserving downsampling), TripCodec (versioned text)
+├── trip/   TripSummary, SpeedSeries (peak-preserving downsampling), TripCodec, TripCheckpoint (versioned text)
 ├── gauge/  GaugeScale (full-scale range and ticks per unit), AmbientPalette
 └── state/  SpeedState, SpeedActions (pure reducers: onSample, onTick, trips, limit, unit)
 androidApp/src/main/kotlin/app/plainoss/speedometer/
@@ -31,7 +31,7 @@ androidApp/src/main/kotlin/app/plainoss/speedometer/
 ├── location/           GPS LocationManager source (1 Hz), GNSS satellite status, permissions
 ├── service/            TripService (location foreground service), TripNotification, AlertPlayer
 ├── overlay/            OverlayController (Float window, drag, snap, close target), OverlayPermission
-├── data/               SettingsStore (DataStore), TripStore (one file per trip), odometer
+├── data/               SettingsStore (DataStore), TripStore (one file per trip), TripCheckpointStore, odometer
 └── ui/                 SpeedApp, live/, gauge/, float/, hud/, pip/, trip/, settings/, onboarding/, components/, theme/
 ```
 

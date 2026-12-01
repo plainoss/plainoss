@@ -83,7 +83,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Verify Android app and shared core
-        run: ./gradlew :shared:jvmTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest
+        run: ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest :ui:assembleAndroidDeviceTest
 
       - name: Check release bundle with an ephemeral key (no repository secrets)
         working-directory: .
@@ -122,6 +122,7 @@ jobs:
           name: ar-ruler-mobile-verification-reports
           path: |
             apps/ar-ruler-mobile/shared/build/reports/
+            apps/ar-ruler-mobile/ui/build/reports/
             apps/ar-ruler-mobile/androidApp/build/reports/
             release-check/verification.txt
             release-check/release.json
@@ -153,8 +154,8 @@ jobs:
       - name: Setup Gradle and validate wrapper
         uses: gradle/actions/setup-gradle@v6
 
-      - name: Verify shared engine, app unit tests, lint and builds
-        run: ./gradlew :shared:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest
+      - name: Verify shared engine, shared UI and app tests, lint and builds
+        run: ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :ui:assembleAndroidDeviceTest
 
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v7
@@ -172,6 +173,7 @@ jobs:
           name: sun-tracker-mobile-verification-reports
           path: |
             apps/sun-tracker-mobile/shared/build/reports/
+            apps/sun-tracker-mobile/ui/build/reports/
             apps/sun-tracker-mobile/androidApp/build/reports/
           if-no-files-found: ignore
 

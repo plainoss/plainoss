@@ -14,7 +14,7 @@ APPS = {
         "artifact": "ar-ruler-release",
         "workflow": "publish-ar-ruler-internal.yml",
         "notes": f"apps/ar-ruler-mobile/{NOTES}/internal.txt",
-        "tests": ":shared:jvmTest",
+        "tests": ":shared:jvmTest :ui:testAndroidHostTest",
         "console": f"{PLAY_DEVELOPER}/app/4974369210017680707/publishing",
     },
     "speedometer": {

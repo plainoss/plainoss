@@ -19,7 +19,7 @@ jobs:
       matrix:
         include:
           - app: ar-ruler
-            tasks: ":shared:jvmTest :androidApp:lintDebug :androidApp:assembleDebug"
+            tasks: ":shared:jvmTest :ui:testAndroidHostTest :androidApp:lintDebug :androidApp:assembleDebug"
           - app: speedometer
             tasks: ":shared:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug"
     defaults:
@@ -63,5 +63,6 @@ jobs:
           name: ${{ matrix.app }}-mobile-verification-reports
           path: |
             apps/${{ matrix.app }}-mobile/shared/build/reports/
+            apps/${{ matrix.app }}-mobile/ui/build/reports/
             apps/${{ matrix.app }}-mobile/androidApp/build/reports/
           if-no-files-found: ignore

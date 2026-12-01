@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App shell -->
+
+    <!-- Bottom navigation tab showing the sun's path across the sky. -->
+    <string name="tab_sky">Céu</string>
+    <!-- Bottom navigation tab showing sun directions and shadows on a map. -->
+    <string name="tab_map">Mapa</string>
+    <!-- Bottom navigation tab for the augmented reality camera view. Keep it very short. -->
+    <string name="tab_ar">AR</string>
+    <string name="app_location_disabled">A localização está desativada. Ative-a nas configurações do sistema ou pesquise um local.</string>
+    <string name="app_location_unavailable">Não foi possível obter a localização. Tente de novo ao ar livre ou pesquise um local.</string>
+    <!-- Button that closes a dialog or panel without changing anything. -->
+    <string name="app_cancel">Cancelar</string>
+    <!-- Screen reader label of the location button. %1$s: place name, %2$s: its address or region line. -->
+    <string name="app_location_chip">Local %1$s, %2$s. Alterar local.</string>
+
+    <!-- About footer -->
+
+    <!-- %1$s: app name, %2$s: version number such as 1.2.0. -->
+    <string name="about_version">%1$s %2$s</string>
+    <string name="about_summary">Gratuito e de código aberto, feito pela PlainOSS. Sem anúncios e sem rastreamento: os cálculos do sol são feitos no seu celular.</string>
+    <!-- Data and algorithm credits. Keep product and organisation names as they are. -->
+    <string name="about_credits">Posições do sol: algoritmo solar da NOAA. Fusos horários: banco de dados IANA tz e timezone-boundary-builder (ODbL, © colaboradores do OpenStreetMap).</string>
+    <string name="about_privacy_policy">Política de privacidade</string>
+    <string name="about_source_code">Código-fonte</string>
+    <string name="about_report_issue">Informar um problema</string>
+
+    <!-- Date bar and year strip -->
+
+    <string name="date_previous_day">Dia anterior</string>
+    <string name="date_next_day">Próximo dia</string>
+    <string name="date_previous_month">Mês anterior</string>
+    <string name="date_next_month">Próximo mês</string>
+    <string name="date_previous_year">Ano anterior</string>
+    <string name="date_next_year">Próximo ano</string>
+    <!-- Screen reader label of the date button while the year strip is open. %1$s: full date, e.g. "Saturday, 28 November 2026". -->
+    <string name="date_button_hide_year">Data %1$s. Ocultar o ano para escolher um dia.</string>
+    <!-- Screen reader label of the date button while the year strip is closed. %1$s: full date. -->
+    <string name="date_button_show_year">Data %1$s. Mostrar o ano para escolher um dia.</string>
+    <!-- Screen reader label of the date button that opens a calendar. %1$s: full date. -->
+    <string name="date_button_choose">Data %1$s. Escolher uma data.</string>
+    <!-- Confirms the day picked in the calendar dialog. -->
+    <string name="date_show_day">Mostrar dia</string>
+    <!-- Opens a calendar to type or pick an exact date. -->
+    <string name="date_exact">Data exata</string>
+    <!-- Closes the year strip. -->
+    <string name="date_done">Concluído</string>
+    <!-- Chip that returns to the current date and time. -->
+    <string name="date_now">Agora</string>
+    <!-- Screen reader label of the Now chip. -->
+    <string name="date_back_to_now">Voltar para agora</string>
+    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$s: the year. -->
+    <string name="date_year_strip">Ano %1$s. Arraste para escolher um dia.</string>
+
+    <!-- Time ribbon -->
+
+    <!-- Screen reader label of the draggable time ribbon. %1$s: time such as 14:05, %2$s: light phase such as "Golden hour". -->
+    <string name="ribbon_description">Hora %1$s, %2$s. Arraste para mudar a hora.</string>
+    <string name="ribbon_back_hour">Voltar uma hora</string>
+    <string name="ribbon_forward_hour">Avançar uma hora</string>
+    <string name="ribbon_back_ten_minutes">Voltar dez minutos</string>
+    <string name="ribbon_forward_ten_minutes">Avançar dez minutos</string>
+
+    <!-- AR view -->
+
+    <!-- Screen reader text of the AR readout. %1$s: time, %2$s: light phase, %3$s: sun altitude such as 23°, %4$s: azimuth such as "215° SW". -->
+    <string name="ar_hud_description">%1$s, %2$s. Altitude do sol %3$s, azimute %4$s.</string>
+    <!-- Very short label for the sun's altitude (height above the horizon) in degrees. -->
+    <string name="ar_hud_altitude">Alt</string>
+    <!-- Very short label for the sun's azimuth (compass bearing) in degrees. -->
+    <string name="ar_hud_azimuth">Az</string>
+    <string name="ar_no_compass">Este celular não tem bússola, então a visualização não acompanha para onde você aponta.</string>
+    <string name="ar_compass_hint">A bússola pode estar imprecisa. Mova o celular formando um 8 ou alinhe com o sol.</string>
+    <string name="ar_hide_compass_hint">Ocultar dica da bússola</string>
+    <!-- Button that briefly guides the user towards the sun. -->
+    <string name="ar_find_sun">Achar o sol</string>
+    <!-- Action that corrects the compass by pointing at the real sun. -->
+    <string name="ar_align">Alinhar</string>
+    <!-- State of the Align toggle once the compass was corrected. -->
+    <string name="ar_aligned">Alinhado</string>
+    <!-- "Set" must match the label of ar_align_set. -->
+    <string name="ar_align_instructions">Aponte a mira para o sol real e toque em Definir. Não olhe diretamente para o sol.</string>
+    <string name="ar_align_needs_sun">O alinhamento precisa do sol real no céu. Tente de novo durante o dia.</string>
+    <!-- %1$s: signed compass correction such as +12° or −7°. -->
+    <string name="ar_align_correction">Correção atual %1$s</string>
+    <!-- Removes the compass correction. -->
+    <string name="ar_align_reset">Redefinir</string>
+    <!-- Button that applies the compass correction. -->
+    <string name="ar_align_set">Definir</string>
+    <!-- Label next to the ring marking where the sun is right now. -->
+    <string name="ar_now">Agora</string>
+    <!-- Label at the sunrise point of the sun path. %1$s: time such as 06:12. -->
+    <string name="ar_path_sunrise">Nascer do sol %1$s</string>
+    <!-- Label at the sunset point of the sun path. %1$s: time such as 20:41. -->
+    <string name="ar_path_sunset">Pôr do sol %1$s</string>
+    <!-- Labels on an arrow at the screen edge, telling the user to turn the phone towards the sun. -->
+    <string name="ar_turn_up">Para cima</string>
+    <string name="ar_turn_right">Para a direita</string>
+    <string name="ar_turn_down">Para baixo</string>
+    <string name="ar_turn_left">Para a esquerda</string>
+
+    <!-- Spoken and shown description of where the sun is relative to where the camera points.
+         Numbers are whole degrees. -->
+    <!-- Without orientation sensors. %1$s: altitude such as 23°, %2$s: bearing such as 215°, %3$s: compass point such as SW. -->
+    <string name="ar_sun_unposed">Sol a %1$s de altitude, direção %2$s %3$s.</string>
+    <!-- %1$s: one of the ar_sun_* sentences. -->
+    <string name="ar_sun_below_horizon">%1$s O sol está abaixo do horizonte.</string>
+    <string name="ar_sun_ahead_level">O sol está bem à sua frente, na altura do seu olhar.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_ahead_up">O sol está bem à sua frente, %1$s° acima.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_ahead_down">O sol está bem à sua frente, %1$s° abaixo.</string>
+    <string name="ar_sun_behind_level">O sol está atrás de você, na altura do seu olhar.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_behind_up">O sol está atrás de você, %1$s° acima.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_behind_down">O sol está atrás de você, %1$s° abaixo.</string>
+    <!-- %1$s: degrees to the right. -->
+    <string name="ar_sun_right_level">O sol está %1$s° à sua direita, na altura do seu olhar.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees above the view. -->
+    <string name="ar_sun_right_up">O sol está %1$s° à sua direita e %2$s° acima.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees below the view. -->
+    <string name="ar_sun_right_down">O sol está %1$s° à sua direita e %2$s° abaixo.</string>
+    <!-- %1$s: degrees to the left. -->
+    <string name="ar_sun_left_level">O sol está %1$s° à sua esquerda, na altura do seu olhar.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees above the view. -->
+    <string name="ar_sun_left_up">O sol está %1$s° à sua esquerda e %2$s° acima.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees below the view. -->
+    <string name="ar_sun_left_down">O sol está %1$s° à sua esquerda e %2$s° abaixo.</string>
+
+    <!-- Camera access -->
+
+    <string name="ar_camera_title">Veja o caminho do sol no seu céu</string>
+    <string name="ar_camera_body">Aponte o celular para o céu para ver onde o sol vai estar. A imagem da câmera nunca sai do seu celular.</string>
+    <!-- Continues to the system camera permission dialog. -->
+    <string name="ar_camera_continue">Continuar</string>
+    <string name="ar_camera_use_drawn_sky">Usar um céu desenhado</string>
+    <!-- Notice: the user declined the camera, so a painted sky is shown instead. -->
+    <string name="ar_camera_off">Câmera desligada · céu desenhado</string>
+    <!-- Notice: camera permission is blocked in system settings, so a painted sky is shown. -->
+    <string name="ar_camera_blocked">Acesso à câmera desativado · céu desenhado</string>
+    <string name="ar_camera_none">Nenhuma câmera encontrada · céu desenhado</string>
+    <string name="ar_camera_failed">Câmera indisponível · céu desenhado</string>
+    <string name="ar_camera_use">Usar câmera</string>
+    <!-- Opens the app's page in system settings. -->
+    <string name="ar_camera_open_settings">Abrir configurações</string>
+</resources>

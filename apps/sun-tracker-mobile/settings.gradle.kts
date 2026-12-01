@@ -16,4 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "sun-tracker-mobile"
 
-include(":shared", ":androidApp")
+include(":shared", ":ui", ":androidApp")

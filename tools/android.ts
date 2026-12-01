@@ -10,7 +10,12 @@ interface JavaInstallation {
   major: number;
 }
 
-const apps = ["ar-ruler", "sun-tracker", "guitar-tuner", "speedometer"] as const;
+const apps = [
+  "ar-ruler",
+  "sun-tracker",
+  "guitar-tuner",
+  "speedometer",
+] as const;
 type App = (typeof apps)[number];
 
 /** Gradle project for an app; `--app <name>` selects it, AR Ruler stays the default. */

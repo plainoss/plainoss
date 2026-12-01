@@ -21,7 +21,7 @@ PY
 (
   cd "$root/apps/ar-ruler-mobile"
   ./gradlew --no-daemon --no-configuration-cache \
-    :shared:jvmTest :androidApp:lintRelease :androidApp:bundleRelease
+    :shared:jvmTest :ui:testAndroidHostTest :androidApp:lintRelease :androidApp:bundleRelease
 )
 bundle="$root/apps/ar-ruler-mobile/androidApp/build/outputs/bundle/release/androidApp-release.aab"
 cp "$bundle" "$output/androidApp-release.aab"

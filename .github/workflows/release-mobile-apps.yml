@@ -37,7 +37,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Test, lint and build Android APK
-        run: ./gradlew :shared:jvmTest :androidApp:lintDebug :androidApp:assembleDebug
+        run: ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:lintDebug :androidApp:assembleDebug
 
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v7
@@ -55,5 +55,6 @@ jobs:
           name: ar-ruler-mobile-verification-reports
           path: |
             apps/ar-ruler-mobile/shared/build/reports/
+            apps/ar-ruler-mobile/ui/build/reports/
             apps/ar-ruler-mobile/androidApp/build/reports/
           if-no-files-found: ignore

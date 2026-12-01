@@ -26,8 +26,7 @@ APPS = {
         # GPP uses default.txt for every track when no track-specific file exists.
         "notes": f"apps/speedometer-mobile/{NOTES}/default.txt",
         "tests": ":shared:jvmTest :androidApp:testDebugUnitTest",
-        # Replace with the app's Publishing overview link once the Console app exists.
-        "console": f"{PLAY_DEVELOPER}/app-list",
+        "console": f"{PLAY_DEVELOPER}/app/4973121036815163337/publishing",
         "minSdk": "31",
     },
 }

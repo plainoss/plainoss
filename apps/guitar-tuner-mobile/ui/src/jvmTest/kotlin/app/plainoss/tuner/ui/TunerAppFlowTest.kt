@@ -37,7 +37,11 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Drives the shared UI end to end with a fake microphone that plays a steady string. */
+/**
+ * Drives the shared UI end to end. Tests about the live display use a fake microphone that plays
+ * a steady string; navigation tests run without microphone access, so the UI goes idle between
+ * interactions (a live display never does, which made them time out on slow CI machines).
+ */
 @OptIn(ExperimentalTestApi::class)
 class TunerAppFlowTest {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -110,7 +114,7 @@ class TunerAppFlowTest {
     @Test
     fun tuningSheetSwitchesToDropD() = runComposeUiTest {
         val c = controller()
-        setContent { TunerApp(c, MicAccess.Granted, foreground = true, nav = rememberTunerNav(), onRequestMic = {}, onOpenSystemSettings = {}) }
+        setContent { TunerApp(c, MicAccess.CanAsk, foreground = true, nav = rememberTunerNav(), onRequestMic = {}, onOpenSystemSettings = {}) }
         waitUntil(timeoutMillis = 5_000) { c.loaded.value }
         onNodeWithText("Standard").performClick()
         onNodeWithText("Drop D").performScrollTo().performClick()
@@ -123,7 +127,7 @@ class TunerAppFlowTest {
         val c = controller()
         setContent {
             val nav = rememberTunerNav()
-            TunerApp(c, MicAccess.Granted, foreground = true, nav = nav, onRequestMic = {}, onOpenSystemSettings = {})
+            TunerApp(c, MicAccess.CanAsk, foreground = true, nav = nav, onRequestMic = {}, onOpenSystemSettings = {})
         }
         waitUntil(timeoutMillis = 5_000) { c.loaded.value }
         onNodeWithText("Standard").performClick()
@@ -142,7 +146,7 @@ class TunerAppFlowTest {
     @Test
     fun settingsChangeDisplayAndReferencePitch() = runComposeUiTest {
         val c = controller()
-        setContent { TunerApp(c, MicAccess.Granted, foreground = true, nav = rememberTunerNav(), onRequestMic = {}, onOpenSystemSettings = {}) }
+        setContent { TunerApp(c, MicAccess.CanAsk, foreground = true, nav = rememberTunerNav(), onRequestMic = {}, onOpenSystemSettings = {}) }
         waitUntil(timeoutMillis = 5_000) { c.loaded.value }
         onNodeWithContentDescription("Settings").performClick()
         onNodeWithText("Strobe").performClick()
@@ -170,7 +174,7 @@ class TunerAppFlowTest {
     fun longPressOnAPegPlaysItsReferenceTone() = runComposeUiTest {
         val tones = CountingTones()
         val c = controller(tones = tones)
-        setContent { TunerApp(c, MicAccess.Granted, foreground = true, nav = rememberTunerNav(), onRequestMic = {}, onOpenSystemSettings = {}) }
+        setContent { TunerApp(c, MicAccess.CanAsk, foreground = true, nav = rememberTunerNav(), onRequestMic = {}, onOpenSystemSettings = {}) }
         waitUntil(timeoutMillis = 5_000) { c.loaded.value }
         onNodeWithContentDescription("String 4, D3").performTouchInput { longClick() }
         waitUntil(timeoutMillis = 5_000) { tones.played == 1 }

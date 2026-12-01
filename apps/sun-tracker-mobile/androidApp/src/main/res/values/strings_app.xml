@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app name on the launcher and in system settings. -->
+    <string name="app_name">Sun Tracker</string>
+</resources>

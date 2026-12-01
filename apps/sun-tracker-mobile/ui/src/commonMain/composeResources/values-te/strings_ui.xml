@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App shell -->
+
+    <!-- Bottom navigation tab showing the sun's path across the sky. -->
+    <string name="tab_sky">ఆకాశం</string>
+    <!-- Bottom navigation tab showing sun directions and shadows on a map. -->
+    <string name="tab_map">మ్యాప్</string>
+    <!-- Bottom navigation tab for the augmented reality camera view. Keep it very short. -->
+    <string name="tab_ar">AR</string>
+    <string name="app_location_disabled">లొకేషన్ ఆఫ్‌లో ఉంది. సిస్టమ్ సెట్టింగ్‌లలో దాన్ని ఆన్ చేయండి లేదా స్థలం కోసం వెతకండి.</string>
+    <string name="app_location_unavailable">లొకేషన్ దొరకలేదు. ఆరుబయట మళ్లీ ప్రయత్నించండి లేదా స్థలం కోసం వెతకండి.</string>
+    <!-- Button that closes a dialog or panel without changing anything. -->
+    <string name="app_cancel">రద్దు చేయండి</string>
+    <!-- Screen reader label of the location button. %1$s: place name, %2$s: its address or region line. -->
+    <string name="app_location_chip">లొకేషన్ %1$s, %2$s. లొకేషన్‌ను మార్చండి.</string>
+
+    <!-- About footer -->
+
+    <!-- %1$s: app name, %2$s: version number such as 1.2.0. -->
+    <string name="about_version">%1$s %2$s</string>
+    <string name="about_summary">PlainOSS అందించే ఉచిత, ఓపెన్ సోర్స్ యాప్. యాడ్‌లు లేవు, ట్రాకింగ్ లేదు: సూర్య గణనలు మీ ఫోన్‌లోనే జరుగుతాయి.</string>
+    <!-- Data and algorithm credits. Keep product and organisation names as they are. -->
+    <string name="about_credits">సూర్యుని స్థానాలు: NOAA సౌర అల్గారిథమ్. టైమ్ జోన్‌లు: IANA tz డేటాబేస్, timezone-boundary-builder (ODbL, © OpenStreetMap కంట్రిబ్యూటర్‌లు).</string>
+    <string name="about_privacy_policy">గోప్యతా విధానం</string>
+    <string name="about_source_code">సోర్స్ కోడ్</string>
+    <string name="about_report_issue">సమస్యను రిపోర్ట్ చేయండి</string>
+
+    <!-- Date bar and year strip -->
+
+    <string name="date_previous_day">మునుపటి రోజు</string>
+    <string name="date_next_day">తర్వాతి రోజు</string>
+    <string name="date_previous_month">మునుపటి నెల</string>
+    <string name="date_next_month">తర్వాతి నెల</string>
+    <string name="date_previous_year">మునుపటి సంవత్సరం</string>
+    <string name="date_next_year">తర్వాతి సంవత్సరం</string>
+    <!-- Screen reader label of the date button while the year strip is open. %1$s: full date, e.g. "Saturday, 28 November 2026". -->
+    <string name="date_button_hide_year">తేదీ %1$s. రోజును ఎంచుకోవడానికి సంవత్సరం పట్టీని దాచండి.</string>
+    <!-- Screen reader label of the date button while the year strip is closed. %1$s: full date. -->
+    <string name="date_button_show_year">తేదీ %1$s. రోజును ఎంచుకోవడానికి సంవత్సరం పట్టీని చూపండి.</string>
+    <!-- Screen reader label of the date button that opens a calendar. %1$s: full date. -->
+    <string name="date_button_choose">తేదీ %1$s. తేదీని ఎంచుకోండి.</string>
+    <!-- Confirms the day picked in the calendar dialog. -->
+    <string name="date_show_day">రోజును చూపండి</string>
+    <!-- Opens a calendar to type or pick an exact date. -->
+    <string name="date_exact">ఖచ్చితమైన తేదీ</string>
+    <!-- Closes the year strip. -->
+    <string name="date_done">పూర్తయింది</string>
+    <!-- Chip that returns to the current date and time. -->
+    <string name="date_now">ఇప్పుడు</string>
+    <!-- Screen reader label of the Now chip. -->
+    <string name="date_back_to_now">ప్రస్తుత సమయానికి తిరిగి వెళ్లండి</string>
+    <!-- Screen reader label of the year strip, a bar of all days of a year. %1$s: the year. -->
+    <string name="date_year_strip">సంవత్సరం %1$s. రోజును ఎంచుకోవడానికి లాగండి.</string>
+
+    <!-- Time ribbon -->
+
+    <!-- Screen reader label of the draggable time ribbon. %1$s: time such as 14:05, %2$s: light phase such as "Golden hour". -->
+    <string name="ribbon_description">సమయం %1$s, %2$s. సమయాన్ని మార్చడానికి లాగండి.</string>
+    <string name="ribbon_back_hour">ఒక గంట వెనక్కి</string>
+    <string name="ribbon_forward_hour">ఒక గంట ముందుకు</string>
+    <string name="ribbon_back_ten_minutes">పది నిమిషాలు వెనక్కి</string>
+    <string name="ribbon_forward_ten_minutes">పది నిమిషాలు ముందుకు</string>
+
+    <!-- AR view -->
+
+    <!-- Screen reader text of the AR readout. %1$s: time, %2$s: light phase, %3$s: sun altitude such as 23°, %4$s: azimuth such as "215° SW". -->
+    <string name="ar_hud_description">%1$s, %2$s. సూర్యుని ఎత్తు %3$s, దిగంశం %4$s.</string>
+    <!-- Very short label for the sun's altitude (height above the horizon) in degrees. -->
+    <string name="ar_hud_altitude">ఎత్తు</string>
+    <!-- Very short label for the sun's azimuth (compass bearing) in degrees. -->
+    <string name="ar_hud_azimuth">దిగంశం</string>
+    <string name="ar_no_compass">ఈ ఫోన్‌లో కంపాస్ లేదు, కాబట్టి మీరు ఫోన్‌ను చూపే దిశను వ్యూ అనుసరించలేదు.</string>
+    <string name="ar_compass_hint">కంపాస్ సరిగా లేకపోవచ్చు. ఫోన్‌ను 8 ఆకారంలో ఊపండి లేదా సూర్యుడితో సమలేఖనం చేయండి.</string>
+    <string name="ar_hide_compass_hint">కంపాస్ సూచనను దాచండి</string>
+    <!-- Button that briefly guides the user towards the sun. -->
+    <string name="ar_find_sun">సూర్యుడిని కనుగొనండి</string>
+    <!-- Action that corrects the compass by pointing at the real sun. -->
+    <string name="ar_align">సమలేఖనం</string>
+    <!-- State of the Align toggle once the compass was corrected. -->
+    <string name="ar_aligned">సమలేఖనమైంది</string>
+    <!-- "Set" must match the label of ar_align_set. -->
+    <string name="ar_align_instructions">క్రాస్‌హెయిర్‌ను నిజమైన సూర్యుడి వైపు చూపి, ఆపై “సెట్ చేయండి” నొక్కండి. సూర్యుడిని నేరుగా చూడకండి.</string>
+    <string name="ar_align_needs_sun">సమలేఖనానికి ఆకాశంలో నిజమైన సూర్యుడు ఉండాలి. పగటిపూట మళ్లీ ప్రయత్నించండి.</string>
+    <!-- %1$s: signed compass correction such as +12° or −7°. -->
+    <string name="ar_align_correction">ప్రస్తుత సవరణ %1$s</string>
+    <!-- Removes the compass correction. -->
+    <string name="ar_align_reset">రీసెట్ చేయండి</string>
+    <!-- Button that applies the compass correction. -->
+    <string name="ar_align_set">సెట్ చేయండి</string>
+    <!-- Label next to the ring marking where the sun is right now. -->
+    <string name="ar_now">ఇప్పుడు</string>
+    <!-- Label at the sunrise point of the sun path. %1$s: time such as 06:12. -->
+    <string name="ar_path_sunrise">సూర్యోదయం %1$s</string>
+    <!-- Label at the sunset point of the sun path. %1$s: time such as 20:41. -->
+    <string name="ar_path_sunset">సూర్యాస్తమయం %1$s</string>
+    <!-- Labels on an arrow at the screen edge, telling the user to turn the phone towards the sun. -->
+    <string name="ar_turn_up">పైకి తిప్పండి</string>
+    <string name="ar_turn_right">కుడికి తిప్పండి</string>
+    <string name="ar_turn_down">కిందికి తిప్పండి</string>
+    <string name="ar_turn_left">ఎడమకు తిప్పండి</string>
+
+    <!-- Spoken and shown description of where the sun is relative to where the camera points.
+         Numbers are whole degrees. -->
+    <!-- Without orientation sensors. %1$s: altitude such as 23°, %2$s: bearing such as 215°, %3$s: compass point such as SW. -->
+    <string name="ar_sun_unposed">సూర్యుడు %1$s ఎత్తులో, దిశ %2$s %3$s.</string>
+    <!-- %1$s: one of the ar_sun_* sentences. -->
+    <string name="ar_sun_below_horizon">%1$s సూర్యుడు క్షితిజం కింద ఉన్నాడు.</string>
+    <string name="ar_sun_ahead_level">సూర్యుడు నేరుగా ముందు, మీ చూపు స్థాయిలో ఉన్నాడు.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_ahead_up">సూర్యుడు నేరుగా ముందు, %1$s° పైన ఉన్నాడు.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_ahead_down">సూర్యుడు నేరుగా ముందు, %1$s° కింద ఉన్నాడు.</string>
+    <string name="ar_sun_behind_level">సూర్యుడు మీ వెనుక, మీ చూపు స్థాయిలో ఉన్నాడు.</string>
+    <!-- %1$s: degrees above the view. -->
+    <string name="ar_sun_behind_up">సూర్యుడు మీ వెనుక, %1$s° పైన ఉన్నాడు.</string>
+    <!-- %1$s: degrees below the view. -->
+    <string name="ar_sun_behind_down">సూర్యుడు మీ వెనుక, %1$s° కింద ఉన్నాడు.</string>
+    <!-- %1$s: degrees to the right. -->
+    <string name="ar_sun_right_level">సూర్యుడు మీకు కుడివైపు %1$s°, మీ చూపు స్థాయిలో ఉన్నాడు.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees above the view. -->
+    <string name="ar_sun_right_up">సూర్యుడు మీకు కుడివైపు %1$s°, %2$s° పైన ఉన్నాడు.</string>
+    <!-- %1$s: degrees to the right, %2$s: degrees below the view. -->
+    <string name="ar_sun_right_down">సూర్యుడు మీకు కుడివైపు %1$s°, %2$s° కింద ఉన్నాడు.</string>
+    <!-- %1$s: degrees to the left. -->
+    <string name="ar_sun_left_level">సూర్యుడు మీకు ఎడమవైపు %1$s°, మీ చూపు స్థాయిలో ఉన్నాడు.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees above the view. -->
+    <string name="ar_sun_left_up">సూర్యుడు మీకు ఎడమవైపు %1$s°, %2$s° పైన ఉన్నాడు.</string>
+    <!-- %1$s: degrees to the left, %2$s: degrees below the view. -->
+    <string name="ar_sun_left_down">సూర్యుడు మీకు ఎడమవైపు %1$s°, %2$s° కింద ఉన్నాడు.</string>
+
+    <!-- Camera access -->
+
+    <string name="ar_camera_title">మీ ఆకాశంలో సూర్యుని మార్గాన్ని చూడండి</string>
+    <string name="ar_camera_body">సూర్యుడు ఎక్కడ ఉంటాడో చూడటానికి మీ ఫోన్‌ను ఆకాశం వైపు చూపండి. కెమెరా చిత్రం మీ ఫోన్ నుండి ఎప్పటికీ బయటికి వెళ్లదు.</string>
+    <!-- Continues to the system camera permission dialog. -->
+    <string name="ar_camera_continue">కొనసాగించండి</string>
+    <string name="ar_camera_use_drawn_sky">బదులుగా గీసిన ఆకాశాన్ని ఉపయోగించండి</string>
+    <!-- Notice: the user declined the camera, so a painted sky is shown instead. -->
+    <string name="ar_camera_off">కెమెరా ఆఫ్ · గీసిన ఆకాశం</string>
+    <!-- Notice: camera permission is blocked in system settings, so a painted sky is shown. -->
+    <string name="ar_camera_blocked">కెమెరా యాక్సెస్ ఆఫ్ · గీసిన ఆకాశం</string>
+    <string name="ar_camera_none">కెమెరా కనుగొనబడలేదు · గీసిన ఆకాశం</string>
+    <string name="ar_camera_failed">కెమెరా అందుబాటులో లేదు · గీసిన ఆకాశం</string>
+    <string name="ar_camera_use">కెమెరాను ఉపయోగించండి</string>
+    <!-- Opens the app's page in system settings. -->
+    <string name="ar_camera_open_settings">సెట్టింగ్‌లను తెరవండి</string>
+</resources>

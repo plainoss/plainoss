@@ -31,6 +31,7 @@ Play's API cannot create an app or answer policy declarations, so these steps ha
 ### 1. Create the app
 
 **Create app**, then fill in:
+
 - App name: `Plain Tuner: Guitar & Bass`
 - Default language: English (United States)
 - App or game: App
@@ -41,6 +42,7 @@ Then accept the developer policies and US export laws declarations yourself.
 ### 2. Give the upload script access (optional, saves the manual listing work)
 
 **Users and permissions → Invite new users** with the service account that `~/.plainoss-keys/play-sun-tracker.json` belongs to (`play-sun-tracker@plainoss-releases.iam.gserviceaccount.com`). Scope it to **Plain Tuner only**, with:
+
 - View app information
 - Manage store presence
 - Release apps to testing tracks
@@ -56,19 +58,19 @@ Drop `--dry-run` to commit. The script uploads the 23 listings with all graphics
 
 ### 3. App content (Policy and programs → App content)
 
-| Declaration | Answer |
-| --- | --- |
-| Privacy policy | `https://github.com/plainoss/plainoss/blob/main/docs/guitar-tuner-privacy.md` |
-| App access | All functionality is available without special access |
-| Ads | No, the app does not contain ads |
-| Content rating | Category "All other app types". Answer No to every question (no violence, sexuality, language, controlled substances, gambling, user interaction or sharing, location sharing, digital purchases). Expected result: rated for everyone (IARC 3+/Everyone). |
-| Target audience | 13–15, 16–17 and 18+. Not designed for children: Families policy does not apply, and the app has no ads or data collection either way. |
-| Data safety | "Does your app collect or share any of the required user data types?" **No**. Microphone audio is analysed on the device in real time, never stored or transmitted, and the app has no internet permission, so it is neither collected nor shared under Play's definitions. Encryption in transit: not applicable. Deletion request: not applicable. |
-| Advertising ID | No (the merged manifest has no `AD_ID` permission) |
-| Government app | No |
-| Financial features | None |
-| Health | None |
-| News app | No |
+| Declaration        | Answer                                                                                                                                                                                                                                                                                                                                               |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Privacy policy     | `https://github.com/plainoss/plainoss/blob/main/docs/guitar-tuner-privacy.md`                                                                                                                                                                                                                                                                        |
+| App access         | All functionality is available without special access                                                                                                                                                                                                                                                                                                |
+| Ads                | No, the app does not contain ads                                                                                                                                                                                                                                                                                                                     |
+| Content rating     | Category "All other app types". Answer No to every question (no violence, sexuality, language, controlled substances, gambling, user interaction or sharing, location sharing, digital purchases). Expected result: rated for everyone (IARC 3+/Everyone).                                                                                           |
+| Target audience    | 13–15, 16–17 and 18+. Not designed for children: Families policy does not apply, and the app has no ads or data collection either way.                                                                                                                                                                                                               |
+| Data safety        | "Does your app collect or share any of the required user data types?" **No**. Microphone audio is analysed on the device in real time, never stored or transmitted, and the app has no internet permission, so it is neither collected nor shared under Play's definitions. Encryption in transit: not applicable. Deletion request: not applicable. |
+| Advertising ID     | No (the merged manifest has no `AD_ID` permission)                                                                                                                                                                                                                                                                                                   |
+| Government app     | No                                                                                                                                                                                                                                                                                                                                                   |
+| Financial features | None                                                                                                                                                                                                                                                                                                                                                 |
+| Health             | None                                                                                                                                                                                                                                                                                                                                                 |
+| News app           | No                                                                                                                                                                                                                                                                                                                                                   |
 
 ### 4. Store settings
 
@@ -79,6 +81,7 @@ Drop `--dry-run` to commit. The script uploads the 23 listings with all graphics
 ### 5. Internal test on a phone
 
 Roll out the internal release to the internal testers list (create `Plain Tuner internal` with your own account) and install from the opt-in link on the Pixel. A local or debug install does not prove the Play build installs. Check:
+
 - every guitar string locks in Auto and in Pick mode;
 - the low B and E of a bass tune;
 - Drop D shows the "loosen" warning when the low string is too high;

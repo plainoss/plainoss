@@ -1,6 +1,6 @@
 # Sun Tracker Mobile
 
-Where the sun is, where it will be, and what shadow it throws, for any place and time. Android-first Kotlin Multiplatform app with a native Compose Material 3 interface. Release application ID: `app.plainoss.suntracker` (debug: `app.plainoss.suntracker.debug`). Minimum Android version: 8.0 (API 26).
+Where the sun is, where it will be, and what shadow it throws, for any place and time. Android-first Kotlin Multiplatform app whose Compose Material 3 interface is shared Compose Multiplatform code, ready for an iOS app. Release application ID: `app.plainoss.suntracker` (debug: `app.plainoss.suntracker.debug`). Minimum Android version: 8.0 (API 26).
 
 ## Features
 
@@ -20,13 +20,21 @@ shared/src/commonMain/kotlin/app/plainoss/suntracker/
 ├── geo/    GeoPoint, TimeZoneMap (offline boundary quadtree), TimeZoneResolver fallback
 ├── sky/    SkyProjection (az/alt → screen for a camera pose), SkyPalette
 └── state/  SunState, Place, SunActions (pure reducers)
+ui/src/commonMain/  Compose Multiplatform (Android + iOS)
+├── kotlin/app/plainoss/suntracker/
+│   ├── SunViewModel.kt   shared state, clock, persistence
+│   ├── data/             PlaceStore (DataStore), PlaceLookup interface, MapStyle
+│   ├── platform/         SunPlatform: map, camera, sensors, status bar (implemented per platform)
+│   └── ui/               SunApp (tabs), sky/, map/, ar/, charts/, components/, theme/, i18n/
+└── composeResources/     strings in every language
+ui/src/iosMain/           MainViewController (the entry point an iOS app embeds), iOS date formatting
 androidApp/src/main/kotlin/app/plainoss/suntracker/
-├── SunViewModel.kt   shared state, clock, persistence, location
-├── data/             DataStore places/settings, LocationManager + Geocoder
-└── ui/               SunApp (tabs), sky/, map/, ar/, charts/, components/, theme/
+├── MainActivity.kt   wires the view model, permissions and platform together
+└── platform/         AndroidSunPlatform (Google Maps, CameraX, rotation-vector sensor),
+                      AndroidPlaceLookup (LocationManager + Geocoder), SettingsStore
 ```
 
-All astronomy is in `shared` and covered by `commonTest` reference cases from the NOAA Solar Calculator and published equinox/solstice times. Sunrise, sunset and twilight use the geometric altitude thresholds (−0.833°, −6°, −12°, −18°); displayed altitudes include atmospheric refraction. Platform code (sensors, camera, map, permissions, persistence) stays in `androidApp`, so an iOS app can reuse `shared` unchanged.
+All astronomy is in `shared` and covered by `commonTest` reference cases from the NOAA Solar Calculator and published equinox/solstice times. Sunrise, sunset and twilight use the geometric altitude thresholds (−0.833°, −6°, −12°, −18°); displayed altitudes include atmospheric refraction. The whole interface and app state live in `ui`; only what talks to the operating system (sensors, camera, map, location, permissions) is in `androidApp`, behind the `SunPlatform` and `PlaceLookup` interfaces. An iOS app implements those in Kotlin (MapKit, AVFoundation, Core Motion, Core Location) and shows `MainViewController` from the `SunTrackerUi` framework that `ui` builds; `./gradlew :ui:linkDebugFrameworkIosSimulatorArm64` checks that it links. iOS targets build only on macOS.
 
 Time zones: a place from the device uses the phone's zone. Searched and map-picked places use a bundled offline boundary map (`androidApp/src/main/assets/tzmap.bin`, about 1 km at borders) built from [timezone-boundary-builder](https://github.com/evansiroky/timezone-boundary-builder) (ODbL, © OpenStreetMap contributors). Open ocean uses the nautical zone for the longitude. To rebuild it for a new release, download `timezones-with-oceans.geojson.zip`, unzip it and run `python3 -I tools/build_tz_map.py combined-with-oceans.json androidApp/src/main/assets/tzmap.bin <release>` (needs numpy and Pillow).
 
@@ -48,7 +56,7 @@ No account, ads or analytics. Network use is limited to Google Maps and the plat
 
 ## Translations
 
-English strings live in `androidApp/src/main/res/values/strings_*.xml` with comments for translators; each language has the same files in `values-<locale>/`. After changing strings, update every language and run `python3 tools/check_android_translations.py apps/sun-tracker-mobile` from the repository root, which checks keys, placeholders, arrays and escaping. Store listings for each language are in `androidApp/src/main/play/listings/`.
+English strings live in `ui/src/commonMain/composeResources/values/strings_*.xml` with comments for translators; each language has the same files in `values-<locale>/`. These are Compose Multiplatform resources: write apostrophes plainly (no backslash before them) and use only numbered placeholders such as `%1$s`. Compose picks a folder by the exact language code the device reports, so the build adds copies of `values-in` as `values-id` and of `values-zh-rTW` as `values-b+zh+Hant`; edit only the originals. Only the app name stays in Android resources (`androidApp/src/main/res/values*/strings_app.xml`), for the launcher and the per-app language list. After changing strings, update every language and run `python3 tools/check_android_translations.py apps/sun-tracker-mobile` from the repository root, which checks keys, placeholders, arrays and escaping. Store listings for each language are in `androidApp/src/main/play/listings/`.
 
 ## Release size
 
@@ -68,8 +76,9 @@ pnpm run sun-tracker:install
 Or from this directory:
 
 ```bash
-./gradlew :shared:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug
-./gradlew :androidApp:connectedDebugAndroidTest   # Compose UI tests on a device or emulator
+./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug
+./gradlew :ui:connectedAndroidDeviceTest   # Compose UI tests on a device or emulator, always in English
+./gradlew :ui:iosSimulatorArm64Test :ui:linkDebugFrameworkIosSimulatorArm64   # macOS only
 ```
 
 The debug APK is written to `androidApp/build/outputs/apk/debug/androidApp-debug.apk`.

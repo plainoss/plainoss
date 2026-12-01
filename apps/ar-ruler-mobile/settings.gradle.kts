@@ -16,4 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "ar-ruler-mobile"
 
-include(":shared", ":androidApp")
+include(":shared", ":ui", ":androidApp")

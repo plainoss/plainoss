@@ -65,7 +65,7 @@ fun projectMeasurement(
     val effectivePoints = points.toMutableList()
     val selected = selectedPointIndex?.takeIf { it in points.indices }
     val replacing = preview && selected != null && target != null
-    if (replacing) effectivePoints[selected!!] = target
+    if (replacing) effectivePoints[selected] = target
 
     val complete =
         (mode == MeasurementMode.DISTANCE && points.size % 2 == 0) ||

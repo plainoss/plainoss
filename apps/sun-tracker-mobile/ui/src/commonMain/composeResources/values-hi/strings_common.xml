@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="format_hours">%1$d घं</string>
+    <string name="format_minutes">%1$d मि</string>
+    <string name="format_seconds">%1$d सेक</string>
+    <string-array name="format_compass_points">
+        <item>उ</item>
+        <item>उउपू</item>
+        <item>उपू</item>
+        <item>पूउपू</item>
+        <item>पू</item>
+        <item>पूदपू</item>
+        <item>दपू</item>
+        <item>ददपू</item>
+        <item>द</item>
+        <item>ददप</item>
+        <item>दप</item>
+        <item>पदप</item>
+        <item>प</item>
+        <item>पउप</item>
+        <item>उप</item>
+        <item>उउप</item>
+    </string-array>
+</resources>

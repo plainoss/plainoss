@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Map tab: base map styles -->
+    <string name="map_style_streets">街道</string>
+    <string name="map_style_dark">深色</string>
+    <string name="map_style_satellite">卫星</string>
+    <!-- Title of the menu that switches the base map. -->
+    <string name="map_style_title">地图样式</string>
+    <!-- Screen reader label of the map style button. %1$s: the current style, e.g. "Streets". -->
+    <string name="map_style_button_description">地图样式：%1$s。更改地图样式。</string>
+
+    <!-- Map tab: map and its buttons -->
+    <!-- Screen reader description of the map area. -->
+    <string name="map_description">地图。拖动图钉或长按某处即可移动图钉。</string>
+    <string name="map_move_pin">移动图钉</string>
+    <string name="map_stop_moving_pin">停止移动图钉</string>
+    <!-- Shown when map tiles cannot load; the sun drawings on top still work. -->
+    <string name="map_offline">地图离线，太阳图层仍可使用</string>
+    <string name="map_retry">重试</string>
+    <string name="map_sun_below_horizon">太阳在地平线以下</string>
+    <!-- Button that rotates the map so north points up. -->
+    <string name="map_north_up">将地图转为北朝上</string>
+    <!-- Button that moves the map back to the location pin. -->
+    <string name="map_show_pin">显示图钉</string>
+    <string name="map_use_my_location">使用我的位置</string>
+
+    <!-- Map tab: bar shown while choosing a new pin position -->
+    <string name="map_pin_pan_hint">平移地图以放置图钉</string>
+    <string name="map_pin_confirm_question">将图钉移到这里？</string>
+    <string name="map_pin_cancel">取消</string>
+    <string name="map_pin_set_here">设为此位置</string>
+
+    <!-- Map tab: bottom card -->
+    <!-- Sun position line. %1$s: altitude angle, e.g. "23.4°"; %2$s: azimuth angle, e.g. "181.2°"; %3$s: compass point abbreviation, e.g. "S". -->
+    <string name="map_sun_position">高度角 %1$s · 方位角 %2$s %3$s</string>
+    <!-- Short shadow line. %1$s: length with unit, e.g. "3.40 m"; %2$s: compass point abbreviation, e.g. "N". -->
+    <string name="map_shadow_short">影长 %1$s，朝%2$s</string>
+    <string name="map_show_shadow_details">显示影子详情</string>
+    <string name="map_hide_shadow_details">隐藏影子详情</string>
+
+    <!-- Map tab: shadow panel. "Pole" is an upright stick or post whose shadow the app shows. -->
+    <string name="map_shadow_title">影子</string>
+    <!-- Shown instead of a shadow length when the sun is down. -->
+    <string name="map_no_shadow">无影子</string>
+    <!-- Direction the shadow points. %1$s: bearing angle, e.g. "12°"; %2$s: compass point abbreviation, e.g. "NNE". -->
+    <string name="map_shadow_toward">朝向 %1$s %2$s</string>
+    <!-- Ratio of pole height to shadow length. %1$s: the shadow part as a number, e.g. "2.35". -->
+    <string name="map_shadow_ratio">高度 : 影长  1 : %1$s</string>
+    <string name="map_pole_height">杆高</string>
+    <!-- Screen reader label of the pole height text field when the unit is metres. -->
+    <string name="map_pole_height_in_metres">杆高（米）</string>
+    <!-- Screen reader label of the pole height text field when the unit is feet. -->
+    <string name="map_pole_height_in_feet">杆高（英尺）</string>
+    <!-- Screen reader name of the length units. -->
+    <string name="map_unit_metres">米</string>
+    <string name="map_unit_feet">英尺</string>
+    <!-- Spoken pole height. %1$s: a decimal number, e.g. "1.8". -->
+    <string name="map_height_metres">%1$s 米</string>
+    <!-- Spoken pole height. %1$s: a decimal number, e.g. "6". -->
+    <string name="map_height_feet">%1$s 英尺</string>
+    <!-- Height preset chip for the height of a person. %1$s: the height with unit, e.g. "1.8 m". -->
+    <string name="map_pole_preset_person">身高 %1$s</string>
+    <string name="map_pole_height_empty">请输入高度</string>
+    <string name="map_pole_height_not_a_number">请输入数字</string>
+    <!-- Pole height out of range. %1$s: the allowed range with unit, e.g. "0.1–500 m". -->
+    <string name="map_pole_height_out_of_range">范围：%1$s</string>
+
+    <!-- Map tab: spoken summary of the sun drawing on the map. Bearings are angles like "121°"; times are like "07:36"; lengths are like "3.40 m"; directions are words from map_wind_names. -->
+    <!-- %1$s: sunrise bearing; %2$s: sunrise time; %3$s: sunset bearing; %4$s: sunset time; %5$s: shadow length; %6$s: shadow direction. -->
+    <string name="map_overlay_summary">日出方位 %1$s，时间 %2$s；日落方位 %3$s，时间 %4$s；影长 %5$s，朝%6$s。</string>
+    <!-- %1$s: sunrise bearing; %2$s: sunrise time; %3$s: sunset bearing; %4$s: sunset time. -->
+    <string name="map_overlay_summary_night">日出方位 %1$s，时间 %2$s；日落方位 %3$s，时间 %4$s；太阳在地平线以下。</string>
+    <!-- Day with a sunrise but no sunset. %1$s: sunrise bearing; %2$s: sunrise time; %3$s: shadow length; %4$s: shadow direction. -->
+    <string name="map_overlay_summary_sunrise_only">日出方位 %1$s，时间 %2$s；影长 %3$s，朝%4$s。</string>
+    <!-- Day with a sunrise but no sunset. %1$s: sunrise bearing; %2$s: sunrise time. -->
+    <string name="map_overlay_summary_sunrise_only_night">日出方位 %1$s，时间 %2$s；太阳在地平线以下。</string>
+    <!-- Day with a sunset but no sunrise. %1$s: sunset bearing; %2$s: sunset time; %3$s: shadow length; %4$s: shadow direction. -->
+    <string name="map_overlay_summary_sunset_only">日落方位 %1$s，时间 %2$s；影长 %3$s，朝%4$s。</string>
+    <!-- Day with a sunset but no sunrise. %1$s: sunset bearing; %2$s: sunset time. -->
+    <string name="map_overlay_summary_sunset_only_night">日落方位 %1$s，时间 %2$s；太阳在地平线以下。</string>
+    <!-- Day without sunrise or sunset (midnight sun). %1$s: shadow length; %2$s: shadow direction. -->
+    <string name="map_overlay_summary_no_events">影长 %1$s，朝%2$s。</string>
+    <!-- Day without sunrise or sunset (polar night). -->
+    <string name="map_overlay_summary_no_events_night">太阳在地平线以下。</string>
+    <!-- The eight wind directions clockwise from north, as spoken words used in map_overlay_summary*. -->
+    <string-array name="map_wind_names">
+        <item>北</item>
+        <item>东北</item>
+        <item>东</item>
+        <item>东南</item>
+        <item>南</item>
+        <item>西南</item>
+        <item>西</item>
+        <item>西北</item>
+    </string-array>
+
+    <!-- Place search sheet -->
+    <string name="place_search_hint">搜索地点或坐标</string>
+    <!-- Search field hint when only coordinates can be entered. Keep the numbers as they are. -->
+    <string name="place_search_hint_coordinates">坐标，例如 48.14, 11.58</string>
+    <string name="place_clear_search">清除搜索</string>
+    <string name="place_search_unavailable">此设备不支持地址搜索。请改为输入坐标。</string>
+    <!-- Section header above search results. -->
+    <string name="place_results">结果</string>
+    <!-- Section header above favorite places. -->
+    <string name="place_favorites">收藏</string>
+    <!-- Section header above recently used places. -->
+    <string name="place_recent">最近</string>
+    <string name="place_search_failed">这次搜索未成功。请检查网络连接后重试。</string>
+    <string name="place_try_again">重试</string>
+    <string name="place_saved_empty">你选择的地点会显示在这里。加星标可将其置顶。</string>
+    <string name="place_use_my_location">使用我的位置</string>
+    <string name="place_locating">正在获取你的位置…</string>
+    <string name="place_location_permission_missing">允许访问位置信息，即可使用你当前所在的位置。</string>
+    <string name="place_location_disabled">系统设置中的位置信息已关闭。</string>
+    <!-- The device could not determine its position. -->
+    <string name="place_location_unavailable">无法定位。请到户外重试。</string>
+    <string name="place_location_idle">你当前所在位置的日照时间</string>
+    <!-- Keep the numbers as they are. -->
+    <string name="place_no_results_coordinates">无法使用这些坐标。请按“纬度, 经度”输入，例如 48.14, 11.58。</string>
+    <!-- Keep the numbers as they are. -->
+    <string name="place_no_results_no_search">此设备不支持地址搜索。请输入坐标（例如 48.14, 11.58）。</string>
+    <!-- %1$s: what the user searched for. Keep the numbers as they are. -->
+    <string name="place_no_results">未找到“%1$s”相关地点。请检查拼写，或输入坐标，例如 48.14, 11.58。</string>
+
+    <!-- Place row in search results, favorites and recents -->
+    <string name="place_sun_up_all_day">太阳全天不落</string>
+    <string name="place_sun_down_all_day">太阳全天不升起</string>
+    <!-- Compact sunrise and sunset times. ↑ means sunrise, ↓ means sunset. %1$s: sunrise time; %2$s: sunset time, e.g. "07:36", or "—" when there is none. -->
+    <string name="place_sun_times">↑ %1$s  ↓ %2$s</string>
+    <!-- Spoken form of place_sun_times. %1$s: sunrise time; %2$s: sunset time. -->
+    <string name="place_sun_times_spoken">日出 %1$s 日落 %2$s</string>
+    <!-- Screen reader action on a place row. %1$s: place name. -->
+    <string name="place_show_sun_for">显示%1$s的太阳</string>
+    <!-- %1$s: place name. -->
+    <string name="place_add_favorite">将%1$s添加到收藏</string>
+    <!-- %1$s: place name. -->
+    <string name="place_remove_favorite">从收藏中移除%1$s</string>
+    <!-- %1$s: place name. -->
+    <string name="place_remove_recent">从最近记录中移除%1$s</string>
+
+    <!-- Names for places without an address from the geocoder -->
+    <string name="place_current_location">当前位置</string>
+    <!-- A place the user picked on the map. -->
+    <string name="place_dropped_pin">已放置的图钉</string>
+    <string name="place_unnamed">未命名地点</string>
+    <!-- Shown instead of the map on phones without Google Play services. -->
+    <string name="map_unavailable">地图需要 Google Play 服务，但此手机没有。太阳时间、方向和影子仍可正常使用。</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- A number of hours, minutes or seconds in durations such as "8 h 49 min" and "+2 min 3 s"; %1$d is the number. -->
+    <string name="format_hours">%1$d ঘঃ</string>
+    <string name="format_minutes">%1$d মিঃ</string>
+    <string name="format_seconds">%1$d সেঃ</string>
+    <!-- The 16 compass points clockwise from north, as abbreviations. -->
+    <string-array name="format_compass_points">
+        <item>উ</item>
+        <item>উউপূ</item>
+        <item>উপূ</item>
+        <item>পূউপূ</item>
+        <item>পূ</item>
+        <item>পূদপূ</item>
+        <item>দপূ</item>
+        <item>দদপূ</item>
+        <item>দ</item>
+        <item>দদপ</item>
+        <item>দপ</item>
+        <item>পদপ</item>
+        <item>প</item>
+        <item>পউপ</item>
+        <item>উপ</item>
+        <item>উউপ</item>
+    </string-array>
+</resources>

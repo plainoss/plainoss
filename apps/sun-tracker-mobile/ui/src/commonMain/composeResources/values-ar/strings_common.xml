@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- A number of hours, minutes or seconds in durations such as "8 h 49 min" and "+2 min 3 s"; %1$d is the number. -->
+    <string name="format_hours">%1$d س</string>
+    <string name="format_minutes">%1$d د</string>
+    <string name="format_seconds">%1$d ث</string>
+    <!-- The 16 compass points clockwise from north, as abbreviations. -->
+    <string-array name="format_compass_points">
+        <item>ش</item>
+        <item>ش ش ق</item>
+        <item>ش ق</item>
+        <item>ق ش ق</item>
+        <item>ق</item>
+        <item>ق ج ق</item>
+        <item>ج ق</item>
+        <item>ج ج ق</item>
+        <item>ج</item>
+        <item>ج ج غ</item>
+        <item>ج غ</item>
+        <item>غ ج غ</item>
+        <item>غ</item>
+        <item>غ ش غ</item>
+        <item>ش غ</item>
+        <item>ش ش غ</item>
+    </string-array>
+</resources>

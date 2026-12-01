@@ -20,6 +20,7 @@
     </plurals>
     <string name="hint_hearing">سنائی دے رہا ہے: %1$s</string>
     <string name="hint_all_done">سب تاریں ٹیون ہیں</string>
+    <string name="hint_too_noisy">شور بہت زیادہ ہے، صاف سُر سنائی نہیں دے رہا۔ فون کو گٹار کے قریب رکھیں۔</string>
     <string name="hint_not_a_string">سنائی دے رہا ہے: %1$s، اس ٹیوننگ کی کسی تار کے قریب نہیں۔ جس تار کو ٹیون کر رہے ہیں اس پر ٹیپ کریں۔</string>
     <string name="hint_other_string">یہ تار %1$d (%2$s) لگ رہی ہے</string>
     <string name="strobe_left">پٹیاں بائیں جا رہی ہیں · کسیں</string>

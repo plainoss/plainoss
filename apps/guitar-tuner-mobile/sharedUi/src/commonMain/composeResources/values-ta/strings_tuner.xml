@@ -20,6 +20,7 @@
     </plurals>
     <string name="hint_hearing">கேட்பது: %1$s</string>
     <string name="hint_all_done">எல்லாக் கம்பிகளும் ட்யூனில் உள்ளன</string>
+    <string name="hint_too_noisy">சத்தம் அதிகம், தெளிவான ஸ்வரம் கேட்கவில்லை. ஃபோனை கிட்டாருக்கு அருகில் பிடியுங்கள்.</string>
     <string name="hint_not_a_string">கேட்பது: %1$s, இந்த ட்யூனிங்கின் எந்தக் கம்பிக்கும் அருகில் இல்லை. நீங்கள் ட்யூன் செய்யும் கம்பியைத் தட்டுங்கள்.</string>
     <string name="hint_other_string">இது கம்பி %1$d (%2$s) போலத் தெரிகிறது</string>
     <string name="strobe_left">கோடுகள் இடப்புறம் நகர்கின்றன · இறுக்குங்கள்</string>

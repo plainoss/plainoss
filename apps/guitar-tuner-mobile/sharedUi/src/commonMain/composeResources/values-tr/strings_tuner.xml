@@ -20,6 +20,7 @@
     </plurals>
     <string name="hint_hearing">Duyulan: %1$s</string>
     <string name="hint_all_done">Tüm teller akortlu</string>
+    <string name="hint_too_noisy">Ortam çok gürültülü, net bir nota duyulmuyor. Telefonu gitara yaklaştırın.</string>
     <string name="hint_not_a_string">Duyulan: %1$s, bu akordun hiçbir teline yakın değil. Akort ettiğiniz tele dokunun.</string>
     <string name="hint_other_string">Bu %1$d. tel (%2$s) gibi duyuluyor</string>
     <string name="strobe_left">Çizgiler sola kayıyor · gerin</string>

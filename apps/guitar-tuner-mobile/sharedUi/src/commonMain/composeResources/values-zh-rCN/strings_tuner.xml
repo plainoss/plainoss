@@ -18,6 +18,7 @@
     </plurals>
     <string name="hint_hearing">听到 %1$s</string>
     <string name="hint_all_done">所有弦已调准</string>
+    <string name="hint_too_noisy">太吵了，听不清音符。请把手机靠近吉他。</string>
     <string name="hint_not_a_string">听到 %1$s，与此定弦的每根弦都相差较远。请点按你正在调的弦。</string>
     <string name="hint_other_string">听起来像第 %1$d 弦（%2$s）</string>
     <string name="strobe_left">条纹左移 · 调高</string>

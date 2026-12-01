@@ -25,4 +25,6 @@ These need the maintainer's Play Console and are not automated.
 5. Upload a signed AAB to the internal track and install it from Play on a physical phone. Tune a real guitar and a bass: all strings lock, Drop D shows the "loosen" warning, reference tones play, and permission refusal and recovery work.
 6. Promote to production when the internal build checks out.
 
+Deferred after the first release: capo support (shift all targets by the capo fret), a memory of the last steady reading for intonation, and the recorded-noise benchmark run on a larger set of real rooms.
+
 To automate internal and production publishing, copy `publish-ar-ruler-internal.yml` and `publish-ar-ruler-production.yml` with a dedicated service account scoped to this app only.

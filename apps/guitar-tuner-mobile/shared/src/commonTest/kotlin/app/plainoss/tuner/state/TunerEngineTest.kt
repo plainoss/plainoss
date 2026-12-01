@@ -178,6 +178,13 @@ class TunerEngineTest {
     }
 
     @Test
+    fun aNoisyRoomIsPassedToTheDisplay() {
+        val e = TunerEngine()
+        assertTrue(e.onReading(PitchReading(null, 0.1f, -25f, noisy = true), 0).reading.noisy)
+        assertFalse(e.onReading(PitchReading(null, 0.1f, -70f), 25).reading.noisy)
+    }
+
+    @Test
     fun historyKeepsGapsAsNaN() {
         val e = TunerEngine(historySize = 4)
         listOf(hz(40), null, hz(40, 5.0), hz(40, -5.0), hz(40)).forEachIndexed { i, f -> e.onReading(reading(f), i * 25L) }

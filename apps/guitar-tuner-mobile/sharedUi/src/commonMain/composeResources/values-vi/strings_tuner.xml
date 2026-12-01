@@ -18,6 +18,7 @@
     </plurals>
     <string name="hint_hearing">Đang nghe %1$s</string>
     <string name="hint_all_done">Tất cả dây đã chuẩn</string>
+    <string name="hint_too_noisy">Quá ồn để nghe rõ nốt. Hãy đưa điện thoại lại gần đàn hơn.</string>
     <string name="hint_not_a_string">Đang nghe %1$s, không gần dây nào của cách lên dây này. Chạm vào dây bạn đang chỉnh.</string>
     <string name="hint_other_string">Nghe như dây %1$d (%2$s)</string>
     <string name="strobe_left">Sọc trôi sang trái · vặn căng</string>

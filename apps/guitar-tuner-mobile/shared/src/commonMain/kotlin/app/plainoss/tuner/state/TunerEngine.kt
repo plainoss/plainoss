@@ -31,6 +31,8 @@ data class TunerReading(
     val unmatched: Boolean = false,
     /** Pick mode: the heard note is another string's target, so the wrong string was played. */
     val otherString: Int? = null,
+    /** Loud sound without a clear pitch for a while: the room drowns the string. */
+    val noisy: Boolean = false,
 ) {
     /** More than a quarter tone away: show "n semitones" guidance instead of a needle position. */
     val farOff: Boolean get() = hasSignal && abs(cents) > 50
@@ -130,7 +132,7 @@ class TunerEngine(
         val hz = r.hz
         if (hz == null) {
             val idle = idleTarget()
-            reading = TunerReading(levelDb = r.levelDb, targetIndex = idle, noteMidi = idle?.let { tuning.notes[it] } ?: lastNoteMidi)
+            reading = TunerReading(levelDb = r.levelDb, targetIndex = idle, noteMidi = idle?.let { tuning.notes[it] } ?: lastNoteMidi, noisy = r.noisy)
             inTuneSinceMs = null
             driftSinceMs = null
             pushHistory(Float.NaN)

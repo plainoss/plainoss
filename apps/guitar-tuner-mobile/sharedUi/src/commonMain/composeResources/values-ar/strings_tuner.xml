@@ -28,6 +28,7 @@
     </plurals>
     <string name="hint_hearing">يُسمَع %1$s</string>
     <string name="hint_all_done">كل الأوتار مضبوطة</string>
+    <string name="hint_too_noisy">الضجيج عالٍ جدًا لسماع نغمة واضحة. قرّب الهاتف من الغيتار.</string>
     <string name="hint_not_a_string">يُسمَع %1$s، بعيدًا عن كل أوتار هذا الدوزان. اضغط على الوتر الذي تضبطه.</string>
     <string name="hint_other_string">يبدو أنه الوتر %1$d (%2$s)</string>
     <string name="strobe_left">الخطوط تنساب يسارًا · شُدّ الوتر</string>

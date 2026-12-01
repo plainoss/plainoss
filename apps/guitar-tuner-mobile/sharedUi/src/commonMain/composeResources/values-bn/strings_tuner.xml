@@ -20,6 +20,7 @@
     </plurals>
     <string name="hint_hearing">%1$s শোনা যাচ্ছে</string>
     <string name="hint_all_done">সব তার টিউন হয়েছে</string>
+    <string name="hint_too_noisy">আওয়াজ বেশি, স্পষ্ট সুর শোনা যাচ্ছে না। ফোনটি গিটারের আরও কাছে ধরুন।</string>
     <string name="hint_not_a_string">%1$s শোনা যাচ্ছে, এই টিউনিংয়ের কোনো তারের কাছাকাছি নয়। যে তার টিউন করছেন সেটিতে ট্যাপ করুন।</string>
     <string name="hint_other_string">মনে হচ্ছে তার %1$d (%2$s)</string>
     <string name="strobe_left">ডোরা বাঁয়ে সরছে · টাইট করুন</string>

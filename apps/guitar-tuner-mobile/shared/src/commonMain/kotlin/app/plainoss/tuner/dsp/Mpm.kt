@@ -41,24 +41,50 @@ class Mpm(
     private val acf = DoubleArray(windowSize)
     private val nsdf = DoubleArray(max(maxLag, refineLag) + 2)
     private val peaks = IntArray(maxLag / 2 + 1)
+    private val noisePower = DoubleArray(autocorrelation.bins)
+    private var noiseLearned = false
 
-    /** Estimates the pitch of the first [windowSize] samples of [frame], or null if none is found. */
-    fun detect(frame: FloatArray): PitchEstimate? {
+    /**
+     * Learns [frame] as background (hum, rumble, room noise). Later [detect] calls subtract the
+     * learned spectrum. The caller decides which frames are background, never a played note.
+     */
+    fun learnNoise(frame: FloatArray, alpha: Double = NOISE_ALPHA) {
+        removeMean(frame)
+        autocorrelation.learn(signal, noisePower, if (noiseLearned) alpha else 1.0)
+        noiseLearned = true
+    }
+
+    fun resetNoise() {
+        noisePower.fill(0.0)
+        noiseLearned = false
+    }
+
+    private fun removeMean(frame: FloatArray) {
         var mean = 0.0
         for (i in 0 until windowSize) mean += frame[i]
         mean /= windowSize
         for (i in 0 until windowSize) signal[i] = frame[i] - mean
+    }
 
-        autocorrelation.compute(signal, acf)
-        if (acf[0] <= 0.0) return null
-        var m = 2.0 * acf[0]
+    /** Estimates the pitch of the first [windowSize] samples of [frame], or null if none is found. */
+    fun detect(frame: FloatArray): PitchEstimate? {
+        removeMean(frame)
+        var energy = 0.0
+        for (i in 0 until windowSize) energy += signal[i] * signal[i]
+        if (energy <= 0.0) return null
+        autocorrelation.compute(signal, acf, if (noiseLearned) noisePower else null)
+        // m(τ) is a sum of squares of the raw frame; after noise subtraction it is scaled by the
+        // share of energy that is left, which assumes the noise is spread evenly over the frame.
+        val energyLeft = (acf[0] / energy).coerceIn(0.0, 1.0)
+        if (acf[0] <= 0.0 || energyLeft < MIN_ENERGY_LEFT) return null
+        var m = 2.0 * energy
         for (tau in 0 until nsdf.size) {
             if (tau > 0) {
                 val a = signal[tau - 1]
                 val b = signal[windowSize - tau]
                 m -= a * a + b * b
             }
-            nsdf[tau] = if (m > 0.0) 2.0 * acf[tau] / m else 0.0
+            nsdf[tau] = if (m > 0.0) 2.0 * acf[tau] / (m * energyLeft) else 0.0
         }
 
         val count = findKeyMaxima()
@@ -149,5 +175,11 @@ class Mpm(
         const val OCTAVE_TOLERANCE = 0.03
         const val OCTAVE_MIN_GAIN = 0.02
         const val REFINE_TOLERANCE = 0.01
+
+        /** Weight of each new background frame: about a quarter second of memory at 45 hops/s. */
+        const val NOISE_ALPHA = 0.08
+
+        /** A frame that is almost all learned background has no pitch of its own. */
+        const val MIN_ENERGY_LEFT = 0.05
     }
 }

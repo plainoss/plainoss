@@ -22,6 +22,7 @@
     </plurals>
     <string name="hint_hearing">J’entends %1$s</string>
     <string name="hint_all_done">Toutes les cordes sont justes</string>
+    <string name="hint_too_noisy">Trop de bruit pour entendre une note nette. Approchez le téléphone de la guitare.</string>
     <string name="hint_not_a_string">J’entends %1$s, loin de toutes les cordes de cet accordage. Touchez la corde que vous accordez.</string>
     <string name="hint_other_string">On dirait la corde %1$d (%2$s)</string>
     <string name="strobe_left">Les bandes filent à gauche · montez</string>

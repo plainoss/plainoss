@@ -24,6 +24,7 @@
     </plurals>
     <string name="hint_hearing">Слышу %1$s</string>
     <string name="hint_all_done">Все струны настроены</string>
+    <string name="hint_too_noisy">Слишком шумно, чистую ноту не слышно. Поднесите телефон ближе к гитаре.</string>
     <string name="hint_not_a_string">Слышу %1$s, далеко от всех струн этого строя. Коснитесь струны, которую настраиваете.</string>
     <string name="hint_other_string">Похоже на струну %1$d (%2$s)</string>
     <string name="strobe_left">Полосы идут влево · подтяните</string>

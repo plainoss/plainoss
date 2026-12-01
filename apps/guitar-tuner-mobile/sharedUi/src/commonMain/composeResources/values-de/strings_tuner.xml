@@ -20,6 +20,7 @@
     </plurals>
     <string name="hint_hearing">Höre %1$s</string>
     <string name="hint_all_done">Alle Saiten gestimmt</string>
+    <string name="hint_too_noisy">Zu laut für einen klaren Ton. Halte das Handy näher an die Gitarre.</string>
     <string name="hint_not_a_string">Höre %1$s, keine Saite dieser Stimmung liegt nah. Tippe auf die Saite, die du stimmst.</string>
     <string name="hint_other_string">Das klingt nach Saite %1$d (%2$s)</string>
     <string name="strobe_left">Streifen wandern nach links · höher stimmen</string>

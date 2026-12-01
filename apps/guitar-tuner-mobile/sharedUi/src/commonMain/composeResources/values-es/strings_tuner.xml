@@ -22,6 +22,7 @@
     </plurals>
     <string name="hint_hearing">Se oye %1$s</string>
     <string name="hint_all_done">Todas las cuerdas afinadas</string>
+    <string name="hint_too_noisy">Hay demasiado ruido para oír una nota clara. Acerca el teléfono a la guitarra.</string>
     <string name="hint_not_a_string">Se oye %1$s, lejos de todas las cuerdas de esta afinación. Pulsa la cuerda que estás afinando.</string>
     <string name="hint_other_string">Parece la cuerda %1$d (%2$s)</string>
     <string name="strobe_left">Las franjas van a la izquierda · sube</string>

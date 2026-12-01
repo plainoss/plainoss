@@ -1,5 +1,7 @@
 package app.plainoss.tuner.dsp
 
+import kotlin.math.max
+
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -77,8 +79,32 @@ class Autocorrelation(val length: Int) {
     private val re = DoubleArray(fft.size)
     private val im = DoubleArray(fft.size)
 
-    /** Writes r(τ) = Σ x[j]·x[j+τ] for τ in 0 until [length] into [out]. */
-    fun compute(x: DoubleArray, out: DoubleArray) {
+    /** Number of power-spectrum bins (the zero-padded FFT size). */
+    val bins: Int get() = fft.size
+
+    /**
+     * Writes r(τ) = Σ x[j]·x[j+τ] for τ in 0 until [length] into [out]. With [noisePower], that
+     * learned background power spectrum is subtracted first (floored at [NOISE_FLOOR] of each
+     * bin's power), so steady hum or rumble no longer shapes the autocorrelation.
+     */
+    fun compute(x: DoubleArray, out: DoubleArray, noisePower: DoubleArray? = null) {
+        spectrum(x)
+        if (noisePower != null) {
+            for (i in 0 until fft.size) re[i] = max(re[i] - noisePower[i], NOISE_FLOOR * re[i])
+        }
+        fft.transform(re, im, inverse = true)
+        val scale = 1.0 / fft.size
+        for (tau in 0 until length) out[tau] = re[tau] * scale
+    }
+
+    /** Blends the power spectrum of [x] into [noisePower] with weight [alpha] (exponential average). */
+    fun learn(x: DoubleArray, noisePower: DoubleArray, alpha: Double) {
+        spectrum(x)
+        for (i in 0 until fft.size) noisePower[i] += alpha * (re[i] - noisePower[i])
+    }
+
+    /** Leaves the power spectrum of zero-padded [x] in [re] and zeros in [im]. */
+    private fun spectrum(x: DoubleArray) {
         x.copyInto(re, endIndex = length)
         re.fill(0.0, length)
         im.fill(0.0)
@@ -87,12 +113,12 @@ class Autocorrelation(val length: Int) {
             re[i] = re[i] * re[i] + im[i] * im[i]
             im[i] = 0.0
         }
-        fft.transform(re, im, inverse = true)
-        val scale = 1.0 / fft.size
-        for (tau in 0 until length) out[tau] = re[tau] * scale
     }
 
     private companion object {
+        /** Spectral floor after subtraction: keeps a trace of every bin to avoid artefacts. */
+        const val NOISE_FLOOR = 0.02
+
         fun nextPowerOfTwo(n: Int): Int {
             var p = 1
             while (p < n) p = p shl 1

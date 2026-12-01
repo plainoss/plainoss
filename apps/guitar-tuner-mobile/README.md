@@ -18,6 +18,9 @@ Unlike AR Ruler and Sun Tracker, the UI lives in a Compose Multiplatform module 
 - MPM via FFT autocorrelation, key-maximum peak picking (k = 0.9), parabolic interpolation, an octave guard, and a period refinement over several cycles for noisy input.
 - Gate at −55 dBFS and clarity 0.85; a pluck's attack (energy × 2.5) skips two hops.
 - Accuracy in tests: below 0.001 cent on clean sines from B0 to E6, under 0.1 cent on synthetic plucks, under 3 cents at 15 dB SNR.
+- Noise: steady mains hum (50/60 Hz and harmonics, pitched, never preceded by a pluck) is learned and subtracted from the spectrum before pitch detection; a string fading into background cannot slip to an integer subharmonic without a new pluck; loud sound without a clear pitch for a second sets `PitchReading.noisy`, shown as "Too noisy".
+- `NoiseBenchTest` plucks every guitar string in six synthetic rooms (pink noise, rumble, hum 50/60 Hz, speech bursts, a band) at 20/10/5/0 dB SNR and asserts no wrong notes from steady noise or hum at 5 dB and above. Run with `--info` to print the table.
+- `RecordedBenchTest` does the same with real recordings (NSynth guitar and bass notes in DEMAND cafeteria, traffic and kitchen noise). It is opt-in: `tools/tuner-bench/fetch.sh` downloads about 400 MB to `~/.cache/plain-tuner-bench`, then run `TUNER_BENCH_DIR=~/.cache/plain-tuner-bench ./gradlew :shared:jvmTest --tests '*RecordedBench*' --info`.
 
 ## Commands
 

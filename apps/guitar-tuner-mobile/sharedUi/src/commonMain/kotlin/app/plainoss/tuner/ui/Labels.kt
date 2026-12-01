@@ -91,6 +91,7 @@ internal fun hintText(
     naming: NoteNaming,
 ): String = when {
     !r.hasSignal -> when {
+        r.noisy -> stringResource(Res.string.hint_too_noisy)
         mode == DetectMode.Chromatic -> stringResource(Res.string.hint_chromatic)
         allDone -> stringResource(Res.string.hint_all_done)
         mode == DetectMode.Pick -> stringResource(

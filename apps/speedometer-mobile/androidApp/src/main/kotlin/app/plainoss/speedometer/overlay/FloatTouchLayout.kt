@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Rect
-import android.os.Build
 import android.view.MotionEvent
 import android.view.VelocityTracker
 import android.view.ViewConfiguration
@@ -129,9 +128,7 @@ internal class FloatTouchLayout(context: Context) : FrameLayout(context) {
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
         // Keep the system back gesture from stealing drags that start near the screen edge.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            systemGestureExclusionRects = listOf(Rect(0, 0, w, h))
-        }
+        systemGestureExclusionRects = listOf(Rect(0, 0, w, h))
     }
 
     override fun onConfigurationChanged(newConfig: Configuration?) {

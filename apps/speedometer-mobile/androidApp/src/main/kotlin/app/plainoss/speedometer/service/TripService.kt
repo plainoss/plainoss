@@ -5,7 +5,6 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
-import android.os.Build
 import android.os.SystemClock
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
@@ -126,7 +125,7 @@ class TripService : LifecycleService(), SavedStateRegistryOwner {
     }
 
     private fun enterForeground(): Boolean {
-        val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else 0
+        val type = ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
         return try {
             ServiceCompat.startForeground(
                 this,
@@ -140,7 +139,7 @@ class TripService : LifecycleService(), SavedStateRegistryOwner {
             false
         } catch (e: IllegalStateException) {
             // Started from the background (ForegroundServiceStartNotAllowedException on 12+).
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && e !is ForegroundServiceStartNotAllowedException) throw e
+            if (e !is ForegroundServiceStartNotAllowedException) throw e
             false
         }
     }

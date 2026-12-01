@@ -67,13 +67,7 @@ class AlertPlayer(context: Context) : AlertSink {
         }, CHIME_MS + RELEASE_SLACK_MS)
     }
 
-    private fun vibrator(): Vibrator? =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            app.getSystemService(VibratorManager::class.java)?.defaultVibrator
-        } else {
-            @Suppress("DEPRECATION")
-            app.getSystemService(Vibrator::class.java)
-        }
+    private fun vibrator(): Vibrator? = app.getSystemService(VibratorManager::class.java)?.defaultVibrator
 
     private companion object {
         val PATTERN = longArrayOf(0, 140, 110, 140)

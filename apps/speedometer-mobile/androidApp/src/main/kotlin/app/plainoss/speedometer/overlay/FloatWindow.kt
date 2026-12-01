@@ -5,9 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.graphics.PixelFormat
-import android.graphics.Point
 import android.hardware.display.DisplayManager
-import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -25,8 +23,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.AndroidUiDispatcher
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.setViewTreeLifecycleOwner
@@ -260,29 +256,13 @@ internal class FloatWindow(
     private class Metrics(val display: Area, val usable: Area)
 
     private fun metrics(): Metrics {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            val m = wm.currentWindowMetrics
-            val b = m.bounds
-            val i = m.windowInsets.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
-            return Metrics(
-                Area(b.left, b.top, b.right, b.bottom),
-                Area(b.left + i.left, b.top + i.top, b.right - i.right, b.bottom - i.bottom),
-            )
-        }
-        val size = Point()
-        @Suppress("DEPRECATION")
-        wm.defaultDisplay.getRealSize(size)
-        val display = Area(0, 0, size.x, size.y)
-        val insets = ViewCompat.getRootWindowInsets(root)
-            ?.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-        val (l, t, r, b) = if (insets != null && (insets.top > 0 || insets.bottom > 0 || insets.left > 0 || insets.right > 0)) {
-            listOf(insets.left, insets.top, insets.right, insets.bottom)
-        } else {
-            // Typical bars when the overlay gets no insets (older Android).
-            val landscape = size.x > size.y
-            listOf(0, px(24f), if (landscape) px(48f) else 0, if (landscape) 0 else px(48f))
-        }
-        return Metrics(display, Area(l, t, size.x - r, size.y - b))
+        val m = wm.currentWindowMetrics
+        val b = m.bounds
+        val i = m.windowInsets.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+        return Metrics(
+            Area(b.left, b.top, b.right, b.bottom),
+            Area(b.left + i.left, b.top + i.top, b.right - i.right, b.bottom - i.bottom),
+        )
     }
 
     private val margin get() = px(EDGE_MARGIN_DP)
@@ -376,7 +356,7 @@ internal class FloatWindow(
             ui.hot = false
             ui.closing = true
             root.performHapticFeedback(
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.LONG_PRESS,
+                HapticFeedbackConstants.CONFIRM,
             )
             scope.launch {
                 delay(CLOSE_ANIMATION_MS)
@@ -561,14 +541,9 @@ internal class FloatWindow(
     ).apply {
         gravity = Gravity.TOP or Gravity.LEFT
         windowAnimations = 0
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
-            fitInsetsTypes = 0
-            fitInsetsSides = 0
-        }
+        layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+        fitInsetsTypes = 0
+        fitInsetsSides = 0
     }
 
     companion object {
@@ -588,16 +563,12 @@ internal class FloatWindow(
         private const val RELAYOUT_SETTLE_MS = 300L
 
         /**
-         * A context for overlay windows on the default display: a window context on Android 11+
-         * (correct metrics and configuration after rotation), themed like the app.
+         * A context for overlay windows on the default display: a window context (correct metrics
+         * and configuration after rotation), themed like the app.
          */
         private fun overlayContext(service: TripService): Context {
-            val display = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                service.getSystemService(DisplayManager::class.java)?.getDisplay(Display.DEFAULT_DISPLAY)
-            } else {
-                null
-            }
-            val base = if (display != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val display = service.getSystemService(DisplayManager::class.java)?.getDisplay(Display.DEFAULT_DISPLAY)
+            val base = if (display != null) {
                 service.createDisplayContext(display).createWindowContext(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, null)
             } else {
                 service

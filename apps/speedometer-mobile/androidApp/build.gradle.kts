@@ -28,7 +28,7 @@ android {
 
     defaultConfig {
         applicationId = "app.plainoss.speedometer"
-        minSdk = 26
+        minSdk = 31
         targetSdk = 36
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         versionCode = releaseCode

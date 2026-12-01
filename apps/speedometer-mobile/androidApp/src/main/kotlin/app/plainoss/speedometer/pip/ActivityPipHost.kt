@@ -10,7 +10,6 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.graphics.Rect
 import android.graphics.drawable.Icon
-import android.os.Build
 import android.util.Rational
 import androidx.activity.ComponentActivity
 import androidx.core.app.PictureInPictureModeChangedInfo
@@ -61,22 +60,15 @@ class ActivityPipHost(private val app: SpeedometerApp) : PipHost {
         }
     }
 
-    override fun onUserLeaveHint(activity: ComponentActivity) {
-        // Android 12+ enters by itself (setAutoEnterEnabled); older versions need the hint.
-        if (chosen && Build.VERSION.SDK_INT < Build.VERSION_CODES.S && !activity.isInPictureInPictureMode) enter(activity)
-    }
-
     private fun params(activity: ComponentActivity): PictureInPictureParams {
         val builder = PictureInPictureParams.Builder()
             .setAspectRatio(ASPECT)
             .setActions(actions(activity))
         sourceRect(activity)?.let { builder.setSourceRectHint(it) }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            // Only after the user picked picture-in-picture; never as a surprise on Home.
-            if (chosen) builder.setAutoEnterEnabled(true) else builder.setAutoEnterEnabled(false)
-            // Text, not video: a crisp re-layout beats a stretched snapshot while resizing.
-            builder.setSeamlessResizeEnabled(false)
-        }
+        // Only after the user picked picture-in-picture; never as a surprise on Home.
+        builder.setAutoEnterEnabled(chosen)
+        // Text, not video: a crisp re-layout beats a stretched snapshot while resizing.
+        builder.setSeamlessResizeEnabled(false)
         return builder.build()
     }
 

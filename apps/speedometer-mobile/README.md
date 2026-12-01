@@ -1,6 +1,6 @@
 # Speedometer Mobile
 
-GPS speed in large digits, floating over other apps, mirrored for the windshield, with a speed alert and trips. Android-first Kotlin Multiplatform app with a native Compose interface. Release application ID: `app.plainoss.speedometer` (debug: `app.plainoss.speedometer.debug`). Minimum Android version: 8.0 (API 26).
+GPS speed in large digits, floating over other apps, mirrored for the windshield, with a speed alert and trips. Android-first Kotlin Multiplatform app with a native Compose interface. Release application ID: `app.plainoss.speedometer` (debug: `app.plainoss.speedometer.debug`). Minimum Android version: 12 (API 31).
 
 ## Features
 
@@ -86,7 +86,7 @@ The debug APK is written to `androidApp/build/outputs/apk/debug/androidApp-debug
 5. Drive through a tunnel or under a long bridge: the speed dims and shows Searching, then recovers without a spike; the trip distance bridges the gap.
 6. Set a speed alert slightly below cruising speed: red digits, edge pulse, one vibration per crossing, chime no more than every 30 s, no flapping at the limit.
 7. HUD at night under the windshield: digits read correctly in the glass, brightness is full, Exit is easy to find.
-8. Repeat Float, trip and notification checks on Android 8, 12, 14 and 15 or later (overlay permission screen, notification permission, foreground-service type, PiP auto-enter on 12+).
+8. Repeat Float, trip and notification checks on Android 12, 14 and 15 or later (overlay permission screen, notification permission, foreground-service type, PiP auto-enter).
 9. Check landscape, 200 % font size, Arabic (right-to-left) and TalkBack.
 
 ## Release

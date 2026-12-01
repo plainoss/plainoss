@@ -105,7 +105,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-        app.surfaces.pip.onUserLeaveHint(this)
     }
 
     override fun onDestroy() {

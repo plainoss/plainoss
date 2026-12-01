@@ -58,8 +58,6 @@ interface PipHost {
     /** Enters picture-in-picture now; false when the device or activity cannot. */
     fun enter(activity: ComponentActivity): Boolean
 
-    /** MainActivity.onUserLeaveHint, for entering on Home before Android 12. */
-    fun onUserLeaveHint(activity: ComponentActivity)
 }
 
 /** HUD: the mirrored windshield screen (its own activity). */

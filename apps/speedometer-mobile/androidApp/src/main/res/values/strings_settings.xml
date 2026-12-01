@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <!-- Section header. -->
+    <string name="settings_display">Display</string>
+    <string name="settings_units">Units</string>
+    <string name="settings_keep_screen_on">Keep screen on</string>
+    <string name="settings_keep_screen_on_summary">While Speedometer is open</string>
+    <string name="settings_true_black">True black</string>
+    <string name="settings_true_black_summary">Pure black background, easy on AMOLED at night</string>
+    <!-- Section header. -->
+    <string name="settings_driving">Driving</string>
+    <string name="settings_auto_trip">Record trips automatically</string>
+    <string name="settings_auto_trip_summary">Starts when you move, ends when you stop</string>
+    <string name="settings_auto_pause">Auto-pause</string>
+    <string name="settings_auto_pause_summary">Stop the clock at lights and in traffic</string>
+    <string name="settings_save_history">Save trip history</string>
+    <string name="settings_save_history_summary">Keep finished trips on this phone</string>
+    <!-- Section header. -->
+    <string name="settings_about">About</string>
+    <string name="settings_privacy">Location is read from GPS and processed on this phone. Nothing is uploaded, ever. No ads, no tracking, no account. Trips stay in on-device storage until you delete them.</string>
+    <!-- %1$s: version number such as 1.0.0. -->
+    <string name="settings_version">Version %1$s</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Trip summary (after stopping a trip) -->
+
+    <!-- Title of the summary shown after a trip ends. -->
+    <string name="summary_title">Trip</string>
+    <string name="summary_distance">Distance</string>
+    <!-- Time from start to end, without manual pauses. -->
+    <string name="summary_duration">Duration</string>
+    <string name="summary_average">Average</string>
+    <string name="summary_max">Max</string>
+    <!-- Keeps the trip in the on-device history. -->
+    <string name="summary_save">Save</string>
+    <!-- Throws the trip away. -->
+    <string name="summary_discard">Discard</string>
+    <!-- In-screen confirmation before discarding a trip. -->
+    <string name="summary_discard_confirm">Discard this trip? It can\'t be restored.</string>
+    <!-- Shown under a trip that was already saved automatically. -->
+    <string name="summary_saved">Saved on this phone</string>
+
+    <!-- Trip history -->
+
+    <string name="history_title">History</string>
+    <!-- Under the History title. -->
+    <string name="history_subtitle">On this phone only · no account, no cloud</string>
+    <string name="history_empty">No saved trips yet. Finished trips appear here.</string>
+    <!-- Screen reader label of the delete button of a trip. %1$s: the trip's date and time. -->
+    <string name="history_delete">Delete trip from %1$s</string>
+    <!-- One history row. %1$s: distance, %2$s: duration, %3$s: max speed. -->
+    <string name="history_row">%1$s · %2$s · max %3$s</string>
+</resources>

@@ -1,85 +1,143 @@
 package app.plainoss.speedometer
 
+import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
-import app.plainoss.speedometer.core.computeSpeedometer
+import androidx.core.app.PictureInPictureModeChangedInfo
+import androidx.core.util.Consumer
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import app.plainoss.speedometer.location.LocationAccess
+import app.plainoss.speedometer.location.LocationPermissions
+import app.plainoss.speedometer.service.TripService
+import app.plainoss.speedometer.session.holdWhileStarted
+import app.plainoss.speedometer.state.TripStatus
+import app.plainoss.speedometer.ui.AppCallbacks
+import app.plainoss.speedometer.ui.SpeedApp
+import app.plainoss.speedometer.ui.theme.SpeedTheme
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
+/**
+ * The live screen. Shows speed at once (no splash), asks for location in place, keeps GPS
+ * on while started (also in picture-in-picture), and starts [TripService] when a trip runs
+ * so it keeps recording after the user leaves. Rotation follows the system setting.
+ */
 class MainActivity : ComponentActivity() {
+    private val viewModel: SpeedViewModel by viewModels()
+    private val app get() = speedometerApp
+    private var inPip by mutableStateOf(false)
+
+    private val locationRequest = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        viewModel.onLocationPermissionResult()
+    }
+
+    /** Asked once, just before the first background service starts; the service starts either way. */
+    private val notificationRequest = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+        startTripServiceIfNeeded()
+    }
+
+    private val pipListener = Consumer<PictureInPictureModeChangedInfo> { inPip = it.isInPictureInPictureMode }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+        )
+        holdWhileStarted(app.session)
+        inPip = isInPictureInPictureMode
+        addOnPictureInPictureModeChangedListener(pipListener)
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                app.session.state
+                    .map { it.trip.status != TripStatus.Idle }
+                    .distinctUntilChanged()
+                    .filter { it }
+                    .collect { onTripRunning() }
+            }
+        }
+
+        val callbacks = AppCallbacks(
+            onFloat = { app.surfaces.float.launch(this) },
+            onHud = { app.surfaces.hud.launch(this) },
+            onRequestLocation = { locationRequest.launch(LocationPermissions.REQUEST) },
+            onOpenAppSettings = { open(LocationPermissions.appSettingsIntent(this)) },
+            onOpenLocationSettings = { open(LocationPermissions.locationSettingsIntent()) },
+        )
         setContent {
-            val dark = isSystemInDarkTheme()
-            val context = LocalContext.current
-            val colors = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-            } else {
-                if (dark) darkColorScheme() else lightColorScheme()
+            val ui by viewModel.ui.collectAsStateWithLifecycle()
+            SpeedTheme(trueBlack = ui.app.trueBlack) {
+                SpeedApp(
+                    ui = ui,
+                    actions = viewModel,
+                    callbacks = callbacks,
+                    inPip = inPip,
+                    hudAvailable = app.surfaces.hud.available,
+                    overlay = { app.surfaces.float.Prompt() },
+                )
             }
-            MaterialTheme(colorScheme = colors) {
-                var input by rememberSaveable { mutableStateOf("10") }
-                val number = input.toDoubleOrNull()?.takeIf { it.isFinite() }
-                Scaffold { insets ->
-                    Column(
-                        modifier = Modifier.fillMaxSize().padding(insets)
-                            .verticalScroll(rememberScrollState()).padding(24.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(16.dp),
-                    ) {
-                        Column(
-                            modifier = Modifier.widthIn(max = 640.dp).fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(16.dp),
-                        ) {
-                            Text("Speedometer", style = MaterialTheme.typography.headlineLarge)
-                            Text("Free, ad-free utility by PlainOSS", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            OutlinedTextField(
-                                value = input,
-                                onValueChange = { input = it },
-                                label = { Text("Input value") },
-                                supportingText = { Text(if (number == null) "Enter a valid number" else "Calculated on your device") },
-                                isError = number == null,
-                                singleLine = true,
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                            Text(
-                                text = number?.let { "Result: ${computeSpeedometer(it)}" } ?: "Result: —",
-                                style = MaterialTheme.typography.titleLarge,
-                            )
-                        }
-                    }
-                }
-            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Permission or the location switch may have changed in system settings.
+        app.session.refreshLocation()
+    }
+
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        app.surfaces.pip.onUserLeaveHint(this)
+    }
+
+    override fun onDestroy() {
+        removeOnPictureInPictureModeChangedListener(pipListener)
+        super.onDestroy()
+    }
+
+    /** A trip started while visible: keep recording in the background via the service. */
+    private fun onTripRunning() {
+        val needsAsk = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            !LocationPermissions.canPostNotifications(this) &&
+            !app.session.app.value.notificationsAsked
+        if (needsAsk) {
+            viewModel.onNotificationsAsked()
+            notificationRequest.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            startTripServiceIfNeeded()
+        }
+    }
+
+    private fun startTripServiceIfNeeded() {
+        val running = app.session.state.value.trip.status != TripStatus.Idle
+        if (!running || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return
+        if (LocationPermissions.access(this) != LocationAccess.Precise) return
+        TripService.start(this)
+    }
+
+    private fun open(intent: Intent) {
+        try {
+            startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+            // Some trimmed-down builds lack the settings screen; nothing else to offer.
         }
     }
 }

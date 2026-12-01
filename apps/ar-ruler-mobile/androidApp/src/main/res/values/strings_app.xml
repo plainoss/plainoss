@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app name on the launcher, in system settings and in the app's header. -->
+    <string name="app_name">AR Ruler</string>
+</resources>

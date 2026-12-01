@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">ऑटो</string>
+    <string name="mode_pick">तार निवडा</string>
+    <string name="mode_chromatic">क्रोमॅटिक</string>
+    <string name="hint_play_any">कोणतीही तार छेडा</string>
+    <string name="hint_play_string">तार %1$d छेडा · %2$s</string>
+    <string name="hint_chromatic">कोणताही स्वर वाजवा</string>
+    <string name="hint_hold">तसाच राहू द्या…</string>
+    <string name="hint_in_tune">ट्यूनमध्ये</string>
+    <string name="hint_tune_up">तार ताणा</string>
+    <string name="hint_tune_down">तार सैल करा</string>
+    <plurals name="hint_far_low">
+        <item quantity="one">तार ताणा · %1$d सेमीटोन खाली</item>
+        <item quantity="other">तार ताणा · %1$d सेमीटोन खाली</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="one">खूप उंच · %1$d सेमीटोन सैल करा</item>
+        <item quantity="other">खूप उंच · %1$d सेमीटोन सैल करा</item>
+    </plurals>
+    <string name="hint_hearing">ऐकू येत आहे: %1$s</string>
+    <string name="hint_all_done">सर्व तारा ट्यूनमध्ये</string>
+    <string name="hint_too_noisy">खूप आवाज आहे, स्पष्ट स्वर ऐकू येत नाही. फोन गिटारच्या आणखी जवळ धरा.</string>
+    <string name="hint_not_a_string">ऐकू येत आहे: %1$s, या ट्यूनिंगच्या कोणत्याही तारेजवळ नाही. तुम्ही ट्यून करत असलेल्या तारेवर टॅप करा.</string>
+    <string name="hint_other_string">ही तार %1$d (%2$s) वाटते</string>
+    <string name="strobe_left">पट्टे डावीकडे सरकतात · तार ताणा</string>
+    <string name="strobe_right">पट्टे उजवीकडे सरकतात · सैल करा</string>
+    <string name="strobe_still">पट्टे थांबले · ट्यूनमध्ये</string>
+    <string name="listening">ऐकत आहे</string>
+    <string name="hearing_sound">आवाज ऐकू येत आहे</string>
+    <string name="a11y_flat">%1$s, %2$d सेंट्स खाली</string>
+    <string name="a11y_sharp">%1$s, %2$d सेंट्स वर</string>
+    <string name="a11y_in_tune">%1$s, ट्यूनमध्ये</string>
+    <string name="a11y_no_signal">आवाज आढळला नाही</string>
+    <string name="a11y_string">तार %1$d, %2$s</string>
+    <string name="a11y_string_done">तार %1$d, %2$s, ट्यूनमध्ये</string>
+    <plurals name="done_title">
+        <item quantity="one">%1$d तार ट्यूनमध्ये</item>
+        <item quantity="other">सर्व %1$d तारा ट्यूनमध्ये</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">पुन्हा ट्यून करा</string>
+</resources>

@@ -1,0 +1,251 @@
+package app.plainoss.tuner.dsp
+
+import kotlin.math.abs
+import kotlin.math.log10
+import kotlin.math.log2
+import kotlin.math.max
+import kotlin.math.pow
+import kotlin.math.roundToInt
+
+/**
+ * One analysis result. [hz] is null when there is no confident pitch (silence, noise, the
+ * attack of a pluck). [levelDb] is the input RMS level in dBFS, used for the "listening" dot.
+ */
+data class PitchReading(val hz: Double?, val clarity: Float, val levelDb: Float, val noisy: Boolean = false)
+
+/**
+ * Streams microphone samples into pitch readings: windowing with hop, McLeod pitch detection,
+ * noise gate, onset skip, outlier-rejecting smoothing, note hysteresis and a short hold.
+ *
+ * - [windowSize] 4096 for guitar/ukulele, 8192 for bass; [hopSize] is windowSize / 4.
+ * - [process] consumes any number of samples and returns the reading for the most recent
+ *   completed hop, or null if this chunk completed no hop.
+ * - [reset] clears all history (call when the tuning or instrument changes).
+ *
+ * Per hop: the hop's RMS gives [PitchReading.levelDb]; below [GATE_DB] or under [MIN_CLARITY]
+ * there is no new pitch. An energy jump of [ONSET_RATIO] marks a pluck, whose attack is skipped
+ * for [ONSET_SKIP_HOPS] hops. Raw pitches are smoothed in cents (median of the last
+ * [MEDIAN_SIZE], then an EMA). A pitch more than [JUMP_CENTS] away from the current note is
+ * ignored unless [JUMP_CONFIRM_HOPS] consecutive hops agree, which starts a new note. Without a
+ * new pitch the last one is held for [HOLD_SECONDS].
+ */
+class PitchTracker(
+    val sampleRate: Int,
+    val windowSize: Int = 4096,
+    val minHz: Double = 27.0,
+    val maxHz: Double = 1600.0,
+) {
+    val hopSize: Int = windowSize / 4
+
+    private val mpm = Mpm(sampleRate, windowSize, minHz, maxHz)
+    private val ring = FloatArray(windowSize)
+    private val frame = FloatArray(windowSize)
+    private var writePos = 0
+    private var hopFill = 0
+    private var hopEnergy = 0.0
+    private var previousMeanSquare = 0.0
+    private var skipHops = 0
+    /** Hops since the last pluck; steady background (hum) has none. Starts "long ago". */
+    private var hopsSinceOnset = Int.MAX_VALUE / 2
+    /** A pluck happened after the current note began, so a jump to a new note is plausible. */
+    private var pluckedSinceNote = false
+    /** Consecutive loud hops without a clear pitch: the room drowns the string. */
+    private var unclearHops = 0
+
+    private val holdHops = (HOLD_SECONDS * sampleRate / hopSize).roundToInt()
+    private var hopsWithoutPitch = 0
+
+    private val recent = DoubleArray(MEDIAN_SIZE)
+    private val sorted = DoubleArray(MEDIAN_SIZE)
+    private var recentCount = 0
+    private var recentPos = 0
+    private val pending = DoubleArray(JUMP_CONFIRM_HOPS)
+    private var pendingCount = 0
+    /** Smoothed pitch in cents relative to A4 = 440 Hz; NaN when no note is held. */
+    private var smoothedCents = Double.NaN
+
+    fun process(samples: FloatArray, count: Int = samples.size): PitchReading? {
+        var reading: PitchReading? = null
+        for (i in 0 until count) {
+            val s = samples[i]
+            ring[writePos] = s
+            writePos = if (writePos + 1 == windowSize) 0 else writePos + 1
+            hopEnergy += s * s
+            if (++hopFill == hopSize) {
+                reading = analyzeHop()
+                hopFill = 0
+                hopEnergy = 0.0
+            }
+        }
+        return reading
+    }
+
+    fun reset() {
+        ring.fill(0f)
+        writePos = 0
+        hopFill = 0
+        hopEnergy = 0.0
+        previousMeanSquare = 0.0
+        skipHops = 0
+        hopsSinceOnset = Int.MAX_VALUE / 2
+        unclearHops = 0
+        mpm.resetNoise()
+        hopsWithoutPitch = 0
+        clearNote()
+    }
+
+    private fun analyzeHop(): PitchReading {
+        val meanSquare = hopEnergy / hopSize
+        val levelDb = 10.0 * log10(max(meanSquare, MIN_MEAN_SQUARE))
+        val gated = levelDb < GATE_DB
+        // The first hop after silence-from-start is not a pluck; previous energy must exist.
+        if (!gated && previousMeanSquare > MIN_MEAN_SQUARE && meanSquare > ONSET_RATIO * previousMeanSquare) {
+            skipHops = ONSET_SKIP_HOPS
+            hopsSinceOnset = 0
+            pluckedSinceNote = true
+        } else {
+            hopsSinceOnset++
+        }
+        previousMeanSquare = meanSquare
+
+        var clarity = 0.0
+        var unclear = false
+        var skipped = false
+        when {
+            gated -> withoutPitch()
+            skipHops > 0 -> {
+                skipHops--
+                skipped = true
+            }
+            else -> {
+                ring.copyInto(frame, 0, writePos, windowSize)
+                ring.copyInto(frame, windowSize - writePos, 0, writePos)
+                val estimate = mpm.detect(frame)
+                clarity = estimate?.clarity ?: 0.0
+                val pitched = estimate != null && estimate.clarity >= MIN_CLARITY
+                // A steady pitch at a mains frequency with no pluck for a second is hum, not a string.
+                val hum = pitched && hopsSinceOnset > steadyHops && isMains(estimate!!.hz)
+                if (pitched && !hum) {
+                    hopsWithoutPitch = 0
+                    accept(1200.0 * log2(estimate!!.hz / A4_HZ))
+                } else if (hum) {
+                    // Steady hum is learned and subtracted from later frames. Only hum: noise
+                    // that comes and goes (voices, drums) would be subtracted where it is absent
+                    // and bend the string's spectrum.
+                    if (!smoothedCents.isNaN() && isMains(A4_HZ * 2.0.pow(smoothedCents / 1200.0))) clearNote()
+                    mpm.learnNoise(frame)
+                    withoutPitch()
+                } else {
+                    unclear = true
+                    withoutPitch()
+                }
+            }
+        }
+        // Bursts in the noise look like plucks and skip a hop; they do not make the room clear.
+        if (!skipped) unclearHops = if (unclear && levelDb > NOISY_DB && smoothedCents.isNaN()) unclearHops + 1 else 0
+        val hz = if (smoothedCents.isNaN()) null else A4_HZ * 2.0.pow(smoothedCents / 1200.0)
+        return PitchReading(hz, clarity.toFloat(), levelDb.toFloat(), noisy = unclearHops > steadyHops)
+    }
+
+    private val steadyHops = (STEADY_SECONDS * sampleRate / hopSize).roundToInt()
+
+    /** 50 or 60 Hz, a harmonic, or the half-frequency the detector can report for rich hum. */
+    private fun isMains(hz: Double): Boolean = MAINS.any { base ->
+        MAINS_MULTIPLES.any { k -> abs(hz / (base * k) - 1.0) < MAINS_TOLERANCE }
+    }
+
+    private fun isSubharmonicSlip(cents: Double, held: Double): Boolean {
+        val ratio = 2.0.pow(abs(held - cents) / 1200.0)
+        val k = kotlin.math.round(ratio)
+        return k in 2.0..6.0 && abs(1200.0 * log2(ratio / k)) < SLIP_CENTS
+    }
+
+    private fun withoutPitch() {
+        if (++hopsWithoutPitch > holdHops) clearNote()
+    }
+
+    private fun accept(cents: Double) {
+        if (smoothedCents.isNaN()) {
+            pending[0] = cents
+            pendingCount = 1
+            startNote()
+            return
+        }
+        if (abs(cents - smoothedCents) <= JUMP_CENTS) {
+            pendingCount = 0
+            push(cents)
+            smoothedCents += EMA_ALPHA * (median() - smoothedCents)
+            return
+        }
+        // As a string fades into background sound the detector can slip to an integer
+        // subharmonic (G3 → G3/3). A real new note at such a ratio needs a new pluck.
+        if (!pluckedSinceNote && isSubharmonicSlip(cents, smoothedCents)) {
+            withoutPitch()
+            return
+        }
+        if (pendingCount > 0 && abs(cents - pending[pendingCount - 1]) > JUMP_CENTS) pendingCount = 0
+        pending[pendingCount++] = cents
+        if (pendingCount == JUMP_CONFIRM_HOPS) startNote()
+    }
+
+    /** Replaces the current note with the pending candidate pitches. */
+    private fun startNote() {
+        pluckedSinceNote = false
+        recentCount = 0
+        recentPos = 0
+        for (i in 0 until pendingCount) push(pending[i])
+        pendingCount = 0
+        smoothedCents = median()
+    }
+
+    private fun clearNote() {
+        recentCount = 0
+        recentPos = 0
+        pendingCount = 0
+        smoothedCents = Double.NaN
+    }
+
+    private fun push(cents: Double) {
+        recent[recentPos] = cents
+        recentPos = (recentPos + 1) % MEDIAN_SIZE
+        if (recentCount < MEDIAN_SIZE) recentCount++
+    }
+
+    private fun median(): Double {
+        recent.copyInto(sorted, endIndex = recentCount)
+        sorted.sort(0, recentCount)
+        val mid = recentCount / 2
+        return if (recentCount % 2 == 1) sorted[mid] else 0.5 * (sorted[mid - 1] + sorted[mid])
+    }
+
+    companion object {
+        /** Hops quieter than this (dBFS RMS) carry no pitch. */
+        const val GATE_DB = -55.0
+        /** Minimum MPM clarity for a pitch to count. */
+        const val MIN_CLARITY = 0.85
+        /** Hop energy ratio over the previous hop that marks an onset. */
+        const val ONSET_RATIO = 2.5
+        /** Hops skipped after an onset (the attack is noisy and inharmonic). */
+        const val ONSET_SKIP_HOPS = 2
+        const val MEDIAN_SIZE = 5
+        const val EMA_ALPHA = 0.3
+        /** Distance from the current note beyond which a pitch is a candidate new note. */
+        const val JUMP_CENTS = 60.0
+        /** Consecutive agreeing hops needed to switch notes; fewer are rejected as outliers. */
+        const val JUMP_CONFIRM_HOPS = 2
+        /** How long the last pitch is held after the signal drops out. */
+        const val HOLD_SECONDS = 1.0
+        /** How long a pitch must sit unplucked to count as hum, and a room unclear to count as noisy. */
+        const val STEADY_SECONDS = 1.0
+        /** Mains hum is 50 or 60 Hz and harmonics; real notes sit 35–50 ¢ away from these. */
+        private val MAINS = listOf(50.0, 60.0)
+        private val MAINS_MULTIPLES = listOf(0.5, 1.0, 2.0, 3.0, 4.0)
+        private const val MAINS_TOLERANCE = 0.012
+        /** Unclear sound louder than this (dBFS) is reported as a noisy room. */
+        const val NOISY_DB = -40.0
+        private const val SLIP_CENTS = 25.0
+
+        private const val A4_HZ = 440.0
+        private const val MIN_MEAN_SQUARE = 1e-12
+    }
+}

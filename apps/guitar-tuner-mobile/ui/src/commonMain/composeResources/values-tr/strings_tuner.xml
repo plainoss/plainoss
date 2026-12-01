@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">Otomatik</string>
+    <string name="mode_pick">Tel seç</string>
+    <string name="mode_chromatic">Kromatik</string>
+    <string name="hint_play_any">Herhangi bir tel çalın</string>
+    <string name="hint_play_string">%1$d. teli çalın · %2$s</string>
+    <string name="hint_chromatic">Herhangi bir nota çalın</string>
+    <string name="hint_hold">Bekleyin…</string>
+    <string name="hint_in_tune">Akortlu</string>
+    <string name="hint_tune_up">Teli gerin</string>
+    <string name="hint_tune_down">Teli gevşetin</string>
+    <plurals name="hint_far_low">
+        <item quantity="one">Teli gerin · %1$d yarım ses pes</item>
+        <item quantity="other">Teli gerin · %1$d yarım ses pes</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="one">Çok tiz · %1$d yarım ses gevşetin</item>
+        <item quantity="other">Çok tiz · %1$d yarım ses gevşetin</item>
+    </plurals>
+    <string name="hint_hearing">Duyulan: %1$s</string>
+    <string name="hint_all_done">Tüm teller akortlu</string>
+    <string name="hint_too_noisy">Ortam çok gürültülü, net bir nota duyulmuyor. Telefonu gitara yaklaştırın.</string>
+    <string name="hint_not_a_string">Duyulan: %1$s, bu akordun hiçbir teline yakın değil. Akort ettiğiniz tele dokunun.</string>
+    <string name="hint_other_string">Bu %1$d. tel (%2$s) gibi duyuluyor</string>
+    <string name="strobe_left">Çizgiler sola kayıyor · gerin</string>
+    <string name="strobe_right">Çizgiler sağa kayıyor · gevşetin</string>
+    <string name="strobe_still">Çizgiler durdu · akortlu</string>
+    <string name="listening">Dinleniyor</string>
+    <string name="hearing_sound">Ses algılandı</string>
+    <string name="a11y_flat">%1$s, %2$d cent pes</string>
+    <string name="a11y_sharp">%1$s, %2$d cent tiz</string>
+    <string name="a11y_in_tune">%1$s, akortlu</string>
+    <string name="a11y_no_signal">Ses algılanmadı</string>
+    <string name="a11y_string">%1$d. tel, %2$s</string>
+    <string name="a11y_string_done">%1$d. tel, %2$s, akortlu</string>
+    <plurals name="done_title">
+        <item quantity="one">%1$d tel akortlu</item>
+        <item quantity="other">%1$d telin tümü akortlu</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">Yeniden akort et</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">Auto</string>
+    <string name="mode_pick">Par corde</string>
+    <string name="mode_chromatic">Chromatique</string>
+    <string name="hint_play_any">Jouez une corde</string>
+    <string name="hint_play_string">Jouez la corde %1$d · %2$s</string>
+    <string name="hint_chromatic">Jouez une note</string>
+    <string name="hint_hold">Tenez…</string>
+    <string name="hint_in_tune">Juste</string>
+    <string name="hint_tune_up">Montez</string>
+    <string name="hint_tune_down">Descendez</string>
+    <plurals name="hint_far_low">
+        <item quantity="one">Montez · %1$d demi-ton trop bas</item>
+        <item quantity="many">Montez · %1$d demi-tons trop bas</item>
+        <item quantity="other">Montez · %1$d demi-tons trop bas</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="one">Trop haut · détendez de %1$d demi-ton</item>
+        <item quantity="many">Trop haut · détendez de %1$d demi-tons</item>
+        <item quantity="other">Trop haut · détendez de %1$d demi-tons</item>
+    </plurals>
+    <string name="hint_hearing">J’entends %1$s</string>
+    <string name="hint_all_done">Toutes les cordes sont justes</string>
+    <string name="hint_too_noisy">Trop de bruit pour entendre une note nette. Approchez le téléphone de la guitare.</string>
+    <string name="hint_not_a_string">J’entends %1$s, loin de toutes les cordes de cet accordage. Touchez la corde que vous accordez.</string>
+    <string name="hint_other_string">On dirait la corde %1$d (%2$s)</string>
+    <string name="strobe_left">Les bandes filent à gauche · montez</string>
+    <string name="strobe_right">Les bandes filent à droite · descendez</string>
+    <string name="strobe_still">Bandes immobiles · juste</string>
+    <string name="listening">À l’écoute</string>
+    <string name="hearing_sound">Son détecté</string>
+    <string name="a11y_flat">%1$s, %2$d cents trop bas</string>
+    <string name="a11y_sharp">%1$s, %2$d cents trop haut</string>
+    <string name="a11y_in_tune">%1$s, juste</string>
+    <string name="a11y_no_signal">Aucun son détecté</string>
+    <string name="a11y_string">Corde %1$d, %2$s</string>
+    <string name="a11y_string_done">Corde %1$d, %2$s, juste</string>
+    <plurals name="done_title">
+        <item quantity="one">%1$d corde juste</item>
+        <item quantity="many">Les %1$d cordes sont justes</item>
+        <item quantity="other">Les %1$d cordes sont justes</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">Réaccorder</string>
+</resources>

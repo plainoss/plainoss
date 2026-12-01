@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">Настройки</string>
+    <string name="back">Назад</string>
+    <string name="save">Сохранить</string>
+    <string name="done">Готово</string>
+    <string name="ref_title">Эталонные ноты</string>
+    <string name="ref_body">Нажмите на струну, чтобы услышать её ноту, и подстройте на слух.</string>
+    <string name="ref_use_mic">Использовать микрофон</string>
+    <string name="ref_hint">Нажмите и удерживайте струну в тюнере, чтобы услышать её ноту.</string>
+    <string name="set_a4">Эталонная частота</string>
+    <string name="set_a4_desc">Подстройтесь под пианино или группу. Стандарт — 440 Hz; часто используют 432 и 442.</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">Понизить эталонную частоту</string>
+    <string name="set_a4_raise">Повысить эталонную частоту</string>
+    <string name="set_display">Отображение</string>
+    <string name="set_display_desc">Шкала для обычной настройки, Строб для точной регулировки, Поле для чтения издалека, График для высоты звука во времени.</string>
+    <string name="style_dial">Шкала</string>
+    <string name="style_strobe">Строб</string>
+    <string name="style_field">Поле</string>
+    <string name="style_trace">График</string>
+    <string name="set_precision">Точность</string>
+    <string name="set_precision_desc">Какое отклонение считать настроенным. ±3 цента подходит большинству; ±1 для точной регулировки.</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">Переходить к следующей струне после настройки</string>
+    <string name="set_advance_desc">В режиме «По струне».</string>
+    <string name="set_haptics">Вибрация при настройке</string>
+    <string name="set_lock_sound">Короткий звук при настройке</string>
+    <string name="set_keep_on">Не выключать экран во время настройки</string>
+    <string name="set_tone">Эталонный звук</string>
+    <string name="tone_pluck">Щипок</string>
+    <string name="tone_sine">Чистый тон</string>
+    <string name="set_naming">Названия нот</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">До Ре Ми</string>
+    <string name="set_left">Головка грифа для левши</string>
+    <string name="set_theme">Тема</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="theme_black">Чёрная</string>
+    <string name="about">Plain Tuner · без рекламы · без слежки · открытый код</string>
+</resources>

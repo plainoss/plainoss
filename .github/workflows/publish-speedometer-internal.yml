@@ -95,7 +95,7 @@ jobs:
         run: |
           [[ "$VERSION_OFFSET" =~ ^[0-9]+$ ]] || exit 1
           export ANDROID_VERSION_CODE=$((10#$VERSION_OFFSET + GITHUB_RUN_NUMBER))
-          export ANDROID_VERSION_NAME="0.1.$GITHUB_RUN_NUMBER"
+          export ANDROID_VERSION_NAME="$(python3 tools/release/apps.py versionPrefix).$GITHUB_RUN_NUMBER"
           export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/speedometer-upload.jks"
           trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
           umask 077

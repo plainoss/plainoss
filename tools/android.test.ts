@@ -136,6 +136,11 @@ test("--app selects the Gradle project and is not passed to Gradle", () => {
   assert.ok(
     projectFor("sun-tracker").endsWith(path.join("apps", "sun-tracker-mobile")),
   );
+  assert.ok(
+    projectFor("guitar-tuner").endsWith(
+      path.join("apps", "guitar-tuner-mobile"),
+    ),
+  );
   assert.throws(() => projectFor("unknown"), /Unknown app/);
   assert.throws(() => selectApp(["--app"]), /needs a value/);
 });

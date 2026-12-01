@@ -20,7 +20,7 @@ Speedometer uses the same release pipeline as AR Ruler, described in [Android re
 | Release notes read by the helpers       | `release-notes/en-US/internal.txt`      | `release-notes/en-US/default.txt`                                                               |
 | Extra bundle checks                     | ARCore required, AR camera required     | no `INTERNET`, no `ACCESS_BACKGROUND_LOCATION`, a `location` foreground service                 |
 
-The release helpers in `tools/release/` take `--app speedometer` or `RELEASE_APP=speedometer` (both workflows set it); without either they release AR Ruler as before. App identities live in `tools/release/release_apps.py`. PR CI also builds and verifies a Speedometer release bundle with a disposable key, so a change that adds the internet permission or background location fails before merge.
+The release helpers in `tools/release/` read `RELEASE_APP=speedometer` (both workflows set it); without it they release AR Ruler as before. App identities, the allowed permissions and the minimum SDK live in `tools/release/apps.py`. PR CI also builds and verifies a Speedometer release bundle with a disposable key, so a change that adds the internet permission or background location fails before merge.
 
 Every switch starts unset, which counts as off. Until `SPEEDOMETER_RELEASE_BUILD_ENABLED=true`, both jobs of the internal workflow are skipped, so merging creates no environment, needs no secrets and produces no failing runs. Run numbers still advance on skipped runs; that only leaves gaps in version codes.
 
@@ -113,7 +113,7 @@ The service accounts need no Google Cloud roles beyond this binding; their Play 
 In the `schibum` developer account (ID `4770520382078237373`):
 
 1. **Create app**: name `Speedometer`, default language English (United States), **App**, **Free**. Accept the declarations yourself.
-2. Copy the new app's ID from the dashboard URL and replace the `console` link for `speedometer` in `tools/release/release_apps.py` with `.../app/<app-id>/publishing`. Until then the production summary links to the app list.
+2. Copy the new app's ID from the dashboard URL and set `consoleApp` for `speedometer` in `tools/release/apps.py` to it. Until then the production summary links to the app list.
 3. **Test and release → Testing → Internal testing → Testers**: create a list `Speedometer internal` and add testers deliberately.
 
 The package name is fixed by the first uploaded bundle (`app.plainoss.speedometer`).

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">آٹو</string>
+    <string name="mode_pick">تار چنیں</string>
+    <string name="mode_chromatic">کرومیٹک</string>
+    <string name="hint_play_any">کوئی بھی تار چھیڑیں</string>
+    <string name="hint_play_string">تار %1$d چھیڑیں · %2$s</string>
+    <string name="hint_chromatic">کوئی بھی سُر بجائیں</string>
+    <string name="hint_hold">بجنے دیں…</string>
+    <string name="hint_in_tune">ٹیون ہے</string>
+    <string name="hint_tune_up">تار کسیں</string>
+    <string name="hint_tune_down">تار ڈھیلی کریں</string>
+    <plurals name="hint_far_low">
+        <item quantity="one">تار کسیں · %1$d سیمی ٹون نیچے</item>
+        <item quantity="other">تار کسیں · %1$d سیمی ٹون نیچے</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="one">بہت اونچا · %1$d سیمی ٹون ڈھیلی کریں</item>
+        <item quantity="other">بہت اونچا · %1$d سیمی ٹون ڈھیلی کریں</item>
+    </plurals>
+    <string name="hint_hearing">سنائی دے رہا ہے: %1$s</string>
+    <string name="hint_all_done">سب تاریں ٹیون ہیں</string>
+    <string name="hint_too_noisy">شور بہت زیادہ ہے، صاف سُر سنائی نہیں دے رہا۔ فون کو گٹار کے قریب رکھیں۔</string>
+    <string name="hint_not_a_string">سنائی دے رہا ہے: %1$s، اس ٹیوننگ کی کسی تار کے قریب نہیں۔ جس تار کو ٹیون کر رہے ہیں اس پر ٹیپ کریں۔</string>
+    <string name="hint_other_string">یہ تار %1$d (%2$s) لگ رہی ہے</string>
+    <string name="strobe_left">پٹیاں بائیں جا رہی ہیں · کسیں</string>
+    <string name="strobe_right">پٹیاں دائیں جا رہی ہیں · ڈھیلی کریں</string>
+    <string name="strobe_still">پٹیاں رک گئیں · ٹیون ہے</string>
+    <string name="listening">سن رہا ہے</string>
+    <string name="hearing_sound">آواز سنائی دے رہی ہے</string>
+    <string name="a11y_flat">%1$s، %2$d سینٹ نیچے</string>
+    <string name="a11y_sharp">%1$s، %2$d سینٹ اوپر</string>
+    <string name="a11y_in_tune">%1$s، ٹیون ہے</string>
+    <string name="a11y_no_signal">کوئی آواز نہیں ملی</string>
+    <string name="a11y_string">تار %1$d، %2$s</string>
+    <string name="a11y_string_done">تار %1$d، %2$s، ٹیون ہے</string>
+    <plurals name="done_title">
+        <item quantity="one">%1$d تار ٹیون ہے</item>
+        <item quantity="other">تمام %1$d تاریں ٹیون ہیں</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">دوبارہ ٹیون کریں</string>
+</resources>

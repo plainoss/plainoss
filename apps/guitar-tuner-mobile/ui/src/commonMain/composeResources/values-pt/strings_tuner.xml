@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">Auto</string>
+    <string name="mode_pick">Por corda</string>
+    <string name="mode_chromatic">Cromático</string>
+    <string name="hint_play_any">Toque qualquer corda</string>
+    <string name="hint_play_string">Toque a corda %1$d · %2$s</string>
+    <string name="hint_chromatic">Toque qualquer nota</string>
+    <string name="hint_hold">Deixe soar…</string>
+    <string name="hint_in_tune">Afinado</string>
+    <string name="hint_tune_up">Aperte a corda</string>
+    <string name="hint_tune_down">Afrouxe a corda</string>
+    <plurals name="hint_far_low">
+        <item quantity="one">Aperte · %1$d semitom abaixo</item>
+        <item quantity="many">Aperte · %1$d semitons abaixo</item>
+        <item quantity="other">Aperte · %1$d semitons abaixo</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="one">Alta demais · afrouxe %1$d semitom</item>
+        <item quantity="many">Alta demais · afrouxe %1$d semitons</item>
+        <item quantity="other">Alta demais · afrouxe %1$d semitons</item>
+    </plurals>
+    <string name="hint_hearing">Ouvindo %1$s</string>
+    <string name="hint_all_done">Todas as cordas afinadas</string>
+    <string name="hint_too_noisy">Muito barulho para ouvir uma nota clara. Aproxime o telefone do instrumento.</string>
+    <string name="hint_not_a_string">Ouvindo %1$s, longe de todas as cordas desta afinação. Toque na corda que você está afinando.</string>
+    <string name="hint_other_string">Parece a corda %1$d (%2$s)</string>
+    <string name="strobe_left">Faixas para a esquerda · aperte</string>
+    <string name="strobe_right">Faixas para a direita · afrouxe</string>
+    <string name="strobe_still">Faixas paradas · afinado</string>
+    <string name="listening">Ouvindo</string>
+    <string name="hearing_sound">Som detectado</string>
+    <string name="a11y_flat">%1$s, %2$d cents abaixo</string>
+    <string name="a11y_sharp">%1$s, %2$d cents acima</string>
+    <string name="a11y_in_tune">%1$s, afinado</string>
+    <string name="a11y_no_signal">Nenhum som detectado</string>
+    <string name="a11y_string">Corda %1$d, %2$s</string>
+    <string name="a11y_string_done">Corda %1$d, %2$s, afinada</string>
+    <plurals name="done_title">
+        <item quantity="one">%1$d corda afinada</item>
+        <item quantity="many">Todas as %1$d cordas afinadas</item>
+        <item quantity="other">Todas as %1$d cordas afinadas</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">Afinar de novo</string>
+</resources>

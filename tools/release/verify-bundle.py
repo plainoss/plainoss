@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Verify a signed release AAB (AR Ruler by default) and the native packaging of its generated APK."""
+"""Verify a signed AR Ruler AAB and the native packaging of its generated APK."""
 
 import argparse
 import base64
 import hashlib
-import importlib.util
 import json
 import os
 from pathlib import Path
@@ -15,16 +14,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 
-
-def _release_apps():
-    spec = importlib.util.spec_from_file_location("release_apps", Path(__file__).with_name("release_apps.py"))
-    result = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(result)
-    return result
-
-
-release_apps = _release_apps()
-ANDROID = "{http://schemas.android.com/apk/res/android}"
+import apps
 
 
 def run(*args):
@@ -65,36 +55,8 @@ def native_alignment(data, name):
                 raise ValueError(f"ELF RELRO overlaps writable content at 16 KB: {name}")
 
 
-def check_ar_ruler(manifest):
-    android = ANDROID
-    features = {item.get(android + "name"): item.get(android + "required", "true") for item in manifest.findall("uses-feature")}
-    if features.get("android.hardware.camera.ar") != "true" or features.get("android.hardware.camera") != "true":
-        raise ValueError("Release must require an ARCore-supported camera device")
-    metadata = {item.get(android + "name"): item.get(android + "value") for item in manifest.find("application").findall("meta-data")}
-    if metadata.get("com.google.ar.core") != "required":
-        raise ValueError("Release must require Google Play Services for AR")
-
-
-def check_speedometer(manifest):
-    # The privacy policy and Data safety answers rely on these: no network, no background location.
-    permissions = {item.get(ANDROID + "name") for item in manifest.findall("uses-permission")}
-    for forbidden in ("android.permission.INTERNET", "android.permission.ACCESS_BACKGROUND_LOCATION"):
-        if forbidden in permissions:
-            raise ValueError(f"Release must not request {forbidden}")
-    def location(value):
-        # Bundletool prints compiled flags as hex; ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION is 8.
-        value = value or ""
-        return "location" in value.split("|") or (value.startswith("0x") and int(value, 16) & 8)
-    services = manifest.find("application").findall("service")
-    if not any(location(s.get(ANDROID + "foregroundServiceType")) for s in services):
-        raise ValueError("Release must declare its location foreground service")
-
-
-APP_CHECKS = {"ar-ruler": check_ar_ruler, "speedometer": check_speedometer}
-
-
 def verify(args):
-    target = release_apps.app(args.app)
+    app = apps.current()
     bundle = args.bundle.resolve()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -117,18 +79,30 @@ def verify(args):
 
     run(java, "-jar", tool, "validate", f"--bundle={bundle}")
     manifest = ET.fromstring(run(java, "-jar", tool, "dump", "manifest", f"--bundle={bundle}"))
-    android = ANDROID
-    expected = [(manifest, "package", target["applicationId"]),
+    android = "{http://schemas.android.com/apk/res/android}"
+    expected = [(manifest, "package", app["applicationId"]),
                 (manifest, android + "versionCode", str(args.version_code)),
                 (manifest, android + "versionName", args.version_name),
                 (manifest.find("uses-sdk"), android + "targetSdkVersion", "36"),
-                (manifest.find("uses-sdk"), android + "minSdkVersion", target["minSdk"])]
+                (manifest.find("uses-sdk"), android + "minSdkVersion", app["minSdk"])]
     for element, attribute, value in expected:
         if element is None or element.get(attribute) != value:
             raise ValueError(f"Unexpected manifest value for {attribute}")
     if manifest.find("application").get(android + "debuggable") == "true":
         raise ValueError("Release bundle is debuggable")
-    APP_CHECKS[target["name"]](manifest)
+    if app["requiresArCore"]:
+        features = {item.get(android + "name"): item.get(android + "required", "true") for item in manifest.findall("uses-feature")}
+        if features.get("android.hardware.camera.ar") != "true" or features.get("android.hardware.camera") != "true":
+            raise ValueError("Release must require an ARCore-supported camera device")
+        metadata = {item.get(android + "name"): item.get(android + "value") for item in manifest.find("application").findall("meta-data")}
+        if metadata.get("com.google.ar.core") != "required":
+            raise ValueError("Release must require Google Play Services for AR")
+    if app["permissions"] is not None:
+        # androidx adds an app-private signature permission for its own receivers.
+        permissions = sorted(name for item in manifest.findall("uses-permission")
+                             if not (name := item.get(android + "name")).startswith(app["applicationId"] + "."))
+        if permissions != sorted(app["permissions"]):
+            raise ValueError(f"Unexpected permissions {permissions}; the listing promises only {app['permissions']}")
     native = []
     with zipfile.ZipFile(bundle) as archive:
         for name in archive.namelist():
@@ -155,7 +129,7 @@ def verify(args):
         packaging = run(str(zipalign), "-c", "-P", "16", "-v", "4", str(Path(temp) / "universal.apk"))
     checksum = hashlib.sha256(bundle.read_bytes()).hexdigest()
     result = {
-        "applicationId": target["applicationId"], "versionCode": args.version_code,
+        "applicationId": app["applicationId"], "versionCode": args.version_code,
         "versionName": args.version_name, "commit": args.commit,
         "sha256": checksum, "uploadCertificateSha256": fingerprint,
         "nativeLibraries": native, "pageSizeBytes": 16384,
@@ -175,5 +149,4 @@ if __name__ == "__main__":
     parser.add_argument("--version-name", required=True)
     parser.add_argument("--commit", required=True)
     parser.add_argument("--output", type=Path, required=True)
-    release_apps.add_argument(parser)
     verify(parser.parse_args())

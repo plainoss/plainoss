@@ -1,0 +1,27 @@
+Herramientas sencillas. Gratuitas y de código abierto. Sin anuncios, sin relleno y sin otras molestias.
+
+Así es PlainOSS: herramientas útiles sin complicaciones innecesarias. No necesitas cuenta.
+
+Plain Tuner se abre directamente en un afinador que ya está escuchando. Toca una cuerda, mira hacia dónde girar y observa cómo queda afinada.
+
+AFINA EN SEGUNDOS
+El modo Auto detecta qué cuerda tocas. El clavijero muestra la clavija que hay que girar, y cada cuerda recibe una marca y una vibración breve en cuanto se mantiene afinada. ¿Prefieres ir cuerda por cuerda? Toca una clavija y el afinador pasa solo a la siguiente cuerda.
+
+SEGURO PARA TUS CUERDAS
+La nota siempre se muestra con su octava. Si una cuerda está demasiado alta, el afinador te indica que la aflojes, para que no la rompas persiguiendo la octava equivocada.
+
+TODAS LAS AFINACIONES, GRATIS
+Estándar, Drop D, medio tono abajo, D estándar, Drop C, DADGAD, open G, D, E y C, 7 cuerdas, bajo de 4, 5 y 6 cuerdas, ukelele con G agudo o grave, y barítono. Crea tus propias afinaciones y guárdalas en tu teléfono. El modo cromático afina cualquier nota en cualquier instrumento.
+
+CUATRO FORMAS DE VER LA AFINACIÓN
+Dial para afinar a diario. Estrobo para ajustes finos y octavación. Campo convierte toda la pantalla en la señal, legible desde un pie de micro. Trazo dibuja la afinación en el tiempo, así que una clavija que cede se nota al instante.
+
+PARA MÚSICOS EXIGENTES
+Frecuencia del La de 415 a 466 Hz. Precisión de ±1, ±3 o ±5 cents. Notas de referencia audibles, también sin micrófono. Nombres de notas alemanes y solfeo, clavijero para zurdos, temas claro, oscuro y negro puro, pantalla siempre encendida.
+
+PRIVACIDAD DESDE EL DISEÑO
+Sin cuenta, sin anuncios, sin rastreo. La app no tiene ningún permiso de acceso a internet. El sonido del micrófono se analiza en tiempo real en tu teléfono y nunca se graba, se guarda ni se envía.
+
+CÓDIGO ABIERTO
+Consulta el código fuente, informa de problemas o colabora en GitHub:
+https://github.com/plainoss/plainoss

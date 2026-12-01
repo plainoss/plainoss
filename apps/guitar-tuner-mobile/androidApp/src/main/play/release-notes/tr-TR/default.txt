@@ -1,0 +1,1 @@
+İlk sürüm: kadran, strobe, alan ve iz görünümleriyle gitar, bas ve ukulele akordu, özel akortlar ve referans sesler.

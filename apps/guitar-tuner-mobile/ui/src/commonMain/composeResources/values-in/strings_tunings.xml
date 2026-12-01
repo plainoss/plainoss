@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tuning_title">Tuning</string>
+    <string name="instrument_guitar">Gitar</string>
+    <string name="instrument_bass">Bass</string>
+    <string name="instrument_ukulele">Ukulele</string>
+    <string name="your_tunings">Tuning Anda</string>
+    <string name="recent_tunings">Terbaru</string>
+    <string name="new_custom">Tuning kustom baru</string>
+    <string name="delete_tuning">Hapus %1$s</string>
+    <string name="tuning_std">Standar</string>
+    <string name="tuning_dropd">Drop D</string>
+    <string name="tuning_half">Turun setengah nada</string>
+    <string name="tuning_dstd">D standar</string>
+    <string name="tuning_dropc">Drop C</string>
+    <string name="tuning_dadgad">DADGAD</string>
+    <string name="tuning_openg">Open G</string>
+    <string name="tuning_opend">Open D</string>
+    <string name="tuning_opene">Open E</string>
+    <string name="tuning_openc">Open C</string>
+    <string name="tuning_std7">Standar 7 senar</string>
+    <string name="tuning_bass4">Standar 4 senar</string>
+    <string name="tuning_bass5">Standar 5 senar</string>
+    <string name="tuning_bass6">Standar 6 senar</string>
+    <string name="tuning_bassdropd">Drop D</string>
+    <string name="tuning_basshalf">Turun setengah nada</string>
+    <string name="tuning_uke">Standar (G tinggi)</string>
+    <string name="tuning_ukelow">G rendah</string>
+    <string name="tuning_ukeD">Tuning D</string>
+    <string name="tuning_ukebari">Bariton</string>
+    <string name="custom_title">Tuning baru</string>
+    <string name="custom_name">Nama</string>
+    <string name="custom_name_default">Tuning saya</string>
+    <string name="custom_strings">Senar, dari rendah ke tinggi</string>
+    <string name="custom_string_count">Jumlah senar</string>
+    <string name="custom_fewer">Kurangi senar</string>
+    <string name="custom_more">Tambah senar</string>
+    <string name="custom_string">Senar %1$d</string>
+    <string name="custom_lower">Turunkan senar %1$d</string>
+    <string name="custom_raise">Naikkan senar %1$d</string>
+    <string name="custom_play">Mainkan senar %1$d</string>
+</resources>

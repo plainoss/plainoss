@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Plain Tuner</string>
+    <string name="welcome_body">एक तार बजाएँ। देखें किस तरफ़ घुमाना है।</string>
+    <string name="welcome_point_offline">ऑफ़लाइन चलता है, अकाउंट की ज़रूरत नहीं</string>
+    <string name="welcome_point_ads">कभी कोई विज्ञापन नहीं</string>
+    <string name="welcome_point_private">आवाज़ का विश्लेषण आपके फ़ोन पर होता है, वह कभी सेव या कहीं भेजी नहीं जाती</string>
+    <string name="welcome_start">ट्यूनिंग शुरू करें</string>
+    <string name="welcome_mic_note">इसके बाद आपका फ़ोन माइक्रोफ़ोन की अनुमति माँगेगा।</string>
+    <string name="mic_title">ट्यूनर को आपका गिटार सुनना होगा</string>
+    <string name="mic_body">माइक्रोफ़ोन की आवाज़ का विश्लेषण इसी फ़ोन पर लाइव होता है। कुछ भी रिकॉर्ड नहीं होता, न कहीं भेजा जाता है।</string>
+    <string name="mic_allow">माइक्रोफ़ोन की अनुमति दें</string>
+    <string name="mic_open_settings">सेटिंग खोलें</string>
+    <string name="mic_blocked_note">इस ऐप के लिए माइक्रोफ़ोन की अनुमति बंद है। सिस्टम सेटिंग में इसे चालू करें।</string>
+    <string name="mic_by_ear">कान से ट्यून करें</string>
+    <string name="mic_unavailable">माइक्रोफ़ोन व्यस्त है या उपलब्ध नहीं है। उसे इस्तेमाल करने वाले दूसरे ऐप बंद करें और फिर से कोशिश करें।</string>
+    <string name="retry">फिर से कोशिश करें</string>
+</resources>

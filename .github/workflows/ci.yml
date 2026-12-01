@@ -51,6 +51,7 @@ jobs:
         run: |
           python3 tools/check_android_translations.py apps/ar-ruler-mobile
           python3 tools/check_android_translations.py apps/sun-tracker-mobile
+          python3 tools/check_android_translations.py apps/guitar-tuner-mobile
           python3 tools/check_android_translations.py apps/speedometer-mobile
 
       - name: Build Packages & Apps
@@ -175,6 +176,79 @@ jobs:
             apps/sun-tracker-mobile/shared/build/reports/
             apps/sun-tracker-mobile/ui/build/reports/
             apps/sun-tracker-mobile/androidApp/build/reports/
+          if-no-files-found: ignore
+
+  verify-guitar-tuner:
+    name: Guitar Tuner Build, Lint & Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/guitar-tuner-mobile
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-37.0 build-tools;36.0.0"
+          log-accepted-android-sdk-licenses: false
+
+      - name: Setup Gradle and validate wrapper
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Verify shared engine, app unit tests, lint and builds
+        run: ./gradlew :shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest
+
+      - name: Check release bundle with an ephemeral key (no repository secrets)
+        working-directory: .
+        shell: bash
+        env:
+          RELEASE_APP: guitar-tuner
+        run: |
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/release-check.jks"
+          export ANDROID_KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
+          export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
+          export ANDROID_KEY_ALIAS=release-check
+          export ANDROID_VERSION_CODE=1
+          export ANDROID_VERSION_NAME=0.1.0-check
+          echo "::add-mask::$ANDROID_KEYSTORE_PASSWORD"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$ANDROID_KEYSTORE_PATH" \
+            -storetype JKS -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 3072 \
+            -validity 2 -dname 'CN=Disposable CI Release Check' \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD
+          export ANDROID_UPLOAD_CERTIFICATE_SHA256="$("$JAVA_HOME/bin/keytool" -exportcert \
+            -keystore "$ANDROID_KEYSTORE_PATH" -alias "$ANDROID_KEY_ALIAS" \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD | sha256sum | cut -d ' ' -f 1)"
+          bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
+
+      - name: Upload installable debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: guitar-tuner-mobile-debug-apk
+          path: apps/guitar-tuner-mobile/androidApp/build/outputs/apk/debug/androidApp-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload verification reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: guitar-tuner-mobile-verification-reports
+          path: |
+            apps/guitar-tuner-mobile/shared/build/reports/
+            apps/guitar-tuner-mobile/ui/build/reports/
+            apps/guitar-tuner-mobile/ui/build/screens/
+            apps/guitar-tuner-mobile/androidApp/build/reports/
           if-no-files-found: ignore
 
   verify-speedometer:

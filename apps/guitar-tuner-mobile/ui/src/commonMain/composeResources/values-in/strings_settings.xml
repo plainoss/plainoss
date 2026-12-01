@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">Setelan</string>
+    <string name="back">Kembali</string>
+    <string name="save">Simpan</string>
+    <string name="done">Selesai</string>
+    <string name="ref_title">Nada referensi</string>
+    <string name="ref_body">Ketuk senar untuk mendengar nadanya, lalu samakan dengan telinga.</string>
+    <string name="ref_use_mic">Gunakan mikrofon saja</string>
+    <string name="ref_hint">Tekan lama senar di tuner untuk mendengar nadanya.</string>
+    <string name="set_a4">Pitch referensi</string>
+    <string name="set_a4_desc">Samakan dengan piano atau band. 440 Hz adalah standar; 432 dan 442 juga umum.</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">Turunkan pitch referensi</string>
+    <string name="set_a4_raise">Naikkan pitch referensi</string>
+    <string name="set_display">Tampilan</string>
+    <string name="set_display_desc">Dial untuk menyetem sehari-hari, Strobo untuk penyetelan halus, Layar penuh untuk dibaca dari jauh, Grafik untuk melihat pitch dari waktu ke waktu.</string>
+    <string name="style_dial">Dial</string>
+    <string name="style_strobe">Strobo</string>
+    <string name="style_field">Layar penuh</string>
+    <string name="style_trace">Grafik</string>
+    <string name="set_precision">Presisi</string>
+    <string name="set_precision_desc">Seberapa dekat sudah dianggap pas. ±3 sen cocok untuk kebanyakan pemain; ±1 untuk penyetelan.</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">Pindah ke senar berikutnya saat sudah pas</string>
+    <string name="set_advance_desc">Dalam mode Pilih senar.</string>
+    <string name="set_haptics">Bergetar saat pas</string>
+    <string name="set_lock_sound">Bunyi singkat saat pas</string>
+    <string name="set_keep_on">Layar tetap menyala saat menyetem</string>
+    <string name="set_tone">Suara referensi</string>
+    <string name="tone_pluck">Petikan</string>
+    <string name="tone_sine">Murni</string>
+    <string name="set_naming">Nama not</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">Do Re Mi</string>
+    <string name="set_left">Headstock kidal</string>
+    <string name="set_theme">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="theme_black">Hitam</string>
+    <string name="about">Plain Tuner · tanpa iklan · tanpa pelacakan · open source</string>
+</resources>

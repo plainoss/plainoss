@@ -8,6 +8,8 @@ import os
 from pathlib import Path
 import urllib.request
 
+import apps
+
 
 def inspect(directory, verify=False):
     metadata = json.loads((directory / "release.json").read_text())
@@ -15,7 +17,7 @@ def inspect(directory, verify=False):
     checksum = hashlib.sha256(bundle.read_bytes()).hexdigest()
     if checksum != metadata["sha256"] or metadata["commit"] != os.environ["GITHUB_SHA"]:
         raise ValueError("Artifact checksum or source commit mismatch")
-    base = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/app.plainoss.arruler"
+    base = apps.api_base()
 
     def api(method, suffix="", body=None, collection="/edits"):
         request = urllib.request.Request(base + collection + suffix, method=method,
@@ -55,7 +57,7 @@ def inspect(directory, verify=False):
         elif existing:
             # Recover a committed upload whose track update did not finish. Use the
             # same checksum and version; do not try uploading the bundle again.
-            notes_file = Path("apps/ar-ruler-mobile/androidApp/src/main/play/release-notes/en-US/internal.txt")
+            notes_file = Path(apps.notes_path())
             release = {"name": metadata["versionName"], "versionCodes": [str(code)],
                        "status": os.environ.get("PLAY_RELEASE_STATUS", "completed"),
                        "releaseNotes": [{"language": "en-US", "text": notes_file.read_text().strip()}]}

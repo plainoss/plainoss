@@ -1,0 +1,39 @@
+Reklam yok. Abonelik yok. İzleme yok. Yalnızca hızınızı gösteren bir GPS hız göstergesi.
+
+PlainOSS yaklaşımı budur: gereksiz karmaşa olmadan, basit, ücretsiz ve açık kaynak araçlar. Hesap gerekmez ve uygulamanın hiçbir internet erişimi yoktur.
+
+Uygulamayı açın, hızınız orada. Açılış ekranı yok, deneme süresi yok, puan isteyen pencereler yok. km/sa, mil/sa veya knot cinsinden büyük ve sabit rakamlar; sinyal zayıfken ya da hâlâ aranırken bunu dürüstçe söyleyen bir GPS göstergesi.
+
+FLOAT: HIZINIZ HER UYGULAMANIN ÜZERİNDE
+Harita ve navigasyon uygulamalarınızın, müziğinizin veya başka herhangi bir uygulamanın üzerinde küçük, yüzen bir hız göstergesi tutun: yolunuza çıkmayan bir hız katmanı. İstediğiniz yere sürükleyin; kenara yapışır ve yerini hatırlar. Hap veya yuvarlak şekli, küçük, orta veya büyük boyutu ve ne kadar saydam olacağını seçin. Hız, sınır ve yolculuk mesafesi için dokunun; durdurmak için kapatma hedefine sürükleyin. Telefonunuz diğer uygulamaların üzerinde göstermeye izin vermiyorsa hız, pencere içinde pencere modunda gösterilebilir.
+
+HUD MODU
+Gece telefonu ön camın altına koyun ve hızınızı camda okuyun. Rakamlar aynalanır, ekran tam parlaklıkta kalır ve kapanmaz. Aynalamayı kapatmak için iki kez dokunun.
+
+HIZ UYARISI
+Hızlı bir kadranla kendi sınırınızı belirleyin. Sınırın üzerinde rakam kırmızıya döner, kenar yanıp söner ve uygulama bir kez titreyip kısa bir ses çalabilir. Rahatsız etmez: ses en fazla 30 saniyede bir tekrarlanır ve sınır çevresindeki küçük dalgalanmalar onu yeniden tetiklemez.
+
+GÖSTERGELER
+Dört stil arasında kaydırın: sınır çubuklu dev rakamlar, klasik analog kadran, hareketli şerit ve ortam rengi ekranı. Yatay modda da çalışır. Tam siyah, OLED ekranlarda güç tasarrufu sağlar.
+
+YOLCULUKLAR VE KİLOMETRE SAYACI
+Yolculuklar siz hareket edince kendiliğinden başlayıp durunca duraklayabilir; böylece kırmızı ışıklar ortalamanızı bozmaz. Mesafeyi, hareket süresini, ortalama ve en yüksek hızı, rakımı ve yönü; en yüksek hızın ve sınır aşımlarının işaretlendiği zamana göre hız grafiğini görün. Yolculukları telefonunuzdaki geçmişe kaydedin veya geçmişi kapatın. Kilometre sayacı yolculuklar boyunca saymaya devam eder.
+
+DOĞRU VE SABİT
+Hız, telefonunuzun GPS'inden gelir; yumuşatma, gerçek hızlanmayı zıplamadan takip eder. Park hâlindeki telefon 0 gösterir, kısa tüneller kesintisiz geçilir ve GPS hataları mesafe ile en yüksek hızdan ayıklanır.
+
+TASARIMDAN GİZLİLİK
+Hesap yok, reklam yok, analiz yok. Uygulama internet erişimi istemez; bu yüzden konumunuz ve yolculuklarınız telefonunuzdan çıkamaz. Yolculuk geçmişi yalnızca cihazınızda saklanır ve bulut yedeklerine dahil edilmez. Konum yalnızca uygulamaya bakarken ya da Float veya bir yolculuk çalışırken, görünür bir bildirimle kullanılır.
+
+İZİNLER
+Konum: hızınızı ölçmek için. Diğer uygulamaların üzerinde gösterme: yalnızca Float için. Bildirimler: Float'un veya bir yolculuğun çalıştığını Durdur düğmesiyle göstermek için.
+
+20 DİL
+Türkçe, Almanca, Arapça, Bengalce, Çince, Endonezce, Fransızca, Hintçe, İngilizce, İspanyolca, İtalyanca, Japonca, Korece, Marathi, Portekizce, Rusça, Tamilce, Telugu, Urduca ve Vietnamca dillerinde kullanılabilir.
+
+GÜVENLİK
+Float'u, HUD'u ve uyarıyı sürüşten önce ayarlayın ve gözünüzü yoldan ayırmayın. GPS hızı aracınızın hız göstergesinden farklı olabilir ve tünellerde veya yüksek binalar arasında kullanılamayabilir. Her zaman levhalardaki hız sınırlarına uyun.
+
+AÇIK KAYNAK
+Kaynak kodunu görüntüleyin, sorun bildirin veya GitHub'da katkıda bulunun:
+https://github.com/plainoss/plainoss

@@ -1,0 +1,1 @@
+Primera versión: velocidad GPS en vivo en km/h, mph o nudos, un velocímetro flotante sobre otras apps (Float), modo espejo HUD, alerta de velocidad, viajes con historial y cuentakilómetros. Sin anuncios, sin cuenta, sin acceso a internet.

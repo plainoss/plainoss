@@ -1,0 +1,1 @@
+Primeira versão: velocidade GPS em tempo real em km/h, mph ou nós, um velocímetro flutuante sobre outras apps, modo HUD espelhado, alerta de velocidade, viagens com histórico e conta-quilómetros. Sem anúncios, sem conta, sem acesso à Internet.

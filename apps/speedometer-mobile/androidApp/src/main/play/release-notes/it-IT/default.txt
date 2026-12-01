@@ -1,0 +1,1 @@
+Prima versione: velocità GPS in tempo reale in km/h, mph o nodi, un tachimetro fluttuante sopra le altre app (Float), modalità HUD a specchio, avviso di velocità, viaggi con cronologia e contachilometri. Niente pubblicità, nessun account, nessun accesso a Internet.

@@ -1,0 +1,1 @@
+Erste Version: Live-GPS-Tempo in km/h, mph oder Knoten, ein schwebender Tacho über anderen Apps (Float), gespiegelter HUD-Modus, Tempo-Alarm, Fahrten mit Verlauf und ein Gesamtkilometerzähler. Keine Werbung, kein Konto, kein Internetzugriff.

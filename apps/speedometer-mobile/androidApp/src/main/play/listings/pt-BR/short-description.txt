@@ -1,0 +1,1 @@
+Velocímetro flutuante sobre seus mapas, HUD e alerta. Sem anúncios nem rastreio.

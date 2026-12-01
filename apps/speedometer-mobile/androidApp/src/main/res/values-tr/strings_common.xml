@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App name under the launcher icon and in system settings. -->
+    <string name="app_name">Speedometer</string>
+
+    <!-- Units -->
+
+    <!-- Short symbol for kilometres per hour, shown next to the speed. -->
+    <string name="unit_kmh">km/sa</string>
+    <!-- Short symbol for miles per hour. -->
+    <string name="unit_mph">mil/sa</string>
+    <!-- Short symbol for knots, the nautical speed unit. -->
+    <string name="unit_knots">kn</string>
+    <!-- Short symbol for kilometres (trip distance, odometer). -->
+    <string name="unit_km">km</string>
+    <!-- Short symbol for miles. -->
+    <string name="unit_mi">mil</string>
+    <!-- Short symbol for nautical miles. -->
+    <string name="unit_nmi">dm</string>
+    <!-- Short symbol for metres (altitude, GPS accuracy). -->
+    <string name="unit_m">m</string>
+    <!-- Short symbol for feet (altitude). -->
+    <string name="unit_ft">ft</string>
+    <!-- A number with its unit, e.g. "72 km/h" or "3.4 km". %1$s: the number, %2$s: the unit symbol. -->
+    <string name="format_value_unit">%1$s %2$s</string>
+    <!-- Compass heading, e.g. "284° W". %1$s: degrees, %2$s: compass point abbreviation. -->
+    <string name="format_heading">%1$s° %2$s</string>
+    <!-- The 8 compass points clockwise from north, as abbreviations. -->
+    <string-array name="compass_points_8">
+        <item>K</item>
+        <item>KD</item>
+        <item>D</item>
+        <item>GD</item>
+        <item>G</item>
+        <item>GB</item>
+        <item>B</item>
+        <item>KB</item>
+    </string-array>
+
+    <!-- Speeds read aloud by screen readers. %1$s: the number. -->
+    <plurals name="speak_speed_kmh">
+        <item quantity="one">saatte %1$s kilometre</item>
+        <item quantity="other">saatte %1$s kilometre</item>
+    </plurals>
+    <plurals name="speak_speed_mph">
+        <item quantity="one">saatte %1$s mil</item>
+        <item quantity="other">saatte %1$s mil</item>
+    </plurals>
+    <plurals name="speak_speed_knots">
+        <item quantity="one">%1$s knot</item>
+        <item quantity="other">%1$s knot</item>
+    </plurals>
+
+    <!-- Common buttons -->
+
+    <string name="action_back">Geri</string>
+    <string name="action_done">Bitti</string>
+    <!-- Opens this app's page in the system settings. -->
+    <string name="action_open_settings">Ayarları aç</string>
+    <string name="action_try_again">Tekrar dene</string>
+
+    <!-- Background notification (while Float or a trip runs with the app closed) -->
+
+    <!-- Notification channel name in system settings. -->
+    <string name="notification_channel_live">Anlık hız</string>
+    <string name="notification_channel_live_description">Float veya bir yolculuk arka planda çalışırken hızınızı gösterir.</string>
+    <!-- Notification channel name for one-off trip messages. -->
+    <string name="notification_channel_trips">Yolculuklar</string>
+    <string name="notification_channel_trips_description">Bir yolculuk kendiliğinden bittiğinde haber verir.</string>
+    <!-- Notification title while the Float speed display is shown over other apps. Keep "Float" as the feature name. -->
+    <string name="notification_float_running">Float çalışıyor</string>
+    <!-- Notification title while a trip records in the background. -->
+    <string name="notification_trip_recording">Yolculuk kaydediliyor</string>
+    <!-- Notification title while a recorded trip is paused. -->
+    <string name="notification_trip_paused">Yolculuk duraklatıldı</string>
+    <!-- Notification text. %1$s: speed with unit such as "72 km/h", %2$s: alert limit such as "80", %3$s: trip distance such as "3.4 km". -->
+    <string name="notification_text_limit">%1$s · sınır %2$s · yolculuk %3$s</string>
+    <!-- Notification text without a speed alert. %1$s: speed with unit, %2$s: trip distance. -->
+    <string name="notification_text">%1$s · yolculuk %2$s</string>
+    <!-- Notification button that stops Float and ends the trip. -->
+    <string name="notification_stop">Durdur</string>
+    <!-- Notification button that opens the app. -->
+    <string name="notification_open">Uygulamayı aç</string>
+    <!-- Title of the notification posted when a trip ended by itself. -->
+    <string name="notification_trip_ended">Yolculuk bitti</string>
+    <!-- %1$s: trip distance such as "12.4 km". -->
+    <string name="notification_trip_ended_saved">30 dakika durduğunuz için yolculuk kaydedildi: %1$s.</string>
+    <string name="notification_trip_ended_unsaved">30 dakika durduğunuz için yolculuk sonlandırıldı.</string>
+</resources>

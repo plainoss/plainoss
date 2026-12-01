@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Setelan</string>
+
+    <!-- Section header. -->
+    <string name="settings_display">Tampilan</string>
+    <string name="settings_units">Satuan</string>
+    <!-- Units option: knots spelled out (the chip elsewhere shows "kn"). -->
+    <string name="settings_unit_knots">knot</string>
+    <!-- Small note under the units. -->
+    <string name="settings_gps_note">Kecepatan GPS biasanya sedikit lebih rendah daripada spidometer mobil Anda — spidometer mobil sengaja dibuat menunjukkan lebih tinggi.</string>
+    <string name="settings_gauge_style">Gaya pengukur</string>
+    <!-- Screen reader label of a gauge style choice. %1$s: style name such as "Dial". -->
+    <string name="settings_gauge_style_description">Gaya pengukur %1$s</string>
+    <string name="settings_keep_screen_on">Biarkan layar menyala</string>
+    <string name="settings_keep_screen_on_summary">Selama Speedometer terbuka</string>
+    <string name="settings_true_black">Hitam pekat</string>
+    <string name="settings_true_black_summary">Latar hitam murni, nyaman di layar AMOLED saat malam</string>
+    <!-- HUD = head-up display, the mirrored windshield mode. -->
+    <string name="settings_hud_boost">Kecerahan ekstra HUD</string>
+    <string name="settings_hud_boost_summary">Kecerahan penuh dalam mode kaca depan</string>
+
+    <!-- Section header. -->
+    <string name="settings_driving">Berkendara</string>
+    <string name="settings_alert">Peringatan kecepatan</string>
+    <!-- Speed alert row summary when the alert is off. -->
+    <string name="settings_alert_off">Mati</string>
+    <!-- Speed alert row summary. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="settings_alert_vibrate_chime">%1$s · getar dan bunyi</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_vibrate">%1$s · getar</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_chime">%1$s · bunyi</string>
+    <!-- Speed alert row summary when neither vibration nor chime is on (only the screen turns red). %1$s: limit with unit. -->
+    <string name="settings_alert_silent">%1$s · hanya di layar</string>
+    <string name="settings_auto_trip">Rekam perjalanan otomatis</string>
+    <string name="settings_auto_trip_summary">Mulai saat Anda bergerak, berakhir saat Anda berhenti</string>
+    <string name="settings_auto_pause">Jeda otomatis</string>
+    <string name="settings_auto_pause_summary">Hentikan waktu di lampu merah dan saat macet</string>
+    <string name="settings_save_history">Simpan riwayat perjalanan</string>
+    <string name="settings_save_history_summary">Simpan perjalanan yang selesai di ponsel ini</string>
+
+    <!-- Section header for the floating speed display. Keep "Float" as the feature name. -->
+    <string name="settings_float">Float</string>
+    <!-- Title of the battery help card. -->
+    <string name="settings_float_battery_title">Biarkan Float tetap berjalan</string>
+    <!-- Body of the battery help card. -->
+    <string name="settings_float_battery_body">Beberapa ponsel menutup aplikasi di latar belakang untuk menghemat baterai, yang bisa menghentikan Float dan perekaman perjalanan. Jika itu terjadi, buka setelan baterai Speedometer dan pilih Tidak dibatasi (di beberapa ponsel: Jangan optimalkan).</string>
+    <!-- Battery status line: the system may stop the app in the background. -->
+    <string name="settings_float_battery_optimized">Penggunaan baterai: dioptimalkan</string>
+    <!-- Battery status line: the app is exempt from battery optimisation. -->
+    <string name="settings_float_battery_unrestricted">Penggunaan baterai: tidak dibatasi</string>
+    <!-- Button that opens the system settings page of this app. -->
+    <string name="settings_float_battery_open">Buka setelan baterai</string>
+
+    <!-- Section header. -->
+    <string name="settings_about">Tentang</string>
+    <string name="settings_about_privacy">Tentang &amp; privasi</string>
+    <!-- Summary of the About & privacy row. -->
+    <string name="settings_about_summary">Tanpa iklan, tanpa akun, tidak ada yang keluar dari ponsel Anda</string>
+    <string name="settings_privacy">Lokasi dibaca dari GPS dan diproses di ponsel ini. Tidak ada yang diunggah, sama sekali. Tanpa iklan, tanpa pelacakan, tanpa akun. Perjalanan tetap di penyimpanan perangkat sampai Anda menghapusnya.</string>
+    <!-- %1$s: version number such as 1.0.0. -->
+    <string name="settings_version">Versi %1$s</string>
+    <!-- Label before the license name. -->
+    <string name="settings_license">Lisensi</string>
+    <!-- Label before the source code address. -->
+    <string name="settings_source">Kode sumber</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_expanded">Diluaskan</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_collapsed">Diciutkan</string>
+</resources>

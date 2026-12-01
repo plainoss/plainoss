@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">அமைப்புகள்</string>
+
+    <!-- Section header. -->
+    <string name="settings_display">திரை</string>
+    <string name="settings_units">அலகுகள்</string>
+    <!-- Units option: knots spelled out (the chip elsewhere shows "kn"). -->
+    <string name="settings_unit_knots">நாட்</string>
+    <!-- Small note under the units. -->
+    <string name="settings_gps_note">GPS வேகம் பொதுவாக உங்கள் காரின் ஸ்பீடோமீட்டரை விடச் சற்றுக் குறைவாக இருக்கும் — கார் ஸ்பீடோமீட்டர்கள் வடிவமைப்பின்படியே சற்று அதிகமாகக் காட்டும்.</string>
+    <string name="settings_gauge_style">அளவி பாணி</string>
+    <!-- Screen reader label of a gauge style choice. %1$s: style name such as "Dial". -->
+    <string name="settings_gauge_style_description">%1$s அளவி பாணி</string>
+    <string name="settings_keep_screen_on">திரையை இயக்கத்தில் வை</string>
+    <string name="settings_keep_screen_on_summary">Speedometer திறந்திருக்கும்போது</string>
+    <string name="settings_true_black">முழுக் கருப்பு</string>
+    <string name="settings_true_black_summary">முழுக் கருப்புப் பின்னணி, இரவில் AMOLED-க்கு ஏற்றது</string>
+    <!-- HUD = head-up display, the mirrored windshield mode. -->
+    <string name="settings_hud_boost">HUD ஒளிர்வு அதிகரிப்பு</string>
+    <string name="settings_hud_boost_summary">விண்ட்ஷீல்ட் பயன்முறையில் முழு ஒளிர்வு</string>
+
+    <!-- Section header. -->
+    <string name="settings_driving">ஓட்டுதல்</string>
+    <string name="settings_alert">வேக எச்சரிக்கை</string>
+    <!-- Speed alert row summary when the alert is off. -->
+    <string name="settings_alert_off">ஆஃப்</string>
+    <!-- Speed alert row summary. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="settings_alert_vibrate_chime">%1$s · அதிர்வு, ஒலி</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_vibrate">%1$s · அதிர்வு</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_chime">%1$s · ஒலி</string>
+    <!-- Speed alert row summary when neither vibration nor chime is on (only the screen turns red). %1$s: limit with unit. -->
+    <string name="settings_alert_silent">%1$s · திரையில் மட்டும்</string>
+    <string name="settings_auto_trip">பயணங்களைத் தானாகப் பதிவுசெய்</string>
+    <string name="settings_auto_trip_summary">நகரும்போது தொடங்கும், நிற்கும்போது முடியும்</string>
+    <string name="settings_auto_pause">தானியங்கு இடைநிறுத்தம்</string>
+    <string name="settings_auto_pause_summary">சிக்னல்களிலும் நெரிசலிலும் நேரத்தை நிறுத்தும்</string>
+    <string name="settings_save_history">பயண வரலாற்றைச் சேமி</string>
+    <string name="settings_save_history_summary">முடிந்த பயணங்களை இந்த மொபைலில் வைத்திரு</string>
+
+    <!-- Section header for the floating speed display. Keep "Float" as the feature name. -->
+    <string name="settings_float">Float</string>
+    <!-- Title of the battery help card. -->
+    <string name="settings_float_battery_title">Float-ஐ இயங்க வை</string>
+    <!-- Body of the battery help card. -->
+    <string name="settings_float_battery_body">சில மொபைல்கள் பேட்டரியைச் சேமிக்கப் பின்னணியில் உள்ள ஆப்ஸை மூடுகின்றன, இதனால் Float மற்றும் பயணப் பதிவு நின்றுவிடலாம். அப்படி நடந்தால், Speedometer-இன் பேட்டரி அமைப்புகளைத் திறந்து “கட்டுப்பாடற்றது” என்பதைத் தேர்ந்தெடுக்கவும் (சில மொபைல்களில்: “மேம்படுத்த வேண்டாம்”).</string>
+    <!-- Battery status line: the system may stop the app in the background. -->
+    <string name="settings_float_battery_optimized">பேட்டரி உபயோகம்: மேம்படுத்தப்பட்டது</string>
+    <!-- Battery status line: the app is exempt from battery optimisation. -->
+    <string name="settings_float_battery_unrestricted">பேட்டரி உபயோகம்: கட்டுப்பாடற்றது</string>
+    <!-- Button that opens the system settings page of this app. -->
+    <string name="settings_float_battery_open">பேட்டரி அமைப்புகளைத் திற</string>
+
+    <!-- Section header. -->
+    <string name="settings_about">அறிமுகம்</string>
+    <string name="settings_about_privacy">அறிமுகம் &amp; தனியுரிமை</string>
+    <!-- Summary of the About & privacy row. -->
+    <string name="settings_about_summary">விளம்பரங்கள் இல்லை, கணக்கு இல்லை, எதுவும் மொபைலை விட்டு வெளியேறாது</string>
+    <string name="settings_privacy">இருப்பிடம் GPS-இலிருந்து படிக்கப்பட்டு இந்த மொபைலிலேயே செயலாக்கப்படுகிறது. எதுவும் ஒருபோதும் பதிவேற்றப்படுவதில்லை. விளம்பரங்கள் இல்லை, கண்காணிப்பு இல்லை, கணக்கு இல்லை. நீங்கள் நீக்கும் வரை பயணங்கள் சாதனச் சேமிப்பகத்திலேயே இருக்கும்.</string>
+    <!-- %1$s: version number such as 1.0.0. -->
+    <string name="settings_version">பதிப்பு %1$s</string>
+    <!-- Label before the license name. -->
+    <string name="settings_license">உரிமம்</string>
+    <!-- Label before the source code address. -->
+    <string name="settings_source">மூலக் குறியீடு</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_expanded">விரிக்கப்பட்டது</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_collapsed">சுருக்கப்பட்டது</string>
+</resources>

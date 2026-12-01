@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live screen: top bar -->
+
+    <!-- GPS status pill while waiting for a fix. -->
+    <string name="gps_searching">தேடுகிறது</string>
+    <!-- GPS status pill while waiting for a fix. %1$s: satellites used, %2$s: satellites in view, e.g. "Searching · 4 of 11". -->
+    <string name="gps_searching_sats">தேடுகிறது · %2$s இல் %1$s</string>
+    <!-- GPS status pill with a good fix. %1$s: accuracy in metres, e.g. "GPS ±5 m". -->
+    <string name="gps_good">GPS ±%1$s m</string>
+    <!-- GPS status pill with an imprecise fix. %1$s: accuracy in metres. -->
+    <string name="gps_weak">பலவீனமான GPS ±%1$s m</string>
+    <!-- GPS status pill when location is switched off in system settings. -->
+    <string name="gps_off">இருப்பிடம் ஆஃப்</string>
+    <!-- Line under the speed when fixes stopped arriving (tunnel, indoors). -->
+    <string name="gps_signal_lost">GPS சிக்னல் இல்லை</string>
+    <!-- Line under the speed before the first fix. -->
+    <string name="gps_finding">செயற்கைக்கோள்களைத் தேடுகிறது…</string>
+    <!-- Button under the speed when location is switched off; opens system location settings. -->
+    <string name="gps_turn_on">இருப்பிடத்தை இயக்கு</string>
+    <!-- Screen reader label of the unit chip. %1$s: current unit, e.g. "km/h". -->
+    <string name="unit_chip_description">அலகு %1$s. அலகை மாற்று.</string>
+    <!-- Screen reader label of the small vibration icon shown when the speed alert vibrates. -->
+    <string name="alert_indicator_vibrate">எச்சரிக்கை அதிரும்</string>
+    <!-- Screen reader label of the small bell icon shown when the speed alert chimes. -->
+    <string name="alert_indicator_chime">எச்சரிக்கை ஒலிக்கும்</string>
+
+    <!-- Live screen: gauge -->
+
+    <!-- Screen reader label of the gauge area. -->
+    <string name="gauge_description">வேக அளவி. பாணிகளுக்குப் பக்கவாட்டில் ஸ்வைப் செய்யவும், வேக எச்சரிக்கையை அமைக்க நீண்ட நேரம் அழுத்தவும், புள்ளிவிவரங்களுக்கு மேலே ஸ்வைப் செய்யவும்.</string>
+    <!-- Screen reader action on the gauge. -->
+    <string name="gauge_set_alert">வேக எச்சரிக்கையை அமை</string>
+    <!-- Screen reader action on the gauge and the Stats handle. -->
+    <string name="gauge_show_stats">புள்ளிவிவரங்களைக் காட்டு</string>
+    <!-- Gauge style names (settings and page dots). "Numeral" is giant digits. -->
+    <string name="gauge_numeral">எண்கள்</string>
+    <!-- Analog 270° dial gauge. -->
+    <string name="gauge_dial">டயல்</string>
+    <!-- Aircraft-style vertical speed tape. -->
+    <string name="gauge_tape">டேப்</string>
+    <!-- Calm colour glow that warms up near the limit. -->
+    <string name="gauge_ambient">சூழல்</string>
+    <!-- Screen reader label of a page dot. %1$s: gauge style name. -->
+    <string name="gauge_dot_description">%1$s அளவி</string>
+    <!-- Label above the limit mark on the speed bar. %1$s: limit number. Short, upper case where the script has case. -->
+    <string name="limit_label">வரம்பு %1$s</string>
+    <!-- Red tag while over the speed alert limit. %1$s: how many units over, e.g. "+7 over". -->
+    <string name="over_by">+%1$s அதிகம்</string>
+    <!-- Screen reader label of the speed bar while the alert is off. -->
+    <string name="limit_bar_off_description">வேக எச்சரிக்கை ஆஃப். வேக எச்சரிக்கையை அமை.</string>
+    <!-- Screen reader label of the speed bar. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="limit_bar_description">வேக எச்சரிக்கை %1$s. வேக எச்சரிக்கையை மாற்று.</string>
+    <!-- Hint after tapping the screen in "Speed only" mode. -->
+    <string name="speed_only_hint">புள்ளிவிவரங்களுக்கும் கட்டுப்பாடுகளுக்கும் மேலே ஸ்வைப் செய்யவும்</string>
+    <!-- Spoken when the speed goes over the alert limit. %1$s: spoken speed, %2$s: spoken limit. -->
+    <string name="speak_over_limit">வரம்பை மீறிவிட்டது. %1$s, வரம்பு %2$s.</string>
+    <!-- Spoken when no GPS speed is available. -->
+    <string name="speak_no_speed">GPS வேகம் இல்லை</string>
+
+    <!-- Live screen: bottom actions -->
+
+    <!-- Main button: shows the speed in a small display over other apps. Keep "Float" short; it is the feature name. -->
+    <string name="float_title">Float</string>
+    <!-- Subtitle of the Float button. -->
+    <string name="float_subtitle">ஆப்ஸின் மேல்</string>
+    <!-- Subtitle of the Float button while Float is shown. -->
+    <string name="float_running">இயங்குகிறது</string>
+    <string name="float_description">Float: பிற ஆப்ஸின் மேல் வேகத்தைக் காட்டு</string>
+    <!-- Head-up display button: mirrored speed to reflect in the windshield. Keep it very short. -->
+    <string name="hud_title">HUD</string>
+    <string name="hud_description">HUD: விண்ட்ஷீல்டுக்கான பிரதிபலித்த வேகம்</string>
+    <!-- Trip button while no trip records. -->
+    <string name="trip_start">பயணம் தொடங்கு</string>
+    <!-- Trip button title while a trip records. -->
+    <string name="trip_title">பயணம்</string>
+    <!-- Badge on the Trip button when trips start automatically. Very short. -->
+    <string name="trip_auto_badge">தானி</string>
+    <!-- Trip button subtitle while idle. -->
+    <string name="trip_tap_to_record">பதிவுசெய்ய தட்டவும்</string>
+    <!-- Trip button subtitle while idle with automatic trips on. -->
+    <string name="trip_starts_when_moving">நகரும்போது தொடங்கும்</string>
+    <!-- Trip button subtitle while paused. %1$s: distance so far, e.g. "3.4 km". -->
+    <string name="trip_paused_distance">இடைநிறுத்தம் · %1$s</string>
+    <!-- Screen reader label of the Trip button while idle. -->
+    <string name="trip_start_description">பயணத்தைப் பதிவுசெய்யத் தொடங்கு</string>
+    <!-- Screen reader label of the Trip button while recording. %1$s: distance so far. -->
+    <string name="trip_stop_description">பயணத்தை நிறுத்து, %1$s பதிவானது</string>
+    <!-- Short message after a trip starts. -->
+    <string name="trip_started">பயணப் பதிவு தொடங்கியது</string>
+    <!-- Handle at the bottom that opens the stats sheet. -->
+    <string name="stats_handle">புள்ளிவிவரம்</string>
+
+    <!-- Stats sheet -->
+
+    <string name="stats_title">இந்தப் பயணம்</string>
+    <!-- Badges next to the stats title: trip started automatically / recording / paused / not recording. Very short. -->
+    <string name="stats_badge_auto">தானி</string>
+    <string name="stats_badge_recording">பதிவு</string>
+    <string name="stats_badge_paused">இடைநிறுத்தம்</string>
+    <string name="stats_badge_off">ஆஃப்</string>
+    <!-- Opens the list of saved trips. -->
+    <string name="stats_history">வரலாறு</string>
+    <string name="stats_settings">அமைப்புகள்</string>
+    <string name="stats_last_90s">கடந்த 90 வினாடிகள்</string>
+    <!-- %1$s: limit with unit, e.g. "limit 80 km/h". -->
+    <string name="stats_limit">வரம்பு %1$s</string>
+    <!-- Screen reader label of the sparkline. %1$s: highest speed in the last 90 seconds, with unit. -->
+    <string name="sparkline_description">கடந்த 90 வினாடிகளின் வேகம், உச்சம் %1$s</string>
+    <!-- Max speed tile; "hold" tells the user a long-press resets it. -->
+    <string name="stats_max_hold">அதிகபட்சம் · அழுத்திப் பிடி</string>
+    <!-- Screen reader action that resets the max speed. -->
+    <string name="stats_reset_max">அதிகபட்சத்தை மீட்டமை</string>
+    <string name="stats_max">அதிகபட்சம்</string>
+    <!-- Moving average speed, long label. -->
+    <string name="stats_average">சராசரி</string>
+    <!-- Moving average speed, short label for the landscape side panel. -->
+    <string name="stats_avg">சரா.</string>
+    <string name="stats_distance">தூரம்</string>
+    <string name="stats_moving_time">நகர்வு நேரம்</string>
+    <!-- Moving time, short label for the landscape side panel. -->
+    <string name="stats_moving">நகர்வு</string>
+    <string name="stats_altitude">உயரம்</string>
+    <string name="stats_heading">திசை</string>
+    <!-- Lifetime distance; it is never reset. -->
+    <string name="stats_odometer">ஓடோமீட்டர் · ஒருபோதும் மீட்டமைக்காது</string>
+    <string name="stats_speed_only">வேகம் மட்டும்</string>
+    <string name="stats_speed_only_summary">எண்ணைத் தவிர மற்ற அனைத்தையும் மறை</string>
+
+    <!-- Speed alert sheet -->
+
+    <string name="alert_title">வேக எச்சரிக்கை</string>
+    <!-- Shown instead of the limit number while the alert is off. -->
+    <string name="alert_off">ஆஃப்</string>
+    <!-- Screen reader label of the ruler dial. -->
+    <string name="alert_ruler">வேக வரம்பு</string>
+    <string name="alert_lower">வரம்பை 1 குறை</string>
+    <string name="alert_raise">வரம்பை 1 உயர்த்து</string>
+    <!-- Hint under the ruler dial: it moves in steps of 1 and settles on nearby multiples of 5. -->
+    <string name="alert_hint">அளவுகோலை இழுக்கவும் · 1 ஆக நகரும், அருகிலுள்ள 5-இன் மடங்கில் நிற்கும்</string>
+    <string name="alert_vibrate">அதிர்வு</string>
+    <string name="alert_vibrate_summary">வரம்பை மீறும்போது இரண்டு சிறிய அதிர்வுகள்</string>
+    <string name="alert_chime">ஒலி</string>
+    <string name="alert_chime_summary">மென்மையான ஒலி, இசையின் மேலும் ஒலிக்கும்</string>
+
+    <!-- Location permission, shown in place over a preview of the speed -->
+
+    <string name="location_intro">உங்கள் வேகம், GPS-இலிருந்து.\nஎதுவும் உங்கள் மொபைலை விட்டு வெளியேறாது.</string>
+    <string name="location_allow">இருப்பிடத்தை அனுமதி</string>
+    <string name="location_fine_print">இலவசம், ஓப்பன் சோர்ஸ் · விளம்பரங்கள் இல்லை · கணக்கு இல்லை</string>
+    <string name="location_denied_title">வேகத்திற்கு உங்கள் இருப்பிடம் தேவை</string>
+    <string name="location_denied_text">Speedometer GPS-இலிருந்து வேகத்தைப் படிக்கிறது, எனவே இருப்பிடம் இல்லாமல் காட்ட எதுவும் இல்லை. உங்கள் நிலை இந்த மொபைலை விட்டு ஒருபோதும் வெளியேறாது.</string>
+    <string name="location_approximate_title">வேகத்திற்குத் துல்லியமான இருப்பிடம் தேவை</string>
+    <string name="location_approximate_text">தோராயமான இருப்பிடம் சில கிலோமீட்டர் வரை மட்டுமே துல்லியமானது, இது வேகத்தை அளக்கப் போதாது. Android கேட்கும்போது “துல்லியமானது” என்பதைத் தேர்ந்தெடுக்கவும்.</string>
+
+    <!-- Live screen: Tape and Ambient gauges -->
+
+    <!-- Tape gauge: label over the speed predicted 10 seconds ahead. Very short; shown upper case. -->
+    <string name="tape_in_10_s">10 வி-இல்</string>
+    <!-- Tape gauge: label over the speed alert limit value. Very short; shown upper case. -->
+    <string name="tape_limit">வரம்பு</string>
+    <!-- Tape gauge: label over the altitude tape. %1$s: length unit symbol, e.g. "m" or "ft". Very short; shown upper case. -->
+    <string name="tape_altitude">உயரம் · %1$s</string>
+    <!-- Screen reader label of the heading strip. %1$s: heading such as "284° W". -->
+    <string name="gauge_heading_description">திசை %1$s</string>
+    <!-- Screen reader label of the altitude readout. %1$s: altitude with unit such as "412 m". -->
+    <string name="gauge_altitude_description">உயரம் %1$s</string>
+    <!-- Ambient gauge: line under the speed when it equals the alert limit. -->
+    <string name="ambient_at_limit">வரம்பில் உள்ளது</string>
+    <!-- Ambient gauge: line under the speed. %1$s: how many units (km/h, mph or knots) under the alert limit. -->
+    <plurals name="ambient_under_limit">
+        <item quantity="one">வரம்பை விட %1$s குறைவு</item>
+        <item quantity="other">வரம்பை விட %1$s குறைவு</item>
+    </plurals>
+    <!-- Ambient gauge: line under the speed. %1$s: how many units over the alert limit. -->
+    <plurals name="ambient_over_limit">
+        <item quantity="one">வரம்பை விட %1$s அதிகம்</item>
+        <item quantity="other">வரம்பை விட %1$s அதிகம்</item>
+    </plurals>
+    <!-- Line under the speed before the first fix. %1$s: satellites used, %2$s: satellites in view, e.g. "Finding satellites · 4 of 11". -->
+    <string name="gps_finding_sats">செயற்கைக்கோள்களைத் தேடுகிறது · %2$s இல் %1$s</string>
+</resources>

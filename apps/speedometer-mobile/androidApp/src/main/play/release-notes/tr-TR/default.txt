@@ -1,0 +1,1 @@
+İlk sürüm: km/sa, mil/sa veya knot cinsinden anlık GPS hızı, diğer uygulamaların üzerinde yüzen hız göstergesi, aynalı HUD modu, hız uyarısı, geçmişli yolculuklar ve kilometre sayacı. Reklam yok, hesap yok, internet erişimi yok.

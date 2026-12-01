@@ -17,6 +17,7 @@ body:
         - "@plainoss/core"
         - "web-sun-tracker"
         - "sun-tracker-mobile"
+        - "speedometer-mobile"
         - "web-ar-ruler"
         - "ar-ruler-mobile"
         - "Other (Infrastructure / Tooling)"

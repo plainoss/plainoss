@@ -1,0 +1,1 @@
+First release: live GPS speed in km/h, mph or knots, a floating speedometer over other apps, HUD mirror mode, speed alert, trips with history and an odometer. No ads, no account, no internet access.

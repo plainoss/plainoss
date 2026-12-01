@@ -86,14 +86,8 @@ class OverlayFloatHost(private val app: SpeedometerApp, private val pip: PipHost
 
     private fun start(activity: ComponentActivity) {
         dismissExplainer()
-        try {
-            TripService.startFloat(activity)
-        } catch (_: IllegalStateException) {
-            // Not allowed from the background; the button is only on the visible screen.
-            return
-        } catch (_: SecurityException) {
-            return
-        }
+        // Refused only from the background; the button is only on the visible screen.
+        if (!TripService.startFloat(activity)) return
         // Let the app slip away so the user lands on their previous app with Float on top.
         activity.moveTaskToBack(true)
     }

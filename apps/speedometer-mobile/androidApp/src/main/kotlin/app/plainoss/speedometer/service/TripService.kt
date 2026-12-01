@@ -57,23 +57,25 @@ class TripService : LifecycleService(), SavedStateRegistryOwner {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
+        if (intent?.action == ACTION_STOP) {
+            // The notification's Stop arrives with the app in the background: no need (and on
+            // Android 12+ often no right) to enter the foreground again just to stop.
+            commandSeen = true
+            stopping = true
+            app.surfaces.float.detach()
+            lifecycleScope.launch {
+                app.session.endTripUnattended()
+                finish()
+            }
+            return START_NOT_STICKY
+        }
         if (!enterForeground()) {
             finish()
             return START_NOT_STICKY
         }
         commandSeen = true
-        when (intent?.action) {
-            ACTION_STOP -> {
-                stopping = true
-                app.surfaces.float.detach()
-                lifecycleScope.launch {
-                    app.session.endTripUnattended()
-                    finish()
-                }
-                return START_NOT_STICKY
-            }
-            ACTION_FLOAT -> app.surfaces.float.attach(this)
-        }
+        stopping = false
+        if (intent?.action == ACTION_FLOAT) app.surfaces.float.attach(this)
         onState(app.session.state.value, app.surfaces.float.showing.value)
         // Not sticky: a location service cannot be restarted from the background anyway.
         return START_NOT_STICKY
@@ -157,14 +159,24 @@ class TripService : LifecycleService(), SavedStateRegistryOwner {
         private const val ACTION_STOP = "app.plainoss.speedometer.action.STOP"
         private const val REQUEST_STOP = 2
 
-        /** Keeps measuring in the background while a trip records. Call from the visible app only. */
-        fun start(context: Context) {
-            ContextCompat.startForegroundService(context, Intent(context, TripService::class.java))
-        }
+        /**
+         * Keeps measuring in the background while a trip records. Call from the visible app only;
+         * false when Android refused (started from the background, permission missing).
+         */
+        fun start(context: Context): Boolean = startForeground(context, Intent(context, TripService::class.java))
 
         /** Starts the service and asks the Float host to show its widget. Call from the visible app only. */
-        fun startFloat(context: Context) {
-            ContextCompat.startForegroundService(context, Intent(context, TripService::class.java).setAction(ACTION_FLOAT))
+        fun startFloat(context: Context): Boolean =
+            startForeground(context, Intent(context, TripService::class.java).setAction(ACTION_FLOAT))
+
+        private fun startForeground(context: Context, intent: Intent): Boolean = try {
+            ContextCompat.startForegroundService(context, intent)
+            true
+        } catch (_: IllegalStateException) {
+            // ForegroundServiceStartNotAllowedException (Android 12+) or background start limits.
+            false
+        } catch (_: SecurityException) {
+            false
         }
 
         /** The notification's Stop: removes Float and ends the trip (saved when history is on). */

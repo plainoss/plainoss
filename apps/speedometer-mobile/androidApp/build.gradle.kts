@@ -56,6 +56,12 @@ android {
         generateLocaleConfig = true
     }
 
+    lint {
+        // targetSdk 36 on purpose, like sun-tracker: it meets Play's target requirement and is
+        // the newest level we can test (API 36 images); move to 37 together with the house apps.
+        disable += "OldTargetApi"
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
@@ -112,12 +118,12 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     // Compose still pulls Espresso 3.5, whose input injection fails on Android 17.
     androidTestImplementation(libs.androidx.test.espresso.core)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.junit)
-    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.material3)

@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
@@ -75,7 +76,7 @@ fun SwitchRow(
 fun Badge(text: String, modifier: Modifier = Modifier, dim: Boolean = false) {
     val colors = SpeedTheme.colors
     Text(
-        text = text.uppercase(),
+        text = text.uppercase(LocalLocale.current.platformLocale),
         modifier = modifier
             .background(if (dim) colors.surface2 else colors.amber.copy(alpha = 0.14f), RoundedCornerShape(6.dp))
             .padding(horizontal = 6.dp, vertical = 3.dp),
@@ -87,15 +88,22 @@ fun Badge(text: String, modifier: Modifier = Modifier, dim: Boolean = false) {
 
 /** A stat with an upper-case label over a big tabular value and a small unit. */
 @Composable
-fun StatTile(label: String, value: String, modifier: Modifier = Modifier, unit: String? = null, dimmed: Boolean = false) {
+fun StatTile(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+    unit: String? = null,
+    dimmed: Boolean = false,
+    compact: Boolean = false,
+) {
     val colors = SpeedTheme.colors
     Column(
         modifier = modifier
             .background(colors.surface1, RoundedCornerShape(14.dp))
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = if (compact) 8.dp else 12.dp, vertical = 8.dp),
     ) {
         Text(
-            text = label.uppercase(),
+            text = label.uppercase(LocalLocale.current.platformLocale),
             style = LabelStyle.copy(fontSize = 11.sp, letterSpacing = 1.sp),
             color = colors.muted,
             maxLines = 1,
@@ -108,7 +116,7 @@ fun StatTile(label: String, value: String, modifier: Modifier = Modifier, unit: 
                     withStyle(SpanStyle(fontSize = 12.sp, color = colors.muted, fontWeight = FontWeight.Medium)) { append(" $unit") }
                 }
             },
-            style = NumeralStyle.copy(fontSize = 26.sp, lineHeight = 30.sp),
+            style = if (compact) NumeralStyle.copy(fontSize = 20.sp, lineHeight = 24.sp) else NumeralStyle.copy(fontSize = 26.sp, lineHeight = 30.sp),
             color = if (dimmed) colors.muted else colors.ink,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

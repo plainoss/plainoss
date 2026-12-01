@@ -44,10 +44,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -254,7 +255,8 @@ private fun LandscapeLive(c: LiveContent) {
                     verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
                 ) {
                     StatusLine(c.ui, c.callbacks.onOpenLocationSettings)
-                    SideStats(c.ui.speed)
+                    // Measured after the buttons, so on short screens the stats give way, not Float.
+                    SideStats(c.ui.speed, Modifier.weight(1f, fill = false))
                     LiveActionRow(
                         state = c.ui.speed,
                         floatShowing = c.ui.floatShowing,
@@ -263,6 +265,7 @@ private fun LandscapeLive(c: LiveContent) {
                         onHud = c.callbacks.onHud,
                         onTrip = c.onTrip,
                         minHeight = 52.dp,
+                        singleRow = true,
                     )
                 }
             }
@@ -418,31 +421,47 @@ private fun LimitRow(model: GaugeModel, onClick: () -> Unit, modifier: Modifier 
     }
 }
 
-/** Landscape: Max, Avg, Distance and Moving next to the number. */
+/**
+ * Landscape: Max, Avg, Distance and Moving next to the number, as a 2 × 2 grid when there
+ * is room, one compact row on short screens, or nothing when even that does not fit.
+ */
 @Composable
-private fun SideStats(state: SpeedState) {
+private fun SideStats(state: SpeedState, modifier: Modifier = Modifier) {
     val format = rememberSpeedFormat()
     val unit = state.settings.unit
     val stats = state.tripStats
     val speedSymbol = format.speedSymbol(unit)
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StatTile(stringResource(R.string.stats_max), format.int(unit.display(stats.maxMps)), Modifier.weight(1f), unit = speedSymbol)
-            StatTile(
-                stringResource(R.string.stats_avg),
-                stats.avgMps?.let { format.int(unit.display(it)) } ?: SpeedFormat.BLANK,
-                Modifier.weight(1f),
-                unit = speedSymbol,
-            )
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StatTile(
-                stringResource(R.string.stats_distance),
-                format.distanceNumber(stats.distanceM, unit.distanceUnit),
-                Modifier.weight(1f),
-                unit = format.distanceSymbol(unit.distanceUnit),
-            )
-            StatTile(stringResource(R.string.stats_moving), format.duration(stats.movingMs), Modifier.weight(1f))
+    val fontScale = LocalDensity.current.fontScale
+    val max = stringResource(R.string.stats_max)
+    val maxValue = format.int(unit.display(stats.maxMps))
+    val avg = stringResource(R.string.stats_avg)
+    val avgValue = stats.avgMps?.let { format.int(unit.display(it)) } ?: SpeedFormat.BLANK
+    val distance = stringResource(R.string.stats_distance)
+    val distanceValue = format.distanceNumber(stats.distanceM, unit.distanceUnit)
+    val distanceSymbol = format.distanceSymbol(unit.distanceUnit)
+    val moving = stringResource(R.string.stats_moving)
+    val movingValue = format.duration(stats.movingMs)
+    BoxWithConstraints(modifier) {
+        // A tile is its padding (16 dp) plus label and value lines, which grow with the font scale.
+        val tile = 16.dp + (15.dp + 30.dp) * fontScale
+        val compactTile = 16.dp + (15.dp + 24.dp) * fontScale
+        when {
+            maxHeight >= tile * 2 + 8.dp -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    StatTile(max, maxValue, Modifier.weight(1f), unit = speedSymbol)
+                    StatTile(avg, avgValue, Modifier.weight(1f), unit = speedSymbol)
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    StatTile(distance, distanceValue, Modifier.weight(1f), unit = distanceSymbol)
+                    StatTile(moving, movingValue, Modifier.weight(1f))
+                }
+            }
+            maxHeight >= compactTile -> Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                StatTile(max, maxValue, Modifier.weight(1f), compact = true)
+                StatTile(avg, avgValue, Modifier.weight(1f), compact = true)
+                StatTile(distance, distanceValue, Modifier.weight(1f), unit = distanceSymbol, compact = true)
+                StatTile(moving, movingValue, Modifier.weight(1.2f), compact = true)
+            }
         }
     }
 }
@@ -465,7 +484,8 @@ private fun LiveToast(text: String?, onDone: () -> Unit, modifier: Modifier = Mo
                 .testTag(LIVE_TOAST_TAG)
                 .background(colors.surface3, RoundedCornerShape(20.dp))
                 .padding(horizontal = 16.dp, vertical = 10.dp)
-                .clearAndSetSemantics { contentDescription = text.orEmpty() },
+                // Announced by screen readers like a system toast.
+                .semantics { liveRegion = LiveRegionMode.Polite },
             color = colors.ink,
             fontSize = 14.sp,
         )

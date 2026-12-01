@@ -55,7 +55,6 @@
 
     <string name="action_back">Back</string>
     <string name="action_done">Done</string>
-    <string name="action_cancel">Cancel</string>
     <!-- Opens this app's page in the system settings. -->
     <string name="action_open_settings">Open settings</string>
     <string name="action_try_again">Try again</string>

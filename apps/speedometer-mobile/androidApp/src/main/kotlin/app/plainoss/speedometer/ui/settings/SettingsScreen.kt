@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathBuilder
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -227,7 +228,7 @@ private fun alertSummary(settings: SpeedSettings, format: SpeedFormat): String {
 @Composable
 private fun Section(title: String) {
     Text(
-        title.uppercase(),
+        title.uppercase(LocalLocale.current.platformLocale),
         style = LabelStyle.copy(fontSize = 12.sp, letterSpacing = 1.6.sp),
         color = SpeedTheme.colors.amber,
         modifier = Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 6.dp).semantics { heading() },

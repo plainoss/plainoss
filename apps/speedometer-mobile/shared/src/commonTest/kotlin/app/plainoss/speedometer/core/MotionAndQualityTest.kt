@@ -42,6 +42,9 @@ class MotionAndQualityTest {
         assertEquals(FixQuality.Weak, FixQuality.of(12.1, 9, stale = false))
         assertEquals(FixQuality.Weak, FixQuality.of(5.0, 5, stale = false))
         assertEquals(FixQuality.Good, FixQuality.of(5.0, null, stale = false))
+        // A fix reported with 0 satellites used means the count is unknown (emulators, some chipsets).
+        assertEquals(FixQuality.Good, FixQuality.of(5.0, 0, stale = false))
+        assertEquals(FixQuality.Weak, FixQuality.of(20.0, 0, stale = false))
         assertEquals(FixQuality.Searching, FixQuality.of(5.0, 10, stale = true))
         assertEquals(FixQuality.Searching, FixQuality.of(null, 10, stale = false))
     }

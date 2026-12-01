@@ -40,6 +40,16 @@ class SpeedStateTest {
     }
 
     @Test
+    fun autoStartedTripNeverMovesLongerThanItLasts() {
+        val trace = Traces.drive(60, { t -> if (t < 5) 0.0 else 15.0 })
+        val states = Traces.history(SpeedState.initial(), trace)
+        for (s in states) assertTrue(s.tripStats.movingMs <= s.tripStats.elapsedMs, "moving ${s.tripStats.movingMs} > ${s.tripStats.elapsedMs}")
+        val end = states.last()
+        val summary = assertNotNull(SpeedActions.endTrip(end, end.nowMs, 0).summary)
+        assertTrue(summary.movingMs <= summary.durationMs, "moving ${summary.movingMs} > ${summary.durationMs}")
+    }
+
+    @Test
     fun beforeAnyFixEverythingIsSearching() {
         val s = SpeedActions.onTick(SpeedState.initial(), 5_000)
         assertTrue(s.dimmed)
@@ -140,7 +150,8 @@ class SpeedStateTest {
         assertEquals(TripStatus.Idle, s.trip.status)
         s = Traces.run(s, Traces.drive(30, { 12.0 }, startMs = T0 + 11_000))
         assertEquals(TripStatus.Recording, s.trip.status)
-        assertEquals(T0 + 11_000, s.trip.startMs)
+        // From the last slow fix: the interval up to the first fast fix is moving time too.
+        assertEquals(T0 + 10_000, s.trip.startMs)
 
         val end = SpeedActions.endTrip(s, T0 + 41_000, nowEpochMs = 1_800_000_000_000)
         assertNotNull(end.summary)

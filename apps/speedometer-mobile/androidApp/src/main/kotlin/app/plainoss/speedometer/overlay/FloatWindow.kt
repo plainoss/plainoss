@@ -10,6 +10,7 @@ import android.hardware.display.DisplayManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.Display
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
@@ -135,7 +136,7 @@ internal class FloatWindow(
                     snapFrom(0f, 0f)
                     return
                 }
-                if (System.currentTimeMillis() - styleClosedAtMs < TAP_AFTER_STYLE_MS) return
+                if (SystemClock.uptimeMillis() - styleClosedAtMs < TAP_AFTER_STYLE_MS) return
                 expand()
             }
             override fun onLongPress() {
@@ -494,7 +495,7 @@ internal class FloatWindow(
         layout.setViewTreeSavedStateRegistryOwner(service)
         layout.listener = object : FloatTouchLayout.Listener {
             override fun onOutside() {
-                styleClosedAtMs = System.currentTimeMillis()
+                styleClosedAtMs = SystemClock.uptimeMillis()
                 closeStyle()
             }
         }

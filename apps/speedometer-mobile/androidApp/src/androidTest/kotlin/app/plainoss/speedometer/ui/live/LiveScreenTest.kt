@@ -6,21 +6,29 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.then
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.plainoss.speedometer.LocationGate
 import app.plainoss.speedometer.SpeedUi
 import app.plainoss.speedometer.data.AppSettings
+import app.plainoss.speedometer.state.SpeedActions
 import app.plainoss.speedometer.ui.FakeActions
 import app.plainoss.speedometer.ui.Fixtures
 import app.plainoss.speedometer.ui.gauge.OVER_TAG
@@ -28,6 +36,7 @@ import app.plainoss.speedometer.ui.gauge.SPEED_DIGITS_TAG
 import app.plainoss.speedometer.ui.onboarding.LOCATION_CARD_TAG
 import app.plainoss.speedometer.ui.theme.SpeedTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -54,10 +63,8 @@ class LiveScreenTest {
         var ui by mutableStateOf(initial)
         actions.onChange = { ui = it }
         compose.setContent {
-            val config = when {
-                size != null -> DeviceConfigurationOverride.ForcedSize(size)
-                else -> DeviceConfigurationOverride.FontScale(fontScale)
-            }
+            val scale = DeviceConfigurationOverride.FontScale(fontScale)
+            val config = if (size != null) DeviceConfigurationOverride.ForcedSize(size) then scale else scale
             DeviceConfigurationOverride(config) {
                 SpeedTheme {
                     LiveScreen(ui, actions, callbacks, hudAvailable = true)
@@ -143,6 +150,40 @@ class LiveScreenTest {
     }
 
     @Test
+    fun narrowPhoneAtLargeFontKeepsEveryButtonLabelWhole() {
+        // Idle with auto-start: the longest Trip labels ("Start trip" + AUTO, "Starts when you move").
+        val idle = Fixtures.driving(72.0)
+        show(Fixtures.ui(SpeedActions.endTrip(idle, idle.nowMs, 0L).state), size = DpSize(360.dp, 740.dp), fontScale = 1.3f)
+        for (tag in listOf(FLOAT_BUTTON_TAG, HUD_BUTTON_TAG, TRIP_BUTTON_TAG)) {
+            compose.onNodeWithTag(tag).assertIsDisplayed()
+            assertNoTextOverflow(tag)
+        }
+    }
+
+    @Test
+    fun landscapeAtLargeFontKeepsFloatAndTripLabelsWhole() {
+        show(Fixtures.ui(Fixtures.driving(72.0)), size = DpSize(740.dp, 360.dp), fontScale = 1.3f)
+        for (tag in listOf(FLOAT_BUTTON_TAG, HUD_BUTTON_TAG, TRIP_BUTTON_TAG)) {
+            compose.onNodeWithTag(tag).assertIsDisplayed()
+            assertNoTextOverflow(tag)
+        }
+    }
+
+    /** Every text inside the node tagged [tag] is laid out without ellipsis or clipping. */
+    private fun assertNoTextOverflow(tag: String) {
+        val texts = compose.onAllNodes(hasAnyAncestor(hasTestTag(tag)) and hasText("", substring = true), useUnmergedTree = true)
+            .fetchSemanticsNodes()
+        assertTrue("no texts in $tag", texts.isNotEmpty())
+        for (node in texts) {
+            val layouts = mutableListOf<TextLayoutResult>()
+            node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+            val layout = layouts.single()
+            val cut = layout.multiParagraph.didExceedMaxLines || (0 until layout.lineCount).any(layout::isLineEllipsized)
+            assertFalse("${layout.layoutInput.text} is cut in $tag", cut)
+        }
+    }
+
+    @Test
     fun unitChipCyclesTheUnit() {
         show(Fixtures.ui(Fixtures.driving(72.0)))
         compose.onNodeWithTag(UNIT_CHIP_TAG).performClick()
@@ -156,7 +197,7 @@ class LiveScreenTest {
         compose.onNodeWithTag(GAUGE_AREA_TAG).performTouchInput { longClick() }
         compose.onNodeWithTag(ALERT_SHEET_TAG).assertExists()
         compose.onNodeWithTag(ALERT_VALUE_TAG).assertTextContains("80", substring = true)
-        compose.onNodeWithText("Raise limit by 1", useUnmergedTree = true).assertExists()
+        compose.onNodeWithContentDescription("Raise limit by 1", useUnmergedTree = true).assertExists()
     }
 
     @Test

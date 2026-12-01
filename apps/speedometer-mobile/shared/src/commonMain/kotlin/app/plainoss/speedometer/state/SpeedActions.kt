@@ -5,6 +5,7 @@ import app.plainoss.speedometer.core.LocationSample
 import app.plainoss.speedometer.core.SpeedFilter
 import app.plainoss.speedometer.core.SpeedMeasurement
 import app.plainoss.speedometer.core.SpeedUnit
+import app.plainoss.speedometer.core.TripAccumulator
 import app.plainoss.speedometer.core.Units
 import app.plainoss.speedometer.trip.SpeedSeries
 import app.plainoss.speedometer.trip.TripSummary
@@ -45,8 +46,10 @@ object SpeedActions {
         var armed = state.autoStartArmed || !motion.moving
         var trip = state.trip.clockTo(t)
         if (trip.status == TripStatus.Idle && settings.autoTrip && armed && motion.moving) {
-            // Back-date to the first fast fix so the confirming intervals belong to the trip.
-            val start = t - state.accumulator.startPending.movingMs
+            // Back-date to the first fast fix so the confirming intervals belong to the trip:
+            // the pending ones plus this fix's own interval, which the accumulator adds too.
+            val interval = state.accumulator.lastFixMs?.let { t - it }?.takeIf { it <= TripAccumulator.CONTINUOUS_MS } ?: 0L
+            val start = t - state.accumulator.startPending.movingMs - interval
             trip = started(start, t)
             armed = false
         }

@@ -18,12 +18,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -60,41 +60,55 @@ fun LimitBar(model: GaugeModel, modifier: Modifier = Modifier) {
     val over by animateFloatAsState(overTarget, tween(SPEED_TWEEN_MS), label = "bar-over")
 
     Column(modifier) {
-        Box(Modifier.fillMaxWidth().heightIn(min = 24.dp)) {
-            if (limit != null) {
-                Text(
-                    text = stringResource(R.string.limit_label, format.int(limit)),
-                    modifier = Modifier
-                        .align(Alignment.BottomStart)
-                        .padding(bottom = 4.dp)
-                        .layout { measurable, constraints ->
-                            val placeable = measurable.measure(constraints.copy(minWidth = 0))
-                            val width = constraints.maxWidth
-                            val centre = (width * LIMIT_MARK_FRACTION).roundToInt()
-                            val x = (centre - placeable.width / 2).coerceIn(0, (width - placeable.width).coerceAtLeast(0))
-                            layout(width, placeable.height) { placeable.placeRelative(x, 0) }
-                        },
-                    style = LabelStyle.copy(fontSize = 12.sp, letterSpacing = 0.8.sp),
-                    color = colors.muted,
-                    maxLines = 1,
-                )
-            }
-            androidx.compose.animation.AnimatedVisibility(
-                visible = model.over && !blank,
-                modifier = Modifier.align(Alignment.TopEnd),
-                enter = fadeIn() + slideInVertically { it / 4 },
-                exit = fadeOut() + slideOutVertically { it / 4 },
-            ) {
-                Text(
-                    text = stringResource(R.string.over_by, format.int(model.overBy)),
-                    modifier = Modifier
-                        .testTag(OVER_TAG)
-                        .background(colors.red, RoundedCornerShape(12.dp))
-                        .padding(horizontal = 9.dp, vertical = 3.dp),
-                    style = LabelStyle.copy(fontSize = 13.sp),
-                    color = colors.onRed,
-                    maxLines = 1,
-                )
+        // The label sits over the limit mark; the "+N over" tag at the end. When both are shown
+        // and would collide (high limits, narrow screens), the label slides toward the start.
+        val gap = 8.dp
+        Layout(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 24.dp),
+            content = {
+                Box(Modifier.layoutId(LABEL_ID)) {
+                    if (limit != null) {
+                        Text(
+                            text = stringResource(R.string.limit_label, format.int(limit)),
+                            modifier = Modifier.padding(bottom = 4.dp),
+                            style = LabelStyle.copy(fontSize = 12.sp, letterSpacing = 0.8.sp),
+                            color = colors.muted,
+                            maxLines = 1,
+                        )
+                    }
+                }
+                Box(Modifier.layoutId(TAG_ID)) {
+                    androidx.compose.animation.AnimatedVisibility(
+                        visible = model.over && !blank,
+                        enter = fadeIn() + slideInVertically { it / 4 },
+                        exit = fadeOut() + slideOutVertically { it / 4 },
+                    ) {
+                        Text(
+                            text = stringResource(R.string.over_by, format.int(model.overBy)),
+                            modifier = Modifier
+                                .testTag(OVER_TAG)
+                                .background(colors.red, RoundedCornerShape(12.dp))
+                                .padding(horizontal = 9.dp, vertical = 3.dp),
+                            style = LabelStyle.copy(fontSize = 13.sp),
+                            color = colors.onRed,
+                            maxLines = 1,
+                        )
+                    }
+                }
+            },
+        ) { measurables, constraints ->
+            val loose = constraints.copy(minWidth = 0, minHeight = 0)
+            val label = measurables.first { it.layoutId == LABEL_ID }.measure(loose)
+            val tag = measurables.first { it.layoutId == TAG_ID }.measure(loose)
+            val width = constraints.maxWidth
+            val height = maxOf(label.height, tag.height).coerceIn(constraints.minHeight, constraints.maxHeight)
+            val centre = (width * LIMIT_MARK_FRACTION).roundToInt()
+            val tagStart = width - tag.width
+            val labelEnd = if (tag.width > 0) tagStart - gap.roundToPx() else width
+            val x = (centre - label.width / 2).coerceAtMost(labelEnd - label.width).coerceIn(0, (width - label.width).coerceAtLeast(0))
+            layout(width, height) {
+                label.placeRelative(x, height - label.height)
+                tag.placeRelative(tagStart, 0)
             }
         }
         Canvas(Modifier.fillMaxWidth().height(16.dp)) {
@@ -117,6 +131,9 @@ fun LimitBar(model: GaugeModel, modifier: Modifier = Modifier) {
         }
     }
 }
+
+private const val LABEL_ID = "limit_label"
+private const val TAG_ID = "over_tag"
 
 /** Test tag of the "+N over" tag. */
 const val OVER_TAG = "over_tag"

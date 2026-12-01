@@ -13,11 +13,13 @@ enum class FixQuality {
 
         /**
          * Good needs accuracy ≤ 12 m and at least 6 satellites in the fix. When the device
-         * never reports satellites ([satsUsed] null) accuracy alone decides.
+         * never reports satellites ([satsUsed] null, or 0 alongside a fix, which a real GNSS fix
+         * cannot have and only emulators and some chipsets without GnssStatus report) accuracy
+         * alone decides.
          */
         fun of(hAccM: Double?, satsUsed: Int?, stale: Boolean): FixQuality = when {
             stale || hAccM == null -> Searching
-            hAccM <= GOOD_MAX_ACCURACY_M && (satsUsed == null || satsUsed >= GOOD_MIN_SATS) -> Good
+            hAccM <= GOOD_MAX_ACCURACY_M && (satsUsed == null || satsUsed <= 0 || satsUsed >= GOOD_MIN_SATS) -> Good
             else -> Weak
         }
     }

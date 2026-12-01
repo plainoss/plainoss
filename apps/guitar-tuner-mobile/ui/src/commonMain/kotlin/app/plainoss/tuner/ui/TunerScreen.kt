@@ -1,5 +1,8 @@
 package app.plainoss.tuner.ui
 
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.background
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -157,21 +160,29 @@ internal fun TunerScreen(
             val landscape = maxWidth > maxHeight && maxWidth > 560.dp
             val compact = maxHeight < 460.dp
             val m = model.copy(compact = compact)
+            // Gauges, note names, cents and the headstock picture an instrument, so they keep
+            // left-to-right layout in Arabic and Urdu (no "3D" or "14¢−"); the hint text itself
+            // still follows its own script direction.
             val display: @Composable (Modifier) -> Unit = { mod ->
-                when (settings.style) {
-                    DisplayStyle.Dial -> DialDisplay(m, mod)
-                    DisplayStyle.Strobe -> StrobeDisplay(m, mod)
-                    DisplayStyle.Field -> FieldDisplay(m, mod.padding(vertical = 10.dp))
-                    DisplayStyle.Trace -> TraceDisplay(m, mod)
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    when (settings.style) {
+                        DisplayStyle.Dial -> DialDisplay(m, mod)
+                        DisplayStyle.Strobe -> StrobeDisplay(m, mod)
+                        DisplayStyle.Field -> FieldDisplay(m, mod.padding(vertical = 10.dp))
+                        DisplayStyle.Trace -> TraceDisplay(m, mod)
+                    }
                 }
             }
             val controls: @Composable () -> Unit = {
                 ModeSwitch(settings.mode, controller::setMode, Modifier.padding(vertical = 8.dp))
-                Headstock(
-                    tuning = state.tuning, naming = settings.naming, active = active, done = state.done,
-                    leftHanded = settings.leftHanded, onSelect = controller::selectString, onPlay = controller::playReference,
-                    modifier = Modifier.padding(bottom = 12.dp),
-                )
+                // Mirrored only by the left-handed setting, never by the language.
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    Headstock(
+                        tuning = state.tuning, naming = settings.naming, active = active, done = state.done,
+                        leftHanded = settings.leftHanded, onSelect = controller::selectString, onPlay = controller::playReference,
+                        modifier = Modifier.padding(bottom = 12.dp),
+                    )
+                }
             }
             if (landscape) {
                 Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {

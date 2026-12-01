@@ -67,4 +67,9 @@ tasks.named<Test>("jvmTest") {
     systemProperty("tuner.screensDir", layout.buildDirectory.dir("screens").get().asFile.absolutePath)
     // Store screenshots render only on request: -Ptuner.storeShots=true
     systemProperty("tuner.storeShots", providers.gradleProperty("tuner.storeShots").orElse("false").get())
+    // Locale("in").language stays "in" (Android's code for Indonesian, used by values-in) for store renders.
+    systemProperty("java.locale.useOldISOCodes", "true")
+    // Optional subset for quick iteration: -Ptuner.storeLocales=de-DE,ar (default: every listing locale)
+    systemProperty("tuner.storeLocales", providers.gradleProperty("tuner.storeLocales").orElse("").get())
+    systemProperty("tuner.storeBatch", providers.gradleProperty("tuner.storeBatch").orElse("6").get())
 }

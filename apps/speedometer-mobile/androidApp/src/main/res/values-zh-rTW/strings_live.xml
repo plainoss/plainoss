@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live screen: top bar -->
+
+    <!-- GPS status pill while waiting for a fix. -->
+    <string name="gps_searching">搜尋中</string>
+    <!-- GPS status pill while waiting for a fix. %1$s: satellites used, %2$s: satellites in view, e.g. "Searching · 4 of 11". -->
+    <string name="gps_searching_sats">搜尋中 · %1$s/%2$s</string>
+    <!-- GPS status pill with a good fix. %1$s: accuracy in metres, e.g. "GPS ±5 m". -->
+    <string name="gps_good">GPS ±%1$s m</string>
+    <!-- GPS status pill with an imprecise fix. %1$s: accuracy in metres. -->
+    <string name="gps_weak">GPS 訊號弱 ±%1$s m</string>
+    <!-- GPS status pill when location is switched off in system settings. -->
+    <string name="gps_off">定位功能已關閉</string>
+    <!-- Line under the speed when fixes stopped arriving (tunnel, indoors). -->
+    <string name="gps_signal_lost">GPS 訊號中斷</string>
+    <!-- Line under the speed before the first fix. -->
+    <string name="gps_finding">正在搜尋衛星…</string>
+    <!-- Button under the speed when location is switched off; opens system location settings. -->
+    <string name="gps_turn_on">開啟定位功能</string>
+    <!-- Screen reader label of the unit chip. %1$s: current unit, e.g. "km/h". -->
+    <string name="unit_chip_description">單位 %1$s。變更單位。</string>
+    <!-- Screen reader label of the small vibration icon shown when the speed alert vibrates. -->
+    <string name="alert_indicator_vibrate">警示時震動</string>
+    <!-- Screen reader label of the small bell icon shown when the speed alert chimes. -->
+    <string name="alert_indicator_chime">警示時響鈴</string>
+
+    <!-- Live screen: gauge -->
+
+    <!-- Screen reader label of the gauge area. -->
+    <string name="gauge_description">速度表。左右滑動切換樣式，長按設定超速警示，向上滑動查看統計資料。</string>
+    <!-- Screen reader action on the gauge. -->
+    <string name="gauge_set_alert">設定超速警示</string>
+    <!-- Screen reader action on the gauge and the Stats handle. -->
+    <string name="gauge_show_stats">查看統計資料</string>
+    <!-- Gauge style names (settings and page dots). "Numeral" is giant digits. -->
+    <string name="gauge_numeral">數字</string>
+    <!-- Analog 270° dial gauge. -->
+    <string name="gauge_dial">錶盤</string>
+    <!-- Aircraft-style vertical speed tape. -->
+    <string name="gauge_tape">刻度帶</string>
+    <!-- Calm colour glow that warms up near the limit. -->
+    <string name="gauge_ambient">氛圍</string>
+    <!-- Screen reader label of a page dot. %1$s: gauge style name. -->
+    <string name="gauge_dot_description">%1$s速度表</string>
+    <!-- Label above the limit mark on the speed bar. %1$s: limit number. Short, upper case where the script has case. -->
+    <string name="limit_label">速限 %1$s</string>
+    <!-- Red tag while over the speed alert limit. %1$s: how many units over, e.g. "+7 over". -->
+    <string name="over_by">超過 +%1$s</string>
+    <!-- Screen reader label of the speed bar while the alert is off. -->
+    <string name="limit_bar_off_description">超速警示已關閉。設定超速警示。</string>
+    <!-- Screen reader label of the speed bar. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="limit_bar_description">超速警示為 %1$s。變更超速警示。</string>
+    <!-- Hint after tapping the screen in "Speed only" mode. -->
+    <string name="speed_only_hint">向上滑動即可查看統計資料和控制項</string>
+    <!-- Spoken when the speed goes over the alert limit. %1$s: spoken speed, %2$s: spoken limit. -->
+    <string name="speak_over_limit">已超速。%1$s，速限 %2$s。</string>
+    <!-- Spoken when no GPS speed is available. -->
+    <string name="speak_no_speed">無 GPS 速度</string>
+
+    <!-- Live screen: bottom actions -->
+
+    <!-- Main button: shows the speed in a small display over other apps. Keep "Float" short; it is the feature name. -->
+    <string name="float_title">Float</string>
+    <!-- Subtitle of the Float button. -->
+    <string name="float_subtitle">浮在應用程式上</string>
+    <!-- Subtitle of the Float button while Float is shown. -->
+    <string name="float_running">執行中</string>
+    <string name="float_description">Float：在其他應用程式上方顯示速度</string>
+    <!-- Head-up display button: mirrored speed to reflect in the windshield. Keep it very short. -->
+    <string name="hud_title">HUD</string>
+    <string name="hud_description">HUD：為擋風玻璃鏡像顯示速度</string>
+    <!-- Trip button while no trip records. -->
+    <string name="trip_start">開始行程</string>
+    <!-- Trip button title while a trip records. -->
+    <string name="trip_title">行程</string>
+    <!-- Badge on the Trip button when trips start automatically. Very short. -->
+    <string name="trip_auto_badge">自動</string>
+    <!-- Trip button subtitle while idle. -->
+    <string name="trip_tap_to_record">輕觸即可記錄</string>
+    <!-- Trip button subtitle while idle with automatic trips on. -->
+    <string name="trip_starts_when_moving">移動時自動開始</string>
+    <!-- Trip button subtitle while paused. %1$s: distance so far, e.g. "3.4 km". -->
+    <string name="trip_paused_distance">已暫停 · %1$s</string>
+    <!-- Screen reader label of the Trip button while idle. -->
+    <string name="trip_start_description">開始記錄行程</string>
+    <!-- Screen reader label of the Trip button while recording. %1$s: distance so far. -->
+    <string name="trip_stop_description">停止行程，已記錄 %1$s</string>
+    <!-- Short message after a trip starts. -->
+    <string name="trip_started">已開始記錄行程</string>
+    <!-- Handle at the bottom that opens the stats sheet. -->
+    <string name="stats_handle">統計</string>
+
+    <!-- Stats sheet -->
+
+    <string name="stats_title">本次行程</string>
+    <!-- Badges next to the stats title: trip started automatically / recording / paused / not recording. Very short. -->
+    <string name="stats_badge_auto">自動</string>
+    <string name="stats_badge_recording">記錄中</string>
+    <string name="stats_badge_paused">已暫停</string>
+    <string name="stats_badge_off">關閉</string>
+    <!-- Opens the list of saved trips. -->
+    <string name="stats_history">歷史記錄</string>
+    <string name="stats_settings">設定</string>
+    <string name="stats_last_90s">最近 90 秒</string>
+    <!-- %1$s: limit with unit, e.g. "limit 80 km/h". -->
+    <string name="stats_limit">速限 %1$s</string>
+    <!-- Screen reader label of the sparkline. %1$s: highest speed in the last 90 seconds, with unit. -->
+    <string name="sparkline_description">最近 90 秒的速度，最高 %1$s</string>
+    <!-- Max speed tile; "hold" tells the user a long-press resets it. -->
+    <string name="stats_max_hold">最高 · 長按</string>
+    <!-- Screen reader action that resets the max speed. -->
+    <string name="stats_reset_max">重設最高速度</string>
+    <string name="stats_max">最高</string>
+    <!-- Moving average speed, long label. -->
+    <string name="stats_average">平均</string>
+    <!-- Moving average speed, short label for the landscape side panel. -->
+    <string name="stats_avg">平均</string>
+    <string name="stats_distance">距離</string>
+    <string name="stats_moving_time">行駛時間</string>
+    <!-- Moving time, short label for the landscape side panel. -->
+    <string name="stats_moving">行駛</string>
+    <string name="stats_altitude">海拔</string>
+    <string name="stats_heading">方向</string>
+    <!-- Lifetime distance; it is never reset. -->
+    <string name="stats_odometer">總里程 · 永不歸零</string>
+    <string name="stats_speed_only">只顯示速度</string>
+    <string name="stats_speed_only_summary">只顯示數字，隱藏其他一切</string>
+
+    <!-- Speed alert sheet -->
+
+    <string name="alert_title">超速警示</string>
+    <!-- Shown instead of the limit number while the alert is off. -->
+    <string name="alert_off">關閉</string>
+    <!-- Screen reader label of the ruler dial. -->
+    <string name="alert_ruler">速限</string>
+    <string name="alert_lower">速限降低 1</string>
+    <string name="alert_raise">速限提高 1</string>
+    <!-- Hint under the ruler dial: it moves in steps of 1 and settles on nearby multiples of 5. -->
+    <string name="alert_hint">拖曳刻度尺 · 每次移動 1，接近 5 的倍數時自動對齊</string>
+    <string name="alert_vibrate">震動</string>
+    <string name="alert_vibrate_summary">超速時短震兩下</string>
+    <string name="alert_chime">提示音</string>
+    <string name="alert_chime_summary">柔和的提示音，可在播放音樂時響起</string>
+
+    <!-- Location permission, shown in place over a preview of the speed -->
+
+    <string name="location_intro">你的速度，來自 GPS。\n任何資料都不會離開你的手機。</string>
+    <string name="location_allow">允許存取位置資訊</string>
+    <string name="location_fine_print">免費開源 · 無廣告 · 不需要帳號</string>
+    <string name="location_denied_title">顯示速度需要位置資訊</string>
+    <string name="location_denied_text">Speedometer 透過 GPS 讀取速度，沒有位置資訊就無法顯示任何內容。你的位置永遠不會離開這支手機。</string>
+    <string name="location_approximate_title">顯示速度需要精確位置</string>
+    <string name="location_approximate_text">概略位置只精確到幾公里，不足以測量速度。Android 詢問時請選擇「精確」。</string>
+
+    <!-- Live screen: Tape and Ambient gauges -->
+
+    <!-- Tape gauge: label over the speed predicted 10 seconds ahead. Very short; shown upper case. -->
+    <string name="tape_in_10_s">10 秒後</string>
+    <!-- Tape gauge: label over the speed alert limit value. Very short; shown upper case. -->
+    <string name="tape_limit">速限</string>
+    <!-- Tape gauge: label over the altitude tape. %1$s: length unit symbol, e.g. "m" or "ft". Very short; shown upper case. -->
+    <string name="tape_altitude">海拔 · %1$s</string>
+    <!-- Screen reader label of the heading strip. %1$s: heading such as "284° W". -->
+    <string name="gauge_heading_description">方向 %1$s</string>
+    <!-- Screen reader label of the altitude readout. %1$s: altitude with unit such as "412 m". -->
+    <string name="gauge_altitude_description">海拔 %1$s</string>
+    <!-- Ambient gauge: line under the speed when it equals the alert limit. -->
+    <string name="ambient_at_limit">已達速限</string>
+    <!-- Ambient gauge: line under the speed. %1$s: how many units (km/h, mph or knots) under the alert limit. -->
+    <plurals name="ambient_under_limit">
+        <item quantity="other">低於速限 %1$s</item>
+    </plurals>
+    <!-- Ambient gauge: line under the speed. %1$s: how many units over the alert limit. -->
+    <plurals name="ambient_over_limit">
+        <item quantity="other">超過速限 %1$s</item>
+    </plurals>
+    <!-- Line under the speed before the first fix. %1$s: satellites used, %2$s: satellites in view, e.g. "Finding satellites · 4 of 11". -->
+    <string name="gps_finding_sats">正在搜尋衛星 · %1$s/%2$s</string>
+</resources>

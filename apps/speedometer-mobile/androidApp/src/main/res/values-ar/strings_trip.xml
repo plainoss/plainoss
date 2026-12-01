@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Trip summary (after stopping a trip) -->
+
+    <!-- Title of the summary right after a trip ends. -->
+    <string name="summary_title_new">انتهت الرحلة</string>
+    <!-- Title of a trip opened from history, or one that was saved automatically. -->
+    <string name="summary_title">الرحلة</string>
+    <string name="summary_distance">المسافة</string>
+    <!-- Time from start to end, without manual pauses. -->
+    <string name="summary_duration">المدة</string>
+    <!-- Time spent actually moving (stops at lights are not counted). -->
+    <string name="summary_moving">وقت الحركة</string>
+    <string name="summary_average">المتوسط</string>
+    <string name="summary_max">الأقصى</string>
+    <!-- Lowest to highest altitude of the trip, e.g. "412–530 m". -->
+    <string name="summary_altitude">الارتفاع</string>
+    <!-- Altitude range value. %1$s: lowest, %2$s: highest, %3$s: unit symbol such as "m". -->
+    <string name="summary_altitude_range">%1$s–%2$s %3$s</string>
+    <!-- Line under the stats when the speed alert was exceeded. %1$s: total time over the limit, e.g. "3:12". -->
+    <string name="summary_over_limit_time">فوق الحد لمدة %1$s</string>
+    <!-- Keeps the trip in the on-device history. -->
+    <string name="summary_save">حفظ</string>
+    <!-- Throws the trip away (asks first). -->
+    <string name="summary_discard">تجاهل</string>
+    <!-- Removes a saved trip (asks first). -->
+    <string name="summary_delete">حذف</string>
+    <!-- Keeps the trip after the user pressed Discard or Delete. -->
+    <string name="summary_keep">الاحتفاظ</string>
+    <!-- Title of the in-screen confirmation before discarding a just finished trip. -->
+    <string name="summary_discard_title">هل تريد تجاهل هذه الرحلة؟</string>
+    <!-- Title of the in-screen confirmation before deleting a saved trip. -->
+    <string name="summary_delete_title">هل تريد حذف هذه الرحلة؟</string>
+    <!-- Body of the discard/delete confirmation. -->
+    <string name="summary_confirm_body">ستُزال من هذا الهاتف. لا يمكن التراجع عن ذلك.</string>
+    <!-- Subtitle part for a trip that was saved automatically (ended from the notification or after a long stop). -->
+    <string name="summary_saved">محفوظة</string>
+    <!-- Title of the hint shown when the trip is too short to be worth keeping. -->
+    <string name="summary_trivial_title">رحلة قصيرة جدًا</string>
+    <!-- Body of the short-trip hint. -->
+    <string name="summary_trivial_body">أقل من 50 م أو 10 ثوانٍ من الحركة. على الأرجح لا تحتاج إلى الاحتفاظ بها.</string>
+    <!-- Shown on the summary when the "Save trip history" setting is off. -->
+    <string name="summary_history_off">سجل الرحلات متوقف، لذا لن يتم الاحتفاظ بهذه الرحلة.</string>
+    <!-- Footer under the trip summary. -->
+    <string name="summary_on_device">محفوظة على هذا الهاتف فقط</string>
+    <!-- Shown when a trip from history could not be found (deleted elsewhere). -->
+    <string name="trip_not_found">لم تعد هذه الرحلة موجودة على هذا الهاتف.</string>
+
+    <!-- Trip chart -->
+
+    <!-- Chart legend: the speed line. -->
+    <string name="chart_legend_speed">السرعة</string>
+    <!-- Chart legend: shaded band between the slowest and fastest speed in each moment. -->
+    <string name="chart_legend_range">النطاق</string>
+    <!-- Chart legend: red shading where the speed alert was exceeded. -->
+    <string name="chart_legend_over">فوق الحد</string>
+    <!-- Chart legend: dashed line at the speed alert limit. -->
+    <string name="chart_legend_limit">الحد</string>
+    <!-- Label at the top speed marker on the chart. %1$s: speed number. -->
+    <string name="chart_max">الأقصى %1$s</string>
+    <!-- Label at the dashed limit line on the chart. %1$s: limit number. -->
+    <string name="chart_limit">الحد %1$s</string>
+    <!-- Screen reader description of the chart. %1$s: top speed with unit, %2$s: time into the trip such as "12:30". -->
+    <string name="chart_description">السرعة بمرور الوقت. أعلى سرعة %1$s بعد %2$s من بدء الرحلة.</string>
+    <!-- Appended to the chart description. %1$s: time over the limit such as "3:12". -->
+    <string name="chart_description_over">فوق الحد لمدة %1$s.</string>
+    <!-- Shown instead of the chart when the trip has no speed samples. -->
+    <string name="chart_empty">لم تُسجَّل أي سرعة</string>
+
+    <!-- Trip history -->
+
+    <string name="history_title">السجل</string>
+    <!-- Under the History title. -->
+    <string name="history_subtitle">على هذا الهاتف فقط · بلا حساب، بلا سحابة</string>
+    <!-- Empty history: title. -->
+    <string name="history_empty_title">لا توجد رحلات بعد</string>
+    <!-- Empty history: body. -->
+    <string name="history_empty_body">تظهر الرحلات المكتملة هنا، وتبقى على هذا الهاتف.</string>
+    <!-- Shown in history when the "Save trip history" setting is off. -->
+    <string name="history_off">سجل الرحلات متوقف. لن تُحفظ الرحلات الجديدة.</string>
+    <!-- Button in the History header that deletes every saved trip (asks first). -->
+    <string name="history_delete_all">حذف الكل</string>
+    <!-- Title of the in-screen confirmation before deleting all trips. %1$d: number of trips. -->
+    <plurals name="history_delete_all_title">
+        <item quantity="zero">هل تريد حذف %1$d رحلة؟</item>
+        <item quantity="one">هل تريد حذف %1$d رحلة؟</item>
+        <item quantity="two">هل تريد حذف الرحلتين (%1$d)؟</item>
+        <item quantity="few">هل تريد حذف كل الرحلات الـ %1$d؟</item>
+        <item quantity="many">هل تريد حذف كل الرحلات الـ %1$d؟</item>
+        <item quantity="other">هل تريد حذف كل الرحلات الـ %1$d؟</item>
+    </plurals>
+    <!-- Small label under the max speed in a history row. %1$s: speed unit such as "km/h". Shown upper case. -->
+    <string name="history_max_label">الأقصى %1$s</string>
+    <!-- Second line of a history row. %1$s: distance with unit, %2$s: duration such as "23 min". -->
+    <string name="history_row">%1$s · %2$s</string>
+    <!-- Screen reader label of a history row. %1$s: date and time, %2$s: distance, %3$s: duration, %4$s: max speed with unit. -->
+    <string name="history_row_description">رحلة في %1$s، %2$s، %3$s، أعلى سرعة %4$s</string>
+    <!-- Screen reader label of a history row that went over the speed alert. Same placeholders as history_row_description. -->
+    <string name="history_row_description_over">رحلة في %1$s، %2$s، %3$s، أعلى سرعة %4$s، تجاوزت الحد</string>
+    <!-- Screen reader action on a history row. -->
+    <string name="history_open">فتح الرحلة</string>
+
+    <!-- Dates and short durations -->
+
+    <!-- A date and a time together. %1$s: date such as "Tue, 3 Dec", %2$s: time such as "14:02". -->
+    <string name="trip_date_time">%1$s · %2$s</string>
+    <!-- A time range. %1$s: start time, %2$s: end time. -->
+    <string name="trip_time_range">%1$s–%2$s</string>
+    <!-- Short duration under an hour. %1$s: minutes. -->
+    <string name="duration_minutes">%1$s د</string>
+    <!-- Short duration of an hour or more. %1$s: hours, %2$s: minutes (two digits). -->
+    <string name="duration_hours_minutes">%1$s س %2$s د</string>
+    <!-- Short duration under a minute. %1$s: seconds. -->
+    <string name="duration_seconds">%1$s ث</string>
+</resources>

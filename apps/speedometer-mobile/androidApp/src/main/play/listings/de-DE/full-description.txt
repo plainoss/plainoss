@@ -1,0 +1,39 @@
+Keine Werbung. Kein Abo. Kein Tracking. Ein GPS-Tacho, der einfach dein Tempo zeigt.
+
+Das ist der PlainOSS-Ansatz: einfache Tools, kostenlos und Open Source, ohne unnötiges Drumherum. Kein Konto erforderlich, und die App hat überhaupt keinen Internetzugriff.
+
+App öffnen, und dein Tempo ist da. Kein Startbildschirm, keine Testphase, keine Bewertungsbitten. Große, ruhige Ziffern in km/h, mph oder Knoten, dazu eine GPS-Anzeige, die ehrlich sagt, wenn das Signal schwach ist oder noch gesucht wird.
+
+FLOAT: DEIN TEMPO ÜBER JEDER APP
+Behalte einen kleinen schwebenden Tacho über deinen Karten- und Navi-Apps, deiner Musik oder allem anderen: eine Tempoanzeige, die nicht im Weg ist. Zieh sie an jede Stelle; sie rastet am Rand ein und merkt sich ihren Platz. Wähle Pillen- oder runde Form, klein, mittel oder groß, und wie durchsichtig sie ist. Tippe für Tempo, Limit und Fahrtstrecke; zieh sie zum Schließen-Ziel, um sie zu beenden. Erlaubt dein Handy keine Anzeige über anderen Apps, kann das Tempo stattdessen im Bild-im-Bild-Modus erscheinen.
+
+HUD-MODUS
+Leg das Handy nachts unter die Windschutzscheibe und lies dein Tempo in der Scheibe. Die Ziffern sind gespiegelt, der Bildschirm bleibt hell und an. Doppeltippen schaltet die Spiegelung aus.
+
+TEMPO-ALARM
+Stell dein eigenes Limit mit einer schnellen Skala ein. Darüber wird die Zahl rot, der Rand pulsiert, und die App kann einmal vibrieren und einen kurzen Ton spielen. Kein Nerven: Der Ton wiederholt sich höchstens alle 30 Sekunden, und kleines Schwanken um das Limit löst ihn nicht erneut aus.
+
+ANZEIGEN
+Wische zwischen vier Stilen: riesige Ziffern mit Limit-Balken, ein klassisches Rundinstrument, ein laufendes Band und eine ruhige Farbanzeige. Querformat geht auch. Echtes Schwarz spart Strom auf OLED-Displays.
+
+FAHRTEN UND GESAMTKILOMETER
+Fahrten können von selbst starten, wenn du losfährst, und pausieren, wenn du anhältst, damit rote Ampeln deinen Schnitt nicht verderben. Sieh Strecke, Fahrzeit, Durchschnitts- und Höchsttempo, Höhe und Richtung, dazu ein Tempo-Diagramm mit markiertem Höchsttempo und Zeit über dem Limit. Speichere Fahrten in einem Verlauf auf deinem Handy oder schalte den Verlauf ab. Der Gesamtkilometerzähler zählt über alle Fahrten weiter.
+
+GENAU UND RUHIG
+Das Tempo kommt vom GPS deines Handys, geglättet so, dass es echter Beschleunigung folgt, ohne zu springen. Ein abgelegtes Handy zeigt 0, kurze Tunnel werden überbrückt, und GPS-Ausreißer werden aus Strecke und Höchsttempo herausgefiltert.
+
+PRIVAT VON GRUND AUF
+Kein Konto, keine Werbung, keine Analyse. Die App fordert keinen Internetzugriff an, daher können dein Standort und deine Fahrten dein Handy nicht verlassen. Der Fahrtverlauf liegt nur auf deinem Gerät und ist nicht in Cloud-Backups enthalten. Der Standort wird nur genutzt, während du die App ansiehst oder während Float oder eine Fahrt läuft, mit sichtbarer Benachrichtigung.
+
+BERECHTIGUNGEN
+Standort: um dein Tempo zu messen. Über anderen Apps einblenden: nur für Float. Benachrichtigungen: um zu zeigen, dass Float oder eine Fahrt läuft, mit einer Stopp-Taste.
+
+20 SPRACHEN
+Verfügbar auf Deutsch, Arabisch, Bengalisch, Chinesisch, Englisch, Französisch, Hindi, Indonesisch, Italienisch, Japanisch, Koreanisch, Marathi, Portugiesisch, Russisch, Spanisch, Tamil, Telugu, Türkisch, Urdu und Vietnamesisch.
+
+SICHERHEIT
+Richte Float, HUD und den Alarm vor der Fahrt ein und behalte die Straße im Blick. Das GPS-Tempo kann vom Tacho deines Fahrzeugs abweichen und in Tunneln oder zwischen hohen Gebäuden fehlen. Halte dich immer an die geltenden Tempolimits.
+
+OPEN SOURCE
+Sieh dir den Quellcode an, melde Probleme oder mach auf GitHub mit:
+https://github.com/plainoss/plainoss

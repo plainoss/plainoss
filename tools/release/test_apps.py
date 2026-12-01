@@ -36,6 +36,16 @@ class AppsTest(unittest.TestCase):
         manifest = (ROOT / "apps/guitar-tuner-mobile/androidApp/src/main/AndroidManifest.xml").read_text()
         self.assertNotIn("android.permission.INTERNET", manifest)
 
+    def test_speedometer_stays_offline_with_foreground_location(self):
+        permissions = apps.APPS["speedometer"]["permissions"]
+        self.assertNotIn("android.permission.INTERNET", permissions)
+        self.assertNotIn("android.permission.ACCESS_BACKGROUND_LOCATION", permissions)
+        manifest = (ROOT / "apps/speedometer-mobile/androidApp/src/main/AndroidManifest.xml").read_text()
+        for permission in permissions:
+            self.assertIn(permission, manifest)
+        self.assertNotIn("android.permission.INTERNET", manifest)
+        self.assertIn('foregroundServiceType="location"', manifest)
+
 
 if __name__ == "__main__":
     unittest.main()

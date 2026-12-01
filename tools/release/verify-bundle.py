@@ -84,7 +84,7 @@ def verify(args):
                 (manifest, android + "versionCode", str(args.version_code)),
                 (manifest, android + "versionName", args.version_name),
                 (manifest.find("uses-sdk"), android + "targetSdkVersion", "36"),
-                (manifest.find("uses-sdk"), android + "minSdkVersion", "26")]
+                (manifest.find("uses-sdk"), android + "minSdkVersion", app["minSdk"])]
     for element, attribute, value in expected:
         if element is None or element.get(attribute) != value:
             raise ValueError(f"Unexpected manifest value for {attribute}")

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">設定</string>
+
+    <!-- Section header. -->
+    <string name="settings_display">顯示</string>
+    <string name="settings_units">單位</string>
+    <!-- Units option: knots spelled out (the chip elsewhere shows "kn"). -->
+    <string name="settings_unit_knots">節</string>
+    <!-- Small note under the units. -->
+    <string name="settings_gps_note">GPS 速度通常比汽車儀表板上的速度略低，因為汽車速度表本來就設計得偏高。</string>
+    <string name="settings_gauge_style">速度表樣式</string>
+    <!-- Screen reader label of a gauge style choice. %1$s: style name such as "Dial". -->
+    <string name="settings_gauge_style_description">%1$s樣式</string>
+    <string name="settings_keep_screen_on">螢幕保持開啟</string>
+    <string name="settings_keep_screen_on_summary">Speedometer 開啟期間</string>
+    <string name="settings_true_black">純黑</string>
+    <string name="settings_true_black_summary">純黑背景，夜間使用 AMOLED 螢幕更舒適</string>
+    <!-- HUD = head-up display, the mirrored windshield mode. -->
+    <string name="settings_hud_boost">HUD 亮度增強</string>
+    <string name="settings_hud_boost_summary">擋風玻璃模式下使用最高亮度</string>
+
+    <!-- Section header. -->
+    <string name="settings_driving">駕駛</string>
+    <string name="settings_alert">超速警示</string>
+    <!-- Speed alert row summary when the alert is off. -->
+    <string name="settings_alert_off">關閉</string>
+    <!-- Speed alert row summary. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="settings_alert_vibrate_chime">%1$s · 震動和提示音</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_vibrate">%1$s · 震動</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_chime">%1$s · 提示音</string>
+    <!-- Speed alert row summary when neither vibration nor chime is on (only the screen turns red). %1$s: limit with unit. -->
+    <string name="settings_alert_silent">%1$s · 僅在螢幕上顯示</string>
+    <string name="settings_auto_trip">自動記錄行程</string>
+    <string name="settings_auto_trip_summary">移動時開始，停下時結束</string>
+    <string name="settings_auto_pause">自動暫停</string>
+    <string name="settings_auto_pause_summary">等紅燈和塞車時暫停計時</string>
+    <string name="settings_save_history">儲存行程歷史記錄</string>
+    <string name="settings_save_history_summary">將已結束的行程保存在這支手機上</string>
+
+    <!-- Section header for the floating speed display. Keep "Float" as the feature name. -->
+    <string name="settings_float">Float</string>
+    <!-- Title of the battery help card. -->
+    <string name="settings_float_battery_title">讓 Float 持續執行</string>
+    <!-- Body of the battery help card. -->
+    <string name="settings_float_battery_body">有些手機為了節省電力會關閉背景應用程式，這可能會停止 Float 和行程記錄。如果發生這種情況，請開啟 Speedometer 的電池設定，選擇「無限制」（部分手機為「不最佳化」）。</string>
+    <!-- Battery status line: the system may stop the app in the background. -->
+    <string name="settings_float_battery_optimized">電池用量：已最佳化</string>
+    <!-- Battery status line: the app is exempt from battery optimisation. -->
+    <string name="settings_float_battery_unrestricted">電池用量：無限制</string>
+    <!-- Button that opens the system settings page of this app. -->
+    <string name="settings_float_battery_open">開啟電池設定</string>
+
+    <!-- Section header. -->
+    <string name="settings_about">關於</string>
+    <string name="settings_about_privacy">關於與隱私權</string>
+    <!-- Summary of the About & privacy row. -->
+    <string name="settings_about_summary">無廣告，不需要帳號，任何資料都不會離開你的手機</string>
+    <string name="settings_privacy">位置資訊透過 GPS 讀取，並在這支手機上處理。絕不上傳任何資料。無廣告，無追蹤，不需要帳號。行程會保存在裝置儲存空間中，直到你將其刪除。</string>
+    <!-- %1$s: version number such as 1.0.0. -->
+    <string name="settings_version">版本 %1$s</string>
+    <!-- Label before the license name. -->
+    <string name="settings_license">授權</string>
+    <!-- Label before the source code address. -->
+    <string name="settings_source">原始碼</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_expanded">已展開</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_collapsed">已收合</string>
+</resources>

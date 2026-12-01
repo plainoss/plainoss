@@ -1,0 +1,39 @@
+Tanpa iklan. Tanpa langganan. Tanpa pelacakan. Spidometer GPS yang hanya menampilkan kecepatan Anda.
+
+Itulah pendekatan PlainOSS: alat sederhana, gratis dan open source, tanpa kerumitan yang tidak perlu. Tidak perlu akun, dan aplikasi ini sama sekali tidak punya akses internet.
+
+Buka aplikasinya dan kecepatan Anda langsung terlihat. Tanpa layar pembuka, tanpa masa uji coba, tanpa permintaan rating. Angka besar dan stabil dalam km/j, mph, atau knot, dengan indikator GPS yang jujur memberi tahu saat sinyal lemah atau masih dicari.
+
+FLOAT: KECEPATAN ANDA DI ATAS APLIKASI APA PUN
+Tampilkan spidometer kecil yang melayang di atas aplikasi peta dan navigasi, musik, atau apa pun: overlay kecepatan yang tidak mengganggu. Seret ke mana saja; ia menempel ke tepi dan mengingat posisinya. Pilih bentuk pil atau bulat, ukuran kecil, sedang, atau besar, dan tingkat transparansinya. Ketuk untuk melihat kecepatan, batas, dan jarak perjalanan; seret ke target tutup untuk berhenti. Jika ponsel Anda tidak mengizinkan tampilan di atas aplikasi lain, kecepatan bisa ditampilkan dalam picture-in-picture.
+
+MODE HUD
+Letakkan ponsel di bawah kaca depan pada malam hari dan baca kecepatan Anda di kaca. Angka dicerminkan, layar tetap pada kecerahan penuh dan tidak mati. Ketuk dua kali untuk mematikan cermin.
+
+PERINGATAN KECEPATAN
+Atur batas Anda sendiri dengan putaran cepat. Di atas batas, angka berubah merah, tepi layar berdenyut, dan aplikasi bisa bergetar sekali serta memutar bunyi singkat. Tidak mengganggu: bunyi diulang paling sering setiap 30 detik, dan naik-turun kecil di sekitar batas tidak memicunya lagi.
+
+PENGUKUR
+Geser di antara empat gaya: angka raksasa dengan bilah batas, jarum analog klasik, pita bergerak, dan layar warna ambien. Mode lanskap juga didukung. Hitam pekat menghemat daya di layar OLED.
+
+PERJALANAN DAN ODOMETER
+Perjalanan bisa dimulai sendiri saat Anda bergerak dan dijeda saat berhenti, jadi lampu merah tidak merusak rata-rata Anda. Lihat jarak, waktu bergerak, kecepatan rata-rata dan maksimum, ketinggian, dan arah, plus grafik kecepatan dari waktu ke waktu dengan kecepatan tertinggi dan waktu melebihi batas yang ditandai. Simpan perjalanan ke riwayat di ponsel, atau matikan riwayat. Odometer terus menghitung di semua perjalanan.
+
+AKURAT DAN STABIL
+Kecepatan berasal dari GPS ponsel dengan penghalusan yang mengikuti akselerasi nyata tanpa melompat-lompat. Ponsel yang diam menampilkan 0, terowongan pendek dijembatani, dan gangguan GPS disaring dari jarak dan kecepatan maksimum.
+
+PRIVASI SEJAK AWAL
+Tanpa akun, tanpa iklan, tanpa analitik. Aplikasi ini tidak meminta akses internet, jadi lokasi dan perjalanan Anda tidak bisa keluar dari ponsel. Riwayat perjalanan hanya disimpan di perangkat Anda dan tidak disertakan dalam cadangan cloud. Lokasi hanya digunakan saat Anda melihat aplikasi atau saat Float atau perjalanan berjalan, dengan notifikasi yang terlihat.
+
+IZIN
+Lokasi: untuk mengukur kecepatan Anda. Tampilkan di atas aplikasi lain: hanya untuk Float. Notifikasi: untuk menunjukkan bahwa Float atau perjalanan sedang berjalan, dengan tombol Berhenti.
+
+20 BAHASA
+Tersedia dalam bahasa Indonesia, Arab, Bengali, Hindi, Inggris, Italia, Jepang, Jerman, Korea, Marathi, Mandarin, Portugis, Prancis, Rusia, Spanyol, Tamil, Telugu, Turki, Urdu, dan Vietnam.
+
+KESELAMATAN
+Atur Float, HUD, dan peringatan sebelum berkendara, dan tetap fokus pada jalan. Kecepatan GPS bisa berbeda dari spidometer kendaraan dan mungkin tidak tersedia di terowongan atau di antara gedung tinggi. Selalu patuhi rambu batas kecepatan.
+
+OPEN SOURCE
+Lihat kode sumber, laporkan masalah, atau berkontribusi di GitHub:
+https://github.com/plainoss/plainoss

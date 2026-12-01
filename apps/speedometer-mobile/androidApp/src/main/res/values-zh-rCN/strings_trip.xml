@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Trip summary (after stopping a trip) -->
+
+    <!-- Title of the summary right after a trip ends. -->
+    <string name="summary_title_new">行程结束</string>
+    <!-- Title of a trip opened from history, or one that was saved automatically. -->
+    <string name="summary_title">行程</string>
+    <string name="summary_distance">距离</string>
+    <!-- Time from start to end, without manual pauses. -->
+    <string name="summary_duration">时长</string>
+    <!-- Time spent actually moving (stops at lights are not counted). -->
+    <string name="summary_moving">行驶时间</string>
+    <string name="summary_average">平均</string>
+    <string name="summary_max">最高</string>
+    <!-- Lowest to highest altitude of the trip, e.g. "412–530 m". -->
+    <string name="summary_altitude">海拔</string>
+    <!-- Altitude range value. %1$s: lowest, %2$s: highest, %3$s: unit symbol such as "m". -->
+    <string name="summary_altitude_range">%1$s–%2$s %3$s</string>
+    <!-- Line under the stats when the speed alert was exceeded. %1$s: total time over the limit, e.g. "3:12". -->
+    <string name="summary_over_limit_time">超速时长 %1$s</string>
+    <!-- Keeps the trip in the on-device history. -->
+    <string name="summary_save">保存</string>
+    <!-- Throws the trip away (asks first). -->
+    <string name="summary_discard">舍弃</string>
+    <!-- Removes a saved trip (asks first). -->
+    <string name="summary_delete">删除</string>
+    <!-- Keeps the trip after the user pressed Discard or Delete. -->
+    <string name="summary_keep">保留</string>
+    <!-- Title of the in-screen confirmation before discarding a just finished trip. -->
+    <string name="summary_discard_title">要舍弃此行程吗？</string>
+    <!-- Title of the in-screen confirmation before deleting a saved trip. -->
+    <string name="summary_delete_title">要删除此行程吗？</string>
+    <!-- Body of the discard/delete confirmation. -->
+    <string name="summary_confirm_body">它将从这部手机上消失，且无法撤消。</string>
+    <!-- Subtitle part for a trip that was saved automatically (ended from the notification or after a long stop). -->
+    <string name="summary_saved">已保存</string>
+    <!-- Title of the hint shown when the trip is too short to be worth keeping. -->
+    <string name="summary_trivial_title">行程很短</string>
+    <!-- Body of the short-trip hint. -->
+    <string name="summary_trivial_body">行驶不到 50 m 或 10 秒，可能不需要保留。</string>
+    <!-- Shown on the summary when the "Save trip history" setting is off. -->
+    <string name="summary_history_off">行程历史记录已关闭，因此不会保留此行程。</string>
+    <!-- Footer under the trip summary. -->
+    <string name="summary_on_device">仅保存在这部手机上</string>
+    <!-- Shown when a trip from history could not be found (deleted elsewhere). -->
+    <string name="trip_not_found">此行程已不在这部手机上。</string>
+
+    <!-- Trip chart -->
+
+    <!-- Chart legend: the speed line. -->
+    <string name="chart_legend_speed">速度</string>
+    <!-- Chart legend: shaded band between the slowest and fastest speed in each moment. -->
+    <string name="chart_legend_range">范围</string>
+    <!-- Chart legend: red shading where the speed alert was exceeded. -->
+    <string name="chart_legend_over">超速</string>
+    <!-- Chart legend: dashed line at the speed alert limit. -->
+    <string name="chart_legend_limit">限速</string>
+    <!-- Label at the top speed marker on the chart. %1$s: speed number. -->
+    <string name="chart_max">最高 %1$s</string>
+    <!-- Label at the dashed limit line on the chart. %1$s: limit number. -->
+    <string name="chart_limit">限速 %1$s</string>
+    <!-- Screen reader description of the chart. %1$s: top speed with unit, %2$s: time into the trip such as "12:30". -->
+    <string name="chart_description">速度随时间的变化。最高速度 %1$s，出现在行程开始后 %2$s。</string>
+    <!-- Appended to the chart description. %1$s: time over the limit such as "3:12". -->
+    <string name="chart_description_over">超速时长 %1$s。</string>
+    <!-- Shown instead of the chart when the trip has no speed samples. -->
+    <string name="chart_empty">未记录到速度</string>
+
+    <!-- Trip history -->
+
+    <string name="history_title">历史记录</string>
+    <!-- Under the History title. -->
+    <string name="history_subtitle">仅在这部手机上 · 无账号，无云端</string>
+    <!-- Empty history: title. -->
+    <string name="history_empty_title">还没有行程</string>
+    <!-- Empty history: body. -->
+    <string name="history_empty_body">已结束的行程会显示在这里，并保留在这部手机上。</string>
+    <!-- Shown in history when the "Save trip history" setting is off. -->
+    <string name="history_off">行程历史记录已关闭。新行程不会被保存。</string>
+    <!-- Button in the History header that deletes every saved trip (asks first). -->
+    <string name="history_delete_all">全部删除</string>
+    <!-- Title of the in-screen confirmation before deleting all trips. %1$d: number of trips. -->
+    <plurals name="history_delete_all_title">
+        <item quantity="other">要删除全部 %1$d 个行程吗？</item>
+    </plurals>
+    <!-- Small label under the max speed in a history row. %1$s: speed unit such as "km/h". Shown upper case. -->
+    <string name="history_max_label">最高 %1$s</string>
+    <!-- Second line of a history row. %1$s: distance with unit, %2$s: duration such as "23 min". -->
+    <string name="history_row">%1$s · %2$s</string>
+    <!-- Screen reader label of a history row. %1$s: date and time, %2$s: distance, %3$s: duration, %4$s: max speed with unit. -->
+    <string name="history_row_description">%1$s 的行程，%2$s，%3$s，最高速度 %4$s</string>
+    <!-- Screen reader label of a history row that went over the speed alert. Same placeholders as history_row_description. -->
+    <string name="history_row_description_over">%1$s 的行程，%2$s，%3$s，最高速度 %4$s，有超速</string>
+    <!-- Screen reader action on a history row. -->
+    <string name="history_open">打开行程</string>
+
+    <!-- Dates and short durations -->
+
+    <!-- A date and a time together. %1$s: date such as "Tue, 3 Dec", %2$s: time such as "14:02". -->
+    <string name="trip_date_time">%1$s · %2$s</string>
+    <!-- A time range. %1$s: start time, %2$s: end time. -->
+    <string name="trip_time_range">%1$s–%2$s</string>
+    <!-- Short duration under an hour. %1$s: minutes. -->
+    <string name="duration_minutes">%1$s 分钟</string>
+    <!-- Short duration of an hour or more. %1$s: hours, %2$s: minutes (two digits). -->
+    <string name="duration_hours_minutes">%1$s 小时 %2$s 分钟</string>
+    <!-- Short duration under a minute. %1$s: seconds. -->
+    <string name="duration_seconds">%1$s 秒</string>
+</resources>

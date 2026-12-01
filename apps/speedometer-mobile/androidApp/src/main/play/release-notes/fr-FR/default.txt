@@ -1,0 +1,1 @@
+Première version : vitesse GPS en direct en km/h, mph ou nœuds, un compteur flottant par-dessus les autres applis (Float), mode miroir HUD, alerte de vitesse, trajets avec historique et compteur total. Sans pub, sans compte, sans accès à Internet.

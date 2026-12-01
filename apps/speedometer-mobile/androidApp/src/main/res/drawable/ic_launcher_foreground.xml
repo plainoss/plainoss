@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- A 270° gauge centred at (54,56), radius 28: dim track, amber reading at 70 %, needle and hub.
+         Everything stays inside the 66 dp adaptive-icon safe circle. -->
+    <path android:strokeColor="#40FFB547" android:strokeWidth="6.5" android:strokeLineCap="round"
+        android:pathData="M34.201,75.799 A28,28 0 1 1 73.799,75.799" android:fillColor="#00000000" />
+    <path android:strokeColor="#FFFFB547" android:strokeWidth="6.5" android:strokeLineCap="round"
+        android:pathData="M34.201,75.799 A28,28 0 1 1 76.652,39.542" android:fillColor="#00000000" />
+    <path android:strokeColor="#FFEEF1EE" android:strokeWidth="4" android:strokeLineCap="round"
+        android:pathData="M54,56 L71.798,43.069" android:fillColor="#00000000" />
+    <path android:fillColor="#FFEEF1EE" android:pathData="M54,56 m-5.5,0 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0" />
+    <path android:fillColor="#FF0A0C0E" android:pathData="M54,56 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+</vector>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">الإعدادات</string>
+
+    <!-- Section header. -->
+    <string name="settings_display">العرض</string>
+    <string name="settings_units">الوحدات</string>
+    <!-- Units option: knots spelled out (the chip elsewhere shows "kn"). -->
+    <string name="settings_unit_knots">عقدة</string>
+    <!-- Small note under the units. -->
+    <string name="settings_gps_note">سرعة GPS عادةً أقل قليلًا من عداد سرعة سيارتك، فعدادات السيارات مصممة لتُظهر قراءة أعلى.</string>
+    <string name="settings_gauge_style">نمط العداد</string>
+    <!-- Screen reader label of a gauge style choice. %1$s: style name such as "Dial". -->
+    <string name="settings_gauge_style_description">نمط العداد %1$s</string>
+    <string name="settings_keep_screen_on">إبقاء الشاشة قيد التشغيل</string>
+    <string name="settings_keep_screen_on_summary">أثناء فتح Speedometer</string>
+    <string name="settings_true_black">أسود خالص</string>
+    <string name="settings_true_black_summary">خلفية سوداء بالكامل، مريحة على شاشات AMOLED ليلًا</string>
+    <!-- HUD = head-up display, the mirrored windshield mode. -->
+    <string name="settings_hud_boost">تعزيز سطوع HUD</string>
+    <string name="settings_hud_boost_summary">سطوع كامل في وضع الزجاج الأمامي</string>
+
+    <!-- Section header. -->
+    <string name="settings_driving">القيادة</string>
+    <string name="settings_alert">تنبيه السرعة</string>
+    <!-- Speed alert row summary when the alert is off. -->
+    <string name="settings_alert_off">متوقف</string>
+    <!-- Speed alert row summary. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="settings_alert_vibrate_chime">%1$s · اهتزاز ونغمة</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_vibrate">%1$s · اهتزاز</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_chime">%1$s · نغمة</string>
+    <!-- Speed alert row summary when neither vibration nor chime is on (only the screen turns red). %1$s: limit with unit. -->
+    <string name="settings_alert_silent">%1$s · على الشاشة فقط</string>
+    <string name="settings_auto_trip">تسجيل الرحلات تلقائيًا</string>
+    <string name="settings_auto_trip_summary">تبدأ عند التحرك وتنتهي عند التوقف</string>
+    <string name="settings_auto_pause">الإيقاف المؤقت التلقائي</string>
+    <string name="settings_auto_pause_summary">إيقاف المؤقت عند الإشارات وفي الزحام</string>
+    <string name="settings_save_history">حفظ سجل الرحلات</string>
+    <string name="settings_save_history_summary">الاحتفاظ بالرحلات المكتملة على هذا الهاتف</string>
+
+    <!-- Section header for the floating speed display. Keep "Float" as the feature name. -->
+    <string name="settings_float">Float</string>
+    <!-- Title of the battery help card. -->
+    <string name="settings_float_battery_title">إبقاء Float قيد التشغيل</string>
+    <!-- Body of the battery help card. -->
+    <string name="settings_float_battery_body">تغلق بعض الهواتف التطبيقات في الخلفية لتوفير البطارية، ما قد يوقف Float وتسجيل الرحلة. إذا حدث ذلك، فافتح إعدادات البطارية لتطبيق Speedometer واختر «غير مقيّد» (في بعض الهواتف: «عدم التحسين»).</string>
+    <!-- Battery status line: the system may stop the app in the background. -->
+    <string name="settings_float_battery_optimized">استخدام البطارية: محسَّن</string>
+    <!-- Battery status line: the app is exempt from battery optimisation. -->
+    <string name="settings_float_battery_unrestricted">استخدام البطارية: غير مقيّد</string>
+    <!-- Button that opens the system settings page of this app. -->
+    <string name="settings_float_battery_open">فتح إعدادات البطارية</string>
+
+    <!-- Section header. -->
+    <string name="settings_about">حول</string>
+    <string name="settings_about_privacy">حول التطبيق والخصوصية</string>
+    <!-- Summary of the About & privacy row. -->
+    <string name="settings_about_summary">بلا إعلانات، بلا حساب، لا شيء يغادر هاتفك</string>
+    <string name="settings_privacy">يُقرأ الموقع من GPS ويُعالَج على هذا الهاتف. لا يُرفع أي شيء، أبدًا. بلا إعلانات، بلا تتبع، بلا حساب. تبقى الرحلات في مساحة التخزين على الجهاز حتى تحذفها.</string>
+    <!-- %1$s: version number such as 1.0.0. -->
+    <string name="settings_version">الإصدار %1$s</string>
+    <!-- Label before the license name. -->
+    <string name="settings_license">الترخيص</string>
+    <!-- Label before the source code address. -->
+    <string name="settings_source">رمز المصدر</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_expanded">موسَّع</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_collapsed">مطوي</string>
+</resources>

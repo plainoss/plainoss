@@ -1,0 +1,39 @@
+Sans pub. Sans abonnement. Sans pistage. Un compteur de vitesse GPS qui affiche simplement votre vitesse.
+
+C'est l'approche PlainOSS : des outils simples, gratuits et open source, sans complications inutiles. Aucun compte requis, et l'appli n'a aucun accès à Internet.
+
+Ouvrez l'appli et votre vitesse est là. Pas d'écran de démarrage, pas d'essai, pas de demande de note. De grands chiffres stables en km/h, mph ou nœuds, avec un indicateur GPS qui vous dit honnêtement quand le signal est faible ou encore en recherche.
+
+FLOAT : VOTRE VITESSE PAR-DESSUS TOUTE APPLI
+Gardez un petit compteur flottant au-dessus de vos applis de cartes et de navigation, de votre musique ou de tout le reste : un affichage de vitesse qui ne gêne pas. Déplacez-le où vous voulez ; il se cale sur le bord et se souvient de sa place. Choisissez une forme pilule ou ronde, petite, moyenne ou grande, et son niveau de transparence. Touchez-le pour la vitesse, la limite et la distance du trajet ; faites-le glisser vers la cible de fermeture pour l'arrêter. Si votre téléphone n'autorise pas la superposition sur d'autres applis, la vitesse peut s'afficher en Picture-in-picture.
+
+MODE HUD
+Posez le téléphone sous le pare-brise la nuit et lisez votre vitesse dans la vitre. Les chiffres sont inversés, l'écran reste allumé à pleine luminosité. Appuyez deux fois pour désactiver le miroir.
+
+ALERTE DE VITESSE
+Réglez votre propre limite avec un cadran rapide. Au-delà, le chiffre passe au rouge, le bord pulse et l'appli peut vibrer une fois et jouer un court signal. Rien d'agaçant : le signal se répète au plus toutes les 30 secondes, et les petites variations autour de la limite ne le relancent pas.
+
+COMPTEURS
+Balayez entre quatre styles : des chiffres géants avec une barre de limite, un cadran analogique classique, une bande défilante et un écran de couleur d'ambiance. Le mode paysage fonctionne aussi. Le noir pur économise l'énergie sur les écrans OLED.
+
+TRAJETS ET COMPTEUR TOTAL
+Les trajets peuvent démarrer tout seuls quand vous roulez et se mettre en pause à l'arrêt, pour que les feux rouges ne gâchent pas votre moyenne. Consultez la distance, le temps en mouvement, la vitesse moyenne et maximale, l'altitude et le cap, ainsi qu'un graphique de vitesse dans le temps avec la vitesse maximale et les dépassements de limite. Enregistrez les trajets dans un historique sur votre téléphone, ou désactivez l'historique. Le compteur total continue de compter d'un trajet à l'autre.
+
+PRÉCIS ET STABLE
+La vitesse vient du GPS de votre téléphone, avec un lissage qui suit les vraies accélérations sans sauter. Un téléphone à l'arrêt affiche 0, les tunnels courts sont comblés et les erreurs GPS sont filtrées de la distance et de la vitesse maximale.
+
+CONFIDENTIEL PAR NATURE
+Pas de compte, pas de pub, pas d'analyse. L'appli ne demande pas l'accès à Internet : votre position et vos trajets ne peuvent pas quitter votre téléphone. L'historique des trajets est stocké uniquement sur votre appareil et n'est pas inclus dans les sauvegardes cloud. La position n'est utilisée que lorsque vous regardez l'appli ou pendant que Float ou un trajet est actif, avec une notification visible.
+
+AUTORISATIONS
+Localisation : pour mesurer votre vitesse. Superposition sur d'autres applis : uniquement pour Float. Notifications : pour indiquer que Float ou un trajet est actif, avec un bouton Arrêter.
+
+20 LANGUES
+Disponible en français, allemand, anglais, arabe, bengali, chinois, coréen, espagnol, hindi, indonésien, italien, japonais, marathi, portugais, russe, tamoul, télougou, turc, ourdou et vietnamien.
+
+SÉCURITÉ
+Réglez Float, le HUD et l'alerte avant de prendre la route, et gardez les yeux sur la route. La vitesse GPS peut différer du compteur de votre véhicule et être indisponible dans les tunnels ou entre de hauts immeubles. Respectez toujours les limitations de vitesse.
+
+OPEN SOURCE
+Consultez le code source, signalez un problème ou contribuez sur GitHub :
+https://github.com/plainoss/plainoss

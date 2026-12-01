@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "HUD" (head-up display) is the windshield mode: the phone lies under the windshield and
+         the glass reflects the mirrored speed. Keep "HUD" short; it is also a button label. -->
+
+    <!-- One-time hint, first line. Explains why the digits look backwards. -->
+    <string name="hud_hint_title">Chữ số được lật ngược để đọc đúng trên kính</string>
+    <!-- One-time hint, second line. -->
+    <string name="hud_hint_text">Đặt điện thoại nằm phẳng dưới kính chắn gió · nhấn đúp để bỏ lật</string>
+    <!-- Toggle button. Shown as "Mirror: on" / "Mirror: off". -->
+    <string name="hud_mirror_on">Lật gương: bật</string>
+    <string name="hud_mirror_off">Lật gương: tắt</string>
+    <!-- Screen reader name of the mirror toggle. -->
+    <string name="hud_mirror">Lật chữ số</string>
+    <!-- Button that leaves the HUD. -->
+    <string name="hud_exit">Thoát HUD</string>
+    <!-- Short message after a double-tap turned mirroring on. -->
+    <string name="hud_mirrored">Đã lật cho kính chắn gió</string>
+    <!-- Short message after a double-tap turned mirroring off. -->
+    <string name="hud_unmirrored">Tắt lật gương · để đọc trực tiếp</string>
+    <!-- Screen reader label of the HUD area. -->
+    <string name="hud_area_description">HUD trên kính chắn gió. Nhấn để hiện các nút điều khiển.</string>
+    <!-- Screen reader hint for tapping the HUD area. -->
+    <string name="hud_action_controls">Hiện nút điều khiển HUD</string>
+    <!-- Screen reader action that flips the mirroring (same as a double-tap). -->
+    <string name="hud_action_flip">Đảo lật gương</string>
+</resources>

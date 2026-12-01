@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "HUD" (head-up display) is the windshield mode: the phone lies under the windshield and
+         the glass reflects the mirrored speed. Keep "HUD" short; it is also a button label. -->
+
+    <!-- One-time hint, first line. Explains why the digits look backwards. -->
+    <string name="hud_hint_title">数字已镜像，在玻璃上看时方向正确</string>
+    <!-- One-time hint, second line. -->
+    <string name="hud_hint_text">将手机平放在挡风玻璃下方 · 点按两次取消镜像</string>
+    <!-- Toggle button. Shown as "Mirror: on" / "Mirror: off". -->
+    <string name="hud_mirror_on">镜像：开</string>
+    <string name="hud_mirror_off">镜像：关</string>
+    <!-- Screen reader name of the mirror toggle. -->
+    <string name="hud_mirror">镜像数字</string>
+    <!-- Button that leaves the HUD. -->
+    <string name="hud_exit">退出 HUD</string>
+    <!-- Short message after a double-tap turned mirroring on. -->
+    <string name="hud_mirrored">已为挡风玻璃镜像</string>
+    <!-- Short message after a double-tap turned mirroring off. -->
+    <string name="hud_unmirrored">镜像已关闭 · 适合直接查看</string>
+    <!-- Screen reader label of the HUD area. -->
+    <string name="hud_area_description">挡风玻璃 HUD。点按可显示控件。</string>
+    <!-- Screen reader hint for tapping the HUD area. -->
+    <string name="hud_action_controls">显示 HUD 控件</string>
+    <!-- Screen reader action that flips the mirroring (same as a double-tap). -->
+    <string name="hud_action_flip">切换镜像</string>
+</resources>

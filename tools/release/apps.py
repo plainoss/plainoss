@@ -19,6 +19,7 @@ APPS = {
         "consoleApp": "4974369210017680707",
         "notes": "internal.txt",
         "versionPrefix": "0.1",
+        "minSdk": "26",
     },
     "guitar-tuner": {
         "applicationId": "app.plainoss.tuner",
@@ -33,6 +34,29 @@ APPS = {
         # GPP reads default.txt for every track, so one file serves internal and production.
         "notes": "default.txt",
         "versionPrefix": "1.0",
+        "minSdk": "26",
+    },
+    "speedometer": {
+        "applicationId": "app.plainoss.speedometer",
+        "project": "apps/speedometer-mobile",
+        "workflow": "publish-speedometer-internal.yml",
+        "artifact": "speedometer-release",
+        "gradleChecks": ":shared:jvmTest :androidApp:testDebugUnitTest",
+        "requiresArCore": False,
+        # The privacy promise: foreground location only, and no network access at all.
+        "permissions": [
+            "android.permission.ACCESS_COARSE_LOCATION",
+            "android.permission.ACCESS_FINE_LOCATION",
+            "android.permission.FOREGROUND_SERVICE",
+            "android.permission.FOREGROUND_SERVICE_LOCATION",
+            "android.permission.POST_NOTIFICATIONS",
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            "android.permission.VIBRATE",
+        ],
+        "consoleApp": "4973121036815163337",
+        "notes": "default.txt",
+        "versionPrefix": "1.0",
+        "minSdk": "31",
     },
 }
 

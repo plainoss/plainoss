@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Plain Tuner</string>
+    <string name="welcome_body">拨一根弦，看该往哪边拧。</string>
+    <string name="welcome_point_offline">离线可用，无需账号</string>
+    <string name="welcome_point_ads">永无广告</string>
+    <string name="welcome_point_private">声音只在手机上分析，从不保存或发送</string>
+    <string name="welcome_start">开始调音</string>
+    <string name="welcome_mic_note">接下来，手机会请求麦克风权限。</string>
+    <string name="mic_title">调音器需要听到你的吉他</string>
+    <string name="mic_body">麦克风的声音在本机实时分析，不会录音，也不会发送到任何地方。</string>
+    <string name="mic_allow">允许使用麦克风</string>
+    <string name="mic_open_settings">打开设置</string>
+    <string name="mic_blocked_note">此应用的麦克风权限已关闭，请在系统设置中开启。</string>
+    <string name="mic_by_ear">改用听音调音</string>
+    <string name="mic_unavailable">麦克风被占用或不可用。请关闭其他正在使用麦克风的应用后重试。</string>
+    <string name="retry">重试</string>
+</resources>

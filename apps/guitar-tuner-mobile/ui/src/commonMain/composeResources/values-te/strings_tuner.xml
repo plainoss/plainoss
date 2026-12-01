@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">ఆటో</string>
+    <string name="mode_pick">తీగ ఎంపిక</string>
+    <string name="mode_chromatic">క్రోమాటిక్</string>
+    <string name="hint_play_any">ఏదైనా తీగను మీటండి</string>
+    <string name="hint_play_string">తీగ %1$d మీటండి · %2$s</string>
+    <string name="hint_chromatic">ఏదైనా స్వరం వాయించండి</string>
+    <string name="hint_hold">అలాగే మోగనివ్వండి…</string>
+    <string name="hint_in_tune">ట్యూన్‌లో ఉంది</string>
+    <string name="hint_tune_up">బిగించండి</string>
+    <string name="hint_tune_down">వదులు చేయండి</string>
+    <plurals name="hint_far_low">
+        <item quantity="one">బిగించండి · %1$d సెమిటోన్ తక్కువ</item>
+        <item quantity="other">బిగించండి · %1$d సెమిటోన్‌లు తక్కువ</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="one">చాలా ఎక్కువ · %1$d సెమిటోన్ వదులు చేయండి</item>
+        <item quantity="other">చాలా ఎక్కువ · %1$d సెమిటోన్‌లు వదులు చేయండి</item>
+    </plurals>
+    <string name="hint_hearing">వినిపిస్తోంది: %1$s</string>
+    <string name="hint_all_done">అన్ని తీగలు ట్యూన్‌లో ఉన్నాయి</string>
+    <string name="hint_too_noisy">శబ్దం ఎక్కువగా ఉంది, స్పష్టమైన స్వరం వినిపించడం లేదు. ఫోన్‌ను గిటార్‌కు దగ్గరగా పట్టుకోండి.</string>
+    <string name="hint_not_a_string">వినిపిస్తోంది: %1$s, ఈ ట్యూనింగ్‌లోని ఏ తీగకూ దగ్గరగా లేదు. మీరు ట్యూన్ చేస్తున్న తీగను ట్యాప్ చేయండి.</string>
+    <string name="hint_other_string">ఇది తీగ %1$d (%2$s) లా ఉంది</string>
+    <string name="strobe_left">చారలు ఎడమకు కదులుతున్నాయి · బిగించండి</string>
+    <string name="strobe_right">చారలు కుడికి కదులుతున్నాయి · వదులు చేయండి</string>
+    <string name="strobe_still">చారలు ఆగాయి · ట్యూన్‌లో ఉంది</string>
+    <string name="listening">వింటోంది</string>
+    <string name="hearing_sound">ధ్వని వినిపిస్తోంది</string>
+    <string name="a11y_flat">%1$s, %2$d సెంట్లు తక్కువ</string>
+    <string name="a11y_sharp">%1$s, %2$d సెంట్లు ఎక్కువ</string>
+    <string name="a11y_in_tune">%1$s, ట్యూన్‌లో ఉంది</string>
+    <string name="a11y_no_signal">ధ్వని కనుగొనబడలేదు</string>
+    <string name="a11y_string">తీగ %1$d, %2$s</string>
+    <string name="a11y_string_done">తీగ %1$d, %2$s, ట్యూన్‌లో ఉంది</string>
+    <plurals name="done_title">
+        <item quantity="one">%1$d తీగ ట్యూన్‌లో ఉంది</item>
+        <item quantity="other">మొత్తం %1$d తీగలు ట్యూన్‌లో ఉన్నాయి</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">మళ్లీ ట్యూన్ చేయండి</string>
+</resources>

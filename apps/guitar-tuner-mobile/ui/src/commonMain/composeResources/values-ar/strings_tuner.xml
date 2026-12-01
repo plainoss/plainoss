@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">تلقائي</string>
+    <string name="mode_pick">اختر الوتر</string>
+    <string name="mode_chromatic">كروماتيك</string>
+    <string name="hint_play_any">اعزف على أي وتر</string>
+    <string name="hint_play_string">اعزف الوتر %1$d · %2$s</string>
+    <string name="hint_chromatic">اعزف أي نغمة</string>
+    <string name="hint_hold">أبقِ الصوت…</string>
+    <string name="hint_in_tune">مضبوط</string>
+    <string name="hint_tune_up">شُدّ الوتر</string>
+    <string name="hint_tune_down">أرخِ الوتر</string>
+    <plurals name="hint_far_low">
+        <item quantity="zero">شُدّ الوتر · منخفض %1$d نصف درجة</item>
+        <item quantity="one">شُدّ الوتر · منخفض %1$d نصف درجة</item>
+        <item quantity="two">شُدّ الوتر · منخفض %1$d نصف درجة</item>
+        <item quantity="few">شُدّ الوتر · منخفض %1$d أنصاف درجات</item>
+        <item quantity="many">شُدّ الوتر · منخفض %1$d نصف درجة</item>
+        <item quantity="other">شُدّ الوتر · منخفض %1$d نصف درجة</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="zero">مرتفع جدًا · أرخِه %1$d نصف درجة</item>
+        <item quantity="one">مرتفع جدًا · أرخِه %1$d نصف درجة</item>
+        <item quantity="two">مرتفع جدًا · أرخِه %1$d نصف درجة</item>
+        <item quantity="few">مرتفع جدًا · أرخِه %1$d أنصاف درجات</item>
+        <item quantity="many">مرتفع جدًا · أرخِه %1$d نصف درجة</item>
+        <item quantity="other">مرتفع جدًا · أرخِه %1$d نصف درجة</item>
+    </plurals>
+    <string name="hint_hearing">يُسمَع %1$s</string>
+    <string name="hint_all_done">كل الأوتار مضبوطة</string>
+    <string name="hint_too_noisy">الضجيج عالٍ جدًا لسماع نغمة واضحة. قرّب الهاتف من الغيتار.</string>
+    <string name="hint_not_a_string">يُسمَع %1$s، بعيدًا عن كل أوتار هذا الدوزان. اضغط على الوتر الذي تضبطه.</string>
+    <string name="hint_other_string">يبدو أنه الوتر %1$d (%2$s)</string>
+    <string name="strobe_left">الخطوط تنساب يسارًا · شُدّ الوتر</string>
+    <string name="strobe_right">الخطوط تنساب يمينًا · أرخِ الوتر</string>
+    <string name="strobe_still">الخطوط ثابتة · مضبوط</string>
+    <string name="listening">يستمع</string>
+    <string name="hearing_sound">يُسمَع صوت</string>
+    <string name="a11y_flat">%1$s، منخفض %2$d سنت</string>
+    <string name="a11y_sharp">%1$s، مرتفع %2$d سنت</string>
+    <string name="a11y_in_tune">%1$s، مضبوط</string>
+    <string name="a11y_no_signal">لم يُرصَد أي صوت</string>
+    <string name="a11y_string">الوتر %1$d، %2$s</string>
+    <string name="a11y_string_done">الوتر %1$d، %2$s، مضبوط</string>
+    <plurals name="done_title">
+        <item quantity="zero">%1$d وتر مضبوط</item>
+        <item quantity="one">%1$d وتر مضبوط</item>
+        <item quantity="two">الوتران مضبوطان (%1$d)</item>
+        <item quantity="few">كل الأوتار الـ%1$d مضبوطة</item>
+        <item quantity="many">كل الأوتار الـ%1$d مضبوطة</item>
+        <item quantity="other">كل الأوتار الـ%1$d مضبوطة</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">الدوزنة مجددًا</string>
+</resources>

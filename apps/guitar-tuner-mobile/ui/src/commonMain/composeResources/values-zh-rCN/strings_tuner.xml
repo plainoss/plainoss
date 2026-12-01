@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">自动</string>
+    <string name="mode_pick">选弦</string>
+    <string name="mode_chromatic">半音阶</string>
+    <string name="hint_play_any">弹任意一根弦</string>
+    <string name="hint_play_string">弹第 %1$d 弦 · %2$s</string>
+    <string name="hint_chromatic">弹任意一个音</string>
+    <string name="hint_hold">保持住…</string>
+    <string name="hint_in_tune">已调准</string>
+    <string name="hint_tune_up">调高</string>
+    <string name="hint_tune_down">调低</string>
+    <plurals name="hint_far_low">
+        <item quantity="other">调高 · 低了 %1$d 个半音</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="other">太高 · 放松 %1$d 个半音</item>
+    </plurals>
+    <string name="hint_hearing">听到 %1$s</string>
+    <string name="hint_all_done">所有弦已调准</string>
+    <string name="hint_too_noisy">太吵了，听不清音符。请把手机靠近吉他。</string>
+    <string name="hint_not_a_string">听到 %1$s，与此定弦的每根弦都相差较远。请点按你正在调的弦。</string>
+    <string name="hint_other_string">听起来像第 %1$d 弦（%2$s）</string>
+    <string name="strobe_left">条纹左移 · 调高</string>
+    <string name="strobe_right">条纹右移 · 调低</string>
+    <string name="strobe_still">条纹静止 · 已调准</string>
+    <string name="listening">正在聆听</string>
+    <string name="hearing_sound">听到声音</string>
+    <string name="a11y_flat">%1$s，偏低 %2$d 音分</string>
+    <string name="a11y_sharp">%1$s，偏高 %2$d 音分</string>
+    <string name="a11y_in_tune">%1$s，已调准</string>
+    <string name="a11y_no_signal">未检测到声音</string>
+    <string name="a11y_string">第 %1$d 弦，%2$s</string>
+    <string name="a11y_string_done">第 %1$d 弦，%2$s，已调准</string>
+    <plurals name="done_title">
+        <item quantity="other">全部 %1$d 根弦已调准</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">重新调音</string>
+</resources>

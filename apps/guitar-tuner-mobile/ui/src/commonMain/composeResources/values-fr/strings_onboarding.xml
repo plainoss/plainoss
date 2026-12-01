@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Plain Tuner</string>
+    <string name="welcome_body">Jouez une corde. Voyez dans quel sens tourner.</string>
+    <string name="welcome_point_offline">Fonctionne hors ligne, sans compte</string>
+    <string name="welcome_point_ads">Jamais de pub</string>
+    <string name="welcome_point_private">Le son est analysé sur votre téléphone, jamais enregistré ni envoyé</string>
+    <string name="welcome_start">Commencer l’accordage</string>
+    <string name="welcome_mic_note">Votre téléphone va ensuite demander l’accès au micro.</string>
+    <string name="mic_title">L’accordeur doit entendre votre guitare</string>
+    <string name="mic_body">Le son du micro est analysé en direct sur ce téléphone. Rien n’est enregistré ni envoyé.</string>
+    <string name="mic_allow">Autoriser le micro</string>
+    <string name="mic_open_settings">Ouvrir les paramètres</string>
+    <string name="mic_blocked_note">L’accès au micro est désactivé pour cette app. Activez-le dans les paramètres système.</string>
+    <string name="mic_by_ear">Accorder plutôt à l’oreille</string>
+    <string name="mic_unavailable">Le micro est occupé ou indisponible. Fermez les autres apps qui l’utilisent et réessayez.</string>
+    <string name="retry">Réessayer</string>
+</resources>

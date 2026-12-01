@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">सेटिंग</string>
+    <string name="back">वापस</string>
+    <string name="save">सेव करें</string>
+    <string name="done">हो गया</string>
+    <string name="ref_title">रेफ़रेंस टोन</string>
+    <string name="ref_body">किसी तार पर टैप करके उसका सुर सुनें, फिर कान से मिलाएँ।</string>
+    <string name="ref_use_mic">माइक्रोफ़ोन इस्तेमाल करें</string>
+    <string name="ref_hint">ट्यूनर पर किसी तार को देर तक दबाकर उसका सुर सुनें।</string>
+    <string name="set_a4">रेफ़रेंस पिच</string>
+    <string name="set_a4_desc">पियानो या बैंड से मिलाएँ। 440 Hz मानक है; 432 और 442 भी आम हैं।</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">रेफ़रेंस पिच घटाएँ</string>
+    <string name="set_a4_raise">रेफ़रेंस पिच बढ़ाएँ</string>
+    <string name="set_display">डिस्प्ले</string>
+    <string name="set_display_desc">रोज़ की ट्यूनिंग के लिए डायल, बारीक सेटअप के लिए स्ट्रोब, दूर से पढ़ने के लिए फ़ील्ड, समय के साथ पिच देखने के लिए ट्रेस।</string>
+    <string name="style_dial">डायल</string>
+    <string name="style_strobe">स्ट्रोब</string>
+    <string name="style_field">फ़ील्ड</string>
+    <string name="style_trace">ट्रेस</string>
+    <string name="set_precision">सटीकता</string>
+    <string name="set_precision_desc">कितना पास होने पर ट्यून माना जाए। ज़्यादातर के लिए ±3 सेंट ठीक है; सेटअप के लिए ±1।</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">ट्यून होने पर अगले तार पर जाएँ</string>
+    <string name="set_advance_desc">“तार चुनें” मोड में।</string>
+    <string name="set_haptics">ट्यून होने पर वाइब्रेट करें</string>
+    <string name="set_lock_sound">ट्यून होने पर छोटी आवाज़</string>
+    <string name="set_keep_on">ट्यूनिंग के दौरान स्क्रीन चालू रखें</string>
+    <string name="set_tone">रेफ़रेंस टोन की आवाज़</string>
+    <string name="tone_pluck">तार जैसी</string>
+    <string name="tone_sine">शुद्ध</string>
+    <string name="set_naming">सुरों के नाम</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">Do Re Mi</string>
+    <string name="set_left">बाएँ हाथ वाला हेडस्टॉक</string>
+    <string name="set_theme">थीम</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="theme_black">काला</string>
+    <string name="about">Plain Tuner · कोई विज्ञापन नहीं · कोई ट्रैकिंग नहीं · ओपन सोर्स</string>
+</resources>

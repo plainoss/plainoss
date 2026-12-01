@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tuning_title">Stimmung</string>
+    <string name="instrument_guitar">Gitarre</string>
+    <string name="instrument_bass">Bass</string>
+    <string name="instrument_ukulele">Ukulele</string>
+    <string name="your_tunings">Deine Stimmungen</string>
+    <string name="recent_tunings">Zuletzt verwendet</string>
+    <string name="new_custom">Neue eigene Stimmung</string>
+    <string name="delete_tuning">%1$s löschen</string>
+    <string name="tuning_std">Standard</string>
+    <string name="tuning_dropd">Drop D</string>
+    <string name="tuning_half">Halbton tiefer</string>
+    <string name="tuning_dstd">D-Standard</string>
+    <string name="tuning_dropc">Drop C</string>
+    <string name="tuning_dadgad">DADGAD</string>
+    <string name="tuning_openg">Open G</string>
+    <string name="tuning_opend">Open D</string>
+    <string name="tuning_opene">Open E</string>
+    <string name="tuning_openc">Open C</string>
+    <string name="tuning_std7">7-Saiter Standard</string>
+    <string name="tuning_bass4">Standard 4-Saiter</string>
+    <string name="tuning_bass5">Standard 5-Saiter</string>
+    <string name="tuning_bass6">Standard 6-Saiter</string>
+    <string name="tuning_bassdropd">Drop D</string>
+    <string name="tuning_basshalf">Halbton tiefer</string>
+    <string name="tuning_uke">Standard (hohes G)</string>
+    <string name="tuning_ukelow">Tiefes G</string>
+    <string name="tuning_ukeD">D-Stimmung</string>
+    <string name="tuning_ukebari">Bariton</string>
+    <string name="custom_title">Neue Stimmung</string>
+    <string name="custom_name">Name</string>
+    <string name="custom_name_default">Meine Stimmung</string>
+    <string name="custom_strings">Saiten, von tief nach hoch</string>
+    <string name="custom_string_count">Anzahl der Saiten</string>
+    <string name="custom_fewer">Saite entfernen</string>
+    <string name="custom_more">Saite hinzufügen</string>
+    <string name="custom_string">Saite %1$d</string>
+    <string name="custom_lower">Saite %1$d tiefer</string>
+    <string name="custom_raise">Saite %1$d höher</string>
+    <string name="custom_play">Saite %1$d spielen</string>
+</resources>

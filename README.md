@@ -9,7 +9,7 @@ PlainOSS is a monorepo housing a collection of standalone, single-purpose utilit
 - **Multi-App Monorepo**: Each tool has independent web and native mobile projects, with platform releases built separately. Web apps deploy independently (e.g. `suntracker.plainoss.app`, `arruler.plainoss.app`).
 - **Core Separation**: Web mathematical engines live in `packages/core` with pure TypeScript and hermetic unit tests. Native apps keep portable Kotlin logic and tests in their Kotlin Multiplatform `shared` modules. Equivalent engines follow the same behavior and reference cases across both languages.
 - **Modern Web Standards**: Built using Google Chrome's `modern-web-guidance` and Web Baseline standards (native dialogs, popovers, container queries, CSS `:has()`, view transitions).
-- **Modern Mobile**: Native apps use Kotlin Multiplatform in `apps/<tool>-mobile`, starting with Android, Jetpack Compose Material 3, and native platform APIs. iOS targets and platform adapters are added when needed. [AR Ruler Mobile](apps/ar-ruler-mobile/README.md) is the first implementation, with native camera and ARCore integration; [Sun Tracker Mobile](apps/sun-tracker-mobile/README.md) adds maps, sensor-based AR and a NOAA sun engine.
+- **Modern Mobile**: Native apps use Kotlin Multiplatform in `apps/<tool>-mobile`, starting with Android, Jetpack Compose Material 3, and native platform APIs. iOS targets and platform adapters are added when needed. [AR Ruler Mobile](apps/ar-ruler-mobile/README.md) is the first implementation, with native camera and ARCore integration; [Sun Tracker Mobile](apps/sun-tracker-mobile/README.md) adds maps, sensor-based AR and a NOAA sun engine. [Plain Tuner Mobile](apps/guitar-tuner-mobile/README.md) shares its whole UI through Compose Multiplatform, with a pure Kotlin pitch engine.
 - **Agent-Driven**: Structured for seamless collaboration with AI coding agents with sub-2s verification loops and strict typing.
 
 ## Repository Layout
@@ -66,6 +66,10 @@ pnpm run android:install
 # The same for Sun Tracker (also runs its app unit tests via Gradle)
 pnpm run sun-tracker:check
 pnpm run sun-tracker:install
+
+# The same for Plain Tuner
+pnpm run guitar-tuner:check
+pnpm run guitar-tuner:install
 
 # Scaffold a new tool (Core engine + Web app + Mobile app)
 pnpm run scaffold-tool <tool-name>

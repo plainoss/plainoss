@@ -10,7 +10,7 @@ interface JavaInstallation {
   major: number;
 }
 
-const apps = ["ar-ruler", "sun-tracker"] as const;
+const apps = ["ar-ruler", "sun-tracker", "guitar-tuner"] as const;
 type App = (typeof apps)[number];
 
 /** Gradle project for an app; `--app <name>` selects it, AR Ruler stays the default. */
@@ -242,7 +242,7 @@ function main(): void {
   const [action, ...rawArgs] = process.argv.slice(2);
   if (!action || (action !== "--version" && !Object.hasOwn(tasks, action))) {
     console.error(
-      "Usage: tsx tools/android.ts <build|check|install|--version> [--app ar-ruler|sun-tracker] [Gradle arguments…]",
+      "Usage: tsx tools/android.ts <build|check|install|--version> [--app ar-ruler|sun-tracker|guitar-tuner] [Gradle arguments…]",
     );
     process.exitCode = 1;
     return;

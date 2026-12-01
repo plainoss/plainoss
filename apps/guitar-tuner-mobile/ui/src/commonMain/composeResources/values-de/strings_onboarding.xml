@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Plain Tuner</string>
+    <string name="welcome_body">Schlag eine Saite an. Sieh, wohin du drehen musst.</string>
+    <string name="welcome_point_offline">Funktioniert offline, ohne Konto</string>
+    <string name="welcome_point_ads">Niemals Werbung</string>
+    <string name="welcome_point_private">Der Ton wird auf deinem Handy analysiert und nie gespeichert oder gesendet</string>
+    <string name="welcome_start">Jetzt stimmen</string>
+    <string name="welcome_mic_note">Als Nächstes fragt dein Handy nach dem Zugriff aufs Mikrofon.</string>
+    <string name="mic_title">Das Stimmgerät muss deine Gitarre hören</string>
+    <string name="mic_body">Der Mikrofonton wird live auf diesem Handy analysiert. Nichts wird aufgenommen oder irgendwohin gesendet.</string>
+    <string name="mic_allow">Mikrofon erlauben</string>
+    <string name="mic_open_settings">Einstellungen öffnen</string>
+    <string name="mic_blocked_note">Der Mikrofonzugriff ist für diese App deaktiviert. Aktiviere ihn in den Systemeinstellungen.</string>
+    <string name="mic_by_ear">Stattdessen nach Gehör stimmen</string>
+    <string name="mic_unavailable">Das Mikrofon ist belegt oder nicht verfügbar. Schließe andere Apps, die es nutzen, und versuche es erneut.</string>
+    <string name="retry">Erneut versuchen</string>
+</resources>

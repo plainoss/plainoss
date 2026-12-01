@@ -1,0 +1,1 @@
+Première version : accordage de guitare, basse et ukulélé avec les affichages cadran, strobe, plein écran et courbe, accordages personnalisés et notes de référence.

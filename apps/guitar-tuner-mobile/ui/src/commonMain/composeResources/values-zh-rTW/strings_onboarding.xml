@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Plain Tuner</string>
+    <string name="welcome_body">撥一根弦，看看要往哪邊轉。</string>
+    <string name="welcome_point_offline">可離線使用，不需帳號</string>
+    <string name="welcome_point_ads">永遠沒有廣告</string>
+    <string name="welcome_point_private">聲音只在手機上分析，絕不儲存或傳送</string>
+    <string name="welcome_start">開始調音</string>
+    <string name="welcome_mic_note">接下來，手機會要求麥克風存取權。</string>
+    <string name="mic_title">調音器需要聽到你的吉他</string>
+    <string name="mic_body">麥克風的聲音會在這支手機上即時分析，不會錄音，也不會傳送到任何地方。</string>
+    <string name="mic_allow">允許使用麥克風</string>
+    <string name="mic_open_settings">開啟設定</string>
+    <string name="mic_blocked_note">這個應用程式的麥克風存取權已關閉，請到系統設定中開啟。</string>
+    <string name="mic_by_ear">改用聽音調音</string>
+    <string name="mic_unavailable">麥克風忙碌中或無法使用。請關閉其他正在使用麥克風的應用程式後再試一次。</string>
+    <string name="retry">再試一次</string>
+</resources>

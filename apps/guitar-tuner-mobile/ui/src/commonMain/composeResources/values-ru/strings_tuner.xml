@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">Авто</string>
+    <string name="mode_pick">По струне</string>
+    <string name="mode_chromatic">Хроматика</string>
+    <string name="hint_play_any">Сыграйте любую струну</string>
+    <string name="hint_play_string">Сыграйте струну %1$d · %2$s</string>
+    <string name="hint_chromatic">Сыграйте любую ноту</string>
+    <string name="hint_hold">Держите…</string>
+    <string name="hint_in_tune">Настроено</string>
+    <string name="hint_tune_up">Подтяните</string>
+    <string name="hint_tune_down">Ослабьте</string>
+    <plurals name="hint_far_low">
+        <item quantity="one">Подтяните · ниже на %1$d полутон</item>
+        <item quantity="few">Подтяните · ниже на %1$d полутона</item>
+        <item quantity="many">Подтяните · ниже на %1$d полутонов</item>
+        <item quantity="other">Подтяните · ниже на %1$d полутона</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="one">Слишком высоко · ослабьте на %1$d полутон</item>
+        <item quantity="few">Слишком высоко · ослабьте на %1$d полутона</item>
+        <item quantity="many">Слишком высоко · ослабьте на %1$d полутонов</item>
+        <item quantity="other">Слишком высоко · ослабьте на %1$d полутона</item>
+    </plurals>
+    <string name="hint_hearing">Слышу %1$s</string>
+    <string name="hint_all_done">Все струны настроены</string>
+    <string name="hint_too_noisy">Слишком шумно, чистую ноту не слышно. Поднесите телефон ближе к гитаре.</string>
+    <string name="hint_not_a_string">Слышу %1$s, далеко от всех струн этого строя. Коснитесь струны, которую настраиваете.</string>
+    <string name="hint_other_string">Похоже на струну %1$d (%2$s)</string>
+    <string name="strobe_left">Полосы идут влево · подтяните</string>
+    <string name="strobe_right">Полосы идут вправо · ослабьте</string>
+    <string name="strobe_still">Полосы стоят · настроено</string>
+    <string name="listening">Слушаю</string>
+    <string name="hearing_sound">Слышу звук</string>
+    <string name="a11y_flat">%1$s, занижено, центов: %2$d</string>
+    <string name="a11y_sharp">%1$s, завышено, центов: %2$d</string>
+    <string name="a11y_in_tune">%1$s, настроено</string>
+    <string name="a11y_no_signal">Звук не обнаружен</string>
+    <string name="a11y_string">Струна %1$d, %2$s</string>
+    <string name="a11y_string_done">Струна %1$d, %2$s, настроена</string>
+    <plurals name="done_title">
+        <item quantity="one">%1$d струна настроена</item>
+        <item quantity="few">Все %1$d струны настроены</item>
+        <item quantity="many">Все %1$d струн настроены</item>
+        <item quantity="other">Все %1$d струны настроены</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">Настроить заново</string>
+</resources>

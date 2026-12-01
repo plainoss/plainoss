@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Plain Tuner</string>
+    <string name="welcome_body">اعزف على وتر، وسترى في أي اتجاه تُدير المفتاح.</string>
+    <string name="welcome_point_offline">يعمل دون اتصال وبلا حساب</string>
+    <string name="welcome_point_ads">بلا إعلانات أبدًا</string>
+    <string name="welcome_point_private">يُحلَّل الصوت على هاتفك ولا يُحفظ أو يُرسَل أبدًا</string>
+    <string name="welcome_start">ابدأ الدوزنة</string>
+    <string name="welcome_mic_note">بعد ذلك، سيطلب هاتفك إذن الوصول إلى الميكروفون.</string>
+    <string name="mic_title">يحتاج المدوزن إلى سماع غيتارك</string>
+    <string name="mic_body">يُحلَّل صوت الميكروفون مباشرةً على هذا الهاتف. لا يُسجَّل شيء ولا يُرسَل إلى أي مكان.</string>
+    <string name="mic_allow">السماح بالميكروفون</string>
+    <string name="mic_open_settings">فتح الإعدادات</string>
+    <string name="mic_blocked_note">الوصول إلى الميكروفون متوقف لهذا التطبيق. فعّله من إعدادات النظام.</string>
+    <string name="mic_by_ear">الدوزنة بالأذن بدلًا من ذلك</string>
+    <string name="mic_unavailable">الميكروفون مشغول أو غير متاح. أغلق التطبيقات الأخرى التي تستخدمه وحاول مرة أخرى.</string>
+    <string name="retry">إعادة المحاولة</string>
+</resources>

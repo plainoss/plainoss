@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">설정</string>
+    <string name="back">뒤로</string>
+    <string name="save">저장</string>
+    <string name="done">완료</string>
+    <string name="ref_title">기준음</string>
+    <string name="ref_body">줄을 탭해 음을 듣고 귀로 맞추세요.</string>
+    <string name="ref_use_mic">마이크 사용</string>
+    <string name="ref_hint">튜너에서 줄을 길게 누르면 음을 들을 수 있습니다.</string>
+    <string name="set_a4">기준 피치</string>
+    <string name="set_a4_desc">피아노나 밴드에 맞추세요. 440 Hz가 표준이며 432, 442도 많이 씁니다.</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">기준 피치 낮추기</string>
+    <string name="set_a4_raise">기준 피치 높이기</string>
+    <string name="set_display">표시 방식</string>
+    <string name="set_display_desc">평소 튜닝엔 다이얼, 정밀한 셋업엔 스트로브, 멀리서 볼 땐 필드, 시간에 따른 음정 변화는 트레이스.</string>
+    <string name="style_dial">다이얼</string>
+    <string name="style_strobe">스트로브</string>
+    <string name="style_field">필드</string>
+    <string name="style_trace">트레이스</string>
+    <string name="set_precision">정밀도</string>
+    <string name="set_precision_desc">어느 정도 가까우면 맞은 것으로 볼지 정합니다. 대부분 ±3센트, 셋업 작업엔 ±1.</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">맞으면 다음 줄로 이동</string>
+    <string name="set_advance_desc">줄 선택 모드에서 적용됩니다.</string>
+    <string name="set_haptics">맞으면 진동</string>
+    <string name="set_lock_sound">맞으면 짧은 소리</string>
+    <string name="set_keep_on">튜닝 중 화면 켜 두기</string>
+    <string name="set_tone">기준음 소리</string>
+    <string name="tone_pluck">현 소리</string>
+    <string name="tone_sine">순음</string>
+    <string name="set_naming">음 이름</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">도레미</string>
+    <string name="set_left">왼손잡이용 헤드</string>
+    <string name="set_theme">테마</string>
+    <string name="theme_system">시스템</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+    <string name="theme_black">블랙</string>
+    <string name="about">Plain Tuner · 광고 없음 · 추적 없음 · 오픈소스</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tuning_title">調弦</string>
+    <string name="instrument_guitar">吉他</string>
+    <string name="instrument_bass">貝斯</string>
+    <string name="instrument_ukulele">烏克麗麗</string>
+    <string name="your_tunings">我的調弦</string>
+    <string name="recent_tunings">最近使用</string>
+    <string name="new_custom">新增自訂調弦</string>
+    <string name="delete_tuning">刪除 %1$s</string>
+    <string name="tuning_std">標準</string>
+    <string name="tuning_dropd">Drop D</string>
+    <string name="tuning_half">降半音</string>
+    <string name="tuning_dstd">D 標準</string>
+    <string name="tuning_dropc">Drop C</string>
+    <string name="tuning_dadgad">DADGAD</string>
+    <string name="tuning_openg">Open G</string>
+    <string name="tuning_opend">Open D</string>
+    <string name="tuning_opene">Open E</string>
+    <string name="tuning_openc">Open C</string>
+    <string name="tuning_std7">七弦標準</string>
+    <string name="tuning_bass4">四弦標準</string>
+    <string name="tuning_bass5">五弦標準</string>
+    <string name="tuning_bass6">六弦標準</string>
+    <string name="tuning_bassdropd">Drop D</string>
+    <string name="tuning_basshalf">降半音</string>
+    <string name="tuning_uke">標準（高音 G）</string>
+    <string name="tuning_ukelow">低音 G</string>
+    <string name="tuning_ukeD">D 調弦</string>
+    <string name="tuning_ukebari">男中音</string>
+    <string name="custom_title">新調弦</string>
+    <string name="custom_name">名稱</string>
+    <string name="custom_name_default">我的調弦</string>
+    <string name="custom_strings">琴弦（由低到高）</string>
+    <string name="custom_string_count">弦數</string>
+    <string name="custom_fewer">減少一根弦</string>
+    <string name="custom_more">增加一根弦</string>
+    <string name="custom_string">第 %1$d 弦</string>
+    <string name="custom_lower">降低第 %1$d 弦</string>
+    <string name="custom_raise">升高第 %1$d 弦</string>
+    <string name="custom_play">彈奏第 %1$d 弦</string>
+</resources>

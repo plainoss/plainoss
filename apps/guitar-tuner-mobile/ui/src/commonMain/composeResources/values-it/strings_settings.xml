@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">Impostazioni</string>
+    <string name="back">Indietro</string>
+    <string name="save">Salva</string>
+    <string name="done">Fatto</string>
+    <string name="ref_title">Note di riferimento</string>
+    <string name="ref_body">Tocca una corda per sentirne la nota, poi accordala a orecchio.</string>
+    <string name="ref_use_mic">Usa il microfono</string>
+    <string name="ref_hint">Tieni premuta una corda nell’accordatore per sentirne la nota.</string>
+    <string name="set_a4">Diapason</string>
+    <string name="set_a4_desc">Accordati con un pianoforte o la band. 440 Hz è lo standard; 432 e 442 sono comuni.</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">Abbassa il diapason</string>
+    <string name="set_a4_raise">Alza il diapason</string>
+    <string name="set_display">Visualizzazione</string>
+    <string name="set_display_desc">Quadrante per accordare ogni giorno, Strobo per regolazioni fini, Campo per leggere da lontano, Traccia per vedere l’intonazione nel tempo.</string>
+    <string name="style_dial">Quadrante</string>
+    <string name="style_strobe">Strobo</string>
+    <string name="style_field">Campo</string>
+    <string name="style_trace">Traccia</string>
+    <string name="set_precision">Precisione</string>
+    <string name="set_precision_desc">Quanto vicino basta per essere accordata. ±3 cent va bene per quasi tutti; ±1 per le regolazioni.</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">Passa alla corda successiva quando è accordata</string>
+    <string name="set_advance_desc">In modalità Per corda.</string>
+    <string name="set_haptics">Vibra quando è accordata</string>
+    <string name="set_lock_sound">Suono breve quando è accordata</string>
+    <string name="set_keep_on">Schermo acceso durante l’accordatura</string>
+    <string name="set_tone">Suono di riferimento</string>
+    <string name="tone_pluck">Pizzicato</string>
+    <string name="tone_sine">Puro</string>
+    <string name="set_naming">Nomi delle note</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">Do Re Mi</string>
+    <string name="set_left">Paletta per mancini</string>
+    <string name="set_theme">Tema</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="theme_dark">Scuro</string>
+    <string name="theme_black">Nero</string>
+    <string name="about">Plain Tuner · niente pubblicità · niente tracciamento · open source</string>
+</resources>

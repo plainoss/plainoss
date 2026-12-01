@@ -157,7 +157,7 @@ class ArtifactTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.directory = Path(self.temp.name) / "release"
-        self.run = {"run_number": 2, "id": 123, "path": artifact.WORKFLOW, "head_branch": "main",
+        self.run = {"run_number": 2, "id": 123, "path": ".github/workflows/publish-ar-ruler-internal.yml", "head_branch": "main",
                     "head_repository": {"full_name": "plainoss/plainoss"}, "event": "push",
                     "status": "completed", "conclusion": "success", "head_sha": "tested-commit",
                     "html_url": "https://github.com/plainoss/plainoss/actions/runs/123"}
@@ -225,6 +225,39 @@ class ArtifactTest(unittest.TestCase):
         self.metadata["versionCode"] = 100004
         with self.assertRaisesRegex(ValueError, "identity"):
             self.download()
+
+
+    def test_guitar_tuner_uses_its_own_workflow_artifact_and_notes(self):
+        self.run["path"] = ".github/workflows/publish-guitar-tuner-internal.yml"
+        self.metadata["applicationId"] = "app.plainoss.tuner"
+        calls = []
+
+        def gh(*args):
+            calls.append(args)
+            return self.gh(*args)
+
+        with patch.object(artifact, "gh", gh), patch.dict(os.environ, {
+                "RELEASE_APP": "guitar-tuner", "GITHUB_REPOSITORY": "plainoss/plainoss",
+                "VERSION_OFFSET": "100001", "GITHUB_ACTOR": "developer"}):
+            self.assertEqual(artifact.download(100003, self.directory), self.metadata)
+        flat = [" ".join(c) for c in calls]
+        self.assertTrue(any("workflows/publish-guitar-tuner-internal.yml/runs" in c for c in flat))
+        self.assertTrue(any("guitar-tuner-release-123" in c for c in flat))
+        self.assertTrue(any("contents/apps/guitar-tuner-mobile/" in c for c in flat))
+
+    def test_rejects_other_apps_artifact(self):
+        with patch.dict(os.environ, {"RELEASE_APP": "guitar-tuner"}):
+            self.run["path"] = ".github/workflows/publish-guitar-tuner-internal.yml"
+            with self.assertRaisesRegex(ValueError, "identity"):
+                self.download()
+
+
+class TunerVersionTest(unittest.TestCase):
+    def test_tuner_names_use_its_own_prefix(self):
+        with patch.dict(os.environ, {"RELEASE_APP": "guitar-tuner"}):
+            self.assertEqual(artifact.resolve_version("1.0.7", 100001), (100008, "1.0.7"))
+            with self.assertRaises(ValueError):
+                artifact.resolve_version("0.1.7", 100001)
 
 
 if __name__ == "__main__":

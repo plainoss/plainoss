@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">Configurações</string>
+    <string name="back">Voltar</string>
+    <string name="save">Salvar</string>
+    <string name="done">Concluído</string>
+    <string name="ref_title">Notas de referência</string>
+    <string name="ref_body">Toque em uma corda para ouvir a nota e depois afine de ouvido.</string>
+    <string name="ref_use_mic">Usar o microfone</string>
+    <string name="ref_hint">Mantenha pressionada uma corda no afinador para ouvir a nota.</string>
+    <string name="set_a4">Frequência de referência</string>
+    <string name="set_a4_desc">Ajuste a um piano ou à banda. 440 Hz é o padrão; 432 e 442 são comuns.</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">Diminuir a frequência de referência</string>
+    <string name="set_a4_raise">Aumentar a frequência de referência</string>
+    <string name="set_display">Visualização</string>
+    <string name="set_display_desc">Mostrador para o dia a dia, Strobe para ajustes finos, Campo para ler à distância, Traço para ver a afinação ao longo do tempo.</string>
+    <string name="style_dial">Mostrador</string>
+    <string name="style_strobe">Strobe</string>
+    <string name="style_field">Campo</string>
+    <string name="style_trace">Traço</string>
+    <string name="set_precision">Precisão</string>
+    <string name="set_precision_desc">Quão perto conta como afinado. ±3 cents serve para a maioria; ±1 para ajustes finos.</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">Passar à próxima corda quando afinada</string>
+    <string name="set_advance_desc">No modo Por corda.</string>
+    <string name="set_haptics">Vibrar quando afinado</string>
+    <string name="set_lock_sound">Som curto quando afinado</string>
+    <string name="set_keep_on">Manter a tela ligada ao afinar</string>
+    <string name="set_tone">Som de referência</string>
+    <string name="tone_pluck">Dedilhado</string>
+    <string name="tone_sine">Puro</string>
+    <string name="set_naming">Nomes das notas</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">Dó Ré Mi</string>
+    <string name="set_left">Cabeça para canhotos</string>
+    <string name="set_theme">Tema</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="theme_black">Preto</string>
+    <string name="about">Plain Tuner · sem anúncios · sem rastreamento · código aberto</string>
+</resources>

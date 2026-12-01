@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Plain Tuner</string>
+    <string name="welcome_body">Toque uma corda. Veja para que lado girar.</string>
+    <string name="welcome_point_offline">Funciona offline, sem conta</string>
+    <string name="welcome_point_ads">Sem anúncios, nunca</string>
+    <string name="welcome_point_private">O som é analisado no seu telefone e nunca é guardado nem enviado</string>
+    <string name="welcome_start">Começar a afinar</string>
+    <string name="welcome_mic_note">Em seguida, o telefone vai pedir acesso ao microfone.</string>
+    <string name="mic_title">O afinador precisa ouvir o seu instrumento</string>
+    <string name="mic_body">O som do microfone é analisado em tempo real neste telefone. Nada é gravado nem enviado.</string>
+    <string name="mic_allow">Permitir microfone</string>
+    <string name="mic_open_settings">Abrir configurações</string>
+    <string name="mic_blocked_note">O acesso ao microfone está desativado para este app. Ative-o nas configurações do sistema.</string>
+    <string name="mic_by_ear">Afinar de ouvido</string>
+    <string name="mic_unavailable">O microfone está ocupado ou indisponível. Feche outros apps que o usam e tente novamente.</string>
+    <string name="retry">Tentar novamente</string>
+</resources>

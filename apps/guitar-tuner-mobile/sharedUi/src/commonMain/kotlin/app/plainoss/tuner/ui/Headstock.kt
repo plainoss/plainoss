@@ -61,7 +61,7 @@ fun Headstock(
     modifier: Modifier = Modifier,
 ) {
     if (tuning.strings == 6) ThreePlusThree(tuning, naming, active, done, leftHanded, onSelect, onPlay, modifier)
-    else PegRow(tuning, naming, active, done, onSelect, onPlay, modifier)
+    else PegRow(tuning, naming, active, done, leftHanded, onSelect, onPlay, modifier)
 }
 
 @Composable
@@ -70,13 +70,14 @@ private fun ThreePlusThree(
     onSelect: (Int) -> Unit, onPlay: (Int) -> Unit, modifier: Modifier,
 ) {
     val c = LocalTunerColors.current
-    // Peg slots top to bottom on each side; low strings on the bass side (left for right-handed).
-    val bassSide = listOf(0, 1, 2)
-    val trebleSide = listOf(5, 4, 3)
-    BoxWithConstraints(modifier.fillMaxWidth().widthIn(max = 360.dp).height(156.dp)) {
+    // Peg slots top to bottom, as on a real 3+3 headstock: the outer strings (both E) have the
+    // tuners nearest the nut, D and G the ones at the tip. Bass side is left for right-handers.
+    val bassSide = listOf(2, 1, 0)
+    val trebleSide = listOf(3, 4, 5)
+    BoxWithConstraints(modifier.fillMaxWidth().widthIn(max = 360.dp).height(184.dp)) {
         val w = maxWidth
         val pegX = w * 0.2f
-        val ys = listOf(28.dp, 70.dp, 112.dp)
+        val ys = listOf(28.dp, 80.dp, 132.dp)
         fun sideX(left: Boolean) = if (left) pegX else w - pegX
         val bassLeft = !leftHanded
         Canvas(Modifier.fillMaxSize()) {
@@ -112,8 +113,8 @@ private fun ThreePlusThree(
             bassSide.forEachIndexed { slot, i -> drawString(i, slot, bassLeft) }
             trebleSide.forEachIndexed { slot, i -> drawString(i, slot, !bassLeft) }
         }
-        bassSide.forEachIndexed { slot, i -> Peg(tuning, naming, i, active, done, onSelect, onPlay, Modifier.offset(sideX(bassLeft) - 21.dp, ys[slot] - 21.dp), checkLeft = bassLeft) }
-        trebleSide.forEachIndexed { slot, i -> Peg(tuning, naming, i, active, done, onSelect, onPlay, Modifier.offset(sideX(!bassLeft) - 21.dp, ys[slot] - 21.dp), checkLeft = !bassLeft) }
+        bassSide.forEachIndexed { slot, i -> Peg(tuning, naming, i, active, done, onSelect, onPlay, Modifier.offset(sideX(bassLeft) - 24.dp, ys[slot] - 24.dp), checkLeft = bassLeft) }
+        trebleSide.forEachIndexed { slot, i -> Peg(tuning, naming, i, active, done, onSelect, onPlay, Modifier.offset(sideX(!bassLeft) - 24.dp, ys[slot] - 24.dp), checkLeft = !bassLeft) }
     }
 }
 
@@ -130,7 +131,7 @@ private fun Peg(
     val number = tuning.stringNumber(index)
     val description = if (isDone) stringResource(Res.string.a11y_string_done, number, naming.name(midi))
     else stringResource(Res.string.a11y_string, number, naming.name(midi))
-    Box(modifier.size(42.dp)) {
+    Box(modifier.size(48.dp)) {
         Box(
             Modifier.fillMaxSize().clip(CircleShape).background(fill)
                 .then(if (isActive) Modifier.border(2.5.dp, c.onSurface, CircleShape) else Modifier)
@@ -138,10 +139,13 @@ private fun Peg(
                 .semantics { contentDescription = description; selected = isActive },
             contentAlignment = Alignment.Center,
         ) {
-            Text(naming.letter(NoteName.of(midi).pitchClass), color = if (isDone) c.tuned else c.onSurface, fontWeight = FontWeight.Black, fontSize = 15.sp)
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(naming.letter(NoteName.of(midi).pitchClass), color = if (isDone) c.tuned else c.onSurface, fontWeight = FontWeight.Black, fontSize = 16.sp, lineHeight = 17.sp)
+                Text("$number", color = c.muted, fontSize = 9.sp, lineHeight = 10.sp)
+            }
         }
         if (isDone) {
-            Canvas(Modifier.size(14.dp).offset(x = if (checkLeft) (-20).dp else 48.dp, y = 14.dp)) {
+            Canvas(Modifier.size(14.dp).offset(x = if (checkLeft) (-22).dp else 56.dp, y = 17.dp)) {
                 val p = Path().apply { moveTo(0f, size.height * 0.55f); lineTo(size.width * 0.38f, size.height * 0.9f); lineTo(size.width, size.height * 0.15f) }
                 drawPath(p, c.tuned, style = Stroke(2.2.dp.toPx(), cap = StrokeCap.Round))
             }
@@ -155,15 +159,17 @@ private fun Color.compositeOverSurface(surface: Color): Color = Color(
     blue = blue * alpha + surface.blue * (1 - alpha),
 )
 
-/** Pegs in a row for 4, 5, 7 or more strings. */
+/** Pegs in a row for 4, 5, 7 or more strings; mirrored for left-handed players. */
 @Composable
 private fun PegRow(
-    tuning: Tuning, naming: NoteNaming, active: Int?, done: List<Boolean>,
+    tuning: Tuning, naming: NoteNaming, active: Int?, done: List<Boolean>, leftHanded: Boolean,
     onSelect: (Int) -> Unit, onPlay: (Int) -> Unit, modifier: Modifier,
 ) {
     val c = LocalTunerColors.current
     Row(modifier.fillMaxWidth().widthIn(max = 420.dp), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) {
-        tuning.notes.forEachIndexed { i, midi ->
+        val order = if (leftHanded) tuning.notes.indices.reversed() else tuning.notes.indices
+        order.forEach { i ->
+            val midi = tuning.notes[i]
             val isDone = done.getOrElse(i) { false }
             val isActive = i == active
             val number = tuning.stringNumber(i)

@@ -7,6 +7,7 @@ import androidx.compose.ui.use
 import app.plainoss.tuner.audio.AudioInput
 import app.plainoss.tuner.audio.TonePlayer
 import app.plainoss.tuner.music.Pitches
+import app.plainoss.tuner.music.Tunings
 import app.plainoss.tuner.state.DetectMode
 import app.plainoss.tuner.state.DisplayStyle
 import app.plainoss.tuner.state.InMemorySettingsStore
@@ -97,5 +98,8 @@ class StoreScreenshotTest {
         shot("04-trace", base.copy(style = DisplayStyle.Trace, mode = DetectMode.Pick), listOf(40.0 - 0.3 to 0.6, 40.0 - 0.15 to 0.6, 40.0 - 0.05 to 0.6, 40.0 to 1.0), seconds = 3.6)
         shot("05-dropd", base.copy(tuningId = "dropd", mode = DetectMode.Pick), listOf(40.0 to 1.0), seconds = 2.5)
         shot("06-settings", base, listOf(0.0 to 1.0), seconds = 1.5, screen = Screen.Settings)
+        // Review-only renders (not store cards): a retune far from every string, and the done banner.
+        shot("x-unmatched", base.copy(tuningId = "dropc"), listOf(40.0 to 1.0), seconds = 2.0)
+        shot("x-done", base.copy(style = DisplayStyle.Field), Tunings.default.notes.map { it.toDouble() to 1.0 } + (0.0 to 1.0), seconds = 8.0)
     }
 }

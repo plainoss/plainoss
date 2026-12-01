@@ -20,6 +20,8 @@
     </plurals>
     <string name="hint_hearing">Höre %1$s</string>
     <string name="hint_all_done">Alle Saiten gestimmt</string>
+    <string name="hint_not_a_string">Höre %1$s, keine Saite dieser Stimmung liegt nah. Tippe auf die Saite, die du stimmst.</string>
+    <string name="hint_other_string">Das klingt nach Saite %1$d (%2$s)</string>
     <string name="strobe_left">Streifen wandern nach links · höher stimmen</string>
     <string name="strobe_right">Streifen wandern nach rechts · tiefer stimmen</string>
     <string name="strobe_still">Streifen stehen · gestimmt</string>

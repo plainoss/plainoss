@@ -5,6 +5,7 @@
     <string name="instrument_bass">Бас</string>
     <string name="instrument_ukulele">Укулеле</string>
     <string name="your_tunings">Ваши строи</string>
+    <string name="recent_tunings">Недавние</string>
     <string name="new_custom">Новый свой строй</string>
     <string name="delete_tuning">Удалить %1$s</string>
     <string name="tuning_std">Стандартный</string>

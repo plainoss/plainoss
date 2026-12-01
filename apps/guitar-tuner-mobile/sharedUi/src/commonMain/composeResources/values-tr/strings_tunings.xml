@@ -5,6 +5,7 @@
     <string name="instrument_bass">Bas</string>
     <string name="instrument_ukulele">Ukulele</string>
     <string name="your_tunings">Akortlarınız</string>
+    <string name="recent_tunings">Son kullanılanlar</string>
     <string name="new_custom">Yeni özel akort</string>
     <string name="delete_tuning">Sil: %1$s</string>
     <string name="tuning_std">Standart</string>

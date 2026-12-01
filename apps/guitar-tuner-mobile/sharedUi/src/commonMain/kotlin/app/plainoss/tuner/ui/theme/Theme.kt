@@ -58,7 +58,7 @@ object TunerType {
     val note = TextStyle(fontWeight = FontWeight.Black, fontSize = 96.sp, letterSpacing = (-2).sp)
     val readout = TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold, fontSize = 26.sp)
     val small = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 13.sp)
-    val hint = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+    val hint = TextStyle(fontWeight = FontWeight.Bold, fontSize = 19.sp, lineHeight = 24.sp)
 }
 
 @Composable

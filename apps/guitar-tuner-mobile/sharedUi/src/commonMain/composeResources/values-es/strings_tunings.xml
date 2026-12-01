@@ -5,6 +5,7 @@
     <string name="instrument_bass">Bajo</string>
     <string name="instrument_ukulele">Ukelele</string>
     <string name="your_tunings">Tus afinaciones</string>
+    <string name="recent_tunings">Recientes</string>
     <string name="new_custom">Nueva afinación personalizada</string>
     <string name="delete_tuning">Eliminar %1$s</string>
     <string name="tuning_std">Estándar</string>

@@ -10,6 +10,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -32,10 +33,9 @@ enum class Screen { Tuner, Settings, CustomTuning, Reference }
 
 /** One-level navigation: the tuner is home, every other screen returns to it. */
 @Stable
-class TunerNav {
-    var screen by mutableStateOf(Screen.Tuner)
+class TunerNav(initial: Screen = Screen.Tuner, private var returnTo: Screen = Screen.Tuner) {
+    var screen by mutableStateOf(initial)
         private set
-    private var returnTo = Screen.Tuner
 
     fun open(target: Screen) {
         returnTo = if (target == Screen.Reference && screen != Screen.Tuner) screen else Screen.Tuner
@@ -50,6 +50,8 @@ class TunerNav {
     }
 
     val canGoBack: Boolean get() = screen != Screen.Tuner
+
+    internal val returnToName: String get() = returnTo.name
 }
 
 /**
@@ -90,10 +92,14 @@ fun TunerApp(
             }
             val haptics = LocalHapticFeedback.current
             val lockCount = state.lockCount
+            // Saveable so recreating the activity (rotation, theme) does not repeat the feedback.
+            var handledLocks by rememberSaveable { mutableStateOf(lockCount) }
             LaunchedEffect(lockCount) {
-                if (lockCount == 0) return@LaunchedEffect
-                if (settings.haptics) haptics.performHapticFeedback(HapticFeedbackType.Confirm)
-                controller.playLockSound()
+                if (lockCount > handledLocks) {
+                    if (settings.haptics) haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+                    controller.playLockSound()
+                }
+                handledLocks = lockCount
             }
             when {
                 !settings.onboarded -> WelcomeScreen(onStart = {
@@ -131,5 +137,11 @@ fun TunerApp(
     }
 }
 
+/** Survives activity recreation and process death, so rotating in Settings stays in Settings. */
 @Composable
-fun rememberTunerNav(): TunerNav = remember { TunerNav() }
+fun rememberTunerNav(): TunerNav = rememberSaveable(
+    saver = listSaver(
+        save = { listOf(it.screen.name, it.returnToName) },
+        restore = { TunerNav(Screen.valueOf(it[0]), Screen.valueOf(it[1])) },
+    ),
+) { TunerNav() }

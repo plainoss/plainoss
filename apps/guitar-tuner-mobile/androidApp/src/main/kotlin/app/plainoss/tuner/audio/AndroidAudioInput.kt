@@ -20,26 +20,26 @@ import kotlinx.coroutines.isActive
  * Reads block on Dispatchers.IO; cancelling the collector stops and releases the recorder.
  */
 class AndroidAudioInput(audioManager: AudioManager) : AudioInput {
-    override val sampleRate: Int = audioManager.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE)
+    private val nativeRate: Int = audioManager.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE)
         ?.toIntOrNull()?.takeIf { it in 22050..96000 } ?: 48000
 
-    private val source: Int =
+    /** The rate of the recorder that actually opened; read by the tracker after capture starts. */
+    @Volatile
+    override var sampleRate: Int = nativeRate
+        private set
+
+    private val sources: List<Int> = buildList {
         if (audioManager.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED) == "true") {
-            MediaRecorder.AudioSource.UNPROCESSED
-        } else {
-            MediaRecorder.AudioSource.VOICE_RECOGNITION
+            add(MediaRecorder.AudioSource.UNPROCESSED)
         }
+        add(MediaRecorder.AudioSource.VOICE_RECOGNITION)
+        add(MediaRecorder.AudioSource.MIC)
+    }
 
     @RequiresPermission(Manifest.permission.RECORD_AUDIO)
     override fun samples(chunkSize: Int): Flow<FloatArray> = flow {
-        val minBytes = AudioRecord.getMinBufferSize(sampleRate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_FLOAT)
-        check(minBytes > 0) { "Unsupported input format" }
-        val record = AudioRecord(
-            source, sampleRate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_FLOAT,
-            maxOf(minBytes, chunkSize * 4 * Float.SIZE_BYTES),
-        )
+        val record = open(chunkSize)
         try {
-            check(record.state == AudioRecord.STATE_INITIALIZED) { "Microphone unavailable" }
             record.startRecording()
             check(record.recordingState == AudioRecord.RECORDSTATE_RECORDING) { "Microphone busy" }
             while (currentCoroutineContext().isActive) {
@@ -54,4 +54,28 @@ class AndroidAudioInput(audioManager: AudioManager) : AudioInput {
             record.release()
         }
     }.flowOn(Dispatchers.IO)
+
+    /**
+     * Opens the first source and rate the device accepts: UNPROCESSED (no gain control or noise
+     * suppression, which bend pitch) where supported, then VOICE_RECOGNITION and MIC; the native
+     * rate first, then 48 kHz and the always-supported 44.1 kHz.
+     */
+    @RequiresPermission(Manifest.permission.RECORD_AUDIO)
+    private fun open(chunkSize: Int): AudioRecord {
+        for (source in sources) for (rate in listOf(nativeRate, 48000, 44100).distinct()) {
+            val minBytes = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_FLOAT)
+            if (minBytes <= 0) continue
+            val record = try {
+                AudioRecord(source, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_FLOAT, maxOf(minBytes, chunkSize * 4 * Float.SIZE_BYTES))
+            } catch (_: IllegalArgumentException) {
+                continue
+            }
+            if (record.state == AudioRecord.STATE_INITIALIZED) {
+                sampleRate = rate
+                return record
+            }
+            record.release()
+        }
+        error("Microphone unavailable")
+    }
 }

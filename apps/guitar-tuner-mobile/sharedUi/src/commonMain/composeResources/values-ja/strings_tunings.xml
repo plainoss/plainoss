@@ -5,6 +5,7 @@
     <string name="instrument_bass">ベース</string>
     <string name="instrument_ukulele">ウクレレ</string>
     <string name="your_tunings">マイチューニング</string>
+    <string name="recent_tunings">最近使用</string>
     <string name="new_custom">新しいカスタムチューニング</string>
     <string name="delete_tuning">%1$s を削除</string>
     <string name="tuning_std">レギュラー</string>

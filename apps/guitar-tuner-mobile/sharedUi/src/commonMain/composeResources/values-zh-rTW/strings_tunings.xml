@@ -5,6 +5,7 @@
     <string name="instrument_bass">貝斯</string>
     <string name="instrument_ukulele">烏克麗麗</string>
     <string name="your_tunings">我的調弦</string>
+    <string name="recent_tunings">最近使用</string>
     <string name="new_custom">新增自訂調弦</string>
     <string name="delete_tuning">刪除 %1$s</string>
     <string name="tuning_std">標準</string>

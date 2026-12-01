@@ -23,12 +23,20 @@ data class TunerReading(
     /** Nearest note to what the microphone hears, shown when far from the target. */
     val heardMidi: Int? = null,
     val state: PitchState = PitchState.Idle,
+    /**
+     * Auto mode heard a note more than a semitone from every string of the tuning (a big
+     * retune, an octave error, another instrument): the display shows the heard note and asks
+     * the player to pick the string instead of guessing a wrong one.
+     */
+    val unmatched: Boolean = false,
+    /** Pick mode: the heard note is another string's target, so the wrong string was played. */
+    val otherString: Int? = null,
 ) {
     /** More than a quarter tone away: show "n semitones" guidance instead of a needle position. */
     val farOff: Boolean get() = hasSignal && abs(cents) > 50
 
     /** Well above the target: warn so the player loosens instead of tightening further. */
-    val tooHigh: Boolean get() = hasSignal && cents > 90
+    val tooHigh: Boolean get() = hasSignal && !unmatched && cents > 90
 
     val semitonesOff: Int get() = (abs(cents) / 100).roundToInt()
 }
@@ -75,6 +83,8 @@ class TunerEngine(
     private var autoTarget = 0
     private var inTuneSinceMs: Long? = null
     private var driftSinceMs: Long? = null
+    /** The string the hold and drift timers belong to; a different target restarts them. */
+    private var timerTarget: Int? = null
     private var advanceAtMs: Long? = null
     private val history = FloatArray(historySize) { Float.NaN }
     private var historyLen = 0
@@ -87,6 +97,7 @@ class TunerEngine(
     /** Applies new settings. A changed reference pitch clears progress; a mode change keeps it. */
     fun updateSettings(new: TunerSettings) {
         if (new.a4 != settings.a4) clearProgress()
+        if (new.mode != settings.mode || new.toleranceCents != settings.toleranceCents) resetHoldTimers()
         settings = new
     }
 
@@ -104,7 +115,7 @@ class TunerEngine(
         if (index in 0 until tuning.strings) {
             selected = index
             advanceAtMs = null
-            inTuneSinceMs = null
+            resetHoldTimers()
         }
     }
 
@@ -127,22 +138,31 @@ class TunerEngine(
         }
         val a4 = settings.a4.toDouble()
         val heard = Pitches.nearest(hz, a4)
-        val (target, noteMidi) = when (settings.mode) {
-            DetectMode.Chromatic -> null to heard
-            DetectMode.Pick -> selected to tuning.notes[selected]
-            DetectMode.Auto -> nearestString(hz, a4).let { it to tuning.notes[it] }
+        val midi = Pitches.midi(hz, a4)
+        val unmatched = settings.mode == DetectMode.Auto && tuning.notes.none { abs(midi - it) <= MATCH_SEMITONES }
+        val (target, noteMidi) = when {
+            settings.mode == DetectMode.Chromatic || unmatched -> null to heard
+            settings.mode == DetectMode.Pick -> selected to tuning.notes[selected]
+            else -> nearestString(hz, a4).let { it to tuning.notes[it] }
+        }
+        val otherString = if (settings.mode == DetectMode.Pick) {
+            tuning.notes.indices.firstOrNull { it != selected && tuning.notes[it] != tuning.notes[selected] && abs(midi - tuning.notes[it]) <= 0.3 }
+        } else {
+            null
         }
         val cents = Pitches.cents(hz, Pitches.hz(noteMidi, a4))
         val tol = settings.toleranceCents.toDouble()
         val state = when {
+            // Not a string of this tuning: neutral, never green, so it cannot read as "in tune".
+            unmatched -> PitchState.Idle
             abs(cents) <= tol -> PitchState.InTune
             cents < 0 -> PitchState.Flat
             else -> PitchState.Sharp
         }
-        reading = TunerReading(true, r.levelDb, target, noteMidi, cents, hz, heard, state)
+        reading = TunerReading(true, r.levelDb, target, noteMidi, cents, hz, heard, state, unmatched, otherString)
         lastNoteMidi = noteMidi
         pushHistory(cents.toFloat())
-        if (target != null) applyLockRules(target, cents, tol, nowMs)
+        if (target != null && otherString == null) applyLockRules(target, cents, tol, nowMs) else resetHoldTimers()
         return this.state
     }
 
@@ -165,6 +185,10 @@ class TunerEngine(
     }
 
     private fun applyLockRules(target: Int, cents: Double, tol: Double, nowMs: Long) {
+        if (target != timerTarget) {
+            resetHoldTimers()
+            timerTarget = target
+        }
         if (abs(cents) <= tol) {
             driftSinceMs = null
             val since = inTuneSinceMs ?: nowMs.also { inTuneSinceMs = it }
@@ -175,7 +199,7 @@ class TunerEngine(
             if (done[target] && abs(cents) > maxOf(2 * tol, 6.0)) {
                 val since = driftSinceMs ?: nowMs.also { driftSinceMs = it }
                 if (nowMs - since >= DRIFT_MS) {
-                    done[target] = false
+                    setDone(target, false)
                     driftSinceMs = null
                 }
             }
@@ -183,7 +207,7 @@ class TunerEngine(
     }
 
     private fun lock(target: Int, nowMs: Long) {
-        done[target] = true
+        setDone(target, true)
         lockCount++
         inTuneSinceMs = null
         if (settings.mode == DetectMode.Pick && settings.autoAdvance && target == selected && !done.all { it }) {
@@ -191,8 +215,28 @@ class TunerEngine(
         }
     }
 
+    /**
+     * In Auto mode strings with the same note (12-string unison pairs) cannot be told apart,
+     * so they are checked and un-checked together; Pick mode keeps them separate.
+     */
+    private fun setDone(target: Int, value: Boolean) {
+        if (settings.mode == DetectMode.Auto) {
+            val note = tuning.notes[target]
+            tuning.notes.forEachIndexed { i, n -> if (n == note) done[i] = value }
+        } else {
+            done[target] = value
+        }
+    }
+
+    private fun resetHoldTimers() {
+        inTuneSinceMs = null
+        driftSinceMs = null
+        timerTarget = null
+    }
+
     private fun advanceToNextUndone() {
         advanceAtMs = null
+        resetHoldTimers()
         val n = tuning.strings
         for (k in 1..n) {
             val j = (selected + k) % n
@@ -201,8 +245,7 @@ class TunerEngine(
     }
 
     private fun clearTimers() {
-        inTuneSinceMs = null
-        driftSinceMs = null
+        resetHoldTimers()
         advanceAtMs = null
     }
 
@@ -222,5 +265,8 @@ class TunerEngine(
         const val DRIFT_MS = 400L
         const val ADVANCE_DELAY_MS = 700L
         const val HISTORY_SIZE = 240
+
+        /** Auto mode only names a string when the heard note is within this many semitones of it. */
+        const val MATCH_SEMITONES = 1.0
     }
 }

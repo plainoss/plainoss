@@ -22,6 +22,8 @@
     </plurals>
     <string name="hint_hearing">Ouvindo %1$s</string>
     <string name="hint_all_done">Todas as cordas afinadas</string>
+    <string name="hint_not_a_string">Ouvindo %1$s, longe de todas as cordas desta afinação. Toque na corda que você está afinando.</string>
+    <string name="hint_other_string">Parece a corda %1$d (%2$s)</string>
     <string name="strobe_left">Faixas para a esquerda · aperte</string>
     <string name="strobe_right">Faixas para a direita · afrouxe</string>
     <string name="strobe_still">Faixas paradas · afinado</string>

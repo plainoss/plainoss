@@ -6,6 +6,8 @@
     <string name="instrument_bass">Bass</string>
     <string name="instrument_ukulele">Ukulele</string>
     <string name="your_tunings">Your tunings</string>
+    <!-- Heading of the recently used tunings at the top of the tuning sheet -->
+    <string name="recent_tunings">Recent</string>
     <string name="new_custom">New custom tuning</string>
     <!-- %1$s tuning name -->
     <string name="delete_tuning">Delete %1$s</string>

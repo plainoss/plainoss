@@ -22,6 +22,8 @@
     </plurals>
     <string name="hint_hearing">Sento %1$s</string>
     <string name="hint_all_done">Tutte le corde accordate</string>
+    <string name="hint_not_a_string">Sento %1$s, lontano da ogni corda di questa accordatura. Tocca la corda che stai accordando.</string>
+    <string name="hint_other_string">Sembra la corda %1$d (%2$s)</string>
     <string name="strobe_left">Le strisce scorrono a sinistra · alza</string>
     <string name="strobe_right">Le strisce scorrono a destra · abbassa</string>
     <string name="strobe_still">Strisce ferme · accordata</string>

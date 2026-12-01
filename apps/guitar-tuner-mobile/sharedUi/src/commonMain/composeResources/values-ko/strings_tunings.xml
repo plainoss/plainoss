@@ -5,6 +5,7 @@
     <string name="instrument_bass">베이스</string>
     <string name="instrument_ukulele">우쿨렐레</string>
     <string name="your_tunings">내 튜닝</string>
+    <string name="recent_tunings">최근</string>
     <string name="new_custom">새 사용자 튜닝</string>
     <string name="delete_tuning">%1$s 삭제</string>
     <string name="tuning_std">스탠다드</string>

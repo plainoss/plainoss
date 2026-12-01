@@ -5,6 +5,7 @@
     <string name="instrument_bass">बेस</string>
     <string name="instrument_ukulele">यूकुलेले</string>
     <string name="your_tunings">आपकी ट्यूनिंग</string>
+    <string name="recent_tunings">हाल के</string>
     <string name="new_custom">नई कस्टम ट्यूनिंग</string>
     <string name="delete_tuning">%1$s हटाएँ</string>
     <string name="tuning_std">स्टैंडर्ड</string>

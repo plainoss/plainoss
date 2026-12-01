@@ -5,6 +5,7 @@
     <string name="instrument_bass">Bass</string>
     <string name="instrument_ukulele">Ukulele</string>
     <string name="your_tunings">Tuning Anda</string>
+    <string name="recent_tunings">Terbaru</string>
     <string name="new_custom">Tuning kustom baru</string>
     <string name="delete_tuning">Hapus %1$s</string>
     <string name="tuning_std">Standar</string>

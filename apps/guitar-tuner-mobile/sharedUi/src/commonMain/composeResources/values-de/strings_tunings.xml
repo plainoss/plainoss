@@ -5,6 +5,7 @@
     <string name="instrument_bass">Bass</string>
     <string name="instrument_ukulele">Ukulele</string>
     <string name="your_tunings">Deine Stimmungen</string>
+    <string name="recent_tunings">Zuletzt verwendet</string>
     <string name="new_custom">Neue eigene Stimmung</string>
     <string name="delete_tuning">%1$s löschen</string>
     <string name="tuning_std">Standard</string>

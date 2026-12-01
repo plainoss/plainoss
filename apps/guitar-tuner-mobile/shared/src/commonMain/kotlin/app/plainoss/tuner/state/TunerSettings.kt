@@ -28,9 +28,12 @@ data class TunerSettings(
     val naming: NoteNaming = NoteNaming.English,
     val leftHanded: Boolean = false,
     val onboarded: Boolean = false,
+    /** Most recently used tunings before the current one, newest first, for one-tap switching. */
+    val recentTunings: List<String> = emptyList(),
 ) {
     companion object {
         val TOLERANCES = listOf(1, 3, 5)
+        const val RECENT_COUNT = 3
     }
 }
 
@@ -54,6 +57,7 @@ object SettingsCodec {
         "naming" to s.naming.name,
         "leftHanded" to s.leftHanded.toString(),
         "onboarded" to s.onboarded.toString(),
+        "recent" to s.recentTunings.joinToString(","),
     )
 
     fun decode(map: Map<String, String>): TunerSettings {
@@ -74,6 +78,7 @@ object SettingsCodec {
             naming = enumOr(map["naming"], d.naming),
             leftHanded = bool("leftHanded", d.leftHanded),
             onboarded = bool("onboarded", d.onboarded),
+            recentTunings = map["recent"].orEmpty().split(',').filter { it.isNotBlank() }.take(TunerSettings.RECENT_COUNT),
         )
     }
 

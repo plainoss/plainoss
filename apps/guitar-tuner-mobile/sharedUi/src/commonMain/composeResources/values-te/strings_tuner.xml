@@ -20,6 +20,8 @@
     </plurals>
     <string name="hint_hearing">వినిపిస్తోంది: %1$s</string>
     <string name="hint_all_done">అన్ని తీగలు ట్యూన్‌లో ఉన్నాయి</string>
+    <string name="hint_not_a_string">వినిపిస్తోంది: %1$s, ఈ ట్యూనింగ్‌లోని ఏ తీగకూ దగ్గరగా లేదు. మీరు ట్యూన్ చేస్తున్న తీగను ట్యాప్ చేయండి.</string>
+    <string name="hint_other_string">ఇది తీగ %1$d (%2$s) లా ఉంది</string>
     <string name="strobe_left">చారలు ఎడమకు కదులుతున్నాయి · బిగించండి</string>
     <string name="strobe_right">చారలు కుడికి కదులుతున్నాయి · వదులు చేయండి</string>
     <string name="strobe_still">చారలు ఆగాయి · ట్యూన్‌లో ఉంది</string>

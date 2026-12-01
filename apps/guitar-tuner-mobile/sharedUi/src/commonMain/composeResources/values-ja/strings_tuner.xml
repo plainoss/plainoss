@@ -18,6 +18,8 @@
     </plurals>
     <string name="hint_hearing">%1$s を検出</string>
     <string name="hint_all_done">全弦チューニング完了</string>
+    <string name="hint_not_a_string">%1$s を検出：このチューニングのどの弦にも近くありません。チューニング中の弦をタップしてください。</string>
+    <string name="hint_other_string">%1$d 弦（%2$s）の音のようです</string>
     <string name="strobe_left">縞が左へ流れる · 上げる</string>
     <string name="strobe_right">縞が右へ流れる · 下げる</string>
     <string name="strobe_still">縞が停止 · 合っています</string>

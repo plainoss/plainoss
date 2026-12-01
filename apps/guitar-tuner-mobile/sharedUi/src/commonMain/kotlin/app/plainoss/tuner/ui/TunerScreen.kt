@@ -1,6 +1,20 @@
 package app.plainoss.tuner.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,7 +32,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -46,7 +59,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import app.plainoss.tuner.music.Instrument
 import app.plainoss.tuner.music.NoteName
 import app.plainoss.tuner.music.Tuning
@@ -84,9 +96,30 @@ internal fun TunerScreen(
 ) {
     val c = LocalTunerColors.current
     var sheetOpen by remember { mutableStateOf(false) }
+    // The "all in tune" banner shows once per tune-up, hides itself, and needs no tap: the
+    // player's hands are on the guitar. It returns only after a fresh start (nothing checked).
     var showDone by remember { mutableStateOf(false) }
-    LaunchedEffect(state.allDone) {
-        if (state.allDone) { delay(500); showDone = true } else showDone = false
+    var doneShown by rememberSaveable { mutableStateOf(false) }
+    val nothingDone = state.done.none { it }
+    LaunchedEffect(state.allDone, nothingDone) {
+        if (nothingDone) doneShown = false
+        if (state.allDone && !doneShown) {
+            doneShown = true
+            delay(400)
+            showDone = true
+            delay(DONE_BANNER_MS)
+        }
+        showDone = false
+    }
+    // A short green flash on every lock, visible from a mic stand where haptics cannot be felt.
+    val flash = remember { Animatable(0f) }
+    var lastLock by rememberSaveable { mutableStateOf(state.lockCount) }
+    LaunchedEffect(state.lockCount) {
+        if (state.lockCount > lastLock) {
+            flash.snapTo(1f)
+            flash.animateTo(0f, tween(450))
+        }
+        lastLock = state.lockCount
     }
     val r = state.reading
     val active = when (settings.mode) {
@@ -115,7 +148,11 @@ internal fun TunerScreen(
         } else if (!micGranted) {
             ProblemBanner(text = stringResource(Res.string.mic_title), action = stringResource(Res.string.mic_allow), onRetry = onRequestMic)
         }
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+        BoxWithConstraints(
+            Modifier.weight(1f).fillMaxWidth().drawBehind {
+                if (flash.value > 0f) drawRoundRect(c.tuned.copy(alpha = 0.22f * flash.value), cornerRadius = CornerRadius(28.dp.toPx()))
+            },
+        ) {
             // Landscape phones: display on the left, mode switch and strings on the right.
             val landscape = maxWidth > maxHeight && maxWidth > 560.dp
             val compact = maxHeight < 460.dp
@@ -153,16 +190,22 @@ internal fun TunerScreen(
     if (sheetOpen) {
         TuningsSheet(
             current = state.tuning, custom = custom, naming = settings.naming,
+            recent = settings.recentTunings.mapNotNull { Tunings.find(it, custom) },
             onPick = { controller.selectTuning(it.id); sheetOpen = false },
             onDelete = { controller.deleteCustomTuning(it.id) },
             onNew = { sheetOpen = false; onNewCustom() },
             onDismiss = { sheetOpen = false },
         )
     }
-    if (showDone) {
-        DoneDialog(state.tuning, settings.a4, onDone = { showDone = false }, onAgain = { showDone = false; controller.tuneAgain() })
+    // Below the top bar, over the display, so it never hides the pegs.
+    Box(Modifier.fillMaxSize().safeDrawingPadding().padding(top = 52.dp), contentAlignment = Alignment.TopCenter) {
+        AnimatedVisibility(showDone, enter = fadeIn() + slideInVertically { -it / 2 }, exit = fadeOut()) {
+            DoneBanner(state.tuning, settings.a4, onAgain = { showDone = false; controller.tuneAgain() })
+        }
     }
 }
+
+private const val DONE_BANNER_MS = 3500L
 
 @Composable
 private fun TuningChip(tuning: Tuning, settings: TunerSettings, onClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -216,6 +259,7 @@ private fun ProblemBanner(text: String = stringResource(Res.string.mic_unavailab
 private fun TuningsSheet(
     current: Tuning,
     custom: List<Tuning>,
+    recent: List<Tuning>,
     naming: app.plainoss.tuner.music.NoteNaming,
     onPick: (Tuning) -> Unit,
     onDelete: (Tuning) -> Unit,
@@ -233,6 +277,20 @@ private fun TuningsSheet(
                 Instrument.entries.forEachIndexed { i, ins ->
                     SegmentedButton(selected = instrument == ins, onClick = { instrument = ins }, shape = SegmentedButtonDefaults.itemShape(i, Instrument.entries.size), icon = {}) {
                         Text(instrumentName(ins), fontSize = 13.sp)
+                    }
+                }
+            }
+            if (recent.isNotEmpty()) {
+                Text(stringResource(Res.string.recent_tunings).uppercase(), fontSize = 11.sp, letterSpacing = 1.sp, color = c.muted, modifier = Modifier.padding(start = 4.dp, bottom = 6.dp))
+                Row(Modifier.horizontalScroll(rememberScrollState()).padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    recent.forEach { t ->
+                        Column(
+                            Modifier.clip(RoundedCornerShape(14.dp)).background(c.surface2).clickable(role = Role.Button) { onPick(t) }
+                                .padding(horizontal = 14.dp, vertical = 9.dp),
+                        ) {
+                            Text(tuningName(t), color = c.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                            Text(t.notes.joinToString(" ") { naming.letter(NoteName.of(it).pitchClass) }, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = c.muted)
+                        }
                     }
                 }
             }
@@ -274,20 +332,23 @@ private fun TuningRow(t: Tuning, selected: Boolean, naming: app.plainoss.tuner.m
 }
 
 @Composable
-private fun DoneDialog(tuning: Tuning, a4: Int, onDone: () -> Unit, onAgain: () -> Unit) {
+private fun DoneBanner(tuning: Tuning, a4: Int, onAgain: () -> Unit) {
     val c = LocalTunerColors.current
-    Dialog(onDismissRequest = onDone) {
-        Column(
-            Modifier.clip(RoundedCornerShape(28.dp)).background(c.surface).padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Box(Modifier.size(76.dp).clip(RoundedCornerShape(50)).background(c.tuned.copy(alpha = 0.2f)), contentAlignment = Alignment.Center) {
-                Icon(TunerIcons.Check, null, tint = c.tuned, modifier = Modifier.size(40.dp))
-            }
-            Text(pluralStringResource(Res.plurals.done_title, tuning.strings, tuning.strings), fontWeight = FontWeight.Bold, fontSize = 22.sp, color = c.onSurface)
-            Text(stringResource(Res.string.done_subtitle, tuningName(tuning), a4), color = c.muted, fontSize = 13.sp)
-            Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text(stringResource(Res.string.done)) }
-            TextButton(onClick = onAgain) { Text(stringResource(Res.string.tune_again)) }
+    Row(
+        Modifier.padding(horizontal = 16.dp, vertical = 20.dp).widthIn(max = 480.dp).fillMaxWidth()
+            .clip(RoundedCornerShape(22.dp)).background(c.surface).border(1.5.dp, c.tuned.copy(alpha = 0.5f), RoundedCornerShape(22.dp))
+            .padding(start = 16.dp, end = 6.dp, top = 12.dp, bottom = 12.dp)
+            .semantics { liveRegion = LiveRegionMode.Polite },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(Modifier.size(40.dp).clip(RoundedCornerShape(50)).background(c.tuned.copy(alpha = 0.2f)), contentAlignment = Alignment.Center) {
+            Icon(TunerIcons.Check, null, tint = c.tuned, modifier = Modifier.size(24.dp))
         }
+        Column(Modifier.weight(1f)) {
+            Text(pluralStringResource(Res.plurals.done_title, tuning.strings, tuning.strings), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = c.onSurface)
+            Text(stringResource(Res.string.done_subtitle, tuningName(tuning), a4), color = c.muted, fontSize = 12.sp)
+        }
+        TextButton(onClick = onAgain) { Text(stringResource(Res.string.tune_again)) }
     }
 }

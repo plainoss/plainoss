@@ -18,6 +18,8 @@
     </plurals>
     <string name="hint_hearing">Terdengar %1$s</string>
     <string name="hint_all_done">Semua senar sudah pas</string>
+    <string name="hint_not_a_string">Terdengar %1$s, jauh dari semua senar tuning ini. Ketuk senar yang sedang Anda setel.</string>
+    <string name="hint_other_string">Sepertinya senar %1$d (%2$s)</string>
     <string name="strobe_left">Garis bergeser ke kiri · kencangkan</string>
     <string name="strobe_right">Garis bergeser ke kanan · kendurkan</string>
     <string name="strobe_still">Garis diam · pas</string>

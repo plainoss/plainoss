@@ -27,6 +27,10 @@
     <!-- %1$s the note the microphone hears, such as E2 -->
     <string name="hint_hearing">Hearing %1$s</string>
     <string name="hint_all_done">All strings in tune</string>
+    <!-- Auto mode heard a note far from every string of the tuning. %1$s the heard note, e.g. E2 -->
+    <string name="hint_not_a_string">Hearing %1$s, not near any string of this tuning. Tap the string you are tuning.</string>
+    <!-- Pick mode: the player plucked a different string. %1$d its number, %2$s its note -->
+    <string name="hint_other_string">That sounds like string %1$d (%2$s)</string>
     <string name="strobe_left">Stripes drift left · tune up</string>
     <string name="strobe_right">Stripes drift right · tune down</string>
     <string name="strobe_still">Stripes stopped · in tune</string>

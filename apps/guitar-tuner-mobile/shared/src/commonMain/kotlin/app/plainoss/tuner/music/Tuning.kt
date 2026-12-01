@@ -72,7 +72,7 @@ object Tunings {
  */
 object TuningCodec {
     fun encode(tunings: List<Tuning>): String = tunings.joinToString("\n") { t ->
-        "${t.id}|${t.instrument.name}|${t.notes.joinToString(",")}|${t.name.replace('\n', ' ')}"
+        "${t.id}|${t.instrument.name}|${t.notes.joinToString(",")}|${t.name.replace('\n', ' ').replace('\r', ' ')}"
     }
 
     fun decode(text: String): List<Tuning> = text.lineSequence().mapNotNull { line ->

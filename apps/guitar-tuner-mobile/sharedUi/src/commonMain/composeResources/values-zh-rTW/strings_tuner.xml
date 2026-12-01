@@ -18,6 +18,8 @@
     </plurals>
     <string name="hint_hearing">聽到 %1$s</string>
     <string name="hint_all_done">所有弦都已調準</string>
+    <string name="hint_not_a_string">聽到 %1$s，與此調弦的每根弦都相差較遠。請點按你正在調的弦。</string>
+    <string name="hint_other_string">聽起來像第 %1$d 弦（%2$s）</string>
     <string name="strobe_left">條紋左移 · 調高</string>
     <string name="strobe_right">條紋右移 · 調低</string>
     <string name="strobe_still">條紋靜止 · 已調準</string>

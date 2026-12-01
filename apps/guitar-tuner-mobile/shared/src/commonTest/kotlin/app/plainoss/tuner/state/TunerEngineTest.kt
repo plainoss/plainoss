@@ -113,13 +113,58 @@ class TunerEngineTest {
 
     @Test
     fun autoTargetHasHysteresisBetweenStrings() {
+        // DADGAD has G3 and A3 two semitones apart.
+        val e = TunerEngine(tuning = Tunings.find("dadgad")!!)
+        e.onReading(reading(hz(55, 95.0)), 0) // just nearer G3
+        assertEquals(3, e.state.reading.targetIndex)
+        e.onReading(reading(hz(55, 105.0)), 25) // just nearer A3: not clearly, stays on G3
+        assertEquals(3, e.state.reading.targetIndex)
+        e.onReading(reading(hz(55, 140.0)), 50) // clearly A3
+        assertEquals(4, e.state.reading.targetIndex)
+    }
+
+    @Test
+    fun autoModeDoesNotGuessAStringFarFromEveryTarget() {
+        // Standard → Drop C: the unchanged low E is 3 semitones from G2, 4 from C2.
+        val e = TunerEngine(tuning = Tunings.find("dropc")!!)
+        val r = e.onReading(reading(hz(40)), 0).reading
+        assertTrue(r.unmatched)
+        assertEquals(PitchState.Idle, r.state)
+        assertNull(r.targetIndex)
+        assertEquals(40, r.noteMidi)
+        assertFalse(r.tooHigh)
+        e.hold(hz(40), 25, 1000)
+        assertTrue(e.state.done.none { it })
+    }
+
+    @Test
+    fun pickModeNoticesTheWrongString() {
+        val e = TunerEngine(settings = TunerSettings(mode = DetectMode.Pick))
+        e.select(5) // high E
+        val r = e.onReading(reading(hz(59, 2.0)), 0).reading // B string played
+        assertEquals(4, r.otherString)
+        e.hold(hz(59), 25, 1000)
+        assertTrue(e.state.done.none { it })
+    }
+
+    @Test
+    fun aNewlyTargetedStringStillNeedsTheHold() {
         val e = TunerEngine()
-        e.onReading(reading(hz(40, 240.0)), 0) // E2 + 240 ¢: barely nearer E2, stays on E2
-        assertEquals(0, e.state.reading.targetIndex)
-        e.onReading(reading(hz(40, 280.0)), 25) // clearly nearer A2: switches
-        assertEquals(1, e.state.reading.targetIndex)
-        e.onReading(reading(hz(40, 240.0)), 50) // back between them: stays on A2
-        assertEquals(1, e.state.reading.targetIndex)
+        var t = e.hold(hz(40), 0, 600) // E locked, in-tune timer keeps running
+        assertTrue(e.state.done[0])
+        e.onReading(reading(hz(45)), t) // straight to A in tune, no silence between
+        assertFalse(e.state.done[1], "must not lock on the first reading")
+        t = e.hold(hz(45), t + 25, 600)
+        assertTrue(e.state.done[1])
+    }
+
+    @Test
+    fun unisonPairsLockTogetherInAutoMode() {
+        val twelve = app.plainoss.tuner.music.Tuning("c12", "12", app.plainoss.tuner.music.Instrument.Guitar, listOf(40, 52, 45, 57, 50, 62, 55, 67, 59, 59, 64, 64), custom = true)
+        val e = TunerEngine(tuning = twelve)
+        var t = 0L
+        twelve.notes.distinct().forEach { t = e.hold(hz(it), t, 600); t = e.hold(null, t, 100) }
+        assertTrue(e.state.allDone)
     }
 
     @Test
@@ -147,6 +192,7 @@ class TunerEngineTest {
         val s = TunerSettings(a4 = 442, tuningId = "dropd", mode = DetectMode.Chromatic, style = DisplayStyle.Strobe,
             toleranceCents = 1, haptics = false, theme = ThemeChoice.Black, onboarded = true)
         assertEquals(s, SettingsCodec.decode(SettingsCodec.encode(s)))
+        assertEquals(listOf("dropd", "openg"), SettingsCodec.decode(SettingsCodec.encode(s.copy(recentTunings = listOf("dropd", "openg")))).recentTunings)
         val d = SettingsCodec.decode(mapOf("a4" to "9999", "mode" to "Nope", "tolerance" to "7", "haptics" to "maybe"))
         assertEquals(TunerSettings(), d)
     }

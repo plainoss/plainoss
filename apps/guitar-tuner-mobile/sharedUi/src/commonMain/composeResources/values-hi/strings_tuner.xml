@@ -20,6 +20,8 @@
     </plurals>
     <string name="hint_hearing">%1$s सुनाई दे रहा है</string>
     <string name="hint_all_done">सभी तार ट्यून हैं</string>
+    <string name="hint_not_a_string">%1$s सुनाई दे रहा है, इस ट्यूनिंग के किसी तार के पास नहीं। जिस तार को ट्यून कर रहे हैं, उस पर टैप करें।</string>
+    <string name="hint_other_string">यह तार %1$d (%2$s) लग रहा है</string>
     <string name="strobe_left">धारियाँ बाईं ओर खिसक रही हैं · कसें</string>
     <string name="strobe_right">धारियाँ दाईं ओर खिसक रही हैं · ढीला करें</string>
     <string name="strobe_still">धारियाँ रुकी हैं · ट्यून है</string>

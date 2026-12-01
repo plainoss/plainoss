@@ -12,6 +12,8 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlin.concurrent.Volatile
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -71,11 +73,19 @@ class TunerController(
 
     private var listenJob: Job? = null
 
+    /**
+     * Until this time the microphone hears the app's own reference tone or lock blip; readings
+     * are treated as silence so a tone can never tick a string that was not played.
+     */
+    @Volatile
+    private var mutedUntilMs = 0L
+    private var stoppedAtMs: Long? = null
+
     init {
         scope.launch {
             val custom = store.customTunings.first()
             _custom.value = custom
-            applySettings(store.settings.first(), persist = false)
+            applySettings(persist = false) { _ -> store.settings.first() }
             _loaded.value = true
         }
     }
@@ -85,42 +95,68 @@ class TunerController(
     /** Starts the microphone. Call when the tuner screen is visible and permission is granted. */
     fun startListening() {
         if (listenJob?.isActive == true) return
+        // Checks from a tune-up minutes ago say nothing about the strings now.
+        if (stoppedAtMs != null && nowMs() - stoppedAtMs!! > STALE_PROGRESS_MS) tuneAgain()
         _problem.value = InputProblem.None
         listenJob = scope.launch {
             var instrument: Instrument? = null
             var tracker: PitchTracker? = null
-            try {
-                // Pitch analysis runs on the DSP dispatcher; only finished states reach the collector.
-                audio.samples(CHUNK)
-                    .mapNotNull { chunk ->
-                        val tuningNow = engine.tuning
-                        if (tracker == null || instrument != tuningNow.instrument) {
-                            instrument = tuningNow.instrument
-                            tracker = PitchTracker(audio.sampleRate, if (tuningNow.instrument.needsLongWindow) 8192 else 4096)
+            var wasMuted = false
+            var restarts = 0
+            while (true) {
+                try {
+                    // Pitch analysis runs on the DSP dispatcher; only finished states reach the collector.
+                    audio.samples(CHUNK)
+                        .mapNotNull { chunk ->
+                            val tuningNow = engine.tuning
+                            if (tracker == null || instrument != tuningNow.instrument) {
+                                instrument = tuningNow.instrument
+                                tracker = PitchTracker(audio.sampleRate, if (tuningNow.instrument.needsLongWindow) 8192 else 4096)
+                            }
+                            val t = tracker!!
+                            var reading = t.process(chunk) ?: return@mapNotNull null
+                            val now = nowMs()
+                            if (now < mutedUntilMs) {
+                                wasMuted = true
+                                reading = reading.copy(hz = null)
+                            } else if (wasMuted) {
+                                // Forget the tone the tracker may still be holding.
+                                wasMuted = false
+                                t.reset()
+                                reading = reading.copy(hz = null)
+                            }
+                            restarts = 0
+                            // Publish under the lock so a reading can never overwrite a newer tuning change.
+                            engineLock.withLock { engine.onReading(reading, now).also { _state.value = it } }
                         }
-                        val reading = tracker!!.process(chunk) ?: return@mapNotNull null
-                        // Publish under the lock so a reading can never overwrite a newer tuning change.
-                        engineLock.withLock { engine.onReading(reading, nowMs()).also { _state.value = it } }
+                        .flowOn(dspDispatcher)
+                        .collect {}
+                    return@launch
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    // One quiet retry covers an audio server restart or a route change.
+                    if (restarts++ >= 1) {
+                        _problem.value = InputProblem.MicUnavailable
+                        return@launch
                     }
-                    .flowOn(dspDispatcher)
-                    .collect {}
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                _problem.value = InputProblem.MicUnavailable
+                    tracker = null
+                    delay(RESTART_DELAY_MS)
+                }
             }
         }
     }
 
     fun stopListening() {
+        if (listenJob?.isActive == true) stoppedAtMs = nowMs()
         listenJob?.cancel()
         listenJob = null
         tones.stop()
     }
 
+    /** Applies [transform] to the newest settings atomically, so quick changes never overwrite each other. */
     fun updateSettings(transform: (TunerSettings) -> TunerSettings) {
-        val new = transform(_settings.value)
-        if (new != _settings.value) scope.launch { applySettings(new, persist = true) }
+        scope.launch { applySettings(persist = true) { transform(it) } }
     }
 
     fun selectTuning(id: String) = updateSettings { it.copy(tuningId = id) }
@@ -131,11 +167,12 @@ class TunerController(
     fun selectString(index: Int) {
         scope.launch {
             engineLock.withLock {
-                if (_settings.value.mode != DetectMode.Pick) {
-                    val s = _settings.value.copy(mode = DetectMode.Pick)
+                val current = _settings.value
+                val s = if (current.mode != DetectMode.Pick) current.copy(mode = DetectMode.Pick) else null
+                // Not persisted: a peg tap picks a string for now; the next launch starts in the saved mode.
+                if (s != null) {
                     _settings.value = s
                     engine.updateSettings(s)
-                    store.saveSettings(s)
                 }
                 engine.select(index)
                 _state.value = engine.state
@@ -158,19 +195,25 @@ class TunerController(
         val s = _settings.value
         val hz = Pitches.hz(midi, s.a4.toDouble())
         scope.launch(dspDispatcher) {
+            val seconds = if (s.tone == ToneKind.Pluck) 3.0 else 2.5
             val samples = when (s.tone) {
-                ToneKind.Pluck -> ToneSynth.pluck(hz, tones.sampleRate, 3.0)
-                ToneKind.Sine -> ToneSynth.sine(hz, tones.sampleRate, 2.5)
+                ToneKind.Pluck -> ToneSynth.pluck(hz, tones.sampleRate, seconds)
+                ToneKind.Sine -> ToneSynth.sine(hz, tones.sampleRate, seconds)
             }
-            // A missing or busy audio output must never take the tuner down.
-            runCatching { tones.play(samples) }
+            playMuted(samples, seconds)
         }
     }
 
     /** Short confirmation blip when a string locks, if enabled. */
     fun playLockSound() {
         if (!_settings.value.lockSound) return
-        scope.launch(dspDispatcher) { runCatching { tones.play(ToneSynth.sine(1760.0, tones.sampleRate, 0.09)) } }
+        scope.launch(dspDispatcher) { playMuted(ToneSynth.sine(1760.0, tones.sampleRate, 0.09), 0.09) }
+    }
+
+    private fun playMuted(samples: FloatArray, seconds: Double) {
+        mutedUntilMs = nowMs() + (seconds * 1000).toLong() + TONE_ECHO_MS
+        // A missing or busy audio output must never take the tuner down.
+        runCatching { tones.play(samples) }
     }
 
     /** Saves a new custom tuning (or replaces one with the same id) and selects it. */
@@ -179,7 +222,7 @@ class TunerController(
         _custom.value = list
         scope.launch {
             store.saveCustomTunings(list)
-            applySettings(_settings.value.copy(tuningId = tuning.id), persist = true)
+            applySettings(persist = true) { it.copy(tuningId = tuning.id) }
         }
     }
 
@@ -188,25 +231,39 @@ class TunerController(
         _custom.value = list
         scope.launch {
             store.saveCustomTunings(list)
-            if (_settings.value.tuningId == id) applySettings(_settings.value.copy(tuningId = Tunings.default.id), persist = true)
+            applySettings(persist = true) { if (it.tuningId == id) it.copy(tuningId = Tunings.default.id) else it }
         }
     }
 
-    private suspend fun applySettings(new: TunerSettings, persist: Boolean) {
-        val tuning = Tunings.find(new.tuningId, _custom.value) ?: Tunings.default
-        val fixed = if (tuning.id != new.tuningId) new.copy(tuningId = tuning.id) else new
-        engineLock.withLock {
+    /** Transforms the current settings under the engine lock; disk writes happen after releasing it. */
+    private suspend fun applySettings(persist: Boolean, transform: suspend (TunerSettings) -> TunerSettings) {
+        val saved = engineLock.withLock {
+            val old = _settings.value
+            val new = transform(old)
+            val tuning = Tunings.find(new.tuningId, _custom.value) ?: Tunings.default
+            var fixed = if (tuning.id != new.tuningId) new.copy(tuningId = tuning.id) else new
+            if (fixed.tuningId != old.tuningId && _loaded.value) {
+                val recent = (listOf(old.tuningId) + old.recentTunings).filter { it != fixed.tuningId }.distinct()
+                fixed = fixed.copy(recentTunings = recent.take(TunerSettings.RECENT_COUNT))
+            }
             engine.setTuning(tuning)
             engine.updateSettings(fixed)
-            _settings.value = fixed
+            // State first: whoever sees the new settings must also see the matching tuner state.
             _state.value = engine.state
+            _settings.value = fixed
+            fixed.takeIf { it != old }
         }
-        if (persist) store.saveSettings(fixed)
+        if (persist && saved != null) store.saveSettings(saved)
     }
 
     companion object {
         /** Samples per input chunk: about 21 ms at 48 kHz. */
         const val CHUNK = 1024
+
+        /** Extra quiet time after a tone for room echo and the tracker's attack. */
+        const val TONE_ECHO_MS = 350L
+        const val RESTART_DELAY_MS = 500L
+        const val STALE_PROGRESS_MS = 120_000L
     }
 }
 

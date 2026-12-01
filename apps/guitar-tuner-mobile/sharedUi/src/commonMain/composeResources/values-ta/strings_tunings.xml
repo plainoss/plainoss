@@ -5,6 +5,7 @@
     <string name="instrument_bass">பேஸ்</string>
     <string name="instrument_ukulele">யுகுலேலே</string>
     <string name="your_tunings">உங்கள் ட்யூனிங்குகள்</string>
+    <string name="recent_tunings">சமீபத்தியவை</string>
     <string name="new_custom">புதிய தனிப்பயன் ட்யூனிங்</string>
     <string name="delete_tuning">%1$s-ஐ நீக்கு</string>
     <string name="tuning_std">ஸ்டாண்டர்ட்</string>

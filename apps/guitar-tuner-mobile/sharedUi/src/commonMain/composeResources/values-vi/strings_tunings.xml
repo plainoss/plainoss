@@ -5,6 +5,7 @@
     <string name="instrument_bass">Bass</string>
     <string name="instrument_ukulele">Ukulele</string>
     <string name="your_tunings">Cách lên dây của bạn</string>
+    <string name="recent_tunings">Gần đây</string>
     <string name="new_custom">Tạo cách lên dây mới</string>
     <string name="delete_tuning">Xóa %1$s</string>
     <string name="tuning_std">Chuẩn</string>

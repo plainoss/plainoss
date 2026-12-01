@@ -5,6 +5,7 @@
     <string name="instrument_bass">باص</string>
     <string name="instrument_ukulele">يوكوليلي</string>
     <string name="your_tunings">دوزاناتك</string>
+    <string name="recent_tunings">الأخيرة</string>
     <string name="new_custom">دوزان مخصص جديد</string>
     <string name="delete_tuning">حذف %1$s</string>
     <string name="tuning_std">قياسي</string>

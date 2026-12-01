@@ -37,7 +37,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -294,27 +293,27 @@ internal fun CustomTuningScreen(
     onBack: () -> Unit,
 ) {
     val c = LocalTunerColors.current
-    val notes = remember { mutableStateListOf<Int>().apply { addAll(base.notes) } }
+    var notes by rememberSaveable { mutableStateOf(base.notes) }
     var name by rememberSaveable { mutableStateOf("") }
     val defaultName = stringResource(Res.string.custom_name_default)
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         TopBar(stringResource(Res.string.custom_title), onBack) {
             Button(onClick = {
-                val id = "c" + notes.joinToString("") { it.toString() } + "_" + (name.hashCode().toUInt() % 100000u)
-                onSave(Tuning(id, name.trim().ifEmpty { defaultName }, base.instrument, notes.toList(), custom = true))
+                val id = "c" + kotlin.random.Random.nextLong(1L shl 40).toString(36)
+                onSave(Tuning(id, name.trim().ifEmpty { defaultName }, base.instrument, notes, custom = true))
             }, modifier = Modifier.padding(end = 8.dp)) { Text(stringResource(Res.string.save)) }
         }
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             OutlinedTextField(
-                value = name, onValueChange = { if (it.length <= 32) name = it.replace('\n', ' ').replace('|', ' ') },
+                value = name, onValueChange = { if (it.length <= 32) name = it.replace('\n', ' ').replace('\r', ' ').replace('|', ' ') },
                 label = { Text(stringResource(Res.string.custom_name)) }, placeholder = { Text(defaultName) },
                 singleLine = true, modifier = Modifier.fillMaxWidth(),
             )
             Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(Res.string.custom_string_count), color = c.onSurface, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                StepButton(TunerIcons.Remove, stringResource(Res.string.custom_fewer), notes.size > base.instrument.minStrings) { notes.removeAt(notes.lastIndex) }
+                StepButton(TunerIcons.Remove, stringResource(Res.string.custom_fewer), notes.size > base.instrument.minStrings) { notes = notes.dropLast(1) }
                 Text("${notes.size}", fontFamily = FontFamily.Monospace, color = c.onSurface, modifier = Modifier.padding(horizontal = 14.dp))
-                StepButton(TunerIcons.Add, stringResource(Res.string.custom_more), notes.size < base.instrument.maxStrings) { notes.add((notes.last() + 5).coerceAtMost(96)) }
+                StepButton(TunerIcons.Add, stringResource(Res.string.custom_more), notes.size < base.instrument.maxStrings) { notes = notes + (notes.last() + 5).coerceAtMost(MAX_NOTE) }
             }
             Text(stringResource(Res.string.custom_strings).uppercase(), fontSize = 11.sp, letterSpacing = 1.sp, color = c.muted, modifier = Modifier.padding(top = 12.dp))
             notes.forEachIndexed { i, midi ->
@@ -322,12 +321,16 @@ internal fun CustomTuningScreen(
                 Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(stringResource(Res.string.custom_string, number), color = c.muted, fontFamily = FontFamily.Monospace, fontSize = 13.sp, modifier = Modifier.weight(1f))
                     IconButton(onClick = { onPlay(midi) }) { Icon(TunerIcons.Play, stringResource(Res.string.custom_play, number), tint = c.tuned) }
-                    StepButton(TunerIcons.Remove, stringResource(Res.string.custom_lower, number), midi > 16) { notes[i] = midi - 1 }
+                    StepButton(TunerIcons.Remove, stringResource(Res.string.custom_lower, number), midi > MIN_NOTE) { notes = notes.toMutableList().also { it[i] = midi - 1 } }
                     Text(naming.name(midi), fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold, color = c.onSurface, textAlign = TextAlign.Center, modifier = Modifier.widthIn(min = 52.dp))
-                    StepButton(TunerIcons.Add, stringResource(Res.string.custom_raise, number), midi < 96) { notes[i] = midi + 1 }
+                    StepButton(TunerIcons.Add, stringResource(Res.string.custom_raise, number), midi < MAX_NOTE) { notes = notes.toMutableList().also { it[i] = midi + 1 } }
                 }
             }
             Text(stringResource(Res.string.ref_hint), fontSize = 12.sp, color = c.muted, modifier = Modifier.padding(vertical = 16.dp))
         }
     }
 }
+
+/** The tracker hears 27–1600 Hz, so custom notes stay within A0 (21) … G6 (91). */
+private const val MIN_NOTE = 21
+private const val MAX_NOTE = 91

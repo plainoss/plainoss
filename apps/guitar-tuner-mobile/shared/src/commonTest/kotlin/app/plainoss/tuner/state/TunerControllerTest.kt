@@ -91,6 +91,32 @@ class TunerControllerTest {
     }
 
     @Test
+    fun ownReferenceToneNeverTicksAString() = runTest {
+        // The microphone hears the app's own in-tune reference tone for A2.
+        val input = Plucks(rate, listOf(hz(45)))
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val c = TunerController(input, SilentTones, InMemorySettingsStore(), this, dispatcher) { input.samplesSent * 1000 / rate }
+        advanceUntilIdle()
+        c.playReference(1)
+        advanceUntilIdle()
+        c.startListening()
+        advanceUntilIdle()
+        assertTrue(c.state.value.done.none { it }, "done=${c.state.value.done}")
+        c.stopListening()
+    }
+
+    @Test
+    fun recentTuningsRememberWhereYouCameFrom() = runTest {
+        val c = TunerController(Plucks(rate, emptyList()), SilentTones, InMemorySettingsStore(), this, StandardTestDispatcher(testScheduler))
+        advanceUntilIdle()
+        c.selectTuning("dropd")
+        c.selectTuning("openg")
+        c.selectTuning("std")
+        advanceUntilIdle()
+        assertEquals(listOf("openg", "dropd"), c.settings.value.recentTunings)
+    }
+
+    @Test
     fun referenceTonePlays() = runTest {
         val c = TunerController(Plucks(rate, emptyList()), SilentTones, InMemorySettingsStore(), this, StandardTestDispatcher(testScheduler))
         advanceUntilIdle()

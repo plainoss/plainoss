@@ -5,6 +5,7 @@
     <string name="instrument_bass">Basse</string>
     <string name="instrument_ukulele">Ukulélé</string>
     <string name="your_tunings">Vos accordages</string>
+    <string name="recent_tunings">Récents</string>
     <string name="new_custom">Nouvel accordage perso</string>
     <string name="delete_tuning">Supprimer %1$s</string>
     <string name="tuning_std">Standard</string>

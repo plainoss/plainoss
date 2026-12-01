@@ -107,7 +107,7 @@ private fun animatedStateColor(state: PitchState): Color {
 private fun Readout(m: DisplayModel, color: Color) {
     val c = LocalTunerColors.current
     Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.Bottom) {
-        Text(centsText(m.reading), style = TunerType.readout, color = color)
+        Text(centsText(m.reading, fine = m.toleranceCents == 1), style = TunerType.readout, color = color)
         m.reading.hz?.let { Text(hzText(it), style = TunerType.small, color = c.muted, modifier = Modifier.padding(bottom = 4.dp)) }
     }
 }
@@ -122,13 +122,23 @@ private fun Modifier.describe(m: DisplayModel) = clearAndSetSemantics {
     liveRegion = LiveRegionMode.Polite
 }
 
+/**
+ * Needle angle in degrees for a cents offset. Non-linear: the last ±10 ¢, where players
+ * actually work, take half of the ±60° arc, so the fine zone is readable at arm's length.
+ */
+internal fun dialAngle(cents: Float): Float {
+    val a = abs(cents).coerceAtMost(55f)
+    val deg = if (a <= 10f) a * 3f else 30f + (a - 10f) * 0.75f
+    return if (cents < 0) -deg else deg
+}
+
 /** Classic needle gauge: −50…+50 cents, green zone for the tolerance, damped needle. */
 @Composable
 fun DialDisplay(m: DisplayModel, modifier: Modifier = Modifier) {
     val c = LocalTunerColors.current
     val color = animatedStateColor(m.reading.state)
-    val target = if (m.reading.hasSignal) m.reading.cents.toFloat().coerceIn(-55f, 55f) else 0f
-    val angle by animateFloatAsState(target * 1.2f, spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow), label = "needle")
+    val target = if (m.reading.hasSignal) dialAngle(m.reading.cents.toFloat()) else 0f
+    val angle by animateFloatAsState(target, spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow), label = "needle")
     val measurer = rememberTextMeasurer()
     val labelStyle = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = c.muted)
     Column(modifier.describe(m), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
@@ -140,21 +150,22 @@ fun DialDisplay(m: DisplayModel, modifier: Modifier = Modifier) {
             val r = minOf(size.width / 2 - 8.dp.toPx(), size.height - 24.dp.toPx())
             if (r <= 24.dp.toPx()) return@Canvas
             fun polar(cents: Float, radius: Float): Offset {
-                val a = cents * 1.2f * PI.toFloat() / 180f
+                val a = dialAngle(cents) * PI.toFloat() / 180f
                 return Offset(cx + radius * sin(a), cy - radius * cos(a))
             }
             val tol = m.toleranceCents.toFloat()
             drawArc(
-                c.tuned.copy(alpha = 0.35f), startAngle = -90f - tol * 1.2f, sweepAngle = tol * 2.4f, useCenter = false,
+                c.tuned.copy(alpha = 0.35f), startAngle = -90f - dialAngle(tol), sweepAngle = 2 * dialAngle(tol), useCenter = false,
                 topLeft = Offset(cx - r - 6.dp.toPx(), cy - r - 6.dp.toPx()), size = Size(2 * (r + 6.dp.toPx()), 2 * (r + 6.dp.toPx())),
                 style = Stroke(7.dp.toPx(), cap = StrokeCap.Round),
             )
-            for (t in -50..50 step 5) {
-                val major = t % 25 == 0
-                val inner = r - when { major -> 20.dp.toPx(); t % 10 == 0 -> 12.dp.toPx(); else -> 8.dp.toPx() }
+            val ticks = (-50..-15 step 5) + (-10..10) + (15..50 step 5)
+            for (t in ticks) {
+                val major = abs(t) == 0 || abs(t) == 10 || abs(t) == 50
+                val inner = r - when { major -> 20.dp.toPx(); t % 5 == 0 -> 12.dp.toPx(); else -> 7.dp.toPx() }
                 drawLine(if (major) c.muted else c.track, polar(t.toFloat(), r), polar(t.toFloat(), inner), if (major) 2.dp.toPx() else 1.5.dp.toPx())
             }
-            listOf(-50 to "−50", -25 to "−25", 25 to "+25", 50 to "+50").forEach { (t, label) ->
+            listOf(-50 to "−50", -10 to "−10", 10 to "+10", 50 to "+50").forEach { (t, label) ->
                 val layout = measurer.measure(label, labelStyle)
                 val p = polar(t.toFloat(), r - 34.dp.toPx())
                 drawText(layout, topLeft = Offset(p.x - layout.size.width / 2, p.y - layout.size.height / 2))
@@ -219,7 +230,8 @@ fun StrobeDisplay(m: DisplayModel, modifier: Modifier = Modifier) {
         Readout(m, color)
         val strobeHint = when {
             !m.reading.hasSignal || m.reading.farOff -> m.hint
-            m.reading.state == PitchState.InTune -> stringResource(Res.string.strobe_still)
+            m.reading.state == PitchState.InTune && abs(m.reading.cents) < 1 -> stringResource(Res.string.strobe_still)
+            m.reading.state == PitchState.InTune -> m.hint
             m.reading.cents < 0 -> stringResource(Res.string.strobe_left)
             else -> stringResource(Res.string.strobe_right)
         }
@@ -278,7 +290,7 @@ fun TraceDisplay(m: DisplayModel, modifier: Modifier = Modifier) {
         Row(Modifier.fillMaxWidth().widthIn(max = 420.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.SpaceBetween) {
             NoteReadout(m.reading, m.naming, color, size = if (m.compact) 44f else 64f)
             Column(horizontalAlignment = Alignment.End) {
-                Text(centsText(m.reading), style = TunerType.readout, color = color)
+                Text(centsText(m.reading, fine = m.toleranceCents == 1), style = TunerType.readout, color = color)
                 m.reading.hz?.let { Text(hzText(it), style = TunerType.small, color = c.muted) }
             }
         }

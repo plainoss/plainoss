@@ -25,11 +25,15 @@ internal fun fixed(value: Double, decimals: Int): String {
     return if (decimals == 0) "$sign$whole" else "$sign$whole.${frac.toString().padStart(decimals, '0')}"
 }
 
-/** Cents readout: one decimal near the target, whole cents further out; true minus sign. */
-internal fun centsText(r: TunerReading): String {
+/**
+ * Cents readout with a true minus sign. Whole cents by default: a phone microphone does not
+ * justify tenths, which only invite chasing the needle. [fine] (±1¢ precision) adds one decimal
+ * near the target for setup work.
+ */
+internal fun centsText(r: TunerReading, fine: Boolean = false): String {
     if (!r.hasSignal) return "—"
     val c = r.cents
-    val body = if (abs(c) < 10) fixed(abs(c), 1) else fixed(abs(c), 0)
+    val body = if (fine && abs(c) < 10) fixed(abs(c), 1) else fixed(abs(c), 0)
     val sign = when {
         body.all { it == '0' || it == '.' } -> "±"
         c > 0 -> "+"
@@ -38,7 +42,7 @@ internal fun centsText(r: TunerReading): String {
     return "$sign$body¢"
 }
 
-internal fun hzText(hz: Double): String = fixed(hz, 2) + " Hz"
+internal fun hzText(hz: Double): String = fixed(hz, 1) + " Hz"
 
 /** Letter, accidental and octave split for large display. */
 internal data class NoteParts(val letter: String, val accidental: String, val octave: String)
@@ -94,6 +98,8 @@ internal fun hintText(
         )
         else -> stringResource(Res.string.hint_play_any)
     }
+    r.unmatched -> stringResource(Res.string.hint_not_a_string, r.heardMidi?.let { noteText(it, naming) } ?: "")
+    r.otherString != null -> r.otherString!!.let { o -> stringResource(Res.string.hint_other_string, tuning.stringNumber(o), noteText(tuning.notes[o], naming)) }
     r.tooHigh -> pluralStringResource(Res.plurals.hint_too_high, r.semitonesOff, r.semitonesOff)
     r.farOff && r.cents < 0 -> pluralStringResource(Res.plurals.hint_far_low, r.semitonesOff, r.semitonesOff)
     r.state == app.plainoss.tuner.state.PitchState.InTune ->

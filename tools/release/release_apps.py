@@ -16,6 +16,7 @@ APPS = {
         "notes": f"apps/ar-ruler-mobile/{NOTES}/internal.txt",
         "tests": ":shared:jvmTest :ui:testAndroidHostTest",
         "console": f"{PLAY_DEVELOPER}/app/4974369210017680707/publishing",
+        "minSdk": "26",
     },
     "speedometer": {
         "project": "apps/speedometer-mobile",
@@ -27,6 +28,7 @@ APPS = {
         "tests": ":shared:jvmTest :androidApp:testDebugUnitTest",
         # Replace with the app's Publishing overview link once the Console app exists.
         "console": f"{PLAY_DEVELOPER}/app-list",
+        "minSdk": "31",
     },
 }
 

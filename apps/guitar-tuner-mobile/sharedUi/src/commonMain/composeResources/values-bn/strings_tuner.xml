@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">অটো</string>
+    <string name="mode_pick">তার বাছাই</string>
+    <string name="mode_chromatic">ক্রোমাটিক</string>
+    <string name="hint_play_any">যেকোনো তার বাজান</string>
+    <string name="hint_play_string">তার %1$d বাজান · %2$s</string>
+    <string name="hint_chromatic">যেকোনো সুর বাজান</string>
+    <string name="hint_hold">ধরে রাখুন…</string>
+    <string name="hint_in_tune">টিউন হয়েছে</string>
+    <string name="hint_tune_up">টাইট করুন</string>
+    <string name="hint_tune_down">ঢিলা করুন</string>
+    <plurals name="hint_far_low">
+        <item quantity="one">টাইট করুন · %1$d সেমিটোন নিচে</item>
+        <item quantity="other">টাইট করুন · %1$d সেমিটোন নিচে</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="one">খুব উঁচু · %1$d সেমিটোন ঢিলা করুন</item>
+        <item quantity="other">খুব উঁচু · %1$d সেমিটোন ঢিলা করুন</item>
+    </plurals>
+    <string name="hint_hearing">%1$s শোনা যাচ্ছে</string>
+    <string name="hint_all_done">সব তার টিউন হয়েছে</string>
+    <string name="strobe_left">ডোরা বাঁয়ে সরছে · টাইট করুন</string>
+    <string name="strobe_right">ডোরা ডানে সরছে · ঢিলা করুন</string>
+    <string name="strobe_still">ডোরা থেমে আছে · টিউন হয়েছে</string>
+    <string name="listening">শুনছে</string>
+    <string name="hearing_sound">শব্দ পাওয়া যাচ্ছে</string>
+    <string name="a11y_flat">%1$s, %2$d সেন্ট নিচে</string>
+    <string name="a11y_sharp">%1$s, %2$d সেন্ট উপরে</string>
+    <string name="a11y_in_tune">%1$s, টিউন হয়েছে</string>
+    <string name="a11y_no_signal">কোনো শব্দ পাওয়া যায়নি</string>
+    <string name="a11y_string">তার %1$d, %2$s</string>
+    <string name="a11y_string_done">তার %1$d, %2$s, টিউন হয়েছে</string>
+    <plurals name="done_title">
+        <item quantity="one">%1$dটি তার টিউন হয়েছে</item>
+        <item quantity="other">সব %1$dটি তার টিউন হয়েছে</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">আবার টিউন করুন</string>
+</resources>

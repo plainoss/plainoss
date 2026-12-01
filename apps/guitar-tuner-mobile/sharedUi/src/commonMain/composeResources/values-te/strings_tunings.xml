@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tuning_title">ట్యూనింగ్</string>
+    <string name="instrument_guitar">గిటార్</string>
+    <string name="instrument_bass">బేస్</string>
+    <string name="instrument_ukulele">యుకులేలే</string>
+    <string name="your_tunings">మీ ట్యూనింగ్‌లు</string>
+    <string name="new_custom">కొత్త కస్టమ్ ట్యూనింగ్</string>
+    <string name="delete_tuning">%1$s తొలగించండి</string>
+    <string name="tuning_std">స్టాండర్డ్</string>
+    <string name="tuning_dropd">Drop D</string>
+    <string name="tuning_half">అర స్వరం తగ్గింపు</string>
+    <string name="tuning_dstd">D స్టాండర్డ్</string>
+    <string name="tuning_dropc">Drop C</string>
+    <string name="tuning_dadgad">DADGAD</string>
+    <string name="tuning_openg">Open G</string>
+    <string name="tuning_opend">Open D</string>
+    <string name="tuning_opene">Open E</string>
+    <string name="tuning_openc">Open C</string>
+    <string name="tuning_std7">7-తీగల స్టాండర్డ్</string>
+    <string name="tuning_bass4">స్టాండర్డ్ 4-తీగలు</string>
+    <string name="tuning_bass5">స్టాండర్డ్ 5-తీగలు</string>
+    <string name="tuning_bass6">స్టాండర్డ్ 6-తీగలు</string>
+    <string name="tuning_bassdropd">Drop D</string>
+    <string name="tuning_basshalf">అర స్వరం తగ్గింపు</string>
+    <string name="tuning_uke">స్టాండర్డ్ (హై G)</string>
+    <string name="tuning_ukelow">లో G</string>
+    <string name="tuning_ukeD">D ట్యూనింగ్</string>
+    <string name="tuning_ukebari">బారిటోన్</string>
+    <string name="custom_title">కొత్త ట్యూనింగ్</string>
+    <string name="custom_name">పేరు</string>
+    <string name="custom_name_default">నా ట్యూనింగ్</string>
+    <string name="custom_strings">తీగలు, తక్కువ నుండి ఎక్కువకు</string>
+    <string name="custom_string_count">తీగల సంఖ్య</string>
+    <string name="custom_fewer">ఒక తీగను తీసివేయండి</string>
+    <string name="custom_more">ఒక తీగను జోడించండి</string>
+    <string name="custom_string">తీగ %1$d</string>
+    <string name="custom_lower">తీగ %1$d తగ్గించండి</string>
+    <string name="custom_raise">తీగ %1$d పెంచండి</string>
+    <string name="custom_play">తీగ %1$d వాయించండి</string>
+</resources>

@@ -1,0 +1,27 @@
+Des outils simples. Gratuits et open source. Sans publicité, sans superflu, sans désagréments.
+
+C'est l'approche PlainOSS : des outils utiles, sans complications inutiles. Aucun compte requis.
+
+Plain Tuner s'ouvre directement sur un accordeur déjà à l'écoute. Jouez une corde, voyez dans quel sens tourner et regardez-la se caler pile sur la note.
+
+ACCORDÉ EN QUELQUES SECONDES
+Le mode Auto reconnaît la corde que vous jouez. La tête de manche indique la mécanique à tourner, et chaque corde reçoit une coche et une courte vibration dès qu'elle reste juste. Vous préférez y aller corde par corde ? Touchez une mécanique et l'accordeur passe tout seul à la corde suivante.
+
+SANS DANGER POUR VOS CORDES
+La note est toujours affichée avec son octave. Si une corde est bien trop haute, l'accordeur vous dit de la détendre, pour ne pas la casser en visant la mauvaise octave.
+
+TOUS LES ACCORDAGES, GRATUITS
+Standard, Drop D, un demi-ton plus bas, D standard, Drop C, DADGAD, open G, D, E et C, 7 cordes, basse 4, 5 et 6 cordes, ukulélé avec G aigu ou grave, et baryton. Créez vos propres accordages et gardez-les sur votre téléphone. Le mode chromatique accorde n'importe quelle note sur n'importe quel instrument.
+
+QUATRE FAÇONS DE VOIR LA HAUTEUR
+Cadran pour l'accordage de tous les jours. Strobe pour les réglages fins et l'intonation. Plein écran transforme tout l'écran en signal, lisible depuis un pied de micro. Courbe trace la hauteur dans le temps : une mécanique qui glisse se voit tout de suite.
+
+POUR LES MUSICIENS EXIGEANTS
+Diapason de 415 à 466 Hz. Précision de ±1, ±3 ou ±5 cents. Notes de référence audibles, même sans micro. Noms de notes allemands et solfège, tête de manche pour gaucher, thèmes clair, sombre et noir intégral, écran toujours allumé.
+
+CONFIDENTIALITÉ DÈS LA CONCEPTION
+Aucun compte, aucune pub, aucun pistage. L'application n'a aucune autorisation d'accès à Internet. Le son du micro est analysé en direct sur votre téléphone et n'est jamais enregistré, stocké ni envoyé.
+
+OPEN SOURCE
+Consultez le code source, signalez un problème ou contribuez sur GitHub :
+https://github.com/plainoss/plainoss

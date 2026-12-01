@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tuning_title">Строй</string>
+    <string name="instrument_guitar">Гитара</string>
+    <string name="instrument_bass">Бас</string>
+    <string name="instrument_ukulele">Укулеле</string>
+    <string name="your_tunings">Ваши строи</string>
+    <string name="new_custom">Новый свой строй</string>
+    <string name="delete_tuning">Удалить %1$s</string>
+    <string name="tuning_std">Стандартный</string>
+    <string name="tuning_dropd">Drop D</string>
+    <string name="tuning_half">На полтона ниже</string>
+    <string name="tuning_dstd">D Standard</string>
+    <string name="tuning_dropc">Drop C</string>
+    <string name="tuning_dadgad">DADGAD</string>
+    <string name="tuning_openg">Open G</string>
+    <string name="tuning_opend">Open D</string>
+    <string name="tuning_opene">Open E</string>
+    <string name="tuning_openc">Open C</string>
+    <string name="tuning_std7">Стандартный 7-струнный</string>
+    <string name="tuning_bass4">Стандартный, 4 струны</string>
+    <string name="tuning_bass5">Стандартный, 5 струн</string>
+    <string name="tuning_bass6">Стандартный, 6 струн</string>
+    <string name="tuning_bassdropd">Drop D</string>
+    <string name="tuning_basshalf">На полтона ниже</string>
+    <string name="tuning_uke">Стандартный (высокая G)</string>
+    <string name="tuning_ukelow">Низкая G</string>
+    <string name="tuning_ukeD">Строй D</string>
+    <string name="tuning_ukebari">Баритон</string>
+    <string name="custom_title">Новый строй</string>
+    <string name="custom_name">Название</string>
+    <string name="custom_name_default">Мой строй</string>
+    <string name="custom_strings">Струны, от низкой к высокой</string>
+    <string name="custom_string_count">Количество струн</string>
+    <string name="custom_fewer">Убрать струну</string>
+    <string name="custom_more">Добавить струну</string>
+    <string name="custom_string">Струна %1$d</string>
+    <string name="custom_lower">Понизить струну %1$d</string>
+    <string name="custom_raise">Повысить струну %1$d</string>
+    <string name="custom_play">Сыграть струну %1$d</string>
+</resources>

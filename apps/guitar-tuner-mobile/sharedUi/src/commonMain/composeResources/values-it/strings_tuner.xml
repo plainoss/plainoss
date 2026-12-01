@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">Auto</string>
+    <string name="mode_pick">Per corda</string>
+    <string name="mode_chromatic">Cromatico</string>
+    <string name="hint_play_any">Suona una corda qualsiasi</string>
+    <string name="hint_play_string">Suona la corda %1$d · %2$s</string>
+    <string name="hint_chromatic">Suona una nota qualsiasi</string>
+    <string name="hint_hold">Tieni…</string>
+    <string name="hint_in_tune">Accordata</string>
+    <string name="hint_tune_up">Alza</string>
+    <string name="hint_tune_down">Abbassa</string>
+    <plurals name="hint_far_low">
+        <item quantity="one">Alza · %1$d semitono sotto</item>
+        <item quantity="many">Alza · %1$d semitoni sotto</item>
+        <item quantity="other">Alza · %1$d semitoni sotto</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="one">Troppo alta · allenta di %1$d semitono</item>
+        <item quantity="many">Troppo alta · allenta di %1$d semitoni</item>
+        <item quantity="other">Troppo alta · allenta di %1$d semitoni</item>
+    </plurals>
+    <string name="hint_hearing">Sento %1$s</string>
+    <string name="hint_all_done">Tutte le corde accordate</string>
+    <string name="strobe_left">Le strisce scorrono a sinistra · alza</string>
+    <string name="strobe_right">Le strisce scorrono a destra · abbassa</string>
+    <string name="strobe_still">Strisce ferme · accordata</string>
+    <string name="listening">In ascolto</string>
+    <string name="hearing_sound">Suono rilevato</string>
+    <string name="a11y_flat">%1$s, %2$d cent calante</string>
+    <string name="a11y_sharp">%1$s, %2$d cent crescente</string>
+    <string name="a11y_in_tune">%1$s, accordata</string>
+    <string name="a11y_no_signal">Nessun suono rilevato</string>
+    <string name="a11y_string">Corda %1$d, %2$s</string>
+    <string name="a11y_string_done">Corda %1$d, %2$s, accordata</string>
+    <plurals name="done_title">
+        <item quantity="one">%1$d corda accordata</item>
+        <item quantity="many">Tutte le %1$d corde accordate</item>
+        <item quantity="other">Tutte le %1$d corde accordate</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">Accorda di nuovo</string>
+</resources>

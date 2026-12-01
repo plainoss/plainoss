@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Detection mode switch on the tuner screen -->
+    <string name="mode_auto">Auto</string>
+    <string name="mode_pick">Pick string</string>
+    <string name="mode_chromatic">Chromatic</string>
+
+    <!-- Guidance under the pitch display -->
+    <string name="hint_play_any">Play any string</string>
+    <!-- %1$d string number (6 = lowest on a guitar), %2$s note such as E2 -->
+    <string name="hint_play_string">Play string %1$d · %2$s</string>
+    <string name="hint_chromatic">Play any note</string>
+    <string name="hint_hold">Hold it…</string>
+    <string name="hint_in_tune">In tune</string>
+    <string name="hint_tune_up">Tune up</string>
+    <string name="hint_tune_down">Tune down</string>
+    <!-- The string is far below its target; %1$d semitones -->
+    <plurals name="hint_far_low">
+        <item quantity="one">Tune up · %1$d semitone low</item>
+        <item quantity="other">Tune up · %1$d semitones low</item>
+    </plurals>
+    <!-- The string is far above its target; warns against snapping it -->
+    <plurals name="hint_too_high">
+        <item quantity="one">Too high · loosen %1$d semitone</item>
+        <item quantity="other">Too high · loosen %1$d semitones</item>
+    </plurals>
+    <!-- %1$s the note the microphone hears, such as E2 -->
+    <string name="hint_hearing">Hearing %1$s</string>
+    <string name="hint_all_done">All strings in tune</string>
+    <string name="strobe_left">Stripes drift left · tune up</string>
+    <string name="strobe_right">Stripes drift right · tune down</string>
+    <string name="strobe_still">Stripes stopped · in tune</string>
+    <string name="listening">Listening</string>
+    <string name="hearing_sound">Hearing sound</string>
+
+    <!-- Screen reader descriptions of the pitch display. %1$s note, %2$d cents -->
+    <string name="a11y_flat">%1$s, %2$d cents flat</string>
+    <string name="a11y_sharp">%1$s, %2$d cents sharp</string>
+    <string name="a11y_in_tune">%1$s, in tune</string>
+    <string name="a11y_no_signal">No sound detected</string>
+    <!-- %1$d string number, %2$s note -->
+    <string name="a11y_string">String %1$d, %2$s</string>
+    <string name="a11y_string_done">String %1$d, %2$s, in tune</string>
+
+    <!-- All strings tuned card. %1$d strings -->
+    <plurals name="done_title">
+        <item quantity="one">%1$d string in tune</item>
+        <item quantity="other">All %1$d strings in tune</item>
+    </plurals>
+    <!-- %1$s tuning name, %2$d reference pitch in Hz -->
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">Tune again</string>
+</resources>

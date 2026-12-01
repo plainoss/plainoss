@@ -1,0 +1,226 @@
+package app.plainoss.tuner.state
+
+import app.plainoss.tuner.dsp.PitchReading
+import app.plainoss.tuner.music.Pitches
+import app.plainoss.tuner.music.Tuning
+import app.plainoss.tuner.music.Tunings
+import kotlin.math.abs
+import kotlin.math.roundToInt
+
+enum class PitchState { Idle, Flat, Sharp, InTune }
+
+/** What the display shows for the current moment. */
+data class TunerReading(
+    val hasSignal: Boolean = false,
+    val levelDb: Float = -120f,
+    /** String index compared against, or null in chromatic mode. */
+    val targetIndex: Int? = null,
+    /** MIDI note shown as the big letter: the target string's note, or the nearest note in chromatic mode. */
+    val noteMidi: Int? = null,
+    /** Signed distance from the target in cents; positive is sharp. 0 without a signal. */
+    val cents: Double = 0.0,
+    val hz: Double? = null,
+    /** Nearest note to what the microphone hears, shown when far from the target. */
+    val heardMidi: Int? = null,
+    val state: PitchState = PitchState.Idle,
+) {
+    /** More than a quarter tone away: show "n semitones" guidance instead of a needle position. */
+    val farOff: Boolean get() = hasSignal && abs(cents) > 50
+
+    /** Well above the target: warn so the player loosens instead of tightening further. */
+    val tooHigh: Boolean get() = hasSignal && cents > 90
+
+    val semitonesOff: Int get() = (abs(cents) / 100).roundToInt()
+}
+
+data class TunerUiState(
+    val tuning: Tuning = Tunings.default,
+    val reading: TunerReading = TunerReading(),
+    /** Per string: locked in tune during this tune-up. */
+    val done: List<Boolean> = List(Tunings.default.strings) { false },
+    /** The string chosen in Pick mode. */
+    val selected: Int = 0,
+    /** Increments on every lock; the UI plays haptics or a sound when it changes. */
+    val lockCount: Int = 0,
+    /** Recent cents values for the trace display, oldest first; NaN where there was no pitch. */
+    val history: FloatArray = FloatArray(0),
+) {
+    val allDone: Boolean get() = done.isNotEmpty() && done.all { it }
+
+    override fun equals(other: Any?): Boolean = other is TunerUiState && tuning == other.tuning &&
+        reading == other.reading && done == other.done && selected == other.selected &&
+        lockCount == other.lockCount && history.contentEquals(other.history)
+
+    override fun hashCode(): Int = listOf(tuning, reading, done, selected, lockCount, history.contentHashCode()).hashCode()
+}
+
+/**
+ * Turns pitch readings into tuner state: picks the target string, classifies flat/sharp/in tune,
+ * locks a string after it holds in tune, un-locks it when it drifts, and advances in Pick mode.
+ * Pure and clock-injected so every rule is unit-testable.
+ */
+class TunerEngine(
+    tuning: Tuning = Tunings.default,
+    settings: TunerSettings = TunerSettings(),
+    private val historySize: Int = HISTORY_SIZE,
+) {
+    var tuning: Tuning = tuning
+        private set
+    var settings: TunerSettings = settings
+        private set
+
+    private var done = MutableList(tuning.strings) { false }
+    private var selected = 0
+    private var lockCount = 0
+    private var autoTarget = 0
+    private var inTuneSinceMs: Long? = null
+    private var driftSinceMs: Long? = null
+    private var advanceAtMs: Long? = null
+    private val history = FloatArray(historySize) { Float.NaN }
+    private var historyLen = 0
+    private var reading = TunerReading()
+    private var lastNoteMidi: Int? = null
+
+    val state: TunerUiState
+        get() = TunerUiState(tuning, reading, done.toList(), selected, lockCount, historySnapshot())
+
+    /** Applies new settings. A changed reference pitch clears progress; a mode change keeps it. */
+    fun updateSettings(new: TunerSettings) {
+        if (new.a4 != settings.a4) clearProgress()
+        settings = new
+    }
+
+    fun setTuning(new: Tuning) {
+        if (new == tuning) return
+        tuning = new
+        lastNoteMidi = null
+        done = MutableList(new.strings) { false }
+        selected = 0
+        autoTarget = 0
+        clearTimers()
+    }
+
+    fun select(index: Int) {
+        if (index in 0 until tuning.strings) {
+            selected = index
+            advanceAtMs = null
+            inTuneSinceMs = null
+        }
+    }
+
+    /** Starts a fresh tune-up: all strings unchecked. */
+    fun clearProgress() {
+        done = MutableList(tuning.strings) { false }
+        clearTimers()
+    }
+
+    fun onReading(r: PitchReading, nowMs: Long): TunerUiState {
+        advanceAtMs?.let { if (nowMs >= it) advanceToNextUndone() }
+        val hz = r.hz
+        if (hz == null) {
+            val idle = idleTarget()
+            reading = TunerReading(levelDb = r.levelDb, targetIndex = idle, noteMidi = idle?.let { tuning.notes[it] } ?: lastNoteMidi)
+            inTuneSinceMs = null
+            driftSinceMs = null
+            pushHistory(Float.NaN)
+            return state
+        }
+        val a4 = settings.a4.toDouble()
+        val heard = Pitches.nearest(hz, a4)
+        val (target, noteMidi) = when (settings.mode) {
+            DetectMode.Chromatic -> null to heard
+            DetectMode.Pick -> selected to tuning.notes[selected]
+            DetectMode.Auto -> nearestString(hz, a4).let { it to tuning.notes[it] }
+        }
+        val cents = Pitches.cents(hz, Pitches.hz(noteMidi, a4))
+        val tol = settings.toleranceCents.toDouble()
+        val state = when {
+            abs(cents) <= tol -> PitchState.InTune
+            cents < 0 -> PitchState.Flat
+            else -> PitchState.Sharp
+        }
+        reading = TunerReading(true, r.levelDb, target, noteMidi, cents, hz, heard, state)
+        lastNoteMidi = noteMidi
+        pushHistory(cents.toFloat())
+        if (target != null) applyLockRules(target, cents, tol, nowMs)
+        return this.state
+    }
+
+    private fun idleTarget(): Int? = when (settings.mode) {
+        DetectMode.Chromatic -> null
+        DetectMode.Pick -> selected
+        DetectMode.Auto -> null
+    }
+
+    private fun nearestString(hz: Double, a4: Double): Int {
+        val midi = Pitches.midi(hz, a4)
+        val best = tuning.notes.indices.minBy { abs(midi - tuning.notes[it]) }
+        // Hysteresis: stay on the current string unless another is clearly closer, so a string
+        // half-way between two targets does not flicker between them.
+        val currentDist = abs(midi - tuning.notes.getOrElse(autoTarget) { tuning.notes[best] })
+        val bestDist = abs(midi - tuning.notes[best])
+        if (best != autoTarget && currentDist - bestDist > 0.3) autoTarget = best
+        if (autoTarget !in tuning.notes.indices) autoTarget = best
+        return autoTarget
+    }
+
+    private fun applyLockRules(target: Int, cents: Double, tol: Double, nowMs: Long) {
+        if (abs(cents) <= tol) {
+            driftSinceMs = null
+            val since = inTuneSinceMs ?: nowMs.also { inTuneSinceMs = it }
+            if (!done[target] && nowMs - since >= LOCK_HOLD_MS) lock(target, nowMs)
+        } else {
+            inTuneSinceMs = null
+            // A locked string that drifts clearly out (new strings stretch) is un-checked again.
+            if (done[target] && abs(cents) > maxOf(2 * tol, 6.0)) {
+                val since = driftSinceMs ?: nowMs.also { driftSinceMs = it }
+                if (nowMs - since >= DRIFT_MS) {
+                    done[target] = false
+                    driftSinceMs = null
+                }
+            }
+        }
+    }
+
+    private fun lock(target: Int, nowMs: Long) {
+        done[target] = true
+        lockCount++
+        inTuneSinceMs = null
+        if (settings.mode == DetectMode.Pick && settings.autoAdvance && target == selected && !done.all { it }) {
+            advanceAtMs = nowMs + ADVANCE_DELAY_MS
+        }
+    }
+
+    private fun advanceToNextUndone() {
+        advanceAtMs = null
+        val n = tuning.strings
+        for (k in 1..n) {
+            val j = (selected + k) % n
+            if (!done[j]) { selected = j; return }
+        }
+    }
+
+    private fun clearTimers() {
+        inTuneSinceMs = null
+        driftSinceMs = null
+        advanceAtMs = null
+    }
+
+    private fun pushHistory(v: Float) {
+        if (historyLen < historySize) {
+            history[historyLen++] = v
+        } else {
+            history.copyInto(history, 0, 1, historySize)
+            history[historySize - 1] = v
+        }
+    }
+
+    private fun historySnapshot(): FloatArray = history.copyOf(historyLen)
+
+    companion object {
+        const val LOCK_HOLD_MS = 450L
+        const val DRIFT_MS = 400L
+        const val ADVANCE_DELAY_MS = 700L
+        const val HISTORY_SIZE = 240
+    }
+}

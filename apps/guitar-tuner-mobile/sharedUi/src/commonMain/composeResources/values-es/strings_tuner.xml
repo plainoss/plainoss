@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">Auto</string>
+    <string name="mode_pick">Por cuerda</string>
+    <string name="mode_chromatic">Cromático</string>
+    <string name="hint_play_any">Toca cualquier cuerda</string>
+    <string name="hint_play_string">Toca la cuerda %1$d · %2$s</string>
+    <string name="hint_chromatic">Toca cualquier nota</string>
+    <string name="hint_hold">Mantén…</string>
+    <string name="hint_in_tune">Afinado</string>
+    <string name="hint_tune_up">Sube</string>
+    <string name="hint_tune_down">Baja</string>
+    <plurals name="hint_far_low">
+        <item quantity="one">Sube · %1$d semitono por debajo</item>
+        <item quantity="many">Sube · %1$d semitonos por debajo</item>
+        <item quantity="other">Sube · %1$d semitonos por debajo</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="one">Muy alta · afloja %1$d semitono</item>
+        <item quantity="many">Muy alta · afloja %1$d semitonos</item>
+        <item quantity="other">Muy alta · afloja %1$d semitonos</item>
+    </plurals>
+    <string name="hint_hearing">Se oye %1$s</string>
+    <string name="hint_all_done">Todas las cuerdas afinadas</string>
+    <string name="strobe_left">Las franjas van a la izquierda · sube</string>
+    <string name="strobe_right">Las franjas van a la derecha · baja</string>
+    <string name="strobe_still">Franjas quietas · afinado</string>
+    <string name="listening">Escuchando</string>
+    <string name="hearing_sound">Se oye sonido</string>
+    <string name="a11y_flat">%1$s, %2$d cents bajo</string>
+    <string name="a11y_sharp">%1$s, %2$d cents alto</string>
+    <string name="a11y_in_tune">%1$s, afinado</string>
+    <string name="a11y_no_signal">No se detecta sonido</string>
+    <string name="a11y_string">Cuerda %1$d, %2$s</string>
+    <string name="a11y_string_done">Cuerda %1$d, %2$s, afinada</string>
+    <plurals name="done_title">
+        <item quantity="one">%1$d cuerda afinada</item>
+        <item quantity="many">Las %1$d cuerdas afinadas</item>
+        <item quantity="other">Las %1$d cuerdas afinadas</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">Volver a afinar</string>
+</resources>

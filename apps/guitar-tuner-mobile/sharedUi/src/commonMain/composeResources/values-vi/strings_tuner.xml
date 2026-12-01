@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">Tự động</string>
+    <string name="mode_pick">Chọn dây</string>
+    <string name="mode_chromatic">Chromatic</string>
+    <string name="hint_play_any">Gảy dây bất kỳ</string>
+    <string name="hint_play_string">Gảy dây %1$d · %2$s</string>
+    <string name="hint_chromatic">Chơi nốt bất kỳ</string>
+    <string name="hint_hold">Giữ nguyên…</string>
+    <string name="hint_in_tune">Đã chuẩn</string>
+    <string name="hint_tune_up">Vặn căng lên</string>
+    <string name="hint_tune_down">Nới chùng xuống</string>
+    <plurals name="hint_far_low">
+        <item quantity="other">Vặn căng · thấp %1$d nửa cung</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="other">Quá cao · nới %1$d nửa cung</item>
+    </plurals>
+    <string name="hint_hearing">Đang nghe %1$s</string>
+    <string name="hint_all_done">Tất cả dây đã chuẩn</string>
+    <string name="strobe_left">Sọc trôi sang trái · vặn căng</string>
+    <string name="strobe_right">Sọc trôi sang phải · nới chùng</string>
+    <string name="strobe_still">Sọc đứng yên · đã chuẩn</string>
+    <string name="listening">Đang nghe</string>
+    <string name="hearing_sound">Có âm thanh</string>
+    <string name="a11y_flat">%1$s, thấp %2$d cent</string>
+    <string name="a11y_sharp">%1$s, cao %2$d cent</string>
+    <string name="a11y_in_tune">%1$s, đã chuẩn</string>
+    <string name="a11y_no_signal">Không phát hiện âm thanh</string>
+    <string name="a11y_string">Dây %1$d, %2$s</string>
+    <string name="a11y_string_done">Dây %1$d, %2$s, đã chuẩn</string>
+    <plurals name="done_title">
+        <item quantity="other">Cả %1$d dây đã chuẩn</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">Lên dây lại</string>
+</resources>

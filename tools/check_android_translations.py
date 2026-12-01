@@ -23,6 +23,9 @@ RES = APP / "androidApp/src/main/res"
 PLAY = APP / "androidApp/src/main/play"
 if not (RES / "values").is_dir():
     sys.exit(f"{RES / 'values'} not found: is {APP} an app directory?")
+# Android resources plus Compose Multiplatform resources of shared UI modules. Compose
+# resources do not need apostrophes escaped, so translators use the typographic ’ there.
+RES_DIRS = [RES] + sorted(p.parent for p in APP.glob("*/src/commonMain/composeResources/values"))
 PLAY_LIMITS = {"title.txt": 30, "short-description.txt": 80, "full-description.txt": 4000, "default.txt": 500}
 PLACEHOLDER = re.compile(r"%(\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[sdfxXc%]")
 
@@ -58,18 +61,26 @@ def raw_apostrophe_problems(path: Path) -> list:
 
 def check(locale: str) -> list:
     problems = []
-    for src in sorted(RES.glob("values/strings_*.xml")):
-        dst = RES / f"values-{locale}" / src.name
+    for res in RES_DIRS:
+        problems += check_dir(res, locale)
+    return problems
+
+
+def check_dir(res: Path, locale: str) -> list:
+    problems = []
+    for src in sorted(res.glob("values/strings_*.xml")):
+        dst = res / f"values-{locale}" / src.name
+        where = dst.relative_to(APP)
         if not dst.exists():
-            problems.append(f"{dst.relative_to(RES)}: missing file")
+            problems.append(f"{where}: missing file")
             continue
         try:
             en, tr = load(src), load(dst)
         except ET.ParseError as e:
-            problems.append(f"{dst.relative_to(RES)}: XML error {e}")
+            problems.append(f"{where}: XML error {e}")
             continue
-        where = dst.relative_to(RES)
-        problems += [f"{where}: {p}" for p in raw_apostrophe_problems(dst)]
+        if res == RES:
+            problems += [f"{where}: {p}" for p in raw_apostrophe_problems(dst)]
         for key in en.keys() - tr.keys():
             problems.append(f"{where}: missing {key}")
         for key in tr.keys() - en.keys():

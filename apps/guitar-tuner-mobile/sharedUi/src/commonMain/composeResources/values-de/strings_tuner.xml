@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">Auto</string>
+    <string name="mode_pick">Saite wählen</string>
+    <string name="mode_chromatic">Chromatisch</string>
+    <string name="hint_play_any">Spiel eine beliebige Saite</string>
+    <string name="hint_play_string">Spiel Saite %1$d · %2$s</string>
+    <string name="hint_chromatic">Spiel einen beliebigen Ton</string>
+    <string name="hint_hold">Halten…</string>
+    <string name="hint_in_tune">Gestimmt</string>
+    <string name="hint_tune_up">Höher stimmen</string>
+    <string name="hint_tune_down">Tiefer stimmen</string>
+    <plurals name="hint_far_low">
+        <item quantity="one">Höher stimmen · %1$d Halbton zu tief</item>
+        <item quantity="other">Höher stimmen · %1$d Halbtöne zu tief</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="one">Zu hoch · %1$d Halbton lockern</item>
+        <item quantity="other">Zu hoch · %1$d Halbtöne lockern</item>
+    </plurals>
+    <string name="hint_hearing">Höre %1$s</string>
+    <string name="hint_all_done">Alle Saiten gestimmt</string>
+    <string name="strobe_left">Streifen wandern nach links · höher stimmen</string>
+    <string name="strobe_right">Streifen wandern nach rechts · tiefer stimmen</string>
+    <string name="strobe_still">Streifen stehen · gestimmt</string>
+    <string name="listening">Hört zu</string>
+    <string name="hearing_sound">Ton erkannt</string>
+    <string name="a11y_flat">%1$s, %2$d Cent zu tief</string>
+    <string name="a11y_sharp">%1$s, %2$d Cent zu hoch</string>
+    <string name="a11y_in_tune">%1$s, gestimmt</string>
+    <string name="a11y_no_signal">Kein Ton erkannt</string>
+    <string name="a11y_string">Saite %1$d, %2$s</string>
+    <string name="a11y_string_done">Saite %1$d, %2$s, gestimmt</string>
+    <plurals name="done_title">
+        <item quantity="one">%1$d Saite gestimmt</item>
+        <item quantity="other">Alle %1$d Saiten gestimmt</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">Neu stimmen</string>
+</resources>

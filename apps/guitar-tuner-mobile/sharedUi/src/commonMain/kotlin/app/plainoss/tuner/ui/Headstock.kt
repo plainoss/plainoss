@@ -1,0 +1,186 @@
+package app.plainoss.tuner.ui
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.plainoss.tuner.music.NoteName
+import app.plainoss.tuner.music.NoteNaming
+import app.plainoss.tuner.music.Tuning
+import app.plainoss.tuner.ui.res.*
+import app.plainoss.tuner.ui.theme.LocalTunerColors
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * The strings as a guitar headstock (3+3 for six strings, a row of pegs otherwise). The active
+ * string is outlined, locked strings turn green with a check. Tap picks a string; long-press
+ * plays its reference tone.
+ */
+@Composable
+fun Headstock(
+    tuning: Tuning,
+    naming: NoteNaming,
+    active: Int?,
+    done: List<Boolean>,
+    leftHanded: Boolean,
+    onSelect: (Int) -> Unit,
+    onPlay: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    if (tuning.strings == 6) ThreePlusThree(tuning, naming, active, done, leftHanded, onSelect, onPlay, modifier)
+    else PegRow(tuning, naming, active, done, onSelect, onPlay, modifier)
+}
+
+@Composable
+private fun ThreePlusThree(
+    tuning: Tuning, naming: NoteNaming, active: Int?, done: List<Boolean>, leftHanded: Boolean,
+    onSelect: (Int) -> Unit, onPlay: (Int) -> Unit, modifier: Modifier,
+) {
+    val c = LocalTunerColors.current
+    // Peg slots top to bottom on each side; low strings on the bass side (left for right-handed).
+    val bassSide = listOf(0, 1, 2)
+    val trebleSide = listOf(5, 4, 3)
+    BoxWithConstraints(modifier.fillMaxWidth().widthIn(max = 360.dp).height(156.dp)) {
+        val w = maxWidth
+        val pegX = w * 0.2f
+        val ys = listOf(28.dp, 70.dp, 112.dp)
+        fun sideX(left: Boolean) = if (left) pegX else w - pegX
+        val bassLeft = !leftHanded
+        Canvas(Modifier.fillMaxSize()) {
+            val nutY = size.height - 8.dp.toPx()
+            val half = size.width * 0.13f
+            val mid = size.width / 2
+            val body = Path().apply {
+                moveTo(mid - half * 0.85f, nutY)
+                lineTo(mid - half * 1.05f, 44.dp.toPx())
+                quadraticTo(mid - half * 1.1f, 4.dp.toPx(), mid, 2.dp.toPx())
+                quadraticTo(mid + half * 1.1f, 4.dp.toPx(), mid + half * 1.05f, 44.dp.toPx())
+                lineTo(mid + half * 0.85f, nutY)
+                close()
+            }
+            drawPath(body, c.surface)
+            val nutL = mid - half * 0.7f
+            val nutR = mid + half * 0.7f
+            drawLine(Color(0xFFC9C2B0), Offset(nutL - 4.dp.toPx(), nutY), Offset(nutR + 4.dp.toPx(), nutY), 5.dp.toPx(), cap = StrokeCap.Round)
+            fun drawString(index: Int, slot: Int, left: Boolean) {
+                val postX = if (left) mid - half * 0.75f else mid + half * 0.75f
+                val y = ys[slot].toPx()
+                val order = if (leftHanded) 5 - index else index
+                val nx = nutL + (nutR - nutL) * order / 5f
+                val color = when {
+                    done.getOrElse(index) { false } -> c.tuned
+                    index == active -> c.onSurface
+                    else -> c.track
+                }
+                drawLine(color, Offset(postX, y), Offset(nx, nutY), if (index == active) 1.8.dp.toPx() else 1.2.dp.toPx())
+                drawCircle(c.track, 4.dp.toPx(), Offset(postX, y))
+                drawLine(c.track, Offset(postX, y), Offset(sideX(left).toPx() + if (left) 18.dp.toPx() else -18.dp.toPx(), y), 3.dp.toPx())
+            }
+            bassSide.forEachIndexed { slot, i -> drawString(i, slot, bassLeft) }
+            trebleSide.forEachIndexed { slot, i -> drawString(i, slot, !bassLeft) }
+        }
+        bassSide.forEachIndexed { slot, i -> Peg(tuning, naming, i, active, done, onSelect, onPlay, Modifier.offset(sideX(bassLeft) - 21.dp, ys[slot] - 21.dp), checkLeft = bassLeft) }
+        trebleSide.forEachIndexed { slot, i -> Peg(tuning, naming, i, active, done, onSelect, onPlay, Modifier.offset(sideX(!bassLeft) - 21.dp, ys[slot] - 21.dp), checkLeft = !bassLeft) }
+    }
+}
+
+@Composable
+private fun Peg(
+    tuning: Tuning, naming: NoteNaming, index: Int, active: Int?, done: List<Boolean>,
+    onSelect: (Int) -> Unit, onPlay: (Int) -> Unit, modifier: Modifier, checkLeft: Boolean,
+) {
+    val c = LocalTunerColors.current
+    val isDone = done.getOrElse(index) { false }
+    val isActive = index == active
+    val fill by animateColorAsState(if (isDone) c.tuned.copy(alpha = 0.22f).compositeOverSurface(c.surface2) else c.surface2, label = "peg")
+    val midi = tuning.notes[index]
+    val number = tuning.stringNumber(index)
+    val description = if (isDone) stringResource(Res.string.a11y_string_done, number, naming.name(midi))
+    else stringResource(Res.string.a11y_string, number, naming.name(midi))
+    Box(modifier.size(42.dp)) {
+        Box(
+            Modifier.fillMaxSize().clip(CircleShape).background(fill)
+                .then(if (isActive) Modifier.border(2.5.dp, c.onSurface, CircleShape) else Modifier)
+                .combinedClickable(role = Role.Button, onLongClick = { onPlay(index) }, onClick = { onSelect(index) })
+                .semantics { contentDescription = description; selected = isActive },
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(naming.letter(NoteName.of(midi).pitchClass), color = if (isDone) c.tuned else c.onSurface, fontWeight = FontWeight.Black, fontSize = 15.sp)
+        }
+        if (isDone) {
+            Canvas(Modifier.size(14.dp).offset(x = if (checkLeft) (-20).dp else 48.dp, y = 14.dp)) {
+                val p = Path().apply { moveTo(0f, size.height * 0.55f); lineTo(size.width * 0.38f, size.height * 0.9f); lineTo(size.width, size.height * 0.15f) }
+                drawPath(p, c.tuned, style = Stroke(2.2.dp.toPx(), cap = StrokeCap.Round))
+            }
+        }
+    }
+}
+
+private fun Color.compositeOverSurface(surface: Color): Color = Color(
+    red = red * alpha + surface.red * (1 - alpha),
+    green = green * alpha + surface.green * (1 - alpha),
+    blue = blue * alpha + surface.blue * (1 - alpha),
+)
+
+/** Pegs in a row for 4, 5, 7 or more strings. */
+@Composable
+private fun PegRow(
+    tuning: Tuning, naming: NoteNaming, active: Int?, done: List<Boolean>,
+    onSelect: (Int) -> Unit, onPlay: (Int) -> Unit, modifier: Modifier,
+) {
+    val c = LocalTunerColors.current
+    Row(modifier.fillMaxWidth().widthIn(max = 420.dp), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) {
+        tuning.notes.forEachIndexed { i, midi ->
+            val isDone = done.getOrElse(i) { false }
+            val isActive = i == active
+            val number = tuning.stringNumber(i)
+            val description = if (isDone) stringResource(Res.string.a11y_string_done, number, naming.name(midi))
+            else stringResource(Res.string.a11y_string, number, naming.name(midi))
+            Column(
+                Modifier.weight(1f).widthIn(max = 54.dp).heightIn(min = 56.dp).clip(RoundedCornerShape(14.dp))
+                    .background(if (isDone) c.tuned.copy(alpha = 0.2f).compositeOverSurface(c.surface) else c.surface)
+                    .then(if (isActive) Modifier.border(2.dp, c.onSurface, RoundedCornerShape(14.dp)) else Modifier)
+                    .combinedClickable(role = Role.Button, onLongClick = { onPlay(i) }, onClick = { onSelect(i) })
+                    .semantics { contentDescription = description; selected = isActive },
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                Text(naming.letter(NoteName.of(midi).pitchClass), color = if (isDone) c.tuned else c.onSurface, fontWeight = FontWeight.Black, fontSize = 16.sp)
+                Text("$number", color = c.muted, fontSize = 10.sp)
+            }
+        }
+    }
+}

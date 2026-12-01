@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">Otomatis</string>
+    <string name="mode_pick">Pilih senar</string>
+    <string name="mode_chromatic">Kromatik</string>
+    <string name="hint_play_any">Petik senar mana saja</string>
+    <string name="hint_play_string">Petik senar %1$d · %2$s</string>
+    <string name="hint_chromatic">Mainkan nada apa saja</string>
+    <string name="hint_hold">Tahan…</string>
+    <string name="hint_in_tune">Pas</string>
+    <string name="hint_tune_up">Kencangkan</string>
+    <string name="hint_tune_down">Kendurkan</string>
+    <plurals name="hint_far_low">
+        <item quantity="other">Kencangkan · kurang %1$d semitone</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="other">Terlalu tinggi · kendurkan %1$d semitone</item>
+    </plurals>
+    <string name="hint_hearing">Terdengar %1$s</string>
+    <string name="hint_all_done">Semua senar sudah pas</string>
+    <string name="strobe_left">Garis bergeser ke kiri · kencangkan</string>
+    <string name="strobe_right">Garis bergeser ke kanan · kendurkan</string>
+    <string name="strobe_still">Garis diam · pas</string>
+    <string name="listening">Mendengarkan</string>
+    <string name="hearing_sound">Ada suara</string>
+    <string name="a11y_flat">%1$s, kurang %2$d sen</string>
+    <string name="a11y_sharp">%1$s, lebih %2$d sen</string>
+    <string name="a11y_in_tune">%1$s, pas</string>
+    <string name="a11y_no_signal">Tidak ada suara terdeteksi</string>
+    <string name="a11y_string">Senar %1$d, %2$s</string>
+    <string name="a11y_string_done">Senar %1$d, %2$s, pas</string>
+    <plurals name="done_title">
+        <item quantity="other">Semua %1$d senar sudah pas</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">Setem lagi</string>
+</resources>

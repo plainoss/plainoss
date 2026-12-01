@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">ऑटो</string>
+    <string name="mode_pick">तार चुनें</string>
+    <string name="mode_chromatic">क्रोमैटिक</string>
+    <string name="hint_play_any">कोई भी तार बजाएँ</string>
+    <string name="hint_play_string">तार %1$d बजाएँ · %2$s</string>
+    <string name="hint_chromatic">कोई भी सुर बजाएँ</string>
+    <string name="hint_hold">बजने दें…</string>
+    <string name="hint_in_tune">ट्यून है</string>
+    <string name="hint_tune_up">कसें</string>
+    <string name="hint_tune_down">ढीला करें</string>
+    <plurals name="hint_far_low">
+        <item quantity="one">कसें · %1$d सेमीटोन नीचे</item>
+        <item quantity="other">कसें · %1$d सेमीटोन नीचे</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="one">बहुत ऊँचा · %1$d सेमीटोन ढीला करें</item>
+        <item quantity="other">बहुत ऊँचा · %1$d सेमीटोन ढीला करें</item>
+    </plurals>
+    <string name="hint_hearing">%1$s सुनाई दे रहा है</string>
+    <string name="hint_all_done">सभी तार ट्यून हैं</string>
+    <string name="strobe_left">धारियाँ बाईं ओर खिसक रही हैं · कसें</string>
+    <string name="strobe_right">धारियाँ दाईं ओर खिसक रही हैं · ढीला करें</string>
+    <string name="strobe_still">धारियाँ रुकी हैं · ट्यून है</string>
+    <string name="listening">सुन रहा है</string>
+    <string name="hearing_sound">आवाज़ आ रही है</string>
+    <string name="a11y_flat">%1$s, %2$d सेंट नीचे</string>
+    <string name="a11y_sharp">%1$s, %2$d सेंट ऊपर</string>
+    <string name="a11y_in_tune">%1$s, ट्यून है</string>
+    <string name="a11y_no_signal">कोई आवाज़ नहीं मिली</string>
+    <string name="a11y_string">तार %1$d, %2$s</string>
+    <string name="a11y_string_done">तार %1$d, %2$s, ट्यून है</string>
+    <plurals name="done_title">
+        <item quantity="one">%1$d तार ट्यून है</item>
+        <item quantity="other">सभी %1$d तार ट्यून हैं</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">फिर से ट्यून करें</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tuning_title">チューニング</string>
+    <string name="instrument_guitar">ギター</string>
+    <string name="instrument_bass">ベース</string>
+    <string name="instrument_ukulele">ウクレレ</string>
+    <string name="your_tunings">マイチューニング</string>
+    <string name="new_custom">新しいカスタムチューニング</string>
+    <string name="delete_tuning">%1$s を削除</string>
+    <string name="tuning_std">レギュラー</string>
+    <string name="tuning_dropd">ドロップD</string>
+    <string name="tuning_half">半音下げ</string>
+    <string name="tuning_dstd">全音下げ</string>
+    <string name="tuning_dropc">ドロップC</string>
+    <string name="tuning_dadgad">DADGAD</string>
+    <string name="tuning_openg">オープンG</string>
+    <string name="tuning_opend">オープンD</string>
+    <string name="tuning_opene">オープンE</string>
+    <string name="tuning_openc">オープンC</string>
+    <string name="tuning_std7">7弦レギュラー</string>
+    <string name="tuning_bass4">4弦レギュラー</string>
+    <string name="tuning_bass5">5弦レギュラー</string>
+    <string name="tuning_bass6">6弦レギュラー</string>
+    <string name="tuning_bassdropd">ドロップD</string>
+    <string name="tuning_basshalf">半音下げ</string>
+    <string name="tuning_uke">レギュラー（High-G）</string>
+    <string name="tuning_ukelow">Low-G</string>
+    <string name="tuning_ukeD">Dチューニング</string>
+    <string name="tuning_ukebari">バリトン</string>
+    <string name="custom_title">新しいチューニング</string>
+    <string name="custom_name">名前</string>
+    <string name="custom_name_default">マイチューニング</string>
+    <string name="custom_strings">弦（低音から高音へ）</string>
+    <string name="custom_string_count">弦の本数</string>
+    <string name="custom_fewer">弦を減らす</string>
+    <string name="custom_more">弦を増やす</string>
+    <string name="custom_string">%1$d 弦</string>
+    <string name="custom_lower">%1$d 弦を下げる</string>
+    <string name="custom_raise">%1$d 弦を上げる</string>
+    <string name="custom_play">%1$d 弦を鳴らす</string>
+</resources>

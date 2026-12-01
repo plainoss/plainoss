@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tuning_title">튜닝</string>
+    <string name="instrument_guitar">기타</string>
+    <string name="instrument_bass">베이스</string>
+    <string name="instrument_ukulele">우쿨렐레</string>
+    <string name="your_tunings">내 튜닝</string>
+    <string name="new_custom">새 사용자 튜닝</string>
+    <string name="delete_tuning">%1$s 삭제</string>
+    <string name="tuning_std">스탠다드</string>
+    <string name="tuning_dropd">드롭 D</string>
+    <string name="tuning_half">반음 다운</string>
+    <string name="tuning_dstd">D 스탠다드</string>
+    <string name="tuning_dropc">드롭 C</string>
+    <string name="tuning_dadgad">DADGAD</string>
+    <string name="tuning_openg">오픈 G</string>
+    <string name="tuning_opend">오픈 D</string>
+    <string name="tuning_opene">오픈 E</string>
+    <string name="tuning_openc">오픈 C</string>
+    <string name="tuning_std7">7현 스탠다드</string>
+    <string name="tuning_bass4">4현 스탠다드</string>
+    <string name="tuning_bass5">5현 스탠다드</string>
+    <string name="tuning_bass6">6현 스탠다드</string>
+    <string name="tuning_bassdropd">드롭 D</string>
+    <string name="tuning_basshalf">반음 다운</string>
+    <string name="tuning_uke">스탠다드(하이 G)</string>
+    <string name="tuning_ukelow">로우 G</string>
+    <string name="tuning_ukeD">D 튜닝</string>
+    <string name="tuning_ukebari">바리톤</string>
+    <string name="custom_title">새 튜닝</string>
+    <string name="custom_name">이름</string>
+    <string name="custom_name_default">내 튜닝</string>
+    <string name="custom_strings">줄(저음에서 고음 순)</string>
+    <string name="custom_string_count">줄 개수</string>
+    <string name="custom_fewer">줄 빼기</string>
+    <string name="custom_more">줄 추가</string>
+    <string name="custom_string">%1$d번 줄</string>
+    <string name="custom_lower">%1$d번 줄 낮추기</string>
+    <string name="custom_raise">%1$d번 줄 높이기</string>
+    <string name="custom_play">%1$d번 줄 소리 듣기</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">自動</string>
+    <string name="mode_pick">選弦</string>
+    <string name="mode_chromatic">半音階</string>
+    <string name="hint_play_any">彈任意一根弦</string>
+    <string name="hint_play_string">彈第 %1$d 弦 · %2$s</string>
+    <string name="hint_chromatic">彈任意一個音</string>
+    <string name="hint_hold">保持住…</string>
+    <string name="hint_in_tune">已調準</string>
+    <string name="hint_tune_up">調高</string>
+    <string name="hint_tune_down">調低</string>
+    <plurals name="hint_far_low">
+        <item quantity="other">調高 · 低了 %1$d 個半音</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="other">太高 · 放鬆 %1$d 個半音</item>
+    </plurals>
+    <string name="hint_hearing">聽到 %1$s</string>
+    <string name="hint_all_done">所有弦都已調準</string>
+    <string name="strobe_left">條紋左移 · 調高</string>
+    <string name="strobe_right">條紋右移 · 調低</string>
+    <string name="strobe_still">條紋靜止 · 已調準</string>
+    <string name="listening">正在聆聽</string>
+    <string name="hearing_sound">聽到聲音</string>
+    <string name="a11y_flat">%1$s，偏低 %2$d 音分</string>
+    <string name="a11y_sharp">%1$s，偏高 %2$d 音分</string>
+    <string name="a11y_in_tune">%1$s，已調準</string>
+    <string name="a11y_no_signal">未偵測到聲音</string>
+    <string name="a11y_string">第 %1$d 弦，%2$s</string>
+    <string name="a11y_string_done">第 %1$d 弦，%2$s，已調準</string>
+    <plurals name="done_title">
+        <item quantity="other">全部 %1$d 根弦都已調準</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">重新調音</string>
+</resources>

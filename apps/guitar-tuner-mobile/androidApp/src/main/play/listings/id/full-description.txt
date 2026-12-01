@@ -1,0 +1,27 @@
+Aplikasi sederhana. Gratis dan open source. Tanpa iklan, fitur berlebihan, atau gangguan lainnya.
+
+Itulah pendekatan PlainOSS: alat yang berguna tanpa repot yang tidak perlu. Tidak perlu akun.
+
+Plain Tuner langsung terbuka sebagai tuner yang siap mendengarkan. Petik senar, lihat ke arah mana harus diputar, dan lihat senar terkunci tepat di nadanya.
+
+STEM DALAM HITUNGAN DETIK
+Mode Otomatis mengenali senar yang Anda petik. Gambar headstock menunjukkan dryer yang perlu diputar, dan setiap senar mendapat tanda centang serta getaran singkat begitu nadanya stabil dan pas. Lebih suka satu per satu? Ketuk sebuah dryer, dan tuner akan pindah sendiri ke senar berikutnya.
+
+AMAN UNTUK SENAR ANDA
+Nada selalu ditampilkan beserta oktafnya. Jika senar jauh terlalu tinggi, tuner meminta Anda mengendurkannya, supaya senar tidak putus karena mengejar oktaf yang salah.
+
+SEMUA TUNING, GRATIS
+Standar, Drop D, turun setengah nada, D standar, Drop C, DADGAD, open G, D, E, dan C, 7 senar, bass 4, 5, dan 6 senar, ukulele dengan G tinggi atau rendah, serta bariton. Buat tuning kustom sendiri dan simpan di ponsel Anda. Mode kromatik bisa menyetem nada apa pun di instrumen apa pun.
+
+EMPAT CARA MELIHAT PITCH
+Dial untuk menyetem sehari-hari. Strobo untuk penyetelan halus dan intonasi. Layar penuh mengubah seluruh layar menjadi sinyal, tetap terbaca dari stand mikrofon. Grafik menggambar pitch dari waktu ke waktu, jadi dryer yang melorot langsung kelihatan.
+
+UNTUK PEMAIN YANG SERIUS
+Pitch referensi dari 415 hingga 466 Hz. Presisi ±1, ±3, atau ±5 sen. Nada referensi yang bisa didengar, juga tanpa mikrofon. Nama not gaya Jerman dan solfège, headstock kidal, tema terang, gelap, dan hitam pekat, layar tetap menyala.
+
+PRIVASI SEJAK AWAL
+Tanpa akun, tanpa iklan, tanpa pelacakan. Aplikasi ini sama sekali tidak punya izin internet. Suara dari mikrofon dianalisis langsung di ponsel Anda dan tidak pernah direkam, disimpan, atau dikirim.
+
+OPEN SOURCE
+Lihat kode sumber, laporkan masalah, atau berkontribusi di GitHub:
+https://github.com/plainoss/plainoss

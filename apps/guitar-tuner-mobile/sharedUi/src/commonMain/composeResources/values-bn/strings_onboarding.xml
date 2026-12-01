@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Plain Tuner</string>
+    <string name="welcome_body">একটি তার বাজান। দেখুন কোন দিকে ঘোরাতে হবে।</string>
+    <string name="welcome_point_offline">অফলাইনে চলে, অ্যাকাউন্ট লাগে না</string>
+    <string name="welcome_point_ads">কখনো কোনো বিজ্ঞাপন নেই</string>
+    <string name="welcome_point_private">শব্দ আপনার ফোনেই বিশ্লেষণ হয়, কখনো সেভ বা কোথাও পাঠানো হয় না</string>
+    <string name="welcome_start">টিউনিং শুরু করুন</string>
+    <string name="welcome_mic_note">এরপর আপনার ফোন মাইক্রোফোনের অনুমতি চাইবে।</string>
+    <string name="mic_title">টিউনারকে আপনার গিটার শুনতে হবে</string>
+    <string name="mic_body">মাইক্রোফোনের শব্দ এই ফোনেই সরাসরি বিশ্লেষণ হয়। কিছুই রেকর্ড হয় না বা কোথাও পাঠানো হয় না।</string>
+    <string name="mic_allow">মাইক্রোফোনের অনুমতি দিন</string>
+    <string name="mic_open_settings">সেটিংস খুলুন</string>
+    <string name="mic_blocked_note">এই অ্যাপের জন্য মাইক্রোফোনের অনুমতি বন্ধ আছে। সিস্টেম সেটিংসে চালু করুন।</string>
+    <string name="mic_by_ear">কানে শুনে টিউন করুন</string>
+    <string name="mic_unavailable">মাইক্রোফোন ব্যস্ত বা পাওয়া যাচ্ছে না। এটি ব্যবহার করা অন্য অ্যাপ বন্ধ করে আবার চেষ্টা করুন।</string>
+    <string name="retry">আবার চেষ্টা করুন</string>
+</resources>

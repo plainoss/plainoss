@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">தானியங்கு</string>
+    <string name="mode_pick">கம்பி தேர்வு</string>
+    <string name="mode_chromatic">க்ரோமாடிக்</string>
+    <string name="hint_play_any">ஏதேனும் ஒரு கம்பியை மீட்டுங்கள்</string>
+    <string name="hint_play_string">கம்பி %1$d-ஐ மீட்டுங்கள் · %2$s</string>
+    <string name="hint_chromatic">ஏதேனும் ஒரு ஸ்வரத்தை வாசியுங்கள்</string>
+    <string name="hint_hold">அப்படியே விடுங்கள்…</string>
+    <string name="hint_in_tune">ட்யூனில் உள்ளது</string>
+    <string name="hint_tune_up">இறுக்குங்கள்</string>
+    <string name="hint_tune_down">தளர்த்துங்கள்</string>
+    <plurals name="hint_far_low">
+        <item quantity="one">இறுக்குங்கள் · %1$d செமிடோன் குறைவு</item>
+        <item quantity="other">இறுக்குங்கள் · %1$d செமிடோன் குறைவு</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="one">மிக அதிகம் · %1$d செமிடோன் தளர்த்துங்கள்</item>
+        <item quantity="other">மிக அதிகம் · %1$d செமிடோன் தளர்த்துங்கள்</item>
+    </plurals>
+    <string name="hint_hearing">கேட்பது: %1$s</string>
+    <string name="hint_all_done">எல்லாக் கம்பிகளும் ட்யூனில் உள்ளன</string>
+    <string name="strobe_left">கோடுகள் இடப்புறம் நகர்கின்றன · இறுக்குங்கள்</string>
+    <string name="strobe_right">கோடுகள் வலப்புறம் நகர்கின்றன · தளர்த்துங்கள்</string>
+    <string name="strobe_still">கோடுகள் நின்றன · ட்யூனில் உள்ளது</string>
+    <string name="listening">கேட்கிறது</string>
+    <string name="hearing_sound">ஒலி கேட்கிறது</string>
+    <string name="a11y_flat">%1$s, %2$d சென்ட் குறைவு</string>
+    <string name="a11y_sharp">%1$s, %2$d சென்ட் அதிகம்</string>
+    <string name="a11y_in_tune">%1$s, ட்யூனில் உள்ளது</string>
+    <string name="a11y_no_signal">ஒலி கண்டறியப்படவில்லை</string>
+    <string name="a11y_string">கம்பி %1$d, %2$s</string>
+    <string name="a11y_string_done">கம்பி %1$d, %2$s, ட்யூனில் உள்ளது</string>
+    <plurals name="done_title">
+        <item quantity="one">%1$d கம்பி ட்யூனில் உள்ளது</item>
+        <item quantity="other">அனைத்து %1$d கம்பிகளும் ட்யூனில் உள்ளன</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">மீண்டும் ட்யூன் செய்</string>
+</resources>

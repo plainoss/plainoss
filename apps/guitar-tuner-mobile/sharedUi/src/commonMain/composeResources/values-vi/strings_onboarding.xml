@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Plain Tuner</string>
+    <string name="welcome_body">Gảy một dây. Xem cần vặn về phía nào.</string>
+    <string name="welcome_point_offline">Dùng ngoại tuyến, không cần tài khoản</string>
+    <string name="welcome_point_ads">Không bao giờ có quảng cáo</string>
+    <string name="welcome_point_private">Âm thanh được phân tích ngay trên điện thoại, không bao giờ được lưu hay gửi đi</string>
+    <string name="welcome_start">Bắt đầu lên dây</string>
+    <string name="welcome_mic_note">Tiếp theo, điện thoại sẽ hỏi quyền truy cập micrô.</string>
+    <string name="mic_title">Ứng dụng cần nghe được tiếng đàn của bạn</string>
+    <string name="mic_body">Âm thanh từ micrô được phân tích trực tiếp trên điện thoại này. Không có gì được ghi âm hay gửi đi đâu cả.</string>
+    <string name="mic_allow">Cho phép micrô</string>
+    <string name="mic_open_settings">Mở cài đặt</string>
+    <string name="mic_blocked_note">Quyền truy cập micrô đang tắt cho ứng dụng này. Hãy bật trong cài đặt hệ thống.</string>
+    <string name="mic_by_ear">Lên dây bằng tai</string>
+    <string name="mic_unavailable">Micrô đang bận hoặc không khả dụng. Hãy đóng các ứng dụng khác đang dùng micrô và thử lại.</string>
+    <string name="retry">Thử lại</string>
+</resources>

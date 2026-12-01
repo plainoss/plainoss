@@ -1,0 +1,27 @@
+Simple tools. Free and open source. No ads, bloat or other annoyances.
+
+That's the PlainOSS approach: useful tools without the unnecessary fuss. No account required.
+
+Plain Tuner opens straight to a listening tuner. Play a string, see which way to turn, and watch it lock in tune.
+
+TUNE IN SECONDS
+Auto mode hears which string you play. The headstock shows the peg to turn, and each string gets a check and a short vibration once it holds in tune. Prefer to go string by string? Tap a peg and the tuner moves on to the next string by itself.
+
+SAFE FOR YOUR STRINGS
+The note is always shown with its octave. If a string is far too high, the tuner tells you to loosen it, so you don't snap it chasing the wrong octave.
+
+EVERY TUNING, FREE
+Standard, Drop D, half step down, D standard, Drop C, DADGAD, open G, D, E and C, 7-string, bass 4, 5 and 6 string, ukulele with high or low G, and baritone. Make your own custom tunings and keep them on your phone. Chromatic mode tunes any note on any instrument.
+
+FOUR WAYS TO SEE PITCH
+Dial for everyday tuning. Strobe for fine setup and intonation work. Field turns the whole screen into the signal, readable from a mic stand. Trace draws pitch over time so a slipping peg shows up straight away.
+
+FOR PLAYERS WHO CARE
+Reference pitch from 415 to 466 Hz. Precision of ±1, ±3 or ±5 cents. Reference tones you can hear, also without the microphone. German and solfège note names, left-handed headstock, light, dark and pure black themes, keep-screen-on.
+
+PRIVATE BY DESIGN
+No account, no ads, no tracking. The app has no internet permission at all. Sound from the microphone is analysed live on your phone and is never recorded, stored or sent.
+
+OPEN SOURCE
+View the source code, report issues or contribute on GitHub:
+https://github.com/plainoss/plainoss

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tuning_title">ट्यूनिंग</string>
+    <string name="instrument_guitar">गिटार</string>
+    <string name="instrument_bass">बेस</string>
+    <string name="instrument_ukulele">युकुलेले</string>
+    <string name="your_tunings">तुमची ट्यूनिंग्ज</string>
+    <string name="new_custom">नवीन कस्टम ट्यूनिंग</string>
+    <string name="delete_tuning">%1$s हटवा</string>
+    <string name="tuning_std">स्टँडर्ड</string>
+    <string name="tuning_dropd">Drop D</string>
+    <string name="tuning_half">अर्धा स्वर खाली</string>
+    <string name="tuning_dstd">D स्टँडर्ड</string>
+    <string name="tuning_dropc">Drop C</string>
+    <string name="tuning_dadgad">DADGAD</string>
+    <string name="tuning_openg">Open G</string>
+    <string name="tuning_opend">Open D</string>
+    <string name="tuning_opene">Open E</string>
+    <string name="tuning_openc">Open C</string>
+    <string name="tuning_std7">7-तारी स्टँडर्ड</string>
+    <string name="tuning_bass4">स्टँडर्ड 4-तारी</string>
+    <string name="tuning_bass5">स्टँडर्ड 5-तारी</string>
+    <string name="tuning_bass6">स्टँडर्ड 6-तारी</string>
+    <string name="tuning_bassdropd">Drop D</string>
+    <string name="tuning_basshalf">अर्धा स्वर खाली</string>
+    <string name="tuning_uke">स्टँडर्ड (उंच G)</string>
+    <string name="tuning_ukelow">खालचा G</string>
+    <string name="tuning_ukeD">D ट्यूनिंग</string>
+    <string name="tuning_ukebari">बॅरिटोन</string>
+    <string name="custom_title">नवीन ट्यूनिंग</string>
+    <string name="custom_name">नाव</string>
+    <string name="custom_name_default">माझे ट्यूनिंग</string>
+    <string name="custom_strings">तारा, खालच्या स्वरापासून वरपर्यंत</string>
+    <string name="custom_string_count">तारांची संख्या</string>
+    <string name="custom_fewer">एक तार काढा</string>
+    <string name="custom_more">एक तार जोडा</string>
+    <string name="custom_string">तार %1$d</string>
+    <string name="custom_lower">तार %1$d खाली करा</string>
+    <string name="custom_raise">तार %1$d वर करा</string>
+    <string name="custom_play">तार %1$d वाजवा</string>
+</resources>

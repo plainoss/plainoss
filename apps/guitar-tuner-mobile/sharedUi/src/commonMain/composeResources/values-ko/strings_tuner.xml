@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_auto">자동</string>
+    <string name="mode_pick">줄 선택</string>
+    <string name="mode_chromatic">크로매틱</string>
+    <string name="hint_play_any">아무 줄이나 튕기세요</string>
+    <string name="hint_play_string">%1$d번 줄을 튕기세요 · %2$s</string>
+    <string name="hint_chromatic">아무 음이나 연주하세요</string>
+    <string name="hint_hold">그대로 유지…</string>
+    <string name="hint_in_tune">맞음</string>
+    <string name="hint_tune_up">올리세요</string>
+    <string name="hint_tune_down">내리세요</string>
+    <plurals name="hint_far_low">
+        <item quantity="other">올리세요 · %1$d반음 낮음</item>
+    </plurals>
+    <plurals name="hint_too_high">
+        <item quantity="other">너무 높음 · %1$d반음 풀어 주세요</item>
+    </plurals>
+    <string name="hint_hearing">%1$s 감지</string>
+    <string name="hint_all_done">모든 줄 튜닝 완료</string>
+    <string name="strobe_left">줄무늬가 왼쪽으로 흐름 · 올리세요</string>
+    <string name="strobe_right">줄무늬가 오른쪽으로 흐름 · 내리세요</string>
+    <string name="strobe_still">줄무늬 멈춤 · 맞음</string>
+    <string name="listening">듣는 중</string>
+    <string name="hearing_sound">소리 감지됨</string>
+    <string name="a11y_flat">%1$s, %2$d센트 낮음</string>
+    <string name="a11y_sharp">%1$s, %2$d센트 높음</string>
+    <string name="a11y_in_tune">%1$s, 맞음</string>
+    <string name="a11y_no_signal">소리가 감지되지 않음</string>
+    <string name="a11y_string">%1$d번 줄, %2$s</string>
+    <string name="a11y_string_done">%1$d번 줄, %2$s, 맞음</string>
+    <plurals name="done_title">
+        <item quantity="other">%1$d줄 모두 튜닝 완료</item>
+    </plurals>
+    <string name="done_subtitle">%1$s · A4 = %2$d Hz</string>
+    <string name="tune_again">다시 튜닝</string>
+</resources>

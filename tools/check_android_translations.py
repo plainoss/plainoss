@@ -5,9 +5,8 @@ For every values-<locale>/strings_*.xml file it reports missing or extra keys, p
 mismatches (%1$s, %d, ...), string-array size mismatches, apostrophe escaping and XML errors.
 It covers Android resources (androidApp/src/main/res, apostrophes escaped as \') and Compose
 Multiplatform resources (ui/src/commonMain/composeResources, plain apostrophes, since Compose
-shows a backslash literally). Compose matches the language code the device reports, so two
-folders have exact copies: values-b+zh+Hant mirrors values-zh-rTW (devices that report only
-the script, such as zh-Hant-HK) and values-id mirrors values-in (newer Android reports "id").
+shows a backslash literally). The ui module's build adds the values-id and values-b+zh+Hant
+copies Compose needs, so they are not in the source tree.
 
 It also checks every Play store listing and release note against Google Play's length limits.
 
@@ -29,8 +28,6 @@ COMPOSE_RES = APP / "ui/src/commonMain/composeResources"
 PLAY = APP / "androidApp/src/main/play"
 if not (RES / "values").is_dir():
     sys.exit(f"{RES / 'values'} not found: is {APP} an app directory?")
-# Folder that must mirror another one exactly, by resource directory.
-MIRRORS = {"b+zh+Hant": "zh-rTW", "id": "in"}
 PLAY_LIMITS = {"title.txt": 30, "short-description.txt": 80, "full-description.txt": 4000, "default.txt": 500}
 PLACEHOLDER = re.compile(r"%(\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[sdfxXc%]")
 
@@ -73,12 +70,6 @@ def raw_apostrophe_problems(path: Path, escaped: bool) -> list:
 def check(res: Path, locale: str) -> list:
     problems = []
     escaped = res == RES
-    if locale in MIRRORS:
-        twin = res / f"values-{MIRRORS[locale]}"
-        for path in sorted((res / f"values-{locale}").glob("strings_*.xml")):
-            other = twin / path.name
-            if not other.exists() or other.read_bytes() != path.read_bytes():
-                problems.append(f"{path.relative_to(res)}: must be a copy of {other.relative_to(res)}")
     for src in sorted(res.glob("values/strings_*.xml")):
         dst = res / f"values-{locale}" / src.name
         if not dst.exists():

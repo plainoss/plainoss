@@ -69,7 +69,30 @@ kotlin {
     }
 }
 
+/**
+ * Compose picks a resource folder by the exact language code a device reports, unlike Android.
+ * The translations are kept once in src/commonMain/composeResources; this adds the two copies
+ * Compose needs: values-id (newer Android reports Indonesian as "id", older as "in") and
+ * values-b+zh+Hant (devices that report only the script, such as zh-Hant-HK).
+ */
+val composeResourceDir = layout.buildDirectory.dir("generated/composeResourceSources")
+val composeResourceSources = tasks.register<Sync>("composeResourceSources") {
+    val source = layout.projectDirectory.dir("src/commonMain/composeResources")
+    from(source)
+    from(source.dir("values-in")) { into("values-id") }
+    from(source.dir("values-zh-rTW")) { into("values-b+zh+Hant") }
+    into(composeResourceDir)
+}
+// The resource tasks read the folder by path, so they need the copy to run first.
+tasks.matching { it.name.endsWith("ForCommonMain") && it.name != composeResourceSources.name }.configureEach {
+    dependsOn(composeResourceSources)
+}
+
 compose.resources {
+    customDirectory(
+        sourceSetName = "commonMain",
+        directoryProvider = composeResourceSources.flatMap { composeResourceDir },
+    )
     // The Android app resolves strings outside this module (AR status, share captions, photos).
     publicResClass = true
     packageOfResClass = "app.plainoss.arruler.resources"

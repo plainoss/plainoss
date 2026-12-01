@@ -135,7 +135,7 @@ ar-ruler-mobile/
 
 ## Translations
 
-Interface strings live in `ui/src/commonMain/composeResources/values*/strings_*.xml` as Compose Multiplatform resources: apostrophes are plain (`'`, not `\'`) and placeholders are positional (`%1$s`). Simplified Chinese is `values-zh`; Traditional Chinese is `values-zh-rTW` with an identical copy in `values-b+zh+Hant` for devices that report only the script; Indonesian is `values-in` with an identical copy in `values-id`, the code newer Android reports. Only the launcher name stays an Android resource, in `androidApp/src/main/res/values*/strings_app.xml`. Check every language with:
+Interface strings live in `ui/src/commonMain/composeResources/values*/strings_*.xml` as Compose Multiplatform resources: apostrophes are plain (`'`, not `\'`) and placeholders are positional (`%1$s`). Simplified Chinese is `values-zh`; Traditional Chinese is `values-zh-rTW` and Indonesian `values-in`; the build copies them to `values-b+zh+Hant` (devices that report only the script) and `values-id` (the code newer Android reports), so edit only the originals. Only the launcher name stays an Android resource, in `androidApp/src/main/res/values*/strings_app.xml`. Check every language with:
 
 ```bash
 python3 tools/check_android_translations.py apps/ar-ruler-mobile

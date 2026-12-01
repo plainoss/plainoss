@@ -44,8 +44,8 @@ class DisplayRenderTest {
         history = FloatArray(200) { i -> (cents * (1 - i / 200f) + 6 * sin(i / 9.0)).toFloat() },
     )
 
-    private fun render(name: String, theme: ThemeChoice, content: @Composable ColumnScope.() -> Unit) {
-        ImageComposeScene(width = 412 * 2, height = 560 * 2, density = Density(2f)) {
+    private fun render(name: String, theme: ThemeChoice, width: Int = 412, content: @Composable ColumnScope.() -> Unit) {
+        ImageComposeScene(width = width * 2, height = 560 * 2, density = Density(2f)) {
             TunerTheme(theme) {
                 Column(Modifier.fillMaxSize().background(LocalTunerColors.current.background)) { content() }
             }
@@ -67,6 +67,11 @@ class DisplayRenderTest {
         render("strobe-sharp-dark", ThemeChoice.Dark) { StrobeDisplay(model(9.0, PitchState.Sharp), Modifier.fillMaxWidth().weight(1f)) }
         render("field-flat-black", ThemeChoice.Black) { FieldDisplay(flat, Modifier.fillMaxWidth().weight(1f)) }
         render("trace-dark", ThemeChoice.Dark) { TraceDisplay(flat, Modifier.fillMaxWidth().weight(1f)) }
+        // The longest translated hints must stay readable in their fixed two-line slot.
+        val ta = "கேட்பது: A2, இந்த ட்யூனிங்கின் எந்தக் கம்பிக்கும் அருகில் இல்லை. நீங்கள் ட்யூன் செய்யும் கம்பியைத் தட்டுங்கள்."
+        val de = "Höre A2, keine Saite dieser Stimmung liegt nah. Tippe auf die Saite, die du stimmst."
+        render("dial-long-hint-ta", ThemeChoice.Dark, width = 360) { DialDisplay(flat.copy(hint = ta), Modifier.fillMaxWidth().weight(1f)) }
+        render("field-long-hint-de", ThemeChoice.Dark, width = 360) { FieldDisplay(flat.copy(hint = de), Modifier.fillMaxWidth().weight(1f)) }
         render("headstock-dark", ThemeChoice.Dark) {
             Headstock(Tunings.default, NoteNaming.English, active = 2, done = listOf(true, true, false, false, false, false),
                 leftHanded = false, onSelect = {}, onPlay = {})

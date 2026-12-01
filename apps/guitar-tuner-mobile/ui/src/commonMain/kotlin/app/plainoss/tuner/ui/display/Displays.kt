@@ -48,6 +48,9 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.plainoss.tuner.music.NoteNaming
@@ -112,10 +115,40 @@ private fun Readout(m: DisplayModel, color: Color) {
     }
 }
 
+/**
+ * The hint always takes the height of two full-size lines, so the note, gauge and readout above
+ * it never move when the hint changes while tuning. Long translations shrink step by step until
+ * they fit that slot (three smaller lines if needed); only text that cannot fit even at the
+ * smallest size is ellipsized.
+ */
 @Composable
-private fun Hint(text: String, color: Color, modifier: Modifier = Modifier) {
-    Text(text, style = TunerType.hint, color = color, textAlign = TextAlign.Center, modifier = modifier.padding(horizontal = 16.dp))
+internal fun Hint(text: String, color: Color, modifier: Modifier = Modifier, style: TextStyle = TunerType.hint) {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    BoxWithConstraints(modifier.padding(horizontal = 16.dp).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        val slot = with(density) { (style.lineHeight.value * 2).sp.toPx() }
+        val width = constraints.maxWidth
+        val fitted = remember(text, style, width, slot) {
+            var size = style.fontSize.value
+            var fit = style.copy(textAlign = TextAlign.Center)
+            while (true) {
+                fit = style.copy(fontSize = size.sp, lineHeight = (size * HINT_LINE).sp, textAlign = TextAlign.Center)
+                val layout = measurer.measure(text, fit, constraints = Constraints(maxWidth = width))
+                if (layout.size.height <= slot + 0.5f || size <= HINT_MIN_SP) break
+                size -= 1f
+            }
+            fit
+        }
+        val lines = with(density) { (slot / (fitted.lineHeight.value.sp.toPx())).toInt().coerceAtLeast(1) }
+        Text(
+            text, style = fitted, color = color, maxLines = lines, overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.fillMaxWidth().height(with(density) { slot.toDp() }),
+        )
+    }
 }
+
+private const val HINT_MIN_SP = 11f
+private const val HINT_LINE = 1.25f
 
 private fun Modifier.describe(m: DisplayModel) = clearAndSetSemantics {
     contentDescription = m.description
@@ -271,10 +304,12 @@ fun FieldDisplay(m: DisplayModel, modifier: Modifier = Modifier) {
         }
         Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
             NoteReadout(r, m.naming, fg, size = if (m.compact) 80f else 128f)
-            Text(m.hint, style = TunerType.hint.copy(fontSize = 22.sp), color = fg, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 16.dp))
-            if (r.hasSignal) {
-                Text(centsText(r) + (r.hz?.let { " · " + hzText(it) } ?: ""), style = TunerType.small, color = fg.copy(alpha = 0.75f), modifier = Modifier.padding(top = 6.dp))
-            }
+            Hint(m.hint, fg, style = TunerType.hint.copy(fontSize = 22.sp, lineHeight = 28.sp))
+            // Always laid out, so the note does not shift when a signal starts or stops.
+            Text(
+                if (r.hasSignal) centsText(r) + (r.hz?.let { " · " + hzText(it) } ?: "") else " ",
+                style = TunerType.small, color = fg.copy(alpha = 0.75f), maxLines = 1, modifier = Modifier.padding(top = 6.dp),
+            )
         }
     }
 }

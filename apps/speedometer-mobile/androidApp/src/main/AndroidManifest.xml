@@ -40,6 +40,14 @@
             </intent-filter>
         </activity>
 
+        <!-- Windshield HUD: mirrored speed, landscape or portrait, kept awake while shown. -->
+        <activity
+            android:name=".hud.HudActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="false"
+            android:label="@string/hud_title"
+            android:resizeableActivity="true" />
+
         <service
             android:name=".service.TripService"
             android:exported="false"

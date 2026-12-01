@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -24,20 +25,21 @@ import app.plainoss.speedometer.R
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
 
-/** A full screen with a back button and a title; the content scrolls itself if needed. */
+/** A full screen with a back button, a title and optional header [actions]; the content scrolls itself if needed. */
 @Composable
 fun ScreenScaffold(
     title: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
+    actions: @Composable RowScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = SpeedTheme.colors
     Column(modifier.fillMaxSize().background(colors.background).safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(AppIcons.Back, stringResource(R.string.action_back), tint = colors.ink) }
-            Column(Modifier.padding(start = 4.dp)) {
+            Column(Modifier.weight(1f).padding(start = 4.dp)) {
                 Text(
                     title,
                     style = LabelStyle.copy(fontSize = 22.sp, letterSpacing = 0.sp),
@@ -46,6 +48,7 @@ fun ScreenScaffold(
                 )
                 if (subtitle != null) Text(subtitle, fontSize = 12.sp, color = colors.muted)
             }
+            actions()
         }
         Column(Modifier.weight(1f).fillMaxWidth(), content = content)
     }

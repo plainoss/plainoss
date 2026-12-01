@@ -131,7 +131,8 @@ fun LiveScreen(
                 modifier = Modifier.safeDrawingPadding(),
             )
         } else {
-            val model = GaugeModel.from(ui.speed)
+            // With location switched off nothing is being acquired: no rings, just the dash.
+            val model = GaugeModel.from(ui.speed).let { if (ui.location == LocationGate.Off) it.copy(acquiring = false) else it }
             val gauge = GaugeHandlers(
                 onStyle = actions::setGaugeStyle,
                 onLongPress = { sheet = LiveSheet.Alert },
@@ -373,13 +374,23 @@ private fun PageDots(current: GaugeStyle, onSelect: (GaugeStyle) -> Unit) {
 @Composable
 private fun StatusLine(ui: SpeedUi, onOpenLocationSettings: () -> Unit) {
     val colors = SpeedTheme.colors
+    val format = rememberSpeedFormat()
     val state = ui.speed
     Box(Modifier.fillMaxWidth().heightIn(min = 24.dp).testTag(STATUS_LINE_TAG), contentAlignment = Alignment.Center) {
         when {
             ui.location == LocationGate.Off -> TextButton(onClick = onOpenLocationSettings) {
                 Text(stringResource(R.string.gps_turn_on), color = colors.amber, fontSize = 14.sp)
             }
-            state.lastFix == null -> Text(stringResource(R.string.gps_finding), color = colors.muted, fontSize = 13.sp)
+            state.lastFix == null -> {
+                val used = state.satsUsed
+                val visible = state.satsVisible
+                val text = if (used != null && visible != null && visible > 0) {
+                    stringResource(R.string.gps_finding_sats, format.int(used), format.int(visible))
+                } else {
+                    stringResource(R.string.gps_finding)
+                }
+                Text(text, color = colors.muted, fontSize = 13.sp)
+            }
             state.dimmed -> Text(stringResource(R.string.gps_signal_lost), color = colors.amber, fontSize = 13.sp)
         }
     }

@@ -27,12 +27,29 @@ data class GaugeModel(
     val dimmed: Boolean,
     /** Dial and tape range, chosen from recent speeds so it does not jump. */
     val scale: GaugeScale,
+    /**
+     * No speed because the receiver is still looking for a fix (or lost it): gauges show a
+     * thin dash with a slow ring instead of digits. Callers clear it when location is off.
+     */
+    val acquiring: Boolean = speed == null,
+    /** Last good course in degrees; null before the first one. */
+    val headingDeg: Double? = null,
+    /** The course is old (slow or no fix): show it dimmed. */
+    val headingStale: Boolean = true,
+    /** Smoothed altitude above sea level in meters; null without a usable one. */
+    val altitudeM: Double? = null,
+    /** Speed trend in m/s per second over the last few seconds; null when unknown. */
+    val accelMps2: Double? = null,
 ) {
     companion object {
         fun from(state: SpeedState): GaugeModel {
             val unit = state.settings.unit
             val peak = maxOf(state.tripStats.maxMps, state.recent.peakMps)
             return GaugeModel(
+                headingDeg = state.headingDeg,
+                headingStale = state.headingStale,
+                altitudeM = state.altitudeM,
+                accelMps2 = state.displaySpeedMps?.let { GaugeMath.accel(state.recent.points, state.nowMs) },
                 speed = state.displaySpeed,
                 speedMps = state.displaySpeedMps,
                 unit = unit,

@@ -55,7 +55,7 @@ data class AppSettings(
     val floatShape: FloatShape = FloatShape.Pill,
     val floatSize: FloatSize = FloatSize.Medium,
     /** Float opacity, [MIN_FLOAT_OPACITY] to 1. */
-    val floatOpacity: Float = 1f,
+    val floatOpacity: Float = DEFAULT_FLOAT_OPACITY,
     /**
      * Float position as fractions of the usable screen (0 = left/top edge, 1 = right/bottom),
      * so it survives rotation; null until the user has moved it.
@@ -73,5 +73,8 @@ data class AppSettings(
 ) {
     companion object {
         const val MIN_FLOAT_OPACITY = 0.6f
+
+        /** Float starts slightly see-through so the map under it stays readable. */
+        const val DEFAULT_FLOAT_OPACITY = 0.9f
     }
 }

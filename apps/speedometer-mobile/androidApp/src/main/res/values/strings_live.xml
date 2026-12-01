@@ -152,4 +152,31 @@
     <string name="location_denied_text">Speedometer reads speed from GPS, so without location it has nothing to show. Your position never leaves this phone.</string>
     <string name="location_approximate_title">Speed needs precise location</string>
     <string name="location_approximate_text">Approximate location is only accurate to a few kilometres, which is too coarse to measure speed. Choose “Precise” when Android asks.</string>
+
+    <!-- Live screen: Tape and Ambient gauges -->
+
+    <!-- Tape gauge: label over the speed predicted 10 seconds ahead. Very short; shown upper case. -->
+    <string name="tape_in_10_s">In 10 s</string>
+    <!-- Tape gauge: label over the speed alert limit value. Very short; shown upper case. -->
+    <string name="tape_limit">Limit</string>
+    <!-- Tape gauge: label over the altitude tape. %1$s: length unit symbol, e.g. "m" or "ft". Very short; shown upper case. -->
+    <string name="tape_altitude">Alt · %1$s</string>
+    <!-- Screen reader label of the heading strip. %1$s: heading such as "284° W". -->
+    <string name="gauge_heading_description">Heading %1$s</string>
+    <!-- Screen reader label of the altitude readout. %1$s: altitude with unit such as "412 m". -->
+    <string name="gauge_altitude_description">Altitude %1$s</string>
+    <!-- Ambient gauge: line under the speed when it equals the alert limit. -->
+    <string name="ambient_at_limit">At the limit</string>
+    <!-- Ambient gauge: line under the speed. %1$s: how many units (km/h, mph or knots) under the alert limit. -->
+    <plurals name="ambient_under_limit">
+        <item quantity="one">%1$s under limit</item>
+        <item quantity="other">%1$s under limit</item>
+    </plurals>
+    <!-- Ambient gauge: line under the speed. %1$s: how many units over the alert limit. -->
+    <plurals name="ambient_over_limit">
+        <item quantity="one">%1$s over limit</item>
+        <item quantity="other">%1$s over limit</item>
+    </plurals>
+    <!-- Line under the speed before the first fix. %1$s: satellites used, %2$s: satellites in view, e.g. "Finding satellites · 4 of 11". -->
+    <string name="gps_finding_sats">Finding satellites · %1$s of %2$s</string>
 </resources>

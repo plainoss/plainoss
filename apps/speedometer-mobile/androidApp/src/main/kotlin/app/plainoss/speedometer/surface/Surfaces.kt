@@ -1,16 +1,14 @@
 package app.plainoss.speedometer.surface
 
-import android.app.PictureInPictureParams
 import android.content.Context
-import android.content.pm.PackageManager
-import android.util.Rational
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import app.plainoss.speedometer.SpeedometerApp
+import app.plainoss.speedometer.hud.ActivityHudLauncher
+import app.plainoss.speedometer.overlay.OverlayFloatHost
+import app.plainoss.speedometer.pip.ActivityPipHost
 import app.plainoss.speedometer.service.TripService
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * The speed surfaces beyond the main screen. Each is a seam: [create] picks the
@@ -19,9 +17,9 @@ import kotlinx.coroutines.flow.asStateFlow
 class Surfaces(val float: FloatHost, val pip: PipHost, val hud: HudLauncher) {
     companion object {
         /** The app's surfaces. Swap an implementation here; nothing else needs to change. */
-        fun create(@Suppress("UNUSED_PARAMETER") app: SpeedometerApp): Surfaces {
-            val pip = ActivityPipHost()
-            return Surfaces(float = PipFallbackFloatHost(pip), pip = pip, hud = NoHud)
+        fun create(app: SpeedometerApp): Surfaces {
+            val pip = ActivityPipHost(app)
+            return Surfaces(float = OverlayFloatHost(app, pip), pip = pip, hud = ActivityHudLauncher)
         }
     }
 }
@@ -71,48 +69,4 @@ interface HudLauncher {
 
     /** The HUD button, called on the visible [activity]. */
     fun launch(activity: ComponentActivity)
-}
-
-/** Square picture-in-picture of the main activity; the content is ui/pip/PipContent. */
-class ActivityPipHost : PipHost {
-    override fun isSupported(context: Context): Boolean =
-        context.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
-
-    override fun enter(activity: ComponentActivity): Boolean {
-        if (!isSupported(activity)) return false
-        val params = PictureInPictureParams.Builder().setAspectRatio(Rational(1, 1)).build()
-        return try {
-            activity.enterPictureInPictureMode(params)
-        } catch (_: IllegalStateException) {
-            false
-        } catch (_: IllegalArgumentException) {
-            false
-        }
-    }
-
-    override fun onUserLeaveHint(activity: ComponentActivity) = Unit
-}
-
-/** Until the overlay widget exists, Float shows the speed in picture-in-picture. */
-class PipFallbackFloatHost(private val pip: PipHost) : FloatHost {
-    private val _showing = MutableStateFlow(false)
-    override val showing: StateFlow<Boolean> = _showing.asStateFlow()
-
-    override fun launch(activity: ComponentActivity) {
-        pip.enter(activity)
-    }
-
-    override fun attach(service: TripService) = Unit
-
-    override fun detach() = Unit
-
-    @Composable
-    override fun Prompt() = Unit
-}
-
-/** No HUD on this build: the HUD button is hidden. */
-object NoHud : HudLauncher {
-    override val available: Boolean = false
-
-    override fun launch(activity: ComponentActivity) = Unit
 }

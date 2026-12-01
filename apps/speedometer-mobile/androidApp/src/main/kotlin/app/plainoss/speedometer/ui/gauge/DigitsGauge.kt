@@ -11,6 +11,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -72,7 +73,7 @@ fun DigitsGauge(
         else -> colors.ink
     }
     val color = animatedColor(target)
-    val pulse = if (model.over && !model.dimmed) pulseScale() else 1f
+    val pulse = if (model.over && !model.dimmed && !rememberReducedMotion()) pulseScale() else 1f
     val spoken = model.speed?.let { format.spokenSpeed(it, model.unit) } ?: stringResource(R.string.speak_no_speed)
     val density = LocalDensity.current
 
@@ -85,25 +86,38 @@ fun DigitsGauge(
         val size = min(byHeight, byWidth).coerceAtLeast(1.dp)
         // Dp → sp through the density undoes the font scale for the digits.
         val fontSize = with(density) { size.toSp() }
+        val boxWidth = maxWidth
+        val boxHeight = maxHeight
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            Text(
-                text = text,
-                modifier = Modifier
-                    .graphicsLayer {
-                        scaleX = pulse
-                        scaleY = pulse
-                    }
-                    .then(if (digitsTag != null) Modifier.testTag(digitsTag) else Modifier)
-                    .semantics { contentDescription = spoken },
-                color = color,
-                style = NumeralStyle.copy(
-                    fontSize = fontSize,
-                    lineHeight = fontSize,
-                    lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.Both),
-                ),
-                maxLines = 1,
-                softWrap = false,
-            )
+            if (model.speed == null) {
+                BlankSpeed(
+                    dashWidth = (size * 0.42f).coerceAtMost(boxWidth * 0.3f),
+                    acquiring = model.acquiring,
+                    spoken = spoken,
+                    modifier = Modifier.size(boxWidth, size),
+                    ringDiameter = min(min(boxWidth, boxHeight) * 0.62f, 240.dp),
+                    digitsTag = digitsTag,
+                )
+            } else {
+                Text(
+                    text = text,
+                    modifier = Modifier
+                        .graphicsLayer {
+                            scaleX = pulse
+                            scaleY = pulse
+                        }
+                        .then(if (digitsTag != null) Modifier.testTag(digitsTag) else Modifier)
+                        .semantics { contentDescription = spoken },
+                    color = color,
+                    style = NumeralStyle.copy(
+                        fontSize = fontSize,
+                        lineHeight = fontSize,
+                        lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.Both),
+                    ),
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            }
             if (showUnit) {
                 Text(
                     text = format.speedSymbol(model.unit).uppercase(format.locale),
@@ -125,12 +139,13 @@ private const val DIGIT_WIDTH_EM = 0.56f
 fun animatedSpeed(target: Int?): Int {
     val anim = remember { Animatable(target?.toFloat() ?: 0f) }
     var hadValue by remember { mutableStateOf(target != null) }
+    val reduced = rememberReducedMotion()
     LaunchedEffect(target) {
         if (target == null) {
             hadValue = false
             return@LaunchedEffect
         }
-        if (!hadValue) {
+        if (!hadValue || reduced) {
             anim.snapTo(target.toFloat())
             hadValue = true
         } else {
@@ -141,7 +156,7 @@ fun animatedSpeed(target: Int?): Int {
 }
 
 @Composable
-private fun animatedColor(target: Color): Color {
+internal fun animatedColor(target: Color): Color {
     val anim = remember { Animatable(target) }
     LaunchedEffect(target) { anim.animateTo(target, tween(SPEED_TWEEN_MS)) }
     return anim.value

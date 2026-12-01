@@ -71,7 +71,7 @@ class LiveScreenTest {
         show(Fixtures.ui(Fixtures.searching()))
         compose.onNodeWithTag(GPS_PILL_TAG).assertTextContains("Searching · 3 of 11")
         compose.onNodeWithTag(SPEED_DIGITS_TAG).assertTextEquals("–")
-        compose.onNodeWithText("Finding satellites…").assertIsDisplayed()
+        compose.onNodeWithText("Finding satellites · 3 of 11").assertIsDisplayed()
     }
 
     @Test

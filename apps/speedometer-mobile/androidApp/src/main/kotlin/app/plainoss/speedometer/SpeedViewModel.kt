@@ -88,6 +88,9 @@ interface SpeedUiActions {
     fun dismissFinishedTrip()
     fun refreshTrips()
     fun deleteTrip(id: String)
+
+    /** History "Delete all", after the in-UI confirm. */
+    fun deleteAllTrips()
 }
 
 class SpeedViewModel(application: Application) : AndroidViewModel(application), SpeedUiActions {
@@ -160,6 +163,10 @@ class SpeedViewModel(application: Application) : AndroidViewModel(application), 
 
     override fun deleteTrip(id: String) {
         viewModelScope.launch { runCatching { trips.delete(id) } }
+    }
+
+    override fun deleteAllTrips() {
+        viewModelScope.launch { runCatching { trips.deleteAll() } }
     }
 
     private companion object {

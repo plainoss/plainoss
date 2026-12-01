@@ -1,5 +1,12 @@
 package app.plainoss.speedometer.ui.live
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
+import kotlinx.coroutines.delay
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -72,19 +79,41 @@ fun GpsPill(state: SpeedState, gate: LocationGate, modifier: Modifier = Modifier
     val colors = SpeedTheme.colors
     val format = rememberSpeedFormat()
     val (text, tone) = gpsText(state, gate, format)
-    val textColor = if (tone == PillTone.Warn && gate == LocationGate.Off) colors.amber else colors.muted
+    // On lock the pill flashes green once, then settles muted so it stops competing with the speed.
+    var flash by remember { mutableStateOf(false) }
+    var lastTone by remember { mutableStateOf(tone) }
+    LaunchedEffect(tone) {
+        val locked = lastTone == PillTone.Searching && tone != PillTone.Searching && gate != LocationGate.Off
+        lastTone = tone
+        if (locked) {
+            flash = true
+            delay(LOCK_FLASH_MS)
+            flash = false
+        }
+    }
+    val background by animateColorAsState(
+        if (flash) colors.green else colors.surface1,
+        tween(if (flash) 160 else 900),
+        label = "gps-pill-flash",
+    )
+    val border by animateColorAsState(if (flash) colors.green else colors.line, tween(if (flash) 160 else 900), label = "gps-pill-border")
+    val textColor = when {
+        flash -> ON_GREEN
+        tone == PillTone.Warn && gate == LocationGate.Off -> colors.amber
+        else -> colors.muted
+    }
     Row(
         modifier = modifier
             .testTag(GPS_PILL_TAG)
             .heightIn(min = 32.dp)
-            .background(colors.surface1, RoundedCornerShape(16.dp))
-            .border(1.dp, colors.line, RoundedCornerShape(16.dp))
+            .background(background, RoundedCornerShape(16.dp))
+            .border(1.dp, border, RoundedCornerShape(16.dp))
             .padding(start = 10.dp, end = 12.dp)
             .semantics(mergeDescendants = true) { },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp),
     ) {
-        PillDot(tone)
+        PillDot(tone, flash)
         Text(
             text = text,
             color = textColor,
@@ -115,8 +144,12 @@ private fun gpsText(state: SpeedState, gate: LocationGate, format: SpeedFormat):
     }
 }
 
+/** Text and dot on the green lock flash. */
+private val ON_GREEN = Color(0xFF06130D)
+private const val LOCK_FLASH_MS = 1_200L
+
 @Composable
-private fun PillDot(tone: PillTone) {
+private fun PillDot(tone: PillTone, flash: Boolean = false) {
     val colors = SpeedTheme.colors
     val alpha = if (tone == PillTone.Searching) {
         val transition = rememberInfiniteTransition(label = "gps-blink")
@@ -125,9 +158,12 @@ private fun PillDot(tone: PillTone) {
     } else {
         1f
     }
-    val color = when (tone) {
-        PillTone.Good -> colors.green
-        PillTone.Warn, PillTone.Searching -> colors.amber
+    val color = when {
+        flash -> ON_GREEN
+        else -> when (tone) {
+            PillTone.Good -> colors.green
+            PillTone.Warn, PillTone.Searching -> colors.amber
+        }
     }
     Box(Modifier.size(7.dp).alpha(alpha).background(color, CircleShape))
 }

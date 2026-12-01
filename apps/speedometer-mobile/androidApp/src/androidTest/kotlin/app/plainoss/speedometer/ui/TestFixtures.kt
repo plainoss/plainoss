@@ -95,4 +95,5 @@ class FakeActions(initial: SpeedUi) : SpeedUiActions {
     override fun dismissFinishedTrip() { calls += "dismissFinishedTrip" }
     override fun refreshTrips() { calls += "refreshTrips" }
     override fun deleteTrip(id: String) { calls += "deleteTrip:$id" }
+    override fun deleteAllTrips() { calls += "deleteAllTrips" }
 }

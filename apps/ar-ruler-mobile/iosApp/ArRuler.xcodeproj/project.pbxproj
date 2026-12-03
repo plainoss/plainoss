@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		2B69DEFE193C4934060D9292 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307944A665FAE8F0C1DB9337 /* App.swift */; };
 		3C5EE322FBFFAA0E13E71109 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1FD211148259C0B65AB91ECA /* Assets.xcassets */; };
+		638F01CAD548F3E8A7163E22 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 892971BA353B73822B3C6D3C /* PrivacyInfo.xcprivacy */; };
 		7E6CD445871E41F3671AD5A1 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 649B9904E5055FFE19630C70 /* InfoPlist.strings */; };
 		A4550D154E6AFF3B524D94A3 /* ARKitCameraBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47E552F0E233CAC121003BAF /* ARKitCameraBridge.swift */; };
 /* End PBXBuildFile section */
@@ -27,6 +28,7 @@
 		741B96484CD4C66A6967B6EC /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		7F371B44AC8BFE538CE4FAE3 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		85A7A0B93E54801CE8669F20 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		892971BA353B73822B3C6D3C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		89F3EB9D312352493A0635E9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8B6E6F1DA832E3768DFE9BDB /* id */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		95770B0AE40036F68B76143E /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -58,6 +60,7 @@
 				47E552F0E233CAC121003BAF /* ARKitCameraBridge.swift */,
 				1FD211148259C0B65AB91ECA /* Assets.xcassets */,
 				89F3EB9D312352493A0635E9 /* Info.plist */,
+				892971BA353B73822B3C6D3C /* PrivacyInfo.xcprivacy */,
 				649B9904E5055FFE19630C70 /* InfoPlist.strings */,
 			);
 			path = ArRuler;
@@ -154,6 +157,7 @@
 			files = (
 				3C5EE322FBFFAA0E13E71109 /* Assets.xcassets in Resources */,
 				7E6CD445871E41F3671AD5A1 /* InfoPlist.strings in Resources */,
+				638F01CAD548F3E8A7163E22 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

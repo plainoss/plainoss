@@ -9,10 +9,12 @@
 /* Begin PBXBuildFile section */
 		0F5DF9951150CBEABEE92252 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2AAB8050385BA71678643558 /* Assets.xcassets */; };
 		76FF34C540F12AB0F9039CDB /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = E898F93205AD29729287795D /* App.swift */; };
+		C7A19B551BD5183F9B597A4A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7AAFF73636327B0C1C53250C /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		2AAB8050385BA71678643558 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7AAFF73636327B0C1C53250C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A326368C5A145C5258429CAD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		D4EDDD09B43141B5BB3C0EE3 /* Speedometer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Speedometer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E898F93205AD29729287795D /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
@@ -25,6 +27,7 @@
 				E898F93205AD29729287795D /* App.swift */,
 				2AAB8050385BA71678643558 /* Assets.xcassets */,
 				A326368C5A145C5258429CAD /* Info.plist */,
+				7AAFF73636327B0C1C53250C /* PrivacyInfo.xcprivacy */,
 			);
 			path = Speedometer;
 			sourceTree = "<group>";
@@ -107,6 +110,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				0F5DF9951150CBEABEE92252 /* Assets.xcassets in Resources */,
+				C7A19B551BD5183F9B597A4A /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

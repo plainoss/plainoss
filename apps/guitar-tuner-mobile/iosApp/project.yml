@@ -8,6 +8,9 @@ settings:
   base:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
+    # Left empty on purpose: release builds pass DEVELOPMENT_TEAM=$APPLE_TEAM_ID to xcodebuild
+    # (tools/release/build-ios.sh). To run on a device, pick your team in Xcode (Signing & Capabilities).
+    DEVELOPMENT_TEAM: ""
 targets:
   iosApp:
     type: application
@@ -62,3 +65,13 @@ targets:
           fi
           cd "$SRCROOT/.."
           ./gradlew -Ptuner.ios=true :ui:embedAndSignAppleFrameworkForXcode
+# A shared scheme, so command-line builds (CI and tools/release/build-ios.sh) archive Release.
+schemes:
+  iosApp:
+    build:
+      targets:
+        iosApp: all
+    run:
+      config: Debug
+    archive:
+      config: Release

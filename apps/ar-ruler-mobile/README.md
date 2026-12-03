@@ -1,6 +1,6 @@
 # AR Ruler Mobile
 
-Native Android AR Ruler, built with Kotlin Multiplatform. The camera opens as soon as camera permission and Google Play Services for AR are available. Measurement math and state are shared Kotlin, and the Material 3 interface is Compose Multiplatform so an iOS app can reuse it; Android owns the ARCore session, camera rendering, local storage and sharing.
+Native AR Ruler for Android and iOS, built with Kotlin Multiplatform. The camera opens as soon as camera permission and AR support (Google Play Services for AR on Android, ARKit on iOS) are available. Measurement math and state are shared Kotlin, and the Material 3 interface is Compose Multiplatform on both platforms. Android owns its ARCore session, camera rendering, local storage and sharing; on iOS a small Swift bridge owns the ARKit session and the rest is Kotlin (see [iOS](#ios)).
 
 The [web app](../web-ar-ruler) uses the TypeScript engine in `packages/core`. This app's Kotlin engine preserves equivalent geometry, units, and measurement behavior, with common Kotlin tests covering the same reference cases. Android and future iOS platform adapters share the Kotlin core.
 
@@ -97,7 +97,7 @@ ARCore measurements are estimates. Surface texture, lighting, motion, tracking q
 | Developer practice canvas               | Debug builds only; presets and grid snapping for development and testing                               |
 | Platform interface                      | Compose Multiplatform with Material 3, system insets, and responsive portrait/landscape layout         |
 | Unsupported device / missing permission | Explicit recovery and availability states                                                              |
-| iOS                                     | Planned; the shared interface compiles for iOS, but there is no iOS app or ARKit adapter yet           |
+| iOS                                     | ARKit app in `iosApp/` with the same interface, modes, history, photos and sharing; see [iOS](#ios)    |
 
 ## Modules and iOS extension
 
@@ -131,7 +131,38 @@ ar-ruler-mobile/
 - `MeasurementSharing`: clipboard and share sheet, including saved photos through the app's FileProvider.
 - Camera permission requests, the app settings page, the app name and whether developer tools (practice canvas, presets, grid snapping) are shown, which Android ties to debug builds.
 
-`StaticPlatform` in the same package is an in-memory stand-in for previews and UI tests. An iOS app would add an ARKit `ArSession`, a store and sharing, then host `RulerApp` in a `ComposeUIViewController`.
+`StaticPlatform` in the same package is an in-memory stand-in for previews and UI tests. The iOS implementations live in `ui/src/iosMain` and are described under [iOS](#ios).
+
+## iOS
+
+`iosApp/` is the iOS host app (bundle ID `app.plainoss.arruler`, iOS 16 or newer, iPhone and iPad with ARKit world tracking). It shows the same Compose interface as Android: all four modes, point editing, units, history with photos, renaming, history limits, copy and sharing.
+
+| Part | Where | What it does |
+| --- | --- | --- |
+| `ARKitCameraBridge.swift` | `iosApp/ArRuler/` | `ARSCNView` camera view, `ARWorldTrackingConfiguration` with horizontal and vertical plane detection, raycasts (detected plane geometry first, then estimated surfaces), `ARAnchor`s, snapshots, interruptions and failures. It implements the Kotlin `ArKitBridge` protocol. |
+| `ArKitSession` | `ui/src/iosMain/.../ar/` | The Android `ArController` logic on top of the bridge: placing, moving, undoing and clearing points, closing areas, status and tracking messages, projection into the camera view, photo capture. |
+| `IosMeasurementStore`, `MeasurementPhoto.ios.kt` | `ui/src/iosMain/.../platform/` | History and preferences in `UserDefaults` with the Android keys and JSON layout; JPEG photos in Application Support (excluded from backups), drawn with the same overlay code as the live view. |
+| `IosRulerPlatform`, `MainViewController` | `ui/src/iosMain/` | Camera permission (AVFoundation), Settings link, pasteboard, `UIActivityViewController` sharing, haptics, keeping the screen on, pausing ARKit when the app is inactive. |
+
+The developer practice canvas is available in Debug builds only (`Platform.isDebugBinary`). Settings omit the Google Play Services for AR notice (`RulerPlatform.usesGoogleArServices`). The Simulator has no ARKit camera, so the app there shows "Camera AR is unavailable" with the practice canvas; measuring needs a physical device.
+
+Build on macOS with Xcode 26 and JDK 17 or 21 (the Xcode build phase runs `./gradlew :ui:embedAndSignAppleFrameworkForXcode`; it finds Android Studio's JDK or a Homebrew OpenJDK when `JAVA_HOME` is not set):
+
+```bash
+cd apps/ar-ruler-mobile
+# iOS-only tests (ARKit session logic with a fake bridge, store, photo rendering) and common tests
+./gradlew :ui:iosSimulatorArm64Test
+
+cd iosApp
+xcodebuild -project ArRuler.xcodeproj -scheme ArRuler -sdk iphonesimulator \
+  -destination 'platform=iOS Simulator,name=iPhone 17' build
+# Device build without signing, to check that the ARKit code compiles for arm64 devices
+xcodebuild -project ArRuler.xcodeproj -scheme ArRuler -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+```
+
+To run on an iPhone or iPad, open `iosApp/ArRuler.xcodeproj`, choose your team under Signing & Capabilities (or set `DEVELOPMENT_TEAM` in `project.yml`), and run. `project.yml` is the source of truth for the Xcode project; after editing it run `xcodegen generate` in `iosApp/` and commit the regenerated `ArRuler.xcodeproj`. The app icon is the Android launcher art rendered at 1024 px; the camera usage text in each `*.lproj/InfoPlist.strings` comes from the `camera_permission_body` translations.
+
+Before release, repeat the [device verification](#device-verification) checks on an ARKit device, including a LiDAR model, Split View and Slide Over on iPad (which interrupt the camera), and "Save Image" from the photo share sheet.
 
 ## Translations
 

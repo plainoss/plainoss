@@ -12,6 +12,7 @@
     <string name="ar_status_surface_found">Permukaan ditemukan · ketuk + untuk meletakkan titik</string>
 
     <string name="ar_error_unsupported">Perangkat ini tidak mendukung ARCore. Anda tetap bisa menjelajahi contoh pengukuran.</string>
+    <string name="ar_error_unsupported_arkit">Perangkat ini tidak mendukung pelacakan dunia ARKit, jadi tidak dapat mengukur dengan kamera.</string>
     <string name="ar_error_check_failed">Tidak dapat memeriksa dukungan AR. Periksa koneksi Anda, lalu coba lagi.</string>
     <string name="ar_error_install_declined">Google Play Services for AR diperlukan. Ketuk Coba lagi untuk menginstalnya.</string>
     <string name="ar_error_install_update">Instal atau perbarui Google Play Services for AR, lalu coba lagi.</string>

@@ -1,0 +1,4 @@
+/* Generated from camera_permission_body in ui/src/commonMain/composeResources; the photo text is iOS only. */
+"CFBundleDisplayName" = "AR Ruler";
+"NSCameraUsageDescription" = "請允許存取相機，以便在實際平面上放置測量點。相機畫面只會留在這部裝置上。";
+"NSPhotoLibraryAddUsageDescription" = "當你選擇「儲存影像」時，將測量照片存入照片圖庫。";

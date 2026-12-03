@@ -14,8 +14,8 @@ import app.plainoss.arruler.core.MeasurementRecord
 
 /**
  * What the shared interface needs from the operating system. The Android app implements it with
- * ARCore, SharedPreferences, app-private files and the Android sharesheet; an iOS app would use
- * ARKit, UserDefaults and UIActivityViewController. Provided through [LocalRulerPlatform].
+ * ARCore, SharedPreferences, app-private files and the Android sharesheet; the iOS app uses ARKit,
+ * UserDefaults, app-private files and UIActivityViewController. Provided through [LocalRulerPlatform].
  */
 @Stable
 interface RulerPlatform {
@@ -24,6 +24,13 @@ interface RulerPlatform {
 
     /** True in development builds, which offer the practice canvas, presets and grid snapping. */
     val developerTools: Boolean
+
+    /**
+     * True when camera measurements depend on Google Play Services for AR, so settings show its
+     * notice and Google's privacy policy. ARKit on iOS is part of the system and needs neither.
+     */
+    val usesGoogleArServices: Boolean
+        get() = true
 
     val ar: ArSession
     val store: MeasurementStore

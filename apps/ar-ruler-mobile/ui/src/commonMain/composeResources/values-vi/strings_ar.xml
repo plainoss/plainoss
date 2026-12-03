@@ -27,6 +27,7 @@
 
     <!-- "sample measurements" are example measurements that can be opened without AR. -->
     <string name="ar_error_unsupported">Thiết bị này không hỗ trợ ARCore. Bạn vẫn có thể xem các phép đo mẫu.</string>
+    <string name="ar_error_unsupported_arkit">Thiết bị này không hỗ trợ theo dõi không gian ARKit nên không thể đo bằng camera.</string>
     <string name="ar_error_check_failed">Không kiểm tra được hỗ trợ AR. Hãy kiểm tra kết nối rồi thử lại.</string>
     <!-- "Retry" is the name of the button below this message. -->
     <string name="ar_error_install_declined">Cần có Google Play Services for AR. Chạm Thử lại để cài đặt.</string>

@@ -11,6 +11,7 @@
     <string name="ar_status_point_selected">Ponto %1$s selecionado · mire e toque em Mover</string>
     <string name="ar_status_surface_found">Superfície encontrada · toque em + para posicionar um ponto</string>
     <string name="ar_error_unsupported">Este dispositivo não é compatível com ARCore. Você ainda pode explorar as medições de exemplo.</string>
+    <string name="ar_error_unsupported_arkit">Este dispositivo não é compatível com o rastreamento de mundo do ARKit, então não pode medir com a câmera.</string>
     <string name="ar_error_check_failed">Não foi possível verificar a compatibilidade com AR. Verifique sua conexão e tente de novo.</string>
     <string name="ar_error_install_declined">O Google Play Services for AR é necessário. Toque em Tentar de novo para instalá-lo.</string>
     <string name="ar_error_install_update">Instale ou atualize o Google Play Services for AR e tente de novo.</string>

@@ -688,14 +688,16 @@ fun RulerApp(
                                 .verticalScroll(rememberScrollState())
                         ) {
                             SheetTitle(stringResource(Res.string.settings_title), stringResource(Res.string.settings_subtitle))
-                            Text(
-                                stringResource(Res.string.settings_arcore_notice),
-                                color = Muted,
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
-                            TextButton(onClick = {
-                                uriHandler.openUri("https://policies.google.com/privacy")
-                            }) { Text(stringResource(Res.string.settings_google_privacy)) }
+                            if (platform.usesGoogleArServices) {
+                                Text(
+                                    stringResource(Res.string.settings_arcore_notice),
+                                    color = Muted,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                                TextButton(onClick = {
+                                    uriHandler.openUri("https://policies.google.com/privacy")
+                                }) { Text(stringResource(Res.string.settings_google_privacy)) }
+                            }
                             TextButton(onClick = {
                                 uriHandler.openUri("https://github.com/plainoss/plainoss/blob/main/docs/ar-ruler-privacy.md")
                             }) { Text(stringResource(Res.string.settings_app_privacy)) }

@@ -1,0 +1,4 @@
+/* Generated from camera_permission_body in ui/src/commonMain/composeResources; the photo text is iOS only. */
+"CFBundleDisplayName" = "AR Ruler";
+"NSCameraUsageDescription" = "Gerçek yüzeylere nokta yerleştirmek için kamera erişimine izin verin. Kamera görüntüsü bu cihazdan çıkmaz.";
+"NSPhotoLibraryAddUsageDescription" = "Görüntüyü Kaydet'i seçtiğinizde ölçüm fotoğraflarını fotoğraf arşivinize kaydeder.";

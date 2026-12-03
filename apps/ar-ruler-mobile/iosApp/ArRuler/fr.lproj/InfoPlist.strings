@@ -1,0 +1,4 @@
+/* Generated from camera_permission_body in ui/src/commonMain/composeResources; the photo text is iOS only. */
+"CFBundleDisplayName" = "AR Ruler";
+"NSCameraUsageDescription" = "Autorisez l'accès à la caméra pour placer des points sur des surfaces réelles. Les images de la caméra restent sur cet appareil.";
+"NSPhotoLibraryAddUsageDescription" = "Enregistre les photos de mesure dans votre photothèque lorsque vous choisissez Enregistrer l'image.";

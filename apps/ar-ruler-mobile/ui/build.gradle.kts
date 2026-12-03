@@ -31,8 +31,8 @@ kotlin {
         }
     }
 
-    // Built on macOS hosts only; other hosts skip these targets. The framework is what an iOS
-    // app links; building it also proves the Compose libraries link together on iOS.
+    // Built on macOS hosts only; other hosts skip these targets. The iOS app in iosApp/ links this
+    // framework and calls MainViewController with its Swift ARKit bridge.
     listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
         target.binaries.framework {
             baseName = "ArRulerUi"
@@ -51,6 +51,10 @@ kotlin {
             implementation(libs.jetbrains.navigationevent.compose)
             implementation(libs.compose.multiplatform.ui.tooling.preview)
             api(libs.kotlinx.coroutines.core)
+        }
+        // The iOS store keeps history as JSON in UserDefaults; only the JSON tree API is used.
+        iosMain.dependencies {
+            implementation(libs.kotlinx.serialization.json)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))

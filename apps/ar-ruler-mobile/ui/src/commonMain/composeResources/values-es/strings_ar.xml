@@ -11,6 +11,7 @@
     <string name="ar_status_point_selected">Punto %1$s seleccionado · apunta y toca Mover</string>
     <string name="ar_status_surface_found">Superficie detectada · toca + para colocar un punto</string>
     <string name="ar_error_unsupported">Este dispositivo no es compatible con ARCore. Aún puedes explorar las mediciones de ejemplo.</string>
+    <string name="ar_error_unsupported_arkit">Este dispositivo no es compatible con el seguimiento del entorno de ARKit, así que no puede medir con la cámara.</string>
     <string name="ar_error_check_failed">No se pudo comprobar la compatibilidad con RA. Revisa tu conexión y vuelve a intentarlo.</string>
     <string name="ar_error_install_declined">Se necesitan los Servicios de Google Play para RA. Toca Reintentar para instalarlo.</string>
     <string name="ar_error_install_update">Instala o actualiza los Servicios de Google Play para RA y vuelve a intentarlo.</string>

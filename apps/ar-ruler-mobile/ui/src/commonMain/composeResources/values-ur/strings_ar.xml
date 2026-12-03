@@ -27,6 +27,7 @@
 
     <!-- "sample measurements" are example measurements that can be opened without AR. -->
     <string name="ar_error_unsupported">یہ آلہ ARCore کو سپورٹ نہیں کرتا۔ آپ پھر بھی نمونہ پیمائشیں دیکھ سکتے ہیں۔</string>
+    <string name="ar_error_unsupported_arkit">یہ آلہ ARKit ورلڈ ٹریکنگ کو سپورٹ نہیں کرتا، اس لیے کیمرے سے پیمائش نہیں کر سکتا۔</string>
     <string name="ar_error_check_failed">AR سپورٹ چیک نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
     <!-- "Retry" is the name of the button below this message. -->
     <string name="ar_error_install_declined">Google Play Services for AR درکار ہے۔ اسے انسٹال کرنے کے لیے “دوبارہ کوشش کریں” پر ٹیپ کریں۔</string>

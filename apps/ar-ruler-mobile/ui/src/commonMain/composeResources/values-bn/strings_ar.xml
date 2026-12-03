@@ -11,6 +11,7 @@
     <string name="ar_status_point_selected">পয়েন্ট %1$s নির্বাচিত · তাক করে “সরান” ট্যাপ করুন</string>
     <string name="ar_status_surface_found">তল পাওয়া গেছে · পয়েন্ট বসাতে + ট্যাপ করুন</string>
     <string name="ar_error_unsupported">এই ডিভাইস ARCore সমর্থন করে না। তবুও আপনি নমুনা মাপগুলো দেখতে পারেন।</string>
+    <string name="ar_error_unsupported_arkit">এই ডিভাইস ARKit ওয়ার্ল্ড ট্র্যাকিং সমর্থন করে না, তাই ক্যামেরা দিয়ে মাপা যাবে না।</string>
     <string name="ar_error_check_failed">AR সমর্থন যাচাই করা যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।</string>
     <string name="ar_error_install_declined">Google Play Services for AR প্রয়োজন। ইনস্টল করতে “আবার চেষ্টা করুন” বোতামে ট্যাপ করুন।</string>
     <string name="ar_error_install_update">Google Play Services for AR ইনস্টল বা আপডেট করুন, তারপর আবার চেষ্টা করুন।</string>

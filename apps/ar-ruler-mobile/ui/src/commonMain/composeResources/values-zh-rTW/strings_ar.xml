@@ -27,6 +27,7 @@
 
     <!-- "sample measurements" are example measurements that can be opened without AR. -->
     <string name="ar_error_unsupported">這部裝置不支援 ARCore。你仍可瀏覽範例測量。</string>
+    <string name="ar_error_unsupported_arkit">這部裝置不支援 ARKit 世界追蹤，因此無法使用相機測量。</string>
     <string name="ar_error_check_failed">無法檢查 AR 支援。請檢查網路連線後重試。</string>
     <!-- "Retry" is the name of the button below this message. -->
     <string name="ar_error_install_declined">必須安裝 Google Play Services for AR。輕觸「重試」即可安裝。</string>

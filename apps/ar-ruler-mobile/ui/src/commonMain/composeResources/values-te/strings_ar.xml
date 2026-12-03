@@ -11,6 +11,7 @@
     <string name="ar_status_point_selected">పాయింట్ %1$s ఎంచుకోబడింది · గురిపెట్టి “జరపండి” ట్యాప్ చేయండి</string>
     <string name="ar_status_surface_found">ఉపరితలం కనుగొనబడింది · పాయింట్ ఉంచడానికి + ట్యాప్ చేయండి</string>
     <string name="ar_error_unsupported">ఈ పరికరం ARCoreను సపోర్ట్ చేయదు. మీరు ఇప్పటికీ నమూనా కొలతలను చూడవచ్చు.</string>
+    <string name="ar_error_unsupported_arkit">ఈ పరికరం ARKit వరల్డ్ ట్రాకింగ్‌ను సపోర్ట్ చేయదు, కాబట్టి కెమెరాతో కొలవలేదు.</string>
     <string name="ar_error_check_failed">AR సపోర్ట్‌ను తనిఖీ చేయలేకపోయింది. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</string>
     <string name="ar_error_install_declined">Google Play Services for AR అవసరం. దాన్ని ఇన్‌స్టాల్ చేయడానికి “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి.</string>
     <string name="ar_error_install_update">Google Play Services for ARను ఇన్‌స్టాల్ లేదా అప్‌డేట్ చేసి, ఆపై మళ్లీ ప్రయత్నించండి.</string>

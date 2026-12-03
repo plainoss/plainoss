@@ -12,6 +12,7 @@
     <string name="ar_status_surface_found">표면 감지됨 · +를 탭해 점을 찍으세요</string>
 
     <string name="ar_error_unsupported">이 기기는 ARCore를 지원하지 않습니다. 샘플 측정 결과는 계속 둘러볼 수 있습니다.</string>
+    <string name="ar_error_unsupported_arkit">이 기기는 ARKit 월드 트래킹을 지원하지 않아 카메라로 측정할 수 없습니다.</string>
     <string name="ar_error_check_failed">AR 지원 여부를 확인하지 못했습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
     <string name="ar_error_install_declined">Google Play Services for AR이 필요합니다. 다시 시도를 탭해 설치하세요.</string>
     <string name="ar_error_install_update">Google Play Services for AR을 설치하거나 업데이트한 뒤 다시 시도하세요.</string>

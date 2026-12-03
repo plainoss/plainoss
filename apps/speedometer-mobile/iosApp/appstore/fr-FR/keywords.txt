@@ -1,0 +1,1 @@
+km/h,mph,nœuds,limite,voiture,vélo,moto,conduite,distance,kilométrage,moyenne,HUD

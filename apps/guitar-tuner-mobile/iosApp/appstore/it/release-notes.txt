@@ -1,0 +1,1 @@
+Prima versione: accordatura di chitarra, basso e ukulele con visualizzazioni quadrante, strobo, campo e traccia, accordature personalizzate e note di riferimento.

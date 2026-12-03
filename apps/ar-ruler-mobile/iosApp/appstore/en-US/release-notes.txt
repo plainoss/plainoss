@@ -1,0 +1,1 @@
+First release for iPhone and iPad: measure distances, paths, areas and angles with ARKit, and save measurements with photos. Available in 21 languages.

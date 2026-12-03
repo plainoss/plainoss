@@ -1,0 +1,1 @@
+Erste Version: Stimmen von Gitarre, Bass und Ukulele mit den Anzeigen Zeiger, Strobe, Fläche und Verlauf, eigenen Stimmungen und Referenztönen.

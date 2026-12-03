@@ -1,0 +1,1 @@
+Rilis pertama untuk iPhone dan iPad: kecepatan GPS langsung dalam km/j, mph, atau knot, empat tampilan, mode HUD cermin, peringatan kecepatan, perjalanan dengan riwayat, dan odometer. Tanpa iklan, tanpa akun, tanpa akses internet.

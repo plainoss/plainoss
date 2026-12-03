@@ -2,6 +2,7 @@
 """Per-app release configuration, selected by RELEASE_APP (default: ar-ruler).
 
 `python3 tools/release/apps.py <field>` prints one field for shell scripts.
+`python3 tools/release/apps.py --ios <field>` prints one field of the iOS entry (IOS below).
 """
 
 import os
@@ -62,6 +63,49 @@ APPS = {
 
 DEVELOPER = "4770520382078237373"
 
+# iOS (App Store Connect) releases. Kept apart from APPS so Android behaviour and its
+# defaults are untouched; sun-tracker has an iOS entry but no Android release entry yet.
+# ascApp is the numeric App Store Connect app id: None until the app record exists (the
+# ASC helpers then look the app up by bundle id). xcodeProject is relative to project.
+IOS = {
+    "sun-tracker": {
+        "bundleId": "app.plainoss.suntracker",
+        "name": "Sun Tracker",
+        "project": "apps/sun-tracker-mobile",
+        "xcodeProject": "iosApp/SunTracker.xcodeproj",
+        "scheme": "SunTracker",
+        "ascApp": None,
+        "versionPrefix": "1.0",
+    },
+    "ar-ruler": {
+        "bundleId": "app.plainoss.arruler",
+        "name": "AR Ruler",
+        "project": "apps/ar-ruler-mobile",
+        "xcodeProject": "iosApp/ArRuler.xcodeproj",
+        "scheme": "ArRuler",
+        "ascApp": None,
+        "versionPrefix": "0.1",
+    },
+    "guitar-tuner": {
+        "bundleId": "app.plainoss.tuner",
+        "name": "Plain Tuner",
+        "project": "apps/guitar-tuner-mobile",
+        "xcodeProject": "iosApp/iosApp.xcodeproj",
+        "scheme": "iosApp",
+        "ascApp": None,
+        "versionPrefix": "1.0",
+    },
+    "speedometer": {
+        "bundleId": "app.plainoss.speedometer",
+        "name": "Speedometer",
+        "project": "apps/speedometer-mobile",
+        "xcodeProject": "iosApp/Speedometer.xcodeproj",
+        "scheme": "Speedometer",
+        "ascApp": None,
+        "versionPrefix": "1.0",
+    },
+}
+
 
 def current():
     name = os.environ.get("RELEASE_APP", "ar-ruler")
@@ -86,5 +130,21 @@ def publishing_url():
     return f"https://play.google.com/console/u/0/developers/{DEVELOPER}/app-list"
 
 
+def ios_name():
+    # No default: an iOS release must say which app it is.
+    name = os.environ.get("RELEASE_APP")
+    if name not in IOS:
+        raise ValueError(f"Set RELEASE_APP to one of {', '.join(IOS)} for iOS (got {name!r})")
+    return name
+
+
+def ios_current():
+    return IOS[ios_name()]
+
+
 if __name__ == "__main__":
-    print(current()[sys.argv[1]])
+    if sys.argv[1] == "--ios":
+        value = ios_current()[sys.argv[2]]
+        print("" if value is None else value)
+    else:
+        print(current()[sys.argv[1]])

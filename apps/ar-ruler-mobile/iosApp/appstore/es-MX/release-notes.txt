@@ -1,0 +1,1 @@
+Primera versión para iPhone y iPad: mide distancias, recorridos, áreas y ángulos con ARKit y guarda las mediciones con fotos. Disponible en 21 idiomas.

@@ -1,0 +1,1 @@
+hora dourada,hora azul,solar,azimute,bússola,fotografia,crepúsculo,amanhecer,entardecer,luz

@@ -1,0 +1,1 @@
+Prima versione per iPhone e iPad: velocità GPS in tempo reale in km/h, mph o nodi, quattro quadranti, modalità HUD a specchio, avviso di velocità, viaggi con cronologia e contachilometri. Niente pubblicità, niente account, nessun accesso a internet.

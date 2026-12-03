@@ -90,6 +90,10 @@ The scaffolder creates a TypeScript core, web app, and Kotlin Multiplatform proj
 
 AR Ruler uses the permanent Play application ID `app.plainoss.arruler`. Pull requests verify release bundles with disposable signing keys. The trusted **AR Ruler Internal Release** workflow builds signed bundles on Android changes merged to `main`; Play uploads use GitHub OIDC and remain paused until Console bootstrap is complete. See [Android release setup and recovery](docs/android-releases.md). Production automation is deferred until Play installation, upgrade and physical-device validation succeed.
 
+## iOS releases
+
+Sun Tracker, AR Ruler, Guitar Tuner and Speedometer build signed App Store packages on `main` with `xcodebuild` and the App Store Connect API, upload them to TestFlight, and submit an already-tested build for review from a manual workflow. Every switch starts off. See [iOS releases](docs/ios-releases.md) for the pipeline and the one-time App Store Connect setup.
+
 ## License
 
 [MIT](LICENSE)

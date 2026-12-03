@@ -1,0 +1,30 @@
+Des outils simples. Gratuits et open source. Sans publicité, sans superflu, sans désagréments.
+
+C'est l'approche PlainOSS : des outils utiles, sans complications inutiles. Aucun compte requis.
+
+Sun Tracker indique où se trouve le soleil en ce moment et où il sera à n'importe quelle heure, n'importe quel jour, partout dans le monde. Préparez une photo à l'heure dorée, placez un potager ou un panneau solaire, vérifiez quand le balcon est au soleil, ou regardez simplement la lumière évoluer.
+
+LE CIEL EN UN COUP D'ŒIL
+L'écran d'accueil, c'est le ciel lui-même, coloré selon la hauteur réelle du soleil. Faites glisser le ruban horaire pour passer de la nuit au crépuscule, à l'heure bleue, à l'heure dorée et au plein jour, et suivez le soleil sur sa course du jour. Un simple appui vous ramène à l'instant présent.
+
+LA DIRECTION DU SOLEIL SUR LA CARTE
+Recherchez une adresse, utilisez votre position ou placez un repère. Choisissez une carte des rues, sombre ou satellite. La carte indique la direction du lever, du coucher et du soleil actuel, ainsi que la course du soleil autour du repère.
+
+L'OMBRE POUR TOUTE HAUTEUR
+Saisissez la hauteur d'un poteau, d'un arbre ou d'un mur en mètres ou en pieds. Visualisez la longueur et la direction de son ombre à l'heure choisie, son déplacement heure par heure au fil de la journée et la trajectoire de l'extrémité de l'ombre.
+
+TOUS LES HORAIRES DU SOLEIL
+Aube astronomique, nautique et civile, heure bleue, lever du soleil, heure dorée, midi solaire avec la hauteur maximale du soleil, et leurs équivalents le soir. Durée du jour et son évolution par rapport à la veille. Un graphique de hauteur présente toute la journée ; un graphique annuel affiche le lever, le coucher et le crépuscule pour chaque jour, avec les solstices et les équinoxes. Faites glisser le doigt le long de l'année pour accéder à n'importe quelle date. La nuit polaire et le soleil de minuit sont pris en charge.
+
+COURSE DU SOLEIL EN AR
+Levez votre téléphone pour voir la course du soleil du jour superposée à l'image de la caméra, avec les repères horaires, les points de lever et de coucher et une flèche qui vous guide vers le soleil. Fonctionne avec la boussole de votre téléphone, sans matériel AR spécifique.
+
+CONFIDENTIALITÉ DÈS LA CONCEPTION
+Aucun compte, aucune publicité, aucun pistage dans l'application. Les calculs solaires sont effectués sur votre appareil. Vos lieux et réglages restent sur votre appareil. L'accès à la position et à la caméra est facultatif, et les images de la caméra ne quittent jamais votre téléphone. Les cartes et la recherche d'adresse sont fournies par Plans d'Apple.
+
+PRÉCISION
+Les positions sont calculées avec l'algorithme solaire de la NOAA, avec une erreur bien inférieure à un dixième de degré. La vue AR dépend de la boussole de votre téléphone, qui peut être perturbée par des objets métalliques ou des appareils électroniques à proximité. Ne convient pas à la navigation ni aux usages critiques pour la sécurité.
+
+OPEN SOURCE
+Consultez le code source, signalez un problème ou contribuez sur GitHub :
+https://github.com/plainoss/plainoss

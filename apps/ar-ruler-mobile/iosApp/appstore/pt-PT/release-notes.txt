@@ -1,0 +1,1 @@
+Primeira versão para iPhone e iPad: meça distâncias, percursos, áreas e ângulos com o ARKit e guarde as medições com fotografias. Disponível em 21 idiomas.

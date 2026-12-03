@@ -1,0 +1,27 @@
+Basit araçlar. Ücretsiz ve açık kaynak. Reklam, gereksiz yük veya başka can sıkıcı şeyler yok.
+
+PlainOSS yaklaşımı budur: gereksiz karmaşa olmadan işe yarayan araçlar. Hesap gerekmez.
+
+AR Ruler, iPhone veya iPad'inizin kamerasıyla günlük ölçümleri tahmin etmenize yardımcı olur. Algılanan bir yüzeye noktalar yerleştirin, bunları ayarlayın ve ihtiyacınız olan sonuçları saklayın.
+
+DÖRT ÖLÇÜM YÖNTEMİ
+• Mesafe: iki nokta arasını ölçün.
+• Yol: birbirine bağlı parçaları toplayın.
+• Alan: düz bir yüzeyin köşelerini işaretleyip şekli kapatın.
+• Açı: üç nokta yerleştirin; ortadaki nokta açının köşesi olur.
+
+DAHA AZ KALABALIK, DAHA ÇOK KAMERA
+Sonuç ve Kaydet düğmesi her zaman elinizin altında. Mod değiştirmek, bir sonucu kopyalamak veya noktaları tek tek ayarlamak istediğinizde ayrıntıları açın. Bir adımı geri alın ya da ölçümü temizleyip baştan başlayın.
+
+İŞE YARAYAN SAYILARI SAKLAYIN
+Kamerayla kaydedilen her ölçüm, üzerinde ölçüm çizimi bulunan bir fotoğraf içerir; böylece neyi ölçtüğünüzü görebilirsiniz. Fotoğraflara dokunarak büyütün, kayıtları yeniden adlandırın veya kayıtları fotoğraflarıyla birlikte tek tek ya da geçmişi temizleyerek silin. Varsayılan olarak 20 kayıt saklanır; ayarlardan 50, 100 veya 200'ü seçebilirsiniz. Tek bir sonucu kopyalayın, ölçüm metnini paylaşın veya kaydedilmiş bir fotoğrafı ölçüm çizimiyle birlikte iOS paylaşım sayfasıyla paylaşın. Metre, santimetre, milimetre, inç, fit ve yarda arasında geçiş yapın; açılar için derece veya radyan kullanın. Birim tercihleriniz hatırlanır.
+
+HESAP YOK. REKLAM YOK.
+PlainOSS hiçbir reklam veya analiz SDK'sı eklemez. Ölçümler, geçmiş ve tercihler, siz kopyalamayı veya paylaşmayı seçmedikçe cihazınızda saklanır. Kaydet'e dokunduğunuzda fotoğraflar yalnızca cihazınıza, size özel olarak kaydedilir.
+
+ÖLÇMEDEN ÖNCE
+ARKit destekli bir iPhone veya iPad gerekir. İzleme, iyi aydınlatmada ve dokulu yüzeylerde en iyi sonucu verir. Doğruluk; ortama, mesafeye ve izleme kalitesine göre değişir. Sonuçlar tahminidir; hassas ölçüm aletlerinin veya güvenlik açısından kritik ölçüm araçlarının yerini tutmaz.
+
+AÇIK KAYNAK
+Kaynak kodunu inceleyin, sorun bildirin veya GitHub üzerinden katkıda bulunun:
+https://github.com/plainoss/plainoss

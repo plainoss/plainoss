@@ -1,0 +1,1 @@
+km/h,mph,nós,limite,carro,bike,moto,dirigir,distância,hodômetro,média,HUD

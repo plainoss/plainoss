@@ -1,0 +1,1 @@
+km/h,mph,hải lý,giới hạn,ô tô,xe máy,xe đạp,lái xe,quãng đường,odo,trung bình

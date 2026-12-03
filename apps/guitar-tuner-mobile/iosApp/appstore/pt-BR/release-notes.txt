@@ -1,0 +1,1 @@
+Primeira versão: afinação de violão, guitarra, baixo e ukulele com visualizações mostrador, strobe, campo e traço, afinações personalizadas e notas de referência.

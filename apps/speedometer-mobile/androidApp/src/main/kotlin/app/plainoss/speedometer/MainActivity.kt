@@ -12,6 +12,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -21,13 +22,18 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import app.plainoss.speedometer.location.LocationAccess
 import app.plainoss.speedometer.location.LocationPermissions
+import app.plainoss.speedometer.platform.AndroidSpeedPlatform
+import app.plainoss.speedometer.platform.LocalSpeedPlatform
 import app.plainoss.speedometer.service.TripService
 import app.plainoss.speedometer.session.holdWhileStarted
 import app.plainoss.speedometer.state.TripStatus
 import app.plainoss.speedometer.ui.AppCallbacks
 import app.plainoss.speedometer.ui.SpeedApp
+import app.plainoss.speedometer.ui.pip.PipContent
 import app.plainoss.speedometer.ui.theme.SpeedTheme
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
@@ -40,8 +46,10 @@ import kotlinx.coroutines.launch
  * so it keeps recording after the user leaves. Rotation follows the system setting.
  */
 class MainActivity : ComponentActivity() {
-    private val viewModel: SpeedViewModel by viewModels()
     private val app get() = speedometerApp
+    private val viewModel: SpeedViewModel by viewModels {
+        viewModelFactory { initializer { SpeedViewModel(app.session, app.tripStore, app.surfaces.float.showing) } }
+    }
     private var inPip by mutableStateOf(false)
 
     private val locationRequest = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
@@ -84,15 +92,20 @@ class MainActivity : ComponentActivity() {
         )
         setContent {
             val ui by viewModel.ui.collectAsStateWithLifecycle()
-            SpeedTheme(trueBlack = ui.app.trueBlack) {
-                SpeedApp(
-                    ui = ui,
-                    actions = viewModel,
-                    callbacks = callbacks,
-                    inPip = inPip,
-                    hudAvailable = app.surfaces.hud.available,
-                    overlay = { app.surfaces.float.Prompt() },
-                )
+            CompositionLocalProvider(LocalSpeedPlatform provides AndroidSpeedPlatform) {
+                SpeedTheme(trueBlack = ui.app.trueBlack) {
+                    if (inPip) {
+                        PipContent(ui.speed)
+                    } else {
+                        SpeedApp(
+                            ui = ui,
+                            actions = viewModel,
+                            callbacks = callbacks,
+                            hudAvailable = app.surfaces.hud.available,
+                            overlay = { app.surfaces.float.Prompt() },
+                        )
+                    }
+                }
             }
         }
     }

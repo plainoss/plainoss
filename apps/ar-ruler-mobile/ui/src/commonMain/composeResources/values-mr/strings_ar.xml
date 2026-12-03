@@ -11,6 +11,7 @@
     <string name="ar_status_point_selected">बिंदू %1$s निवडला · रोखा आणि “हलवा” वर टॅप करा</string>
     <string name="ar_status_surface_found">पृष्ठभाग सापडला · बिंदू ठेवण्यासाठी + वर टॅप करा</string>
     <string name="ar_error_unsupported">हे डिव्हाइस ARCore ला सपोर्ट करत नाही. तरीही तुम्ही नमुना मोजमापे पाहू शकता.</string>
+    <string name="ar_error_unsupported_arkit">हे डिव्हाइस ARKit वर्ल्ड ट्रॅकिंगला सपोर्ट करत नाही, त्यामुळे कॅमेऱ्याने मोजमाप करता येत नाही.</string>
     <string name="ar_error_check_failed">AR सपोर्ट तपासता आला नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
     <string name="ar_error_install_declined">Google Play Services for AR आवश्यक आहे. ते इंस्टॉल करण्यासाठी “पुन्हा प्रयत्न करा” वर टॅप करा.</string>
     <string name="ar_error_install_update">Google Play Services for AR इंस्टॉल किंवा अपडेट करा, मग पुन्हा प्रयत्न करा.</string>

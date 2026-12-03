@@ -53,10 +53,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.plainoss.speedometer.R
+import app.plainoss.speedometer.resources.Res
+import app.plainoss.speedometer.resources.action_back
 import app.plainoss.speedometer.ui.components.AppIcons
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
 import app.plainoss.speedometer.ui.theme.NumeralStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
+import org.jetbrains.compose.resources.stringResource
 
 const val OVERLAY_EXPLAINER_TAG = "overlay_explainer"
 
@@ -102,7 +105,7 @@ fun OverlayExplainer(
                 ) {
                     Box(Modifier.fillMaxWidth().padding(top = 4.dp)) {
                         IconButton(onClick = onDismiss, Modifier.offset(x = (-12).dp)) {
-                            Icon(AppIcons.Back, stringResource(R.string.action_back), tint = colors.ink)
+                            Icon(AppIcons.Back, stringResource(Res.string.action_back), tint = colors.ink)
                         }
                     }
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {

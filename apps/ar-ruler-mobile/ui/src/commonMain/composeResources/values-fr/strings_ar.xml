@@ -11,6 +11,7 @@
     <string name="ar_status_point_selected">Point %1$s sélectionné · visez et touchez Placer</string>
     <string name="ar_status_surface_found">Surface détectée · touchez + pour placer un point</string>
     <string name="ar_error_unsupported">Cet appareil n'est pas compatible avec ARCore. Vous pouvez tout de même explorer les exemples de mesures.</string>
+    <string name="ar_error_unsupported_arkit">Cet appareil ne prend pas en charge le suivi spatial ARKit et ne peut donc pas mesurer avec la caméra.</string>
     <string name="ar_error_check_failed">Impossible de vérifier la compatibilité AR. Vérifiez votre connexion et réessayez.</string>
     <string name="ar_error_install_declined">Google Play Services for AR est nécessaire. Touchez Réessayer pour l'installer.</string>
     <string name="ar_error_install_update">Installez ou mettez à jour Google Play Services for AR, puis réessayez.</string>

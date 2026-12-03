@@ -14,13 +14,25 @@ import app.plainoss.speedometer.location.LocationPermissions
 import app.plainoss.speedometer.session.FinishedTrip
 import app.plainoss.speedometer.state.SpeedState
 import app.plainoss.speedometer.state.TripStatus
+import app.plainoss.speedometer.ui.format.FormatStrings
 import app.plainoss.speedometer.ui.format.SpeedFormat
 import java.util.Locale
+import kotlinx.coroutines.runBlocking
 
 /** The foreground-service notification (speed, limit, trip distance; Stop and Open) and trip messages. */
 class TripNotification(private val context: Context) {
     private val manager = NotificationManagerCompat.from(context)
     private var lastText: String? = null
+
+    /**
+     * Unit symbols come from the shared Compose resources. They are read once, on the main
+     * thread: the first notification must be ready synchronously for startForeground, and the
+     * few strings load in milliseconds.
+     */
+    private val format: SpeedFormat by lazy {
+        val tag = (context.resources.configuration.locales[0] ?: Locale.getDefault()).toLanguageTag()
+        SpeedFormat(runBlocking { FormatStrings.load() }, tag)
+    }
 
     init {
         manager.createNotificationChannelsCompat(
@@ -40,7 +52,6 @@ class TripNotification(private val context: Context) {
 
     /** The ongoing notification for [state]. */
     fun build(state: SpeedState, floatShowing: Boolean): Notification {
-        val format = format()
         val title = context.getString(
             when {
                 floatShowing -> R.string.notification_float_running
@@ -90,7 +101,7 @@ class TripNotification(private val context: Context) {
         val text = if (finished?.savedId != null) {
             context.getString(
                 R.string.notification_trip_ended_saved,
-                format().distance(finished.summary.distanceM, state.settings.unit.distanceUnit),
+                format.distance(finished.summary.distanceM, state.settings.unit.distanceUnit),
             )
         } else {
             context.getString(R.string.notification_trip_ended_unsaved)
@@ -104,8 +115,6 @@ class TripNotification(private val context: Context) {
             .build()
         manager.notify(ID_TRIP_ENDED, notification)
     }
-
-    private fun format() = SpeedFormat(context.resources, context.resources.configuration.locales[0] ?: Locale.getDefault())
 
     private fun openIntent(): PendingIntent = PendingIntent.getActivity(
         context,

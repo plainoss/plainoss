@@ -9,6 +9,7 @@ import android.hardware.display.DisplayManager
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.view.ContextThemeWrapper
 import android.view.Display
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
@@ -18,6 +19,7 @@ import android.view.WindowManager
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.spring
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.AndroidUiDispatcher
@@ -27,10 +29,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import android.view.ContextThemeWrapper
 import app.plainoss.speedometer.MainActivity
 import app.plainoss.speedometer.R
 import app.plainoss.speedometer.data.AppSettings
+import app.plainoss.speedometer.platform.AndroidSpeedPlatform
+import app.plainoss.speedometer.platform.LocalSpeedPlatform
 import app.plainoss.speedometer.service.TripService
 import app.plainoss.speedometer.speedometerApp
 import app.plainoss.speedometer.ui.float.FLOAT_CLOSE_WINDOW_DP
@@ -153,7 +156,9 @@ internal class FloatWindow(
                 setContent {
                     val state by session.state.collectAsStateWithLifecycle()
                     val app by session.app.collectAsStateWithLifecycle()
-                    FloatOverlay(state, app, ui, actions)
+                    CompositionLocalProvider(LocalSpeedPlatform provides AndroidSpeedPlatform) {
+                        FloatOverlay(state, app, ui, actions)
+                    }
                 }
             },
         )

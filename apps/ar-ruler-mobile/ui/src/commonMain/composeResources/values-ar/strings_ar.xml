@@ -11,6 +11,7 @@
     <string name="ar_status_point_selected">تم تحديد النقطة %1$s · صوّب وانقر على «نقل»</string>
     <string name="ar_status_surface_found">تم العثور على سطح · انقر على + لوضع نقطة</string>
     <string name="ar_error_unsupported">هذا الجهاز لا يدعم ARCore. لا يزال بإمكانك استكشاف القياسات النموذجية.</string>
+    <string name="ar_error_unsupported_arkit">لا يدعم هذا الجهاز تتبّع العالم في ARKit، لذا لا يمكنه القياس بالكاميرا.</string>
     <string name="ar_error_check_failed">تعذّر التحقق من دعم AR. تحقّق من اتصالك وأعد المحاولة.</string>
     <string name="ar_error_install_declined">يلزم تثبيت Google Play Services for AR. انقر على «إعادة المحاولة» لتثبيتها.</string>
     <string name="ar_error_install_update">ثبّت Google Play Services for AR أو حدّثها، ثم أعد المحاولة.</string>

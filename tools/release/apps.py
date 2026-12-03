@@ -41,7 +41,7 @@ APPS = {
         "project": "apps/speedometer-mobile",
         "workflow": "publish-speedometer-internal.yml",
         "artifact": "speedometer-release",
-        "gradleChecks": ":shared:jvmTest :androidApp:testDebugUnitTest",
+        "gradleChecks": ":shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest",
         "requiresArCore": False,
         # The privacy promise: foreground location only, and no network access at all.
         "permissions": [

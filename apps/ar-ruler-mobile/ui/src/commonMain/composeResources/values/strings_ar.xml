@@ -27,6 +27,8 @@
 
     <!-- "sample measurements" are example measurements that can be opened without AR. -->
     <string name="ar_error_unsupported">This device does not support ARCore. You can still explore the sample measurements.</string>
+    <!-- iOS: shown on iPhones and iPads (and the iOS Simulator) without ARKit world tracking. "ARKit" is Apple's AR framework; keep the name. -->
+    <string name="ar_error_unsupported_arkit">This device does not support ARKit world tracking, so it cannot measure with the camera.</string>
     <string name="ar_error_check_failed">Could not check AR support. Check your connection and retry.</string>
     <!-- "Retry" is the name of the button below this message. -->
     <string name="ar_error_install_declined">Google Play Services for AR is required. Tap Retry to install it.</string>

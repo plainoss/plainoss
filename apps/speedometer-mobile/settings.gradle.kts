@@ -16,4 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "speedometer-mobile"
 
-include(":shared", ":androidApp")
+include(":shared", ":ui", ":androidApp")

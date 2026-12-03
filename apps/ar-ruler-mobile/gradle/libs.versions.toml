@@ -6,6 +6,7 @@ activity = "1.13.0"
 core = "1.19.1"
 lifecycle = "2.11.0"
 kotlinx-coroutines = "1.11.0"
+kotlinx-serialization = "1.13.0"
 # Compose Multiplatform for the shared UI. Material 3 1.9.0 maps to androidx material3 1.4.0 on Android.
 compose-multiplatform = "1.12.2"
 compose-multiplatform-material3 = "1.9.0"
@@ -33,6 +34,7 @@ androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 google-arcore = { module = "com.google.ar:core", version.ref = "arcore" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 
 compose-multiplatform-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }

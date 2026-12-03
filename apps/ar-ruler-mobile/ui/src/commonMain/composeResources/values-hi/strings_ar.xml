@@ -12,6 +12,7 @@
     <string name="ar_status_surface_found">सतह मिल गई · पॉइंट लगाने के लिए + पर टैप करें</string>
 
     <string name="ar_error_unsupported">यह डिवाइस ARCore सपोर्ट नहीं करता। आप फिर भी सैंपल माप देख सकते हैं।</string>
+    <string name="ar_error_unsupported_arkit">यह डिवाइस ARKit वर्ल्ड ट्रैकिंग सपोर्ट नहीं करता, इसलिए कैमरे से माप नहीं सकता।</string>
     <string name="ar_error_check_failed">AR सपोर्ट की जांच नहीं हो सकी। अपना कनेक्शन देखें और फिर से कोशिश करें।</string>
     <string name="ar_error_install_declined">Google Play Services for AR ज़रूरी है। इसे इंस्टॉल करने के लिए “फिर से कोशिश करें” पर टैप करें।</string>
     <string name="ar_error_install_update">Google Play Services for AR इंस्टॉल या अपडेट करें, फिर दोबारा कोशिश करें।</string>

@@ -1,0 +1,81 @@
+# XcodeGen spec for the iOS host app. After editing, regenerate and commit the project:
+#   cd iosApp && xcodegen generate
+name: ArRuler
+options:
+  bundleIdPrefix: app.plainoss
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    # Set your Apple developer team here or in Xcode (Signing & Capabilities) to run on a device.
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  ArRuler:
+    type: application
+    platform: iOS
+    sources:
+      - path: ArRuler
+    settings:
+      base:
+        PRODUCT_NAME: ArRuler
+        PRODUCT_BUNDLE_IDENTIFIER: app.plainoss.arruler
+        INFOPLIST_FILE: ArRuler/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # The Gradle script writes into the source tree, which the script sandbox forbids.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        FRAMEWORK_SEARCH_PATHS:
+          - "$(inherited)"
+          - "$(SRCROOT)/../ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        # ArRulerUi is a static framework, so the system frameworks its Kotlin code uses are linked here.
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-framework"
+          - "ArRulerUi"
+          - "-framework"
+          - "ARKit"
+          - "-framework"
+          - "SceneKit"
+          - "-framework"
+          - "AVFoundation"
+          - "-framework"
+          - "CoreMedia"
+          - "-framework"
+          - "Metal"
+          - "-lc++"
+    preBuildScripts:
+      - name: Build Kotlin framework
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "YES" = "$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED" ]; then
+            echo "Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \"YES\""
+            exit 0
+          fi
+          # Xcode starts scripts without the shell's PATH; find a JDK 17+ if JAVA_HOME is not set.
+          if [ -z "$JAVA_HOME" ]; then
+            for candidate in \
+              "/Applications/Android Studio.app/Contents/jbr/Contents/Home" \
+              /opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home \
+              /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home \
+              /opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home; do
+              if [ -x "$candidate/bin/java" ]; then export JAVA_HOME="$candidate"; break; fi
+            done
+          fi
+          cd "$SRCROOT/.."
+          ./gradlew :ui:embedAndSignAppleFrameworkForXcode
+schemes:
+  ArRuler:
+    build:
+      targets:
+        ArRuler: all
+    run:
+      config: Debug
+    archive:
+      config: Release

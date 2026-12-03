@@ -55,14 +55,21 @@ import app.plainoss.speedometer.R
 import app.plainoss.speedometer.data.AppSettings
 import app.plainoss.speedometer.data.FloatShape
 import app.plainoss.speedometer.data.FloatSize
+import app.plainoss.speedometer.resources.Res
+import app.plainoss.speedometer.resources.action_done
+import app.plainoss.speedometer.resources.over_by
+import app.plainoss.speedometer.resources.speak_no_speed
 import app.plainoss.speedometer.ui.format.SpeedFormat
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
+import app.plainoss.speedometer.ui.format.uppercase
 import app.plainoss.speedometer.ui.gauge.GaugeModel
 import app.plainoss.speedometer.ui.gauge.SPEED_TWEEN_MS
+import app.plainoss.speedometer.ui.gauge.SpeedBar
 import app.plainoss.speedometer.ui.gauge.animatedSpeed
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.NumeralStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
+import org.jetbrains.compose.resources.stringResource
 
 const val FLOAT_CARD_TAG = "float_card"
 const val FLOAT_STYLE_TAG = "float_style"
@@ -115,7 +122,7 @@ fun FloatCard(
         tween(SPEED_TWEEN_MS),
         label = "card-digits",
     )
-    val spoken = model.speed?.let { format.spokenSpeed(it, model.unit) } ?: stringResource(R.string.speak_no_speed)
+    val spoken = model.speed?.let { format.spokenSpeed(it, model.unit) } ?: stringResource(Res.string.speak_no_speed)
     val cardLabel = stringResource(R.string.float_card_description)
     val limitText = model.limit?.let { stringResource(R.string.float_card_limit, format.speed(it, model.unit)) }
         ?: stringResource(R.string.float_card_no_limit)
@@ -152,7 +159,7 @@ fun FloatCard(
             )
             if (over) {
                 Text(
-                    stringResource(R.string.over_by, format.int(model.overBy)),
+                    stringResource(Res.string.over_by, format.int(model.overBy)),
                     Modifier
                         .alignByBaseline()
                         .background(colors.red, RoundedCornerShape(10.dp))
@@ -215,7 +222,7 @@ fun FloatStylePanel(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp), color = colors.ink)
-            TextButton(onClick = onDone, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.action_done)) }
+            TextButton(onClick = onDone, Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.action_done)) }
         }
         Column(Modifier.padding(end = 10.dp)) {
             PanelLabel(stringResource(R.string.float_style_shape))

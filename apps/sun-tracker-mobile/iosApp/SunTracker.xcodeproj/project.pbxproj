@@ -1,0 +1,427 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1548B06DB9743121570EFD5E /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 096205669F4AAF0E216A3BBF /* App.swift */; };
+		55E4B08EF395C2802AB19D44 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 228F5987242082A047235A3B /* Assets.xcassets */; };
+		906A904D504E6F5CA8417660 /* tzmap.bin in Resources */ = {isa = PBXBuildFile; fileRef = 7BCEF0E8F97FB71A3AEFF696 /* tzmap.bin */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		096205669F4AAF0E216A3BBF /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		228F5987242082A047235A3B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7BCEF0E8F97FB71A3AEFF696 /* tzmap.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = tzmap.bin; sourceTree = "<group>"; };
+		7CD94061621E16CD1F2BD52F /* SunTracker.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SunTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B68421044007A74A185C4552 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		44E90482962D62102D5DFB8A /* assets */ = {
+			isa = PBXGroup;
+			children = (
+				7BCEF0E8F97FB71A3AEFF696 /* tzmap.bin */,
+			);
+			path = assets;
+			sourceTree = "<group>";
+		};
+		7666129AB36BEA345A84DC84 /* androidApp */ = {
+			isa = PBXGroup;
+			children = (
+				7DB415F199943E6B858F1A2F /* src */,
+			);
+			path = androidApp;
+			sourceTree = "<group>";
+		};
+		7DB415F199943E6B858F1A2F /* src */ = {
+			isa = PBXGroup;
+			children = (
+				D5726CD2FC438A06AA229DC7 /* main */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		83705FA12C5012E253CEEC7C /* sun-tracker-mobile */ = {
+			isa = PBXGroup;
+			children = (
+				7666129AB36BEA345A84DC84 /* androidApp */,
+			);
+			name = "sun-tracker-mobile";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		99797D8D5C2F1B692ACEDFC4 /* SunTracker */ = {
+			isa = PBXGroup;
+			children = (
+				096205669F4AAF0E216A3BBF /* App.swift */,
+				228F5987242082A047235A3B /* Assets.xcassets */,
+				B68421044007A74A185C4552 /* Info.plist */,
+			);
+			path = SunTracker;
+			sourceTree = "<group>";
+		};
+		9CA5739E096CA36C03ED5993 = {
+			isa = PBXGroup;
+			children = (
+				83705FA12C5012E253CEEC7C /* sun-tracker-mobile */,
+				99797D8D5C2F1B692ACEDFC4 /* SunTracker */,
+				ABB66B13B84CD9D8D302B261 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		ABB66B13B84CD9D8D302B261 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7CD94061621E16CD1F2BD52F /* SunTracker.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D5726CD2FC438A06AA229DC7 /* main */ = {
+			isa = PBXGroup;
+			children = (
+				44E90482962D62102D5DFB8A /* assets */,
+			);
+			path = main;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		90A7F6CA4198086F41716925 /* SunTracker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A0B11708968B9D72F606F6CF /* Build configuration list for PBXNativeTarget "SunTracker" */;
+			buildPhases = (
+				5AD28C132F8AC545903AFC82 /* Build Kotlin framework */,
+				B4FBBCA07F36F45C64E8B15C /* Sources */,
+				A8F4B917CB0D457A6A28C930 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SunTracker;
+			packageProductDependencies = (
+			);
+			productName = SunTracker;
+			productReference = 7CD94061621E16CD1F2BD52F /* SunTracker.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6A356581C6CF6286F9A3B3E0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					90A7F6CA4198086F41716925 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = A186623824F59FEFA7E0D750 /* Build configuration list for PBXProject "SunTracker" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 9CA5739E096CA36C03ED5993;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = ABB66B13B84CD9D8D302B261 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				90A7F6CA4198086F41716925 /* SunTracker */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A8F4B917CB0D457A6A28C930 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55E4B08EF395C2802AB19D44 /* Assets.xcassets in Resources */,
+				906A904D504E6F5CA8417660 /* tzmap.bin in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		5AD28C132F8AC545903AFC82 /* Build Kotlin framework */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Kotlin framework";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\n# Xcode starts scripts without the shell's PATH; find a JDK 17+ if JAVA_HOME is not set.\nif [ -z \"$JAVA_HOME\" ]; then\n  for candidate in \\\n    \"/Applications/Android Studio.app/Contents/jbr/Contents/Home\" \\\n    /opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home \\\n    /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home \\\n    /opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home; do\n    if [ -x \"$candidate/bin/java\" ]; then export JAVA_HOME=\"$candidate\"; break; fi\n  done\nfi\ncd \"$SRCROOT/..\"\n./gradlew :ui:embedAndSignAppleFrameworkForXcode\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B4FBBCA07F36F45C64E8B15C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1548B06DB9743121570EFD5E /* App.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		479B2C480DADFB571A354B6A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SunTracker/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					SunTrackerUi,
+					"-framework",
+					MapKit,
+					"-framework",
+					AVFoundation,
+					"-framework",
+					CoreMotion,
+					"-framework",
+					CoreLocation,
+					"-framework",
+					CoreMedia,
+					"-framework",
+					Metal,
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.suntracker;
+				PRODUCT_NAME = SunTracker;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B95DC6A9DA37AC26BD942E24 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SunTracker/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					SunTrackerUi,
+					"-framework",
+					MapKit,
+					"-framework",
+					AVFoundation,
+					"-framework",
+					CoreMotion,
+					"-framework",
+					CoreLocation,
+					"-framework",
+					CoreMedia,
+					"-framework",
+					Metal,
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.suntracker;
+				PRODUCT_NAME = SunTracker;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DD2D21CB1D46FFCD04E90CC2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E2C141452C3378A018B71A6B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A0B11708968B9D72F606F6CF /* Build configuration list for PBXNativeTarget "SunTracker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B95DC6A9DA37AC26BD942E24 /* Debug */,
+				479B2C480DADFB571A354B6A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A186623824F59FEFA7E0D750 /* Build configuration list for PBXProject "SunTracker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E2C141452C3378A018B71A6B /* Debug */,
+				DD2D21CB1D46FFCD04E90CC2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6A356581C6CF6286F9A3B3E0 /* Project object */;
+}

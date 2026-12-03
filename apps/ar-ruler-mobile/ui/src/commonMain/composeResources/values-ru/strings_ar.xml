@@ -11,6 +11,7 @@
     <string name="ar_status_point_selected">Точка %1$s выбрана · наведите и нажмите «Сдвинуть»</string>
     <string name="ar_status_surface_found">Поверхность найдена · нажмите +, чтобы поставить точку</string>
     <string name="ar_error_unsupported">Это устройство не поддерживает ARCore. Но вы можете посмотреть примеры измерений.</string>
+    <string name="ar_error_unsupported_arkit">Это устройство не поддерживает отслеживание пространства ARKit, поэтому не может измерять с помощью камеры.</string>
     <string name="ar_error_check_failed">Не удалось проверить поддержку AR. Проверьте подключение и повторите попытку.</string>
     <string name="ar_error_install_declined">Требуются Google Play Services for AR. Нажмите «Повторить», чтобы установить их.</string>
     <string name="ar_error_install_update">Установите или обновите Google Play Services for AR и повторите попытку.</string>

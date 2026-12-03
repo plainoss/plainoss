@@ -278,7 +278,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Verify shared engine, app unit tests, lint and builds
-        run: ./gradlew :shared:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest
+        run: ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest :ui:assembleAndroidDeviceTest
 
       - name: Check release bundle with an ephemeral key (no repository secrets)
         working-directory: .
@@ -319,6 +319,7 @@ jobs:
           name: speedometer-mobile-verification-reports
           path: |
             apps/speedometer-mobile/shared/build/reports/
+            apps/speedometer-mobile/ui/build/reports/
             apps/speedometer-mobile/androidApp/build/reports/
             release-check/verification.txt
             release-check/release.json

@@ -12,6 +12,7 @@
     <string name="ar_status_surface_found">面を検出しました · + をタップしてポイントを置く</string>
 
     <string name="ar_error_unsupported">この端末は ARCore に対応していません。サンプルの測定結果は引き続きご覧いただけます。</string>
+    <string name="ar_error_unsupported_arkit">この端末は ARKit のワールドトラッキングに対応していないため、カメラで測定できません。</string>
     <string name="ar_error_check_failed">AR の対応状況を確認できませんでした。接続を確認して再試行してください。</string>
     <string name="ar_error_install_declined">Google Play Services for AR が必要です。「再試行」をタップしてインストールしてください。</string>
     <string name="ar_error_install_update">Google Play Services for AR をインストールまたは更新してから、再試行してください。</string>

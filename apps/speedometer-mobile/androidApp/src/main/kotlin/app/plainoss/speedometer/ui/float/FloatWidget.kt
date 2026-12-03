@@ -23,12 +23,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -48,14 +48,19 @@ import androidx.compose.ui.unit.em
 import app.plainoss.speedometer.R
 import app.plainoss.speedometer.data.FloatShape
 import app.plainoss.speedometer.data.FloatSize
+import app.plainoss.speedometer.resources.Res
+import app.plainoss.speedometer.resources.speak_no_speed
 import app.plainoss.speedometer.ui.format.SpeedFormat
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
+import app.plainoss.speedometer.ui.format.uppercase
 import app.plainoss.speedometer.ui.gauge.GaugeModel
 import app.plainoss.speedometer.ui.gauge.SPEED_TWEEN_MS
+import app.plainoss.speedometer.ui.gauge.SpeedBar
 import app.plainoss.speedometer.ui.gauge.animatedSpeed
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.NumeralStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
+import org.jetbrains.compose.resources.stringResource
 
 /** Test tag of the Float widget. */
 const val FLOAT_WIDGET_TAG = "float_widget"
@@ -130,7 +135,7 @@ fun FloatWidget(
     }
     val lift by animateFloatAsState(if (lifted) 1.06f else 1f, label = "float-lift")
 
-    val spoken = model.speed?.let { format.spokenSpeed(it, model.unit) } ?: stringResource(R.string.speak_no_speed)
+    val spoken = model.speed?.let { format.spokenSpeed(it, model.unit) } ?: stringResource(Res.string.speak_no_speed)
     val description = if (over) {
         stringResource(R.string.float_widget_description_over, spoken, format.int(model.overBy))
     } else {
@@ -229,46 +234,6 @@ internal fun FixedText(text: String, size: Dp, color: Color, numeral: Boolean, m
         LabelStyle.copy(letterSpacing = 0.06.em)
     }
     Text(text, modifier, color = color, style = base.copy(fontSize = fontSize), maxLines = 1, softWrap = false)
-}
-
-/**
- * Thin speed bar: amber up to the limit, red past it, an ink mark at the limit. Same scale as
- * the app's limit bar. Empty while there is no fresh speed.
- */
-@Composable
-fun SpeedBar(
-    model: GaugeModel,
-    modifier: Modifier = Modifier,
-    barHeight: Dp = 4.dp,
-    track: Color = SpeedTheme.colors.track,
-    squareEnds: Boolean = false,
-) {
-    val colors = SpeedTheme.colors
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val blank = model.speedMps == null || model.dimmed
-    val value = model.speedMps?.let { model.unit.fromMps(it) }
-    val target = FloatStyle.bar(value, model.limit, model.scale.fullScale, blank)
-    val fill by animateFloatAsState(target.fill, tween(SPEED_TWEEN_MS), label = "speedbar-fill")
-    val over by animateFloatAsState(target.over, tween(SPEED_TWEEN_MS), label = "speedbar-over")
-    Canvas(modifier) {
-        val barH = barHeight.toPx()
-        val top = size.height - barH
-        val radius = if (squareEnds) CornerRadius.Zero else CornerRadius(barH / 2)
-        fun span(from: Float, to: Float, color: Color) {
-            if (to <= from) return
-            val start = if (rtl) size.width * (1 - to) else size.width * from
-            drawRoundRect(color, Offset(start, top), Size(size.width * (to - from), barH), radius)
-        }
-        span(0f, 1f, track)
-        span(0f, fill, colors.amber)
-        val mark = target.mark
-        if (mark != null) {
-            span(mark, mark + over, colors.red)
-            val x = size.width * (if (rtl) 1 - mark else mark)
-            val w = 1.5.dp.toPx()
-            drawRect(colors.ink, Offset(x - w / 2, 0f), Size(w, size.height))
-        }
-    }
 }
 
 /** The widget's outer size in dp including the shadow room, for window placement. */

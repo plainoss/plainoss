@@ -27,6 +27,7 @@
 
     <!-- "sample measurements" are example measurements that can be opened without AR. -->
     <string name="ar_error_unsupported">Bu cihaz ARCore'u desteklemiyor. Yine de örnek ölçümleri inceleyebilirsiniz.</string>
+    <string name="ar_error_unsupported_arkit">Bu cihaz ARKit dünya izlemeyi desteklemiyor, bu nedenle kamerayla ölçüm yapamaz.</string>
     <string name="ar_error_check_failed">AR desteği kontrol edilemedi. Bağlantınızı kontrol edip yeniden deneyin.</string>
     <!-- "Retry" is the name of the button below this message. -->
     <string name="ar_error_install_declined">Google Play Services for AR gerekli. Yüklemek için Yeniden dene düğmesine dokunun.</string>

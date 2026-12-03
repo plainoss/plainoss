@@ -12,6 +12,7 @@
     <string name="ar_status_surface_found">Superficie trovata · tocca + per posizionare un punto</string>
 
     <string name="ar_error_unsupported">Questo dispositivo non supporta ARCore. Puoi comunque esplorare le misure di esempio.</string>
+    <string name="ar_error_unsupported_arkit">Questo dispositivo non supporta il tracciamento dell'ambiente di ARKit, quindi non può misurare con la fotocamera.</string>
     <string name="ar_error_check_failed">Impossibile verificare il supporto AR. Controlla la connessione e riprova.</string>
     <string name="ar_error_install_declined">Google Play Services for AR è necessario. Tocca Riprova per installarlo.</string>
     <string name="ar_error_install_update">Installa o aggiorna Google Play Services for AR, poi riprova.</string>

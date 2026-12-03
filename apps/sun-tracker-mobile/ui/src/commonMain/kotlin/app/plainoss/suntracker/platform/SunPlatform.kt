@@ -13,8 +13,8 @@ import app.plainoss.suntracker.ui.map.MapController
 
 /**
  * What the shared interface needs from the operating system. The Android app implements it with
- * Google Maps, CameraX and the sensor framework; an iOS app would use MapKit, AVFoundation and
- * Core Motion. Provided through [LocalSunPlatform].
+ * Google Maps, CameraX and the sensor framework; the iOS one (`IosSunPlatform`) with MapKit,
+ * AVFoundation and Core Motion. Provided through [LocalSunPlatform].
  */
 @Stable
 interface SunPlatform {

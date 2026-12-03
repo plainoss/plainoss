@@ -1,6 +1,6 @@
 # Speedometer Mobile
 
-GPS speed in large digits, floating over other apps, mirrored for the windshield, with a speed alert and trips. Android-first Kotlin Multiplatform app with a native Compose interface. Release application ID: `app.plainoss.speedometer` (debug: `app.plainoss.speedometer.debug`). Minimum Android version: 12 (API 31).
+GPS speed in large digits, floating over other apps, mirrored for the windshield, with a speed alert and trips. Kotlin Multiplatform app with a Compose Multiplatform interface shared by Android and iOS. Release application ID: `app.plainoss.speedometer` (debug: `app.plainoss.speedometer.debug`). Minimum Android version: 12 (API 31).
 
 ## Features
 
@@ -18,24 +18,37 @@ GPS speed in large digits, floating over other apps, mirrored for the windshield
 ## Architecture
 
 ```
-shared/src/commonMain/kotlin/app/plainoss/speedometer/
+shared/src/commonMain/kotlin/app/plainoss/speedometer/      pure Kotlin engine (Android, JVM, iOS)
 ├── core/   LocationSample, SpeedFilter (1-D Kalman), MotionDetector, FixQuality,
 │           TripAccumulator, SpeedAlert, Units (km/h, mph, knots; default by country), Geo
 ├── trip/   TripSummary, SpeedSeries (peak-preserving downsampling), TripCodec, TripCheckpoint (versioned text)
 ├── gauge/  GaugeScale (full-scale range and ticks per unit), AmbientPalette
 └── state/  SpeedState, SpeedActions (pure reducers: onSample, onTick, trips, limit, unit)
-androidApp/src/main/kotlin/app/plainoss/speedometer/
-├── SpeedometerApp.kt   owns the single SpeedSession (StateFlow<SpeedState>) for UI, service, Float and PiP
-├── MainActivity.kt     permissions, picture-in-picture, keep screen on
-├── HudActivity.kt      mirrored full-brightness HUD
+ui/src/commonMain/kotlin/app/plainoss/speedometer/          Compose Multiplatform (Android, iOS)
+├── SpeedViewModel.kt   SpeedUi, LocationGate, SpeedUiActions over the session
+├── session/            SpeedSession: the one live session (GPS holders, ticks, alerts, checkpoints)
+├── data/               SettingsStore (DataStore), TripStore (one file per trip), TripCheckpointStore (okio)
+├── location/           LocationFeed, LocationAccess, Satellites (implemented per platform)
+├── service/            AlertSink (vibration and chime, implemented per platform)
+├── platform/           SpeedPlatform + LocalSpeedPlatform: version, keep-screen-on, reduced motion, Float settings
+├── ui/                 SpeedApp, live/, gauge/, hud/, trip/, settings/, onboarding/, components/, format/, theme/
+└── ../composeResources strings in English and 20 languages
+ui/src/iosMain/          MainViewController, IosSpeedometer (session, stores), Core Location feed, haptics and chime, idle timer
+androidApp/src/main/kotlin/app/plainoss/speedometer/       Android only
+├── SpeedometerApp.kt   owns the single SpeedSession for the UI, service, Float and PiP
+├── MainActivity.kt     permissions, picture-in-picture, AndroidSpeedPlatform
+├── hud/HudActivity.kt  mirrored full-brightness HUD in its own activity
 ├── location/           GPS LocationManager source (1 Hz), GNSS satellite status, permissions
 ├── service/            TripService (location foreground service), TripNotification, AlertPlayer
 ├── overlay/            OverlayController (Float window, drag, snap, close target), OverlayPermission
-├── data/               SettingsStore (DataStore), TripStore (one file per trip), TripCheckpointStore, odometer
-└── ui/                 SpeedApp, live/, gauge/, float/, hud/, pip/, trip/, settings/, onboarding/, components/, theme/
+├── platform/           AndroidSpeedPlatform (window flags, animator setting, Float battery card)
+└── ui/                 float/ (widget, panels, overlay explainer), pip/
+iosApp/                 XcodeGen project and the Swift entry point for the SpeedometerUi framework
 ```
 
-The speed engine is pure Kotlin in `shared` (standard library only, times in elapsed milliseconds) and covered by `commonTest`: unit conversions, Kalman filter response, zero clamp, position fallback, spike rejection, stale fixes, stationary jitter, tunnel gaps, auto-pause, alert hysteresis, gauge scales, series downsampling and codec round trips. Doppler speed is used when its reported accuracy is good; otherwise speed is derived from position changes. Platform code (GPS, service, overlay, persistence, Compose UI) stays in `androidApp`, so an iOS app can reuse `shared` unchanged.
+The speed engine is pure Kotlin in `shared` (standard library only, times in elapsed milliseconds) and covered by `commonTest` on the JVM and the iOS simulator: unit conversions, Kalman filter response, zero clamp, position fallback, spike rejection, stale fixes, stationary jitter, tunnel gaps, auto-pause, alert hysteresis, gauge scales, series downsampling and codec round trips. Doppler speed is used when its reported accuracy is good; otherwise speed is derived from position changes.
+
+Everything the screens need sits in `ui`: the session, the stores (same file formats on both platforms) and every screen except the Android-only Float, picture-in-picture and notification. Platform services come in through `LocationFeed`, `AlertSink` and `SpeedPlatform`; the iOS host passes `AppCallbacks(onFloat = null)`, which hides the Float button and the Float settings section. Strings are Compose resources; the Android app keeps only the launcher name, the HUD activity title, the notification and the Float and picture-in-picture strings as Android resources (`androidApp/src/main/res/values*/strings_app.xml` and `strings_float.xml`).
 
 ## Privacy and permissions
 
@@ -51,7 +64,7 @@ No account, ads, analytics or Google Play services, and no `INTERNET` permission
 
 ## Translations
 
-English strings live in `androidApp/src/main/res/values/strings_*.xml` with comments for translators; each language has the same files in `values-<locale>/`. After changing strings, update every language and run `python3 tools/check_android_translations.py apps/speedometer-mobile` from the repository root, which checks keys, placeholders, arrays and escaping. Store listings for each language are in `androidApp/src/main/play/listings/`.
+Shared English strings live in `ui/src/commonMain/composeResources/values/strings_*.xml` with comments for translators; each language has the same files in `values-<locale>/` (Chinese as `values-zh` and `values-zh-rTW`; the build adds the `values-id` and `values-b+zh+Hant` copies Compose needs). Compose resources take plain apostrophes. The Android-only strings (launcher name, notification, Float, picture-in-picture) are in `androidApp/src/main/res/values*/strings_app.xml` and `strings_float.xml`. After changing strings, update every language and run `python3 tools/check_android_translations.py apps/speedometer-mobile` from the repository root, which checks keys, placeholders, arrays and escaping. Store listings for each language are in `androidApp/src/main/play/listings/`.
 
 ## Release size
 
@@ -71,11 +84,36 @@ pnpm run speedometer:install
 Or from this directory:
 
 ```bash
-./gradlew :shared:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug
-./gradlew :androidApp:connectedDebugAndroidTest   # Compose UI tests on a device or emulator
+./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug
+./gradlew :ui:connectedAndroidDeviceTest          # shared Compose UI tests (always in English) on a device or emulator
+./gradlew :androidApp:connectedDebugAndroidTest   # Float and picture-in-picture UI tests
+./gradlew :shared:iosSimulatorArm64Test :ui:iosSimulatorArm64Test   # macOS only
 ```
 
 The debug APK is written to `androidApp/build/outputs/apk/debug/androidApp-debug.apk`.
+
+## iOS
+
+The iOS app is a thin Swift host (`iosApp/Speedometer/App.swift`) around `MainViewController()` from the `SpeedometerUi` framework that the `ui` module builds. Bundle ID `app.plainoss.speedometer`, iOS 16 or later, the same 21 languages (`CFBundleLocalizations`).
+
+- **Same as Android**: live screen with all four gauges, stats sheet, speed alert (haptic warning and a short tone that ducks other audio), trips with automatic start and pause, summary, history and checkpoint recovery, settings, onboarding and the mirrored HUD (shown full screen in the app, at full brightness when the boost is on). The display stays on while the app is visible.
+- **Location**: Core Location with best-for-navigation accuracy, about one fix per second, only while the app is in the foreground (`NSLocationWhenInUseUsageDescription`, no background mode). Approximate location shows the same "precise location" card as on Android. iOS reports no satellite counts, so the GPS pill shows Searching without them.
+- **Storage**: Application Support/Speedometer (excluded from iCloud backup): the settings DataStore, `trips/` and `checkpoint/`.
+- **Not on iOS**: Float, picture-in-picture, the background service and its notification. A trip only records while the app is open; it is checkpointed when the app goes to the background.
+
+Build with Xcode 26 and a JDK 17+ (the build script finds Android Studio's or Homebrew's). The Xcode project is generated from `iosApp/project.yml`; after editing it, run `cd iosApp && xcodegen generate` and commit both. A pre-build phase runs `./gradlew :ui:embedAndSignAppleFrameworkForXcode`.
+
+```bash
+cd iosApp
+xcodebuild -project Speedometer.xcodeproj -scheme Speedometer -sdk iphonesimulator \
+  -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath build/DerivedData build
+xcrun simctl install booted build/DerivedData/Build/Products/Debug-iphonesimulator/Speedometer.app
+xcrun simctl privacy booted grant location app.plainoss.speedometer
+xcrun simctl location booted start --speed=22 52.52,13.405 52.52,13.43 52.53,13.45   # drive at 80 km/h
+xcrun simctl launch booted app.plainoss.speedometer
+```
+
+To run on an iPhone, set `DEVELOPMENT_TEAM` in `project.yml` (or in Xcode under Signing & Capabilities).
 
 ## Device checks before a release
 

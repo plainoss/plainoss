@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App name under the launcher icon and in system settings. -->
+    <string name="app_name">Speedometer</string>
+    <string name="hud_activity_title">HUD</string>
+
+    <!-- Background notification (while Float or a trip runs with the app closed) -->
+
+    <!-- Notification channel name in system settings. -->
+    <string name="notification_channel_live">लाइव्ह वेग</string>
+    <string name="notification_channel_live_description">बॅकग्राउंडमध्ये Float किंवा ट्रिप सुरू असताना तुमचा वेग दाखवते.</string>
+    <!-- Notification channel name for one-off trip messages. -->
+    <string name="notification_channel_trips">ट्रिप</string>
+    <string name="notification_channel_trips_description">एखादी ट्रिप आपोआप संपल्यावर तुम्हाला कळवते.</string>
+    <!-- Notification title while the Float speed display is shown over other apps. Keep "Float" as the feature name. -->
+    <string name="notification_float_running">Float सुरू आहे</string>
+    <!-- Notification title while a trip records in the background. -->
+    <string name="notification_trip_recording">ट्रिप रेकॉर्ड होत आहे</string>
+    <!-- Notification title while a recorded trip is paused. -->
+    <string name="notification_trip_paused">ट्रिप थांबवली आहे</string>
+    <!-- Notification text. %1$s: speed with unit such as "72 km/h", %2$s: alert limit such as "80", %3$s: trip distance such as "3.4 km". -->
+    <string name="notification_text_limit">%1$s · मर्यादा %2$s · ट्रिप %3$s</string>
+    <!-- Notification text without a speed alert. %1$s: speed with unit, %2$s: trip distance. -->
+    <string name="notification_text">%1$s · ट्रिप %2$s</string>
+    <!-- Notification button that stops Float and ends the trip. -->
+    <string name="notification_stop">थांबवा</string>
+    <!-- Notification button that opens the app. -->
+    <string name="notification_open">ॲप उघडा</string>
+    <!-- Title of the notification posted when a trip ended by itself. -->
+    <string name="notification_trip_ended">ट्रिप संपली</string>
+    <!-- %1$s: trip distance such as "12.4 km". -->
+    <string name="notification_trip_ended_saved">30 मिनिटे थांबल्यामुळे ट्रिप सेव्ह केली: %1$s.</string>
+    <string name="notification_trip_ended_unsaved">30 मिनिटे थांबल्यामुळे ट्रिप संपली.</string>
+</resources>

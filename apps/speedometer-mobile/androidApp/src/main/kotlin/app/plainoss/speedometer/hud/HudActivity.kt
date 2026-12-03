@@ -9,6 +9,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -17,6 +18,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import app.plainoss.speedometer.platform.AndroidSpeedPlatform
+import app.plainoss.speedometer.platform.LocalSpeedPlatform
 import app.plainoss.speedometer.session.holdWhileStarted
 import app.plainoss.speedometer.speedometerApp
 import app.plainoss.speedometer.surface.HudLauncher
@@ -57,14 +60,16 @@ class HudActivity : ComponentActivity() {
             val state by app.session.state.collectAsStateWithLifecycle()
             val settings by app.session.app.collectAsStateWithLifecycle()
             val ready by app.session.ready.collectAsStateWithLifecycle()
-            SpeedTheme(trueBlack = true) {
-                HudScreen(
-                    state = state,
-                    boost = settings.hudBoost,
-                    showHint = ready && !settings.hudHintSeen,
-                    onHintShown = { app.session.updateApp { it.copy(hudHintSeen = true) } },
-                    onExit = ::finish,
-                )
+            CompositionLocalProvider(LocalSpeedPlatform provides AndroidSpeedPlatform) {
+                SpeedTheme(trueBlack = true) {
+                    HudScreen(
+                        state = state,
+                        boost = settings.hudBoost,
+                        showHint = ready && !settings.hudHintSeen,
+                        onHintShown = { app.session.updateApp { it.copy(hudHintSeen = true) } },
+                        onExit = ::finish,
+                    )
+                }
             }
         }
     }

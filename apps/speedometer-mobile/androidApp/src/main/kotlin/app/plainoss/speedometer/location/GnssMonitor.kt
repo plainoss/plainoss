@@ -10,9 +10,6 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 
-/** Satellites used in the current fix and in view, for "Searching · 4 of 11". */
-data class Satellites(val used: Int, val visible: Int)
-
 /** GNSS status callbacks as a flow; ends quietly when unsupported or not permitted. */
 class GnssMonitor(context: Context) {
     private val app = context.applicationContext

@@ -22,6 +22,10 @@ kotlin {
         }
     }
 
+    // Built on macOS hosts only; other hosts skip these targets.
+    iosArm64()
+    iosSimulatorArm64()
+
     sourceSets {
         commonTest.dependencies {
             implementation(kotlin("test"))

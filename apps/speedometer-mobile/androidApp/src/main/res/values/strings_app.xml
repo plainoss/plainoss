@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App name under the launcher icon and in system settings. -->
+    <string name="app_name">Speedometer</string>
+    <!-- Title of the HUD screen in the recent apps list. Same as the HUD button. -->
+    <string name="hud_activity_title">HUD</string>
+
+    <!-- Background notification (while Float or a trip runs with the app closed) -->
+
+    <!-- Notification channel name in system settings. -->
+    <string name="notification_channel_live">Live speed</string>
+    <string name="notification_channel_live_description">Shows your speed while Float or a trip runs in the background.</string>
+    <!-- Notification channel name for one-off trip messages. -->
+    <string name="notification_channel_trips">Trips</string>
+    <string name="notification_channel_trips_description">Tells you when a trip ended on its own.</string>
+    <!-- Notification title while the Float speed display is shown over other apps. Keep "Float" as the feature name. -->
+    <string name="notification_float_running">Float is running</string>
+    <!-- Notification title while a trip records in the background. -->
+    <string name="notification_trip_recording">Recording trip</string>
+    <!-- Notification title while a recorded trip is paused. -->
+    <string name="notification_trip_paused">Trip paused</string>
+    <!-- Notification text. %1$s: speed with unit such as "72 km/h", %2$s: alert limit such as "80", %3$s: trip distance such as "3.4 km". -->
+    <string name="notification_text_limit">%1$s · limit %2$s · trip %3$s</string>
+    <!-- Notification text without a speed alert. %1$s: speed with unit, %2$s: trip distance. -->
+    <string name="notification_text">%1$s · trip %2$s</string>
+    <!-- Notification button that stops Float and ends the trip. -->
+    <string name="notification_stop">Stop</string>
+    <!-- Notification button that opens the app. -->
+    <string name="notification_open">Open app</string>
+    <!-- Title of the notification posted when a trip ended by itself. -->
+    <string name="notification_trip_ended">Trip ended</string>
+    <!-- %1$s: trip distance such as "12.4 km". -->
+    <string name="notification_trip_ended_saved">Stopped for 30 minutes, so the trip was saved: %1$s.</string>
+    <string name="notification_trip_ended_unsaved">Stopped for 30 minutes, so the trip ended.</string>
+</resources>

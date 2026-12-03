@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Units -->
+
+    <!-- Short symbol for kilometres per hour, shown next to the speed. -->
+    <string name="unit_kmh">km/h</string>
+    <!-- Short symbol for miles per hour. -->
+    <string name="unit_mph">mph</string>
+    <!-- Short symbol for knots, the nautical speed unit. -->
+    <string name="unit_knots">kn</string>
+    <!-- Short symbol for kilometres (trip distance, odometer). -->
+    <string name="unit_km">km</string>
+    <!-- Short symbol for miles. -->
+    <string name="unit_mi">dặm</string>
+    <!-- Short symbol for nautical miles. -->
+    <string name="unit_nmi">hải lý</string>
+    <!-- Short symbol for metres (altitude, GPS accuracy). -->
+    <string name="unit_m">m</string>
+    <!-- Short symbol for feet (altitude). -->
+    <string name="unit_ft">ft</string>
+    <!-- A number with its unit, e.g. "72 km/h" or "3.4 km". %1$s: the number, %2$s: the unit symbol. -->
+    <string name="format_value_unit">%1$s %2$s</string>
+    <!-- Compass heading, e.g. "284° W". %1$s: degrees, %2$s: compass point abbreviation. -->
+    <string name="format_heading">%1$s° %2$s</string>
+    <!-- The 8 compass points clockwise from north, as abbreviations. -->
+    <string-array name="compass_points_8">
+        <item>B</item>
+        <item>ĐB</item>
+        <item>Đ</item>
+        <item>ĐN</item>
+        <item>N</item>
+        <item>TN</item>
+        <item>T</item>
+        <item>TB</item>
+    </string-array>
+
+    <!-- Speeds read aloud by screen readers. %1$s: the number. -->
+    <plurals name="speak_speed_kmh">
+        <item quantity="other">%1$s ki-lô-mét một giờ</item>
+    </plurals>
+    <plurals name="speak_speed_mph">
+        <item quantity="other">%1$s dặm một giờ</item>
+    </plurals>
+    <plurals name="speak_speed_knots">
+        <item quantity="other">%1$s hải lý một giờ</item>
+    </plurals>
+
+    <!-- Common buttons -->
+
+    <string name="action_back">Quay lại</string>
+    <string name="action_done">Xong</string>
+    <!-- Opens this app's page in the system settings. -->
+    <string name="action_open_settings">Mở cài đặt</string>
+    <string name="action_try_again">Thử lại</string>
+</resources>

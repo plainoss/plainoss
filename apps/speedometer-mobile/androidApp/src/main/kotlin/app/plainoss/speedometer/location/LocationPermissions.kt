@@ -11,9 +11,6 @@ import android.provider.Settings
 import androidx.core.content.ContextCompat
 import androidx.core.location.LocationManagerCompat
 
-/** What the location permission allows. Speed needs [Precise]: approximate fixes are kilometres off. */
-enum class LocationAccess { Precise, Approximate, None }
-
 object LocationPermissions {
     /** Asked together so Android 12+ shows its Precise / Approximate choice. */
     val REQUEST: Array<String> = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)

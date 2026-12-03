@@ -1,0 +1,1 @@
+Erste Version für iPhone und iPad: GPS-Geschwindigkeit live in km/h, mph oder Knoten, vier Anzeigen, gespiegelter HUD-Modus, Tempo-Alarm, Fahrten mit Verlauf und ein Kilometerzähler. Keine Werbung, kein Konto, kein Internetzugriff.

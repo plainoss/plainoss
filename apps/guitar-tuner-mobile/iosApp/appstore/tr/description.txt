@@ -1,0 +1,27 @@
+Basit araçlar. Ücretsiz ve açık kaynak. Reklam, gereksiz yük veya başka can sıkıcı şeyler yok.
+
+PlainOSS yaklaşımı budur: gereksiz karmaşa olmadan işe yarayan araçlar. Hesap gerekmez.
+
+Plain Tuner doğrudan dinlemeye hazır bir akort ekranıyla açılır. Bir tel çalın, hangi yöne çevireceğinizi görün ve akorda oturmasını izleyin.
+
+SANİYELER İÇİNDE AKORT
+Otomatik mod hangi teli çaldığınızı duyar. Klavye başı çevirmeniz gereken burguyu gösterir; her tel akortta kaldığında bir onay işareti ve kısa bir titreşim alır. Tel tel ilerlemeyi mi tercih edersiniz? Bir burguya dokunun, akort aleti kendiliğinden sonraki tele geçsin.
+
+TELLERİNİZ İÇİN GÜVENLİ
+Nota her zaman oktavıyla birlikte gösterilir. Bir tel çok fazla tizse akort aleti onu gevşetmenizi söyler; böylece yanlış oktavın peşinde teli koparmazsınız.
+
+TÜM AKORTLAR ÜCRETSİZ
+Standart, Drop D, yarım ses pes, D standart, Drop C, DADGAD, open G, D, E ve C, 7 telli, 4, 5 ve 6 telli bas, tiz veya pes G'li ukulele ve bariton. Kendi özel akortlarınızı oluşturup telefonunuzda saklayın. Kromatik mod her enstrümanda her notayı akort eder.
+
+PERDEYİ GÖRMENİN DÖRT YOLU
+Günlük akort için Kadran. İnce ayar ve oktav ayarı için Strobe. Alan tüm ekranı sinyale dönüştürür; mikrofon sehpasından bile okunur. İz, perdeyi zaman içinde çizer; kayan bir burgu hemen fark edilir.
+
+TİTİZ MÜZİSYENLER İÇİN
+415 ile 466 Hz arası referans frekansı. ±1, ±3 veya ±5 cent hassasiyet. Mikrofon olmadan da dinleyebileceğiniz referans sesler. Almanca ve solfej nota adları, solak klavye başı, açık, koyu ve saf siyah temalar, ekranı açık tutma.
+
+TASARIMDAN GİZLİLİK ODAKLI
+Hesap yok, reklam yok, izleme yok. Uygulama hiçbir zaman internete bağlanmaz. Mikrofondan gelen ses telefonunuzda anlık olarak analiz edilir; asla kaydedilmez, saklanmaz veya gönderilmez.
+
+AÇIK KAYNAK
+Kaynak kodunu inceleyin, sorun bildirin veya GitHub üzerinden katkıda bulunun:
+https://github.com/plainoss/plainoss

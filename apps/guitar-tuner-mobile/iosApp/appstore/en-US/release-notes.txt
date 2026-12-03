@@ -1,0 +1,1 @@
+First release: guitar, bass and ukulele tuning with dial, strobe, field and trace displays, custom tunings and reference tones.

@@ -1,0 +1,36 @@
+Sem anúncios. Sem assinatura. Sem rastreamento. Um velocímetro GPS que simplesmente mostra sua velocidade.
+
+Esse é o jeito PlainOSS: ferramentas simples, gratuitas e de código aberto, sem complicação desnecessária. Não precisa de conta, e o app não tem nenhum acesso à internet.
+
+Abra o app e sua velocidade já está lá. Sem tela de abertura, sem período de teste, sem pedidos de avaliação. Números grandes e estáveis em km/h, mph ou nós, com um indicador de GPS que mostra com honestidade quando o sinal está fraco ou ainda sendo buscado.
+
+MODO HUD
+Coloque o celular sob o para-brisa à noite e leia a velocidade no vidro. Os números ficam espelhados, a tela fica no brilho máximo e não apaga. Toque duas vezes para desativar o espelho.
+
+ALERTA DE VELOCIDADE
+Defina seu próprio limite com um seletor rápido. Acima dele, o número fica vermelho, a borda pulsa e o app pode vibrar uma vez e tocar um som curto. Sem insistência: o som se repete no máximo a cada 30 segundos, e pequenas oscilações em torno do limite não o disparam de novo.
+
+MOSTRADORES
+Deslize entre quatro estilos: números gigantes com barra de limite, um mostrador analógico clássico, uma fita em movimento e uma tela de cor ambiente. Também funciona na horizontal. O preto puro economiza energia em telas OLED.
+
+VIAGENS E HODÔMETRO
+As viagens são gravadas enquanto o app está aberto. As viagens podem começar sozinhas quando você se move e pausar quando você para, então os semáforos não estragam sua média. Veja distância, tempo em movimento, velocidade média e máxima, altitude e direção, além de um gráfico de velocidade ao longo do tempo com a velocidade máxima e os trechos acima do limite marcados. Salve as viagens num histórico no celular ou desative o histórico. O hodômetro continua contando entre as viagens.
+
+PRECISO E ESTÁVEL
+A velocidade vem do GPS do celular, com uma suavização que acompanha a aceleração real sem pular. Com o celular parado, aparece 0; túneis curtos são cobertos e falhas do GPS são filtradas da distância e da velocidade máxima.
+
+PRIVACIDADE DESDE O INÍCIO
+Sem conta, sem anúncios, sem análises. O app nunca se conecta à internet, então sua localização e suas viagens não podem sair do seu dispositivo. O histórico de viagens fica só no seu dispositivo e não é incluído nos backups do iCloud. A localização só é usada enquanto o app está aberto.
+
+PERMISSÕES
+Localização: para medir sua velocidade, só enquanto você usa o app.
+
+20 IDIOMAS
+Disponível em português, alemão, árabe, bengali, chinês, coreano, espanhol, francês, hindi, indonésio, inglês, italiano, japonês, marati, russo, tâmil, télugo, turco, urdu e vietnamita.
+
+SEGURANÇA
+Configure o HUD e o alerta antes de dirigir e mantenha os olhos na estrada. A velocidade do GPS pode ser diferente da do velocímetro do veículo e pode ficar indisponível em túneis ou entre prédios altos. Respeite sempre os limites de velocidade sinalizados.
+
+CÓDIGO ABERTO
+Veja o código-fonte, relate problemas ou contribua no GitHub:
+https://github.com/plainoss/plainoss

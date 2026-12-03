@@ -1,0 +1,1 @@
+First release for iPhone and iPad: live GPS speed in km/h, mph or knots, four gauges, a mirrored HUD mode, speed alert, trips with history and an odometer. No ads, no account, no internet access.

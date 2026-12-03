@@ -1,0 +1,1 @@
+Primeira versão para iPhone e iPad: velocidade GPS ao vivo em km/h, mph ou nós, quatro mostradores, modo HUD espelhado, alerta de velocidade, viagens com histórico e hodômetro. Sem anúncios, sem conta, sem acesso à internet.

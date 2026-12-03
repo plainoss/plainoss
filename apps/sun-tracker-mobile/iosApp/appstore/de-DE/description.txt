@@ -1,0 +1,30 @@
+Einfache Tools. Kostenlos und Open Source. Ohne Werbung, Ballast oder sonstige Ärgernisse.
+
+Das ist der PlainOSS-Ansatz: nützliche Tools ohne unnötiges Drumherum. Kein Konto erforderlich.
+
+Sun Tracker zeigt, wo die Sonne gerade steht und wo sie zu jeder Uhrzeit an jedem Tag und an jedem Ort stehen wird. Plane ein Foto zur goldenen Stunde, finde den richtigen Platz für ein Gartenbeet oder eine Solaranlage, prüfe, wann der Balkon Sonne bekommt, oder beobachte einfach, wie sich das Licht verändert.
+
+DER HIMMEL AUF EINEN BLICK
+Der Startbildschirm ist der Himmel selbst, eingefärbt nach dem tatsächlichen Sonnenstand. Schiebe das Zeitband durch Nacht, Dämmerung, blaue Stunde, goldene Stunde und Tageslicht und verfolge die Sonne auf ihrem heutigen Bogen. Ein Tipp bringt dich zurück zum aktuellen Zeitpunkt.
+
+SONNENRICHTUNGEN AUF DER KARTE
+Suche eine Adresse, nutze deinen Standort oder setze eine Markierung. Wähle eine Straßen-, dunkle oder Satellitenkarte. Die Karte zeigt die Richtungen von Sonnenaufgang, Sonnenuntergang und aktueller Sonne sowie die Sonnenbahn rund um die Markierung.
+
+SCHATTEN FÜR JEDE HÖHE
+Gib die Höhe eines Mastes, Baums oder einer Mauer in Metern oder Fuß ein. Sieh Länge und Richtung des Schattens zur gewählten Zeit, den stündlichen Schattenverlauf über den Tag und die Bahn der Schattenspitze.
+
+ALLE SONNENZEITEN
+Astronomische, nautische und bürgerliche Morgendämmerung, blaue Stunde, Sonnenaufgang, goldene Stunde, Sonnenhöchststand mit maximalem Sonnenwinkel und das Gleiche am Abend. Tageslänge und ihre Veränderung gegenüber gestern. Ein Höhendiagramm zeigt den ganzen Tag, ein Jahresdiagramm Sonnenaufgang, Sonnenuntergang und Dämmerung für jeden Tag – mit Sonnenwenden und Tagundnachtgleichen. Ziehe über das Jahr, um zu einem beliebigen Datum zu springen. Auch Polarnacht und Mitternachtssonne werden berücksichtigt.
+
+AR-SONNENBAHN
+Halte dein Handy hoch und sieh die heutige Sonnenbahn über dem Kamerabild – mit Stundenmarken, Punkten für Sonnenauf- und -untergang und einem Pfeil, der dich zur Sonne führt. Funktioniert mit dem Kompass deines Handys, keine spezielle AR-Hardware nötig.
+
+PRIVATSPHÄRE VON ANFANG AN
+Kein Konto, keine Werbung, kein Tracking in der App. Die Sonnenberechnungen laufen auf deinem Gerät. Deine Orte und Einstellungen bleiben auf deinem Gerät. Standort- und Kamerazugriff sind optional, und Kamerabilder verlassen nie dein Handy. Karten und Adresssuche stammen von Apple Karten.
+
+GENAUIGKEIT
+Die Positionen basieren auf dem NOAA-Sonnenalgorithmus und sind auf deutlich unter ein Zehntelgrad genau. Die AR-Ansicht hängt vom Kompass deines Handys ab, der durch Metall und Elektronik in der Nähe gestört werden kann. Nicht für Navigation oder sicherheitskritische Zwecke geeignet.
+
+OPEN SOURCE
+Sieh dir den Quellcode an, melde Probleme oder mach auf GitHub mit:
+https://github.com/plainoss/plainoss

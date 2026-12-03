@@ -1,0 +1,1 @@
+Bản phát hành đầu tiên cho iPhone và iPad: đo khoảng cách, đường đi, diện tích và góc bằng ARKit, lưu phép đo kèm ảnh. Có sẵn 21 ngôn ngữ.

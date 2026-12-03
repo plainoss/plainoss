@@ -1,0 +1,27 @@
+Ferramentas simples. Gratuitas e de código aberto. Sem anúncios, sem excessos e sem outras chateações.
+
+Essa é a proposta da PlainOSS: ferramentas úteis, sem complicação desnecessária. Não é preciso criar conta.
+
+O AR Ruler ajuda você a estimar medidas do dia a dia com a câmera do seu iPhone ou iPad. Posicione pontos em uma superfície detectada, ajuste-os e guarde os resultados de que precisar.
+
+QUATRO FORMAS DE MEDIR
+• Distância: meça entre dois pontos.
+• Trajeto: some segmentos conectados.
+• Área: contorne e feche os cantos de uma superfície plana.
+• Ângulo: posicione três pontos, com o ponto do meio como vértice.
+
+MENOS POLUIÇÃO, MAIS CÂMERA
+O resultado e o botão Salvar ficam sempre à mão. Abra os detalhes quando quiser trocar de modo, copiar um resultado ou ajustar pontos individuais. Desfaça uma etapa ou limpe a medição e comece de novo.
+
+GUARDE OS NÚMEROS QUE IMPORTAM
+Cada medição salva com a câmera inclui uma foto com a medição sobreposta, para você ver o que mediu. Toque nas fotos para ampliá-las, renomeie registros ou exclua registros e suas fotos individualmente ou limpando o histórico. Por padrão, são mantidos 20 registros; nas configurações, você pode escolher 50, 100 ou 200. Copie um resultado, compartilhe o texto da medição ou compartilhe uma foto salva com a medição sobreposta pelo compartilhamento do iOS. Alterne entre metros, centímetros, milímetros, polegadas, pés e jardas; use graus ou radianos para ângulos. Suas preferências de unidade ficam salvas.
+
+SEM CONTA. SEM ANÚNCIOS.
+A PlainOSS não inclui SDKs de publicidade nem de análise. Medições, histórico e preferências ficam armazenados no seu aparelho, a menos que você decida copiá-los ou compartilhá-los. As fotos são salvas de forma privada no seu aparelho quando você toca em Salvar.
+
+ANTES DE MEDIR
+É necessário um iPhone ou iPad compatível com ARKit. O rastreamento funciona melhor com boa iluminação e superfícies com textura. A precisão varia conforme o ambiente, a distância e a qualidade do rastreamento. Os resultados são estimativas e não substituem ferramentas de medição de precisão nem instrumentos para usos críticos de segurança.
+
+CÓDIGO ABERTO
+Veja o código-fonte, relate problemas ou contribua no GitHub:
+https://github.com/plainoss/plainoss

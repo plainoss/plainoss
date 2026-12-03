@@ -1,0 +1,36 @@
+No ads. No subscription. No tracking. A GPS speedometer that just shows your speed.
+
+That's the PlainOSS approach: simple tools, free and open source, without the unnecessary fuss. No account required, and the app has no internet access at all.
+
+Open the app and your speed is there. No splash screen, no trial, no rating prompts. Large, steady digits in km/h, mph or knots, with a GPS indicator that tells you honestly when the signal is weak or still searching.
+
+HUD MODE
+Put the phone under the windshield at night and read your speed in the glass. The digits are mirrored, the screen stays at full brightness and stays awake. Double-tap to switch the mirror off.
+
+SPEED ALERT
+Set your own limit with a quick dial. Above it the number turns red, the edge pulses and the app can vibrate once and play a short chime. No nagging: the chime repeats at most every 30 seconds, and small wobbles around the limit don't set it off again.
+
+GAUGES
+Swipe between four styles: giant numerals with a limit bar, a classic analog dial, a moving tape and an ambient colour screen. Landscape works too. True black saves power on OLED screens.
+
+TRIPS AND ODOMETER
+Trips record while the app is open. They can start by themselves when you move and pause when you stop, so red lights don't spoil your average. See distance, moving time, average and max speed, altitude and heading, plus a speed-over-time chart with your top speed and any time over the limit marked. Save trips to a history on your phone, or turn history off. The odometer keeps counting across trips.
+
+ACCURATE AND STEADY
+Speed comes from your phone's GPS with smoothing that follows real acceleration without jumping around. A parked phone shows 0, short tunnels are bridged, and GPS glitches are filtered out of distance and max speed.
+
+PRIVATE BY DESIGN
+No account, no ads, no analytics. The app never connects to the internet, so your location and trips cannot leave your device. Trip history is stored only on your device and is not included in iCloud backups. Location is used only while the app is open.
+
+PERMISSIONS
+Location: to measure your speed, only while you use the app.
+
+20 LANGUAGES
+Available in English, Arabic, Bengali, Chinese, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Marathi, Portuguese, Russian, Spanish, Tamil, Telugu, Turkish, Urdu and Vietnamese.
+
+SAFETY
+Set up the HUD and the alert before you drive, and keep your eyes on the road. GPS speed can differ from your vehicle's speedometer and may be unavailable in tunnels or between tall buildings. Always follow posted speed limits.
+
+OPEN SOURCE
+View the source code, report issues or contribute on GitHub:
+https://github.com/plainoss/plainoss

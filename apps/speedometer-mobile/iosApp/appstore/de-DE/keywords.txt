@@ -1,0 +1,1 @@
+tacho,geschwindigkeit,km/h,mph,knoten,limit,auto,fahrrad,motorrad,strecke,kilometerzähler

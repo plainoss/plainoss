@@ -1,0 +1,1 @@
+Première version pour iPhone et iPad : vitesse GPS en direct en km/h, mph ou nœuds, quatre cadrans, mode HUD en miroir, alerte de vitesse, trajets avec historique et compteur total. Sans pub, sans compte, sans accès à internet.

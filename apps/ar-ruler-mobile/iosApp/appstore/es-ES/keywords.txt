@@ -1,0 +1,1 @@
+metro,cinta métrica,regla,distancia,área,ángulo,longitud,altura,pulgadas,centímetros,tamaño

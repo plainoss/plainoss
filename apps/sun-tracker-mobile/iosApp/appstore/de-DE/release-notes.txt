@@ -1,0 +1,1 @@
+Erste Version für iPhone und iPad: Sonnen- und Dämmerungszeiten, Richtungen von Sonnenauf- und -untergang auf der Karte, Schatten für jede Höhe und die AR-Sonnenbahn im Kamerabild.

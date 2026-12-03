@@ -1,0 +1,1 @@
+tape,distance,area,angle,length,meter,inch,height,size,dimensions,room,feet,centimeter,metric,photo

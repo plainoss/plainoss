@@ -1,0 +1,27 @@
+Ferramentas simples. Gratuitas e de código aberto. Sem anúncios, sem excessos e sem outros incómodos.
+
+É esta a abordagem da PlainOSS: ferramentas úteis, sem complicações desnecessárias. Não é preciso criar conta.
+
+O Plain Tuner abre diretamente num afinador que já está a ouvir. Toque numa corda, veja para que lado rodar a carrilha e acompanhe até ficar afinada.
+
+AFINE EM SEGUNDOS
+O modo Auto reconhece a corda que está a tocar. A cabeça do instrumento mostra a carrilha a rodar, e cada corda recebe um visto e uma vibração curta quando se mantém afinada. Prefere ir corda a corda? Toque numa carrilha e o afinador passa sozinho para a corda seguinte.
+
+SEGURO PARA AS SUAS CORDAS
+A nota é sempre mostrada com a oitava. Se uma corda estiver demasiado alta, o afinador diz para a desapertar, para não a partir à procura da oitava errada.
+
+TODAS AS AFINAÇÕES, GRÁTIS
+Padrão, Drop D, meio tom abaixo, D padrão, Drop C, DADGAD, open G, D, E e C, 7 cordas, baixo de 4, 5 e 6 cordas, ukulele com G agudo ou grave e barítono. Crie as suas próprias afinações e guarde-as no telemóvel. O modo cromático afina qualquer nota em qualquer instrumento.
+
+QUATRO FORMAS DE VER A AFINAÇÃO
+Mostrador para o dia a dia. Strobe para afinação fina e ajuste de oitavas. Campo transforma o ecrã inteiro no sinal, legível à distância, mesmo num suporte de microfone. Traço desenha a afinação ao longo do tempo, por isso uma carrilha que escorrega nota-se logo.
+
+PARA QUEM É EXIGENTE
+Frequência de referência de 415 a 466 Hz. Precisão de ±1, ±3 ou ±5 cents. Notas de referência para ouvir, também sem microfone. Nomes de notas alemães e Dó Ré Mi, cabeça para canhotos, temas claro, escuro e preto puro, ecrã sempre ligado.
+
+PRIVACIDADE DE RAIZ
+Sem conta, sem anúncios, sem rastreio. A app nunca se liga à internet. O som do microfone é analisado em tempo real no seu telemóvel e nunca é gravado, guardado ou enviado.
+
+CÓDIGO ABERTO
+Consulte o código-fonte, comunique problemas ou contribua no GitHub:
+https://github.com/plainoss/plainoss

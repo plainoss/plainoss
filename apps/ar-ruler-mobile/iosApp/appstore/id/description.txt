@@ -1,0 +1,27 @@
+Aplikasi sederhana. Gratis dan open source. Tanpa iklan, fitur berlebihan, atau gangguan lainnya.
+
+Itulah pendekatan PlainOSS: alat yang berguna tanpa repot yang tidak perlu. Tidak perlu akun.
+
+AR Ruler membantu Anda memperkirakan ukuran sehari-hari dengan kamera iPhone atau iPad. Letakkan titik pada permukaan yang terdeteksi, sesuaikan posisinya, lalu simpan hasil yang Anda perlukan.
+
+EMPAT CARA MENGUKUR
+• Jarak: ukur antara dua titik.
+• Jalur: jumlahkan segmen yang saling terhubung.
+• Luas: tandai lalu tutup sudut-sudut satu permukaan datar.
+• Sudut: letakkan tiga titik, dengan titik tengah sebagai titik sudutnya.
+
+TAMPILAN RINGKAS, KAMERA LEBIH LEGA
+Hasil dan tombol Simpan selalu mudah dijangkau. Buka detail saat Anda ingin mengganti mode, menyalin hasil, atau menyesuaikan titik satu per satu. Urungkan satu langkah, atau hapus pengukuran dan mulai lagi.
+
+SIMPAN ANGKA YANG PENTING
+Setiap pengukuran kamera yang disimpan dilengkapi foto dengan hasil ukur di atasnya, sehingga Anda bisa melihat apa yang diukur. Ketuk foto untuk memperbesarnya, ganti nama catatan, atau hapus catatan beserta fotonya satu per satu atau dengan menghapus riwayat. Secara default aplikasi menyimpan 20 pengukuran; Anda juga bisa memilih 50, 100, atau 200 di setelan. Salin satu hasil, atau bagikan teks pengukuran maupun foto tersimpan beserta hasil ukurnya melalui lembar berbagi iOS. Beralih antara meter, sentimeter, milimeter, inci, kaki, dan yard; gunakan derajat atau radian untuk sudut. Pilihan satuan Anda akan diingat.
+
+TANPA AKUN. TANPA IKLAN.
+PlainOSS tidak menambahkan SDK iklan maupun analitik. Pengukuran, riwayat, dan preferensi disimpan di perangkat Anda, kecuali Anda memilih untuk menyalin atau membagikannya. Foto disimpan secara pribadi di perangkat Anda saat Anda mengetuk Simpan.
+
+SEBELUM MENGUKUR
+Diperlukan iPhone atau iPad yang mendukung ARKit. Pelacakan bekerja paling baik dengan pencahayaan yang cukup dan permukaan bertekstur. Akurasi bergantung pada kondisi sekitar, jarak, dan kualitas pelacakan. Hasilnya berupa perkiraan, bukan pengganti alat ukur presisi atau alat ukur untuk keperluan yang menyangkut keselamatan.
+
+OPEN SOURCE
+Lihat kode sumber, laporkan masalah, atau berkontribusi di GitHub:
+https://github.com/plainoss/plainoss

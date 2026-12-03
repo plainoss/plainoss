@@ -1,0 +1,1 @@
+Rilis pertama untuk iPhone dan iPad: ukur jarak, jalur, luas, dan sudut dengan ARKit, lalu simpan pengukuran beserta fotonya. Tersedia dalam 21 bahasa.

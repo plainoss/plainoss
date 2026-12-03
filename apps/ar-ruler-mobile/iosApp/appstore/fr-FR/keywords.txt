@@ -1,0 +1,1 @@
+mètre,règle,distance,surface,angle,longueur,hauteur,pouces,centimètres,taille,pièce,dimensions

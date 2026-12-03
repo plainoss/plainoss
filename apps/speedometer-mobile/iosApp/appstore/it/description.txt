@@ -1,0 +1,36 @@
+Niente pubblicità. Niente abbonamento. Niente tracciamento. Un tachimetro GPS che mostra semplicemente la tua velocità.
+
+È l'approccio PlainOSS: strumenti semplici, gratuiti e open source, senza fronzoli inutili. Nessun account richiesto e l'app non ha alcun accesso a Internet.
+
+Apri l'app e la tua velocità è lì. Niente schermata iniziale, niente prova, niente richieste di recensione. Cifre grandi e stabili in km/h, mph o nodi, con un indicatore GPS che ti dice onestamente quando il segnale è debole o ancora in ricerca.
+
+MODALITÀ HUD
+Di notte appoggia il telefono sotto il parabrezza e leggi la velocità nel vetro. Le cifre sono specchiate, lo schermo resta alla massima luminosità e sempre acceso. Tocca due volte per disattivare lo specchio.
+
+AVVISO DI VELOCITÀ
+Imposta il tuo limite con una rotella rapida. Oltre il limite il numero diventa rosso, il bordo pulsa e l'app può vibrare una volta e suonare un breve segnale. Niente fastidi: il segnale si ripete al massimo ogni 30 secondi e le piccole oscillazioni attorno al limite non lo fanno ripartire.
+
+INDICATORI
+Scorri tra quattro stili: cifre giganti con barra del limite, un classico quadrante analogico, un nastro scorrevole e uno schermo a colori d'ambiente. Funziona anche in orizzontale. Il nero puro fa risparmiare energia sugli schermi OLED.
+
+VIAGGI E CONTACHILOMETRI
+I viaggi vengono registrati finché l'app è aperta. I viaggi possono partire da soli quando ti muovi e andare in pausa quando ti fermi, così i semafori rossi non rovinano la media. Vedi distanza, tempo in movimento, velocità media e massima, altitudine e direzione, più un grafico della velocità nel tempo con la velocità massima e i tratti oltre il limite evidenziati. Salva i viaggi in una cronologia sul telefono, oppure disattiva la cronologia. Il contachilometri continua a contare tra un viaggio e l'altro.
+
+PRECISO E STABILE
+La velocità arriva dal GPS del telefono, con un livellamento che segue le accelerazioni reali senza saltare. Un telefono fermo mostra 0, le gallerie brevi vengono colmate e gli errori GPS sono esclusi da distanza e velocità massima.
+
+PRIVATO PER PROGETTO
+Nessun account, nessuna pubblicità, nessuna analisi. L'app non si connette mai a internet, quindi posizione e viaggi non possono lasciare il tuo dispositivo. La cronologia dei viaggi resta solo sul tuo dispositivo e non è inclusa nei backup di iCloud. La posizione viene usata solo mentre l'app è aperta.
+
+AUTORIZZAZIONI
+Posizione: per misurare la tua velocità, solo mentre usi l'app.
+
+20 LINGUE
+Disponibile in italiano, arabo, bengalese, cinese, coreano, francese, giapponese, hindi, indonesiano, inglese, marathi, portoghese, russo, spagnolo, tamil, tedesco, telugu, turco, urdu e vietnamita.
+
+SICUREZZA
+Configura HUD e avviso prima di partire e tieni gli occhi sulla strada. La velocità GPS può differire dal tachimetro del veicolo e non essere disponibile in galleria o tra edifici alti. Rispetta sempre i limiti di velocità indicati.
+
+OPEN SOURCE
+Consulta il codice sorgente, segnala problemi o contribuisci su GitHub:
+https://github.com/plainoss/plainoss

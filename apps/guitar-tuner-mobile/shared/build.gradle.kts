@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.android.multiplatform.library)
 }
 
-// iOS targets compile the same common code for the future iOS app; off by default to keep
+// iOS targets for iosApp/ (Xcode passes the flag); off by default to keep
 // Android builds fast. Enable with -Ptuner.ios=true (needs a Mac with Xcode).
 val withIos = providers.gradleProperty("tuner.ios").orNull == "true"
 

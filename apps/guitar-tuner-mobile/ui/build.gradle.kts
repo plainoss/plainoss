@@ -49,6 +49,12 @@ kotlin {
         commonTest.dependencies {
             implementation(kotlin("test"))
         }
+        if (withIos) {
+            iosMain.dependencies {
+                // Same Preferences file format as the Android app's DataStore, at a path on disk.
+                implementation(libs.androidx.datastore.preferences.core)
+            }
+        }
         jvmTest.dependencies {
             implementation(libs.compose.ui.test)
             implementation(compose.desktop.currentOs)

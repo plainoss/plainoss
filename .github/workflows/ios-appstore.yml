@@ -1,0 +1,167 @@
+name: iOS App Store Release (reusable)
+
+# Called by publish-<app>-ios-appstore.yml. Submits a build that TestFlight already processed and
+# that was tested, for App Store review. It never rebuilds or uploads: it finds the original
+# TestFlight run for the chosen version, checks that run's immutable artifact, and submits that
+# exact build. See docs/ios-releases.md.
+
+on:
+  workflow_call:
+    inputs:
+      app:
+        description: "RELEASE_APP key in tools/release/apps.py"
+        required: true
+        type: string
+      version:
+        description: "Tested TestFlight version (e.g. 1.0.7) or build number (e.g. 7)"
+        required: true
+        type: string
+      dry_run:
+        description: "Validate everything, but do not submit for review"
+        required: false
+        type: boolean
+        default: false
+      enabled:
+        description: "The app's <APP>_IOS_APPSTORE_ENABLED switch"
+        required: true
+        type: boolean
+      listing_enabled:
+        description: "The app's <APP>_IOS_LISTING_ENABLED switch"
+        required: false
+        type: boolean
+        default: false
+      build_offset:
+        description: "The app's <APP>_IOS_BUILD_OFFSET"
+        required: false
+        type: string
+        default: "0"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  submit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Required reviewers on this environment approve the submission.
+    environment: ${{ inputs.app }}-ios-production
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_APP: ${{ inputs.app }}
+      RELEASE_VERSION: ${{ inputs.version }}
+      BUILD_OFFSET: ${{ inputs.build_offset }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check App Store publishing is enabled
+        env:
+          ENABLED: ${{ inputs.enabled }}
+        run: |
+          if [[ "$ENABLED" != true ]]; then
+            echo "::error::App Store publishing is paused. Configure $RELEASE_APP-ios-production and set the app's IOS_APPSTORE_ENABLED variable to true."
+            exit 1
+          fi
+      - name: Find the selected tested release and verify its original ipa
+        id: candidate
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, subprocess
+          from pathlib import Path
+
+          def gh(*args):
+              return subprocess.check_output(["gh", *args], text=True)
+
+          app = os.environ["RELEASE_APP"]
+          repository = os.environ["GITHUB_REPOSITORY"]
+          offset = int(os.environ["BUILD_OFFSET"])
+          ios = lambda field: subprocess.check_output(
+              ["python3", "tools/release/apps.py", "--ios", field], text=True).strip()
+          prefix = ios("versionPrefix")
+          value = os.environ["RELEASE_VERSION"].strip()
+          name = re.fullmatch(re.escape(prefix) + r"\.([1-9][0-9]*)", value)
+          if name:
+              run_number = int(name[1])
+          elif re.fullmatch(r"[1-9][0-9]*", value) and int(value) > offset:
+              run_number = int(value) - offset
+          else:
+              raise SystemExit(f"::error::Enter the exact TestFlight version (for example {prefix}.7) or build "
+                               f"number (above the offset {offset}). No release was selected.")
+          version, build = f"{prefix}.{run_number}", str(offset + run_number)
+          workflow = f"publish-{app}-ios-testflight.yml"
+          pages = json.loads(gh("api", "--paginate", "--slurp",
+              f"repos/{repository}/actions/workflows/{workflow}/runs?branch=main&per_page=100"))
+          matches = [run for page in pages for run in page["workflow_runs"] if run["run_number"] == run_number]
+          if len(matches) != 1:
+              raise SystemExit("::error::Could not uniquely locate the original TestFlight workflow run")
+          run = matches[0]
+          if (run["path"] != ".github/workflows/" + workflow or run["head_branch"] != "main" or
+                  run["head_repository"]["full_name"] != repository or
+                  run["event"] not in ("push", "workflow_dispatch") or
+                  run["status"] != "completed" or run["conclusion"] != "success"):
+              raise SystemExit("::error::Source must be a successful TestFlight workflow run on main")
+          jobs = json.loads(gh("api", "--paginate", "--slurp",
+              f"repos/{repository}/actions/runs/{run['id']}/jobs?per_page=100"))
+          # The reusable workflow's job shows up as "<caller job> / publish".
+          if not any(job["name"].split(" / ")[-1] == "publish" and job["conclusion"] == "success"
+                     for page in jobs for job in page["jobs"]):
+              raise SystemExit("::error::The source run did not successfully publish to TestFlight")
+          directory = Path("release")
+          directory.mkdir()
+          gh("run", "download", str(run["id"]), "--repo", repository,
+             "--name", f"{app}-ios-release-{run['id']}", "--dir", str(directory))
+          subprocess.run(["shasum", "-a", "256", "--check", "SHA256SUMS"], cwd=directory, check=True)
+          metadata = json.loads((directory / "release.json").read_text())
+          ipa = directory / metadata["ipa"]
+          if (metadata["app"] != app or metadata["bundleId"] != ios("bundleId") or
+                  metadata["version"] != version or str(metadata["buildNumber"]) != build or
+                  metadata["commit"] != run["head_sha"] or
+                  hashlib.sha256(ipa.read_bytes()).hexdigest() != metadata["sha256"]):
+              raise SystemExit("::error::Artifact identity, version, source commit or checksum mismatch")
+          provenance = {"runId": run["id"], "runUrl": run["html_url"],
+                        "actor": os.environ.get("GITHUB_TRIGGERING_ACTOR", os.environ["GITHUB_ACTOR"])}
+          (directory / "production-source.json").write_text(json.dumps(provenance, indent=2) + "\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"version={version}\ncommit={metadata['commit']}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write(f"### Selected iOS release: {version} ({build})\n\n"
+                            f"Original TestFlight run: {run['html_url']}\n\n"
+                            f"Source commit: `{metadata['commit']}`\n\n"
+                            f"ipa SHA-256: `{metadata['sha256']}`\n\n"
+                            "Submitting the build App Store Connect already processed; no rebuild or upload.\n")
+          PY
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install App Store Connect helpers
+        run: pip install -r tools/release/requirements-asc.txt
+      - name: Upload the App Store listing
+        if: inputs.listing_enabled
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          VERSION: ${{ steps.candidate.outputs.version }}
+        run: python3 tools/release/asc-upload-listing.py --version "$VERSION" ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Submit the tested build for App Store review
+        id: submit
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          # GITHUB_SHA is today's main; check the artifact against the commit its original run built.
+          RELEASE_COMMIT: ${{ steps.candidate.outputs.commit }}
+        run: python3 tools/release/asc-submit.py release ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Record submission
+        run: |
+          if [[ "$DRY_RUN" == true ]]; then
+            echo 'Dry run: nothing was submitted.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Submitted for App Store review. Apple review still decides availability.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Report recovery instructions
+        if: failure() && steps.submit.outcome == 'failure'
+        run: |
+          echo '::error::Check App Store Connect before retrying. Rerun this run with the same tested version; do not rebuild or select another version.'

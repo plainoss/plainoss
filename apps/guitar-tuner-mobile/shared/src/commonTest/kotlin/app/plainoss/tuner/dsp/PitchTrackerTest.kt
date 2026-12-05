@@ -130,4 +130,64 @@ class PitchTrackerTest {
         assertNull(tracker.process(FloatArray(tracker.hopSize - 1)))
         assertNotNull(tracker.process(FloatArray(10), count = 1))
     }
+
+    private val standard = listOf(40, 45, 50, 55, 59, 64)
+
+    private fun recommended(window: Int = 4096) = PitchTracker(rate, window, options = TrackerOptions.Recommended).also {
+        it.targetsHz = standard.map { m -> Pitches.hz(m) }.toDoubleArray()
+    }
+
+    @Test
+    fun recommendedOptionsKeepCleanStringsWithinTwoCents() {
+        for (midi in standard) {
+            val hz = Pitches.hz(midi)
+            val tracker = recommended()
+            val readings = Signals.track(tracker, ToneSynth.pluck(hz, rate, 2.0, seed = midi))
+            for (reading in readings.drop((0.3 * rate / tracker.hopSize).roundToInt()).take((1.5 * rate / tracker.hopSize).roundToInt())) {
+                val error = Signals.cents(assertNotNull(reading.hz, "MIDI $midi lost the pitch"), hz)
+                assertTrue(abs(error) < 2.0, "MIDI $midi: off by $error¢")
+            }
+        }
+    }
+
+    @Test
+    fun aSteadyRoomIsLearnedSoAQuietStringIsHeard() {
+        // A string at 0 dB SNR in pink room noise: the plain tracker mostly loses it, learning the
+        // room first gets it back.
+        fun correct(options: TrackerOptions) = standard.sumOf { scorePluck(it, NoiseScene.Pink, 0.0, rate = rate, options = options, targets = standard).correct } / standard.size
+        val plain = correct(TrackerOptions())
+        val learned = correct(TrackerOptions.Recommended)
+        assertTrue(learned >= plain + 0.15, "learned room $learned vs plain $plain")
+    }
+
+    @Test
+    fun aBriefOffTargetSoundIsIgnoredButASteadyOneStillShows() {
+        // C3 sits two or more semitones from every standard string.
+        val c3 = Pitches.hz(48)
+        val hop = 1024
+        val brief = recommended()
+        val burst = Signals.track(brief, Signals.sine(c3, rate, 3.0 * hop / rate) + FloatArray(rate))
+        assertTrue(burst.all { it.hz == null }, "a three-hop burst showed a pitch")
+        // A long retune from far away still shows the note, a few hops later than a string would.
+        val steady = Signals.track(recommended(), Signals.sine(c3, rate, 1.0))
+        val shown = steady.indexOfFirst { it.hz != null }
+        assertTrue(shown in 4..8, "steady C3 shown after $shown hops")
+        assertTrue(abs(Signals.cents(steady.last().hz!!, c3)) < 1.0)
+        // A string's own note still starts at once.
+        assertEquals(0, Signals.track(recommended(), Signals.sine(Pitches.hz(45), rate, 0.5)).indexOfFirst { it.hz != null })
+    }
+
+    @Test
+    fun aNearTargetPeriodWinsOverAStrongerOffTargetOne() {
+        // E2 string with a louder C3 tone from elsewhere in the room.
+        val e2 = Pitches.hz(40)
+        val frame = Signals.add(
+            Signals.harmonics(e2, rate, 0.1, listOf(0.5, 0.3, 0.2, 0.1)),
+            Signals.harmonics(Pitches.hz(48), rate, 0.1, listOf(0.6, 0.3)),
+        ).copyOf(4096)
+        val targets = standard.map { Pitches.hz(it) }.toDoubleArray()
+        val plain = Mpm(rate, 4096).detect(frame)
+        val preferring = assertNotNull(Mpm(rate, 4096, options = TrackerOptions(preferTargets = true)).detect(frame, targets))
+        assertTrue(abs(Signals.cents(preferring.hz, e2)) < 5.0, "chose ${preferring.hz} Hz (plain chose ${plain?.hz})")
+    }
 }

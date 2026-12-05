@@ -148,6 +148,12 @@ class NoiseRobustnessBench {
             "roomSteady2min" to room.copy(roomMinTracking = true),
             "combo" to room.copy(preferTargets = true, offTargetConfirmHops = 5),
             "comboHard" to room.copy(preferTargets = true, priorHard = true),
+            "combo-e15" to room.copy(preferTargets = true, offTargetConfirmHops = 5, minEnergyLeft = 0.15),
+            "combo-e30" to room.copy(preferTargets = true, offTargetConfirmHops = 5, minEnergyLeft = 0.3),
+            "combo-s1.5" to room.copy(preferTargets = true, offTargetConfirmHops = 5, roomSteadyDb = 1.5),
+            "combo-s1.5-e15" to room.copy(preferTargets = true, offTargetConfirmHops = 5, roomSteadyDb = 1.5, minEnergyLeft = 0.15),
+            "final" to room.copy(preferTargets = true, offTargetConfirmHops = 5, roomSteadyDb = 1.5),
+            "final+start2" to room.copy(preferTargets = true, offTargetConfirmHops = 5, roomSteadyDb = 1.5, startConfirmHops = 2),
             "combo+start2" to room.copy(preferTargets = true, offTargetConfirmHops = 5, startConfirmHops = 2),
         )
     }

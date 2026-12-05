@@ -84,7 +84,7 @@ class Mpm(
             signal, acf, if (noiseLearned) noisePower else null,
             options.oversubtract, options.compression,
         ).coerceIn(0.0, 1.0)
-        if (acf[0] <= 0.0 || energyLeft < MIN_ENERGY_LEFT) return null
+        if (acf[0] <= 0.0 || energyLeft < options.minEnergyLeft) return null
         // m(τ) is a sum of squares of the raw frame; after noise subtraction it is scaled by the
         // share of energy that is left, which assumes the noise is spread evenly over the frame.
         // A compressed spectrum gives r(τ) in other units: rescale so r(0) is the energy left.
@@ -252,9 +252,6 @@ class Mpm(
 
         /** Weight of each new background frame: about a quarter second of memory at 45 hops/s. */
         const val NOISE_ALPHA = 0.08
-
-        /** A frame that is almost all learned background has no pitch of its own. */
-        const val MIN_ENERGY_LEFT = 0.05
 
         /** A key maximum within this distance of a target string counts as that string. */
         const val PRIOR_CENTS = 150.0

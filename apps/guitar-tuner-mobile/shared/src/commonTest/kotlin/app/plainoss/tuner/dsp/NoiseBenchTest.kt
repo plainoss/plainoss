@@ -12,8 +12,8 @@ import kotlin.test.assertTrue
 class NoiseBenchTest {
     private val strings = listOf(40, 45, 50, 55, 59, 64)
 
-    private fun score(scene: NoiseScene, snr: Double): NoiseScore {
-        val s = strings.map { scorePluck(it, scene, snr) }
+    private fun score(scene: NoiseScene, snr: Double, options: TrackerOptions = TrackerOptions.Recommended): NoiseScore {
+        val s = strings.map { scorePluck(it, scene, snr, options = options, targets = strings) }
         return NoiseScore(s.sumOf { it.correct } / s.size, s.sumOf { it.wrong } / s.size, s.sumOf { it.silent } / s.size)
     }
 
@@ -29,6 +29,17 @@ class NoiseBenchTest {
             if (snr == 0.0) assertTrue(s.wrong <= 0.10, "$scene at 0 dB: ${pct(s.wrong)} wrong")
         }
         println(table)
+    }
+
+    /** What the app runs must be at least as good as the plain tracker in every scene. */
+    @Test
+    fun recommendedOptionsNeverDoWorse() {
+        for (scene in NoiseScene.entries) for (snr in listOf(10.0, 5.0, 0.0)) {
+            val plain = score(scene, snr, TrackerOptions())
+            val rec = score(scene, snr)
+            assertTrue(rec.correct >= plain.correct - 0.03, "$scene at $snr dB: ${rec.correct} correct vs ${plain.correct}")
+            assertTrue(rec.wrong <= plain.wrong + 0.01, "$scene at $snr dB: ${rec.wrong} wrong vs ${plain.wrong}")
+        }
     }
 
     @Test

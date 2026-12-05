@@ -22,9 +22,8 @@ package app.plainoss.tuner.dsp
  *   and other instruments do not); 0 disables.
  * - [startConfirmHops]: consecutive hops within [START_CENTS] needed to start any note (1 starts
  *   at once); steady strings pass, gliding speech does not.
- *
- * - [harmonicRescue]: with strings known, when the autocorrelation finds no clear pitch, look for the strings' own harmonics in the spectrum ([StringHarmonics])
- *   and take the best one whose salience reaches [harmonicMinSalience]. Such a pitch continues
+ * - [harmonicRescue]: with strings known, when the autocorrelation finds no clear pitch, look
+ *   for the strings' own harmonics in the spectrum ([StringHarmonics]) and take the best one whose salience reaches [harmonicMinSalience]. Such a pitch continues
  *   the note shown at once but starts or switches to a note only after [harmonicStartHops]
  *   consecutive agreeing hops: other sounds have partials near a string now and then.
  *

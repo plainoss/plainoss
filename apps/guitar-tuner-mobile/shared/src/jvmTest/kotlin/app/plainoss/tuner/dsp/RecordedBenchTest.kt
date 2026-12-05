@@ -24,7 +24,9 @@ class RecordedBenchTest {
     fun recordedNotesInRecordedNoise() {
         val root = dir ?: return
         val notes = File(root, "notes").listFiles { f -> f.extension == "wav" }.orEmpty().sorted()
-        val noises = File(root, "noise").listFiles { f -> f.extension == "wav" }.orEmpty().sorted()
+        // The DEMAND rooms its results were first reported on; TUNER_BENCH_NOISES picks others.
+        val rooms = System.getenv("TUNER_BENCH_NOISES")?.split(',')?.map { it.trim() }?.toSet() ?: setOf("PCAFETER", "STRAFFIC", "DKITCHEN")
+        val noises = File(root, "noise").listFiles { f -> f.extension == "wav" && f.nameWithoutExtension in rooms }.orEmpty().sorted()
         require(notes.isNotEmpty()) { "No WAV files in ${File(root, "notes")}" }
         val steady = notes.mapNotNull { note ->
             val midi = MIDI.find(note.name)?.groupValues?.get(1)?.toInt() ?: return@mapNotNull null

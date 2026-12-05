@@ -13,8 +13,15 @@ import kotlin.test.Test
  *
  *   ./gradlew :shared:jvmTest --tests '*NoiseRobustnessBench*' -i
  *
- * TUNER_BENCH_VARIANTS picks variants by name (comma-separated, default all), TUNER_BENCH_STRIDE
- * takes every n-th note for quick runs and TUNER_BENCH_OUT writes the per-trial rows as CSV.
+ * TUNER_BENCH_VARIANTS picks variants by name (comma-separated, default all), TUNER_BENCH_NOISES
+ * picks rooms by file name (default all in noise/), TUNER_BENCH_STRIDE takes every n-th note for
+ * quick runs and TUNER_BENCH_OUT writes the per-trial rows as CSV.
+ *
+ * Variants with the string prior get strings in one of two ways. "matched" builds a standard
+ * tuning around each note, so the note is always an open string: the best case, a player tuning
+ * open strings that are near pitch. "fixed" uses E standard (guitar) or E A D G (bass) as the app
+ * does in Auto mode, and rows split notes that are on a string from those that are not (fretted
+ * notes, other tunings), which shows what the prior costs.
  *
  * Each trial is one second of room only, then the note in the room at a given SNR (note RMS
  * over its first second against the room's RMS). Hops from 0.25 s to 2 s after the pluck are
@@ -28,6 +35,10 @@ class NoiseRobustnessBench {
 
     data class Note(val name: String, val midi: Int, val hz: Double, val bass: Boolean, val x: FloatArray)
     data class Noise(val name: String, val x: FloatArray)
+
+    enum class Strings { None, Matched, Fixed }
+
+    data class Variant(val name: String, val options: TrackerOptions, val strings: Strings = Strings.None)
 
     class Score {
         var hops = 0; var c5 = 0; var c10 = 0; var wrong = 0; var octave = 0; var silent = 0
@@ -48,31 +59,44 @@ class NoiseRobustnessBench {
         val root = dir ?: return
         val stride = System.getenv("TUNER_BENCH_STRIDE")?.toInt() ?: 1
         val wanted = System.getenv("TUNER_BENCH_VARIANTS")?.split(',')?.map { it.trim() }?.toSet()
-        val variants = VARIANTS.filter { wanted == null || it.first in wanted }
+        val variants = VARIANTS.filter { wanted == null || it.name in wanted }
+        val rooms = System.getenv("TUNER_BENCH_NOISES")?.split(',')?.map { it.trim() }?.toSet()
         val notes = loadNotes(File(root, "notes")).filterIndexed { i, _ -> i % stride == 0 }
-        val noises = File(root, "noise").listFiles { f -> f.extension == "wav" }.orEmpty().sorted().map { f ->
-            val (r, x) = BenchAudio.readWav(f)
-            Noise(f.nameWithoutExtension, BenchAudio.upsample(x, RATE / r))
-        }
+        val noises = File(root, "noise").listFiles { f -> f.extension == "wav" && (rooms == null || f.nameWithoutExtension in rooms) }
+            .orEmpty().sorted().map { f ->
+                val (r, x) = BenchAudio.readWav(f)
+                require(RATE % r == 0) { "${f.name}: $r Hz does not divide $RATE Hz" }
+                Noise(f.nameWithoutExtension, BenchAudio.upsample(x, RATE / r))
+            }
         val conditions = listOf<Pair<Noise?, Double>>(null to 99.0) + noises.flatMap { n -> SNRS.map { n to it } }
         val out = System.getenv("TUNER_BENCH_OUT")?.let(::File)?.also { it.writeText("variant,noise,snr,note,hops,c5,c10,wrong,octave,silent,leadHops,leadPitched,trials,locked,lockSum\n") }
-        val report = StringBuilder("Noise robustness bench: ${notes.size} notes (${notes.count { it.bass }} bass), ${noises.size} noises, 48 kHz\n")
+        val report = StringBuilder(
+            "Noise robustness bench: ${notes.size} notes (${notes.count { it.bass }} bass, ${notes.count(::onFixedString)} on an E-standard string), " +
+                "rooms ${noises.joinToString(" ") { it.name }}, 48 kHz\n",
+        )
         val header = "                       ≤5¢  ≤10¢  wrong oct  silent false  lock  time"
-        for ((name, options) in variants) {
+        for ((name, options, strings) in variants) {
             val trials = conditions.flatMap { c -> notes.indices.map { c to it } }
-            val scores = trials.parallelStream().map { (c, i) -> Triple(c, i, trial(notes[i], c.first, c.second, i, options)) }.toList()
+            val scores = trials.parallelStream().map { (c, i) -> Triple(c, i, trial(notes[i], c.first, c.second, i, options, strings)) }.toList()
             out?.appendText(scores.joinToString("") { (c, i, s) -> "$name,${c.first?.name ?: "clean"},${c.second.toInt()},${notes[i].name},${s.csv()}\n" })
-            fun pool(pred: (Pair<Noise?, Double>) -> Boolean) = Score().also { t -> scores.filter { pred(it.first) }.forEach { t.add(it.third) } }
-            report.append("\n== $name: $options\n$header\n")
+            fun pool(onString: Boolean? = null, pred: (Pair<Noise?, Double>) -> Boolean) = Score().also { t ->
+                scores.filter { pred(it.first) && (onString == null || onFixedString(notes[it.second]) == onString) }.forEach { t.add(it.third) }
+            }
+            report.append("\n== $name ($strings strings): $options\n$header\n")
             report.append("clean".padEnd(22) + pool { it.first == null }.row() + "\n")
             for (snr in SNRS) report.append("all noise ${snr.toInt()} dB".padEnd(22) + pool { it.first != null && it.second == snr }.row() + "\n")
             for (n in noises) report.append("${n.name} 10…−5 dB".padEnd(22) + pool { it.first == n && it.second <= 10.0 }.row() + "\n")
+            for (on in listOf(true, false)) {
+                val label = if (on) "on-string" else "off-string"
+                report.append("$label clean".padEnd(22) + pool(on) { it.first == null }.row() + "\n")
+                for (snr in listOf(10.0, 5.0, 0.0)) report.append("$label ${snr.toInt()} dB".padEnd(22) + pool(on) { it.first != null && it.second == snr }.row() + "\n")
+            }
         }
         println(report)
         System.getenv("TUNER_BENCH_REPORT")?.let { File(it).appendText(report.toString()) }
     }
 
-    private fun trial(note: Note, noise: Noise?, snr: Double, seed: Int, options: TrackerOptions): Score {
+    private fun trial(note: Note, noise: Noise?, snr: Double, seed: Int, options: TrackerOptions, strings: Strings): Score {
         val pluck = note.x.copyOf(minOf(note.x.size, (PLUCK_S * RATE).toInt()))
         val n = pluck.size + RATE
         val room = if (noise == null) FloatArray(n) else {
@@ -81,7 +105,11 @@ class NoiseRobustnessBench {
         }
         val mixed = mixAfterLead(pluck, room, snr, RATE)
         val tracker = PitchTracker(RATE, if (note.bass) 8192 else 4096, options = options)
-        if (options.preferTargets) tracker.targetsHz = targets(note).map { Pitches.hz(it) }.toDoubleArray()
+        tracker.targetsHz = when (strings) {
+            Strings.None -> null
+            Strings.Matched -> matchedTuning(note)
+            Strings.Fixed -> fixedTuning(note)
+        }?.map { Pitches.hz(it) }?.toDoubleArray()
         val readings = Signals.track(tracker, mixed)
         val hop = tracker.hopSize.toDouble() / RATE
         val s = Score().also { it.trials = 1 }
@@ -106,14 +134,19 @@ class NoiseRobustnessBench {
             if (c > 50) {
                 s.wrong++
                 val ratio = if (hz > note.hz) hz / note.hz else note.hz / hz
-                if (abs(ratio - ratio.roundToInt()) < 0.035 * ratio.roundToInt()) s.octave++
+                val k = ratio.roundToInt()
+                if (k >= 2 && abs(ratio - k) < 0.035 * k) s.octave++
             }
         }
         return s
     }
 
-    /** Auto mode: the strings of a standard tuning in which this note is one of the strings. */
-    private fun targets(note: Note): List<Int> {
+    private fun fixedTuning(note: Note): List<Int> = if (note.bass) listOf(28, 33, 38, 43) else listOf(40, 45, 50, 55, 59, 64)
+
+    private fun onFixedString(note: Note): Boolean = note.midi in fixedTuning(note)
+
+    /** Best case: a standard tuning shifted so that this note is one of its open strings. */
+    private fun matchedTuning(note: Note): List<Int> {
         val intervals = if (note.bass) listOf(0, 5, 10, 15) else listOf(0, 5, 10, 15, 19, 24)
         val lowest = if (note.bass) 28 else 40
         val j = intervals.indices.minBy { abs(note.midi - intervals[it] - lowest) }
@@ -136,14 +169,18 @@ class NoiseRobustnessBench {
         val MIDI = Regex("""-(\d{3})-\d{3}\.wav$""")
 
         private val room = TrackerOptions(learnRoom = true, roomGuardDb = 6.0, roomSteadyDb = 1.5)
+        private val prior = TrackerOptions(preferTargets = true, offTargetConfirmHops = 5)
 
         /** The shipping options and each stage on its own; see TrackerOptions for what lost. */
-        val VARIANTS: List<Pair<String, TrackerOptions>> = listOf(
-            "baseline" to TrackerOptions(),
-            "recommended" to TrackerOptions.Recommended,
-            "room" to room,
-            "prior" to TrackerOptions(preferTargets = true, offTargetConfirmHops = 5),
-            "recommended+start2" to TrackerOptions.Recommended.copy(startConfirmHops = 2),
+        val VARIANTS: List<Variant> = listOf(
+            Variant("baseline", TrackerOptions()),
+            Variant("recommended", TrackerOptions.Recommended, Strings.Fixed),
+            Variant("recommended-matched", TrackerOptions.Recommended, Strings.Matched),
+            Variant("recommended-chromatic", TrackerOptions.Recommended),
+            Variant("room", room),
+            Variant("prior", prior, Strings.Fixed),
+            Variant("prior-matched", prior, Strings.Matched),
+            Variant("recommended+start2", TrackerOptions.Recommended.copy(startConfirmHops = 2), Strings.Fixed),
         )
     }
 }

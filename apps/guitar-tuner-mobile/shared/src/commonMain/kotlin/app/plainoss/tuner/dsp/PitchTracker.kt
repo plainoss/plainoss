@@ -123,6 +123,7 @@ class PitchTracker(
                 withoutPitch()
             }
             skipHops > 0 -> {
+                roomRun = 0
                 skipHops--
                 skipped = true
             }
@@ -143,12 +144,13 @@ class PitchTracker(
                     // that comes and goes (voices, drums) would be subtracted where it is absent
                     // and bend the string's spectrum.
                     if (!smoothedCents.isNaN() && isMains(A4_HZ * 2.0.pow(smoothedCents / 1200.0))) clearNote()
+                    roomRun = 0
                     mpm.learnNoise(frame)
                     withoutPitch()
                 } else {
                     unclear = true
                     // No note and no pluck for a while: what the microphone hears is the room.
-                    trackRoomLevel(levelDb)
+                    if (options.learnRoom) trackRoomLevel(levelDb)
                     if (options.learnRoom && smoothedCents.isNaN() && hopsSinceOnset > roomHops && quietAsRoom(meanSquare) && steadyRoom()) {
                         mpm.learnNoise(frame)
                         roomMeanSquare = if (roomMeanSquare == 0.0) meanSquare else roomMeanSquare + ROOM_LEVEL_ALPHA * (meanSquare - roomMeanSquare)
@@ -187,8 +189,13 @@ class PitchTracker(
     private fun steadyRoom(): Boolean =
         options.roomSteadyDb <= 0.0 || (roomRun >= roomRunHops && roomLevelDev < options.roomSteadyDb)
 
+    /**
+     * Not much louder than the room learned so far, or steady for long enough that the room
+     * itself has changed (a fan switched on): otherwise one quiet start would lock learning out.
+     */
     private fun quietAsRoom(meanSquare: Double): Boolean =
-        options.roomGuardDb <= 0.0 || roomMeanSquare == 0.0 || 10.0 * log10(meanSquare / roomMeanSquare) <= options.roomGuardDb
+        options.roomGuardDb <= 0.0 || roomMeanSquare == 0.0 || roomRun >= ROOM_CHANGE_RUNS * roomRunHops ||
+            10.0 * log10(meanSquare / roomMeanSquare) <= options.roomGuardDb
 
     /** 50 or 60 Hz, a harmonic, or the half-frequency the detector can report for rich hum. */
     private fun isMains(hz: Double): Boolean = MAINS.any { base ->
@@ -198,7 +205,7 @@ class PitchTracker(
     private fun isSubharmonicSlip(cents: Double, held: Double): Boolean {
         val ratio = 2.0.pow(abs(held - cents) / 1200.0)
         val k = kotlin.math.round(ratio)
-        return k in 2.0..6.0 && abs(1200.0 * log2(ratio / k)) < SLIP_CENTS
+        return k in 2.0..MAX_SLIP_RATIO && abs(1200.0 * log2(ratio / k)) < SLIP_CENTS
     }
 
     private fun withoutPitch() {
@@ -295,9 +302,13 @@ class PitchTracker(
         /** Unclear sound louder than this (dBFS) is reported as a noisy room. */
         const val NOISY_DB = -40.0
         private const val SLIP_CENTS = 25.0
+        /** Up to the 8th undertone: with hum subtracted a fading E4 can slip to E4 / 7. */
+        private const val MAX_SLIP_RATIO = 8.0
         /** With [TrackerOptions.learnRoom], unclear sound this long after the last pluck is learned as the room. */
         const val ROOM_AFTER_PLUCK_SECONDS = 1.5
         private const val ROOM_LEVEL_ALPHA = 0.05
+        /** A steady run this many times [TrackerOptions.ROOM_RUN_SECONDS] long is a new room, whatever its level. */
+        private const val ROOM_CHANGE_RUNS = 3
         private const val ROOM_STEADY_ALPHA = 0.1
         private const val OFF_TARGET_CENTS = 150.0
 

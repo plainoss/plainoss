@@ -122,19 +122,26 @@ class Mpm(
             for (i in 0 until count) {
                 val f = sampleRate / refinedLag(peaks[i])
                 if (!nearTarget(f, targetsHz)) continue
-                // An overtone of the sound that won (hum's 150 Hz near D3) is that sound, not a string.
-                // (Allowing octaves, k = 2, wins 2 points on music but loses 4 on 50 Hz hum at 0 dB.)
-                val k = (f * lag / sampleRate).roundToInt()
-                if (k >= 2 && abs(f * lag / sampleRate / k - 1.0) < HARMONIC_TOLERANCE) continue
+                // A candidate related to the sound that won by a whole-number ratio is that sound:
+                // an overtone (hum's 150 Hz next to D3) or an undertone, whose key maximum every
+                // periodic sound has at 2T, 3T… (a clean 170 Hz must not read as E2 at 85 Hz).
+                if (harmonicallyRelated(f, sampleRate / lag)) continue
                 if (best < 0 || nsdf[peaks[i]] > nsdf[peaks[best]]) best = i
             }
-            if (best >= 0 && refinedValue(peaks[best]) >= PRIOR_MIN_SHARE * clarity) {
+            // The swap must itself be a clear pitch, or a clear frame would turn unclear.
+            if (best >= 0 && refinedValue(peaks[best]) >= max(PRIOR_MIN_CLARITY, PRIOR_MIN_SHARE * clarity)) {
                 chosen = best
                 lag = refinedLag(peaks[chosen])
                 clarity = refinedValue(peaks[chosen])
             }
         }
         return PitchEstimate(sampleRate / refine(lag), min(clarity, 1.0))
+    }
+
+    private fun harmonicallyRelated(a: Double, b: Double): Boolean {
+        val ratio = if (a > b) a / b else b / a
+        val k = ratio.roundToInt()
+        return k >= 2 && abs(ratio / k - 1.0) < HARMONIC_TOLERANCE
     }
 
     private fun nearTarget(hz: Double, targetsHz: DoubleArray): Boolean =
@@ -207,6 +214,8 @@ class Mpm(
         const val PRIOR_CENTS = 150.0
         /** A near-target key maximum must reach this share of the default choice's clarity. */
         const val PRIOR_MIN_SHARE = 0.5
+        /** Matches [PitchTracker.MIN_CLARITY]: a swap never produces an unclear pitch. */
+        const val PRIOR_MIN_CLARITY = 0.85
         const val HARMONIC_TOLERANCE = 0.015
     }
 }

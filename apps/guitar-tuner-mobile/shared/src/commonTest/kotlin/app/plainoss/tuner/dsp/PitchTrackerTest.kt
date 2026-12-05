@@ -154,9 +154,9 @@ class PitchTrackerTest {
     fun aSteadyRoomIsLearnedSoAQuietStringIsHeard() {
         // A string at 0 dB SNR in pink room noise: the plain tracker mostly loses it, learning the
         // room first gets it back.
-        fun correct(options: TrackerOptions) = standard.sumOf { scorePluck(it, NoiseScene.Pink, 0.0, rate = rate, options = options, targets = standard).correct } / standard.size
+        fun correct(options: TrackerOptions) = standard.sumOf { scorePluck(it, NoiseScene.Pink, 0.0, rate = rate, options = options).correct } / standard.size
         val plain = correct(TrackerOptions())
-        val learned = correct(TrackerOptions.Recommended)
+        val learned = correct(TrackerOptions.Recommended.copy(preferTargets = false, offTargetConfirmHops = 0))
         assertTrue(learned >= plain + 0.15, "learned room $learned vs plain $plain")
     }
 
@@ -164,8 +164,8 @@ class PitchTrackerTest {
     fun aBriefOffTargetSoundIsIgnoredButASteadyOneStillShows() {
         // C3 sits two or more semitones from every standard string.
         val c3 = Pitches.hz(48)
-        val hop = 1024
         val brief = recommended()
+        val hop = brief.hopSize
         val burst = Signals.track(brief, Signals.sine(c3, rate, 3.0 * hop / rate) + FloatArray(rate))
         assertTrue(burst.all { it.hz == null }, "a three-hop burst showed a pitch")
         // A long retune from far away still shows the note, a few hops later than a string would.
@@ -176,5 +176,46 @@ class PitchTrackerTest {
         assertTrue(string <= 1, "A2 shown after $string hops")
         assertTrue(shown - string in 4..6, "steady C3 shown after $shown hops")
         assertTrue(abs(Signals.cents(steady.last().hz!!, c3)) < 1.0)
+    }
+
+    @Test
+    fun notesBetweenStringsAreNotPulledToAStringByAnUndertone() {
+        // Clean notes away from every string (a slack new string, a big retune): the key maxima
+        // at two and three periods sit near E2/A2/D3 but are the same sound.
+        for (hz in listOf(165.0, 170.0, 225.0, 280.0, 300.0)) {
+            val tracker = PitchTracker(48000, options = TrackerOptions.Recommended).also {
+                it.targetsHz = standard.map { m -> Pitches.hz(m) }.toDoubleArray()
+            }
+            val readings = Signals.track(tracker, Signals.harmonics(hz, 48000, 1.0, listOf(0.5, 0.4, 0.3, 0.25, 0.2, 0.15)))
+            val shown = readings.mapNotNull { it.hz }
+            assertTrue(shown.isNotEmpty(), "$hz Hz never shown")
+            for (f in shown) assertTrue(abs(Signals.cents(f, hz)) < 1.0, "$hz Hz shown as $f Hz")
+        }
+    }
+
+    @Test
+    fun aRoomThatGetsLouderIsLearnedAgain() {
+        // A quiet room is learned first; then a fan starts, about 16 dB louder. After a steady
+        // while the fan is learned too, so a string at 0 dB over it is heard better than without.
+        val r = 48000
+        val quiet = NoiseScene.Pink.render(r, 3.0, seed = 3).let { n -> FloatArray(n.size) { (n[it] * 0.002).toFloat() } }
+        val fan = NoiseScene.Pink.render(r, 6.0, seed = 4).let { n -> FloatArray(n.size) { (n[it] * 0.013).toFloat() } }
+        val string = ToneSynth.pluck(Pitches.hz(45), r, 2.0, seed = 45)
+        val fanRms = Signals.rms(fan)
+        val stringRms = Signals.rms(string.copyOf(r))
+        val signal = quiet + FloatArray(fan.size) { i ->
+            val t = i - 4 * r
+            fan[i] + if (t >= 0 && t < string.size) (string[t] * fanRms / stringRms).toFloat() else 0f
+        }
+        fun clearHops(options: TrackerOptions): Int {
+            val tracker = PitchTracker(r, options = options)
+            val readings = Signals.track(tracker, signal)
+            val from = (7.0 * r / tracker.hopSize).toInt()
+            return readings.drop(from).take((1.5 * r / tracker.hopSize).toInt()).count { it.hz != null && abs(Signals.cents(it.hz!!, Pitches.hz(45))) < 5 }
+        }
+        val room = TrackerOptions.Recommended.copy(preferTargets = false, offTargetConfirmHops = 0)
+        val learned = clearHops(room)
+        val notLearned = clearHops(TrackerOptions())
+        assertTrue(learned > notLearned + 10, "learned room: $learned hops, plain: $notLearned")
     }
 }

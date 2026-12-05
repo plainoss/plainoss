@@ -9,7 +9,7 @@ Usage: python3 make_noise.py <bench dir>   (fetch.sh runs it)
 """
 import sys, os, glob, wave, numpy as np
 B = os.path.expanduser(sys.argv[1]); out = os.path.join(B, "noise"); os.makedirs(out, exist_ok=True)
-R = 16000; N = 60 * R; rng = np.random.default_rng(1234)
+R = 16000; N = 60 * R
 def read(p):
     with wave.open(p) as w:
         x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float64) / 32768

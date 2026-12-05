@@ -20,13 +20,15 @@ object BenchAudio {
         while (pos + 8 <= b.limit()) {
             val id = String(ByteArray(4) { b.get(pos + it) })
             val size = b.getInt(pos + 4)
+            require(pos + 8 + size <= b.limit() || id == "data") { "${f.name}: truncated $id chunk" }
             if (id == "fmt ") {
+                require(b.getShort(pos + 8).toInt() == 1) { "${f.name}: only PCM WAV is supported" }
                 channels = b.getShort(pos + 10).toInt()
                 rate = b.getInt(pos + 12)
                 bits = b.getShort(pos + 22).toInt()
             } else if (id == "data") {
                 require(bits == 16) { "${f.name}: only 16-bit PCM is supported" }
-                val frames = size / (2 * channels)
+                val frames = minOf(size, b.limit() - pos - 8) / (2 * channels)
                 return rate to FloatArray(frames) { b.getShort(pos + 8 + it * 2 * channels) / 32768f }
             }
             pos += 8 + size + (size and 1)

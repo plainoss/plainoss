@@ -2,8 +2,6 @@ package app.plainoss.tuner.dsp
 
 import app.plainoss.tuner.music.Pitches
 import java.io.File
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
 import kotlin.math.abs
 import kotlin.test.Test
 
@@ -65,48 +63,9 @@ class RecordedBenchTest {
 
     private fun loop(x: FloatArray, n: Int) = FloatArray(n) { x[it % x.size] }
 
-    /** Pitch from partials 1–6 in a one-second Hann-windowed FFT starting at [startS]. */
-    private fun fftPitch(x: FloatArray, rate: Int, nominal: Double, startS: Double): Double? {
-        val n = 1 shl 16
-        val re = DoubleArray(n)
-        val im = DoubleArray(n)
-        val start = (startS * rate).toInt()
-        if (start + rate > x.size) return null
-        for (i in 0 until rate) re[i] = x[start + i] * (0.5 - 0.5 * kotlin.math.cos(2 * Math.PI * i / rate))
-        Fft(n).transform(re, im)
-        val power = DoubleArray(n / 2) { re[it] * re[it] + im[it] * im[it] }
-        val estimates = (1..6).mapNotNull { k ->
-            val lo = (nominal * k * Math.pow(2.0, -0.6 / 12) * n / rate).toInt()
-            val hi = (nominal * k * Math.pow(2.0, 0.6 / 12) * n / rate).toInt()
-            if (hi + 1 >= n / 2) return@mapNotNull null
-            val b = (lo..hi).maxBy { power[it] }
-            val (a, c, d) = Triple(kotlin.math.ln(power[b - 1] + 1e-30), kotlin.math.ln(power[b] + 1e-30), kotlin.math.ln(power[b + 1] + 1e-30))
-            (b + 0.5 * (a - d) / (a - 2 * c + d)) * rate / n / k
-        }.sorted()
-        return estimates.getOrNull(estimates.size / 2)
-    }
+    private fun fftPitch(x: FloatArray, rate: Int, nominal: Double, startS: Double) = BenchAudio.fftPitch(x, rate, nominal, startS)
 
-    /** Minimal RIFF reader: 16-bit PCM, mono or first channel. */
-    private fun readWav(f: File): Pair<Int, FloatArray> {
-        val b = ByteBuffer.wrap(f.readBytes()).order(ByteOrder.LITTLE_ENDIAN)
-        var pos = 12
-        var rate = 0; var channels = 1; var bits = 16
-        while (pos + 8 <= b.limit()) {
-            val id = String(ByteArray(4) { b.get(pos + it) })
-            val size = b.getInt(pos + 4)
-            if (id == "fmt ") {
-                channels = b.getShort(pos + 10).toInt()
-                rate = b.getInt(pos + 12)
-                bits = b.getShort(pos + 22).toInt()
-            } else if (id == "data") {
-                require(bits == 16) { "${f.name}: only 16-bit PCM is supported" }
-                val frames = size / (2 * channels)
-                return rate to FloatArray(frames) { b.getShort(pos + 8 + it * 2 * channels) / 32768f }
-            }
-            pos += 8 + size + (size and 1)
-        }
-        error("${f.name}: no data chunk")
-    }
+    private fun readWav(f: File) = BenchAudio.readWav(f)
 
     private companion object {
         val MIDI = Regex("""-(\d{3})-\d{3}\.wav$""")

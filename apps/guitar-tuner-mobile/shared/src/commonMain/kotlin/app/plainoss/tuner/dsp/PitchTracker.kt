@@ -34,10 +34,14 @@ class PitchTracker(
     val windowSize: Int = 4096,
     val minHz: Double = 27.0,
     val maxHz: Double = 1600.0,
+    val options: TrackerOptions = TrackerOptions(),
 ) {
     val hopSize: Int = windowSize / 4
 
-    private val mpm = Mpm(sampleRate, windowSize, minHz, maxHz)
+    /** Frequencies of the strings being tuned, used by [TrackerOptions.preferTargets]; null when unknown (chromatic). */
+    var targetsHz: DoubleArray? = null
+
+    private val mpm = Mpm(sampleRate, windowSize, minHz, maxHz, options = options)
     private val ring = FloatArray(windowSize)
     private val frame = FloatArray(windowSize)
     private var writePos = 0
@@ -59,7 +63,7 @@ class PitchTracker(
     private val sorted = DoubleArray(MEDIAN_SIZE)
     private var recentCount = 0
     private var recentPos = 0
-    private val pending = DoubleArray(JUMP_CONFIRM_HOPS)
+    private val pending = DoubleArray(max(JUMP_CONFIRM_HOPS, options.startConfirmHops))
     private var pendingCount = 0
     /** Smoothed pitch in cents relative to A4 = 440 Hz; NaN when no note is held. */
     private var smoothedCents = Double.NaN
@@ -90,6 +94,7 @@ class PitchTracker(
         hopsSinceOnset = Int.MAX_VALUE / 2
         unclearHops = 0
         mpm.resetNoise()
+        roomMeanSquare = 0.0
         hopsWithoutPitch = 0
         clearNote()
     }
@@ -120,7 +125,7 @@ class PitchTracker(
             else -> {
                 ring.copyInto(frame, 0, writePos, windowSize)
                 ring.copyInto(frame, windowSize - writePos, 0, writePos)
-                val estimate = mpm.detect(frame)
+                val estimate = mpm.detect(frame, targetsHz)
                 clarity = estimate?.clarity ?: 0.0
                 val pitched = estimate != null && estimate.clarity >= MIN_CLARITY
                 // A steady pitch at a mains frequency with no pluck for a second is hum, not a string.
@@ -137,6 +142,11 @@ class PitchTracker(
                     withoutPitch()
                 } else {
                     unclear = true
+                    // No note and no pluck for a while: what the microphone hears is the room.
+                    if (options.learnRoom && smoothedCents.isNaN() && hopsSinceOnset > roomHops && quietAsRoom(meanSquare)) {
+                        if (options.roomMinTracking) mpm.learnNoise(frame, ROOM_ALPHA_UP, ROOM_ALPHA_DOWN) else mpm.learnNoise(frame)
+                        roomMeanSquare = if (roomMeanSquare == 0.0) meanSquare else roomMeanSquare + ROOM_LEVEL_ALPHA * (meanSquare - roomMeanSquare)
+                    }
                     withoutPitch()
                 }
             }
@@ -148,6 +158,12 @@ class PitchTracker(
     }
 
     private val steadyHops = (STEADY_SECONDS * sampleRate / hopSize).roundToInt()
+    private val roomHops = (ROOM_AFTER_PLUCK_SECONDS * sampleRate / hopSize).roundToInt()
+    /** Mean square of the frames learned as room; 0 before any. */
+    private var roomMeanSquare = 0.0
+
+    private fun quietAsRoom(meanSquare: Double): Boolean =
+        options.roomGuardDb <= 0.0 || roomMeanSquare == 0.0 || 10.0 * log10(meanSquare / roomMeanSquare) <= options.roomGuardDb
 
     /** 50 or 60 Hz, a harmonic, or the half-frequency the detector can report for rich hum. */
     private fun isMains(hz: Double): Boolean = MAINS.any { base ->
@@ -161,14 +177,16 @@ class PitchTracker(
     }
 
     private fun withoutPitch() {
+        // A note starts only from consecutive agreeing hops.
+        if (smoothedCents.isNaN()) pendingCount = 0
         if (++hopsWithoutPitch > holdHops) clearNote()
     }
 
     private fun accept(cents: Double) {
         if (smoothedCents.isNaN()) {
-            pending[0] = cents
-            pendingCount = 1
-            startNote()
+            if (pendingCount > 0 && abs(cents - pending[pendingCount - 1]) > TrackerOptions.START_CENTS) pendingCount = 0
+            pending[pendingCount++] = cents
+            if (pendingCount >= options.startConfirmHops) startNote()
             return
         }
         if (abs(cents - smoothedCents) <= JUMP_CENTS) {
@@ -244,6 +262,11 @@ class PitchTracker(
         /** Unclear sound louder than this (dBFS) is reported as a noisy room. */
         const val NOISY_DB = -40.0
         private const val SLIP_CENTS = 25.0
+        /** With [TrackerOptions.learnRoom], unclear sound this long after the last pluck is learned as the room. */
+        const val ROOM_AFTER_PLUCK_SECONDS = 1.5
+        private const val ROOM_ALPHA_UP = 0.02
+        private const val ROOM_ALPHA_DOWN = 0.3
+        private const val ROOM_LEVEL_ALPHA = 0.05
 
         private const val A4_HZ = 440.0
         private const val MIN_MEAN_SQUARE = 1e-12

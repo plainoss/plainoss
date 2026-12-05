@@ -27,6 +27,7 @@ class Mpm(
     val minHz: Double = 27.0,
     val maxHz: Double = 1600.0,
     private val keyThreshold: Double = 0.9,
+    private val options: TrackerOptions = TrackerOptions(),
 ) {
     private val minLag = max(2, floor(sampleRate / maxHz).toInt())
     private val maxLag = min(windowSize - 2, ceil(sampleRate / minHz).toInt())
@@ -42,15 +43,18 @@ class Mpm(
     private val nsdf = DoubleArray(max(maxLag, refineLag) + 2)
     private val peaks = IntArray(maxLag / 2 + 1)
     private val noisePower = DoubleArray(autocorrelation.bins)
+    private val power = DoubleArray(autocorrelation.bins)
+    private val gateFft = if (options.harmonicGate > 0.0) Fft(autocorrelation.bins) else null
+    private val gateIm = DoubleArray(if (gateFft != null) autocorrelation.bins else 0)
     private var noiseLearned = false
 
     /**
      * Learns [frame] as background (hum, rumble, room noise). Later [detect] calls subtract the
      * learned spectrum. The caller decides which frames are background, never a played note.
      */
-    fun learnNoise(frame: FloatArray, alpha: Double = NOISE_ALPHA) {
+    fun learnNoise(frame: FloatArray, alpha: Double = NOISE_ALPHA, alphaDown: Double = alpha) {
         removeMean(frame)
-        autocorrelation.learn(signal, noisePower, if (noiseLearned) alpha else 1.0)
+        autocorrelation.learn(signal, noisePower, if (noiseLearned) alpha else 1.0, if (noiseLearned) alphaDown else 1.0)
         noiseLearned = true
     }
 
@@ -66,17 +70,28 @@ class Mpm(
         for (i in 0 until windowSize) signal[i] = frame[i] - mean
     }
 
-    /** Estimates the pitch of the first [windowSize] samples of [frame], or null if none is found. */
-    fun detect(frame: FloatArray): PitchEstimate? {
+    /**
+     * Estimates the pitch of the first [windowSize] samples of [frame], or null if none is found.
+     * With [targetsHz] and [TrackerOptions.preferTargets], a key maximum near a target wins over
+     * a stronger one elsewhere.
+     */
+    fun detect(frame: FloatArray, targetsHz: DoubleArray? = null): PitchEstimate? {
         removeMean(frame)
         var energy = 0.0
         for (i in 0 until windowSize) energy += signal[i] * signal[i]
         if (energy <= 0.0) return null
-        autocorrelation.compute(signal, acf, if (noiseLearned) noisePower else null)
+        val energyLeft = autocorrelation.compute(
+            signal, acf, if (noiseLearned) noisePower else null,
+            options.oversubtract, options.compression,
+        ).coerceIn(0.0, 1.0)
+        if (acf[0] <= 0.0 || energyLeft < MIN_ENERGY_LEFT) return null
         // m(τ) is a sum of squares of the raw frame; after noise subtraction it is scaled by the
         // share of energy that is left, which assumes the noise is spread evenly over the frame.
-        val energyLeft = (acf[0] / energy).coerceIn(0.0, 1.0)
-        if (acf[0] <= 0.0 || energyLeft < MIN_ENERGY_LEFT) return null
+        // A compressed spectrum gives r(τ) in other units: rescale so r(0) is the energy left.
+        if (options.compression != 1.0) {
+            val k = energy * energyLeft / acf[0]
+            for (tau in 0 until windowSize) acf[tau] *= k
+        }
         var m = 2.0 * energy
         for (tau in 0 until nsdf.size) {
             if (tau > 0) {
@@ -113,7 +128,66 @@ class Mpm(
             lag = refinedLag(peaks[chosen])
             clarity = refinedValue(peaks[chosen])
         }
-        return PitchEstimate(sampleRate / refine(lag), min(clarity, 1.0))
+        if (options.preferTargets && targetsHz != null && targetsHz.isNotEmpty() && !nearTarget(sampleRate / lag, targetsHz)) {
+            var best = -1
+            for (i in 0 until count) {
+                if (!nearTarget(sampleRate / refinedLag(peaks[i]), targetsHz)) continue
+                if (best < 0 || nsdf[peaks[i]] > nsdf[peaks[best]]) best = i
+            }
+            if (best >= 0 && refinedValue(peaks[best]) >= PRIOR_MIN_SHARE * clarity) {
+                chosen = best
+                lag = refinedLag(peaks[chosen])
+                clarity = refinedValue(peaks[chosen])
+            }
+        }
+        val hz = sampleRate / refine(lag)
+        if (options.priorHard && options.preferTargets && targetsHz != null && targetsHz.isNotEmpty() && !nearTarget(hz, targetsHz)) return PitchEstimate(hz, 0.0)
+        if (gateFft != null) {
+            hannSpectrum(gateFft)
+            if (harmonicShare(hz) < options.harmonicGate) return PitchEstimate(hz, 0.0)
+        }
+        return PitchEstimate(hz, min(clarity, 1.0))
+    }
+
+    /** Power spectrum of the Hann-windowed, zero-padded frame into [power]. */
+    private fun hannSpectrum(fft: Fft) {
+        power.fill(0.0)
+        gateIm.fill(0.0)
+        for (i in 0 until windowSize) power[i] = signal[i] * (0.5 - 0.5 * kotlin.math.cos(2.0 * kotlin.math.PI * i / windowSize))
+        fft.transform(power, gateIm)
+        for (i in power.indices) power[i] = power[i] * power[i] + gateIm[i] * gateIm[i]
+    }
+
+    private fun nearTarget(hz: Double, targetsHz: DoubleArray): Boolean =
+        targetsHz.any { abs(1200.0 * kotlin.math.log2(hz / it)) <= PRIOR_CENTS }
+
+    /**
+     * Share of spectral magnitude between f0/2 and [HARMONIC_TOP_HZ] that lies on the harmonics
+     * of [f0] (each searched within ±1 % plus two bins for string inharmonicity).
+     */
+    fun harmonicShare(f0: Double): Double {
+        val bins = autocorrelation.bins
+        val binHz = sampleRate.toDouble() / bins
+        val top = min(HARMONIC_TOP_HZ, sampleRate / 2.0 - binHz)
+        val lo = max(1, (0.5 * f0 / binHz).toInt())
+        val hi = min(bins / 2 - 1, (top / binHz).toInt())
+        if (hi <= lo) return 0.0
+        var total = 0.0
+        for (i in lo..hi) total += kotlin.math.sqrt(power[i])
+        if (total <= 0.0) return 0.0
+        var harmonic = 0.0
+        var lastEnd = -1
+        var k = 1
+        while (k * f0 <= top) {
+            val center = k * f0 / binHz
+            val reach = 2 + (0.01 * center).toInt()
+            var peak = center.roundToInt()
+            for (i in max(lo, center.roundToInt() - reach)..min(hi, center.roundToInt() + reach)) if (power[i] > power[peak.coerceIn(lo, hi)]) peak = i
+            for (i in max(max(lo, peak - 2), lastEnd + 1)..min(hi, peak + 2)) harmonic += kotlin.math.sqrt(power[i])
+            lastEnd = max(lastEnd, min(hi, peak + 2))
+            k++
+        }
+        return harmonic / total
     }
 
     /** Re-estimates [lag] from the NSDF peak nearest its largest multiple up to [refineLag]. */
@@ -181,5 +255,11 @@ class Mpm(
 
         /** A frame that is almost all learned background has no pitch of its own. */
         const val MIN_ENERGY_LEFT = 0.05
+
+        /** A key maximum within this distance of a target string counts as that string. */
+        const val PRIOR_CENTS = 150.0
+        /** A near-target key maximum must reach this share of the default choice's clarity. */
+        const val PRIOR_MIN_SHARE = 0.5
+        const val HARMONIC_TOP_HZ = 4000.0
     }
 }

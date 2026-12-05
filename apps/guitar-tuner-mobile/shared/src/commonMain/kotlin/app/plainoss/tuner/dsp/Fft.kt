@@ -1,6 +1,7 @@
 package app.plainoss.tuner.dsp
 
 import kotlin.math.max
+import kotlin.math.pow
 
 import kotlin.math.PI
 import kotlin.math.cos
@@ -84,23 +85,48 @@ class Autocorrelation(val length: Int) {
 
     /**
      * Writes r(τ) = Σ x[j]·x[j+τ] for τ in 0 until [length] into [out]. With [noisePower], that
-     * learned background power spectrum is subtracted first (floored at [NOISE_FLOOR] of each
-     * bin's power), so steady hum or rumble no longer shapes the autocorrelation.
+     * learned background power spectrum times [oversubtract] is subtracted first (floored at
+     * [NOISE_FLOOR] of each bin's power), so steady hum or rumble no longer shapes the
+     * autocorrelation. With [compression] ≠ 1 each bin's power is raised to that exponent
+     * before the inverse transform (generalized autocorrelation); [out] is then only defined up
+     * to scale. [keepPower], when given, receives the power spectrum after subtraction.
+     * Returns the share of the frame's power left after subtraction (1 without [noisePower]).
      */
-    fun compute(x: DoubleArray, out: DoubleArray, noisePower: DoubleArray? = null) {
+    fun compute(
+        x: DoubleArray,
+        out: DoubleArray,
+        noisePower: DoubleArray? = null,
+        oversubtract: Double = 1.0,
+        compression: Double = 1.0,
+        keepPower: DoubleArray? = null,
+    ): Double {
         spectrum(x)
+        var before = 0.0
+        var after = 0.0
+        for (i in 0 until fft.size) before += re[i]
         if (noisePower != null) {
-            for (i in 0 until fft.size) re[i] = max(re[i] - noisePower[i], NOISE_FLOOR * re[i])
+            for (i in 0 until fft.size) re[i] = max(re[i] - oversubtract * noisePower[i], NOISE_FLOOR * re[i])
         }
+        for (i in 0 until fft.size) after += re[i]
+        keepPower?.let { re.copyInto(it, endIndex = minOf(it.size, fft.size)) }
+        if (compression != 1.0) for (i in 0 until fft.size) re[i] = re[i].pow(compression)
         fft.transform(re, im, inverse = true)
         val scale = 1.0 / fft.size
         for (tau in 0 until length) out[tau] = re[tau] * scale
+        return if (before > 0.0) after / before else 0.0
     }
 
-    /** Blends the power spectrum of [x] into [noisePower] with weight [alpha] (exponential average). */
-    fun learn(x: DoubleArray, noisePower: DoubleArray, alpha: Double) {
+    /**
+     * Blends the power spectrum of [x] into [noisePower] with weight [alpha] (exponential
+     * average), or with [alphaDown] for bins where the new power is lower (a minimum tracker
+     * when [alphaDown] > [alpha]).
+     */
+    fun learn(x: DoubleArray, noisePower: DoubleArray, alpha: Double, alphaDown: Double = alpha) {
         spectrum(x)
-        for (i in 0 until fft.size) noisePower[i] += alpha * (re[i] - noisePower[i])
+        for (i in 0 until fft.size) {
+            val d = re[i] - noisePower[i]
+            noisePower[i] += (if (d < 0.0) alphaDown else alpha) * d
+        }
     }
 
     /** Leaves the power spectrum of zero-padded [x] in [re] and zeros in [im]. */

@@ -4,12 +4,12 @@ Guitar, bass and ukulele tuner. Kotlin Multiplatform: Android and iOS share the 
 
 ## Modules
 
-| Module       | What it holds                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `shared`     | Pure Kotlin, no platform imports. `dsp/` FFT, McLeod pitch method (MPM), `PitchTracker` (noise gate, onset skip, hum and steady-room subtraction, string prior, median + EMA smoothing, note hysteresis, 1 s hold), `TrackerOptions`. `music/` notes, tunings, custom tuning codec. `tone/` sine and Karplus–Strong reference tones. `state/` `TunerEngine` (target string, flat/sharp/in tune, lock after 450 ms in tune, un-lock on drift, auto-advance) and `TunerController` (settings, persistence, listening). `audio/` the `AudioInput` and `TonePlayer` interfaces.                                                               |
-| `ui`         | Compose Multiplatform screens and the four displays (Dial, Strobe, Field, Trace), headstock string picker, tunings sheet, custom tuning editor, settings, reference tones. Strings in `composeResources/values*/strings_*.xml`.                                                                                                                                                                                                                                                                                                                                          |
-| `iosApp`     | XcodeGen project (`project.yml`, generated `iosApp.xcodeproj` checked in). `AppDelegate.swift` puts `MainViewController()` from the `TunerUi` framework in the window. The iOS adapters are Kotlin in `ui/src/iosMain`: `IosAudioInput` (`AVAudioEngine` input tap), `IosTonePlayer` (`AVAudioPlayerNode`), `IosSettingsStore` (DataStore Preferences file in Application Support, same keys as Android), `AudioSession` (play and record, mode `.measurement`, loudspeaker output) and `MainViewController` (microphone permission, foreground, keep-screen-on, theme). |
-| `androidApp` | `MainActivity` (microphone permission, keep-screen-on, back), `AndroidAudioInput` (`AudioRecord`, float PCM, `UNPROCESSED` source when available), `AndroidTonePlayer` (`AudioTrack`), `DataStoreSettingsStore`, Play listing.                                                                                                                                                                                                                                                                                                                                           |
+| Module       | What it holds                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `shared`     | Pure Kotlin, no platform imports. `dsp/` FFT, McLeod pitch method (MPM), `PitchTracker` (noise gate, onset skip, hum and steady-room subtraction, string prior, median + EMA smoothing, note hysteresis, 1 s hold), `TrackerOptions`. `music/` notes, tunings, custom tuning codec. `tone/` sine and Karplus–Strong reference tones. `state/` `TunerEngine` (target string, flat/sharp/in tune, lock after 450 ms in tune, un-lock on drift, auto-advance) and `TunerController` (settings, persistence, listening). `audio/` the `AudioInput` and `TonePlayer` interfaces. |
+| `ui`         | Compose Multiplatform screens and the four displays (Dial, Strobe, Field, Trace), headstock string picker, tunings sheet, custom tuning editor, settings, reference tones. Strings in `composeResources/values*/strings_*.xml`.                                                                                                                                                                                                                                                                                                                                             |
+| `iosApp`     | XcodeGen project (`project.yml`, generated `iosApp.xcodeproj` checked in). `AppDelegate.swift` puts `MainViewController()` from the `TunerUi` framework in the window. The iOS adapters are Kotlin in `ui/src/iosMain`: `IosAudioInput` (`AVAudioEngine` input tap), `IosTonePlayer` (`AVAudioPlayerNode`), `IosSettingsStore` (DataStore Preferences file in Application Support, same keys as Android), `AudioSession` (play and record, mode `.measurement`, loudspeaker output) and `MainViewController` (microphone permission, foreground, keep-screen-on, theme).    |
+| `androidApp` | `MainActivity` (microphone permission, keep-screen-on, back), `AndroidAudioInput` (`AudioRecord`, float PCM, `UNPROCESSED` source when available), `AndroidTonePlayer` (`AudioTrack`), `DataStoreSettingsStore`, Play listing.                                                                                                                                                                                                                                                                                                                                              |
 
 Like AR Ruler and Sun Tracker, the UI lives in the Compose Multiplatform `ui` module, so iOS reuses it unchanged.
 
@@ -29,19 +29,20 @@ Like AR Ruler and Sun Tracker, the UI lives in the Compose Multiplatform `ui` mo
   - `NoiseRobustnessBench` runs the tracker at the phones' 48 kHz with tuner-grade scoring: within 5 ¢, wrong, octave, silent, false pitch in the room alone, and time to lock. Run `--tests '*NoiseRobustnessBench*'`; `TUNER_BENCH_VARIANTS`, `TUNER_BENCH_STRIDE` and `TUNER_BENCH_OUT` select variants, subsample notes and write CSV.
   - Results of 5 December 2026 (`TUNER_BENCH_NOISES=tap,bike,dishes,pink,talker,babble,music,tv`): 191 steady notes (102 bass), averaged over those eight rooms. The prior gets E standard or E A D G, as in Auto mode, so only 14 notes are on a string. The rest are like a string tuned far from its target or a note outside the tuning. Locked / within 5 ¢ / wrong:
 
-    | Notes and mode | SNR | Plain tracker | Recommended |
-    |---|---|---|---|
-    | On a string (Auto, Pick) | 10 dB | 96% / 77% / 3% | 99% / 80% / 2% |
-    | | 5 dB | 75% / 51% / 9% | 92% / 65% / 4% |
-    | | 0 dB | 30% / 19% / 13% | 57% / 36% / 9% |
-    | Off every string (Auto, Pick) | 10 dB | 92% / 73% / 5% | 88% / 73% / 7% |
-    | | 5 dB | 74% / 48% / 9% | 73% / 54% / 13% |
-    | | 0 dB | 30% / 18% / 16% | 31% / 21% / 19% |
-    | All notes, chromatic (room learning only) | 10 dB | 93% / 73% / 4% | 93% / 73% / 5% |
-    | | 5 dB | 74% / 48% / 9% | 85% / 59% / 10% |
-    | | 0 dB | 30% / 18% / 15% | 50% / 29% / 19% |
+    | Notes and mode                            | SNR   | Plain tracker   | Recommended     |
+    | ----------------------------------------- | ----- | --------------- | --------------- |
+    | On a string (Auto, Pick)                  | 10 dB | 96% / 77% / 3%  | 99% / 80% / 2%  |
+    |                                           | 5 dB  | 75% / 51% / 9%  | 92% / 65% / 4%  |
+    |                                           | 0 dB  | 30% / 19% / 13% | 57% / 36% / 9%  |
+    | Off every string (Auto, Pick)             | 10 dB | 92% / 73% / 5%  | 88% / 73% / 7%  |
+    |                                           | 5 dB  | 74% / 48% / 9%  | 73% / 54% / 13% |
+    |                                           | 0 dB  | 30% / 18% / 16% | 31% / 21% / 19% |
+    | All notes, chromatic (room learning only) | 10 dB | 93% / 73% / 4%  | 93% / 73% / 5%  |
+    |                                           | 5 dB  | 74% / 48% / 9%  | 85% / 59% / 10% |
+    |                                           | 0 dB  | 30% / 18% / 15% | 50% / 29% / 19% |
 
     Clean results are unchanged. False pitch in the room alone falls from 24% to 18% with strings and rises to 27% in chromatic mode. Room learning raises wrong readings among other instruments (music room 33% → 42%). Off-string notes pay for the prior: about 80 ms later, and more of them pulled toward a string. Other instruments remain the hardest room in every mode: a single frame cannot separate a string from a louder sustained tone in the same register.
+
 ## Commands
 
 Use JDK 17 or 21.

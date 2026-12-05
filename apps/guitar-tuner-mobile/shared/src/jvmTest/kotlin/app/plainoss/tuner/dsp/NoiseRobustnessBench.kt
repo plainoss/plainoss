@@ -135,21 +135,20 @@ class NoiseRobustnessBench {
         val SNRS = listOf(20.0, 10.0, 5.0, 0.0, -5.0)
         val MIDI = Regex("""-(\d{3})-\d{3}\.wav$""")
 
+        private val room = TrackerOptions(learnRoom = true, roomGuardDb = 6.0, roomSteadyDb = 2.0)
         val VARIANTS: List<Pair<String, TrackerOptions>> = listOf(
             "baseline" to TrackerOptions(),
-            "compress0.67" to TrackerOptions(compression = 0.67),
-            "compress0.9" to TrackerOptions(compression = 0.9),
-            "room" to TrackerOptions(learnRoom = true),
-            "roomGuard" to TrackerOptions(learnRoom = true, roomGuardDb = 6.0),
-            "roomMin" to TrackerOptions(learnRoom = true, roomGuardDb = 6.0, roomMinTracking = true),
-            "roomMin1.5" to TrackerOptions(learnRoom = true, roomGuardDb = 6.0, roomMinTracking = true, oversubtract = 1.5),
             "prior" to TrackerOptions(preferTargets = true),
             "priorHard" to TrackerOptions(preferTargets = true, priorHard = true),
-            "hann0.3" to TrackerOptions(harmonicGate = 0.3),
-            "hann0.4" to TrackerOptions(harmonicGate = 0.4),
-            "hann0.5" to TrackerOptions(harmonicGate = 0.5),
-            "start3" to TrackerOptions(startConfirmHops = 3),
-            "start5" to TrackerOptions(startConfirmHops = 5),
+            "priorConfirm5" to TrackerOptions(preferTargets = true, offTargetConfirmHops = 5),
+            "priorConfirm8" to TrackerOptions(preferTargets = true, offTargetConfirmHops = 8),
+            "roomSteady2" to room,
+            "roomSteady1" to room.copy(roomSteadyDb = 1.0),
+            "roomSteady3" to room.copy(roomSteadyDb = 3.0),
+            "roomSteady2min" to room.copy(roomMinTracking = true),
+            "combo" to room.copy(preferTargets = true, offTargetConfirmHops = 5),
+            "comboHard" to room.copy(preferTargets = true, priorHard = true),
+            "combo+start2" to room.copy(preferTargets = true, offTargetConfirmHops = 5, startConfirmHops = 2),
         )
     }
 }

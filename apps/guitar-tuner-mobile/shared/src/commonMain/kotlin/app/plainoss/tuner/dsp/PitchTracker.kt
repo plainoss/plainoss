@@ -63,7 +63,15 @@ class PitchTracker(
     private val sorted = DoubleArray(MEDIAN_SIZE)
     private var recentCount = 0
     private var recentPos = 0
-    private val pending = DoubleArray(max(JUMP_CONFIRM_HOPS, options.startConfirmHops))
+    private val pending = DoubleArray(maxOf(JUMP_CONFIRM_HOPS, options.startConfirmHops, options.offTargetConfirmHops))
+
+    /** Hops a candidate must hold: more when it is far from every known string. */
+    private fun needed(cents: Double, base: Int): Int {
+        val targets = targetsHz
+        if (options.offTargetConfirmHops <= 0 || targets == null || targets.isEmpty()) return base
+        val near = targets.any { abs(cents - 1200.0 * log2(it / A4_HZ)) <= OFF_TARGET_CENTS }
+        return if (near) base else max(base, options.offTargetConfirmHops)
+    }
     private var pendingCount = 0
     /** Smoothed pitch in cents relative to A4 = 440 Hz; NaN when no note is held. */
     private var smoothedCents = Double.NaN
@@ -95,6 +103,7 @@ class PitchTracker(
         unclearHops = 0
         mpm.resetNoise()
         roomMeanSquare = 0.0
+        roomRun = 0
         hopsWithoutPitch = 0
         clearNote()
     }
@@ -117,7 +126,10 @@ class PitchTracker(
         var unclear = false
         var skipped = false
         when {
-            gated -> withoutPitch()
+            gated -> {
+                roomRun = 0
+                withoutPitch()
+            }
             skipHops > 0 -> {
                 skipHops--
                 skipped = true
@@ -131,6 +143,7 @@ class PitchTracker(
                 // A steady pitch at a mains frequency with no pluck for a second is hum, not a string.
                 val hum = pitched && hopsSinceOnset > steadyHops && isMains(estimate!!.hz)
                 if (pitched && !hum) {
+                    roomRun = 0
                     hopsWithoutPitch = 0
                     accept(1200.0 * log2(estimate!!.hz / A4_HZ))
                 } else if (hum) {
@@ -143,7 +156,8 @@ class PitchTracker(
                 } else {
                     unclear = true
                     // No note and no pluck for a while: what the microphone hears is the room.
-                    if (options.learnRoom && smoothedCents.isNaN() && hopsSinceOnset > roomHops && quietAsRoom(meanSquare)) {
+                    trackRoomLevel(levelDb)
+                    if (options.learnRoom && smoothedCents.isNaN() && hopsSinceOnset > roomHops && quietAsRoom(meanSquare) && steadyRoom()) {
                         if (options.roomMinTracking) mpm.learnNoise(frame, ROOM_ALPHA_UP, ROOM_ALPHA_DOWN) else mpm.learnNoise(frame)
                         roomMeanSquare = if (roomMeanSquare == 0.0) meanSquare else roomMeanSquare + ROOM_LEVEL_ALPHA * (meanSquare - roomMeanSquare)
                     }
@@ -161,6 +175,25 @@ class PitchTracker(
     private val roomHops = (ROOM_AFTER_PLUCK_SECONDS * sampleRate / hopSize).roundToInt()
     /** Mean square of the frames learned as room; 0 before any. */
     private var roomMeanSquare = 0.0
+
+    private val roomRunHops = (TrackerOptions.ROOM_RUN_SECONDS * sampleRate / hopSize).roundToInt()
+    private var roomRun = 0
+    private var roomLevelMean = 0.0
+    private var roomLevelDev = 0.0
+
+    /** Running mean and mean absolute deviation of the level over the current unclear run. */
+    private fun trackRoomLevel(levelDb: Double) {
+        if (roomRun++ == 0) {
+            roomLevelMean = levelDb
+            roomLevelDev = 0.0
+        } else {
+            roomLevelMean += ROOM_STEADY_ALPHA * (levelDb - roomLevelMean)
+            roomLevelDev += ROOM_STEADY_ALPHA * (abs(levelDb - roomLevelMean) - roomLevelDev)
+        }
+    }
+
+    private fun steadyRoom(): Boolean =
+        options.roomSteadyDb <= 0.0 || (roomRun >= roomRunHops && roomLevelDev < options.roomSteadyDb)
 
     private fun quietAsRoom(meanSquare: Double): Boolean =
         options.roomGuardDb <= 0.0 || roomMeanSquare == 0.0 || 10.0 * log10(meanSquare / roomMeanSquare) <= options.roomGuardDb
@@ -186,7 +219,7 @@ class PitchTracker(
         if (smoothedCents.isNaN()) {
             if (pendingCount > 0 && abs(cents - pending[pendingCount - 1]) > TrackerOptions.START_CENTS) pendingCount = 0
             pending[pendingCount++] = cents
-            if (pendingCount >= options.startConfirmHops) startNote()
+            if (pendingCount >= needed(cents, options.startConfirmHops)) startNote()
             return
         }
         if (abs(cents - smoothedCents) <= JUMP_CENTS) {
@@ -203,7 +236,7 @@ class PitchTracker(
         }
         if (pendingCount > 0 && abs(cents - pending[pendingCount - 1]) > JUMP_CENTS) pendingCount = 0
         pending[pendingCount++] = cents
-        if (pendingCount == JUMP_CONFIRM_HOPS) startNote()
+        if (pendingCount >= needed(cents, JUMP_CONFIRM_HOPS)) startNote()
     }
 
     /** Replaces the current note with the pending candidate pitches. */
@@ -267,6 +300,8 @@ class PitchTracker(
         private const val ROOM_ALPHA_UP = 0.02
         private const val ROOM_ALPHA_DOWN = 0.3
         private const val ROOM_LEVEL_ALPHA = 0.05
+        private const val ROOM_STEADY_ALPHA = 0.1
+        private const val OFF_TARGET_CENTS = 150.0
 
         private const val A4_HZ = 440.0
         private const val MIN_MEAN_SQUARE = 1e-12

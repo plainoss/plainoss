@@ -7,8 +7,11 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-/** A single-frame pitch estimate. [clarity] is the NSDF peak height, 1 for a perfectly periodic frame. */
-data class PitchEstimate(val hz: Double, val clarity: Double)
+/**
+ * A single-frame pitch estimate. [clarity] is the NSDF peak height, 1 for a perfectly periodic
+ * frame. [fromHarmonics]: found by [StringHarmonics] where the period was unclear.
+ */
+data class PitchEstimate(val hz: Double, val clarity: Double, val fromHarmonics: Boolean = false)
 
 /**
  * McLeod Pitch Method (McLeod & Wyvill, "A smarter way to find pitch", 2005) on frames of
@@ -77,10 +80,11 @@ class Mpm(
         val estimate = detectPeriod(frame, targetsHz)
         val harmonics = harmonics ?: return estimate
         if (targetsHz == null || targetsHz.isEmpty()) return estimate
-        if (estimate != null && estimate.clarity >= PRIOR_MIN_CLARITY && nearTarget(estimate.hz, targetsHz)) return estimate
-        // Unclear, or clear but away from every string: look for a string's own harmonics.
+        // Only where the period is unclear: a clear pitch off every string is a fretted note or
+        // another sound, which the string prior and the off-target confirmation deal with.
+        if (estimate != null && estimate.clarity >= PRIOR_MIN_CLARITY) return estimate
         val found = harmonics.find(signal, targetsHz, options.harmonicMinSalience) ?: return estimate
-        return PitchEstimate(found.hz, RESCUE_CLARITY)
+        return PitchEstimate(found.hz, RESCUE_CLARITY, fromHarmonics = true)
     }
 
     private fun detectPeriod(frame: FloatArray, targetsHz: DoubleArray?): PitchEstimate? {

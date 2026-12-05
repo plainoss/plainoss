@@ -181,7 +181,7 @@ class NoiseRobustnessBench {
             Variant("prior", prior, Strings.Fixed),
             Variant("prior-matched", prior, Strings.Matched),
             Variant("recommended+start2", TrackerOptions.Recommended.copy(startConfirmHops = 2), Strings.Fixed),
-        ) + listOf(2.5, 3.0, 4.0, 5.0, 6.0).flatMap { s ->
+        ) + listOf(2.5, 3.0, 4.0, 5.0).flatMap { s ->
             val harm = prior.copy(harmonicRescue = true, harmonicMinSalience = s)
             val both = TrackerOptions.Recommended.copy(harmonicRescue = true, harmonicMinSalience = s)
             val t = if (s % 1.0 == 0.0) s.toInt().toString() else s.toString()

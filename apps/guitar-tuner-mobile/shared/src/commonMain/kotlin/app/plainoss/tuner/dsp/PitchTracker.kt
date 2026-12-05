@@ -63,7 +63,7 @@ class PitchTracker(
     private val sorted = DoubleArray(MEDIAN_SIZE)
     private var recentCount = 0
     private var recentPos = 0
-    private val pending = DoubleArray(maxOf(JUMP_CONFIRM_HOPS, options.startConfirmHops, options.offTargetConfirmHops))
+    private val pending = DoubleArray(maxOf(JUMP_CONFIRM_HOPS, options.startConfirmHops, options.offTargetConfirmHops, options.harmonicStartHops))
     private var pendingCount = 0
     /** Smoothed pitch in cents relative to A4 = 440 Hz; NaN when no note is held. */
     private var smoothedCents = Double.NaN
@@ -138,7 +138,7 @@ class PitchTracker(
                 if (pitched && !hum) {
                     roomRun = 0
                     hopsWithoutPitch = 0
-                    accept(1200.0 * log2(estimate!!.hz / A4_HZ))
+                    accept(1200.0 * log2(estimate!!.hz / A4_HZ), estimate.fromHarmonics)
                 } else if (hum) {
                     // Steady hum is learned and subtracted from later frames. Only hum: noise
                     // that comes and goes (voices, drums) would be subtracted where it is absent
@@ -214,11 +214,12 @@ class PitchTracker(
         if (++hopsWithoutPitch > holdHops) clearNote()
     }
 
-    private fun accept(cents: Double) {
+    private fun accept(cents: Double, fromHarmonics: Boolean = false) {
+        val harmonicHops = if (fromHarmonics) options.harmonicStartHops else 1
         if (smoothedCents.isNaN()) {
             if (pendingCount > 0 && abs(cents - pending[pendingCount - 1]) > TrackerOptions.START_CENTS) pendingCount = 0
             pending[pendingCount++] = cents
-            if (pendingCount >= needed(cents, options.startConfirmHops)) startNote()
+            if (pendingCount >= max(harmonicHops, needed(cents, options.startConfirmHops))) startNote()
             return
         }
         if (abs(cents - smoothedCents) <= JUMP_CENTS) {
@@ -235,7 +236,7 @@ class PitchTracker(
         }
         if (pendingCount > 0 && abs(cents - pending[pendingCount - 1]) > JUMP_CENTS) pendingCount = 0
         pending[pendingCount++] = cents
-        if (pendingCount >= needed(cents, JUMP_CONFIRM_HOPS)) startNote()
+        if (pendingCount >= max(harmonicHops, needed(cents, JUMP_CONFIRM_HOPS))) startNote()
     }
 
     /** Hops a candidate must hold: more when it is far from every known string. */

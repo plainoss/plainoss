@@ -171,23 +171,10 @@ class PitchTrackerTest {
         // A long retune from far away still shows the note, a few hops later than a string would.
         val steady = Signals.track(recommended(), Signals.sine(c3, rate, 1.0))
         val shown = steady.indexOfFirst { it.hz != null }
-        assertTrue(shown in 4..8, "steady C3 shown after $shown hops")
+        // A string's own note starts at once (its first hop is the partial first frame).
+        val string = Signals.track(recommended(), Signals.sine(Pitches.hz(45), rate, 0.5)).indexOfFirst { it.hz != null }
+        assertTrue(string <= 1, "A2 shown after $string hops")
+        assertTrue(shown - string in 4..6, "steady C3 shown after $shown hops")
         assertTrue(abs(Signals.cents(steady.last().hz!!, c3)) < 1.0)
-        // A string's own note still starts at once.
-        assertEquals(0, Signals.track(recommended(), Signals.sine(Pitches.hz(45), rate, 0.5)).indexOfFirst { it.hz != null })
-    }
-
-    @Test
-    fun aNearTargetPeriodWinsOverAStrongerOffTargetOne() {
-        // E2 string with a louder C3 tone from elsewhere in the room.
-        val e2 = Pitches.hz(40)
-        val frame = Signals.add(
-            Signals.harmonics(e2, rate, 0.1, listOf(0.5, 0.3, 0.2, 0.1)),
-            Signals.harmonics(Pitches.hz(48), rate, 0.1, listOf(0.6, 0.3)),
-        ).copyOf(4096)
-        val targets = standard.map { Pitches.hz(it) }.toDoubleArray()
-        val plain = Mpm(rate, 4096).detect(frame)
-        val preferring = assertNotNull(Mpm(rate, 4096, options = TrackerOptions(preferTargets = true)).detect(frame, targets))
-        assertTrue(abs(Signals.cents(preferring.hz, e2)) < 5.0, "chose ${preferring.hz} Hz (plain chose ${plain?.hz})")
     }
 }

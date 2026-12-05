@@ -64,14 +64,6 @@ class PitchTracker(
     private var recentCount = 0
     private var recentPos = 0
     private val pending = DoubleArray(maxOf(JUMP_CONFIRM_HOPS, options.startConfirmHops, options.offTargetConfirmHops))
-
-    /** Hops a candidate must hold: more when it is far from every known string. */
-    private fun needed(cents: Double, base: Int): Int {
-        val targets = targetsHz
-        if (options.offTargetConfirmHops <= 0 || targets == null || targets.isEmpty()) return base
-        val near = targets.any { abs(cents - 1200.0 * log2(it / A4_HZ)) <= OFF_TARGET_CENTS }
-        return if (near) base else max(base, options.offTargetConfirmHops)
-    }
     private var pendingCount = 0
     /** Smoothed pitch in cents relative to A4 = 440 Hz; NaN when no note is held. */
     private var smoothedCents = Double.NaN
@@ -158,7 +150,7 @@ class PitchTracker(
                     // No note and no pluck for a while: what the microphone hears is the room.
                     trackRoomLevel(levelDb)
                     if (options.learnRoom && smoothedCents.isNaN() && hopsSinceOnset > roomHops && quietAsRoom(meanSquare) && steadyRoom()) {
-                        if (options.roomMinTracking) mpm.learnNoise(frame, ROOM_ALPHA_UP, ROOM_ALPHA_DOWN) else mpm.learnNoise(frame)
+                        mpm.learnNoise(frame)
                         roomMeanSquare = if (roomMeanSquare == 0.0) meanSquare else roomMeanSquare + ROOM_LEVEL_ALPHA * (meanSquare - roomMeanSquare)
                     }
                     withoutPitch()
@@ -239,6 +231,14 @@ class PitchTracker(
         if (pendingCount >= needed(cents, JUMP_CONFIRM_HOPS)) startNote()
     }
 
+    /** Hops a candidate must hold: more when it is far from every known string. */
+    private fun needed(cents: Double, base: Int): Int {
+        val targets = targetsHz
+        if (options.offTargetConfirmHops <= 0 || targets == null || targets.isEmpty()) return base
+        val near = targets.any { abs(cents - 1200.0 * log2(it / A4_HZ)) <= OFF_TARGET_CENTS }
+        return if (near) base else max(base, options.offTargetConfirmHops)
+    }
+
     /** Replaces the current note with the pending candidate pitches. */
     private fun startNote() {
         pluckedSinceNote = false
@@ -297,8 +297,6 @@ class PitchTracker(
         private const val SLIP_CENTS = 25.0
         /** With [TrackerOptions.learnRoom], unclear sound this long after the last pluck is learned as the room. */
         const val ROOM_AFTER_PLUCK_SECONDS = 1.5
-        private const val ROOM_ALPHA_UP = 0.02
-        private const val ROOM_ALPHA_DOWN = 0.3
         private const val ROOM_LEVEL_ALPHA = 0.05
         private const val ROOM_STEADY_ALPHA = 0.1
         private const val OFF_TARGET_CENTS = 150.0

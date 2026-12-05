@@ -135,26 +135,15 @@ class NoiseRobustnessBench {
         val SNRS = listOf(20.0, 10.0, 5.0, 0.0, -5.0)
         val MIDI = Regex("""-(\d{3})-\d{3}\.wav$""")
 
-        private val room = TrackerOptions(learnRoom = true, roomGuardDb = 6.0, roomSteadyDb = 2.0)
+        private val room = TrackerOptions(learnRoom = true, roomGuardDb = 6.0, roomSteadyDb = 1.5)
+
+        /** The shipping options and each stage on its own; see TrackerOptions for what lost. */
         val VARIANTS: List<Pair<String, TrackerOptions>> = listOf(
             "baseline" to TrackerOptions(),
-            "prior" to TrackerOptions(preferTargets = true),
-            "priorHard" to TrackerOptions(preferTargets = true, priorHard = true),
-            "priorConfirm5" to TrackerOptions(preferTargets = true, offTargetConfirmHops = 5),
-            "priorConfirm8" to TrackerOptions(preferTargets = true, offTargetConfirmHops = 8),
-            "roomSteady2" to room,
-            "roomSteady1" to room.copy(roomSteadyDb = 1.0),
-            "roomSteady3" to room.copy(roomSteadyDb = 3.0),
-            "roomSteady2min" to room.copy(roomMinTracking = true),
-            "combo" to room.copy(preferTargets = true, offTargetConfirmHops = 5),
-            "comboHard" to room.copy(preferTargets = true, priorHard = true),
-            "combo-e15" to room.copy(preferTargets = true, offTargetConfirmHops = 5, minEnergyLeft = 0.15),
-            "combo-e30" to room.copy(preferTargets = true, offTargetConfirmHops = 5, minEnergyLeft = 0.3),
-            "combo-s1.5" to room.copy(preferTargets = true, offTargetConfirmHops = 5, roomSteadyDb = 1.5),
-            "combo-s1.5-e15" to room.copy(preferTargets = true, offTargetConfirmHops = 5, roomSteadyDb = 1.5, minEnergyLeft = 0.15),
-            "final" to room.copy(preferTargets = true, offTargetConfirmHops = 5, roomSteadyDb = 1.5),
-            "final+start2" to room.copy(preferTargets = true, offTargetConfirmHops = 5, roomSteadyDb = 1.5, startConfirmHops = 2),
-            "combo+start2" to room.copy(preferTargets = true, offTargetConfirmHops = 5, startConfirmHops = 2),
+            "recommended" to TrackerOptions.Recommended,
+            "room" to room,
+            "prior" to TrackerOptions(preferTargets = true, offTargetConfirmHops = 5),
+            "recommended+start2" to TrackerOptions.Recommended.copy(startConfirmHops = 2),
         )
     }
 }

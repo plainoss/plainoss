@@ -23,6 +23,10 @@ package app.plainoss.tuner.dsp
  * - [startConfirmHops]: consecutive hops within [START_CENTS] needed to start any note (1 starts
  *   at once); steady strings pass, gliding speech does not.
  *
+ * - [harmonicRescue]: with strings known, when the autocorrelation finds no clear pitch or one
+ *   off every string, look for the strings' own harmonics in the spectrum ([StringHarmonics])
+ *   and take the best one whose salience reaches [harmonicMinSalience].
+ *
  * Tried on the bench and left out: spectral compression before the autocorrelation
  * (generalized autocorrelation; it flattens MPM's clarity so strings fall under the threshold),
  * a harmonic-share gate (rejects true notes before voices), a minimum-tracking room estimate
@@ -37,6 +41,8 @@ data class TrackerOptions(
     val preferTargets: Boolean = false,
     val offTargetConfirmHops: Int = 0,
     val startConfirmHops: Int = 1,
+    val harmonicRescue: Boolean = false,
+    val harmonicMinSalience: Double = 4.0,
 ) {
     companion object {
         /**

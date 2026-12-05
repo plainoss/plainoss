@@ -44,6 +44,7 @@ class Mpm(
     private val peaks = IntArray(maxLag / 2 + 1)
     private val noisePower = DoubleArray(autocorrelation.bins)
     private var noiseLearned = false
+    private val harmonics = if (options.harmonicRescue) StringHarmonics(sampleRate, windowSize) else null
 
     /**
      * Learns [frame] as background (hum, rumble, room noise). Later [detect] calls subtract the
@@ -73,6 +74,16 @@ class Mpm(
      * a stronger one elsewhere.
      */
     fun detect(frame: FloatArray, targetsHz: DoubleArray? = null): PitchEstimate? {
+        val estimate = detectPeriod(frame, targetsHz)
+        val harmonics = harmonics ?: return estimate
+        if (targetsHz == null || targetsHz.isEmpty()) return estimate
+        if (estimate != null && estimate.clarity >= PRIOR_MIN_CLARITY && nearTarget(estimate.hz, targetsHz)) return estimate
+        // Unclear, or clear but away from every string: look for a string's own harmonics.
+        val found = harmonics.find(signal, targetsHz, options.harmonicMinSalience) ?: return estimate
+        return PitchEstimate(found.hz, RESCUE_CLARITY)
+    }
+
+    private fun detectPeriod(frame: FloatArray, targetsHz: DoubleArray?): PitchEstimate? {
         removeMean(frame)
         var energy = 0.0
         for (i in 0 until windowSize) energy += signal[i] * signal[i]
@@ -217,5 +228,7 @@ class Mpm(
         /** Matches [PitchTracker.MIN_CLARITY]: a swap never produces an unclear pitch. */
         const val PRIOR_MIN_CLARITY = 0.85
         const val HARMONIC_TOLERANCE = 0.015
+        /** Clarity reported for a pitch found from a string's harmonics: clear enough to show. */
+        const val RESCUE_CLARITY = 0.9
     }
 }

@@ -27,16 +27,21 @@ Like AR Ruler and Sun Tracker, the UI lives in the Compose Multiplatform `ui` mo
 - Two opt-in benches use real recordings. `tools/tuner-bench/fetch.sh` prepares `~/.cache/plain-tuner-bench`: NSynth guitar and bass notes, DEMAND rooms, and rooms assembled by `make_noise.py` from Speech Commands and other NSynth instruments. It needs about 3.5 GB of downloads and numpy.
   - `RecordedBenchTest`: `TUNER_BENCH_DIR=~/.cache/plain-tuner-bench ./gradlew :shared:jvmTest --tests '*RecordedBench*' --info`.
   - `NoiseRobustnessBench` runs the tracker at the phones' 48 kHz with tuner-grade scoring: within 5 ¢, wrong, octave, silent, false pitch in the room alone, and time to lock. Run `--tests '*NoiseRobustnessBench*'`; `TUNER_BENCH_VARIANTS`, `TUNER_BENCH_STRIDE` and `TUNER_BENCH_OUT` select variants, subsample notes and write CSV.
-  - Results of 5 December 2026: 191 steady notes (102 bass), eight rooms (tap, exercise bike, dishes, pink, one talker, six-talker babble, other instruments, TV), averaged over the rooms. The recommended options keep clean results (86% within 5 ¢, 0% wrong).
+  - Results of 5 December 2026 (`TUNER_BENCH_NOISES=tap,bike,dishes,pink,talker,babble,music,tv`): 191 steady notes (102 bass), averaged over those eight rooms. The prior gets E standard or E A D G, as in Auto mode, so only 14 notes are on a string. The rest are like a string tuned far from its target or a note outside the tuning. Locked / within 5 ¢ / wrong:
 
-    | SNR | Plain tracker: locked / within 5 ¢ / wrong | Recommended: locked / within 5 ¢ / wrong |
-    |---|---|---|
-    | 10 dB | 93% / 73% / 5% | 94% / 75% / 3% |
-    | 5 dB | 74% / 48% / 10% | 88% / 62% / 5% |
-    | 0 dB | 30% / 18% / 15% | 53% / 31% / 12% |
+    | Notes and mode | SNR | Plain tracker | Recommended |
+    |---|---|---|---|
+    | On a string (Auto, Pick) | 10 dB | 96% / 77% / 3% | 99% / 80% / 2% |
+    | | 5 dB | 75% / 51% / 9% | 92% / 65% / 4% |
+    | | 0 dB | 30% / 19% / 13% | 57% / 36% / 9% |
+    | Off every string (Auto, Pick) | 10 dB | 92% / 73% / 5% | 88% / 73% / 7% |
+    | | 5 dB | 74% / 48% / 9% | 73% / 54% / 13% |
+    | | 0 dB | 30% / 18% / 16% | 31% / 21% / 19% |
+    | All notes, chromatic (room learning only) | 10 dB | 93% / 73% / 4% | 93% / 73% / 5% |
+    | | 5 dB | 74% / 48% / 9% | 85% / 59% / 10% |
+    | | 0 dB | 30% / 18% / 15% | 50% / 29% / 19% |
 
-    False pitch in the room alone falls from 24% to 19%. Other instruments remain the hardest room: 30% wrong at 10 to −5 dB, against 33% with the plain tracker. A single frame cannot separate a string from a louder sustained tone in the same register.
-
+    Clean results are unchanged. False pitch in the room alone falls from 24% to 18% with strings and rises to 27% in chromatic mode. Room learning raises wrong readings among other instruments (music room 33% → 42%). Off-string notes pay for the prior: about 80 ms later, and more of them pulled toward a string. Other instruments remain the hardest room in every mode: a single frame cannot separate a string from a louder sustained tone in the same register.
 ## Commands
 
 Use JDK 17 or 21.

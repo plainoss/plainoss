@@ -41,8 +41,9 @@ data class TrackerOptions(
     companion object {
         /**
          * What the app runs: learn steady rooms and prefer the tuning's strings. On the recorded
-         * noise bench (191 NSynth guitar and bass notes in eight rooms, 48 kHz) clean results
-         * hold and, at 5 dB SNR, notes locked rise from 74 % to 88 % and wrong readings halve.
+         * noise bench (NSynth guitar and bass in eight rooms, 48 kHz), for notes on a string at
+         * 5 dB SNR, notes locked rise from 75 % to 92 % and wrong readings fall from 9 % to 4 %;
+         * notes off every string lose a little (see the README table).
          */
         val Recommended = TrackerOptions(
             learnRoom = true,

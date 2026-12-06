@@ -27,6 +27,15 @@ package app.plainoss.tuner.dsp
  *   whose salience reaches [harmonicMinSalience]. Such a pitch continues the note shown at once
  *   but starts or switches to a note only after [harmonicStartHops] consecutive agreeing hops:
  *   other sounds have partials near a string now and then.
+ * - [voicingGate]: run the learned string detector ([StringVoicing]) beside the pitch detector
+ *   and show a pitch only while it gives a plucked string at least [voicingThreshold]: voices,
+ *   music and other instruments are periodic too, but are not strings. A frame it rejects counts
+ *   as unclear sound. Mains hum is still recognised and learned as before.
+ * - [voicingSemitoneCheck]: with [voicingGate], also drop a pitch more than
+ *   [VOICING_SEMITONES] from the semitone the detector hears. A pitch whole octaves away from
+ *   it passes when [voicingOctaveOk] (the detector hears pitch class better than octave).
+ * - [voicingRescueGate]: only [harmonicRescue] needs the detector's consent; pitches the
+ *   autocorrelation finds on its own pass ([voicingGate] covers both).
  *
  * Tried on the bench and left out: spectral compression before the autocorrelation
  * (generalized autocorrelation; it flattens MPM's clarity so strings fall under the threshold),
@@ -45,6 +54,11 @@ data class TrackerOptions(
     val harmonicRescue: Boolean = false,
     val harmonicMinSalience: Double = 4.0,
     val harmonicStartHops: Int = 4,
+    val voicingGate: Boolean = false,
+    val voicingThreshold: Double = 0.5,
+    val voicingSemitoneCheck: Boolean = false,
+    val voicingOctaveOk: Boolean = true,
+    val voicingRescueGate: Boolean = false,
 ) {
     companion object {
         /**
@@ -63,5 +77,7 @@ data class TrackerOptions(
 
         const val START_CENTS = 20.0
         const val ROOM_RUN_SECONDS = 0.4
+        /** How far a pitch may be from the semitone [StringVoicing] hears (a neighbour, with rounding). */
+        const val VOICING_SEMITONES = 1.5
     }
 }

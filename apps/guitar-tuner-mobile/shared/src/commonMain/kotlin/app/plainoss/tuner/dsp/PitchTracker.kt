@@ -42,6 +42,8 @@ class PitchTracker(
     var targetsHz: DoubleArray? = null
 
     private val mpm = Mpm(sampleRate, windowSize, minHz, maxHz, options = options)
+    /** The learned string detector, fed every sample; null unless an option uses it. */
+    private val voicing = if (options.voicingGate || options.voicingRescueGate) StringVoicing(sampleRate) else null
     private val ring = FloatArray(windowSize)
     private val frame = FloatArray(windowSize)
     private var writePos = 0
@@ -74,6 +76,7 @@ class PitchTracker(
             val s = samples[i]
             ring[writePos] = s
             writePos = if (writePos + 1 == windowSize) 0 else writePos + 1
+            voicing?.add(s)
             hopEnergy += s * s
             if (++hopFill == hopSize) {
                 reading = analyzeHop()
@@ -94,6 +97,7 @@ class PitchTracker(
         hopsSinceOnset = Int.MAX_VALUE / 2
         unclearHops = 0
         mpm.resetNoise()
+        voicing?.reset()
         roomMeanSquare = 0.0
         roomRun = 0
         hopsWithoutPitch = 0
@@ -130,11 +134,16 @@ class PitchTracker(
             else -> {
                 ring.copyInto(frame, 0, writePos, windowSize)
                 ring.copyInto(frame, windowSize - writePos, 0, writePos)
-                val estimate = mpm.detect(frame, targetsHz)
+                var estimate = mpm.detect(frame, targetsHz)
+                val string = voicing == null || voicing.stringProbability >= options.voicingThreshold
+                // A pitch rescued from harmonics stands only if the detector hears a string.
+                if (!string && estimate != null && estimate.fromHarmonics) estimate = null
                 clarity = estimate?.clarity ?: 0.0
-                val pitched = estimate != null && estimate.clarity >= MIN_CLARITY
+                val periodic = estimate != null && estimate.clarity >= MIN_CLARITY
                 // A steady pitch at a mains frequency with no pluck for a second is hum, not a string.
-                val hum = pitched && hopsSinceOnset > steadyHops && isMains(estimate!!.hz)
+                val hum = periodic && hopsSinceOnset > steadyHops && isMains(estimate!!.hz)
+                // Periodic sound that the detector does not take for a string is unclear sound.
+                val pitched = periodic && (!options.voicingGate || (string && semitoneAgrees(estimate!!.hz)))
                 if (pitched && !hum) {
                     roomRun = 0
                     hopsWithoutPitch = 0
@@ -163,6 +172,15 @@ class PitchTracker(
         if (!skipped) unclearHops = if (unclear && levelDb > NOISY_DB && smoothedCents.isNaN()) unclearHops + 1 else 0
         val hz = if (smoothedCents.isNaN()) null else A4_HZ * 2.0.pow(smoothedCents / 1200.0)
         return PitchReading(hz, clarity.toFloat(), levelDb.toFloat(), noisy = unclearHops > steadyHops)
+    }
+
+    /** [TrackerOptions.voicingSemitoneCheck]: [hz] is near the semitone the detector hears, or octaves from it. */
+    private fun semitoneAgrees(hz: Double): Boolean {
+        if (!options.voicingSemitoneCheck || voicing == null) return true
+        val distance = abs(69.0 + 12.0 * log2(hz / A4_HZ) - voicing.semitone)
+        if (distance <= TrackerOptions.VOICING_SEMITONES) return true
+        val octaves = kotlin.math.round(distance / 12.0)
+        return options.voicingOctaveOk && octaves >= 1.0 && abs(distance - 12.0 * octaves) <= TrackerOptions.VOICING_SEMITONES
     }
 
     private val steadyHops = (STEADY_SECONDS * sampleRate / hopSize).roundToInt()

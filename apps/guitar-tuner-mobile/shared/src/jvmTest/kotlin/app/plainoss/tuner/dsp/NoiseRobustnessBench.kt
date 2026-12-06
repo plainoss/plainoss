@@ -191,6 +191,36 @@ class NoiseRobustnessBench {
                 Variant("harm$t+room", both, Strings.Fixed),
                 Variant("harm$t+room-matched", both, Strings.Matched),
             )
+        } + voicingVariants()
+
+        /**
+         * The learned string gate ([StringVoicing]) in front of each tracker. The threshold is
+         * [TrackerOptions.voicingThreshold]'s default, chosen on validation data; TUNER_BENCH_TAUS
+         * (comma-separated) adds the same variants at other thresholds, named "…@0.3", for sweeps.
+         */
+        private fun voicingVariants(): List<Variant> {
+            val taus = listOf<Double?>(null) + System.getenv("TUNER_BENCH_TAUS")?.split(',').orEmpty().map { it.trim().toDouble() }
+            val harm = prior.copy(harmonicRescue = true, harmonicMinSalience = 3.0)
+            val both = TrackerOptions.Recommended.copy(harmonicRescue = true, harmonicMinSalience = 3.0)
+            return taus.flatMap { tau ->
+                fun gate(o: TrackerOptions) = o.copy(voicingGate = true, voicingThreshold = tau ?: o.voicingThreshold)
+                fun both(name: String, o: TrackerOptions): List<Variant> {
+                    val n = if (tau == null) name else "$name@$tau"
+                    return listOf(Variant(n, o, Strings.Fixed), Variant("$n-matched", o, Strings.Matched))
+                }
+                val at = if (tau == null) "" else "@$tau"
+                listOf(
+                    Variant("nn$at", gate(TrackerOptions())),
+                    Variant("nn+check$at", gate(TrackerOptions()).copy(voicingSemitoneCheck = true)),
+                    Variant("nn+check-strict$at", gate(TrackerOptions()).copy(voicingSemitoneCheck = true, voicingOctaveOk = false)),
+                ) + both("nn+recommended", gate(TrackerOptions.Recommended)) +
+                    both("nn+check+recommended", gate(TrackerOptions.Recommended).copy(voicingSemitoneCheck = true)) +
+                    both("nn+harm3", gate(harm)) +
+                    both("nn+recommended+harm3", gate(both)) +
+                    // Only the rescue asks the detector; clear pitches pass as before.
+                    both("nnr+harm3", harm.copy(voicingRescueGate = true, voicingThreshold = tau ?: harm.voicingThreshold)) +
+                    both("nnr+recommended+harm3", both.copy(voicingRescueGate = true, voicingThreshold = tau ?: both.voicingThreshold))
+            }
         }
     }
 }

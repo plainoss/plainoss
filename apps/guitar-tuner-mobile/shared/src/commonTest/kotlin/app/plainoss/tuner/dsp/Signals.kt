@@ -40,6 +40,18 @@ object Signals {
 
     fun cents(hz: Double, targetHz: Double): Double = Pitches.cents(hz, targetHz)
 
+    /** The signal of tools/tuner-voicing/exportp.py: a decaying 110 Hz pluck from 0.3 s, in noise. */
+    fun goldenPluck(rate: Int = 48000, seconds: Double = 1.6): FloatArray {
+        var seed = 12345L
+        return FloatArray((seconds * rate).toInt()) { i ->
+            seed = (seed * 1103515245L + 12345L) % 2147483648L
+            var x = 0.01 * (seed / 1073741824.0 - 1.0)
+            val t = i.toDouble() / rate - 0.3
+            if (t >= 0) for (k in 1..6) x += 0.2 / k * kotlin.math.exp(-1.5 * t) * sin(2.0 * PI * 110.0 * k * t)
+            x.toFloat()
+        }
+    }
+
     /** Feeds [signal] hop by hop and returns one reading per hop. */
     fun track(tracker: PitchTracker, signal: FloatArray): List<PitchReading> {
         val readings = ArrayList<PitchReading>()

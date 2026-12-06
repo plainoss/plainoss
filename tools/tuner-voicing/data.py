@@ -240,7 +240,7 @@ def tones(r, n):
 
 def room(r, src, n):
     """(signal at 16 kHz or None, kind)."""
-    kind = r.choice(["none", "steady", "talker", "babble", "music", "tv", "tones"], p=[0.1, 0.22, 0.14, 0.09, 0.28, 0.11, 0.06])
+    kind = r.choice(["none", "steady", "talker", "babble", "music", "tv", "tones"], p=[0.08, 0.15, 0.12, 0.08, 0.33, 0.17, 0.07])
     if kind == "none":
         return None, kind
     if kind == "steady":
@@ -323,7 +323,7 @@ def frame_energy(x, window, hop):
 
 
 def make_clip(seed, src):
-    """One clip: features [frames, BANDS] float32, string label and semitone class (-1: ignore)."""
+    """One clip: fine features [frames, FINE_BINS] float32, string label (-1: ignore), pitch bin (-1: none or ignore), room kind, SNR and the level [frames]."""
     r = np.random.default_rng(seed)
     window, hop, _ = F.sizes(RATE)
     pre, n = int(PRE_S * RATE) // hop * hop, int(CLIP_S * RATE)
@@ -349,8 +349,10 @@ def make_clip(seed, src):
             x = synthetic_pluck(r, midi)
         else:
             x = upsample((src.others if decoy else src.strings)[i].astype(np.float64) / 32768)
-        if r.random() < 0.6:
+        if r.random() < 0.8:
             x = recolour(r, x)
+        if not synthetic and r.random() < 0.3:  # a duller string: the note dies away sooner
+            x = x * np.exp(-np.arange(len(x)) / (r.uniform(0.3, 2.0) * RATE))
         if cents != 0.0:
             ratio = 2.0 ** (cents / 1200.0)
             x = np.interp(np.arange(int(len(x) / ratio)) * ratio, np.arange(len(x)), x)
@@ -381,7 +383,7 @@ def make_clip(seed, src):
         if decoy:
             decoys += placed
         else:
-            events.append({"x": placed, "class": int(round(midi)) - F.CLASS_FIRST_MIDI, "release": pre + start + release})
+            events.append({"x": placed, "class": int(round(midi)) - F.CLASS_FIRST_MIDI, "bin": F.pitch_bin(midi), "release": pre + start + release})
         start += int(r.uniform(0.5, 2.0) * RATE)
         if pre + start >= total - RATE // 4:
             break
@@ -390,7 +392,8 @@ def make_clip(seed, src):
     snr = float("nan")
     bed = None if bed16 is None else upsample(bed16)[:total]
     if placed_any and bed is not None:
-        snr = r.uniform(-8, 30) if r.random() < 0.9 else r.uniform(30, 50)
+        u = r.random()
+        snr = r.uniform(-8, 10) if u < 0.5 else r.uniform(10, 30) if u < 0.9 else r.uniform(30, 50)
         bed = bed * 10 ** (-snr / 20) / rms(bed[pre:])  # the first note has RMS 1 over its first second
     if events:
         notes = sum(e["x"] for e in events)
@@ -408,12 +411,14 @@ def make_clip(seed, src):
     power = F.frame_power(mix[pre:] * gain, RATE)
     if r.random() < 0.5:
         power = power * colouring(r, RATE)
-    feats = F.from_power(power, band_weights()).astype(np.float32)
+    feats, level = F.with_level(power, band_weights())
+    feats, level = feats.astype(np.float32), level.astype(np.float32)
 
     frames = feats.shape[0]
     first = pre // hop
     y = np.zeros(frames, dtype=np.int8)
     cls = np.full(frames, F.NONE, dtype=np.int8)
+    pb = np.full(frames, -1, dtype=np.int16)
     if events:
         room_e = frame_energy(others, window, hop)[first : first + frames]
         best = np.zeros(frames)
@@ -430,6 +435,7 @@ def make_clip(seed, src):
             unsure |= (en >= 10**-4.5 * peak_e) & ~sounding
             take = sounding & (en > best)
             cls[take] = e["class"]
+            pb[take] = e["bin"]
             best = np.where(take, en, best)
             positive |= sounding
         buried = positive & (best < room_e * 10**-1.5)
@@ -438,7 +444,8 @@ def make_clip(seed, src):
         y[ignore] = -1
         cls[ignore] = -1
         cls[(y == 0)] = F.NONE
-    return feats, y, cls, kind, snr
+        pb[y != 1] = -1
+    return feats, y, pb, kind, snr, level
 
 
 _WEIGHTS = None
@@ -447,7 +454,7 @@ _WEIGHTS = None
 def band_weights():
     global _WEIGHTS
     if _WEIGHTS is None:
-        _WEIGHTS = F.band_weights(RATE)
+        _WEIGHTS = F.fine_weights(RATE)
     return _WEIGHTS
 
 
@@ -455,8 +462,8 @@ _SRC = None
 
 
 def _work(seed):
-    f, y, c, kind, snr = make_clip(seed, _SRC)
-    return f.astype(np.float16), y, c, kind, snr
+    f, y, c, kind, snr, level = make_clip(seed, _SRC)
+    return f.astype(np.float16), y, c, kind, snr, level.astype(np.float16)
 
 
 def shard(root, split, seed, clips, out):
@@ -466,9 +473,9 @@ def shard(root, split, seed, clips, out):
     base = zlib.crc32(f"{split}-{seed}".encode()) * 1_000_003
     with mp.get_context("fork").Pool(max(1, os.cpu_count() - 1)) as pool:
         res = pool.map(_work, [base + i for i in range(clips)], chunksize=16)
-    kinds = sorted({k for *_, k, _ in res})
-    np.savez(out, x=np.stack([a[0] for a in res]), y=np.stack([a[1] for a in res]), c=np.stack([a[2] for a in res]),
-             kind=np.array([kinds.index(a[3]) for a in res], dtype=np.int8), kinds=np.array(kinds), snr=np.array([a[4] for a in res], dtype=np.float32))
+    kinds = sorted({a[3] for a in res})
+    np.savez(out, x=np.stack([a[0] for a in res]), y=np.stack([a[1] for a in res]), b=np.stack([a[2] for a in res]),
+             kind=np.array([kinds.index(a[3]) for a in res], dtype=np.int8), kinds=np.array(kinds), snr=np.array([a[4] for a in res], dtype=np.float32), m=np.stack([a[5] for a in res]))
 
 
 if __name__ == "__main__":

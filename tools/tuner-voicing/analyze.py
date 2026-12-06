@@ -35,7 +35,7 @@ for title, snrs in [("clean", ["99"]), ("20 dB", ["20"]), ("10 dB", ["10"]), ("5
     print("variant".ljust(30) + "".join(g.ljust(18) for g in GROUPS if (g == "clean") == (title == "clean")) + "  off-string(fixed, all rooms)")
     for v in variants:
         cells = []
-        chromatic = v == "baseline" or re.match(r"nn(\+check(-strict)?)?(@[\d.]+)?$", v)
+        chromatic = not re.search(r"recommended|harm|prior|room", v)
         for g, rooms in GROUPS.items():
             if (g == "clean") != (title == "clean"): continue
             cells.append(fmt(agg(v, rooms, snrs, None if "matched" in v or chromatic else True)).ljust(18))

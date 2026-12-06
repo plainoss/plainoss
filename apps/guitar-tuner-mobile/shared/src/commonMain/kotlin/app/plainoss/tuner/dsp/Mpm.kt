@@ -47,7 +47,7 @@ class Mpm(
     private val peaks = IntArray(maxLag / 2 + 1)
     private val noisePower = DoubleArray(autocorrelation.bins)
     private var noiseLearned = false
-    private val harmonics = if (options.harmonicRescue) StringHarmonics(sampleRate, windowSize) else null
+    private val harmonics = if (options.harmonicRescue || options.stringLead) StringHarmonics(sampleRate, windowSize, robust = options.stringLead) else null
 
     /**
      * Learns [frame] as background (hum, rumble, room noise). Later [detect] calls subtract the
@@ -79,6 +79,7 @@ class Mpm(
     fun detect(frame: FloatArray, targetsHz: DoubleArray? = null): PitchEstimate? {
         val estimate = detectPeriod(frame, targetsHz)
         val harmonics = harmonics ?: return estimate
+        if (!options.harmonicRescue) return estimate
         if (targetsHz == null || targetsHz.isEmpty()) return estimate
         // Only where the period is unclear: a clear pitch off every string is a fretted note or
         // another sound, which the string prior and the off-target confirmation deal with.
@@ -151,6 +152,16 @@ class Mpm(
             }
         }
         return PitchEstimate(sampleRate / refine(lag), min(clarity, 1.0))
+    }
+
+    private val oneTarget = DoubleArray(1)
+
+    /** The pitch [StringHarmonics] finds near [hz] in the frame last given to [detect], or null. */
+    fun harmonicsNear(hz: Double, minSalience: Double, cents: Double): PitchEstimate? {
+        val h = harmonics ?: return null
+        oneTarget[0] = hz
+        val found = h.find(signal, oneTarget, minSalience, cents) ?: return null
+        return PitchEstimate(found.hz, RESCUE_CLARITY, fromHarmonics = true)
     }
 
     private fun harmonicallyRelated(a: Double, b: Double): Boolean {

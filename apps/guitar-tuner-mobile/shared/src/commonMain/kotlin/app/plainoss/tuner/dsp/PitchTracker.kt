@@ -27,9 +27,9 @@ data class PitchReading(val hz: Double?, val clarity: Float, val levelDb: Float,
  * for [ONSET_SKIP_HOPS] hops. Raw pitches are smoothed in cents (median of the last
  * [MEDIAN_SIZE], then an EMA). A pitch more than [JUMP_CENTS] away from the current note is
  * ignored unless [JUMP_CONFIRM_HOPS] consecutive hops agree, which starts a new note. Without a
- * new pitch the last one is held for [HOLD_SECONDS]. With [TrackerOptions.voicingGate] a learned
- * detector ([StringVoicing]) listens beside the pitch detector, and a pitch counts only while it
- * hears a plucked string.
+ * new pitch the last one is held for [HOLD_SECONDS]. With [TrackerOptions.stringLead] a learned
+ * listener ([StringNet]) says whether a plucked string is sounding and near which pitch, and
+ * only the exact frequency is measured here, around that pitch.
  */
 class PitchTracker(
     val sampleRate: Int,
@@ -44,8 +44,14 @@ class PitchTracker(
     var targetsHz: DoubleArray? = null
 
     private val mpm = Mpm(sampleRate, windowSize, minHz, maxHz, options = options)
-    /** The learned string detector, fed every sample; null unless an option uses it. */
-    private val voicing = if (options.voicingGate || options.voicingRescueGate) StringVoicing(sampleRate) else null
+    /** The learned listener of [TrackerOptions.stringLead], fed every sample. */
+    private val net = if (options.stringLead) StringNet(sampleRate) else null
+    /** Test seam: stands in for the listener of [TrackerOptions.stringLead]; given the samples seen, returns the MIDI note sounding or null. */
+    internal var guide: ((Long) -> Int?)? = null
+    private var samplesSeen = 0L
+    private var sureHops = 0
+    private var doubtHops = 0
+    private var agreeHops = 0
     private val ring = FloatArray(windowSize)
     private val frame = FloatArray(windowSize)
     private var writePos = 0
@@ -78,7 +84,8 @@ class PitchTracker(
             val s = samples[i]
             ring[writePos] = s
             writePos = if (writePos + 1 == windowSize) 0 else writePos + 1
-            voicing?.add(s)
+            net?.add(s)
+            samplesSeen++
             hopEnergy += s * s
             if (++hopFill == hopSize) {
                 reading = analyzeHop()
@@ -99,7 +106,10 @@ class PitchTracker(
         hopsSinceOnset = Int.MAX_VALUE / 2
         unclearHops = 0
         mpm.resetNoise()
-        voicing?.reset()
+        net?.reset()
+        sureHops = 0
+        doubtHops = 0
+        agreeHops = 0
         roomMeanSquare = 0.0
         roomRun = 0
         hopsWithoutPitch = 0
@@ -137,16 +147,12 @@ class PitchTracker(
                 ring.copyInto(frame, 0, writePos, windowSize)
                 ring.copyInto(frame, windowSize - writePos, 0, writePos)
                 var estimate = mpm.detect(frame, targetsHz)
-                val string = voicing == null || voicing.stringProbability >= options.voicingThreshold
-                // A pitch rescued from harmonics stands only if the detector hears a string.
-                if (!string && estimate != null && estimate.fromHarmonics) estimate = null
+                if (options.stringLead) estimate = led(estimate)
                 clarity = estimate?.clarity ?: 0.0
                 val periodic = estimate != null && estimate.clarity >= MIN_CLARITY
                 // A steady pitch at a mains frequency with no pluck for a second is hum, not a string.
                 val hum = periodic && hopsSinceOnset > steadyHops && isMains(estimate.hz)
-                // Periodic sound that the detector does not take for a string is unclear sound.
-                val pitched = periodic && (!options.voicingGate || (string && semitoneAgrees(estimate.hz)))
-                if (pitched && !hum) {
+                if (periodic && !hum) {
                     roomRun = 0
                     hopsWithoutPitch = 0
                     accept(1200.0 * log2(estimate.hz / A4_HZ), estimate.fromHarmonics)
@@ -176,13 +182,41 @@ class PitchTracker(
         return PitchReading(hz, clarity.toFloat(), levelDb.toFloat(), noisy = unclearHops > steadyHops)
     }
 
-    /** [TrackerOptions.voicingSemitoneCheck]: [hz] is near the semitone the detector hears, or octaves from it. */
-    private fun semitoneAgrees(hz: Double): Boolean {
-        if (!options.voicingSemitoneCheck || voicing == null) return true
-        val distance = abs(69.0 + 12.0 * log2(hz / A4_HZ) - voicing.semitone)
-        if (distance <= TrackerOptions.VOICING_SEMITONES) return true
-        val octaves = kotlin.math.round(distance / 12.0)
-        return options.voicingOctaveOk && octaves >= 1.0 && abs(distance - 12.0 * octaves) <= TrackerOptions.VOICING_SEMITONES
+    /**
+     * [TrackerOptions.stringLead]: what the listener makes of this hop. Returns [estimate] when
+     * it is a clear period at the note the listener hears (or the note shown), else the pitch
+     * measured from the string's partials around that note, or null when the listener hears no
+     * string or nothing can be measured there.
+     */
+    private fun led(estimate: PitchEstimate?): PitchEstimate? {
+        val guided = guide
+        val heard = guided?.invoke(samplesSeen)
+        val p = if (guided != null) (if (heard != null) 1f else 0f) else net!!.stringProbability
+        val heardMidi = heard?.toDouble() ?: net!!.midi
+        val heardHz = A4_HZ * 2.0.pow((heardMidi - 69.0) / 12.0)
+        val held = !smoothedCents.isNaN()
+        val heldHz = if (held) A4_HZ * 2.0.pow(smoothedCents / 1200.0) else 0.0
+        val string = p >= options.leadKeep
+        sureHops = if (p >= options.leadStart) sureHops + 1 else 0
+        doubtHops = if (string) 0 else doubtHops + 1
+        // A clear period at the pitch the listener hears needs less of its confidence.
+        val agrees = p >= options.leadAgree && estimate != null && estimate.clarity >= MIN_CLARITY && abs(1200.0 * log2(estimate.hz / heardHz)) <= LEAD_CENTS
+        agreeHops = if (agrees) agreeHops + 1 else 0
+        val starts = sureHops >= LEAD_START_HOPS || agreeHops >= LEAD_START_HOPS
+        // The listener hears another note than the one shown: a new pluck.
+        val other = held && abs(1200.0 * log2(heardHz / heldHz)) > LEAD_CENTS
+        if (held && doubtHops >= LEAD_RELEASE_HOPS) clearNote()
+        val hz: Double
+        val span: Double
+        when {
+            starts && (!held || other) -> { hz = heardHz; span = LEAD_CENTS }
+            held && string -> { hz = heldHz; span = LEAD_HELD_CENTS }
+            else -> return null
+        }
+        if (estimate != null && estimate.clarity >= MIN_CLARITY && abs(1200.0 * log2(estimate.hz / hz)) <= span) return estimate
+        return mpm.harmonicsNear(hz, LEAD_SALIENCE, span)
+            // Nothing at the note shown: the string may have been retuned and plucked again.
+            ?: if (held && !other && span < LEAD_CENTS) mpm.harmonicsNear(heardHz, LEAD_SALIENCE, LEAD_CENTS) else null
     }
 
     private val steadyHops = (STEADY_SECONDS * sampleRate / hopSize).roundToInt()
@@ -332,6 +366,16 @@ class PitchTracker(
         private const val ROOM_CHANGE_RUNS = 3
         private const val ROOM_STEADY_ALPHA = 0.1
         private const val OFF_TARGET_CENTS = 150.0
+        /** [TrackerOptions.stringLead]: hops the listener must be sure (or agree with a clear period) to start a note. */
+        const val LEAD_START_HOPS = 3
+        /** Hops without a string after which the note shown is dropped, without the usual hold. */
+        const val LEAD_RELEASE_HOPS = 6
+        /** How far the frequency is searched around the pitch the listener hears (a third of a semitone apart, plus the string's own error). */
+        const val LEAD_CENTS = 100.0
+        /** How far it is searched around a note already shown: partials of other sounds further away are not the string. */
+        const val LEAD_HELD_CENTS = 40.0
+        /** Minimum [StringHarmonics] salience of the partials found there. */
+        const val LEAD_SALIENCE = 2.0
 
         private const val A4_HZ = 440.0
         private const val MIN_MEAN_SQUARE = 1e-12

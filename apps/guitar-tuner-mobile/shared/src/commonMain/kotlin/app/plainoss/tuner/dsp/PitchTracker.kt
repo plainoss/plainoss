@@ -27,7 +27,9 @@ data class PitchReading(val hz: Double?, val clarity: Float, val levelDb: Float,
  * for [ONSET_SKIP_HOPS] hops. Raw pitches are smoothed in cents (median of the last
  * [MEDIAN_SIZE], then an EMA). A pitch more than [JUMP_CENTS] away from the current note is
  * ignored unless [JUMP_CONFIRM_HOPS] consecutive hops agree, which starts a new note. Without a
- * new pitch the last one is held for [HOLD_SECONDS].
+ * new pitch the last one is held for [HOLD_SECONDS]. With [TrackerOptions.voicingGate] a learned
+ * detector ([StringVoicing]) listens beside the pitch detector, and a pitch counts only while it
+ * hears a plucked string.
  */
 class PitchTracker(
     val sampleRate: Int,
@@ -141,13 +143,13 @@ class PitchTracker(
                 clarity = estimate?.clarity ?: 0.0
                 val periodic = estimate != null && estimate.clarity >= MIN_CLARITY
                 // A steady pitch at a mains frequency with no pluck for a second is hum, not a string.
-                val hum = periodic && hopsSinceOnset > steadyHops && isMains(estimate!!.hz)
+                val hum = periodic && hopsSinceOnset > steadyHops && isMains(estimate.hz)
                 // Periodic sound that the detector does not take for a string is unclear sound.
-                val pitched = periodic && (!options.voicingGate || (string && semitoneAgrees(estimate!!.hz)))
+                val pitched = periodic && (!options.voicingGate || (string && semitoneAgrees(estimate.hz)))
                 if (pitched && !hum) {
                     roomRun = 0
                     hopsWithoutPitch = 0
-                    accept(1200.0 * log2(estimate!!.hz / A4_HZ), estimate.fromHarmonics)
+                    accept(1200.0 * log2(estimate.hz / A4_HZ), estimate.fromHarmonics)
                 } else if (hum) {
                     // Steady hum is learned and subtracted from later frames. Only hum: noise
                     // that comes and goes (voices, drums) would be subtracted where it is absent

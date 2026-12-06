@@ -43,6 +43,27 @@ Like AR Ruler and Sun Tracker, the UI lives in the Compose Multiplatform `ui` mo
 
     Clean results are unchanged. False pitch in the room alone falls from 24% to 18% with strings and rises to 27% in chromatic mode. Room learning raises wrong readings among other instruments (music room 33% → 42%). Off-string notes pay for the prior: about 80 ms later, and more of them pulled toward a string. Other instruments remain the hardest room in every mode: a single frame cannot separate a string from a louder sustained tone in the same register.
 
+- Experimental, off by default: a learned string detector (`StringVoicing`, `TrackerOptions.voicingGate`). A 65 000-parameter network (three convolutions over 90 semitone bands, a GRU, 166 000 multiply-adds per 21 ms step, 0.15 ms on a laptop JVM, 260 KB of weights in `StringVoicingWeights.kt`) hears whether a plucked string is sounding and at which semitone; the pitch itself still comes from MPM. With the gate, a pitch shows only while the detector gives a string at least 0.1; `voicingSemitoneCheck` also drops a pitch more than a semitone from the one it hears (octaves pass). Training is in `tools/tuner-voicing` (NSynth train, modelled plucks, Speech Commands; nothing from the bench).
+  - Results of 6 December 2026 on `NoiseRobustnessBench`, all 191 notes, each as an open string near pitch ("matched"). Locked / within 5 ¢ / wrong / pitch shown in the room alone:
+
+    | Room      | SNR   | Recommended           | With gate             | Gate and semitone check |
+    | --------- | ----- | --------------------- | --------------------- | ----------------------- |
+    | None      | clean | 96% / 86% / 0% / 0%   | 94% / 85% / 0% / 0%   | 94% / 85% / 0% / 0%     |
+    | Steady    | 20 dB | 95% / 84% / 1% / 0%   | 95% / 83% / 1% / 0%   | 95% / 83% / 1% / 0%     |
+    |           | 5 dB  | 91% / 64% / 0% / 0%   | 90% / 63% / 0% / 0%   | 89% / 63% / 0% / 0%     |
+    | Voices    | 20 dB | 95% / 82% / 2% / 26%  | 94% / 81% / 2% / 9%   | 94% / 82% / 1% / 9%     |
+    |           | 10 dB | 94% / 76% / 4% / 26%  | 92% / 74% / 4% / 12%  | 92% / 75% / 3% / 11%    |
+    |           | 5 dB  | 88% / 65% / 7% / 26%  | 83% / 60% / 7% / 12%  | 84% / 61% / 5% / 11%    |
+    |           | 0 dB  | 62% / 42% / 15% / 26% | 58% / 39% / 10% / 12% | 58% / 41% / 5% / 11%    |
+    | Music, TV | 20 dB | 95% / 80% / 3% / 45%  | 94% / 80% / 3% / 35%  | 94% / 80% / 2% / 26%    |
+    |           | 10 dB | 94% / 70% / 7% / 45%  | 93% / 70% / 7% / 38%  | 90% / 67% / 6% / 28%    |
+    |           | 5 dB  | 80% / 51% / 17% / 45% | 77% / 49% / 17% / 38% | 73% / 49% / 12% / 28%   |
+    |           | 0 dB  | 49% / 29% / 33% / 46% | 45% / 26% / 31% / 38% | 41% / 22% / 20% / 27%   |
+
+  - It is not in `Recommended` because it is not free: the four clean notes lost are one synthetic bass played high, and in loud voices or music 4 to 7 in 100 notes no longer lock. Lock time is unchanged (0.23 to 0.29 s). Notes off every string (E standard) lose 1 to 4 points of locks and gain nothing but fewer wrong readings (5 dB: 13% to 8%).
+  - Gating only the harmonic rescue (`voicingRescueGate`) does not tame it: music fools the rescue while the string is sounding, when the detector rightly says "string".
+  - What limits it is the variety of instruments it has heard (274 guitars and basses): a larger network only learns those better, and a piano or a second guitar is a string to it.
+
 ## Commands
 
 Use JDK 17 or 21.

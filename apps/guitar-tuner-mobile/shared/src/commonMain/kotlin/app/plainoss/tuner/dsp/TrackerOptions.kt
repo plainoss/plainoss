@@ -37,6 +37,13 @@ package app.plainoss.tuner.dsp
  * - [voicingRescueGate]: only [harmonicRescue] needs the detector's consent; pitches the
  *   autocorrelation finds on its own pass ([voicingGate] covers both).
  *
+ * The voicing options are experimental and not in [Recommended]. On the bench, for an open
+ * string near pitch, the gate with the semitone check halves the pitches shown in a room of
+ * voices or music alone (26 % to 9 %, 45 % to 26 % of hops) and cuts wrong readings while a
+ * string plays, but 2 % of clean notes (one synthetic bass) and 4 to 7 % of notes in music at
+ * 10 dB and below no longer lock; see the README. [voicingThreshold] was chosen on validation
+ * data as the highest that costs nothing on clean notes and at 20 dB there.
+ *
  * Tried on the bench and left out: spectral compression before the autocorrelation
  * (generalized autocorrelation; it flattens MPM's clarity so strings fall under the threshold),
  * a harmonic-share gate (rejects true notes before voices), a minimum-tracking room estimate
@@ -55,7 +62,7 @@ data class TrackerOptions(
     val harmonicMinSalience: Double = 4.0,
     val harmonicStartHops: Int = 4,
     val voicingGate: Boolean = false,
-    val voicingThreshold: Double = 0.5,
+    val voicingThreshold: Double = 0.1,
     val voicingSemitoneCheck: Boolean = false,
     val voicingOctaveOk: Boolean = true,
     val voicingRescueGate: Boolean = false,

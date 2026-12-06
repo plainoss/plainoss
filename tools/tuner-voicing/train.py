@@ -53,9 +53,13 @@ def main():
         tot = 0.0
         for i in range(len(x) // a.batch):
             j = perm[i * a.batch : (i + 1) * a.batch]
-            bx = x[j].to(dev).float()
-            # Random start inside the clip, so the state at "frame 0" is not always a clip start.
-            bce, ce, _ = losses(model, bx, y[j].to(dev), c[j].to(dev))
+            bx, by, bc = x[j].to(dev).float(), y[j].to(dev), c[j].to(dev)
+            if i % 2 == 1:
+                # Two clips end to end: the state must survive whatever came before, as it
+                # does on a phone that listens for minutes.
+                h = len(j) // 2
+                bx, by, bc = (torch.cat([t[:h], t[h : 2 * h]], dim=1) for t in (bx, by, bc))
+            bce, ce, _ = losses(model, bx, by, bc)
             loss = bce + 0.5 * ce
             opt.zero_grad()
             loss.backward()

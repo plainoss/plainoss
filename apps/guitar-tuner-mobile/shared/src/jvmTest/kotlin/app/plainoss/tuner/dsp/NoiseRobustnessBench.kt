@@ -51,7 +51,7 @@ class NoiseRobustnessBench {
         private fun p(n: Int, d: Int) = if (d == 0) "   -" else "${(100.0 * n / d).roundToInt()}%".padStart(4)
         fun row() = "${p(c5, hops)} ${p(c10, hops)}  ${p(wrong, hops)} ${p(octave, hops)}  ${p(silent, hops)}  ${p(leadPitched, leadHops)}  " +
             "${p(locked, trials)} ${if (locked == 0) "    -" else "%.2fs".format(lockSum / locked)}"
-        fun csv() = listOf(hops, c5, c10, wrong, octave, silent, leadHops, leadPitched, trials, locked, "%.3f".format(lockSum)).joinToString(",")
+        fun csv() = listOf(hops, c5, c10, wrong, octave, silent, leadHops, leadPitched, trials, locked, "%.3f".format(java.util.Locale.ROOT, lockSum)).joinToString(",")
     }
 
     @Test
@@ -203,7 +203,8 @@ class NoiseRobustnessBench {
             val harm = prior.copy(harmonicRescue = true, harmonicMinSalience = 3.0)
             val both = TrackerOptions.Recommended.copy(harmonicRescue = true, harmonicMinSalience = 3.0)
             return taus.flatMap { tau ->
-                fun gate(o: TrackerOptions) = o.copy(voicingGate = true, voicingThreshold = tau ?: o.voicingThreshold)
+                fun thresholds(o: TrackerOptions) = o.copy(voicingThreshold = tau ?: o.voicingThreshold)
+                fun gate(o: TrackerOptions) = thresholds(o).copy(voicingGate = true)
                 fun both(name: String, o: TrackerOptions): List<Variant> {
                     val n = if (tau == null) name else "$name@$tau"
                     return listOf(Variant(n, o, Strings.Fixed), Variant("$n-matched", o, Strings.Matched))
@@ -218,8 +219,8 @@ class NoiseRobustnessBench {
                     both("nn+harm3", gate(harm)) +
                     both("nn+recommended+harm3", gate(both)) +
                     // Only the rescue asks the detector; clear pitches pass as before.
-                    both("nnr+harm3", harm.copy(voicingRescueGate = true, voicingThreshold = tau ?: harm.voicingThreshold)) +
-                    both("nnr+recommended+harm3", both.copy(voicingRescueGate = true, voicingThreshold = tau ?: both.voicingThreshold))
+                    both("nnr+harm3", thresholds(harm).copy(voicingRescueGate = true)) +
+                    both("nnr+recommended+harm3", thresholds(both).copy(voicingRescueGate = true))
             }
         }
     }

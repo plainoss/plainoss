@@ -82,6 +82,11 @@ class Sources:
         total = sum(w for w, _ in self.kinds)
         self.kind_p = [w / total for w, _ in self.kinds]
         self.others = load(f"{split}_others.npy")
+        # Lone notes of these are shown as "not a string". Pianos, other keyboards and mallets
+        # are left out: struck strings and bars ring like plucked ones, and telling them from
+        # the training guitars teaches the guitars' timbre, not what a string is.
+        families = [m["family"] for m in json.load(open(os.path.join(root, f"{split}_others.json")))]
+        self.decoys = np.array([i for i, f in enumerate(families) if f not in ("keyboard", "mallet")])
         self.words = load(f"{split}_words.npy")
         self.backgrounds = load("backgrounds.npy")
 
@@ -279,6 +284,37 @@ def recolour(r, x):
     return np.fft.irfft(np.fft.rfft(x) * 10 ** (np.clip(db, -15, 15) / 20), len(x))
 
 
+def synthetic_pluck(r, midi):
+    """A plucked string from first principles, 4 s at 48 kHz: partials at k·f0·sqrt(1 + B·k²)
+    (stiffness), strengths set by where the string is plucked, each decaying faster the higher
+    it is, after a short noisy attack. Wide random ranges, so that "string" is not just the
+    timbre of the recorded instruments."""
+    f0 = 440.0 * 2.0 ** ((midi - 69) / 12.0)
+    n = 4 * RATE
+    t = np.arange(n) / RATE
+    stiff = 10 ** r.uniform(-5.0, -3.3)
+    pick, roll = r.uniform(0.06, 0.45), r.uniform(0.5, 1.8)
+    t60 = r.uniform(0.6, 6.0) * (110.0 / f0) ** r.uniform(0.0, 0.5)
+    damp, power = r.uniform(0.03, 0.6), r.uniform(1.0, 2.0)
+    beat = r.random() < 0.25
+    x = np.zeros(n)
+    for k in range(1, 61):
+        fk = k * f0 * np.sqrt(1.0 + stiff * k * k)
+        if fk > 7500.0:
+            break
+        amp = (abs(np.sin(np.pi * k * pick)) + 0.05) / k**roll * np.exp(r.normal(0, 0.3))
+        m = min(n, int(RATE * 1.3 * max(t60 / (1.0 + damp * (k - 1) ** power), 0.02)) + 1)  # until -78 dB
+        env = np.exp(-6.91 * t[:m] / (t60 / (1.0 + damp * (k - 1) ** power)))
+        x[:m] += amp * env * np.sin(2 * np.pi * fk * t[:m] + r.uniform(0, 6.28))
+        if beat:  # the string's second polarisation, slightly detuned
+            x[:m] += amp * r.uniform(0.2, 0.8) * env * np.sin(2 * np.pi * fk * (1 + r.uniform(-1.5e-3, 1.5e-3)) * t[:m] + r.uniform(0, 6.28))
+    x *= 1.0 - np.exp(-t / r.uniform(2e-4, 4e-3))
+    m = int(0.1 * RATE)
+    burst = np.convolve(r.standard_normal(m), np.ones(r.integers(1, 40)) / 6.0, "same") * np.exp(-t[:m] / r.uniform(0.003, 0.03))
+    x[:m] += r.uniform(0.0, 0.4) * burst * rms(x[:RATE]) / (rms(burst) + 1e-12)
+    return x
+
+
 def frame_energy(x, window, hop):
     cs = np.concatenate([[0.0], np.cumsum(np.square(x))])
     n = (len(x) - window) // hop + 1
@@ -300,14 +336,19 @@ def make_clip(seed, src):
     start = int(r.uniform(-1.0, 2.6) * RATE) if r.random() < 0.85 else int(r.uniform(-1.2, 0.0) * RATE)
     for e in range(count):
         decoy = r.random() < 0.35
-        i = r.integers(len(src.others)) if decoy else src.draw_string(r)
+        synthetic = not decoy and r.random() < 0.3
+        i = src.decoys[r.integers(len(src.decoys))] if decoy else src.draw_string(r)
         # Mostly a string out of tune; sometimes a bigger shift, which also changes the timbre.
         u = r.random()
         cents = 0.0 if u < 0.2 else r.uniform(-70, 70) if u < 0.75 else r.uniform(-300, 300)
         midi = 60 if decoy else src.string_midi[i] + cents / 100.0
         if not F.CLASS_FIRST_MIDI - 0.5 < midi < F.CLASS_FIRST_MIDI + F.NONE - 0.5:
             cents = 0.0
-        x = upsample((src.others if decoy else src.strings)[i].astype(np.float64) / 32768)
+        if synthetic:
+            midi, cents = r.uniform(F.CLASS_FIRST_MIDI - 0.4, F.CLASS_FIRST_MIDI + F.NONE - 0.6), 0.0
+            x = synthetic_pluck(r, midi)
+        else:
+            x = upsample((src.others if decoy else src.strings)[i].astype(np.float64) / 32768)
         if r.random() < 0.6:
             x = recolour(r, x)
         if cents != 0.0:
@@ -319,7 +360,7 @@ def make_clip(seed, src):
             continue
         x = x / level * (1.0 if not placed_any else 10 ** (r.uniform(-8, 8) / 20))
         placed_any = True
-        release = int(3.0 * RATE / ratio)
+        release = len(x) if synthetic else int(3.0 * RATE / ratio)
         if r.random() < 0.35:  # damped by hand before the release
             cut = int(r.uniform(0.4, 2.8) * RATE)
             fade = int(r.uniform(0.01, 0.08) * RATE)
@@ -340,7 +381,7 @@ def make_clip(seed, src):
         if decoy:
             decoys += placed
         else:
-            events.append({"x": placed, "class": int(round(src.string_midi[i] + cents / 100.0)) - F.CLASS_FIRST_MIDI, "release": pre + start + release})
+            events.append({"x": placed, "class": int(round(midi)) - F.CLASS_FIRST_MIDI, "release": pre + start + release})
         start += int(r.uniform(0.5, 2.0) * RATE)
         if pre + start >= total - RATE // 4:
             break

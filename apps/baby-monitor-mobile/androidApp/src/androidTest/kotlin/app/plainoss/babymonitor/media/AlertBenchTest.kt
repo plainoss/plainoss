@@ -204,17 +204,18 @@ class AlertBenchTest {
      */
     private fun roomSeconds(x: FloatArray, windows: Int): Array<FloatArray> {
         val room = RoomLevel()
-        val bySecond = mutableListOf<Float>()
+        // What the room level handed out at the end of each second (nothing while it warms up), in step with time.
+        val bySecond = mutableListOf<FloatArray>()
         val frame = RATE / RoomLevel.FRAMES_PER_S
         for (f in 0 until x.size / frame) {
             var s = 0.0
             for (i in f * frame until (f + 1) * frame) s += x[i] * x[i]
             val rms = sqrt(s / frame)
             room.addFrame((if (rms < 1e-6) -120.0 else 20 * kotlin.math.log10(rms)).coerceIn(-70.0, -10.0).toFloat())
-            if ((f + 1) % RoomLevel.FRAMES_PER_S == 0) bySecond += room.takeSeconds().toList()
+            if ((f + 1) % RoomLevel.FRAMES_PER_S == 0) bySecond += room.takeSeconds()
         }
         fun done(k: Int) = (((SETTLE_S * 1000L + at(k)) / 1000).toInt()).coerceAtMost(bySecond.size)
-        return Array(windows) { k -> bySecond.subList(if (k == 0) 0 else done(k - 1), done(k)).toFloatArray() }
+        return Array(windows) { k -> bySecond.subList(if (k == 0) 0 else done(k - 1), done(k)).flatMap { it.toList() }.toFloatArray() }
     }
 
     /** 30 s of steady noise: white, or pink (Paul Kellet's filter), like a white-noise machine. */

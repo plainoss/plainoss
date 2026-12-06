@@ -351,7 +351,8 @@ final class PlatformTests: XCTestCase {
             for i in x.indices { x[i] = max(-1, min(1, x[i])) }
             // The level side, as the app's LevelMeter (20 ms frames, −70…−10 dBFS) feeds RoomLevel.
             let level = RoomLevel()
-            var aboveBySecond: [Float] = []
+            // What the room level handed out at the end of each second (nothing while it warms up), in step with time.
+            var aboveBySecond: [[Float]] = []
             for f in 0..<(x.count / 320) {
                 var sum: Float = 0
                 for v in x[(f * 320)..<((f + 1) * 320)] { sum += v * v }
@@ -359,7 +360,7 @@ final class PlatformTests: XCTestCase {
                 level.addFrame(db: max(-70, min(-10, rms < 1e-6 ? -120 : 20 * log10(rms))))
                 if (f + 1) % 50 == 0 {
                     let taken = level.takeSeconds()
-                    for i in 0..<taken.size { aboveBySecond.append(taken.get(index: i)) }
+                    aboveBySecond.append((0..<taken.size).map { taken.get(index: $0) })
                 }
             }
             let windows = (x.count - settle) / YamnetClassifier.hop
@@ -372,7 +373,7 @@ final class PlatformTests: XCTestCase {
             // Each window gets the seconds of room level finished since the window before, as the engine takes them.
             func done(_ k: Int) -> Int { min(aboveBySecond.count, (settleS * 1000 + Int(at(k))) / 1000) }
             let seconds: [KotlinFloatArray] = (0..<windows).map { k in
-                let part = Array(aboveBySecond[(k == 0 ? 0 : done(k - 1))..<done(k)])
+                let part = aboveBySecond[(k == 0 ? 0 : done(k - 1))..<done(k)].flatMap { $0 }
                 let array = KotlinFloatArray(size: Int32(part.count))
                 for (i, v) in part.enumerated() { array.set(index: Int32(i), value: v) }
                 return array

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">অ্যালার্ট</string>
+    <string name="channel_alerts_description">শিশুর ঘরে শব্দ, সংযোগ বিচ্ছিন্ন আর কম চার্জ</string>
+    <string name="channel_status">নজর রাখা</string>
+    <string name="channel_status_description">এই ফোন নজর রাখার সময় দেখানো হয়</string>
+
+    <string name="notification_stopped_title">নজর রাখা বন্ধ হয়েছে</string>
+    <string name="notification_stopped_text">Android ব্যাকগ্রাউন্ডে এটি বন্ধ করে দিয়েছে। আবার চালু করতে ট্যাপ করুন।</string>
+
+    <string name="stop_confirm_title">নজর রাখা বন্ধ করবেন?</string>
+    <string name="stop_confirm_text">অভিভাবকদের ফোনে শিশুর ঘরের শব্দ আর শোনা যাবে না।</string>
+    <string name="stop_confirm_text_parent">এই ফোন শোনা বন্ধ করবে। আপনি ওটাও বন্ধ না করলে শিশুর ফোন শুনতে থাকবে।</string>
+    <string name="stop_confirm_yes">থামান</string>
+    <string name="stop_confirm_no">শোনা চালু রাখুন</string>
+</resources>

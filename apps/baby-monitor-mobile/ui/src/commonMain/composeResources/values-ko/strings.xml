@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App name, shown under the launcher icon and in the top of the welcome screen. -->
+    <string name="app_name">Baby Monitor</string>
+
+    <!-- Welcome: choose what this phone does. -->
+    <string name="role_title">이 휴대폰의 역할은?</string>
+    <string name="role_subtitle">휴대폰 두 대를 사용합니다. 한 대는 아기 곁에, 한 대는 내 곁에 둡니다. 아기 방에는 쓰지 않는 휴대폰을 활용하면 좋습니다.</string>
+    <string name="role_nursery_hint">아기 방에서 소리를 듣습니다</string>
+    <string name="role_parent_hint">아기 소리를 듣고 알림을 받습니다</string>
+    <string name="role_privacy">계정이 필요 없습니다. 아무것도 녹음되거나 서버에 저장되지 않습니다.</string>
+
+    <!-- Permission explanations before the system prompt. -->
+    <string name="perm_mic_title">소리를 들을 수 있게 해 주세요</string>
+    <string name="perm_mic_body">아기 쪽 휴대폰은 아기 소리를 듣기 위해 마이크가 필요합니다. 소리는 암호화되어 내 휴대폰으로 바로 전달되며 절대 녹음되지 않습니다.</string>
+    <string name="perm_camera_title">원할 때 영상으로</string>
+    <string name="perm_camera_body">카메라를 허용하면 내 휴대폰에서 아기를 볼 수 있습니다. 카메라는 보고 있는 동안에만 켜집니다.</string>
+    <string name="perm_allow">허용</string>
+    <string name="perm_skip">나중에</string>
+    <string name="perm_denied">권한이 꺼져 있습니다. 설정에서 켤 수 있습니다.</string>
+    <string name="perm_open_settings">설정 열기</string>
+    <string name="perm_battery_title">밤새 계속 작동하도록</string>
+    <string name="perm_battery_body">Baby Monitor가 배터리 제한 없이 실행되도록 허용하세요. 자는 동안 휴대폰이 앱을 멈추지 않습니다.</string>
+
+    <!-- Pairing on the baby phone. -->
+    <string name="pair_show_title">내 휴대폰으로 스캔하세요</string>
+    <string name="pair_show_body">내 휴대폰에서 Baby Monitor를 열고 ‘부모 휴대폰’를 선택하세요.</string>
+    <string name="pair_or_code">또는 이 코드를 입력하세요</string>
+    <!-- %1$s is a time like 9:41 (minutes:seconds). -->
+    <string name="pair_waiting">내 휴대폰을 기다리는 중…</string>
+    <string name="pair_preparing">코드를 받는 중…</string>
+    <string name="pair_failed_network">페어링 서비스에 연결할 수 없습니다. 이 휴대폰의 인터넷 연결을 확인하세요.</string>
+    <string name="pair_failed_generic">페어링 중에 문제가 발생했습니다.</string>
+    <string name="pair_retry">다시 시도</string>
+
+    <!-- Pairing on the parent phone. -->
+    <string name="scan_title">아기 쪽 휴대폰을 비춰 주세요</string>
+    <string name="scan_body">화면에 QR 코드가 표시되어 있습니다.</string>
+    <string name="scan_type_code">코드 직접 입력</string>
+    <string name="scan_need_camera">코드를 스캔하려면 카메라를 허용하거나, 6자리 코드를 직접 입력하세요.</string>
+    <string name="code_title">코드 입력</string>
+    <string name="code_body">아기 쪽 휴대폰의 QR 코드 아래에 있습니다.</string>
+    <string name="code_scan_instead">스캔하기</string>
+    <string name="code_delete">삭제</string>
+    <string name="joining">페어링 중…</string>
+    <string name="err_code_wrong">코드가 일치하지 않습니다. 아기 쪽 휴대폰을 확인하세요.</string>
+    <string name="err_code_expired">코드가 만료되었습니다. 아기 쪽 휴대폰에 새 코드가 표시됩니다.</string>
+    <string name="err_rate_limited">시도 횟수가 너무 많습니다. 몇 분 후에 다시 시도하세요.</string>
+    <string name="err_room_full">이 아기 쪽 휴대폰은 이미 휴대폰 5대와 페어링되어 있습니다. 먼저 한 대의 페어링을 해제하세요.</string>
+    <string name="err_not_code">Baby Monitor 코드가 아닙니다.</string>
+    <string name="err_network">연결되지 않았습니다. 인터넷을 확인하고 다시 시도하세요.</string>
+
+    <!-- After pairing. -->
+    <string name="paired_title">페어링 완료</string>
+    <string name="paired_nursery_body">내 휴대폰과 연결되었습니다. 이제 매일 밤 집에서든 밖에서든 두 휴대폰이 서로를 찾아 연결됩니다.</string>
+    <!-- %1$s is the other phone's name, like "Pixel 8". -->
+    <string name="paired_with">%1$s와(과) 페어링됨</string>
+    <string name="paired_parent_body">이제 매일 밤 집에서든 밖에서든 두 휴대폰이 서로를 찾아 연결됩니다.</string>
+    <string name="baby_name_label">아기 이름(선택)</string>
+    <string name="baby_default">아기</string>
+    <string name="setup_tips_title">첫날 밤을 위한 준비</string>
+    <string name="tip_place">아기 쪽 휴대폰은 아기 침대에서 1m 이상 떨어진 곳에, 케이블까지 아기 손이 닿지 않게 두세요.</string>
+    <string name="tip_power">충전기를 연결하세요. 밤새 들으면 배터리를 약 3분의 1 정도 사용합니다.</string>
+    <string name="tip_test">그 휴대폰에서 테스트 알림을 재생하고 내 휴대폰에 알림이 오는지 확인하세요.</string>
+    <string name="test_alert">테스트 알림 재생</string>
+    <string name="test_alert_sent">내 휴대폰으로 테스트 알림을 보냈습니다</string>
+    <string name="start_listening">듣기 시작</string>
+    <string name="start_monitoring">모니터링 시작</string>
+    <string name="not_medical">의료기기가 아닙니다. 호흡을 감지하지 않으며 안전한 수면 수칙을 대신하지 않습니다.</string>
+
+    <!-- Home when paired but idle. -->
+    <string name="home_nursery_title">아기 쪽 휴대폰</string>
+    <string name="home_nursery_body">방을 나가기 전에 시작하세요. 화면은 어두워지고 계속 소리를 듣습니다.</string>
+    <string name="add_parent_phone">휴대폰 추가</string>
+    <string name="settings">설정</string>
+
+    <!-- Nursery night screen. -->
+    <!-- %1$s is the baby's name or "your baby". -->
+    <string name="nursery_listening">듣는 중</string>
+    <string name="nursery_hold_to_stop">길게 눌러 중지</string>
+    <!-- %1$d is a number of phones, 2 or more. -->
+    <string name="nursery_connecting">인터넷에 연결하는 중…</string>
+    <string name="nursery_camera_on">카메라 켜짐 · 누군가 보는 중</string>
+    <string name="nursery_parent_talking">부모님이 말하는 중</string>
+    <string name="nursery_no_mic">마이크를 사용할 수 없습니다. 설정에서 허용한 후 다시 시작하세요.</string>
+    <string name="nursery_no_detection">이 휴대폰에서 소리 감지를 시작하지 못해 부모에게 알림이 가지 않습니다. 앱을 다시 시작하세요.</string>
+    <string name="nursery_unpaired">이 휴대폰의 페어링이 해제되었습니다. 계속 모니터링하려면 다시 페어링하세요.</string>
+    <!-- %1$d percent battery. -->
+    <string name="nursery_battery">배터리 %1$d%</string>
+    <string name="nursery_battery_charging">%1$d% · 충전 중</string>
+    <string name="nursery_plug_in">밤에는 충전기를 연결하세요</string>
+
+    <!-- Parent monitor. -->
+    <string name="state_quiet">조용함</string>
+    <string name="state_stirring">뒤척임</string>
+    <string name="state_crying">울음</string>
+    <string name="state_baby">소리 내는 중</string>
+    <string name="state_sound">방 안 소리</string>
+    <!-- %1$s is a duration like "2 h 14 min". -->
+    <string name="for_duration">%1$s째</string>
+    <string name="sound_off_until_needed">필요할 때만 소리가 납니다</string>
+    <string name="hearing_now">아기 방 소리를 듣는 중</string>
+    <string name="hero_sound_off">여기서 소리 꺼짐</string>
+    <string name="mode_alerts">알림: %1$s</string>
+    <string name="mode_live">모든 소리 재생</string>
+    <string name="act_watch">보기</string>
+    <string name="act_talk">말하기</string>
+    <string name="act_glow">조명</string>
+    <string name="alert_me_for">알림 받을 소리</string>
+    <string name="am_crying">울음</string>
+    <string name="am_crying_body">아기가 울 때만 알립니다. 칭얼거림, 옹알이 등 다른 소리에는 깨우지 않습니다.</string>
+    <string name="am_baby">아기 소리</string>
+    <string name="am_baby_body">울음, 칭얼거림, 옹알이, 웃음, 부르는 소리. 다른 소음은 제외됩니다.</string>
+    <string name="am_sound">모든 소리</string>
+    <string name="am_sound_body">방의 평소 소리보다 확실히 큰 모든 소리. 선풍기나 백색소음은 포함되지 않습니다.</string>
+    <!-- %1$s is a percentage like "40%". -->
+    <string name="hears_now">들리는 소리: %1$s</string>
+    <string name="hears_quiet">조용한 방</string>
+    <string name="hears_crying">울음</string>
+    <string name="hears_baby">아기 소리</string>
+    <string name="hears_talking">말소리</string>
+    <string name="hears_music">음악이나 노래</string>
+    <string name="hears_breathing">숨소리나 코골이</string>
+    <string name="hears_coughing">기침이나 재채기</string>
+    <string name="hears_noise">기타 소리</string>
+    <string name="hears_detail_title">아기 쪽에서 들리는 소리</string>
+    <string name="hears_detail_open">자세히</string>
+    <string name="hears_detail_waiting">아기 쪽 휴대폰을 기다리는 중…</string>
+    <!-- YAMNet is the name of the sound model; keep it as is. -->
+    <string name="hears_detail_note">이름은 YAMNet 소리 모델에서 가져왔으며 영어입니다.</string>
+    <string name="percent">%1$d%</string>
+    <string name="tonight">오늘 밤</string>
+    <string name="started_monitoring">모니터링 시작</string>
+    <!-- %1$s is like "8 s" or "2 min". -->
+    <string name="nursery_battery_short">아기 쪽 %1$d%</string>
+    <string name="nursery_battery_low">아기 쪽 휴대폰 배터리 부족: %1$d%. 충전기를 연결하세요.</string>
+    <string name="mic_needed_to_talk">아기에게 말하려면 마이크를 허용하세요.</string>
+    <string name="stop">중지</string>
+    <string name="cancel">취소</string>
+    <string name="security_problem">아기 쪽 휴대폰의 신원을 확인할 수 없어 연결하지 않았습니다. 페어링을 해제하고 다시 페어링하세요.</string>
+    <string name="unpaired_body">아기 쪽 휴대폰의 페어링이 해제되었습니다. 계속 모니터링하려면 다시 페어링하세요.</string>
+    <string name="pair_again">다시 페어링</string>
+
+    <!-- Video. -->
+    <string name="video_live">LIVE</string>
+    <string name="video_starting">카메라를 켜는 중…</string>
+    <string name="video_no_camera">아기 쪽 휴대폰에 카메라 권한이 없습니다.</string>
+    <string name="video_full">전체 화면</string>
+    <string name="video_exit_full">전체 화면 종료</string>
+    <string name="video_close">영상 중지</string>
+    <string name="video_pin">계속 켜기</string>
+    <!-- %1$d minutes. -->
+    <string name="video_auto_off">%1$d분 후 꺼짐</string>
+
+    <!-- Alert. -->
+    <!-- %1$s is the baby's name. -->
+    <string name="alert_crying">%1$s이(가) 울고 있어요</string>
+    <string name="alert_baby">%1$s이(가) 소리를 내고 있어요</string>
+    <string name="alert_sound">아기 방에서 소리가 나요</string>
+    <string name="alert_test">테스트 알림</string>
+    <!-- %1$s is a duration like 0:12. -->
+    <string name="alert_for">%1$s째 · 아기 방 소리를 듣는 중</string>
+    <string name="alert_going">지금 갈게요</string>
+    <string name="alert_snooze">알림 5분 멈춤</string>
+    <string name="alert_body">탭하여 듣기</string>
+    <string name="lost_title">아기 쪽 휴대폰에 연결할 수 없습니다</string>
+    <string name="lost_body">Wi‑Fi와 전원을 확인하세요. 다시 연결되면 모니터링이 재개됩니다.</string>
+    <string name="low_battery_title">아기 쪽 휴대폰 배터리 부족</string>
+    <!-- %1$d percent. -->
+    <string name="low_battery_body">%1$d% 남았습니다. 계속 모니터링하려면 충전기를 연결하세요.</string>
+
+    <string name="done">완료</string>
+    <string name="ev_cry">울음</string>
+    <string name="ev_baby">아기 소리</string>
+    <string name="ev_sound">소리</string>
+    <string name="ev_lost">연결 끊김</string>
+    <string name="ev_video">영상 봄</string>
+    <string name="ev_going">아기에게 감</string>
+
+    <!-- Settings. -->
+    <string name="set_alerts">알림</string>
+    <string name="set_alert_style">알림 소리</string>
+    <string name="set_alert_loud">큰 경보음</string>
+    <string name="set_alert_gentle">부드러운 차임과 진동</string>
+    <string name="set_test_alarm">경보음 테스트</string>
+    <!-- %1$d minutes. -->
+    <string name="set_minutes">%1$d분</string>
+    <string name="set_video">영상</string>
+    <string name="set_video_auto_off">영상 자동 끄기</string>
+    <string name="set_display">화면</string>
+    <string name="set_night_mode">야간 색상</string>
+    <string name="set_show_hears">아기방에서 들리는 소리 표시</string>
+    <string name="set_show_hears_body">모니터에 소리 종류를 보여 줍니다. 탭하면 아기 쪽 휴대폰에 들리는 주요 소리를 볼 수 있습니다. 표시 중일 때만 보냅니다.</string>
+    <string name="set_night_auto">자동</string>
+    <string name="set_night_on">항상</string>
+    <string name="set_night_off">끄기</string>
+    <string name="set_speaker">스피커로 재생</string>
+    <string name="set_unpair_nursery">모든 휴대폰 페어링 해제</string>
+    <string name="set_unpair_confirm">페어링을 해제할까요? 다시 모니터링하려면 코드를 다시 스캔해야 합니다.</string>
+    <string name="set_about">정보</string>
+    <string name="set_privacy">개인정보 보호: 계정, 광고, 분석이 없습니다. 소리와 영상은 암호화되어 휴대폰끼리 직접 전달됩니다. 작은 Cloudflare 서비스는 휴대폰들이 서로를 찾도록 돕기만 합니다.</string>
+    <string name="set_safety">의료기기가 아닙니다. 호흡을 감지하거나 영아돌연사증후군(SIDS)을 예방하지 않습니다. 휴대폰과 케이블은 아기 손이 닿지 않는 곳에 두세요.</string>
+    <string name="set_reliability">안정성 점검</string>
+    <string name="set_battery_ok">배터리 제한: 꺼짐</string>
+    <string name="set_battery_limited">배터리 제한 때문에 모니터링이 멈출 수 있습니다</string>
+    <string name="set_fix">해결</string>
+    <string name="back">뒤로</string>
+
+    <!-- Captions on the store screenshots: short, one line each if possible. -->
+    <string name="shot_pair">휴대폰 두 대를 몇 초 만에 연결</string>
+    <string name="shot_quiet">푹 주무세요. 대신 들어 드릴게요.</string>
+    <string name="shot_alert">아기가 깨는 순간 바로 알 수 있어요</string>
+    <string name="shot_video">보고 싶을 때만 살짝 들여다보기</string>
+    <string name="shot_private">무료. 계정 없음. 녹음·녹화 없음.</string>
+    <string name="set_test_gentle">차임 테스트</string>
+    <string name="conn_offline_title">이 휴대폰은 오프라인이에요</string>
+    <string name="conn_offline_body">Wi‑Fi나 모바일 데이터를 켜 주세요. 그전에는 알림을 받을 수 없어요.</string>
+    <string name="stop_short">중지</string>
+    <string name="nursery_connecting_hint">계속 듣고 있어요. 인터넷이 다시 연결되면 바로 알림을 보내요.</string>
+    <string name="nursery_no_parent">듣고 있는 부모 휴대폰이 없어요</string>
+    <string name="nursery_no_parent_hint">내 휴대폰에서 Baby Monitor를 열고 ‘모니터링 시작’을 탭하세요.</string>
+    <string name="light_title">아기 방 조명</string>
+    <string name="light_off">끄기</string>
+    <string name="light_soft">은은하게</string>
+    <string name="light_bright">밝게</string>
+    <string name="light_torch">손전등</string>
+    <string name="light_torch_hint">손전등은 매우 밝고 2분 뒤 저절로 꺼져요.</string>
+    <string name="video_flip">카메라 전환</string>
+    <string name="camera_check">카메라 확인</string>
+    <string name="camera_check_hint">아기 침대 전체가 화면에 보이도록 휴대폰을 기울여 주세요.</string>
+    <string name="camera_check_front">전면 카메라</string>
+    <string name="camera_check_no_permission">화면을 확인하려면 카메라를 허용해 주세요.</string>
+    <string name="talk_connecting">아기 쪽 휴대폰에 연결 중… 계속 누르고 있으세요</string>
+    <string name="talk_live">아기 쪽 휴대폰에서 목소리가 나오고 있어요</string>
+    <string name="listen_volume">볼륨</string>
+    <string name="alert_buttons_hint">지금 갈게요: 경보를 끄고 여기서 10분간 소리를 꺼요. 알림 5분 멈춤: 5분간 경보가 울리지 않고, 그 뒤 알림이 다시 켜져요.</string>
+    <string name="sound_mute">음소거</string>
+    <string name="sound_unmute">음소거 해제</string>
+    <string name="sound_lowered_howl">소리를 줄였어요: 휴대폰끼리 하울링이 났어요</string>
+    <string name="sound_restore">다시 키우기</string>
+    <string name="sound_alert_playing">알림 때문에 재생 중</string>
+    <string name="sound_alert_stop">끄기</string>
+    <string name="sound_muted">여기 소리 꺼짐 · 경보는 계속 켜짐</string>
+    <string name="night_colours">야간 색상</string>
+    <string name="hero_not_hearing">소리 없음</string>
+    <string name="last_heard_at">마지막 소리: %1$s</string>
+    <string name="conn_label_this">이 휴대폰</string>
+    <string name="alarm_again_at">%1$s에 경보가 다시 울려요</string>
+    <string name="now_in_nursery">지금 아기 방에서</string>
+    <string name="sending">보내는 중…</string>
+    <string name="light_turn_off">끄기</string>
+    <string name="light_torch_left">손전등 · %1$s 후 꺼짐</string>
+    <string name="light_hold">길게 누르기</string>
+    <string name="light_torch_hold_hint">길게 눌러 손전등 켜기</string>
+    <!-- Status notifications (lock screen). -->
+    <string name="ntf_quiet_named">%1$s · 모두 조용해요</string>
+    <string name="ntf_quiet">아기 방이 조용해요</string>
+    <string name="ntf_stirring">아기 방에 소리가 조금 있어요</string>
+    <string name="ntf_reconnecting_text">타이머가 끝나면 알람이 울려요(연결이 돌아오지 않으면)</string>
+    <string name="ntf_lost_since">%1$s부터 · Wi‑Fi와 전원을 확인하세요</string>
+    <string name="ntf_alert_hearing">아기 방 소리를 듣고 있어요</string>
+    <string name="ntf_going">가는 중 · %1$s까지 여기 소리 끔</string>
+    <string name="ntf_quiet_since">%1$s부터 조용함</string>
+    <string name="ntf_muted_until">%1$s까지 여기 소리 음소거</string>
+    <string name="ntf_paused_until">%1$s까지 알림 일시 중지</string>
+    <string name="ntf_live">실시간 듣는 중</string>
+    <string name="ntf_watching">카메라 보는 중</string>
+    <string name="ntf_battery_charging">아기 쪽 %1$d% · 충전 중</string>
+    <string name="ntf_battery_low">아기 쪽 배터리 부족: %1$d%</string>
+    <string name="ntf_nursery_title_named">%1$s 듣는 중</string>
+    <string name="ntf_nursery_title">아기 방에서 듣는 중</string>
+    <string name="ntf_nursery_offline">연결 없음 · 다시 연결 중…</string>
+    <string name="ntf_nursery_offline_text">연결이 돌아올 때까지 부모 휴대폰에서 들을 수 없어요</string>
+    <string name="ntf_nursery_watching">카메라 켜짐 · 부모가 보고 있어요</string>
+    <string name="ntf_nursery_mic">마이크를 사용할 수 없어요</string>
+    <string name="ntf_nursery_detection">소리를 감지할 수 없어요 · 앱을 다시 시작하세요</string>
+    <string name="problem_mic">아기 쪽 휴대폰이 마이크를 사용할 수 없습니다</string>
+    <string name="problem_mic_body">해결될 때까지 알림이 오지 않습니다. 그 휴대폰에서 마이크를 허용한 후 다시 시작하세요.</string>
+    <string name="problem_detection">아기 쪽 휴대폰이 소리를 감지할 수 없습니다</string>
+    <string name="problem_detection_body">해결될 때까지 알림이 오지 않습니다. 아기 쪽 휴대폰에서 앱을 다시 시작하세요.</string>
+    <string name="ntf_mute">30분 음소거</string>
+    <string name="ntf_unmute">음소거 해제</string>
+    <string name="ntf_stop">중지</string>
+    <string name="stop_monitoring">모니터링 중지</string>
+    <string name="stopped_here">여기서 중지했어요 · %1$s 아직 듣는 중</string>
+    <string name="stop_it_too">그것도 중지</string>
+    <string name="stopping_nursery">아기 쪽 휴대폰을 중지하는 중…</string>
+    <string name="stopped_both">두 휴대폰 모두 중지됨</string>
+    <string name="stop_nursery_unreachable">%1$s에 연결할 수 없었어요. 그 휴대폰에서 중지하세요.</string>
+    <string name="mode_baby">아기 쪽 휴대폰</string>
+    <string name="mode_parent">부모 휴대폰</string>
+    <string name="mode_back">아기 쪽 휴대폰 또는 부모 휴대폰</string>
+    <string name="interrupted_parent">모니터링이 %1$s에 예기치 않게 중단됨</string>
+    <string name="interrupted_baby">듣기가 %1$s에 예기치 않게 중단됨</string>
+    <string name="interrupted_body">앱이 종료되었거나 휴대폰이 다시 시작되었습니다. 지금은 아무것도 모니터링하지 않습니다.</string>
+    <string name="interrupted_start">다시 시작</string>
+    <string name="interrupted_dismiss">확인</string>
+    <string name="picker_title">어떤 아기 쪽 휴대폰인가요?</string>
+    <string name="picker_add">아기 쪽 휴대폰 추가</string>
+    <string name="home_start">시작</string>
+    <string name="home_listen_to">%1$s 듣기</string>
+    <string name="picker_one_at_a_time">한 번에 한 대의 아기 쪽 휴대폰만 들을 수 있어요. %1$s에서는 알림을 받지 않아요.</string>
+    <string name="bp_start_listening_hint">%1$s에서 Baby Monitor를 열고 ‘듣기 시작’을 탭하세요.</string>
+    <string name="state_monitoring">모니터링 중</string>
+    <string name="bp_checking">확인 중…</string>
+    <string name="strip_checking">연결 확인 중…</string>
+    <string name="conn_live">실시간</string>
+    <string name="switch_baby_phone">아기 쪽 휴대폰 전환</string>
+    <string name="st_not_monitoring">모니터링 안 함</string>
+    <string name="st_checking_title">아기 쪽 휴대폰을 찾는 중…</string>
+    <string name="st_checking_body">보통 1초면 돼요.</string>
+    <string name="st_off_title">아기 쪽 휴대폰이 듣고 있지 않아요</string>
+    <string name="st_stopped_title">아기 쪽 휴대폰이 듣기를 멈췄어요</string>
+    <string name="st_stopped_body">누군가 %1$s에 아기 쪽 휴대폰에서 멈췄어요. 알람은 울리지 않아요.</string>
+    <string name="st_stop_here">여기서도 중지</string>
+    <string name="st_dropped_title">아기 쪽 휴대폰과 연결이 끊겼어요</string>
+    <string name="st_dropped_body">다시 연결 중 · %1$d초 후 알람</string>
+    <string name="st_lost_body">%1$s부터. 전원과 Wi‑Fi를 확인하세요.</string>
+    <string name="st_pause_alarm">알람 5분 멈춤</string>
+    <string name="listened_by">듣고 있는 휴대폰</string>
+    <string name="ntf_listened_by">듣고 있는 휴대폰: %1$s</string>
+    <string name="set_baby_phones">아기 쪽 휴대폰</string>
+    <string name="set_parent_phones">부모 휴대폰</string>
+    <string name="set_unpair_short">페어링 해제</string>
+    <string name="st_chime_when_on">시작되면 알림음으로 알려 드려요.</string>
+    <string name="st_chime_when_back">다시 연결되면 알림음으로 알려 드려요.</string>
+    <string name="bp_unreachable_since">연결 불가 · %1$s부터</string>
+    <string name="bp_unreachable_hint">%1$s 휴대폰이 중지하지 않은 채 연결이 끊겼어요. 전원과 Wi‑Fi, 그리고 Baby Monitor가 아직 열려 있는지 확인하세요.</string>
+    <string name="bp_not_listening">듣고 있지 않음</string>
+    <string name="bp_not_listening_since">듣고 있지 않음 · %1$s부터</string>
+    <string name="bp_unknown">확인할 수 없음</string>
+    <string name="bp_offline_hint">Wi‑Fi나 모바일 데이터를 확인하세요. %1$s 휴대폰은 계속 듣고 있을 수도 있어요.</string>
+    <string name="bp_unknown_hint">Baby Monitor 서버가 응답하지 않았어요. 다시 시도하는 중…</string>
+    <string name="home_waiting_for">%1$s 기다리는 중</string>
+    <string name="home_waiting_connection">연결을 기다리는 중</string>
+    <string name="home_trying_again">다시 시도하는 중…</string>
+    <string name="pair_show_code">대신 코드 보기</string>
+    <string name="pair_code_failed">지금은 코드를 받을 수 없어요. QR 코드를 스캔하거나 다시 시도하세요.</string>
+    <string name="approve_title">%1$s에서 듣고 싶어 해요</string>
+    <string name="approve_someone">휴대폰</string>
+    <string name="approve_body">아는 휴대폰만 허용하세요. 아기 방 소리를 듣고 카메라를 켤 수 있어요.</string>
+    <string name="approve_via_qr">QR 코드를 스캔함</string>
+    <string name="approve_via_code">코드를 입력함</string>
+    <string name="approve_check">그 휴대폰에 %1$s이(가) 표시될 때만 허용하세요.</string>
+    <string name="approve_allow">허용</string>
+    <string name="approve_deny">거부</string>
+    <string name="wait_title">아기 쪽 휴대폰에서 허용을 기다리는 중…</string>
+    <string name="wait_body">아기 쪽 휴대폰에 이 숫자가 표시되는지 확인한 다음 허용을 탭하세요.</string>
+    <string name="err_not_approved">아기 쪽 휴대폰이 이 휴대폰을 허용하지 않았어요. 다시 시도하세요.</string>
+    <string name="pairing_request_body">Baby Monitor를 열어 허용하거나 거부하세요.</string>
+    <string name="nursery_headline_offline">연결되지 않음</string>
+    <string name="nursery_headline_no_mic">방 소리를 듣지 못함</string>
+    <string name="nursery_headline_unpaired">페어링되지 않음</string>
+    <string name="ev_cry_missed">연결이 끊긴 동안 울음</string>
+    <string name="ev_baby_missed">연결이 끊긴 동안 아기 소리</string>
+    <string name="ev_sound_missed">연결이 끊긴 동안 소리</string>
+    <string name="cry_missed_title">휴대폰 연결이 끊긴 동안 %1$s이(가) 울었어요</string>
+    <string name="baby_missed_title">휴대폰 연결이 끊긴 동안 %1$s이(가) 소리를 냈어요</string>
+    <string name="sound_missed_title">휴대폰 연결이 끊긴 동안 아기 방에서 소리가 났어요</string>
+    <string name="cry_missed_body">알림이 전달되기 전에 끝났어요. 오늘 밤 기록에 있어요.</string>
+</resources>

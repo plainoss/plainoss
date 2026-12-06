@@ -1,0 +1,29 @@
+Strumenti semplici. Gratuiti e open source. Niente pubblicità, niente fronzoli, niente seccature.
+
+È l'approccio PlainOSS: strumenti utili, senza complicazioni inutili. Nessun account richiesto.
+
+Baby Monitor trasforma due telefoni in un baby monitor. Un telefono resta in cameretta e ascolta. L'altro viene con te e ti avvisa quando il tuo bimbo ha bisogno di te. Un vecchio telefono va benissimo in cameretta.
+
+ABBINALI UNA VOLTA SOLA
+Apri l'app su entrambi i telefoni, inquadra il codice QR sul telefono della cameretta o digita il suo codice di 6 cifre, ed è fatta. Da quel momento i due telefoni si ritrovano da soli ogni notte, a casa o fuori, in Wi-Fi o con i dati mobili. Fino a cinque telefoni possono ascoltare la stessa cameretta, e funziona tra Android e iPhone.
+
+AVVISI QUANDO SERVE
+Un modello di IA sul telefono della cameretta stesso riconosce il pianto del tuo bambino, così gli altri rumori non ti svegliano. Puoi anche scegliere di essere avvisato per tutti i versi del tuo bambino, come lamenti e lallazioni, o per qualsiasi suono chiaramente più forte del solito nella stanza, tenendo conto di un ventilatore o del rumore bianco. Il telefono ti avvisa con un allarme forte o con un suono delicato e la vibrazione, anche quando è bloccato. Lo schermo mostra cosa sente la cameretta in questo momento, come voci, musica o pianto. Oppure passa a “Senti tutto” e ascolta in diretta. Se i due telefoni finiscono nella stessa stanza e iniziano a fischiare, il tuo telefono abbassa il volume da solo.
+
+UNO SGUARDO, UNA PAROLA, UNA LUCE
+• Video su richiesta: la fotocamera della cameretta si accende solo mentre guardi e si spegne da sola dopo qualche minuto.
+• Parla: tieni premuto e la tua voce arriva in cameretta.
+• Luce: una luce notturna sullo schermo del telefono della cameretta, con luminosità regolabile, oppure, se ce l'ha, la sua torcia, che si spegne da sola dopo 2 minuti.
+
+SAPRAI SE SI FERMA
+Se il telefono della cameretta resta offline per 30 secondi, sul tuo telefono suona un allarme. Ricevi anche un avviso quando la sua batteria si sta scaricando.
+
+PRIVACY FIN DAL PROGETTO
+Nessun account, niente pubblicità, nessuna statistica. Non viene registrato nulla. Audio e video passano da un telefono all'altro con crittografia end-to-end. Un piccolo servizio Cloudflare aiuta solo i telefoni a trovarsi; quando una connessione diretta non è possibile, inoltra il flusso crittografato senza poterlo leggere.
+
+SICUREZZA
+Baby Monitor non è un dispositivo medico. Non controlla il respiro, non previene la morte in culla (SIDS) e non sostituisce le regole per un sonno sicuro. Tieni il telefono della cameretta e il suo cavo fuori dalla portata del bimbo, ad almeno 1 m dalla culla. Collegalo alla corrente per la notte e prova un avviso prima di farci affidamento.
+
+OPEN SOURCE
+Consulta il codice sorgente, segnala problemi o contribuisci su GitHub:
+https://github.com/plainoss/plainoss

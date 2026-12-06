@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">अलर्ट</string>
+    <string name="channel_alerts_description">बच्चे के कमरे में शोर, कनेक्शन टूटना और कम बैटरी</string>
+    <string name="channel_status">निगरानी</string>
+    <string name="channel_status_description">जब यह फ़ोन निगरानी कर रहा हो, तब दिखता है</string>
+
+    <string name="notification_stopped_title">निगरानी रुक गई</string>
+    <string name="notification_stopped_text">Android ने इसे बैकग्राउंड में बंद कर दिया। फिर से शुरू करने के लिए टैप करें।</string>
+
+    <string name="stop_confirm_title">निगरानी रोकें?</string>
+    <string name="stop_confirm_text">पैरेंट फ़ोन अब बच्चे का कमरा नहीं सुन पाएँगे।</string>
+    <string name="stop_confirm_text_parent">यह फ़ोन सुनना बंद कर देगा। जब तक आप उसे भी न रोकें, बच्चे का फ़ोन सुनता रहेगा।</string>
+    <string name="stop_confirm_yes">रोकें</string>
+    <string name="stop_confirm_no">सुनते रहें</string>
+</resources>

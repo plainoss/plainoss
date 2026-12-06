@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">Alerts</string>
+    <string name="channel_alerts_description">Noise in the nursery, lost connection and low battery</string>
+    <string name="channel_status">Monitoring</string>
+    <string name="channel_status_description">Shown while this phone is monitoring</string>
+
+    <string name="notification_stopped_title">Monitoring stopped</string>
+    <string name="notification_stopped_text">Android ended it in the background. Tap to resume.</string>
+
+    <string name="stop_confirm_title">Stop monitoring?</string>
+    <string name="stop_confirm_text">The parent phones will no longer hear the nursery.</string>
+    <string name="stop_confirm_text_parent">This phone stops listening. The baby phone keeps listening unless you stop it too.</string>
+    <string name="stop_confirm_yes">Stop</string>
+    <string name="stop_confirm_no">Keep listening</string>
+</resources>

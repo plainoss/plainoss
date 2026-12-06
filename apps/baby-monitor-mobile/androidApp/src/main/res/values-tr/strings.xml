@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">Uyarılar</string>
+    <string name="channel_alerts_description">Bebek odasında ses, kopan bağlantı ve düşük pil</string>
+    <string name="channel_status">İzleme</string>
+    <string name="channel_status_description">Bu telefon izleme yaparken gösterilir</string>
+
+    <string name="notification_stopped_title">İzleme durdu</string>
+    <string name="notification_stopped_text">Android arka planda sonlandırdı. Sürdürmek için dokunun.</string>
+
+    <string name="stop_confirm_title">İzleme durdurulsun mu?</string>
+    <string name="stop_confirm_text">Ebeveyn telefonları artık bebek odasını duymayacak.</string>
+    <string name="stop_confirm_text_parent">Bu telefon dinlemeyi bırakır. Bebek telefonu, onu da durdurmazsan dinlemeye devam eder.</string>
+    <string name="stop_confirm_yes">Durdur</string>
+    <string name="stop_confirm_no">Dinlemeye devam et</string>
+</resources>

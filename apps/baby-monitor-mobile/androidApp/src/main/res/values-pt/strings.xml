@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">Alertas</string>
+    <string name="channel_alerts_description">Barulho no quarto do bebê, conexão perdida e bateria fraca</string>
+    <string name="channel_status">Monitoramento</string>
+    <string name="channel_status_description">Aparece enquanto este celular está monitorando</string>
+
+    <string name="notification_stopped_title">Monitoramento parado</string>
+    <string name="notification_stopped_text">O Android encerrou o app em segundo plano. Toque para retomar.</string>
+
+    <string name="stop_confirm_title">Parar o monitoramento?</string>
+    <string name="stop_confirm_text">Os celulares dos pais não vão mais ouvir o quarto do bebê.</string>
+    <string name="stop_confirm_text_parent">Este celular para de ouvir. O celular do bebê continua ouvindo, a menos que você o pare também.</string>
+    <string name="stop_confirm_yes">Parar</string>
+    <string name="stop_confirm_no">Continuar escutando</string>
+</resources>

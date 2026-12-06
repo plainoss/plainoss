@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">Оповещения</string>
+    <string name="channel_alerts_description">Шум в детской, потеря связи и низкий заряд батареи</string>
+    <string name="channel_status">Наблюдение</string>
+    <string name="channel_status_description">Показывается, пока этот телефон ведёт наблюдение</string>
+
+    <string name="notification_stopped_title">Наблюдение остановлено</string>
+    <string name="notification_stopped_text">Android завершил его в фоне. Нажмите, чтобы возобновить.</string>
+
+    <string name="stop_confirm_title">Остановить наблюдение?</string>
+    <string name="stop_confirm_text">Телефоны родителей больше не будут слышать детскую.</string>
+    <string name="stop_confirm_text_parent">Этот телефон перестанет слушать. Телефон малыша продолжит слушать, если не остановить и его.</string>
+    <string name="stop_confirm_yes">Стоп</string>
+    <string name="stop_confirm_no">Продолжить</string>
+</resources>

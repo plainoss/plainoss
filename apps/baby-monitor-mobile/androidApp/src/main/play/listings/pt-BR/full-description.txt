@@ -1,0 +1,29 @@
+Ferramentas simples. Gratuitas e de código aberto. Sem anúncios, sem excessos e sem outras chateações.
+
+Essa é a proposta da PlainOSS: ferramentas úteis, sem complicação desnecessária. Não é preciso criar conta.
+
+O Baby Monitor transforma dois celulares em uma babá eletrônica. Um celular fica no quarto do bebê e escuta. O outro vai com você e avisa quando seu bebê precisa de você. Um celular antigo funciona muito bem no quarto.
+
+PAREIE UMA VEZ SÓ
+Abra o app nos dois celulares, escaneie o QR code do celular do bebê ou digite o código de 6 dígitos, e pronto. A partir daí, os dois celulares se encontram sozinhos toda noite, em casa ou fora, pelo Wi-Fi ou pelos dados móveis. Até cinco celulares podem ouvir o mesmo quarto, e funciona entre Android e iPhone.
+
+ALERTAS NA HORA CERTA
+Um modelo de IA no próprio celular do bebê reconhece o choro do seu bebê, então outros barulhos não acordam você. Você também pode receber alertas para todos os sons do seu bebê, como resmungos e balbucios, ou para qualquer som claramente mais alto do que o normal no quarto, levando em conta um ventilador ou ruído branco. Seu celular avisa com um alarme alto ou com um toque suave e vibração, mesmo bloqueado. Sua tela mostra o que o quarto está ouvindo agora, como conversa, música ou choro. Ou mude para “Ouvir tudo” e escute ao vivo. Se os dois celulares ficarem no mesmo cômodo e começarem a apitar, seu celular abaixa o volume sozinho.
+
+UM OLHAR, UMA PALAVRA, UMA LUZ
+• Vídeo sob demanda: a câmera do quarto só liga enquanto você assiste e desliga sozinha depois de alguns minutos.
+• Falar: segure para falar e sua voz toca no quarto.
+• Luz: uma luz noturna na tela do celular do bebê, com brilho ajustável, ou a lanterna dele, se tiver, que desliga sozinha após 2 minutos.
+
+VOCÊ FICA SABENDO SE ELE PARAR
+Se o celular do bebê ficar offline por 30 segundos, um alarme toca no seu celular. Você também recebe um aviso quando a bateria do celular do bebê estiver acabando.
+
+PRIVACIDADE DESDE O INÍCIO
+Sem conta, sem anúncios, sem rastreamento. Nada é gravado. O som e o vídeo vão de um celular para o outro com criptografia de ponta a ponta. Um pequeno serviço da Cloudflare só ajuda os celulares a se encontrarem; quando não dá para conectar diretamente, ele repassa o fluxo criptografado sem conseguir lê-lo.
+
+SEGURANÇA
+O Baby Monitor não é um dispositivo médico. Ele não monitora a respiração, não previne a morte súbita do lactente e não substitui as práticas de sono seguro. Mantenha o celular do bebê e o cabo fora do alcance do bebê, a pelo menos 1 m do berço. Deixe na tomada durante a noite e teste um alerta antes de confiar nele.
+
+CÓDIGO ABERTO
+Veja o código-fonte, relate problemas ou contribua no GitHub:
+https://github.com/plainoss/plainoss

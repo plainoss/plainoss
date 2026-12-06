@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- For test installs signed by a free personal team, which can't use Time Sensitive notifications:
+     xcodebuild … CODE_SIGN_ENTITLEMENTS=BabyMonitor/BabyMonitor-personal.entitlements -->
+<plist version="1.0">
+<dict/>
+</plist>

@@ -1,0 +1,29 @@
+Simple tools. Free and open source. No ads, bloat or other annoyances.
+
+That's the PlainOSS approach: useful tools without the unnecessary fuss. No account required.
+
+Baby Monitor turns two phones into a baby monitor. One phone stays in the nursery and listens. The other comes with you and tells you when your baby needs you. An old phone works well in the nursery.
+
+PAIR ONCE
+Open the app on both phones, scan the QR code on the baby phone or type its 6-digit code, and you're done. From then on the two phones find each other every night, at home or away, on Wi-Fi or mobile data. Up to five phones can listen to one nursery, and it works between Android and iPhone.
+
+ALERTS WHEN IT MATTERS
+An AI model on the baby phone itself recognises your baby crying, so other noises don't wake you. Or choose to be alerted for all of your baby's sounds, like whimpering and babbling, or for any sound clearly louder than the room usually is, with a fan or white noise taken into account. Your phone alerts you with a loud alarm or a gentle chime and vibration, also when it's locked. Your screen shows what the nursery hears right now, like talking, music or crying. Or switch to hearing everything and listen live. If both phones end up in the same room and start to howl, your phone turns its volume down by itself.
+
+A LOOK, A WORD, A LIGHT
+• Video on demand: the nursery camera turns on only while you watch, and turns off by itself after a few minutes.
+• Talk back: hold to talk and your voice plays in the nursery.
+• Light: a night light on the baby phone's screen with adjustable brightness or, if it has one, its flashlight, which turns off by itself after 2 minutes.
+
+YOU'LL KNOW IF IT STOPS
+If the baby phone goes offline for 30 seconds, an alarm sounds on your phone. You also get a warning when the baby phone's battery runs low.
+
+PRIVATE BY DESIGN
+No account, no ads, no analytics. Nothing is recorded. Sound and video go from phone to phone, end-to-end encrypted. A small Cloudflare service only helps the phones find each other; when a direct connection isn't possible, it passes along the encrypted stream without being able to read it.
+
+SAFETY
+Baby Monitor is not a medical device. It doesn't monitor breathing or prevent SIDS and doesn't replace safe sleep practice. Keep the baby phone and its cable out of your baby's reach, at least 1 m from the cot. Plug it in for the night and test an alert before you rely on it.
+
+OPEN SOURCE
+View the source code, report issues or contribute on GitHub:
+https://github.com/plainoss/plainoss

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">అలర్ట్‌లు</string>
+    <string name="channel_alerts_description">బేబీ గదిలో శబ్దం, కనెక్షన్ పోవడం, తక్కువ బ్యాటరీ</string>
+    <string name="channel_status">పర్యవేక్షణ</string>
+    <string name="channel_status_description">ఈ ఫోన్ పర్యవేక్షిస్తున్నప్పుడు చూపబడుతుంది</string>
+
+    <string name="notification_stopped_title">పర్యవేక్షణ ఆగిపోయింది</string>
+    <string name="notification_stopped_text">Android దీన్ని బ్యాక్‌గ్రౌండ్‌లో ఆపేసింది. కొనసాగించడానికి ట్యాప్ చేయండి.</string>
+
+    <string name="stop_confirm_title">పర్యవేక్షణ ఆపాలా?</string>
+    <string name="stop_confirm_text">తల్లిదండ్రుల ఫోన్లకు ఇకపై బేబీ గది వినిపించదు.</string>
+    <string name="stop_confirm_text_parent">ఈ ఫోన్ వినడం ఆపేస్తుంది. మీరు దాన్నీ ఆపకపోతే బిడ్డ ఫోన్ వింటూనే ఉంటుంది.</string>
+    <string name="stop_confirm_yes">ఆపండి</string>
+    <string name="stop_confirm_no">వింటూ ఉండండి</string>
+</resources>

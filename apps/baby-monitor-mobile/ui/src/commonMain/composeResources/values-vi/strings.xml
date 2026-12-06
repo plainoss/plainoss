@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App name, shown under the launcher icon and in the top of the welcome screen. -->
+    <string name="app_name">Baby Monitor</string>
+
+    <!-- Welcome: choose what this phone does. -->
+    <string name="role_title">Điện thoại này dùng để làm gì?</string>
+    <string name="role_subtitle">Dùng hai điện thoại: một chiếc ở cạnh bé, một chiếc ở cạnh bạn. Một chiếc điện thoại cũ rất hợp để đặt trong phòng bé.</string>
+    <string name="role_nursery_hint">Nghe trong phòng bé</string>
+    <string name="role_parent_hint">Nghe bé, nhận cảnh báo</string>
+    <string name="role_privacy">Không cần tài khoản. Không ghi âm và không lưu gì trên máy chủ.</string>
+
+    <!-- Permission explanations before the system prompt. -->
+    <string name="perm_mic_title">Cho phép nghe</string>
+    <string name="perm_mic_body">Điện thoại phòng bé cần micrô để nghe bé. Âm thanh được mã hóa, truyền thẳng đến điện thoại của bạn và không bao giờ bị ghi lại.</string>
+    <string name="perm_camera_title">Xem hình khi bạn muốn</string>
+    <string name="perm_camera_body">Cho phép camera để bạn có thể nhìn bé từ điện thoại của mình. Camera chỉ bật khi bạn đang xem.</string>
+    <string name="perm_allow">Cho phép</string>
+    <string name="perm_skip">Để sau</string>
+    <string name="perm_denied">Quyền đang tắt. Bạn có thể bật trong Cài đặt.</string>
+    <string name="perm_open_settings">Mở Cài đặt</string>
+    <string name="perm_battery_title">Chạy suốt đêm</string>
+    <string name="perm_battery_body">Cho phép Baby Monitor chạy không bị giới hạn pin, để điện thoại không tạm dừng ứng dụng khi bạn ngủ.</string>
+
+    <!-- Pairing on the baby phone. -->
+    <string name="pair_show_title">Quét mã này bằng điện thoại của bạn</string>
+    <string name="pair_show_body">Trên điện thoại của bạn, mở Baby Monitor và chọn “Điện thoại của bố mẹ”.</string>
+    <string name="pair_or_code">hoặc nhập mã này</string>
+    <!-- %1$s is a time like 9:41 (minutes:seconds). -->
+    <string name="pair_waiting">Đang chờ điện thoại của bạn…</string>
+    <string name="pair_preparing">Đang lấy mã…</string>
+    <string name="pair_failed_network">Không kết nối được dịch vụ ghép nối. Hãy kiểm tra kết nối Internet của điện thoại này.</string>
+    <string name="pair_failed_generic">Đã xảy ra lỗi khi ghép nối.</string>
+    <string name="pair_retry">Thử lại</string>
+
+    <!-- Pairing on the parent phone. -->
+    <string name="scan_title">Hướng vào điện thoại phòng bé</string>
+    <string name="scan_body">Màn hình của nó đang hiện một mã QR.</string>
+    <string name="scan_type_code">Nhập mã thay vì quét</string>
+    <string name="scan_need_camera">Hãy cho phép camera để quét mã, hoặc nhập mã 6 chữ số.</string>
+    <string name="code_title">Nhập mã</string>
+    <string name="code_body">Mã nằm dưới mã QR trên điện thoại phòng bé.</string>
+    <string name="code_scan_instead">Quét mã</string>
+    <string name="code_delete">Xóa</string>
+    <string name="joining">Đang ghép nối…</string>
+    <string name="err_code_wrong">Mã không khớp. Hãy kiểm tra điện thoại phòng bé.</string>
+    <string name="err_code_expired">Mã đã hết hạn. Điện thoại phòng bé đang hiện mã mới.</string>
+    <string name="err_rate_limited">Thử quá nhiều lần. Hãy đợi vài phút rồi thử lại.</string>
+    <string name="err_room_full">Điện thoại phòng bé này đã ghép nối với năm điện thoại. Hãy hủy ghép nối một chiếc trước.</string>
+    <string name="err_not_code">Đây không phải mã Baby Monitor.</string>
+    <string name="err_network">Không có kết nối. Hãy kiểm tra Internet rồi thử lại.</string>
+
+    <!-- After pairing. -->
+    <string name="paired_title">Đã ghép nối</string>
+    <string name="paired_nursery_body">Điện thoại của bạn đã kết nối. Từ nay, mỗi đêm hai điện thoại sẽ tự tìm thấy nhau, dù ở nhà hay đi xa.</string>
+    <!-- %1$s is the other phone's name, like "Pixel 8". -->
+    <string name="paired_with">Đã ghép nối với %1$s</string>
+    <string name="paired_parent_body">Từ nay, mỗi đêm hai điện thoại sẽ tự tìm thấy nhau, dù ở nhà hay đi xa.</string>
+    <string name="baby_name_label">Tên của bé (không bắt buộc)</string>
+    <string name="baby_default">bé</string>
+    <string name="setup_tips_title">Trước đêm đầu tiên</string>
+    <string name="tip_place">Đặt điện thoại phòng bé cách cũi ít nhất 1 m, ngoài tầm với của bé, kể cả dây cáp.</string>
+    <string name="tip_power">Hãy cắm sạc. Nghe suốt đêm tốn khoảng một phần ba pin.</string>
+    <string name="tip_test">Phát cảnh báo thử trên điện thoại đó và kiểm tra xem điện thoại của bạn có báo không.</string>
+    <string name="test_alert">Phát cảnh báo thử</string>
+    <string name="test_alert_sent">Đã gửi cảnh báo thử đến điện thoại của bạn</string>
+    <string name="start_listening">Bắt đầu nghe</string>
+    <string name="start_monitoring">Bắt đầu theo dõi</string>
+    <string name="not_medical">Đây không phải thiết bị y tế. Ứng dụng không theo dõi nhịp thở và không thay thế các biện pháp ngủ an toàn.</string>
+
+    <!-- Home when paired but idle. -->
+    <string name="home_nursery_title">Điện thoại phòng bé</string>
+    <string name="home_nursery_body">Hãy bắt đầu trước khi rời phòng. Màn hình sẽ tối đi và vẫn tiếp tục nghe.</string>
+    <string name="add_parent_phone">Thêm điện thoại khác</string>
+    <string name="settings">Cài đặt</string>
+
+    <!-- Nursery night screen. -->
+    <!-- %1$s is the baby's name or "your baby". -->
+    <string name="nursery_listening">Đang nghe</string>
+    <string name="nursery_hold_to_stop">Giữ để dừng</string>
+    <!-- %1$d is a number of phones, 2 or more. -->
+    <string name="nursery_connecting">Đang kết nối Internet…</string>
+    <string name="nursery_camera_on">Camera đang bật · có người đang xem</string>
+    <string name="nursery_parent_talking">Bố mẹ đang nói</string>
+    <string name="nursery_no_mic">Không dùng được micrô. Hãy cho phép trong Cài đặt rồi bắt đầu lại.</string>
+    <string name="nursery_no_detection">Không khởi động được tính năng nhận biết âm thanh trên điện thoại này, nên cha mẹ sẽ không nhận được cảnh báo. Hãy khởi động lại ứng dụng.</string>
+    <string name="nursery_unpaired">Điện thoại này đã bị hủy ghép nối. Hãy ghép nối lại để tiếp tục theo dõi.</string>
+    <!-- %1$d percent battery. -->
+    <string name="nursery_battery">Pin %1$d%</string>
+    <string name="nursery_battery_charging">%1$d% · đang sạc</string>
+    <string name="nursery_plug_in">Hãy cắm sạc qua đêm</string>
+
+    <!-- Parent monitor. -->
+    <string name="state_quiet">Yên lặng</string>
+    <string name="state_stirring">Cựa mình</string>
+    <string name="state_crying">Đang khóc</string>
+    <string name="state_baby">Đang phát ra tiếng</string>
+    <string name="state_sound">Có tiếng trong phòng</string>
+    <!-- %1$s is a duration like "2 h 14 min". -->
+    <string name="for_duration">trong %1$s</string>
+    <string name="sound_off_until_needed">chỉ phát tiếng khi cần</string>
+    <string name="hearing_now">bạn đang nghe phòng bé</string>
+    <string name="hero_sound_off">đã tắt tiếng ở đây</string>
+    <string name="mode_alerts">Cảnh báo: %1$s</string>
+    <string name="mode_live">Phát mọi âm thanh</string>
+    <string name="act_watch">Xem</string>
+    <string name="act_talk">Nói</string>
+    <string name="act_glow">Đèn</string>
+    <string name="alert_me_for">Cảnh báo khi có</string>
+    <string name="am_crying">Tiếng khóc</string>
+    <string name="am_crying_body">Chỉ khi bé khóc. Các tiếng động khác, kể cả tiếng rên và bi bô, không đánh thức bạn.</string>
+    <string name="am_baby">Tiếng bé</string>
+    <string name="am_baby_body">Khóc, rên rỉ, bi bô, cười hoặc gọi. Không tính tiếng động khác.</string>
+    <string name="am_sound">Mọi âm thanh</string>
+    <string name="am_sound_body">Bất cứ âm thanh nào to hơn hẳn mức thường ngày của phòng. Quạt hay tiếng ồn trắng không tính.</string>
+    <!-- %1$s is a percentage like "40%". -->
+    <string name="hears_now">Nghe thấy: %1$s</string>
+    <string name="hears_quiet">phòng yên tĩnh</string>
+    <string name="hears_crying">tiếng khóc</string>
+    <string name="hears_baby">tiếng bé</string>
+    <string name="hears_talking">tiếng nói chuyện</string>
+    <string name="hears_music">nhạc hoặc tiếng hát</string>
+    <string name="hears_breathing">tiếng thở hoặc ngáy</string>
+    <string name="hears_coughing">ho hoặc hắt hơi</string>
+    <string name="hears_noise">âm thanh khác</string>
+    <string name="hears_detail_title">Phòng bé đang nghe thấy gì</string>
+    <string name="hears_detail_open">Chi tiết</string>
+    <string name="hears_detail_waiting">Đang chờ điện thoại phòng bé…</string>
+    <!-- YAMNet is the name of the sound model; keep it as is. -->
+    <string name="hears_detail_note">Tên lấy từ mô hình âm thanh YAMNet và bằng tiếng Anh.</string>
+    <string name="percent">%1$d%</string>
+    <string name="tonight">Đêm nay</string>
+    <string name="started_monitoring">Bắt đầu theo dõi</string>
+    <!-- %1$s is like "8 s" or "2 min". -->
+    <string name="nursery_battery_short">Phòng bé %1$d%</string>
+    <string name="nursery_battery_low">Pin điện thoại phòng bé yếu: %1$d%. Hãy cắm sạc.</string>
+    <string name="mic_needed_to_talk">Hãy cho phép micrô để nói chuyện với bé.</string>
+    <string name="stop">Dừng</string>
+    <string name="cancel">Hủy</string>
+    <string name="security_problem">Không xác minh được danh tính của điện thoại phòng bé, nên điện thoại này đã không kết nối. Hãy hủy ghép nối rồi ghép nối lại.</string>
+    <string name="unpaired_body">Điện thoại phòng bé đã bị hủy ghép nối. Hãy ghép nối lại để tiếp tục theo dõi.</string>
+    <string name="pair_again">Ghép nối lại</string>
+
+    <!-- Video. -->
+    <string name="video_live">TRỰC TIẾP</string>
+    <string name="video_starting">Đang bật camera…</string>
+    <string name="video_no_camera">Điện thoại phòng bé không có quyền dùng camera.</string>
+    <string name="video_full">Toàn màn hình</string>
+    <string name="video_exit_full">Thoát toàn màn hình</string>
+    <string name="video_close">Dừng video</string>
+    <string name="video_pin">Giữ bật</string>
+    <!-- %1$d minutes. -->
+    <string name="video_auto_off">Tắt sau %1$d phút</string>
+
+    <!-- Alert. -->
+    <!-- %1$s is the baby's name. -->
+    <string name="alert_crying">%1$s đang khóc</string>
+    <string name="alert_baby">%1$s đang phát ra tiếng</string>
+    <string name="alert_sound">Có tiếng động trong phòng bé</string>
+    <string name="alert_test">Cảnh báo thử</string>
+    <!-- %1$s is a duration like 0:12. -->
+    <string name="alert_for">trong %1$s · bạn đang nghe phòng bé</string>
+    <string name="alert_going">Tôi đến ngay</string>
+    <string name="alert_snooze">Tạm dừng báo 5 phút</string>
+    <string name="alert_body">Chạm để nghe</string>
+    <string name="lost_title">Không kết nối được điện thoại phòng bé</string>
+    <string name="lost_body">Hãy kiểm tra Wi‑Fi và nguồn điện của nó. Việc theo dõi sẽ tiếp tục khi kết nối trở lại.</string>
+    <string name="low_battery_title">Pin điện thoại phòng bé yếu</string>
+    <!-- %1$d percent. -->
+    <string name="low_battery_body">Còn %1$d%. Hãy cắm sạc để tiếp tục theo dõi.</string>
+
+    <string name="done">Xong</string>
+    <string name="ev_cry">Khóc</string>
+    <string name="ev_baby">Tiếng bé</string>
+    <string name="ev_sound">Âm thanh</string>
+    <string name="ev_lost">Mất kết nối</string>
+    <string name="ev_video">Đã xem video</string>
+    <string name="ev_going">Bạn đã vào xem bé</string>
+
+    <!-- Settings. -->
+    <string name="set_alerts">Cảnh báo</string>
+    <string name="set_alert_style">Âm báo</string>
+    <string name="set_alert_loud">Chuông báo to</string>
+    <string name="set_alert_gentle">Chuông nhẹ và rung</string>
+    <string name="set_test_alarm">Thử chuông báo</string>
+    <!-- %1$d minutes. -->
+    <string name="set_minutes">%1$d phút</string>
+    <string name="set_video">Video</string>
+    <string name="set_video_auto_off">Tắt video sau</string>
+    <string name="set_display">Hiển thị</string>
+    <string name="set_night_mode">Màu ban đêm</string>
+    <string name="set_show_hears">Hiển thị âm thanh trong phòng bé</string>
+    <string name="set_show_hears_body">Nhãn âm thanh trên màn hình theo dõi. Chạm vào để xem các âm thanh chính mà điện thoại phòng bé nghe thấy. Điện thoại chỉ gửi khi chúng đang hiển thị.</string>
+    <string name="set_night_auto">Tự động</string>
+    <string name="set_night_on">Luôn bật</string>
+    <string name="set_night_off">Tắt</string>
+    <string name="set_speaker">Phát qua loa ngoài</string>
+    <string name="set_unpair_nursery">Hủy ghép nối mọi điện thoại</string>
+    <string name="set_unpair_confirm">Hủy ghép nối? Bạn sẽ cần quét lại mã để theo dõi.</string>
+    <string name="set_about">Giới thiệu</string>
+    <string name="set_privacy">Quyền riêng tư: không tài khoản, không quảng cáo, không phân tích dữ liệu. Âm thanh và video được mã hóa, truyền trực tiếp giữa các điện thoại của bạn. Một dịch vụ Cloudflare nhỏ chỉ giúp các điện thoại tìm thấy nhau.</string>
+    <string name="set_safety">Đây không phải thiết bị y tế. Ứng dụng không theo dõi nhịp thở và không ngăn ngừa hội chứng đột tử ở trẻ sơ sinh (SIDS). Hãy để điện thoại và dây cáp ngoài tầm với của bé.</string>
+    <string name="set_reliability">Kiểm tra độ ổn định</string>
+    <string name="set_battery_ok">Giới hạn pin: tắt</string>
+    <string name="set_battery_limited">Giới hạn pin có thể làm gián đoạn việc theo dõi</string>
+    <string name="set_fix">Sửa</string>
+    <string name="back">Quay lại</string>
+
+    <!-- Captions on the store screenshots: short, one line each if possible. -->
+    <string name="shot_pair">Ghép nối hai điện thoại trong vài giây</string>
+    <string name="shot_quiet">Cứ ngủ đi. Ứng dụng nghe thay bạn.</string>
+    <string name="shot_alert">Biết ngay khi bé thức giấc</string>
+    <string name="shot_video">Nhìn bé, chỉ khi bạn muốn</string>
+    <string name="shot_private">Miễn phí. Không tài khoản. Không ghi âm.</string>
+    <string name="set_test_gentle">Thử chuông nhẹ</string>
+    <string name="conn_offline_title">Điện thoại này đang ngoại tuyến</string>
+    <string name="conn_offline_body">Hãy bật Wi‑Fi hoặc dữ liệu di động. Đến lúc đó cảnh báo mới đến được với bạn.</string>
+    <string name="stop_short">Dừng</string>
+    <string name="nursery_connecting_hint">Vẫn đang nghe. Cảnh báo sẽ được gửi ngay khi có Internet trở lại.</string>
+    <string name="nursery_no_parent">Không có điện thoại của bố mẹ nào đang nghe</string>
+    <string name="nursery_no_parent_hint">Mở Baby Monitor trên điện thoại của bạn và chạm “Bắt đầu theo dõi”.</string>
+    <string name="light_title">Đèn ở phòng bé</string>
+    <string name="light_off">Tắt</string>
+    <string name="light_soft">Dịu</string>
+    <string name="light_bright">Sáng</string>
+    <string name="light_torch">Đèn pin</string>
+    <string name="light_torch_hint">Đèn pin rất sáng và tự tắt sau 2 phút.</string>
+    <string name="video_flip">Đổi camera</string>
+    <string name="camera_check">Kiểm tra camera</string>
+    <string name="camera_check_hint">Hãy nghiêng điện thoại để thấy cả chiếc nôi trong hình.</string>
+    <string name="camera_check_front">Camera trước</string>
+    <string name="camera_check_no_permission">Hãy cho phép dùng camera để kiểm tra hình.</string>
+    <string name="talk_connecting">Đang kết nối với điện thoại phòng bé… giữ nút</string>
+    <string name="talk_live">Giọng bạn đang phát trên điện thoại phòng bé</string>
+    <string name="listen_volume">Âm lượng</string>
+    <string name="alert_buttons_hint">Tôi đến ngay: tắt chuông báo và tắt tiếng ở đây 10 phút. Tạm dừng báo 5 phút: 5 phút không có chuông, sau đó cảnh báo bật lại.</string>
+    <string name="sound_mute">Tắt tiếng</string>
+    <string name="sound_unmute">Bật tiếng</string>
+    <string name="sound_lowered_howl">Đã giảm: hai điện thoại bị rít</string>
+    <string name="sound_restore">Tăng lại</string>
+    <string name="sound_alert_playing">Đang phát do cảnh báo</string>
+    <string name="sound_alert_stop">Tắt</string>
+    <string name="sound_muted">Đã tắt tiếng ở đây · chuông báo vẫn bật</string>
+    <string name="night_colours">Màu ban đêm</string>
+    <string name="hero_not_hearing">Không nghe thấy</string>
+    <string name="last_heard_at">Nghe lần cuối lúc %1$s</string>
+    <string name="conn_label_this">Điện thoại này</string>
+    <string name="alarm_again_at">Chuông báo lại lúc %1$s</string>
+    <string name="now_in_nursery">Hiện đang ở phòng bé</string>
+    <string name="sending">Đang gửi…</string>
+    <string name="light_turn_off">Tắt</string>
+    <string name="light_torch_left">Đèn pin · tắt sau %1$s</string>
+    <string name="light_hold">giữ</string>
+    <string name="light_torch_hold_hint">Giữ để bật đèn pin</string>
+    <!-- Status notifications (lock screen). -->
+    <string name="ntf_quiet_named">%1$s · mọi thứ yên tĩnh</string>
+    <string name="ntf_quiet">Phòng bé yên tĩnh</string>
+    <string name="ntf_stirring">Có chút tiếng động trong phòng bé</string>
+    <string name="ntf_reconnecting_text">Chuông báo sẽ kêu khi hết giờ, trừ khi kết nối trở lại</string>
+    <string name="ntf_lost_since">Từ %1$s · kiểm tra Wi‑Fi và nguồn điện của nó</string>
+    <string name="ntf_alert_hearing">Bạn đang nghe phòng bé</string>
+    <string name="ntf_going">Đang đến · tắt tiếng ở đây đến %1$s</string>
+    <string name="ntf_quiet_since">Yên tĩnh từ %1$s</string>
+    <string name="ntf_muted_until">Tắt tiếng ở đây đến %1$s</string>
+    <string name="ntf_paused_until">Tạm dừng báo đến %1$s</string>
+    <string name="ntf_live">Đang nghe trực tiếp</string>
+    <string name="ntf_watching">Đang xem camera</string>
+    <string name="ntf_battery_charging">Phòng bé %1$d% · đang sạc</string>
+    <string name="ntf_battery_low">Pin phòng bé yếu: %1$d%</string>
+    <string name="ntf_nursery_title_named">Đang nghe cho %1$s</string>
+    <string name="ntf_nursery_title">Đang nghe trong phòng bé</string>
+    <string name="ntf_nursery_offline">Không có kết nối · đang kết nối lại…</string>
+    <string name="ntf_nursery_offline_text">Điện thoại của bố mẹ không nghe được máy này cho đến khi có lại kết nối</string>
+    <string name="ntf_nursery_watching">Camera đang bật · bố mẹ đang xem</string>
+    <string name="ntf_nursery_mic">Không dùng được micro</string>
+    <string name="ntf_nursery_detection">Không nhận biết được âm thanh · khởi động lại ứng dụng</string>
+    <string name="problem_mic">Điện thoại phòng bé không dùng được micrô</string>
+    <string name="problem_mic_body">Sẽ không có cảnh báo cho đến khi khắc phục. Hãy cho phép micrô trên điện thoại đó rồi bắt đầu lại.</string>
+    <string name="problem_detection">Điện thoại phòng bé không nhận biết được âm thanh</string>
+    <string name="problem_detection_body">Sẽ không có cảnh báo cho đến khi khắc phục. Hãy khởi động lại ứng dụng trên điện thoại phòng bé.</string>
+    <string name="ntf_mute">Tắt tiếng 30 phút</string>
+    <string name="ntf_unmute">Bật tiếng</string>
+    <string name="ntf_stop">Dừng</string>
+    <string name="stop_monitoring">Dừng theo dõi</string>
+    <string name="stopped_here">Đã dừng ở đây · %1$s vẫn đang nghe</string>
+    <string name="stop_it_too">Dừng cả máy đó</string>
+    <string name="stopping_nursery">Đang dừng điện thoại phòng bé…</string>
+    <string name="stopped_both">Đã dừng cả hai điện thoại</string>
+    <string name="stop_nursery_unreachable">Không kết nối được %1$s. Hãy dừng trên máy đó.</string>
+    <string name="mode_baby">Điện thoại phòng bé</string>
+    <string name="mode_parent">Điện thoại của bố mẹ</string>
+    <string name="mode_back">Điện thoại phòng bé hay của bố mẹ</string>
+    <string name="interrupted_parent">Việc theo dõi đã dừng bất ngờ lúc %1$s</string>
+    <string name="interrupted_baby">Việc nghe đã dừng bất ngờ lúc %1$s</string>
+    <string name="interrupted_body">Ứng dụng đã bị đóng hoặc điện thoại đã khởi động lại. Hiện không có gì được theo dõi.</string>
+    <string name="interrupted_start">Bắt đầu lại</string>
+    <string name="interrupted_dismiss">OK</string>
+    <string name="picker_title">Điện thoại phòng bé nào?</string>
+    <string name="picker_add">Thêm điện thoại phòng bé</string>
+    <string name="home_start">Bắt đầu</string>
+    <string name="home_listen_to">Nghe trên %1$s</string>
+    <string name="picker_one_at_a_time">Mỗi lần bạn chỉ nghe một điện thoại phòng bé. %1$s sẽ không báo cho bạn.</string>
+    <string name="bp_start_listening_hint">Mở Baby Monitor trên %1$s và chạm “Bắt đầu nghe”.</string>
+    <string name="state_monitoring">Đang theo dõi</string>
+    <string name="bp_checking">Đang kiểm tra…</string>
+    <string name="strip_checking">Đang kiểm tra kết nối…</string>
+    <string name="conn_live">Trực tiếp</string>
+    <string name="switch_baby_phone">Đổi điện thoại phòng bé</string>
+    <string name="st_not_monitoring">Không theo dõi</string>
+    <string name="st_checking_title">Đang tìm điện thoại phòng bé…</string>
+    <string name="st_checking_body">Thường chỉ mất một giây.</string>
+    <string name="st_off_title">Điện thoại phòng bé không nghe</string>
+    <string name="st_stopped_title">Điện thoại phòng bé đã ngừng nghe</string>
+    <string name="st_stopped_body">Có người đã dừng nó trên điện thoại phòng bé lúc %1$s. Không có chuông báo.</string>
+    <string name="st_stop_here">Dừng cả ở đây</string>
+    <string name="st_dropped_title">Mất kết nối với điện thoại phòng bé</string>
+    <string name="st_dropped_body">Đang kết nối lại · chuông báo sau %1$d giây</string>
+    <string name="st_lost_body">Từ %1$s. Hãy kiểm tra nguồn điện và Wi‑Fi của nó.</string>
+    <string name="st_pause_alarm">Tạm dừng chuông báo 5 phút</string>
+    <string name="listened_by">Đang được nghe bởi</string>
+    <string name="ntf_listened_by">Đang được nghe bởi %1$s</string>
+    <string name="set_baby_phones">Các điện thoại phòng bé</string>
+    <string name="set_parent_phones">Các điện thoại của bố mẹ</string>
+    <string name="set_unpair_short">Hủy ghép nối</string>
+    <string name="st_chime_when_on">Sẽ có tiếng chuông khi nó bắt đầu.</string>
+    <string name="st_chime_when_back">Sẽ có tiếng chuông khi nó kết nối lại.</string>
+    <string name="bp_unreachable_since">Không kết nối được · từ %1$s</string>
+    <string name="bp_unreachable_hint">%1$s đã mất kết nối mà không ai dừng. Hãy kiểm tra nguồn điện, Wi‑Fi và xem Baby Monitor còn mở trên đó không.</string>
+    <string name="bp_not_listening">Không nghe</string>
+    <string name="bp_not_listening_since">Không nghe · từ %1$s</string>
+    <string name="bp_unknown">Không kiểm tra được</string>
+    <string name="bp_offline_hint">Hãy kiểm tra Wi‑Fi hoặc dữ liệu di động. %1$s có thể vẫn đang nghe.</string>
+    <string name="bp_unknown_hint">Máy chủ của Baby Monitor không phản hồi. Đang thử lại…</string>
+    <string name="home_waiting_for">Đang chờ %1$s</string>
+    <string name="home_waiting_connection">Đang chờ kết nối</string>
+    <string name="home_trying_again">Đang thử lại…</string>
+    <string name="pair_show_code">Hiện mã thay thế</string>
+    <string name="pair_code_failed">Chưa có mã. Hãy quét mã QR hoặc thử lại.</string>
+    <string name="approve_title">%1$s muốn nghe</string>
+    <string name="approve_someone">Một điện thoại</string>
+    <string name="approve_body">Chỉ cho phép điện thoại bạn biết. Điện thoại đó sẽ nghe được phòng bé và có thể bật camera.</string>
+    <string name="approve_via_qr">Đã quét mã QR</string>
+    <string name="approve_via_code">Đã nhập mã</string>
+    <string name="approve_check">Chỉ cho phép nếu điện thoại đó hiển thị %1$s.</string>
+    <string name="approve_allow">Cho phép</string>
+    <string name="approve_deny">Từ chối</string>
+    <string name="wait_title">Đang chờ cho phép trên điện thoại phòng bé…</string>
+    <string name="wait_body">Trên điện thoại phòng bé, kiểm tra thấy đúng số này rồi chạm Cho phép.</string>
+    <string name="err_not_approved">Điện thoại phòng bé không cho phép điện thoại này. Hãy thử lại.</string>
+    <string name="pairing_request_body">Mở Baby Monitor để cho phép hoặc từ chối.</string>
+    <string name="nursery_headline_offline">Chưa kết nối</string>
+    <string name="nursery_headline_no_mic">Không nghe được phòng</string>
+    <string name="nursery_headline_unpaired">Chưa ghép nối</string>
+    <string name="ev_cry_missed">Khóc khi mất kết nối</string>
+    <string name="ev_baby_missed">Tiếng bé khi mất kết nối</string>
+    <string name="ev_sound_missed">Âm thanh khi mất kết nối</string>
+    <string name="cry_missed_title">%1$s đã khóc khi hai điện thoại mất kết nối</string>
+    <string name="baby_missed_title">%1$s đã phát ra tiếng khi hai điện thoại mất kết nối</string>
+    <string name="sound_missed_title">Đã có tiếng động trong phòng bé khi hai điện thoại mất kết nối</string>
+    <string name="cry_missed_body">Đã kết thúc trước khi cảnh báo kịp đến. Đã ghi trong nhật ký đêm nay.</string>
+</resources>

@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "baby-monitor-signal",
+  "account_id": "60d502e306ecf0bdad0bb3719d83b30c",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-25",
+  // API under /v1, plus the page a phone camera opens when it scans the pairing QR code (/p).
+  "routes": [{ "pattern": "babymonitor.plainoss.app", "custom_domain": true }],
+  // Only the custom domain serves the Worker.
+  "workers_dev": false,
+  "preview_urls": false,
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOM", "class_name": "Room" },
+      { "name": "CODES", "class_name": "Codes" },
+      { "name": "LIMITER", "class_name": "Limiter" },
+    ],
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Room", "Codes"] },
+    { "tag": "v2", "new_sqlite_classes": ["Limiter"] },
+  ],
+  // Optional TURN secrets (set with `wrangler secret put`): TURN_KEY_ID, TURN_KEY_API_TOKEN.
+  // Our own event logs (no ids, no addresses) only: no per-request invocation logs, whose URLs carry room ids.
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false },
+    "traces": { "enabled": false },
+  },
+}

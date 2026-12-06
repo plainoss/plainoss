@@ -1,0 +1,29 @@
+Herramientas sencillas. Gratuitas y de código abierto. Sin anuncios, sin relleno y sin otras molestias.
+
+Así es PlainOSS: herramientas útiles sin complicaciones innecesarias. No necesitas cuenta.
+
+Baby Monitor convierte dos móviles en un vigilabebés. Un móvil se queda en la habitación del bebé y escucha. El otro va contigo y te avisa cuando tu bebé te necesita. Un móvil antiguo funciona muy bien en la habitación.
+
+VINCÚLALOS UNA VEZ
+Abre la app en los dos móviles, escanea el código QR del móvil del bebé o escribe su código de 6 dígitos, y listo. A partir de ahí, los dos móviles se encuentran solos cada noche, en casa o fuera, con wifi o datos móviles. Hasta cinco móviles pueden escuchar la misma habitación, y funciona entre Android y iPhone.
+
+AVISOS CUANDO IMPORTA
+Un modelo de IA en el propio móvil del bebé reconoce el llanto de tu bebé, así que otros ruidos no te despiertan. O elige que te avise de todos los sonidos de tu bebé, como quejidos y balbuceos, o de cualquier sonido claramente más fuerte de lo habitual en la habitación, teniendo en cuenta un ventilador o el ruido blanco. Tu móvil te avisa con una alarma fuerte o con un tono suave y vibración, también con la pantalla bloqueada. Tu pantalla muestra lo que se oye ahora en la habitación, como conversación, música o llanto. O cambia a oírlo todo y escucha en directo. Si los dos móviles acaban en la misma habitación y empiezan a pitar, tu móvil baja el volumen solo.
+
+UNA MIRADA, UNA PALABRA, UNA LUZ
+• Vídeo cuando quieras: la cámara de la habitación solo se enciende mientras miras y se apaga sola al cabo de unos minutos.
+• Hablar: mantén pulsado y tu voz suena en la habitación.
+• Luz: una luz de noche en la pantalla del móvil del bebé con brillo ajustable o, si la tiene, su linterna, que se apaga sola a los 2 minutos.
+
+SABRÁS SI DEJA DE FUNCIONAR
+Si el móvil del bebé se queda sin conexión 30 segundos, suena una alarma en tu móvil. También te avisa cuando la batería del móvil del bebé se está agotando.
+
+PRIVADO DESDE EL DISEÑO
+Sin cuenta, sin anuncios, sin análisis. No se graba nada. El sonido y el vídeo van de un móvil a otro con cifrado de extremo a extremo. Un pequeño servicio de Cloudflare solo ayuda a que los móviles se encuentren; si no es posible una conexión directa, retransmite el flujo cifrado sin poder leerlo.
+
+SEGURIDAD
+Baby Monitor no es un dispositivo médico. No controla la respiración, no previene la muerte súbita del lactante y no sustituye las prácticas de sueño seguro. Mantén el móvil del bebé y su cable fuera de su alcance, a 1 m de la cuna como mínimo. Déjalo enchufado por la noche y prueba un aviso antes de confiar en él.
+
+CÓDIGO ABIERTO
+Consulta el código fuente, informa de problemas o colabora en GitHub:
+https://github.com/plainoss/plainoss

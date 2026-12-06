@@ -1,0 +1,42 @@
+@file:OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
+
+package app.plainoss.babymonitor.platform
+
+import kotlinx.cinterop.BetaInteropApi
+import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.addressOf
+import kotlinx.cinterop.usePinned
+import platform.Foundation.NSData
+import platform.Foundation.create
+import platform.posix.memcpy
+
+/** Helpers for Swift: moving PCM and scores between Swift buffers and Kotlin arrays without per-element calls. */
+object IosBridge {
+    /** 16-bit little-endian mono PCM bytes → ShortArray. */
+    fun shortsFrom(data: NSData): ShortArray {
+        val count = (data.length.toInt()) / 2
+        val out = ShortArray(count)
+        if (count > 0) out.usePinned { memcpy(it.addressOf(0), data.bytes, (count * 2).toULong()) }
+        return out
+    }
+
+    /** The first [count] samples of [pcm] → 16-bit little-endian bytes (for the Swift sound classifier). */
+    fun dataFrom(pcm: ShortArray, count: Int): NSData {
+        val n = count.coerceIn(0, pcm.size)
+        if (n == 0) return NSData()
+        return pcm.usePinned { NSData.create(bytes = it.addressOf(0), length = (n * 2).toULong()) }
+    }
+
+    /** Native-endian 32-bit floats → FloatArray (the sound classifier's scores). */
+    fun floatsFrom(data: NSData): FloatArray {
+        val count = (data.length.toInt()) / 4
+        val out = FloatArray(count)
+        if (count > 0) out.usePinned { memcpy(it.addressOf(0), data.bytes, (count * 4).toULong()) }
+        return out
+    }
+
+    fun deliver(callback: (ShortArray, Int) -> Unit, data: NSData) {
+        val shorts = shortsFrom(data)
+        callback(shorts, shorts.size)
+    }
+}

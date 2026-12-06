@@ -1,0 +1,1 @@
+kecepatan,km/j,mph,knot,batas,mobil,motor,sepeda,jarak,odometer,rata-rata,HUD,ngebut

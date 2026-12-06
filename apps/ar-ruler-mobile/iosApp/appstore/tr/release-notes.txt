@@ -1,0 +1,1 @@
+iPhone ve iPad için ilk sürüm: ARKit ile mesafe, yol, alan ve açı ölçün, ölçümleri fotoğraflarıyla kaydedin. 21 dilde kullanılabilir.

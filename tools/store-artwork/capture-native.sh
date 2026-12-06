@@ -11,15 +11,15 @@ adb="$ANDROID_HOME/platform-tools/adb"
 }
 (
   cd "$root/apps/ar-ruler-mobile"
-  ./gradlew --no-configuration-cache :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest
+  ./gradlew --no-configuration-cache :ui:assembleAndroidDeviceTest
 )
-"$adb" install -r "$root/apps/ar-ruler-mobile/androidApp/build/outputs/apk/debug/androidApp-debug.apk"
-"$adb" install -r "$root/apps/ar-ruler-mobile/androidApp/build/outputs/apk/androidTest/debug/androidApp-debug-androidTest.apk"
+# The shared UI's test APK instruments itself; the app is not needed for the fixtures.
+"$adb" install -r "$root/apps/ar-ruler-mobile/ui/build/outputs/apk/androidTest/ui-androidTest.apk"
 result="$("$adb" shell am instrument -w \
   -e class app.plainoss.arruler.ui.StoreArtworkCaptureTest -e storeArtwork true \
-  app.plainoss.arruler.debug.test/androidx.test.runner.AndroidJUnitRunner)"
+  app.plainoss.arruler.ui.test/app.plainoss.arruler.ui.EnglishTestRunner)"
 printf '%s\n' "$result"
 [[ "$result" == *'OK (1 test)'* ]] || exit 1
 mkdir -p "$root/tools/store-artwork/screenshots/native"
-"$adb" pull /sdcard/Android/data/app.plainoss.arruler.debug/files/store-artwork/. \
+"$adb" pull /sdcard/Android/data/app.plainoss.arruler.ui.test/files/store-artwork/. \
   "$root/tools/store-artwork/screenshots/native/"

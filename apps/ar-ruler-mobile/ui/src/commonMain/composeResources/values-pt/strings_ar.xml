@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ar_status_starting">Iniciando a câmera…</string>
+    <string name="ar_status_updating">Atualizando a medição…</string>
+    <string name="ar_status_permission_needed">É necessário permitir o acesso à câmera para medir em AR.</string>
+    <string name="ar_status_checking_support">Verificando a compatibilidade com AR…</string>
+    <string name="ar_status_install_services">Instale o Google Play Services for AR para começar a medir.</string>
+    <string name="ar_status_find_surface">Mova o celular devagar para encontrar uma superfície.</string>
+    <string name="ar_status_anchor_lost">O rastreamento de um ponto posicionado foi perdido. Volte até ele ou desfaça-o.</string>
+    <string name="ar_status_aim_textured">Mire em uma superfície com textura e mova devagar.</string>
+    <string name="ar_status_point_selected">Ponto %1$s selecionado · mire e toque em Mover</string>
+    <string name="ar_status_surface_found">Superfície encontrada · toque em + para posicionar um ponto</string>
+    <string name="ar_error_unsupported">Este dispositivo não é compatível com ARCore. Você ainda pode explorar as medições de exemplo.</string>
+    <string name="ar_error_unsupported_arkit">Este dispositivo não é compatível com o rastreamento de mundo do ARKit, então não pode medir com a câmera.</string>
+    <string name="ar_error_check_failed">Não foi possível verificar a compatibilidade com AR. Verifique sua conexão e tente de novo.</string>
+    <string name="ar_error_install_declined">O Google Play Services for AR é necessário. Toque em Tentar de novo para instalá-lo.</string>
+    <string name="ar_error_install_update">Instale ou atualize o Google Play Services for AR e tente de novo.</string>
+    <string name="ar_error_app_too_old">Este app precisa ser atualizado para funcionar com o Google Play Services for AR.</string>
+    <string name="ar_error_camera_unavailable">A câmera não está disponível. Feche outros apps de câmera e toque em Tentar de novo.</string>
+    <string name="ar_error_camera_disabled">O acesso à câmera está desativado. Permita o acesso à câmera nas configurações do Android e tente de novo.</string>
+    <string name="ar_error_start_failed">Não foi possível iniciar o AR. Toque em Tentar de novo.</string>
+    <string name="ar_error_display_failed">Não foi possível inicializar a exibição da câmera. Toque em Tentar de novo.</string>
+    <string name="ar_error_tracking_unrecoverable">Não foi possível recuperar o rastreamento. Toque em Tentar de novo para começar uma nova medição.</string>
+    <string name="ar_error_tracking_interrupted">O rastreamento de AR foi interrompido. Toque em Tentar de novo para começar uma nova medição.</string>
+    <string name="ar_place_wait_tracking">Aguarde o rastreamento voltar antes de posicionar um ponto.</string>
+    <string name="ar_place_no_surface">Ainda não há uma superfície aqui. Mova devagar e tente de novo.</string>
+    <string name="ar_place_surface_lost">A superfície deixou de ser rastreada. Segure firme e tente de novo.</string>
+    <string name="ar_place_limit_reached">O AR atingiu o limite de pontos. Salve esta medição e depois limpe-a.</string>
+    <string name="ar_place_surface_changed">A superfície mudou. Segure firme e tente de novo.</string>
+    <string name="ar_place_max_points">Esta medição tem %1$s pontos. Salve-a e comece uma nova.</string>
+    <string name="ar_tracking_light">É preciso mais luz. Verifique se o acesso à câmera está ativado.</string>
+    <string name="ar_tracking_motion">Mova o celular mais devagar.</string>
+    <string name="ar_tracking_features">Mire em uma superfície com mais textura ou detalhes.</string>
+    <string name="ar_tracking_camera_busy">Outro app está usando a câmera. Volte aqui para continuar.</string>
+    <string name="ar_tracking_bad_state">O rastreamento foi perdido. Toque em Tentar de novo para reiniciar o AR.</string>
+    <string name="ar_camera_description">Câmera AR ao vivo</string>
+</resources>

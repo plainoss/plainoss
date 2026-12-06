@@ -1,0 +1,1 @@
+Phiên bản đầu tiên: tốc độ GPS trực tiếp theo km/h, mph hoặc hải lý/giờ, đồng hồ tốc độ nổi trên ứng dụng khác, chế độ HUD lật gương, cảnh báo tốc độ, chuyến đi có lịch sử và odo. Không quảng cáo, không tài khoản, không truy cập Internet.

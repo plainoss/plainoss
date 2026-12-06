@@ -1,0 +1,33 @@
+name: Sun Tracker iOS TestFlight Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/sun-tracker-mobile/**"
+      - "tools/release/**"
+      - ".github/workflows/publish-sun-tracker-ios-testflight.yml"
+      - ".github/workflows/ios-testflight.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+# Builds and uploads are serialized with the App Store workflow. Reruns keep their run number,
+# so their version, and reuse the immutable ipa from the first successful build attempt.
+# See docs/ios-releases.md. Nothing runs until SUN_TRACKER_IOS_RELEASE_BUILD_ENABLED is true,
+# and nothing is uploaded until SUN_TRACKER_IOS_TESTFLIGHT_ENABLED is also true.
+concurrency:
+  group: asc-app-plainoss-sun-tracker
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && vars.SUN_TRACKER_IOS_RELEASE_BUILD_ENABLED == 'true'
+    uses: ./.github/workflows/ios-testflight.yml
+    with:
+      app: sun-tracker
+      testflight_enabled: ${{ vars.SUN_TRACKER_IOS_TESTFLIGHT_ENABLED == 'true' }}
+      build_offset: ${{ vars.SUN_TRACKER_IOS_BUILD_OFFSET || '0' }}
+    secrets: inherit

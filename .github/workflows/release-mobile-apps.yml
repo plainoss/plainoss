@@ -11,12 +11,20 @@ permissions:
 
 jobs:
   build-android:
-    name: Build Android APK
+    name: Build Android APK (${{ matrix.app }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: ar-ruler
+            tasks: ":shared:jvmTest :ui:testAndroidHostTest :androidApp:lintDebug :androidApp:assembleDebug"
+          - app: speedometer
+            tasks: ":shared:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug"
     defaults:
       run:
-        working-directory: apps/ar-ruler-mobile
+        working-directory: apps/${{ matrix.app }}-mobile
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -37,13 +45,13 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Test, lint and build Android APK
-        run: ./gradlew :shared:jvmTest :androidApp:lintDebug :androidApp:assembleDebug
+        run: ./gradlew ${{ matrix.tasks }}
 
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v7
         with:
-          name: ar-ruler-mobile-debug-apk
-          path: apps/ar-ruler-mobile/androidApp/build/outputs/apk/debug/androidApp-debug.apk
+          name: ${{ matrix.app }}-mobile-debug-apk
+          path: apps/${{ matrix.app }}-mobile/androidApp/build/outputs/apk/debug/androidApp-debug.apk
           if-no-files-found: error
           retention-days: 30
           compression-level: 0
@@ -52,8 +60,9 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: ar-ruler-mobile-verification-reports
+          name: ${{ matrix.app }}-mobile-verification-reports
           path: |
-            apps/ar-ruler-mobile/shared/build/reports/
-            apps/ar-ruler-mobile/androidApp/build/reports/
+            apps/${{ matrix.app }}-mobile/shared/build/reports/
+            apps/${{ matrix.app }}-mobile/ui/build/reports/
+            apps/${{ matrix.app }}-mobile/androidApp/build/reports/
           if-no-files-found: ignore

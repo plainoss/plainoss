@@ -1,0 +1,27 @@
+Ferramentas simples. Gratuitas e de código aberto. Sem anúncios, sem excessos e sem outros incómodos.
+
+É esta a abordagem da PlainOSS: ferramentas úteis, sem complicações desnecessárias. Não é preciso criar conta.
+
+O AR Ruler ajuda-o a estimar medidas do dia a dia com a câmara do seu iPhone ou iPad. Coloque pontos numa superfície detetada, ajuste-os e guarde os resultados de que precisa.
+
+QUATRO FORMAS DE MEDIR
+• Distância: meça entre dois pontos.
+• Trajeto: some segmentos ligados.
+• Área: contorne e feche os cantos de uma superfície plana.
+• Ângulo: coloque três pontos, sendo o ponto do meio o vértice.
+
+MENOS CONFUSÃO, MAIS CÂMARA
+O resultado e o botão para guardar ficam sempre à mão. Abra os detalhes quando quiser mudar de modo, copiar um resultado ou ajustar pontos individuais. Anule um passo ou limpe a medição e comece de novo.
+
+GUARDE OS NÚMEROS ÚTEIS
+Cada medição guardada a partir da câmara inclui uma fotografia com a medição sobreposta, para que veja o que mediu. Toque nas fotografias para as ampliar, mude o nome dos registos ou elimine registos e as respetivas fotografias, um a um ou limpando o histórico. Por predefinição, são guardados 20 registos; nas definições pode escolher 50, 100 ou 200. Copie um resultado, partilhe o texto da medição ou partilhe uma fotografia guardada com a medição sobreposta através das opções de partilha do iOS. Alterne entre metros, centímetros, milímetros, polegadas, pés e jardas; use graus ou radianos para ângulos. As suas preferências de unidades são memorizadas.
+
+SEM CONTA. SEM ANÚNCIOS.
+A PlainOSS não inclui SDKs de publicidade nem de análise. As medições, o histórico e as preferências ficam guardados no seu dispositivo, a menos que opte por copiá-los ou partilhá-los. As fotografias são guardadas de forma privada no seu dispositivo quando guarda uma medição.
+
+ANTES DE MEDIR
+É necessário um iPhone ou iPad compatível com ARKit. O seguimento funciona melhor com boa iluminação e superfícies com textura. A precisão varia consoante o ambiente, a distância e a qualidade do seguimento. Os resultados são estimativas e não substituem ferramentas de medição de precisão nem instrumentos para utilizações críticas para a segurança.
+
+CÓDIGO ABERTO
+Consulte o código-fonte, comunique problemas ou contribua no GitHub:
+https://github.com/plainoss/plainoss

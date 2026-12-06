@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "HUD" (head-up display) is the windshield mode: the phone lies under the windshield and
+         the glass reflects the mirrored speed. Keep "HUD" short; it is also a button label. -->
+
+    <!-- One-time hint, first line. Explains why the digits look backwards. -->
+    <string name="hud_hint_title">Angka dicerminkan agar terbaca benar di kaca</string>
+    <!-- One-time hint, second line. -->
+    <string name="hud_hint_text">Letakkan ponsel datar di bawah kaca depan · ketuk dua kali untuk mematikan cermin</string>
+    <!-- Toggle button. Shown as "Mirror: on" / "Mirror: off". -->
+    <string name="hud_mirror_on">Cermin: aktif</string>
+    <string name="hud_mirror_off">Cermin: nonaktif</string>
+    <!-- Screen reader name of the mirror toggle. -->
+    <string name="hud_mirror">Cerminkan angka</string>
+    <!-- Button that leaves the HUD. -->
+    <string name="hud_exit">Keluar dari HUD</string>
+    <!-- Short message after a double-tap turned mirroring on. -->
+    <string name="hud_mirrored">Dicerminkan untuk kaca depan</string>
+    <!-- Short message after a double-tap turned mirroring off. -->
+    <string name="hud_unmirrored">Cermin nonaktif · untuk dibaca langsung</string>
+    <!-- Screen reader label of the HUD area. -->
+    <string name="hud_area_description">HUD kaca depan. Ketuk untuk menampilkan kontrol.</string>
+    <!-- Screen reader hint for tapping the HUD area. -->
+    <string name="hud_action_controls">Tampilkan kontrol HUD</string>
+    <!-- Screen reader action that flips the mirroring (same as a double-tap). -->
+    <string name="hud_action_flip">Balik cermin</string>
+</resources>

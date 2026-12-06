@@ -1,0 +1,27 @@
+Strumenti semplici. Gratuiti e open source. Niente pubblicità, niente fronzoli, niente seccature.
+
+È l'approccio PlainOSS: strumenti utili, senza complicazioni inutili. Nessun account richiesto.
+
+Plain Tuner si apre direttamente su un accordatore già in ascolto. Suona una corda, guarda da che parte girare e osserva la nota agganciarsi all'intonazione giusta.
+
+ACCORDA IN POCHI SECONDI
+La modalità Auto riconosce la corda che suoni. La paletta mostra la meccanica da girare e ogni corda riceve una spunta e una breve vibrazione appena resta accordata. Preferisci procedere corda per corda? Tocca una meccanica e l'accordatore passa da solo alla corda successiva.
+
+SICURO PER LE TUE CORDE
+La nota è sempre mostrata con la sua ottava. Se una corda è troppo alta, l'accordatore ti dice di allentarla, così non la spezzi inseguendo l'ottava sbagliata.
+
+TUTTE LE ACCORDATURE, GRATIS
+Standard, Drop D, mezzo tono sotto, D standard, Drop C, DADGAD, open G, D, E e C, 7 corde, basso a 4, 5 e 6 corde, ukulele con G acuto o basso e baritono. Crea le tue accordature personalizzate e conservale sul telefono. La modalità cromatica accorda qualsiasi nota su qualsiasi strumento.
+
+QUATTRO MODI DI VEDERE L'INTONAZIONE
+Quadrante per l'accordatura di tutti i giorni. Strobo per regolazioni fini e intonazione. Campo trasforma tutto lo schermo nel segnale, leggibile anche dall'asta del microfono. Traccia disegna l'intonazione nel tempo, così una meccanica che cede si nota subito.
+
+PER CHI SUONA SUL SERIO
+Diapason da 415 a 466 Hz. Precisione di ±1, ±3 o ±5 cent. Note di riferimento da ascoltare, anche senza microfono. Nomi delle note alla tedesca e solfeggio, paletta per mancini, temi chiaro, scuro e nero puro, schermo sempre acceso.
+
+PRIVACY FIN DALLA PROGETTAZIONE
+Nessun account, niente pubblicità, nessun tracciamento. L'app non ha alcun permesso di accesso a Internet. Il suono del microfono viene analizzato in tempo reale sul telefono e non viene mai registrato, salvato o inviato.
+
+OPEN SOURCE
+Consulta il codice sorgente, segnala problemi o contribuisci su GitHub:
+https://github.com/plainoss/plainoss

@@ -1,0 +1,1 @@
+Primera versión: afinación de guitarra, bajo y ukelele con vistas de dial, estrobo, campo y trazo, afinaciones personalizadas y notas de referencia.

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Float" is the feature name for the small speed display shown over other apps. Keep it
+         as one short word; never translate it as "bubble" or "pop-up". -->
+
+    <!-- Float widget -->
+
+    <!-- Screen reader label of the Float widget over other apps. %1$s: spoken speed, e.g. "72 kilometres per hour". -->
+    <string name="float_widget_description">Float গতি, %1$s</string>
+    <!-- Screen reader label of the Float widget while over the alert limit. %1$s: spoken speed, %2$s: how many units over, e.g. "7". -->
+    <string name="float_widget_description_over">Float গতি, %1$s, সীমার চেয়ে %2$s বেশি</string>
+    <!-- Screen reader hint for tapping the Float widget: opens a small card with speed, limit and trip distance. -->
+    <string name="float_action_expand">বিস্তারিত দেখান</string>
+    <!-- Screen reader hint for long-pressing the Float widget: opens shape, size and opacity. -->
+    <string name="float_action_style">Float-এর স্টাইল বদলান</string>
+    <!-- Screen reader action and button that removes Float from the screen. -->
+    <string name="float_action_close">Float বন্ধ করুন</string>
+    <!-- Screen reader label of the round × target that appears at the bottom while Float is dragged. -->
+    <string name="float_close_target">Float বন্ধ করতে এখানে ছাড়ুন</string>
+    <!-- Title of the system window list entry for the Float overlay (rarely visible). -->
+    <string name="float_window_title">Float</string>
+
+    <!-- Float mini card (tap on the widget) -->
+
+    <!-- Mini card line with the alert limit. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="float_card_limit">সীমা %1$s</string>
+    <!-- Mini card line when the speed alert is off. -->
+    <string name="float_card_no_limit">গতির সতর্কতা নেই</string>
+    <!-- Mini card line with the distance of the current trip. %1$s: distance with unit, e.g. "3.4 km". -->
+    <string name="float_card_trip">ট্রিপ %1$s</string>
+    <!-- Mini card button that removes Float. Short. -->
+    <string name="float_card_close">বন্ধ করুন</string>
+    <!-- Mini card button that opens the Speedometer app. Short. -->
+    <string name="float_card_open">অ্যাপ খুলুন</string>
+    <!-- Screen reader label of the mini card. -->
+    <string name="float_card_description">Float-এর বিস্তারিত</string>
+
+    <!-- Float style panel (long-press on the widget) -->
+
+    <!-- Title of the panel that changes how Float looks. -->
+    <string name="float_style_title">Float-এর স্টাইল</string>
+    <!-- Label above the shape choice. -->
+    <string name="float_style_shape">আকৃতি</string>
+    <!-- Shape option: wide rounded rectangle with the digits and a thin bar. -->
+    <string name="float_shape_pill">পিল</string>
+    <!-- Shape option: small circle with the digits. -->
+    <string name="float_shape_round">গোল</string>
+    <!-- Label above the size choice. -->
+    <string name="float_style_size">আকার</string>
+    <!-- Size options, one letter each: small, medium, large. -->
+    <string name="float_size_small">S</string>
+    <string name="float_size_medium">M</string>
+    <string name="float_size_large">L</string>
+    <!-- Screen reader names of the size options. -->
+    <string name="float_size_small_description">ছোট</string>
+    <string name="float_size_medium_description">মাঝারি</string>
+    <string name="float_size_large_description">বড়</string>
+    <!-- Label of the opacity slider. -->
+    <string name="float_style_opacity">অস্বচ্ছতা</string>
+    <!-- Opacity value next to the slider. %1$s: whole percent number, e.g. "90". -->
+    <string name="float_opacity_value">%1$s%%</string>
+
+    <!-- Overlay permission explainer (before Android's "Display over other apps" setting) -->
+
+    <!-- Title of the screen explaining the overlay permission. -->
+    <string name="float_explainer_title">যেকোনো অ্যাপের উপরে আপনার গতি Float করুন</string>
+    <!-- Body text. "Display over other apps" must match the name of Android's system setting in this language. -->
+    <string name="float_explainer_text">Android একবার “অন্যান্য অ্যাপের উপরে দেখানো”-র অনুমতি চাইবে। Speedometer শুধু তার ছোট Float গতি-ডিসপ্লে দেখায়। স্ক্রিনের অন্য কিছু এটি দেখতে বা পড়তে পারে না।</string>
+    <!-- Button that opens Android's "Display over other apps" setting for this app. -->
+    <string name="float_explainer_open">সেটিং খুলুন</string>
+    <!-- Button that skips the permission and shows the speed in picture-in-picture instead. -->
+    <string name="float_explainer_pip">এখন নয় · ছবির-মধ্যে-ছবি ব্যবহার করুন</string>
+    <!-- Button that skips the permission on phones without picture-in-picture. -->
+    <string name="float_explainer_not_now">এখন নয়</string>
+    <!-- Screen reader label of the illustration: a map with a small speed display over it. -->
+    <string name="float_explainer_illustration">একটি নেভিগেশন ম্যাপ, যার উপরে গতি ভাসছে</string>
+
+    <!-- Picture-in-picture (fallback when Float is not allowed) -->
+
+    <!-- Picture-in-picture button that pauses the recorded trip. -->
+    <string name="pip_pause_trip">ট্রিপ বিরতি দিন</string>
+    <!-- Picture-in-picture button that resumes the paused trip. -->
+    <string name="pip_resume_trip">ট্রিপ আবার শুরু করুন</string>
+</resources>

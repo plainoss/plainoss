@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ar_status_starting">Avvio della fotocamera…</string>
+    <string name="ar_status_updating">Aggiornamento della misura…</string>
+    <string name="ar_status_permission_needed">Per misurare in AR serve l'autorizzazione per la fotocamera.</string>
+    <string name="ar_status_checking_support">Verifica del supporto AR…</string>
+    <string name="ar_status_install_services">Installa Google Play Services for AR per iniziare a misurare.</string>
+    <string name="ar_status_find_surface">Muovi lentamente il telefono per trovare una superficie.</string>
+    <string name="ar_status_anchor_lost">Il tracciamento di un punto posizionato è andato perso. Torna verso di esso o annullalo.</string>
+    <string name="ar_status_aim_textured">Punta su una superficie con texture e muoviti lentamente.</string>
+    <string name="ar_status_point_selected">Punto %1$s selezionato · punta e tocca Sposta</string>
+    <string name="ar_status_surface_found">Superficie trovata · tocca + per posizionare un punto</string>
+
+    <string name="ar_error_unsupported">Questo dispositivo non supporta ARCore. Puoi comunque esplorare le misure di esempio.</string>
+    <string name="ar_error_unsupported_arkit">Questo dispositivo non supporta il tracciamento dell'ambiente di ARKit, quindi non può misurare con la fotocamera.</string>
+    <string name="ar_error_check_failed">Impossibile verificare il supporto AR. Controlla la connessione e riprova.</string>
+    <string name="ar_error_install_declined">Google Play Services for AR è necessario. Tocca Riprova per installarlo.</string>
+    <string name="ar_error_install_update">Installa o aggiorna Google Play Services for AR, poi riprova.</string>
+    <string name="ar_error_app_too_old">Questa app deve essere aggiornata per funzionare con Google Play Services for AR.</string>
+    <string name="ar_error_camera_unavailable">La fotocamera non è disponibile. Chiudi le altre app che usano la fotocamera e tocca Riprova.</string>
+    <string name="ar_error_camera_disabled">L'accesso alla fotocamera è disattivato. Consentilo nelle impostazioni di Android, poi riprova.</string>
+    <string name="ar_error_start_failed">Impossibile avviare l'AR. Tocca Riprova per tentare di nuovo.</string>
+    <string name="ar_error_display_failed">Impossibile inizializzare la visualizzazione della fotocamera. Tocca Riprova per tentare di nuovo.</string>
+    <string name="ar_error_tracking_unrecoverable">Impossibile ripristinare il tracciamento. Tocca Riprova per iniziare una nuova misura.</string>
+    <string name="ar_error_tracking_interrupted">Il tracciamento AR è stato interrotto. Tocca Riprova per iniziare una nuova misura.</string>
+
+    <string name="ar_place_wait_tracking">Attendi che il tracciamento riprenda prima di posizionare un punto.</string>
+    <string name="ar_place_no_surface">Ancora nessuna superficie qui. Muoviti lentamente e riprova.</string>
+    <string name="ar_place_surface_lost">La superficie non è più tracciata. Tieni fermo il telefono e riprova.</string>
+    <string name="ar_place_limit_reached">L'AR ha raggiunto il limite di punti. Salva questa misura, poi cancellala.</string>
+    <string name="ar_place_surface_changed">La superficie è cambiata. Tieni fermo il telefono e riprova.</string>
+    <string name="ar_place_max_points">Questa misura ha %1$s punti. Salvala, poi iniziane una nuova.</string>
+
+    <string name="ar_tracking_light">Serve più luce. Verifica che l'accesso alla fotocamera sia attivo.</string>
+    <string name="ar_tracking_motion">Muovi il telefono più lentamente.</string>
+    <string name="ar_tracking_features">Punta su una superficie con più texture o dettagli.</string>
+    <string name="ar_tracking_camera_busy">Un'altra app sta usando la fotocamera. Torna qui per continuare.</string>
+    <string name="ar_tracking_bad_state">Tracciamento perso. Tocca Riprova per riavviare l'AR.</string>
+
+    <string name="ar_camera_description">Fotocamera AR dal vivo</string>
+</resources>

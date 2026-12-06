@@ -1,0 +1,1 @@
+km/h,mph,nudos,límite,coche,bici,moto,conducir,distancia,cuentakilómetros,media,HUD

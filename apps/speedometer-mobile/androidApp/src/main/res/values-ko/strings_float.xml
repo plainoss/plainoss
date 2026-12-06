@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Float" is the feature name for the small speed display shown over other apps. Keep it
+         as one short word; never translate it as "bubble" or "pop-up". -->
+
+    <!-- Float widget -->
+
+    <!-- Screen reader label of the Float widget over other apps. %1$s: spoken speed, e.g. "72 kilometres per hour". -->
+    <string name="float_widget_description">Float 속도, %1$s</string>
+    <!-- Screen reader label of the Float widget while over the alert limit. %1$s: spoken speed, %2$s: how many units over, e.g. "7". -->
+    <string name="float_widget_description_over">Float 속도, %1$s, 제한보다 %2$s 초과</string>
+    <!-- Screen reader hint for tapping the Float widget: opens a small card with speed, limit and trip distance. -->
+    <string name="float_action_expand">세부정보 보기</string>
+    <!-- Screen reader hint for long-pressing the Float widget: opens shape, size and opacity. -->
+    <string name="float_action_style">Float 스타일 변경</string>
+    <!-- Screen reader action and button that removes Float from the screen. -->
+    <string name="float_action_close">Float 닫기</string>
+    <!-- Screen reader label of the round × target that appears at the bottom while Float is dragged. -->
+    <string name="float_close_target">여기에 놓으면 Float가 닫힙니다</string>
+    <!-- Title of the system window list entry for the Float overlay (rarely visible). -->
+    <string name="float_window_title">Float</string>
+
+    <!-- Float mini card (tap on the widget) -->
+
+    <!-- Mini card line with the alert limit. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="float_card_limit">제한 %1$s</string>
+    <!-- Mini card line when the speed alert is off. -->
+    <string name="float_card_no_limit">속도 알림 없음</string>
+    <!-- Mini card line with the distance of the current trip. %1$s: distance with unit, e.g. "3.4 km". -->
+    <string name="float_card_trip">주행 %1$s</string>
+    <!-- Mini card button that removes Float. Short. -->
+    <string name="float_card_close">닫기</string>
+    <!-- Mini card button that opens the Speedometer app. Short. -->
+    <string name="float_card_open">앱 열기</string>
+    <!-- Screen reader label of the mini card. -->
+    <string name="float_card_description">Float 세부정보</string>
+
+    <!-- Float style panel (long-press on the widget) -->
+
+    <!-- Title of the panel that changes how Float looks. -->
+    <string name="float_style_title">Float 스타일</string>
+    <!-- Label above the shape choice. -->
+    <string name="float_style_shape">모양</string>
+    <!-- Shape option: wide rounded rectangle with the digits and a thin bar. -->
+    <string name="float_shape_pill">알약형</string>
+    <!-- Shape option: small circle with the digits. -->
+    <string name="float_shape_round">원형</string>
+    <!-- Label above the size choice. -->
+    <string name="float_style_size">크기</string>
+    <!-- Size options, one letter each: small, medium, large. -->
+    <string name="float_size_small">S</string>
+    <string name="float_size_medium">M</string>
+    <string name="float_size_large">L</string>
+    <!-- Screen reader names of the size options. -->
+    <string name="float_size_small_description">작게</string>
+    <string name="float_size_medium_description">보통</string>
+    <string name="float_size_large_description">크게</string>
+    <!-- Label of the opacity slider. -->
+    <string name="float_style_opacity">불투명도</string>
+    <!-- Opacity value next to the slider. %1$s: whole percent number, e.g. "90". -->
+    <string name="float_opacity_value">%1$s%%</string>
+
+    <!-- Overlay permission explainer (before Android's "Display over other apps" setting) -->
+
+    <!-- Title of the screen explaining the overlay permission. -->
+    <string name="float_explainer_title">어떤 앱 위에서든 속도 표시</string>
+    <!-- Body text. "Display over other apps" must match the name of Android's system setting in this language. -->
+    <string name="float_explainer_text">Android에서 ‘다른 앱 위에 표시’ 권한을 한 번 요청합니다. Speedometer는 작은 Float 속도 표시만 그립니다. 화면의 다른 내용은 보거나 읽을 수 없습니다.</string>
+    <!-- Button that opens Android's "Display over other apps" setting for this app. -->
+    <string name="float_explainer_open">설정 열기</string>
+    <!-- Button that skips the permission and shows the speed in picture-in-picture instead. -->
+    <string name="float_explainer_pip">나중에 · PIP 모드 사용</string>
+    <!-- Button that skips the permission on phones without picture-in-picture. -->
+    <string name="float_explainer_not_now">나중에</string>
+    <!-- Screen reader label of the illustration: a map with a small speed display over it. -->
+    <string name="float_explainer_illustration">속도가 위에 떠 있는 내비게이션 지도</string>
+
+    <!-- Picture-in-picture (fallback when Float is not allowed) -->
+
+    <!-- Picture-in-picture button that pauses the recorded trip. -->
+    <string name="pip_pause_trip">주행 기록 일시중지</string>
+    <!-- Picture-in-picture button that resumes the paused trip. -->
+    <string name="pip_resume_trip">주행 기록 재개</string>
+</resources>

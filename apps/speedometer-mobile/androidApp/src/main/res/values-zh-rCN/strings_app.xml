@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App name under the launcher icon and in system settings. -->
+    <string name="app_name">Speedometer</string>
+    <string name="hud_activity_title">HUD</string>
+
+    <!-- Background notification (while Float or a trip runs with the app closed) -->
+
+    <!-- Notification channel name in system settings. -->
+    <string name="notification_channel_live">实时速度</string>
+    <string name="notification_channel_live_description">Float 或行程在后台运行时显示你的速度。</string>
+    <!-- Notification channel name for one-off trip messages. -->
+    <string name="notification_channel_trips">行程</string>
+    <string name="notification_channel_trips_description">行程自动结束时通知你。</string>
+    <!-- Notification title while the Float speed display is shown over other apps. Keep "Float" as the feature name. -->
+    <string name="notification_float_running">Float 正在运行</string>
+    <!-- Notification title while a trip records in the background. -->
+    <string name="notification_trip_recording">正在记录行程</string>
+    <!-- Notification title while a recorded trip is paused. -->
+    <string name="notification_trip_paused">行程已暂停</string>
+    <!-- Notification text. %1$s: speed with unit such as "72 km/h", %2$s: alert limit such as "80", %3$s: trip distance such as "3.4 km". -->
+    <string name="notification_text_limit">%1$s · 限速 %2$s · 行程 %3$s</string>
+    <!-- Notification text without a speed alert. %1$s: speed with unit, %2$s: trip distance. -->
+    <string name="notification_text">%1$s · 行程 %2$s</string>
+    <!-- Notification button that stops Float and ends the trip. -->
+    <string name="notification_stop">停止</string>
+    <!-- Notification button that opens the app. -->
+    <string name="notification_open">打开应用</string>
+    <!-- Title of the notification posted when a trip ended by itself. -->
+    <string name="notification_trip_ended">行程已结束</string>
+    <!-- %1$s: trip distance such as "12.4 km". -->
+    <string name="notification_trip_ended_saved">已停止 30 分钟，行程已保存：%1$s。</string>
+    <string name="notification_trip_ended_unsaved">已停止 30 分钟，行程已结束。</string>
+</resources>

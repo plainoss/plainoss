@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Trip summary (after stopping a trip) -->
+
+    <!-- Title of the summary right after a trip ends. -->
+    <string name="summary_title_new">Yolculuk tamamlandı</string>
+    <!-- Title of a trip opened from history, or one that was saved automatically. -->
+    <string name="summary_title">Yolculuk</string>
+    <string name="summary_distance">Mesafe</string>
+    <!-- Time from start to end, without manual pauses. -->
+    <string name="summary_duration">Süre</string>
+    <!-- Time spent actually moving (stops at lights are not counted). -->
+    <string name="summary_moving">Hareket süresi</string>
+    <string name="summary_average">Ortalama</string>
+    <string name="summary_max">Maks.</string>
+    <!-- Lowest to highest altitude of the trip, e.g. "412–530 m". -->
+    <string name="summary_altitude">Rakım</string>
+    <!-- Altitude range value. %1$s: lowest, %2$s: highest, %3$s: unit symbol such as "m". -->
+    <string name="summary_altitude_range">%1$s–%2$s %3$s</string>
+    <!-- Line under the stats when the speed alert was exceeded. %1$s: total time over the limit, e.g. "3:12". -->
+    <string name="summary_over_limit_time">%1$s boyunca sınırın üzerinde</string>
+    <!-- Keeps the trip in the on-device history. -->
+    <string name="summary_save">Kaydet</string>
+    <!-- Throws the trip away (asks first). -->
+    <string name="summary_discard">Kaydetme</string>
+    <!-- Removes a saved trip (asks first). -->
+    <string name="summary_delete">Sil</string>
+    <!-- Keeps the trip after the user pressed Discard or Delete. -->
+    <string name="summary_keep">Sakla</string>
+    <!-- Title of the in-screen confirmation before discarding a just finished trip. -->
+    <string name="summary_discard_title">Bu yolculuk kaydedilmesin mi?</string>
+    <!-- Title of the in-screen confirmation before deleting a saved trip. -->
+    <string name="summary_delete_title">Bu yolculuk silinsin mi?</string>
+    <!-- Body of the discard/delete confirmation. -->
+    <string name="summary_confirm_body">Bu telefondan silinecek. Bu işlem geri alınamaz.</string>
+    <!-- Subtitle part for a trip that was saved automatically (ended from the notification or after a long stop). -->
+    <string name="summary_saved">Kaydedildi</string>
+    <!-- Title of the hint shown when the trip is too short to be worth keeping. -->
+    <string name="summary_trivial_title">Çok kısa yolculuk</string>
+    <!-- Body of the short-trip hint. -->
+    <string name="summary_trivial_body">50 m veya 10 saniyelik hareketten kısa. Muhtemelen saklamanız gerekmez.</string>
+    <!-- Shown on the summary when the "Save trip history" setting is off. -->
+    <string name="summary_history_off">Yolculuk geçmişi kapalı, bu yüzden bu yolculuk saklanmayacak.</string>
+    <!-- Footer under the trip summary. -->
+    <string name="summary_on_device">Yalnızca bu telefonda saklanır</string>
+    <!-- Shown when a trip from history could not be found (deleted elsewhere). -->
+    <string name="trip_not_found">Bu yolculuk artık bu telefonda değil.</string>
+
+    <!-- Trip chart -->
+
+    <!-- Chart legend: the speed line. -->
+    <string name="chart_legend_speed">Hız</string>
+    <!-- Chart legend: shaded band between the slowest and fastest speed in each moment. -->
+    <string name="chart_legend_range">Aralık</string>
+    <!-- Chart legend: red shading where the speed alert was exceeded. -->
+    <string name="chart_legend_over">Sınırın üzerinde</string>
+    <!-- Chart legend: dashed line at the speed alert limit. -->
+    <string name="chart_legend_limit">Sınır</string>
+    <!-- Label at the top speed marker on the chart. %1$s: speed number. -->
+    <string name="chart_max">Maks. %1$s</string>
+    <!-- Label at the dashed limit line on the chart. %1$s: limit number. -->
+    <string name="chart_limit">sınır %1$s</string>
+    <!-- Screen reader description of the chart. %1$s: top speed with unit, %2$s: time into the trip such as "12:30". -->
+    <string name="chart_description">Zamana göre hız. En yüksek hız %1$s, yolculuğun %2$s anında.</string>
+    <!-- Appended to the chart description. %1$s: time over the limit such as "3:12". -->
+    <string name="chart_description_over">%1$s boyunca sınırın üzerinde.</string>
+    <!-- Shown instead of the chart when the trip has no speed samples. -->
+    <string name="chart_empty">Hız kaydedilmedi</string>
+
+    <!-- Trip history -->
+
+    <string name="history_title">Geçmiş</string>
+    <!-- Under the History title. -->
+    <string name="history_subtitle">Yalnızca bu telefonda · hesap yok, bulut yok</string>
+    <!-- Empty history: title. -->
+    <string name="history_empty_title">Henüz yolculuk yok</string>
+    <!-- Empty history: body. -->
+    <string name="history_empty_body">Biten yolculuklar burada görünür. Bu telefonda kalırlar.</string>
+    <!-- Shown in history when the "Save trip history" setting is off. -->
+    <string name="history_off">Yolculuk geçmişi kapalı. Yeni yolculuklar kaydedilmez.</string>
+    <!-- Button in the History header that deletes every saved trip (asks first). -->
+    <string name="history_delete_all">Tümünü sil</string>
+    <!-- Title of the in-screen confirmation before deleting all trips. %1$d: number of trips. -->
+    <plurals name="history_delete_all_title">
+        <item quantity="one">%1$d yolculuk silinsin mi?</item>
+        <item quantity="other">%1$d yolculuğun tümü silinsin mi?</item>
+    </plurals>
+    <!-- Small label under the max speed in a history row. %1$s: speed unit such as "km/h". Shown upper case. -->
+    <string name="history_max_label">Maks. %1$s</string>
+    <!-- Second line of a history row. %1$s: distance with unit, %2$s: duration such as "23 min". -->
+    <string name="history_row">%1$s · %2$s</string>
+    <!-- Screen reader label of a history row. %1$s: date and time, %2$s: distance, %3$s: duration, %4$s: max speed with unit. -->
+    <string name="history_row_description">%1$s tarihli yolculuk, %2$s, %3$s, en yüksek hız %4$s</string>
+    <!-- Screen reader label of a history row that went over the speed alert. Same placeholders as history_row_description. -->
+    <string name="history_row_description_over">%1$s tarihli yolculuk, %2$s, %3$s, en yüksek hız %4$s, sınır aşıldı</string>
+    <!-- Screen reader action on a history row. -->
+    <string name="history_open">Yolculuğu aç</string>
+
+    <!-- Dates and short durations -->
+
+    <!-- A date and a time together. %1$s: date such as "Tue, 3 Dec", %2$s: time such as "14:02". -->
+    <string name="trip_date_time">%1$s · %2$s</string>
+    <!-- A time range. %1$s: start time, %2$s: end time. -->
+    <string name="trip_time_range">%1$s–%2$s</string>
+    <!-- Short duration under an hour. %1$s: minutes. -->
+    <string name="duration_minutes">%1$s dk</string>
+    <!-- Short duration of an hour or more. %1$s: hours, %2$s: minutes (two digits). -->
+    <string name="duration_hours_minutes">%1$s sa %2$s dk</string>
+    <!-- Short duration under a minute. %1$s: seconds. -->
+    <string name="duration_seconds">%1$s sn</string>
+</resources>

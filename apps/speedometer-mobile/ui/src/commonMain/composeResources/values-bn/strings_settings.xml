@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">সেটিংস</string>
+
+    <!-- Section header. -->
+    <string name="settings_display">ডিসপ্লে</string>
+    <string name="settings_units">একক</string>
+    <!-- Units option: knots spelled out (the chip elsewhere shows "kn"). -->
+    <string name="settings_unit_knots">নট</string>
+    <!-- Small note under the units. -->
+    <string name="settings_gps_note">GPS গতি সাধারণত আপনার গাড়ির স্পিডোমিটারের চেয়ে একটু কম হয় — গাড়ির স্পিডোমিটার ইচ্ছে করেই একটু বেশি দেখায়।</string>
+    <string name="settings_gauge_style">গেজের স্টাইল</string>
+    <!-- Screen reader label of a gauge style choice. %1$s: style name such as "Dial". -->
+    <string name="settings_gauge_style_description">%1$s গেজের স্টাইল</string>
+    <string name="settings_keep_screen_on">স্ক্রিন চালু রাখুন</string>
+    <string name="settings_keep_screen_on_summary">Speedometer খোলা থাকার সময়</string>
+    <string name="settings_true_black">পুরো কালো</string>
+    <string name="settings_true_black_summary">একদম কালো ব্যাকগ্রাউন্ড, রাতে AMOLED-এ আরামদায়ক</string>
+    <!-- HUD = head-up display, the mirrored windshield mode. -->
+    <string name="settings_hud_boost">HUD-এ বাড়তি উজ্জ্বলতা</string>
+    <string name="settings_hud_boost_summary">উইন্ডশিল্ড মোডে পূর্ণ উজ্জ্বলতা</string>
+
+    <!-- Section header. -->
+    <string name="settings_driving">ড্রাইভিং</string>
+    <string name="settings_alert">গতির সতর্কতা</string>
+    <!-- Speed alert row summary when the alert is off. -->
+    <string name="settings_alert_off">বন্ধ</string>
+    <!-- Speed alert row summary. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="settings_alert_vibrate_chime">%1$s · ভাইব্রেশন ও শব্দ</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_vibrate">%1$s · ভাইব্রেশন</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_chime">%1$s · শব্দ</string>
+    <!-- Speed alert row summary when neither vibration nor chime is on (only the screen turns red). %1$s: limit with unit. -->
+    <string name="settings_alert_silent">%1$s · শুধু স্ক্রিনে</string>
+    <string name="settings_auto_trip">ট্রিপ নিজে থেকে রেকর্ড করুন</string>
+    <string name="settings_auto_trip_summary">চলা শুরু করলে শুরু হয়, থামলে শেষ হয়</string>
+    <string name="settings_auto_pause">অটো-পজ</string>
+    <string name="settings_auto_pause_summary">সিগন্যালে ও যানজটে ঘড়ি থামায়</string>
+    <string name="settings_save_history">ট্রিপের ইতিহাস সেভ করুন</string>
+    <string name="settings_save_history_summary">শেষ হওয়া ট্রিপ এই ফোনে রাখুন</string>
+
+    <!-- Section header for the floating speed display. Keep "Float" as the feature name. -->
+    <string name="settings_float">Float</string>
+    <!-- Title of the battery help card. -->
+    <string name="settings_float_battery_title">Float চালু রাখুন</string>
+    <!-- Body of the battery help card. -->
+    <string name="settings_float_battery_body">কিছু ফোন ব্যাটারি বাঁচাতে ব্যাকগ্রাউন্ডে অ্যাপ বন্ধ করে দেয়, এতে Float ও ট্রিপ রেকর্ডিং থেমে যেতে পারে। এমন হলে Speedometer-এর ব্যাটারি সেটিংস খুলে “বিধিনিষেধহীন” বেছে নিন (কিছু ফোনে: “অপ্টিমাইজ করবেন না”)।</string>
+    <!-- Battery status line: the system may stop the app in the background. -->
+    <string name="settings_float_battery_optimized">ব্যাটারি ব্যবহার: অপ্টিমাইজ করা</string>
+    <!-- Battery status line: the app is exempt from battery optimisation. -->
+    <string name="settings_float_battery_unrestricted">ব্যাটারি ব্যবহার: বিধিনিষেধহীন</string>
+    <!-- Button that opens the system settings page of this app. -->
+    <string name="settings_float_battery_open">ব্যাটারি সেটিংস খুলুন</string>
+
+    <!-- Section header. -->
+    <string name="settings_about">সম্পর্কে</string>
+    <string name="settings_about_privacy">সম্পর্কে ও গোপনীয়তা</string>
+    <!-- Summary of the About & privacy row. -->
+    <string name="settings_about_summary">কোনো বিজ্ঞাপন নেই, অ্যাকাউন্ট নেই, কিছুই ফোনের বাইরে যায় না</string>
+    <string name="settings_privacy">লোকেশন GPS থেকে পড়া হয় এবং এই ফোনেই প্রসেস করা হয়। কখনো কিছুই আপলোড করা হয় না। কোনো বিজ্ঞাপন নেই, ট্র্যাকিং নেই, অ্যাকাউন্ট নেই। আপনি মুছে না ফেলা পর্যন্ত ট্রিপগুলো ডিভাইসের স্টোরেজেই থাকে।</string>
+    <!-- %1$s: version number such as 1.0.0. -->
+    <string name="settings_version">ভার্সন %1$s</string>
+    <!-- Label before the license name. -->
+    <string name="settings_license">লাইসেন্স</string>
+    <!-- Label before the source code address. -->
+    <string name="settings_source">সোর্স কোড</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_expanded">খোলা</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_collapsed">বন্ধ</string>
+</resources>

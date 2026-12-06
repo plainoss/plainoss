@@ -1,0 +1,4 @@
+/* Generated from camera_permission_body in ui/src/commonMain/composeResources; the photo text is iOS only. */
+"CFBundleDisplayName" = "AR Ruler";
+"NSCameraUsageDescription" = "உண்மையான மேற்பரப்புகளில் புள்ளிகளை வைக்க, கேமரா அணுகலை அனுமதிக்கவும். கேமரா படம் இந்தச் சாதனத்தை விட்டு வெளியேறாது.";
+"NSPhotoLibraryAddUsageDescription" = "படத்தைச் சேமி என்பதைத் தேர்ந்தெடுக்கும்போது அளவீட்டுப் படங்களை உங்கள் புகைப்பட நூலகத்தில் சேமிக்கிறது.";

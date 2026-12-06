@@ -1,0 +1,36 @@
+Keine Werbung. Kein Abo. Kein Tracking. Ein GPS-Tacho, der einfach dein Tempo zeigt.
+
+Das ist der PlainOSS-Ansatz: einfache Tools, kostenlos und Open Source, ohne unnötiges Drumherum. Kein Konto erforderlich, und die App hat überhaupt keinen Internetzugriff.
+
+App öffnen, und dein Tempo ist da. Kein Startbildschirm, keine Testphase, keine Bewertungsbitten. Große, ruhige Ziffern in km/h, mph oder Knoten, dazu eine GPS-Anzeige, die ehrlich sagt, wenn das Signal schwach ist oder noch gesucht wird.
+
+HUD-MODUS
+Leg das Handy nachts unter die Windschutzscheibe und lies dein Tempo in der Scheibe. Die Ziffern sind gespiegelt, der Bildschirm bleibt hell und an. Doppeltippen schaltet die Spiegelung aus.
+
+TEMPO-ALARM
+Stell dein eigenes Limit mit einer schnellen Skala ein. Darüber wird die Zahl rot, der Rand pulsiert, und die App kann einmal vibrieren und einen kurzen Ton spielen. Kein Nerven: Der Ton wiederholt sich höchstens alle 30 Sekunden, und kleines Schwanken um das Limit löst ihn nicht erneut aus.
+
+ANZEIGEN
+Wische zwischen vier Stilen: riesige Ziffern mit Limit-Balken, ein klassisches Rundinstrument, ein laufendes Band und eine ruhige Farbanzeige. Querformat geht auch. Echtes Schwarz spart Strom auf OLED-Displays.
+
+FAHRTEN UND GESAMTKILOMETER
+Fahrten werden aufgezeichnet, solange die App geöffnet ist. Fahrten können von selbst starten, wenn du losfährst, und pausieren, wenn du anhältst, damit rote Ampeln deinen Schnitt nicht verderben. Sieh Strecke, Fahrzeit, Durchschnitts- und Höchsttempo, Höhe und Richtung, dazu ein Tempo-Diagramm mit markiertem Höchsttempo und Zeit über dem Limit. Speichere Fahrten in einem Verlauf auf deinem Handy oder schalte den Verlauf ab. Der Gesamtkilometerzähler zählt über alle Fahrten weiter.
+
+GENAU UND RUHIG
+Das Tempo kommt vom GPS deines Handys, geglättet so, dass es echter Beschleunigung folgt, ohne zu springen. Ein abgelegtes Handy zeigt 0, kurze Tunnel werden überbrückt, und GPS-Ausreißer werden aus Strecke und Höchsttempo herausgefiltert.
+
+PRIVAT VON GRUND AUF
+Kein Konto, keine Werbung, keine Analyse. Die App verbindet sich nie mit dem Internet, dein Standort und deine Fahrten können dein Gerät also nicht verlassen. Der Fahrtverlauf wird nur auf deinem Gerät gespeichert und ist nicht in iCloud-Backups enthalten. Der Standort wird nur verwendet, während die App geöffnet ist.
+
+BERECHTIGUNGEN
+Standort: um deine Geschwindigkeit zu messen, nur während du die App benutzt.
+
+20 SPRACHEN
+Verfügbar auf Deutsch, Arabisch, Bengalisch, Chinesisch, Englisch, Französisch, Hindi, Indonesisch, Italienisch, Japanisch, Koreanisch, Marathi, Portugiesisch, Russisch, Spanisch, Tamil, Telugu, Türkisch, Urdu und Vietnamesisch.
+
+SICHERHEIT
+Richte HUD und den Alarm vor der Fahrt ein und behalte die Straße im Blick. Das GPS-Tempo kann vom Tacho deines Fahrzeugs abweichen und in Tunneln oder zwischen hohen Gebäuden fehlen. Halte dich immer an die geltenden Tempolimits.
+
+OPEN SOURCE
+Sieh dir den Quellcode an, melde Probleme oder mach auf GitHub mit:
+https://github.com/plainoss/plainoss

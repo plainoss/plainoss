@@ -1,0 +1,1 @@
+First release for iPhone and iPad: sun and twilight times, sunrise and sunset directions on the map, shadows for any height and the AR sun path over your camera view.

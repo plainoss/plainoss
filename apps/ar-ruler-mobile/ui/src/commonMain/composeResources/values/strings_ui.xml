@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Publisher wordmark under the app name. -->
+    <string name="brand_name" translatable="false">PLAINOSS</string>
+
+    <!-- Shared buttons -->
+
+    <!-- Short button that closes a dialog or stops moving a point without changing anything. -->
+    <string name="common_cancel">Cancel</string>
+    <!-- Short button that copies a measurement result to the clipboard. -->
+    <string name="common_copy">Copy</string>
+    <!-- Short button that closes an error dialog. -->
+    <string name="common_ok">OK</string>
+
+    <!-- Measurement modes. Short labels in a segmented selector with four options side by side: keep them compact. -->
+
+    <!-- Mode that measures the straight distance between two points. -->
+    <string name="mode_distance">Distance</string>
+    <!-- Mode that measures the total length of several connected lines. -->
+    <string name="mode_path">Path</string>
+    <!-- Mode that measures the surface area of a shape. -->
+    <string name="mode_area">Area</string>
+    <!-- Mode that measures the angle between two lines. -->
+    <string name="mode_angle">Angle</string>
+
+    <!-- Unit names in the unit picker. The unit symbol (m, cm, in …) is shown separately. -->
+
+    <string name="unit_meters">Meters</string>
+    <string name="unit_centimeters">Centimeters</string>
+    <string name="unit_millimeters">Millimeters</string>
+    <string name="unit_inches">Inches</string>
+    <string name="unit_feet">Feet</string>
+    <string name="unit_yards">Yards</string>
+    <!-- Short chip label for the angle unit, followed by its symbol. -->
+    <string name="unit_degrees">Degrees °</string>
+    <!-- Short chip label for the angle unit radians. -->
+    <string name="unit_radians">Radians</string>
+    <!-- Title of the unit picker sheet. -->
+    <string name="unit_sheet_title">Measurement units</string>
+    <string name="unit_sheet_subtitle">Your choice is saved for next time.</string>
+
+    <!-- Main screen -->
+
+    <!-- Screen reader label of the top icon button that opens the measurement history. -->
+    <string name="main_history_description">Saved measurements</string>
+    <!-- Screen reader label of the top icon button that opens settings and help. -->
+    <string name="main_settings_description">Settings and help</string>
+    <!-- Short status chip at the top: the camera permission is missing. -->
+    <string name="main_status_camera_needed">Camera access needed</string>
+    <!-- Short status chip at the top: the AR camera could not start. -->
+    <string name="main_status_camera_unavailable">Camera unavailable</string>
+    <!-- Short status chip at the top: AR tracking stopped while points are placed. -->
+    <string name="main_status_tracking_paused">Tracking paused</string>
+    <!-- Short status chip at the top: a surface is under the crosshair and a point can be placed. -->
+    <string name="main_status_surface_found">Surface found</string>
+    <!-- Short status chip at the top: still looking for a surface. -->
+    <string name="main_status_finding_surface">Finding a surface</string>
+
+    <!-- Camera card, shown instead of the camera when access is missing or AR cannot start. -->
+
+    <string name="camera_unavailable_title">Camera AR is unavailable</string>
+    <string name="camera_permission_title">Measure with your camera</string>
+    <string name="camera_permission_body">Allow camera access to place points on real surfaces. Your camera stays on this device.</string>
+    <!-- Short button that tries to start the AR camera again. -->
+    <string name="camera_retry">Retry</string>
+    <!-- Short button that asks for the camera permission. -->
+    <string name="camera_allow">Allow camera</string>
+    <!-- Button that opens this app's page in Android settings. -->
+    <string name="camera_open_settings">Open app settings</string>
+
+    <!-- Measurement panel -->
+
+    <!-- Screen reader state of the measurement panel when its details are shown. -->
+    <string name="measure_details_expanded">Expanded</string>
+    <!-- Screen reader state of the measurement panel when its details are hidden. -->
+    <string name="measure_details_collapsed">Collapsed</string>
+    <!-- Screen reader action of the measurement panel ("double-tap to …"). -->
+    <string name="measure_details_collapse">Collapse measurement details</string>
+    <!-- Screen reader action of the measurement panel ("double-tap to …"). -->
+    <string name="measure_details_expand">Expand measurement details</string>
+    <!-- Small panel heading while a measurement follows the crosshair. %1$s: mode name such as "Distance". -->
+    <string name="measure_header_preview">%1$s · preview</string>
+    <!-- Small panel heading after the area shape was closed. -->
+    <string name="measure_header_area_closed">Area · closed</string>
+    <!-- Small panel heading while area corners are being placed. -->
+    <string name="measure_header_area_drawing">Area · drawing</string>
+    <!-- Small panel heading in Path mode; the large number below is the total length. -->
+    <string name="measure_header_path_total">Path · total</string>
+    <!-- Small panel heading when the details are hidden; tapping shows them. %1$s: heading such as "Distance" or "Area · closed". Keep the arrow. -->
+    <string name="measure_header_collapsed">%1$s · Details ▾</string>
+    <!-- Small panel heading when the details are shown; tapping hides them. %1$s: heading such as "Distance" or "Area · closed". Keep the arrow. -->
+    <string name="measure_header_expanded">%1$s · Hide details ▴</string>
+    <!-- Large result text when several distances were measured at once. %1$s: number of distances. -->
+    <plurals name="measure_distance_count">
+        <item quantity="one">%1$s distance</item>
+        <item quantity="other">%1$s distances</item>
+    </plurals>
+    <!-- Short button that finishes the area shape. Also referred to by name in hints. -->
+    <string name="measure_close_area">Close area</string>
+    <!-- Short button that saves the measurement to history. -->
+    <string name="measure_save">Save</string>
+    <!-- Hint while moving a point. "Move" is the name of the round button that confirms the new position. -->
+    <string name="measure_hint_move">Aim at the new position, then tap Move</string>
+    <!-- Hint while drawing an area. "Close area" is the name of a button. -->
+    <string name="measure_hint_close_area">Tap the first point or Close area to finish</string>
+    <string name="measure_hint_area_min">Place at least 3 corners to close an area</string>
+    <!-- Count of placed points in the measurement details. %1$s: number of points. -->
+    <plurals name="measure_point_count">
+        <item quantity="one">%1$s point</item>
+        <item quantity="other">%1$s points</item>
+    </plurals>
+    <!-- Screen reader label of the Copy button in the measurement details. -->
+    <string name="measure_copy_description">Copy measurement</string>
+    <!-- "+" is the round button that places points; keep the symbol. -->
+    <string name="measure_area_closed_detail">Area closed · press + to start another</string>
+    <!-- Result if the point under the crosshair were added. %1$s: measurement such as "1.25 m". -->
+    <string name="measure_with_next_point">With next point  %1$s</string>
+    <!-- Perimeter of a closed area. %1$s: length such as "14 m". -->
+    <string name="measure_perimeter">Perimeter  %1$s</string>
+    <!-- Perimeter of the corners placed so far, before the area is closed. %1$s: length such as "14 m". -->
+    <string name="measure_perimeter_placed">Placed perimeter  %1$s</string>
+    <!-- Number of lines in Path mode. %1$s: number of lines. -->
+    <plurals name="measure_segment_count">
+        <item quantity="one">%1$s connected segment</item>
+        <item quantity="other">%1$s connected segments</item>
+    </plurals>
+    <!-- In Angle mode, the second of three points is the corner of the angle. -->
+    <string name="measure_angle_vertex_hint">The second point is the vertex</string>
+    <!-- One line of a detail list. %1$s and %2$s: numbers of the start and end point, %3$s: its length such as "3 m". -->
+    <string name="measure_segment_row">%1$s–%2$s  %3$s</string>
+    <!-- Length label drawn next to a line on the camera image and photo. %1$s and %2$s: numbers of the start and end point, %3$s: length such as "3 m". -->
+    <string name="measure_segment_label">%1$s–%2$s: %3$s</string>
+    <!-- Short label in front of numbered chips that select a point to move. -->
+    <string name="measure_move_point_label">Move point</string>
+    <!-- Screen reader label of a numbered point chip. %1$s: point number. -->
+    <string name="measure_move_point_description">Move point %1$s</string>
+
+    <!-- Measurement controls: Undo, the round + button and Clear. -->
+
+    <!-- Screen reader label of the Undo button after an area was closed: Undo opens the shape again. -->
+    <string name="measure_reopen_area">Reopen area</string>
+    <!-- Screen reader label of the Undo button. -->
+    <string name="measure_undo_description">Undo last point</string>
+    <!-- Very short caption under the Undo icon button. -->
+    <string name="measure_undo">Undo</string>
+    <!-- Screen reader label of the round button while moving a point to the crosshair ("target"). -->
+    <string name="measure_move_to_target">Move selected point to target</string>
+    <!-- Screen reader label of the round button after an area was closed. "target" is the crosshair. -->
+    <string name="measure_new_area_at_target">Start a new area at target</string>
+    <!-- Screen reader label of the round + button. "target" is the crosshair in the center. -->
+    <string name="measure_place_at_target">Place point at target</string>
+    <!-- Very short text inside the round button while moving a point. -->
+    <string name="measure_move">Move</string>
+    <!-- Screen reader label of the Clear button. -->
+    <string name="measure_clear_description">Clear measurement</string>
+    <!-- Very short caption under the Clear icon button: removes all points. -->
+    <string name="measure_clear">Clear</string>
+
+    <!-- Notices in the measurement panel -->
+
+    <string name="measure_notice_paused_ready">Tracking paused · showing last measurement</string>
+    <string name="measure_notice_paused_aim">Tracking paused · aim back at the point</string>
+    <string name="measure_notice_outside_view">Line outside view · aim back at your points</string>
+    <!-- The line is hidden behind the panels at the top or bottom of the screen. -->
+    <string name="measure_notice_behind_controls">Line behind controls · aim back at your points</string>
+    <string name="measure_notice_overlap">These points overlap · move one point</string>
+    <!-- The line points straight at the camera, so it looks like a dot. -->
+    <string name="measure_notice_edge_on">Move sideways to see the measurement line</string>
+
+    <!-- Step-by-step guidance in the measurement panel. "+" is the round button that places points; keep the symbol. "Move" is a button name. -->
+
+    <!-- %1$s: number of the point being moved. -->
+    <string name="measure_guide_move_point">Move point %1$s: aim, then tap Move</string>
+    <string name="measure_guide_area_closed">Area closed · Save it or press + to start another</string>
+    <string name="measure_guide_find_surface">Move slowly over a textured surface</string>
+    <string name="measure_guide_distances_done">Save all distances, or press + to start another</string>
+    <!-- %1$s: number of the distance, such as 2 for the second distance. -->
+    <string name="measure_guide_distance_end">Place the end of distance %1$s</string>
+    <string name="measure_guide_ready">Measurement ready. Save it or start a new one.</string>
+    <string name="measure_guide_start">Aim at your starting point, then press +</string>
+    <!-- The vertex is the corner point of the angle. -->
+    <string name="measure_guide_angle_vertex">Place the vertex of your angle</string>
+    <!-- An angle has two arms (lines) meeting at its corner. -->
+    <string name="measure_guide_angle_arm">Place the end of the second arm</string>
+    <string name="measure_guide_area_corner">Place the next corner on the same flat surface</string>
+    <string name="measure_guide_next">Aim at the next point, then press +</string>
+
+    <!-- Saving -->
+
+    <!-- Default name of a new saved measurement; the user can rename it. -->
+    <string name="measure_default_name">AR measurement</string>
+    <!-- Short message after saving. %1$s: result such as "1.25 m". -->
+    <string name="measure_saved">Saved %1$s</string>
+    <string name="measure_save_failed">Could not save measurement and photo. Hold steady and try again.</string>
+    <!-- Progress dialog while a measurement and its photo are saved. -->
+    <string name="measure_saving">Saving…</string>
+    <!-- Text drawn at the bottom of a saved photo in Path mode. %1$s: total length such as "7 m". -->
+    <string name="measure_photo_path_total">Path total: %1$s</string>
+    <!-- Text drawn at the bottom of a saved photo. %1$s: mode name such as "Area", %2$s: result such as "12 m²". -->
+    <string name="measure_photo_summary">%1$s: %2$s</string>
+
+    <!-- History -->
+
+    <!-- Title of the history sheet. -->
+    <string name="history_title">Your measurements</string>
+    <!-- Subtitle of the history sheet before a history limit was chosen. %1$s: number of saved measurements. -->
+    <string name="history_subtitle_no_limit">Saved on this device · %1$s · choose a limit in settings</string>
+    <!-- Subtitle of the history sheet. %1$s: number of saved measurements, %2$s: the maximum, such as "5 of 20". -->
+    <string name="history_subtitle">Saved on this device · %1$s of %2$s</string>
+    <!-- Title shown when the history is empty. -->
+    <string name="history_empty_title">A clean slate</string>
+    <string name="history_empty_body">Save a measurement and you’ll find it here.</string>
+    <!-- Short button that shares all saved results as text. -->
+    <string name="history_share_all">Share all text</string>
+    <!-- Short button that copies all saved results. -->
+    <string name="history_copy_all">Copy all</string>
+    <!-- Short button and dialog confirm button that delete all saved measurements. -->
+    <string name="history_clear">Clear history</string>
+    <!-- Screen reader action of a history photo ("double-tap to …"). -->
+    <string name="history_open_photo">Open measurement photo</string>
+    <!-- Short button that renames a saved measurement. -->
+    <string name="history_rename">Rename</string>
+    <!-- Title of the rename dialog. -->
+    <string name="history_rename_title">Rename measurement</string>
+    <!-- Label of the text field in the rename dialog. -->
+    <string name="history_rename_label">Name</string>
+    <!-- Short confirm button of the rename dialog. -->
+    <string name="history_rename_save">Save name</string>
+    <!-- Line under a saved result. %1$s: mode name such as "Area", %2$s: number of points. -->
+    <plurals name="history_record_summary">
+        <item quantity="one">%1$s · %2$s point</item>
+        <item quantity="other">%1$s · %2$s points</item>
+    </plurals>
+    <!-- Screen reader label of the delete icon of a saved measurement. %1$s: its result such as "1.25 m". -->
+    <string name="history_delete_description">Delete %1$s</string>
+    <!-- Screen reader description of a saved photo. %1$s: measurement name, %2$s: result such as "1.25 m". -->
+    <string name="history_photo_description">%1$s: %2$s</string>
+    <string name="history_photo_unavailable">Photo unavailable</string>
+    <string name="history_no_photo">No photo saved</string>
+    <!-- Line under the name in the enlarged photo. %1$s: mode name such as "Area", %2$s: result such as "12 m²". -->
+    <string name="history_photo_subtitle">%1$s · %2$s</string>
+    <!-- Short button that closes the enlarged photo. -->
+    <string name="history_close_photo">Close photo</string>
+    <!-- Title of the confirmation dialog for clearing the history. -->
+    <string name="history_clear_title">Clear saved measurements?</string>
+    <!-- %1$s: number of saved measurements. -->
+    <plurals name="history_clear_body">
+        <item quantity="one">This removes %1$s saved measurement and its photo from this device.</item>
+        <item quantity="other">This removes all %1$s saved measurements and their photos from this device.</item>
+    </plurals>
+    <string name="history_update_failed">Could not update history. Please try again.</string>
+    <!-- Short message when saving is blocked until a history limit is chosen in settings. -->
+    <string name="history_choose_limit_first">Choose your history limit before saving</string>
+
+    <!-- Sharing -->
+
+    <!-- Short message after copying. -->
+    <string name="share_copied">Copied to clipboard</string>
+    <!-- Clipboard label of copied measurements; some phones show it in their clipboard preview. -->
+    <string name="share_clip_label">AR Ruler measurement</string>
+    <!-- Title of Android's share sheet for text. -->
+    <string name="share_text_chooser">Share measurements</string>
+    <!-- Title of Android's share sheet for a photo. -->
+    <string name="share_photo_chooser">Share measurement photo</string>
+    <!-- Short button that shares the saved photo. -->
+    <string name="share_photo">Share photo</string>
+    <!-- Short button that shares one result as text. -->
+    <string name="share_text">Share text</string>
+    <!-- One shared or copied measurement. %1$s: mode name such as "Area", %2$s: result such as "12 m²", %3$s: measurement name. -->
+    <string name="share_record_text">%1$s: %2$s (%3$s)</string>
+    <!-- Text sent with a shared photo. %1$s: measurement name, %2$s: mode name such as "Area", %3$s: result such as "12 m²". -->
+    <string name="share_photo_text">%1$s · %2$s: %3$s</string>
+    <!-- Clipboard label of a shared photo; some apps show it. -->
+    <string name="share_photo_clip_label">Measurement photo</string>
+    <string name="share_photo_error_title">Could not share photo</string>
+    <string name="share_photo_error_body">The photo is unavailable or could not be prepared. You can still share the measurement as text.</string>
+
+    <!-- Settings and help -->
+
+    <!-- Title of the settings and help sheet. -->
+    <string name="settings_title">Make it yours</string>
+    <string name="settings_subtitle">Simple tools. Nothing extra.</string>
+    <!-- Keep "Google Play Services for AR" and "ARCore" as product names. -->
+    <string name="settings_arcore_notice">Camera measurements use Google Play Services for AR (ARCore), provided by Google. Google's Privacy Policy governs that service.</string>
+    <!-- Link button to Google's privacy policy. -->
+    <string name="settings_google_privacy">Google Privacy Policy</string>
+    <!-- Link button to this app's privacy policy. "AR Ruler" is the app name. -->
+    <string name="settings_app_privacy">AR Ruler privacy policy</string>
+    <!-- Heading of the history limit setting. -->
+    <string name="settings_history_limit">History limit</string>
+    <!-- Shown when more measurements were saved than the default limit allows. %1$s: number of saved measurements. -->
+    <plurals name="settings_history_limit_choose">
+        <item quantity="one">You have %1$s saved measurements. Choose a limit before saving again.</item>
+        <item quantity="other">You have %1$s saved measurements. Choose a limit before saving again.</item>
+    </plurals>
+    <!-- Explains the history limit. %1$s: the chosen limit, 20, 50, 100 or 200. -->
+    <plurals name="settings_history_limit_body">
+        <item quantity="one">Keep the latest %1$s measurements and their photos. Older saves are removed when full.</item>
+        <item quantity="other">Keep the latest %1$s measurements and their photos. Older saves are removed when full.</item>
+    </plurals>
+    <!-- Title of the dialog confirming a lower history limit. %1$s: the new limit, 20, 50, 100 or 200. -->
+    <plurals name="settings_limit_confirm_title">
+        <item quantity="one">Keep the latest %1$s measurements?</item>
+        <item quantity="other">Keep the latest %1$s measurements?</item>
+    </plurals>
+    <!-- %1$s: number of measurements that will be deleted. -->
+    <plurals name="settings_limit_confirm_body">
+        <item quantity="one">This deletes %1$s older measurement and its photo.</item>
+        <item quantity="other">This deletes %1$s older measurements and their photos.</item>
+    </plurals>
+    <!-- Confirm button of the history limit dialog. -->
+    <string name="settings_limit_confirm_action">Delete older records</string>
+    <!-- Heading of the angle unit setting. -->
+    <string name="settings_angle_units">Angle units</string>
+    <!-- Heading of the help text. -->
+    <string name="settings_guidance_title">A little guidance</string>
+    <!-- Help text. "+", "Save", "Close area", "Move point", "Move", "Cancel", "Undo", "Clear", "Share photo" and "Share text" are the names of buttons and labels in the app: use the same translations as those. -->
+    <string name="settings_guidance_body">Move your phone slowly over a well-lit, textured floor, table or wall. When the target turns green, aim at your starting point and press +. Move to the next point and repeat.\n\nDistance uses pairs of points: after completing one distance, press + twice to add another without clearing the first. Save keeps all completed distances together in one photo. Finish the current pair or Undo its starting point before saving. Path adds connected segments, each labelled with its length; the result panel shows the total. For Area, place at least three corners in order on one flat surface, then tap the first point or Close area. The filled shape remains translucent so you can see the surface. Press + after closing to start a new area. Angle uses three points, with the second as the vertex.\n\nTap a placed point or its number in Move point to select it. Aim at its new position and tap Move. Tap Cancel or the selected point again to cancel. Undo reopens a closed area before removing corners. Otherwise it removes the last point. Clear starts again. Save keeps a measurement in history. Units change the display without changing your points.\n\nAR provides an estimate. Reflective or plain surfaces and lost tracking can reduce accuracy.\n\nAll measurements stay on your device. No account, ads or analytics. History keeps the latest 20 saves by default; choose a larger limit in settings. Saving a camera measurement also saves a photo with its measurement overlay on this device. Share photo in history or the enlarged viewer sends the saved image with its overlay through Android’s sharing tools. Share text sends the result instead. Delete a record or clear history to remove its photo.</string>
+
+    <!-- Developer tools, only in debug builds: not translated. -->
+
+    <string name="dev_practice_canvas" translatable="false">Practice canvas</string>
+    <string name="dev_practice_canvas_title" translatable="false">Developer practice canvas</string>
+    <string name="dev_practice_canvas_description" translatable="false">Practice measurement canvas</string>
+    <string name="dev_debug_only" translatable="false">Debug builds only</string>
+    <string name="dev_practice_place" translatable="false">Tap the grid to place a point</string>
+    <string name="dev_practice_move" translatable="false">Tap the grid to move point %1$s</string>
+    <string name="dev_practice_place_at_target" translatable="false">Place practice point at target</string>
+    <string name="dev_practice_name" translatable="false">Practice</string>
+    <string name="dev_snap_grid" translatable="false">Snap to 0.5 m grid</string>
+    <string name="dev_snap_grid_description" translatable="false">Snap to 0.5 meter grid</string>
+    <string name="dev_grid_snap_on" translatable="false">Grid: %1$s · snap on</string>
+    <string name="dev_grid_snap_off" translatable="false">Grid: %1$s · snap off</string>
+    <string name="dev_samples_title" translatable="false">Developer samples</string>
+    <string name="dev_samples_body" translatable="false">Samples open in the practice canvas.</string>
+</resources>

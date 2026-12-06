@@ -1,0 +1,37 @@
+name: Publish AR Ruler to the App Store
+
+run-name: "AR Ruler App Store: version ${{ inputs.version }} by @${{ github.actor }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Build installed and tested from TestFlight: version (e.g. 1.0.7) or build number (e.g. 7)"
+        required: true
+        type: string
+      dry_run:
+        description: "Check the build and submission without submitting for review"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: asc-app-plainoss-ar-ruler
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ios-appstore.yml
+    with:
+      app: ar-ruler
+      version: ${{ inputs.version }}
+      dry_run: ${{ inputs.dry_run }}
+      enabled: ${{ vars.AR_RULER_IOS_APPSTORE_ENABLED == 'true' }}
+      listing_enabled: ${{ vars.AR_RULER_IOS_LISTING_ENABLED == 'true' }}
+      build_offset: ${{ vars.AR_RULER_IOS_BUILD_OFFSET || '0' }}
+    secrets: inherit

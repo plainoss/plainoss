@@ -1,0 +1,33 @@
+name: Speedometer iOS TestFlight Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/speedometer-mobile/**"
+      - "tools/release/**"
+      - ".github/workflows/publish-speedometer-ios-testflight.yml"
+      - ".github/workflows/ios-testflight.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+# Builds and uploads are serialized with the App Store workflow. Reruns keep their run number,
+# so their version, and reuse the immutable ipa from the first successful build attempt.
+# See docs/ios-releases.md. Nothing runs until SPEEDOMETER_IOS_RELEASE_BUILD_ENABLED is true,
+# and nothing is uploaded until SPEEDOMETER_IOS_TESTFLIGHT_ENABLED is also true.
+concurrency:
+  group: asc-app-plainoss-speedometer
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && vars.SPEEDOMETER_IOS_RELEASE_BUILD_ENABLED == 'true'
+    uses: ./.github/workflows/ios-testflight.yml
+    with:
+      app: speedometer
+      testflight_enabled: ${{ vars.SPEEDOMETER_IOS_TESTFLIGHT_ENABLED == 'true' }}
+      build_offset: ${{ vars.SPEEDOMETER_IOS_BUILD_OFFSET || '0' }}
+    secrets: inherit

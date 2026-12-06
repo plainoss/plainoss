@@ -1,0 +1,27 @@
+Ferramentas simples. Gratuitas e de código aberto. Sem anúncios, sem excessos e sem outras chateações.
+
+Essa é a proposta da PlainOSS: ferramentas úteis, sem complicação desnecessária. Não é preciso criar conta.
+
+O Plain Tuner abre direto num afinador que já está ouvindo. Toque uma corda, veja para que lado girar a tarraxa e acompanhe até ela ficar afinada.
+
+AFINE EM SEGUNDOS
+O modo Auto reconhece qual corda você está tocando. A cabeça do instrumento mostra a tarraxa a girar, e cada corda ganha um visto e uma vibração curta quando se mantém afinada. Prefere ir corda por corda? Toque numa tarraxa e o afinador passa sozinho para a próxima corda.
+
+SEGURO PARA AS SUAS CORDAS
+A nota aparece sempre com a oitava. Se uma corda estiver alta demais, o afinador avisa para afrouxá-la, para você não arrebentar a corda buscando a oitava errada.
+
+TODAS AS AFINAÇÕES, DE GRAÇA
+Padrão, Drop D, meio tom abaixo, D padrão, Drop C, DADGAD, open G, D, E e C, 7 cordas, baixo de 4, 5 e 6 cordas, ukulele com G agudo ou grave e barítono. Crie suas próprias afinações e guarde-as no telefone. O modo cromático afina qualquer nota em qualquer instrumento.
+
+QUATRO FORMAS DE VER A AFINAÇÃO
+Mostrador para o dia a dia. Strobe para regulagem fina e oitavas. Campo transforma a tela inteira no sinal, legível de longe, até no pedestal do microfone. Traço desenha a afinação ao longo do tempo, então uma tarraxa que escorrega aparece na hora.
+
+PARA QUEM CAPRICHA
+Frequência de referência de 415 a 466 Hz. Precisão de ±1, ±3 ou ±5 cents. Notas de referência para ouvir, também sem microfone. Nomes de notas alemães e Dó Ré Mi, cabeça para canhotos, temas claro, escuro e preto puro, tela sempre ligada.
+
+PRIVACIDADE DESDE A CONCEPÇÃO
+Sem conta, sem anúncios, sem rastreamento. O app não tem nenhuma permissão de internet. O som do microfone é analisado em tempo real no seu telefone e nunca é gravado, guardado ou enviado.
+
+CÓDIGO ABERTO
+Veja o código-fonte, relate problemas ou contribua no GitHub:
+https://github.com/plainoss/plainoss

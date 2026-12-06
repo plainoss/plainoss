@@ -1,0 +1,39 @@
+Không quảng cáo. Không thuê bao. Không theo dõi. Một đồng hồ tốc độ GPS chỉ đơn giản hiển thị tốc độ của bạn.
+
+Đó là cách làm của PlainOSS: công cụ đơn giản, miễn phí và mã nguồn mở, không rườm rà. Không cần tài khoản, và ứng dụng hoàn toàn không có quyền truy cập Internet.
+
+Mở ứng dụng là thấy ngay tốc độ. Không màn hình chờ, không dùng thử, không lời nhắc đánh giá. Chữ số lớn, ổn định theo km/h, mph hoặc hải lý/giờ, cùng chỉ báo GPS cho biết rõ khi tín hiệu yếu hoặc vẫn đang tìm.
+
+FLOAT: TỐC ĐỘ CỦA BẠN TRÊN MỌI ỨNG DỤNG
+Giữ một đồng hồ tốc độ nhỏ nổi trên ứng dụng bản đồ, dẫn đường, nghe nhạc hay bất kỳ ứng dụng nào: lớp hiển thị tốc độ không gây vướng víu. Kéo đến bất kỳ đâu; nó tự bám vào cạnh màn hình và nhớ vị trí. Chọn hình viên thuốc hoặc tròn, cỡ nhỏ, vừa hoặc lớn, và độ trong suốt. Nhấn để xem tốc độ, giới hạn và quãng đường chuyến đi; kéo vào biểu tượng đóng để dừng. Nếu điện thoại không cho phép hiển thị trên các ứng dụng khác, tốc độ có thể hiện ở chế độ hình trong hình.
+
+CHẾ ĐỘ HUD
+Đặt điện thoại dưới kính chắn gió vào ban đêm và đọc tốc độ trên kính. Chữ số được lật gương, màn hình luôn sáng tối đa và không tắt. Nhấn đúp để tắt lật gương.
+
+CẢNH BÁO TỐC ĐỘ
+Tự đặt giới hạn bằng thước xoay nhanh. Khi vượt giới hạn, con số chuyển đỏ, viền màn hình nhấp nháy và ứng dụng có thể rung một lần và phát âm báo ngắn. Không làm phiền: âm báo lặp lại tối đa 30 giây một lần, và dao động nhỏ quanh giới hạn sẽ không kích hoạt lại.
+
+KIỂU ĐỒNG HỒ
+Vuốt để chọn một trong bốn kiểu: chữ số cực lớn với thanh giới hạn, đồng hồ kim cổ điển, băng chạy và màn hình ánh màu. Hỗ trợ cả màn hình ngang. Màu đen tuyệt đối giúp tiết kiệm pin trên màn hình OLED.
+
+CHUYẾN ĐI VÀ ODO
+Chuyến đi có thể tự bắt đầu khi bạn di chuyển và tạm dừng khi bạn dừng lại, nên đèn đỏ không làm hỏng tốc độ trung bình. Xem quãng đường, thời gian di chuyển, tốc độ trung bình và tối đa, độ cao và hướng, cùng biểu đồ tốc độ theo thời gian có đánh dấu tốc độ cao nhất và thời gian vượt giới hạn. Lưu chuyến đi vào lịch sử trên điện thoại hoặc tắt lịch sử. Odo tiếp tục đếm qua các chuyến đi.
+
+CHÍNH XÁC VÀ ỔN ĐỊNH
+Tốc độ lấy từ GPS của điện thoại, được làm mượt để bám theo gia tốc thực mà không nhảy số. Điện thoại đứng yên hiển thị 0, đường hầm ngắn được nối liền và lỗi GPS được lọc khỏi quãng đường và tốc độ tối đa.
+
+RIÊNG TƯ TỪ THIẾT KẾ
+Không tài khoản, không quảng cáo, không phân tích. Ứng dụng không yêu cầu quyền truy cập Internet, nên vị trí và chuyến đi của bạn không thể rời khỏi điện thoại. Lịch sử chuyến đi chỉ lưu trên thiết bị và không được đưa vào bản sao lưu đám mây. Vị trí chỉ được dùng khi bạn đang xem ứng dụng hoặc khi Float hay chuyến đi đang chạy, kèm thông báo hiển thị rõ.
+
+QUYỀN
+Vị trí: để đo tốc độ. Hiển thị trên các ứng dụng khác: chỉ dành cho Float. Thông báo: để cho biết Float hoặc chuyến đi đang chạy, kèm nút Dừng.
+
+20 NGÔN NGỮ
+Có bằng tiếng Việt, tiếng Anh, tiếng Ả Rập, tiếng Bengal, tiếng Bồ Đào Nha, tiếng Đức, tiếng Hàn, tiếng Hindi, tiếng Indonesia, tiếng Marathi, tiếng Nga, tiếng Nhật, tiếng Pháp, tiếng Tamil, tiếng Tây Ban Nha, tiếng Telugu, tiếng Thổ Nhĩ Kỳ, tiếng Trung, tiếng Urdu và tiếng Ý.
+
+AN TOÀN
+Hãy thiết lập Float, HUD và cảnh báo trước khi lái xe, và luôn chú ý quan sát đường. Tốc độ GPS có thể khác đồng hồ tốc độ trên xe và có thể không có trong đường hầm hoặc giữa các tòa nhà cao. Luôn tuân thủ biển báo giới hạn tốc độ.
+
+MÃ NGUỒN MỞ
+Xem mã nguồn, báo lỗi hoặc đóng góp trên GitHub:
+https://github.com/plainoss/plainoss

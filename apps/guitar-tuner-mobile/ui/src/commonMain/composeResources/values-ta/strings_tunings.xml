@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tuning_title">ட்யூனிங்</string>
+    <string name="instrument_guitar">கிட்டார்</string>
+    <string name="instrument_bass">பேஸ்</string>
+    <string name="instrument_ukulele">யுகுலேலே</string>
+    <string name="your_tunings">உங்கள் ட்யூனிங்குகள்</string>
+    <string name="recent_tunings">சமீபத்தியவை</string>
+    <string name="new_custom">புதிய தனிப்பயன் ட்யூனிங்</string>
+    <string name="delete_tuning">%1$s-ஐ நீக்கு</string>
+    <string name="tuning_std">ஸ்டாண்டர்ட்</string>
+    <string name="tuning_dropd">Drop D</string>
+    <string name="tuning_half">அரை ஸ்வரம் கீழே</string>
+    <string name="tuning_dstd">D ஸ்டாண்டர்ட்</string>
+    <string name="tuning_dropc">Drop C</string>
+    <string name="tuning_dadgad">DADGAD</string>
+    <string name="tuning_openg">Open G</string>
+    <string name="tuning_opend">Open D</string>
+    <string name="tuning_opene">Open E</string>
+    <string name="tuning_openc">Open C</string>
+    <string name="tuning_std7">7-கம்பி ஸ்டாண்டர்ட்</string>
+    <string name="tuning_bass4">ஸ்டாண்டர்ட் 4-கம்பி</string>
+    <string name="tuning_bass5">ஸ்டாண்டர்ட் 5-கம்பி</string>
+    <string name="tuning_bass6">ஸ்டாண்டர்ட் 6-கம்பி</string>
+    <string name="tuning_bassdropd">Drop D</string>
+    <string name="tuning_basshalf">அரை ஸ்வரம் கீழே</string>
+    <string name="tuning_uke">ஸ்டாண்டர்ட் (உயர் G)</string>
+    <string name="tuning_ukelow">தாழ் G</string>
+    <string name="tuning_ukeD">D ட்யூனிங்</string>
+    <string name="tuning_ukebari">பாரிடோன்</string>
+    <string name="custom_title">புதிய ட்யூனிங்</string>
+    <string name="custom_name">பெயர்</string>
+    <string name="custom_name_default">என் ட்யூனிங்</string>
+    <string name="custom_strings">கம்பிகள், தாழ்விலிருந்து உயர்வுக்கு</string>
+    <string name="custom_string_count">கம்பிகளின் எண்ணிக்கை</string>
+    <string name="custom_fewer">ஒரு கம்பியை நீக்கு</string>
+    <string name="custom_more">ஒரு கம்பியைச் சேர்</string>
+    <string name="custom_string">கம்பி %1$d</string>
+    <string name="custom_lower">கம்பி %1$d-ஐத் தாழ்த்து</string>
+    <string name="custom_raise">கம்பி %1$d-ஐ உயர்த்து</string>
+    <string name="custom_play">கம்பி %1$d-ஐ வாசி</string>
+</resources>

@@ -8,12 +8,16 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import app.plainoss.arruler.ar.ArController
 import app.plainoss.arruler.ar.ArFrame
+import app.plainoss.arruler.platform.AndroidMeasurementStore
+import app.plainoss.arruler.platform.AndroidRulerPlatform
+import app.plainoss.arruler.platform.LocalRulerPlatform
 import app.plainoss.arruler.ui.RulerApp
 
 class MainActivity : ComponentActivity() {
@@ -42,30 +46,30 @@ class MainActivity : ComponentActivity() {
                     )
                 }
             }
-        val store = MeasurementStore(this)
+        val platform = AndroidRulerPlatform(this, controller, AndroidMeasurementStore(this))
         setContent {
-            RulerApp(
-                controller = controller,
-                frame = frame,
-                store = store,
-                cameraGranted = cameraGranted,
-                cameraError = cameraError,
-                practiceEnabled = practice,
-                onPermissionResult = { granted ->
-                    cameraGranted = granted
-                    if (granted) startCamera(retry = true)
-                },
-                onPracticeChange = { enabled ->
-                    val developerPractice = BuildConfig.DEBUG && enabled
-                    if (developerPractice != practice) {
-                        controller.clear()
-                        frame = ArFrame()
-                        practice = developerPractice
-                        if (developerPractice) controller.pause() else startCamera(retry = true)
-                    }
-                },
-                onRetryCamera = { startCamera(retry = true) },
-            )
+            CompositionLocalProvider(LocalRulerPlatform provides platform) {
+                RulerApp(
+                    frame = frame,
+                    cameraGranted = cameraGranted,
+                    cameraError = cameraError,
+                    practiceEnabled = practice,
+                    onPermissionResult = { granted ->
+                        cameraGranted = granted
+                        if (granted) startCamera(retry = true)
+                    },
+                    onPracticeChange = { enabled ->
+                        val developerPractice = BuildConfig.DEBUG && enabled
+                        if (developerPractice != practice) {
+                            controller.clear()
+                            frame = ArFrame()
+                            practice = developerPractice
+                            if (developerPractice) controller.pause() else startCamera(retry = true)
+                        }
+                    },
+                    onRetryCamera = { startCamera(retry = true) },
+                )
+            }
         }
     }
 

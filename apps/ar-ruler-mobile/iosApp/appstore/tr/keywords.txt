@@ -1,0 +1,1 @@
+metre,mesafe,alan,açı,uzunluk,yükseklik,inç,santimetre,boyut,oda,ölçü

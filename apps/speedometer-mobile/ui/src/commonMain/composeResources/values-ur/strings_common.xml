@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Units -->
+
+    <!-- Short symbol for kilometres per hour, shown next to the speed. -->
+    <string name="unit_kmh">km/h</string>
+    <!-- Short symbol for miles per hour. -->
+    <string name="unit_mph">mph</string>
+    <!-- Short symbol for knots, the nautical speed unit. -->
+    <string name="unit_knots">kn</string>
+    <!-- Short symbol for kilometres (trip distance, odometer). -->
+    <string name="unit_km">km</string>
+    <!-- Short symbol for miles. -->
+    <string name="unit_mi">mi</string>
+    <!-- Short symbol for nautical miles. -->
+    <string name="unit_nmi">nmi</string>
+    <!-- Short symbol for metres (altitude, GPS accuracy). -->
+    <string name="unit_m">m</string>
+    <!-- Short symbol for feet (altitude). -->
+    <string name="unit_ft">ft</string>
+    <!-- A number with its unit, e.g. "72 km/h" or "3.4 km". %1$s: the number, %2$s: the unit symbol. -->
+    <string name="format_value_unit">%1$s %2$s</string>
+    <!-- Compass heading, e.g. "284° W". %1$s: degrees, %2$s: compass point abbreviation. -->
+    <string name="format_heading">%1$s° %2$s</string>
+    <!-- The 8 compass points clockwise from north, as abbreviations. -->
+    <string-array name="compass_points_8">
+        <item>شمال</item>
+        <item>شمال مشرق</item>
+        <item>مشرق</item>
+        <item>جنوب مشرق</item>
+        <item>جنوب</item>
+        <item>جنوب مغرب</item>
+        <item>مغرب</item>
+        <item>شمال مغرب</item>
+    </string-array>
+
+    <!-- Speeds read aloud by screen readers. %1$s: the number. -->
+    <plurals name="speak_speed_kmh">
+        <item quantity="one">%1$s کلومیٹر فی گھنٹہ</item>
+        <item quantity="other">%1$s کلومیٹر فی گھنٹہ</item>
+    </plurals>
+    <plurals name="speak_speed_mph">
+        <item quantity="one">%1$s میل فی گھنٹہ</item>
+        <item quantity="other">%1$s میل فی گھنٹہ</item>
+    </plurals>
+    <plurals name="speak_speed_knots">
+        <item quantity="one">%1$s ناٹ</item>
+        <item quantity="other">%1$s ناٹ</item>
+    </plurals>
+
+    <!-- Common buttons -->
+
+    <string name="action_back">پیچھے</string>
+    <string name="action_done">ہو گیا</string>
+    <!-- Opens this app's page in the system settings. -->
+    <string name="action_open_settings">ترتیبات کھولیں</string>
+    <string name="action_try_again">دوبارہ کوشش کریں</string>
+</resources>

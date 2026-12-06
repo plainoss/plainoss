@@ -1,0 +1,4 @@
+/* Generated from camera_permission_body in ui/src/commonMain/composeResources; the photo text is iOS only. */
+"CFBundleDisplayName" = "AR Ruler";
+"NSCameraUsageDescription" = "खऱ्या पृष्ठभागांवर बिंदू ठेवण्यासाठी कॅमेरा अ‍ॅक्सेसची परवानगी द्या. कॅमेऱ्याची प्रतिमा या डिव्हाइसवरच राहते.";
+"NSPhotoLibraryAddUsageDescription" = "तुम्ही इमेज सेव्ह करा निवडल्यावर मोजमापाचे फोटो तुमच्या फोटो लायब्ररीत सेव्ह करते.";

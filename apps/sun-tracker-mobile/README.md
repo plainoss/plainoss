@@ -1,6 +1,6 @@
 # Sun Tracker Mobile
 
-Where the sun is, where it will be, and what shadow it throws, for any place and time. Android-first Kotlin Multiplatform app with a native Compose Material 3 interface. Release application ID: `app.plainoss.suntracker` (debug: `app.plainoss.suntracker.debug`). Minimum Android version: 8.0 (API 26).
+Where the sun is, where it will be, and what shadow it throws, for any place and time. Kotlin Multiplatform app for Android and iOS whose Compose Material 3 interface is shared Compose Multiplatform code. Release application ID: `app.plainoss.suntracker` (debug: `app.plainoss.suntracker.debug`). Minimum Android version: 8.0 (API 26).
 
 ## Features
 
@@ -20,13 +20,25 @@ shared/src/commonMain/kotlin/app/plainoss/suntracker/
 ├── geo/    GeoPoint, TimeZoneMap (offline boundary quadtree), TimeZoneResolver fallback
 ├── sky/    SkyProjection (az/alt → screen for a camera pose), SkyPalette
 └── state/  SunState, Place, SunActions (pure reducers)
+ui/src/commonMain/  Compose Multiplatform (Android + iOS)
+├── kotlin/app/plainoss/suntracker/
+│   ├── SunViewModel.kt   shared state, clock, persistence
+│   ├── data/             PlaceStore (DataStore), PlaceLookup interface, MapStyle
+│   ├── platform/         SunPlatform: map, camera, sensors, status bar (implemented per platform)
+│   └── ui/               SunApp (tabs), sky/, map/, ar/, charts/, components/, theme/, i18n/
+└── composeResources/     strings in every language
+ui/src/iosMain/kotlin/app/plainoss/suntracker/
+├── ui/MainViewController.kt   the entry point the iOS app embeds; wires view model, platform, location
+└── platform/                  IosSunPlatform (MapKit, AVFoundation, Core Motion), IosPlaceLookup
+                               (Core Location + CLGeocoder), SunHostController (status bar)
+iosApp/                   XcodeGen project.yml, generated SunTracker.xcodeproj, Swift entry, Info.plist, icon
 androidApp/src/main/kotlin/app/plainoss/suntracker/
-├── SunViewModel.kt   shared state, clock, persistence, location
-├── data/             DataStore places/settings, LocationManager + Geocoder
-└── ui/               SunApp (tabs), sky/, map/, ar/, charts/, components/, theme/
+├── MainActivity.kt   wires the view model, permissions and platform together
+└── platform/         AndroidSunPlatform (Google Maps, CameraX, rotation-vector sensor),
+                      AndroidPlaceLookup (LocationManager + Geocoder), SettingsStore
 ```
 
-All astronomy is in `shared` and covered by `commonTest` reference cases from the NOAA Solar Calculator and published equinox/solstice times. Sunrise, sunset and twilight use the geometric altitude thresholds (−0.833°, −6°, −12°, −18°); displayed altitudes include atmospheric refraction. Platform code (sensors, camera, map, permissions, persistence) stays in `androidApp`, so an iOS app can reuse `shared` unchanged.
+All astronomy is in `shared` and covered by `commonTest` reference cases from the NOAA Solar Calculator and published equinox/solstice times. Sunrise, sunset and twilight use the geometric altitude thresholds (−0.833°, −6°, −12°, −18°); displayed altitudes include atmospheric refraction. The whole interface and app state live in `ui`; only what talks to the operating system (sensors, camera, map, location, permissions) is in `androidApp`, behind the `SunPlatform` and `PlaceLookup` interfaces. The iOS implementations are Kotlin too (`ui/src/iosMain`: MapKit, AVFoundation, Core Motion, Core Location); `iosApp` is a thin Swift host that shows `MainViewController` from the `SunTrackerUi` framework that `ui` builds. iOS targets build only on macOS; see [iOS](#ios).
 
 Time zones: a place from the device uses the phone's zone. Searched and map-picked places use a bundled offline boundary map (`androidApp/src/main/assets/tzmap.bin`, about 1 km at borders) built from [timezone-boundary-builder](https://github.com/evansiroky/timezone-boundary-builder) (ODbL, © OpenStreetMap contributors). Open ocean uses the nautical zone for the longitude. To rebuild it for a new release, download `timezones-with-oceans.geojson.zip`, unzip it and run `python3 -I tools/build_tz_map.py combined-with-oceans.json androidApp/src/main/assets/tzmap.bin <release>` (needs numpy and Pillow).
 
@@ -42,13 +54,39 @@ The current key is "Sun Tracker Android (Maps SDK)" in the `plainoss` Google Clo
 
 Without a key the app builds and runs without a map. Google's logo must stay visible; the map's bottom padding keeps it above the card.
 
+## iOS
+
+The iOS app is `iosApp/`: a Swift scene delegate that shows the shared Compose app, an `Info.plist` and the icon (rendered from `tools/store-artwork/icon.svg`). Bundle ID `app.plainoss.suntracker`, iOS 16.0 or newer, iPhone and iPad. Everything else is Kotlin in `ui/src/iosMain`:
+
+- **Map**: Apple Maps through MapKit (Standard, Dark via the dark appearance, Satellite as the hybrid map). No API key. Rotation is on, tilt and 3D buildings are off; Apple's logo and legal link are kept above the bottom card.
+- **AR**: AVFoundation back-camera preview (photo preset, aspect fill). The field of view comes from the active format's `videoFieldOfView`. Orientation comes from Core Motion device motion in the true-north reference frame (magnetic north if the device lacks it). iOS shows its own compass calibration prompt when needed.
+- **Location**: Core Location for the fix, `CLGeocoder` for names and address search. The offline time zone map `androidApp/src/main/assets/tzmap.bin` is bundled as a resource.
+- **Settings**: the same DataStore file, in `Library/Application Support/sun_tracker.preferences_pb`.
+- **Languages**: Compose resources are copied into the app by the Gradle task; `CFBundleLocalizations` lists the 21 languages so iOS reports them to the app.
+
+Build and run (needs Xcode 16 or newer, a JDK 17+, and XcodeGen only when changing the project):
+
+```bash
+./gradlew :ui:iosSimulatorArm64Test                  # shared tests on the simulator
+open iosApp/SunTracker.xcodeproj                     # then pick a simulator and Run
+# or from the command line:
+xcodebuild -project iosApp/SunTracker.xcodeproj -scheme SunTracker -sdk iphonesimulator \
+  -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath iosApp/build/DerivedData build
+xcrun simctl install booted iosApp/build/DerivedData/Build/Products/Debug-iphonesimulator/SunTracker.app
+xcrun simctl launch booted app.plainoss.suntracker
+```
+
+The target's first build phase runs `./gradlew :ui:embedAndSignAppleFrameworkForXcode`, which compiles the static `SunTrackerUi` framework for the selected SDK into `ui/build/xcode-frameworks/` and copies the Compose resources into the app. When Xcode runs it without `JAVA_HOME`, the script looks for Android Studio's JDK or a Homebrew OpenJDK. The project is generated from `iosApp/project.yml`; after editing that, run `cd iosApp && xcodegen generate` and commit both. To run on a phone, set your team under Signing & Capabilities (or `DEVELOPMENT_TEAM` in `project.yml`).
+
+The simulator has no camera or compass, so the AR tab there shows the drawn sky with "no compass" and "no camera" notes; check AR on a device. Release builds need an App Store Connect app record for the bundle ID, a distribution certificate and the App Privacy answers (location and camera, not collected).
+
 ## Privacy and network
 
-No account, ads or analytics. Network use is limited to Google Maps and the platform geocoder for address search. Location and camera are optional. See [the privacy policy](../../docs/sun-tracker-privacy.md).
+No account, ads or analytics. Network use is limited to the map (Google Maps on Android, Apple Maps on iOS) and the platform geocoder for address search. Location and camera are optional. See [the privacy policy](../../docs/sun-tracker-privacy.md).
 
 ## Translations
 
-English strings live in `androidApp/src/main/res/values/strings_*.xml` with comments for translators; each language has the same files in `values-<locale>/`. After changing strings, update every language and run `python3 tools/check_android_translations.py apps/sun-tracker-mobile` from the repository root, which checks keys, placeholders, arrays and escaping. Store listings for each language are in `androidApp/src/main/play/listings/`.
+English strings live in `ui/src/commonMain/composeResources/values/strings_*.xml` with comments for translators; each language has the same files in `values-<locale>/`. These are Compose Multiplatform resources: write apostrophes plainly (no backslash before them) and use only numbered placeholders such as `%1$s`. Compose picks a folder by the exact language code the device reports, so the build adds copies of `values-in` as `values-id` and of `values-zh-rTW` as `values-b+zh+Hant`; edit only the originals. Only the app name stays in Android resources (`androidApp/src/main/res/values*/strings_app.xml`), for the launcher and the per-app language list. After changing strings, update every language and run `python3 tools/check_android_translations.py apps/sun-tracker-mobile` from the repository root, which checks keys, placeholders, arrays and escaping. Store listings for each language are in `androidApp/src/main/play/listings/`.
 
 ## Release size
 
@@ -68,8 +106,9 @@ pnpm run sun-tracker:install
 Or from this directory:
 
 ```bash
-./gradlew :shared:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug
-./gradlew :androidApp:connectedDebugAndroidTest   # Compose UI tests on a device or emulator
+./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug
+./gradlew :ui:connectedAndroidDeviceTest   # Compose UI tests on a device or emulator, always in English
+./gradlew :ui:iosSimulatorArm64Test :ui:linkDebugFrameworkIosSimulatorArm64   # macOS only
 ```
 
 The debug APK is written to `androidApp/build/outputs/apk/debug/androidApp-debug.apk`.

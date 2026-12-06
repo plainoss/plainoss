@@ -44,13 +44,22 @@ jobs:
       - name: Run Unit Tests
         run: pnpm run test
 
-      - name: Test Android release verification and retry logic
-        run: python3 -m unittest discover -s tools/release -p 'test_*.py'
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Test Android and iOS release verification and retry logic
+        run: |
+          pip install -r tools/release/requirements-asc.txt
+          python3 -m unittest discover -s tools/release -p 'test_*.py'
 
       - name: Check Android translations and store listings
         run: |
           python3 tools/check_android_translations.py apps/ar-ruler-mobile
           python3 tools/check_android_translations.py apps/sun-tracker-mobile
+          python3 tools/check_android_translations.py apps/guitar-tuner-mobile
+          python3 tools/check_android_translations.py apps/speedometer-mobile
 
       - name: Build Packages & Apps
         run: pnpm run build
@@ -82,7 +91,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Verify Android app and shared core
-        run: ./gradlew :shared:jvmTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest
+        run: ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest :ui:assembleAndroidDeviceTest
 
       - name: Check release bundle with an ephemeral key (no repository secrets)
         working-directory: .
@@ -121,6 +130,7 @@ jobs:
           name: ar-ruler-mobile-verification-reports
           path: |
             apps/ar-ruler-mobile/shared/build/reports/
+            apps/ar-ruler-mobile/ui/build/reports/
             apps/ar-ruler-mobile/androidApp/build/reports/
             release-check/verification.txt
             release-check/release.json
@@ -152,8 +162,8 @@ jobs:
       - name: Setup Gradle and validate wrapper
         uses: gradle/actions/setup-gradle@v6
 
-      - name: Verify shared engine, app unit tests, lint and builds
-        run: ./gradlew :shared:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest
+      - name: Verify shared engine, shared UI and app tests, lint and builds
+        run: ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :ui:assembleAndroidDeviceTest
 
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v7
@@ -171,5 +181,274 @@ jobs:
           name: sun-tracker-mobile-verification-reports
           path: |
             apps/sun-tracker-mobile/shared/build/reports/
+            apps/sun-tracker-mobile/ui/build/reports/
             apps/sun-tracker-mobile/androidApp/build/reports/
+          if-no-files-found: ignore
+
+  verify-guitar-tuner:
+    name: Guitar Tuner Build, Lint & Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/guitar-tuner-mobile
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-37.0 build-tools;36.0.0"
+          log-accepted-android-sdk-licenses: false
+
+      - name: Setup Gradle and validate wrapper
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Verify shared engine, app unit tests, lint and builds
+        run: ./gradlew :shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest
+
+      - name: Check release bundle with an ephemeral key (no repository secrets)
+        working-directory: .
+        shell: bash
+        env:
+          RELEASE_APP: guitar-tuner
+        run: |
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/release-check.jks"
+          export ANDROID_KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
+          export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
+          export ANDROID_KEY_ALIAS=release-check
+          export ANDROID_VERSION_CODE=1
+          export ANDROID_VERSION_NAME=0.1.0-check
+          echo "::add-mask::$ANDROID_KEYSTORE_PASSWORD"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$ANDROID_KEYSTORE_PATH" \
+            -storetype JKS -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 3072 \
+            -validity 2 -dname 'CN=Disposable CI Release Check' \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD
+          export ANDROID_UPLOAD_CERTIFICATE_SHA256="$("$JAVA_HOME/bin/keytool" -exportcert \
+            -keystore "$ANDROID_KEYSTORE_PATH" -alias "$ANDROID_KEY_ALIAS" \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD | sha256sum | cut -d ' ' -f 1)"
+          bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
+
+      - name: Upload installable debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: guitar-tuner-mobile-debug-apk
+          path: apps/guitar-tuner-mobile/androidApp/build/outputs/apk/debug/androidApp-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload verification reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: guitar-tuner-mobile-verification-reports
+          path: |
+            apps/guitar-tuner-mobile/shared/build/reports/
+            apps/guitar-tuner-mobile/ui/build/reports/
+            apps/guitar-tuner-mobile/ui/build/screens/
+            apps/guitar-tuner-mobile/androidApp/build/reports/
+          if-no-files-found: ignore
+
+  verify-speedometer:
+    name: Speedometer Build, Lint & Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/speedometer-mobile
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-37.0 build-tools;36.0.0"
+          log-accepted-android-sdk-licenses: false
+
+      - name: Setup Gradle and validate wrapper
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Verify shared engine, app unit tests, lint and builds
+        run: ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest :ui:assembleAndroidDeviceTest
+
+      - name: Check release bundle with an ephemeral key (no repository secrets)
+        working-directory: .
+        shell: bash
+        env:
+          RELEASE_APP: speedometer
+        run: |
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/release-check.jks"
+          export ANDROID_KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
+          export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
+          export ANDROID_KEY_ALIAS=release-check
+          export ANDROID_VERSION_CODE=1
+          export ANDROID_VERSION_NAME=0.1.0-check
+          echo "::add-mask::$ANDROID_KEYSTORE_PASSWORD"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$ANDROID_KEYSTORE_PATH" \
+            -storetype JKS -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 3072 \
+            -validity 2 -dname 'CN=Disposable CI Release Check' \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD
+          export ANDROID_UPLOAD_CERTIFICATE_SHA256="$("$JAVA_HOME/bin/keytool" -exportcert \
+            -keystore "$ANDROID_KEYSTORE_PATH" -alias "$ANDROID_KEY_ALIAS" \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD | sha256sum | cut -d ' ' -f 1)"
+          bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
+
+      - name: Upload installable debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: speedometer-mobile-debug-apk
+          path: apps/speedometer-mobile/androidApp/build/outputs/apk/debug/androidApp-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload verification reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: speedometer-mobile-verification-reports
+          path: |
+            apps/speedometer-mobile/shared/build/reports/
+            apps/speedometer-mobile/ui/build/reports/
+            apps/speedometer-mobile/androidApp/build/reports/
+            release-check/verification.txt
+            release-check/release.json
+          if-no-files-found: ignore
+
+  # PR triggers stay unfiltered (see above); this cheap job picks the iOS apps a change touches,
+  # so the macOS job only runs for iOS-relevant changes and is skipped otherwise.
+  ios-changes:
+    name: Detect iOS changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      apps: ${{ steps.detect.outputs.apps }}
+    steps:
+      - name: List changed files and select apps
+        id: detect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+          BEFORE: ${{ github.event.before }}
+        shell: bash
+        run: |
+          case "$EVENT" in
+            pull_request)
+              gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > files.txt ;;
+            push)
+              if [[ "$BEFORE" =~ ^0+$ ]]; then echo all > files.txt; else
+                gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$GITHUB_SHA" --jq '.files[].filename' > files.txt
+              fi ;;
+            *) echo all > files.txt ;;
+          esac
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, re
+          apps = ["sun-tracker", "ar-ruler", "guitar-tuner", "speedometer"]
+          files = open("files.txt").read().split()
+          everything = re.compile(r"^(all|tools/release/build-ios\.sh|tools/release/apps\.py|\.github/workflows/ci\.yml)$")
+          def touched(app):
+              pattern = re.compile(rf"^apps/{app}-mobile/(iosApp|ui|shared|gradle)/|"
+                                   rf"^apps/{app}-mobile/[^/]+\.(kts|properties|toml)$")
+              return any(everything.match(f) or pattern.match(f) for f in files)
+          print("apps=" + json.dumps([app for app in apps if touched(app)]))
+          PY
+          cat "$GITHUB_OUTPUT"
+
+  verify-ios:
+    name: iOS Simulator Build & Tests (${{ matrix.app }})
+    needs: ios-changes
+    if: needs.ios-changes.outputs.apps != '[]'
+    runs-on: macos-26
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.ios-changes.outputs.apps) }}
+    env:
+      RELEASE_APP: ${{ matrix.app }}
+      XCODE_APP: /Applications/Xcode_26.6.app
+      # The checked-in projects were generated with this XcodeGen; keep it in step with local use.
+      XCODEGEN_VERSION: "2.46.0"
+      XCODEGEN_SHA256: 4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select --switch "$XCODE_APP"
+          xcodebuild -version
+
+      - name: Check the Xcode project matches project.yml
+        shell: bash
+        run: |
+          curl --fail --location --silent --show-error --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" \
+            "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
+          echo "$XCODEGEN_SHA256  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 --check
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen"
+          xcodegen="$RUNNER_TEMP/xcodegen/xcodegen/bin/xcodegen"
+          project="$(python3 tools/release/apps.py --ios project)"
+          ios_dir="$(dirname "$project/$(python3 tools/release/apps.py --ios xcodeProject)")"
+          (cd "$ios_dir" && "$xcodegen" generate --quiet)
+          if ! git diff --exit-code -- "$ios_dir" || [[ -n "$(git status --porcelain -- "$ios_dir")" ]]; then
+            git status --short -- "$ios_dir"
+            echo "::error::$ios_dir is out of sync with project.yml. Run 'xcodegen generate' ($XCODEGEN_VERSION) there and commit the result."
+            exit 1
+          fi
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Gradle and validate wrapper
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Run the iOS tests on the simulator
+        shell: bash
+        run: |
+          args=()
+          if [[ "$RELEASE_APP" == guitar-tuner ]]; then args+=(-Ptuner.ios=true); fi
+          cd "$(python3 tools/release/apps.py --ios project)"
+          ./gradlew ${args[@]+"${args[@]}"} :shared:iosSimulatorArm64Test :ui:iosSimulatorArm64Test
+
+      - name: Build the app for the simulator, unsigned
+        shell: bash
+        run: |
+          project="$(python3 tools/release/apps.py --ios project)"
+          xcodebuild build -project "$project/$(python3 tools/release/apps.py --ios xcodeProject)" \
+            -scheme "$(python3 tools/release/apps.py --ios scheme)" -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
+
+      - name: Upload verification reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.app }}-ios-verification-reports
+          path: |
+            apps/${{ matrix.app }}-mobile/shared/build/reports/
+            apps/${{ matrix.app }}-mobile/ui/build/reports/
           if-no-files-found: ignore

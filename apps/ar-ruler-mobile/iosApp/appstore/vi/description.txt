@@ -1,0 +1,27 @@
+Công cụ đơn giản. Miễn phí và mã nguồn mở. Không quảng cáo, không rườm rà, không phiền toái.
+
+Đó là cách làm của PlainOSS: công cụ hữu ích, không phức tạp thừa thãi. Không cần tài khoản.
+
+AR Ruler giúp bạn ước lượng các số đo hằng ngày bằng camera trên iPhone hoặc iPad. Đặt các điểm lên bề mặt được nhận diện, điều chỉnh chúng và lưu lại những kết quả bạn cần.
+
+BỐN CÁCH ĐO
+• Khoảng cách: đo giữa hai điểm.
+• Đường đi: cộng dồn các đoạn nối liền nhau.
+• Diện tích: đánh dấu và khép kín các góc của một bề mặt phẳng.
+• Góc: đặt ba điểm, điểm ở giữa là đỉnh góc.
+
+GIAO DIỆN GỌN, CAMERA RỘNG
+Kết quả và nút Lưu luôn nằm trong tầm tay. Mở phần chi tiết khi bạn muốn đổi chế độ, sao chép kết quả hoặc chỉnh từng điểm. Hoàn tác một bước hoặc xóa phép đo để bắt đầu lại.
+
+LƯU LẠI NHỮNG CON SỐ HỮU ÍCH
+Mỗi phép đo lưu từ camera đều kèm một ảnh có số đo hiển thị trên ảnh, để bạn thấy rõ mình đã đo gì. Chạm vào ảnh để phóng to, đổi tên bản ghi, hoặc xóa bản ghi cùng ảnh từng mục một hay bằng cách xóa lịch sử. Mặc định giữ 20 bản lưu, hoặc chọn 50, 100 hay 200 trong phần cài đặt. Sao chép một kết quả, chia sẻ nội dung phép đo hoặc chia sẻ ảnh đã lưu kèm số đo bằng bảng chia sẻ của iOS. Chuyển đổi giữa mét, xentimét, milimét, inch, feet và yard; dùng độ hoặc radian cho góc. Lựa chọn đơn vị của bạn sẽ được ghi nhớ.
+
+KHÔNG TÀI KHOẢN. KHÔNG QUẢNG CÁO.
+PlainOSS không tích hợp SDK quảng cáo hay phân tích nào. Phép đo, lịch sử và tùy chọn được lưu trên thiết bị của bạn, trừ khi bạn chủ động sao chép hoặc chia sẻ. Ảnh được lưu riêng tư trên thiết bị khi bạn nhấn Lưu.
+
+TRƯỚC KHI ĐO
+Cần có iPhone hoặc iPad hỗ trợ ARKit. Tính năng theo dõi hoạt động tốt nhất khi đủ ánh sáng và bề mặt có họa tiết. Độ chính xác thay đổi tùy theo khung cảnh, khoảng cách và chất lượng theo dõi. Kết quả chỉ là ước lượng, không thay thế cho dụng cụ đo chính xác hoặc dụng cụ đo dùng trong các tình huống quan trọng về an toàn.
+
+MÃ NGUỒN MỞ
+Xem mã nguồn, báo lỗi hoặc đóng góp trên GitHub:
+https://github.com/plainoss/plainoss

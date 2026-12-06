@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Plain Tuner</string>
+    <string name="welcome_body">ఒక తీగను మీటండి. ఏ వైపు తిప్పాలో చూడండి.</string>
+    <string name="welcome_point_offline">ఆఫ్‌లైన్‌లో పనిచేస్తుంది, ఖాతా అవసరం లేదు</string>
+    <string name="welcome_point_ads">ఎప్పటికీ ప్రకటనలు లేవు</string>
+    <string name="welcome_point_private">ధ్వని మీ ఫోన్‌లోనే విశ్లేషించబడుతుంది; ఎప్పుడూ నిల్వ చేయబడదు, పంపబడదు</string>
+    <string name="welcome_start">ట్యూనింగ్ ప్రారంభించండి</string>
+    <string name="welcome_mic_note">తర్వాత, మీ ఫోన్ మైక్రోఫోన్ యాక్సెస్ అడుగుతుంది.</string>
+    <string name="mic_title">ట్యూనర్‌కు మీ గిటార్ వినిపించాలి</string>
+    <string name="mic_body">మైక్రోఫోన్ ధ్వని ఈ ఫోన్‌లోనే లైవ్‌గా విశ్లేషించబడుతుంది. ఏదీ రికార్డ్ చేయబడదు, ఎక్కడికీ పంపబడదు.</string>
+    <string name="mic_allow">మైక్రోఫోన్‌ను అనుమతించండి</string>
+    <string name="mic_open_settings">సెట్టింగ్‌లను తెరవండి</string>
+    <string name="mic_blocked_note">ఈ యాప్‌కు మైక్రోఫోన్ యాక్సెస్ ఆఫ్‌లో ఉంది. సిస్టమ్ సెట్టింగ్‌లలో దాన్ని ఆన్ చేయండి.</string>
+    <string name="mic_by_ear">బదులుగా చెవితో ట్యూన్ చేయండి</string>
+    <string name="mic_unavailable">మైక్రోఫోన్ బిజీగా ఉంది లేదా అందుబాటులో లేదు. దాన్ని ఉపయోగించే ఇతర యాప్‌లను మూసివేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="retry">మళ్లీ ప్రయత్నించండి</string>
+</resources>

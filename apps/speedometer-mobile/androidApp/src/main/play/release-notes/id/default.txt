@@ -1,0 +1,1 @@
+Rilis pertama: kecepatan GPS langsung dalam km/j, mph, atau knot, spidometer melayang di atas aplikasi lain, mode cermin HUD, peringatan kecepatan, perjalanan dengan riwayat, dan odometer. Tanpa iklan, tanpa akun, tanpa akses internet.

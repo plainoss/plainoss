@@ -1,0 +1,39 @@
+Sem anúncios. Sem subscrição. Sem rastreio. Um velocímetro GPS que mostra simplesmente a sua velocidade.
+
+É esta a abordagem PlainOSS: ferramentas simples, gratuitas e de código aberto, sem complicações desnecessárias. Não precisa de conta, e a app não tem qualquer acesso à Internet.
+
+Abra a app e a sua velocidade está lá. Sem ecrã de abertura, sem período experimental, sem pedidos de avaliação. Algarismos grandes e estáveis em km/h, mph ou nós, com um indicador de GPS que mostra com honestidade quando o sinal está fraco ou ainda à procura.
+
+FLOAT: A SUA VELOCIDADE SOBRE QUALQUER APP
+Mantenha um pequeno velocímetro flutuante por cima das apps de mapas e navegação, da música ou de qualquer outra app: uma sobreposição de velocidade que não incomoda. Arraste-o para qualquer sítio; encaixa na margem e lembra-se da posição. Escolha a forma de pílula ou redonda, pequena, média ou grande, e o nível de transparência. Toque para ver a velocidade, o limite e a distância da viagem; arraste-o até ao alvo de fecho para parar. Se o telemóvel não permitir sobrepor a outras apps, a velocidade pode ser mostrada em ecrã no ecrã.
+
+MODO HUD
+Coloque o telemóvel por baixo do para-brisas à noite e leia a velocidade no vidro. Os algarismos ficam espelhados, o ecrã fica no brilho máximo e não se desliga. Toque duas vezes para desativar o espelho.
+
+ALERTA DE VELOCIDADE
+Defina o seu próprio limite com um seletor rápido. Acima dele, o número fica vermelho, a margem pulsa e a app pode vibrar uma vez e tocar um som curto. Sem insistência: o som repete-se no máximo a cada 30 segundos, e pequenas oscilações à volta do limite não o voltam a disparar.
+
+MOSTRADORES
+Deslize entre quatro estilos: algarismos gigantes com barra de limite, um mostrador analógico clássico, uma fita em movimento e um ecrã de cor ambiente. Também funciona na horizontal. O preto puro poupa energia em ecrãs OLED.
+
+VIAGENS E CONTA-QUILÓMETROS
+As viagens podem começar sozinhas quando se desloca e pausar quando para, para que os semáforos não estraguem a média. Veja a distância, o tempo em movimento, a velocidade média e máxima, a altitude e a direção, além de um gráfico da velocidade ao longo do tempo com a velocidade máxima e os períodos acima do limite assinalados. Guarde as viagens num histórico no telemóvel ou desative o histórico. O conta-quilómetros continua a contar de viagem para viagem.
+
+PRECISO E ESTÁVEL
+A velocidade vem do GPS do telemóvel, com uma suavização que acompanha a aceleração real sem saltos. Com o telemóvel parado, mostra 0; os túneis curtos são cobertos e as falhas do GPS são filtradas da distância e da velocidade máxima.
+
+PRIVACIDADE DESDE A ORIGEM
+Sem conta, sem anúncios, sem análises. A app não pede acesso à Internet, por isso a sua localização e as suas viagens não podem sair do telemóvel. O histórico de viagens fica apenas no seu dispositivo e não é incluído nas cópias de segurança na nuvem. A localização só é usada enquanto está a ver a app ou enquanto o Float ou uma viagem estão ativos, com uma notificação visível.
+
+AUTORIZAÇÕES
+Localização: para medir a sua velocidade. Sobrepor a outras apps: apenas para o Float. Notificações: para mostrar que o Float ou uma viagem estão ativos, com um botão Parar.
+
+20 IDIOMAS
+Disponível em português, alemão, árabe, bengali, chinês, coreano, espanhol, francês, hindi, indonésio, inglês, italiano, japonês, marata, russo, tâmil, telugu, turco, urdu e vietnamita.
+
+SEGURANÇA
+Configure o Float, o HUD e o alerta antes de conduzir e mantenha os olhos na estrada. A velocidade do GPS pode diferir do velocímetro do veículo e pode não estar disponível em túneis ou entre edifícios altos. Respeite sempre os limites de velocidade sinalizados.
+
+CÓDIGO ABERTO
+Veja o código-fonte, comunique problemas ou contribua no GitHub:
+https://github.com/plainoss/plainoss

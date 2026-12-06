@@ -1,6 +1,6 @@
 # AR Ruler Mobile
 
-Native Android AR Ruler, built with Kotlin Multiplatform. The camera opens as soon as camera permission and Google Play Services for AR are available. Measurement math and state are shared Kotlin; Android owns the Compose Material 3 interface, ARCore session, camera rendering, and local storage.
+Native AR Ruler for Android and iOS, built with Kotlin Multiplatform. The camera opens as soon as camera permission and AR support (Google Play Services for AR on Android, ARKit on iOS) are available. Measurement math and state are shared Kotlin, and the Material 3 interface is Compose Multiplatform on both platforms. Android owns its ARCore session, camera rendering, local storage and sharing; on iOS a small Swift bridge owns the ARKit session and the rest is Kotlin (see [iOS](#ios)).
 
 The [web app](../web-ar-ruler) uses the TypeScript engine in `packages/core`. This app's Kotlin engine preserves equivalent geometry, units, and measurement behavior, with common Kotlin tests covering the same reference cases. Android and future iOS platform adapters share the Kotlin core.
 
@@ -33,12 +33,20 @@ The native project also works without Node or pnpm:
 
 ```bash
 cd apps/ar-ruler-mobile
-./gradlew :shared:jvmTest :androidApp:lintDebug :androidApp:assembleDebug
+./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:lintDebug :androidApp:assembleDebug
 ./gradlew :androidApp:installDebug
 
-# Compact/expanded controls, point editing, and area-closing UI tests on an emulator/device
+# On macOS: compile the interface for iOS and run its common tests on the simulator target
+./gradlew :ui:compileKotlinIosSimulatorArm64 :ui:iosSimulatorArm64Test
+
+# Interface tests (controls, point editing, area closing, history, sharing) on an emulator/device
+./gradlew :ui:connectedAndroidDeviceTest
+
+# Android storage, saved photo and share-intent tests on an emulator/device
 ./gradlew :androidApp:connectedDebugAndroidTest
 ```
+
+UI tests run in English whatever the device language (`app.plainoss.arruler.ui.EnglishTestRunner`).
 
 On Windows, use `gradlew.bat` for the equivalent commands. The debug APK is written to `androidApp/build/outputs/apk/debug/androidApp-debug.apk`. The release application ID is `app.plainoss.arruler`; debug builds use `app.plainoss.arruler.debug` so they can coexist with a release; Android 8.0 (API 26) or newer is required.
 
@@ -87,15 +95,25 @@ ARCore measurements are estimates. Surface texture, lighting, motion, tracking q
 | Copy and sharing                        | Copy/share result text or share individual saved photos through Android                                |
 | Preferences                             | Distance and angle unit selections persist between launches                                            |
 | Developer practice canvas               | Debug builds only; presets and grid snapping for development and testing                               |
-| Platform interface                      | Jetpack Compose with Material 3, system insets, and responsive portrait/landscape layout               |
+| Platform interface                      | Compose Multiplatform with Material 3, system insets, and responsive portrait/landscape layout         |
 | Unsupported device / missing permission | Explicit recovery and availability states                                                              |
-| iOS                                     | Planned; no iOS app or ARKit adapter yet                                                               |
+| iOS                                     | ARKit app in `iosApp/` with the same interface, modes, history, photos and sharing; see [iOS](#ios)    |
 
 ## Modules and iOS extension
 
 ```text
 ar-ruler-mobile/
-├── androidApp/                  # Android app: Compose, ARCore, permissions, storage
+├── androidApp/                  # Android app: activity, ARCore session, storage, sharing
+│   └── src/
+│       ├── main/res/            # Launcher name (app_name), theme, icon, FileProvider paths
+│       └── androidTest/         # Storage, saved photo and share-intent tests
+├── ui/                          # Compose Multiplatform interface for Android and iOS
+│   └── src/
+│       ├── commonMain/
+│       │   ├── kotlin/          # Measuring screen, history, settings, theme, platform interfaces
+│       │   └── composeResources/ # Interface strings in every language
+│       ├── commonTest/          # Interface logic tests, run on Android host and iOS simulator
+│       └── androidDeviceTest/   # Compose UI tests on an emulator/device
 ├── shared/
 │   └── src/
 │       ├── commonMain/          # Portable geometry, units, measurement state
@@ -104,11 +122,57 @@ ar-ruler-mobile/
 └── gradlew                     # Checked-in wrapper with distribution checksum
 ```
 
-The shared module uses the Android Kotlin Multiplatform library plugin, plus a JVM target for tests. It has no Android or ARCore dependencies in common code. Android UI and camera APIs stay out of that module.
+`shared` uses the Android Kotlin Multiplatform library plugin, plus JVM and iOS targets. It has no Android or ARCore dependencies.
 
-When adding iOS, add Apple targets to `shared`, expose a framework to an iOS application, and implement an ARKit adapter with the same point-placement and measurement-state contracts. Keep camera permissions, session lifecycle, and platform interface behavior native. Apple targets are deliberately deferred so Android development and CI do not require Xcode.
+`ui` holds the whole interface in Compose Multiplatform, built for Android and for iOS (`iosArm64`, `iosSimulatorArm64`, on macOS hosts). Everything platform-specific comes in through `RulerPlatform` (`ui/src/commonMain/kotlin/app/plainoss/arruler/platform/RulerPlatform.kt`), provided by the app through `LocalRulerPlatform`:
 
-Build dependencies are pinned to Kotlin 2.4.21, Android Gradle Plugin 9.5.0 (built-in Kotlin), Gradle 9.8.2, Compose BOM 2026.09.00, and ARCore 1.57.0. See the [Kotlin compatibility table](https://kotlinlang.org/docs/gradle-configure-project.html), [Android KMP plugin guide](https://developer.android.com/kotlin/multiplatform/plugin), and [ARCore Android documentation](https://developers.google.com/ar/develop/java).
+- `ArSession`: the AR session behind the camera view (mode, place, select, move, undo, clear, close area, photo capture) and its `CameraView` composable. Android implements it with ARCore and OpenGL in `ArController`.
+- `MeasurementStore`: history, history limit, unit and permission preferences, and measurement photos. Android keeps the existing SharedPreferences keys and JPEG files in `AndroidMeasurementStore`, and renders saved photos there.
+- `MeasurementSharing`: clipboard and share sheet, including saved photos through the app's FileProvider.
+- Camera permission requests, the app settings page, the app name and whether developer tools (practice canvas, presets, grid snapping) are shown, which Android ties to debug builds.
+
+`StaticPlatform` in the same package is an in-memory stand-in for previews and UI tests. The iOS implementations live in `ui/src/iosMain` and are described under [iOS](#ios).
+
+## iOS
+
+`iosApp/` is the iOS host app (bundle ID `app.plainoss.arruler`, iOS 16 or newer, iPhone and iPad with ARKit world tracking). It shows the same Compose interface as Android: all four modes, point editing, units, history with photos, renaming, history limits, copy and sharing.
+
+| Part                                             | Where                          | What it does                                                                                                                                                                                                                                                                  |
+| ------------------------------------------------ | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ARKitCameraBridge.swift`                        | `iosApp/ArRuler/`              | `ARSCNView` camera view, `ARWorldTrackingConfiguration` with horizontal and vertical plane detection, raycasts (detected plane geometry first, then estimated surfaces), `ARAnchor`s, snapshots, interruptions and failures. It implements the Kotlin `ArKitBridge` protocol. |
+| `ArKitSession`                                   | `ui/src/iosMain/.../ar/`       | The Android `ArController` logic on top of the bridge: placing, moving, undoing and clearing points, closing areas, status and tracking messages, projection into the camera view, photo capture.                                                                             |
+| `IosMeasurementStore`, `MeasurementPhoto.ios.kt` | `ui/src/iosMain/.../platform/` | History and preferences in `UserDefaults` with the Android keys and JSON layout; JPEG photos in Application Support (excluded from backups), drawn with the same overlay code as the live view.                                                                               |
+| `IosRulerPlatform`, `MainViewController`         | `ui/src/iosMain/`              | Camera permission (AVFoundation), Settings link, pasteboard, `UIActivityViewController` sharing, haptics, keeping the screen on, pausing ARKit when the app is inactive.                                                                                                      |
+
+The developer practice canvas is available in Debug builds only (`Platform.isDebugBinary`). Settings omit the Google Play Services for AR notice (`RulerPlatform.usesGoogleArServices`). The Simulator has no ARKit camera, so the app there shows "Camera AR is unavailable" with the practice canvas; measuring needs a physical device.
+
+Build on macOS with Xcode 26 and JDK 17 or 21 (the Xcode build phase runs `./gradlew :ui:embedAndSignAppleFrameworkForXcode`; it finds Android Studio's JDK or a Homebrew OpenJDK when `JAVA_HOME` is not set):
+
+```bash
+cd apps/ar-ruler-mobile
+# iOS-only tests (ARKit session logic with a fake bridge, store, photo rendering) and common tests
+./gradlew :ui:iosSimulatorArm64Test
+
+cd iosApp
+xcodebuild -project ArRuler.xcodeproj -scheme ArRuler -sdk iphonesimulator \
+  -destination 'platform=iOS Simulator,name=iPhone 17' build
+# Device build without signing, to check that the ARKit code compiles for arm64 devices
+xcodebuild -project ArRuler.xcodeproj -scheme ArRuler -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+```
+
+To run on an iPhone or iPad, open `iosApp/ArRuler.xcodeproj`, choose your team under Signing & Capabilities (or set `DEVELOPMENT_TEAM` in `project.yml`), and run. `project.yml` is the source of truth for the Xcode project; after editing it run `xcodegen generate` in `iosApp/` and commit the regenerated `ArRuler.xcodeproj`. The app icon is the Android launcher art rendered at 1024 px; the camera usage text in each `*.lproj/InfoPlist.strings` comes from the `camera_permission_body` translations.
+
+Before release, repeat the [device verification](#device-verification) checks on an ARKit device, including a LiDAR model, Split View and Slide Over on iPad (which interrupt the camera), and "Save Image" from the photo share sheet.
+
+## Translations
+
+Interface strings live in `ui/src/commonMain/composeResources/values*/strings_*.xml` as Compose Multiplatform resources: apostrophes are plain (`'`, not `\'`) and placeholders are positional (`%1$s`). Simplified Chinese is `values-zh`; Traditional Chinese is `values-zh-rTW` and Indonesian `values-in`; the build copies them to `values-b+zh+Hant` (devices that report only the script) and `values-id` (the code newer Android reports), so edit only the originals. Only the launcher name stays an Android resource, in `androidApp/src/main/res/values*/strings_app.xml`. Check every language with:
+
+```bash
+python3 tools/check_android_translations.py apps/ar-ruler-mobile
+```
+
+Build dependencies are pinned to Kotlin 2.4.21, Android Gradle Plugin 9.5.0 (built-in Kotlin), Gradle 9.8.2, Compose Multiplatform 1.12.2 (Material 3 1.9.0), Compose BOM 2026.09.00 for the Android app, and ARCore 1.57.0. See the [Kotlin compatibility table](https://kotlinlang.org/docs/gradle-configure-project.html), [Android KMP plugin guide](https://developer.android.com/kotlin/multiplatform/plugin), and [ARCore Android documentation](https://developers.google.com/ar/develop/java).
 
 ## Device verification
 

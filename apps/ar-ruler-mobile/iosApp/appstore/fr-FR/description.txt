@@ -1,0 +1,27 @@
+Des outils simples. Gratuits et open source. Sans publicité, sans superflu, sans désagréments.
+
+C'est l'approche PlainOSS : des outils utiles, sans complications inutiles. Aucun compte requis.
+
+AR Ruler vous aide à estimer les mesures du quotidien avec l'appareil photo de votre iPhone ou iPad. Placez des points sur une surface détectée, ajustez-les et conservez les résultats dont vous avez besoin.
+
+QUATRE FAÇONS DE MESURER
+• Distance : mesurez entre deux points.
+• Parcours : additionnez des segments reliés.
+• Aire : tracez et fermez les coins d'une surface plane.
+• Angle : placez trois points, le point central formant le sommet.
+
+MOINS D'ENCOMBREMENT, PLUS D'IMAGE
+Le résultat et le bouton Enregistrer restent à portée de main. Affichez les détails pour changer de mode, copier un résultat ou ajuster des points un par un. Annulez une étape ou effacez la mesure pour recommencer.
+
+GARDEZ LES CHIFFRES UTILES
+Chaque mesure enregistrée avec l'appareil photo comprend une photo avec la mesure superposée, pour voir ce que vous avez mesuré. Touchez une photo pour l'agrandir, renommez des entrées, ou supprimez des entrées et leurs photos une par une ou en effaçant l'historique. 20 mesures sont conservées par défaut ; vous pouvez choisir 50, 100 ou 200 dans les paramètres. Copiez un résultat, partagez le texte d'une mesure ou une photo enregistrée avec sa mesure superposée grâce à la feuille de partage d'iOS. Passez des mètres aux centimètres, millimètres, pouces, pieds ou yards ; utilisez les degrés ou les radians pour les angles. Vos unités préférées sont mémorisées.
+
+AUCUN COMPTE. AUCUNE PUB.
+PlainOSS n'intègre aucun SDK de publicité ou d'analyse. Les mesures, l'historique et les préférences sont stockés sur votre appareil, sauf si vous choisissez de les copier ou de les partager. Les photos sont enregistrées en privé sur votre appareil lorsque vous touchez Enregistrer.
+
+AVANT DE MESURER
+Un iPhone ou un iPad compatible ARKit est nécessaire. Le suivi fonctionne mieux avec un bon éclairage et des surfaces texturées. La précision dépend de la scène, de la distance et de la qualité du suivi. Les résultats sont des estimations et ne remplacent pas des outils de mesure de précision ou destinés à des usages critiques pour la sécurité.
+
+OPEN SOURCE
+Consultez le code source, signalez un problème ou contribuez sur GitHub :
+https://github.com/plainoss/plainoss

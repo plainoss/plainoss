@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Per-app release configuration, selected by RELEASE_APP (default: ar-ruler).
+
+`python3 tools/release/apps.py <field>` prints one field for shell scripts.
+`python3 tools/release/apps.py --ios <field>` prints one field of the iOS entry (IOS below).
+"""
+
+import os
+import sys
+
+APPS = {
+    "ar-ruler": {
+        "applicationId": "app.plainoss.arruler",
+        "project": "apps/ar-ruler-mobile",
+        "workflow": "publish-ar-ruler-internal.yml",
+        "artifact": "ar-ruler-release",
+        "gradleChecks": ":shared:jvmTest :ui:testAndroidHostTest",
+        "requiresArCore": True,
+        "permissions": None,
+        "consoleApp": "4974369210017680707",
+        "notes": "internal.txt",
+        "versionPrefix": "0.1",
+        "minSdk": "26",
+    },
+    "guitar-tuner": {
+        "applicationId": "app.plainoss.tuner",
+        "project": "apps/guitar-tuner-mobile",
+        "workflow": "publish-guitar-tuner-internal.yml",
+        "artifact": "guitar-tuner-release",
+        "gradleChecks": ":shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest",
+        "requiresArCore": False,
+        # The privacy promise: microphone only, and no network access at all.
+        "permissions": ["android.permission.RECORD_AUDIO"],
+        "consoleApp": None,
+        # GPP reads default.txt for every track, so one file serves internal and production.
+        "notes": "default.txt",
+        "versionPrefix": "1.0",
+        "minSdk": "26",
+    },
+    "speedometer": {
+        "applicationId": "app.plainoss.speedometer",
+        "project": "apps/speedometer-mobile",
+        "workflow": "publish-speedometer-internal.yml",
+        "artifact": "speedometer-release",
+        "gradleChecks": ":shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest",
+        "requiresArCore": False,
+        # The privacy promise: foreground location only, and no network access at all.
+        "permissions": [
+            "android.permission.ACCESS_COARSE_LOCATION",
+            "android.permission.ACCESS_FINE_LOCATION",
+            "android.permission.FOREGROUND_SERVICE",
+            "android.permission.FOREGROUND_SERVICE_LOCATION",
+            "android.permission.POST_NOTIFICATIONS",
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            "android.permission.VIBRATE",
+        ],
+        "consoleApp": "4973121036815163337",
+        "notes": "default.txt",
+        "versionPrefix": "1.0",
+        "minSdk": "31",
+    },
+}
+
+DEVELOPER = "4770520382078237373"
+
+# iOS (App Store Connect) releases. Kept apart from APPS so Android behaviour and its
+# defaults are untouched; sun-tracker has an iOS entry but no Android release entry yet.
+# ascApp is the numeric App Store Connect app id: None until the app record exists (the
+# ASC helpers then look the app up by bundle id). xcodeProject is relative to project.
+IOS = {
+    "sun-tracker": {
+        "bundleId": "app.plainoss.suntracker",
+        "name": "Sun Tracker",
+        "project": "apps/sun-tracker-mobile",
+        "xcodeProject": "iosApp/SunTracker.xcodeproj",
+        "scheme": "SunTracker",
+        "ascApp": None,
+        "versionPrefix": "1.0",
+    },
+    "ar-ruler": {
+        "bundleId": "app.plainoss.arruler",
+        "name": "AR Ruler",
+        "project": "apps/ar-ruler-mobile",
+        "xcodeProject": "iosApp/ArRuler.xcodeproj",
+        "scheme": "ArRuler",
+        "ascApp": None,
+        "versionPrefix": "0.1",
+    },
+    "guitar-tuner": {
+        "bundleId": "app.plainoss.tuner",
+        "name": "Plain Tuner",
+        "project": "apps/guitar-tuner-mobile",
+        "xcodeProject": "iosApp/iosApp.xcodeproj",
+        "scheme": "iosApp",
+        "ascApp": None,
+        "versionPrefix": "1.0",
+    },
+    "speedometer": {
+        "bundleId": "app.plainoss.speedometer",
+        "name": "Speedometer",
+        "project": "apps/speedometer-mobile",
+        "xcodeProject": "iosApp/Speedometer.xcodeproj",
+        "scheme": "Speedometer",
+        "ascApp": None,
+        "versionPrefix": "1.0",
+    },
+}
+
+
+def current():
+    name = os.environ.get("RELEASE_APP", "ar-ruler")
+    if name not in APPS:
+        raise ValueError(f"Unknown RELEASE_APP {name!r}; expected one of {', '.join(APPS)}")
+    return APPS[name]
+
+
+def api_base():
+    return "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/" + current()["applicationId"]
+
+
+def notes_path():
+    app = current()
+    return f"{app['project']}/androidApp/src/main/play/release-notes/en-US/{app['notes']}"
+
+
+def publishing_url():
+    app = current()["consoleApp"]
+    if app:
+        return f"https://play.google.com/console/u/0/developers/{DEVELOPER}/app/{app}/publishing"
+    return f"https://play.google.com/console/u/0/developers/{DEVELOPER}/app-list"
+
+
+def ios_name():
+    # No default: an iOS release must say which app it is.
+    name = os.environ.get("RELEASE_APP")
+    if name not in IOS:
+        raise ValueError(f"Set RELEASE_APP to one of {', '.join(IOS)} for iOS (got {name!r})")
+    return name
+
+
+def ios_current():
+    return IOS[ios_name()]
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "--ios":
+        value = ios_current()[sys.argv[2]]
+        print("" if value is None else value)
+    else:
+        print(current()[sys.argv[1]])

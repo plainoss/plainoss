@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">設定</string>
+
+    <!-- Section header. -->
+    <string name="settings_display">表示</string>
+    <string name="settings_units">単位</string>
+    <!-- Units option: knots spelled out (the chip elsewhere shows "kn"). -->
+    <string name="settings_unit_knots">ノット</string>
+    <!-- Small note under the units. -->
+    <string name="settings_gps_note">GPS の速度は通常、車のスピードメーターより少し低く表示されます。車のメーターは高めに表示されるよう設計されているためです。</string>
+    <string name="settings_gauge_style">メーターのスタイル</string>
+    <!-- Screen reader label of a gauge style choice. %1$s: style name such as "Dial". -->
+    <string name="settings_gauge_style_description">%1$s スタイル</string>
+    <string name="settings_keep_screen_on">画面をオンのままにする</string>
+    <string name="settings_keep_screen_on_summary">Speedometer を開いている間</string>
+    <string name="settings_true_black">トゥルーブラック</string>
+    <string name="settings_true_black_summary">真っ黒な背景。夜間の有機 EL 画面にやさしい</string>
+    <!-- HUD = head-up display, the mirrored windshield mode. -->
+    <string name="settings_hud_boost">HUD の明るさブースト</string>
+    <string name="settings_hud_boost_summary">フロントガラスモードで最大の明るさ</string>
+
+    <!-- Section header. -->
+    <string name="settings_driving">走行</string>
+    <string name="settings_alert">速度アラート</string>
+    <!-- Speed alert row summary when the alert is off. -->
+    <string name="settings_alert_off">オフ</string>
+    <!-- Speed alert row summary. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="settings_alert_vibrate_chime">%1$s · 振動とチャイム</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_vibrate">%1$s · 振動</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_chime">%1$s · チャイム</string>
+    <!-- Speed alert row summary when neither vibration nor chime is on (only the screen turns red). %1$s: limit with unit. -->
+    <string name="settings_alert_silent">%1$s · 画面表示のみ</string>
+    <string name="settings_auto_trip">走行を自動で記録</string>
+    <string name="settings_auto_trip_summary">動き出すと開始し、止まると終了</string>
+    <string name="settings_auto_pause">自動一時停止</string>
+    <string name="settings_auto_pause_summary">信号待ちや渋滞では時間を止める</string>
+    <string name="settings_save_history">走行履歴を保存</string>
+    <string name="settings_save_history_summary">終了した走行をこのスマホに保存</string>
+
+    <!-- Section header for the floating speed display. Keep "Float" as the feature name. -->
+    <string name="settings_float">Float</string>
+    <!-- Title of the battery help card. -->
+    <string name="settings_float_battery_title">Float を動作させ続ける</string>
+    <!-- Body of the battery help card. -->
+    <string name="settings_float_battery_body">一部のスマホでは、電池を節約するためにバックグラウンドのアプリが終了され、Float や走行の記録が止まることがあります。その場合は Speedometer の電池設定を開き、「制限なし」(機種によっては「最適化しない」)を選んでください。</string>
+    <!-- Battery status line: the system may stop the app in the background. -->
+    <string name="settings_float_battery_optimized">電池の使用: 最適化</string>
+    <!-- Battery status line: the app is exempt from battery optimisation. -->
+    <string name="settings_float_battery_unrestricted">電池の使用: 制限なし</string>
+    <!-- Button that opens the system settings page of this app. -->
+    <string name="settings_float_battery_open">電池の設定を開く</string>
+
+    <!-- Section header. -->
+    <string name="settings_about">情報</string>
+    <string name="settings_about_privacy">情報とプライバシー</string>
+    <!-- Summary of the About & privacy row. -->
+    <string name="settings_about_summary">広告なし、アカウント不要、データはスマホの外に出ません</string>
+    <string name="settings_privacy">位置情報は GPS から読み取り、このスマホ内で処理されます。何かがアップロードされることは一切ありません。広告なし、トラッキングなし、アカウント不要。走行記録は削除するまで端末内に保存されます。</string>
+    <!-- %1$s: version number such as 1.0.0. -->
+    <string name="settings_version">バージョン %1$s</string>
+    <!-- Label before the license name. -->
+    <string name="settings_license">ライセンス</string>
+    <!-- Label before the source code address. -->
+    <string name="settings_source">ソースコード</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_expanded">展開</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_collapsed">折りたたみ</string>
+</resources>

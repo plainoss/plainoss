@@ -1,0 +1,27 @@
+Einfache Tools. Kostenlos und Open Source. Ohne Werbung, Ballast oder sonstige Ärgernisse.
+
+Das ist der PlainOSS-Ansatz: nützliche Tools ohne unnötiges Drumherum. Kein Konto erforderlich.
+
+Plain Tuner öffnet sich direkt als Stimmgerät, das schon zuhört. Schlag eine Saite an, sieh, wohin du drehen musst, und schau zu, wie sie sauber einrastet.
+
+IN SEKUNDEN GESTIMMT
+Der Auto-Modus erkennt, welche Saite du spielst. Die Kopfplatte zeigt den Wirbel, den du drehen musst, und jede Saite bekommt einen Haken und eine kurze Vibration, sobald sie stimmt. Lieber Saite für Saite? Tippe auf einen Wirbel, und das Stimmgerät springt danach von selbst zur nächsten Saite.
+
+SCHONEND FÜR DEINE SAITEN
+Der Ton wird immer mit seiner Oktave angezeigt. Ist eine Saite viel zu hoch, sagt dir das Stimmgerät, dass du sie lockern sollst, damit sie nicht reißt, weil du der falschen Oktave hinterherjagst.
+
+JEDE STIMMUNG, KOSTENLOS
+Standard, Drop D, Halbton tiefer, D-Standard, Drop C, DADGAD, Open G, D, E und C, 7-Saiter, Bass mit 4, 5 und 6 Saiten, Ukulele mit hohem oder tiefem G sowie Bariton. Erstelle eigene Stimmungen und speichere sie auf deinem Handy. Der chromatische Modus stimmt jeden Ton auf jedem Instrument.
+
+VIER ANSICHTEN DER TONHÖHE
+Zeiger für das tägliche Stimmen. Strobe für feine Einstellarbeiten und Bundreinheit. Fläche macht den ganzen Bildschirm zum Signal, ablesbar sogar vom Mikrofonständer aus. Verlauf zeichnet die Tonhöhe über die Zeit, sodass ein nachgebender Wirbel sofort auffällt.
+
+FÜR ANSPRUCHSVOLLE MUSIKER
+Kammerton von 415 bis 466 Hz. Genauigkeit von ±1, ±3 oder ±5 Cent. Hörbare Referenztöne, auch ohne Mikrofon. Deutsche Notennamen und Solmisation, Kopfplatte für Linkshänder, helles, dunkles und rein schwarzes Design, Bildschirm bleibt an.
+
+DATENSCHUTZ VON GRUND AUF
+Kein Konto, keine Werbung, kein Tracking. Die App verbindet sich nie mit dem Internet. Der Ton vom Mikrofon wird live auf deinem Handy analysiert und nie aufgenommen, gespeichert oder gesendet.
+
+OPEN SOURCE
+Sieh dir den Quellcode an, melde Probleme oder mach auf GitHub mit:
+https://github.com/plainoss/plainoss

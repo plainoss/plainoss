@@ -14,6 +14,9 @@ permissions:
   contents: read
   actions: read
 
+env:
+  RELEASE_APP: ar-ruler
+
 # Both build and publishing are serialized. Reruns keep their original run number
 # and reuse the immutable artifact from the first successful build attempt.
 concurrency:
@@ -91,7 +94,7 @@ jobs:
         run: |
           [[ "$VERSION_OFFSET" =~ ^[0-9]+$ ]] || exit 1
           export ANDROID_VERSION_CODE=$((10#$VERSION_OFFSET + GITHUB_RUN_NUMBER))
-          export ANDROID_VERSION_NAME="0.1.$GITHUB_RUN_NUMBER"
+          export ANDROID_VERSION_NAME="$(python3 tools/release/apps.py versionPrefix).$GITHUB_RUN_NUMBER"
           export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/ar-ruler-upload.jks"
           trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
           umask 077

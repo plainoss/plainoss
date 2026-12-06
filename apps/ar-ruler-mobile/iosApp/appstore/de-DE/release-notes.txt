@@ -1,0 +1,1 @@
+Erste Version für iPhone und iPad: Miss Strecken, Pfade, Flächen und Winkel mit ARKit und speichere Messungen mit Fotos. In 21 Sprachen verfügbar.

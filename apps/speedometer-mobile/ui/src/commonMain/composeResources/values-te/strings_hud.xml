@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "HUD" (head-up display) is the windshield mode: the phone lies under the windshield and
+         the glass reflects the mirrored speed. Keep "HUD" short; it is also a button label. -->
+
+    <!-- One-time hint, first line. Explains why the digits look backwards. -->
+    <string name="hud_hint_title">గాజులో సరిగ్గా చదవడానికి అంకెలు తిప్పి చూపబడతాయి</string>
+    <!-- One-time hint, second line. -->
+    <string name="hud_hint_text">ఫోన్‌ను విండ్‌షీల్డ్ కింద సమతలంగా ఉంచండి · తిప్పడం ఆపడానికి రెండుసార్లు నొక్కండి</string>
+    <!-- Toggle button. Shown as "Mirror: on" / "Mirror: off". -->
+    <string name="hud_mirror_on">మిర్రర్: ఆన్</string>
+    <string name="hud_mirror_off">మిర్రర్: ఆఫ్</string>
+    <!-- Screen reader name of the mirror toggle. -->
+    <string name="hud_mirror">అంకెలను మిర్రర్ చేయండి</string>
+    <!-- Button that leaves the HUD. -->
+    <string name="hud_exit">HUD నుండి నిష్క్రమించండి</string>
+    <!-- Short message after a double-tap turned mirroring on. -->
+    <string name="hud_mirrored">విండ్‌షీల్డ్ కోసం మిర్రర్ చేయబడింది</string>
+    <!-- Short message after a double-tap turned mirroring off. -->
+    <string name="hud_unmirrored">మిర్రర్ ఆఫ్ · నేరుగా చదవడానికి</string>
+    <!-- Screen reader label of the HUD area. -->
+    <string name="hud_area_description">విండ్‌షీల్డ్ HUD. నియంత్రణలను చూపడానికి నొక్కండి.</string>
+    <!-- Screen reader hint for tapping the HUD area. -->
+    <string name="hud_action_controls">HUD నియంత్రణలను చూపండి</string>
+    <!-- Screen reader action that flips the mirroring (same as a double-tap). -->
+    <string name="hud_action_flip">మిర్రర్‌ను మార్చండి</string>
+</resources>

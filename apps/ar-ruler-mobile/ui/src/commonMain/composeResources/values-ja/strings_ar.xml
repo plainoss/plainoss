@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ar_status_starting">カメラを起動しています…</string>
+    <string name="ar_status_updating">測定結果を更新しています…</string>
+    <string name="ar_status_permission_needed">AR で測定するにはカメラの権限が必要です。</string>
+    <string name="ar_status_checking_support">AR に対応しているか確認しています…</string>
+    <string name="ar_status_install_services">測定を始めるには Google Play Services for AR をインストールしてください。</string>
+    <string name="ar_status_find_surface">スマートフォンをゆっくり動かして面を探してください。</string>
+    <string name="ar_status_anchor_lost">置いたポイントを追跡できなくなりました。ポイントの方へ戻るか、「元に戻す」で取り消してください。</string>
+    <string name="ar_status_aim_textured">模様のある面に向けて、ゆっくり動かしてください。</string>
+    <string name="ar_status_point_selected">ポイント %1$s を選択中 · 照準を合わせて「移動」をタップ</string>
+    <string name="ar_status_surface_found">面を検出しました · + をタップしてポイントを置く</string>
+
+    <string name="ar_error_unsupported">この端末は ARCore に対応していません。サンプルの測定結果は引き続きご覧いただけます。</string>
+    <string name="ar_error_unsupported_arkit">この端末は ARKit のワールドトラッキングに対応していないため、カメラで測定できません。</string>
+    <string name="ar_error_check_failed">AR の対応状況を確認できませんでした。接続を確認して再試行してください。</string>
+    <string name="ar_error_install_declined">Google Play Services for AR が必要です。「再試行」をタップしてインストールしてください。</string>
+    <string name="ar_error_install_update">Google Play Services for AR をインストールまたは更新してから、再試行してください。</string>
+    <string name="ar_error_app_too_old">Google Play Services for AR で動作させるには、このアプリの更新が必要です。</string>
+    <string name="ar_error_camera_unavailable">カメラを使用できません。他のカメラアプリを閉じて「再試行」をタップしてください。</string>
+    <string name="ar_error_camera_disabled">カメラへのアクセスがオフになっています。Android の設定でカメラへのアクセスを許可してから、再試行してください。</string>
+    <string name="ar_error_start_failed">AR を開始できませんでした。「再試行」をタップしてもう一度お試しください。</string>
+    <string name="ar_error_display_failed">カメラの表示を初期化できませんでした。「再試行」をタップしてもう一度お試しください。</string>
+    <string name="ar_error_tracking_unrecoverable">トラッキングを回復できませんでした。「再試行」をタップして新しい測定を始めてください。</string>
+    <string name="ar_error_tracking_interrupted">AR のトラッキングが中断されました。「再試行」をタップして新しい測定を始めてください。</string>
+
+    <string name="ar_place_wait_tracking">トラッキングが回復するまで待ってからポイントを置いてください。</string>
+    <string name="ar_place_no_surface">ここではまだ面が見つかっていません。ゆっくり動かしてもう一度お試しください。</string>
+    <string name="ar_place_surface_lost">面を追跡できなくなりました。端末を動かさずにもう一度お試しください。</string>
+    <string name="ar_place_limit_reached">AR のポイント数が上限に達しました。この測定を保存してからクリアしてください。</string>
+    <string name="ar_place_surface_changed">面が変化しました。端末を動かさずにもう一度お試しください。</string>
+    <string name="ar_place_max_points">この測定には %1$s 個のポイントがあります。保存してから新しい測定を始めてください。</string>
+
+    <string name="ar_tracking_light">明るさが足りません。カメラへのアクセスが有効になっているか確認してください。</string>
+    <string name="ar_tracking_motion">スマートフォンをもっとゆっくり動かしてください。</string>
+    <string name="ar_tracking_features">模様や凹凸がもっとある面に向けてください。</string>
+    <string name="ar_tracking_camera_busy">別のアプリがカメラを使用しています。このアプリに戻ると続行できます。</string>
+    <string name="ar_tracking_bad_state">トラッキングが失われました。「再試行」をタップして AR を再起動してください。</string>
+
+    <string name="ar_camera_description">AR カメラのライブ映像</string>
+</resources>

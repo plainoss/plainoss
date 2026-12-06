@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AR camera status. These short messages appear in the measurement panel while the
+         camera starts or tracking changes. "AR" means augmented reality. -->
+
+    <!-- Shown while the AR camera is starting. -->
+    <string name="ar_status_starting">正在啟動相機…</string>
+    <!-- Shown briefly after Undo while the AR view recalculates the measurement. -->
+    <string name="ar_status_updating">正在更新測量結果…</string>
+    <string name="ar_status_permission_needed">必須授予相機權限才能進行 AR 測量。</string>
+    <!-- Shown while the app asks Google whether this phone supports AR. -->
+    <string name="ar_status_checking_support">正在檢查 AR 支援…</string>
+    <!-- Keep the product name "Google Play Services for AR" as Google translates it in your language. -->
+    <string name="ar_status_install_services">請安裝 Google Play Services for AR 以開始測量。</string>
+    <!-- Main hint while the camera looks for a flat surface to measure on. -->
+    <string name="ar_status_find_surface">請緩慢移動手機以尋找平面。</string>
+    <!-- A point the user placed can no longer be seen by AR tracking. -->
+    <string name="ar_status_anchor_lost">無法繼續追蹤一個已放置的點。請移回該點附近，或復原該點。</string>
+    <!-- No surface is under the crosshair in the center of the screen. -->
+    <string name="ar_status_aim_textured">請對準有紋理的表面並緩慢移動。</string>
+    <!-- %1$s: number of the selected point, such as 2. "Move" is the name of the button that moves the point. -->
+    <string name="ar_status_point_selected">已選取第 %1$s 個點 · 對準後輕觸「移動」</string>
+    <!-- "+" is the round button that places a point; keep the symbol. -->
+    <string name="ar_status_surface_found">已偵測到平面 · 輕觸 + 即可放置點</string>
+
+    <!-- AR errors, shown on a card with a Retry button. -->
+
+    <!-- "sample measurements" are example measurements that can be opened without AR. -->
+    <string name="ar_error_unsupported">這部裝置不支援 ARCore。你仍可瀏覽範例測量。</string>
+    <string name="ar_error_unsupported_arkit">這部裝置不支援 ARKit 世界追蹤，因此無法使用相機測量。</string>
+    <string name="ar_error_check_failed">無法檢查 AR 支援。請檢查網路連線後重試。</string>
+    <!-- "Retry" is the name of the button below this message. -->
+    <string name="ar_error_install_declined">必須安裝 Google Play Services for AR。輕觸「重試」即可安裝。</string>
+    <string name="ar_error_install_update">請安裝或更新 Google Play Services for AR，然後重試。</string>
+    <string name="ar_error_app_too_old">這個應用程式需要更新，才能搭配 Google Play Services for AR 使用。</string>
+    <!-- "Retry" is the name of the button below this message. -->
+    <string name="ar_error_camera_unavailable">無法使用相機。請關閉其他相機應用程式，然後輕觸「重試」。</string>
+    <string name="ar_error_camera_disabled">相機存取權已關閉。請在 Android 設定中允許存取相機，然後重試。</string>
+    <!-- "Retry" is the name of the button below this message. -->
+    <string name="ar_error_start_failed">無法啟動 AR。輕觸「重試」再試一次。</string>
+    <!-- "Retry" is the name of the button below this message. -->
+    <string name="ar_error_display_failed">無法初始化相機畫面。輕觸「重試」再試一次。</string>
+    <!-- "Retry" is the name of the button below this message. -->
+    <string name="ar_error_tracking_unrecoverable">追蹤無法恢復。輕觸「重試」開始新的測量。</string>
+    <!-- "Retry" is the name of the button below this message. -->
+    <string name="ar_error_tracking_interrupted">AR 追蹤已中斷。輕觸「重試」開始新的測量。</string>
+
+    <!-- Placing a point failed. Shown for two seconds in the measurement panel. -->
+
+    <string name="ar_place_wait_tracking">請等追蹤恢復後再放置點。</string>
+    <string name="ar_place_no_surface">這裡尚未偵測到平面。請緩慢移動後再試一次。</string>
+    <string name="ar_place_surface_lost">這個平面已脫離追蹤範圍。請拿穩手機後再試一次。</string>
+    <string name="ar_place_limit_reached">AR 已達到點數上限。請儲存這項測量，然後清除。</string>
+    <string name="ar_place_surface_changed">平面已改變。請拿穩手機後再試一次。</string>
+    <!-- %1$s: the maximum number of points in one measurement; currently always 128. -->
+    <string name="ar_place_max_points">這項測量已有 %1$s 個點。請先儲存，再開始新的測量。</string>
+
+    <!-- Why AR tracking is paused. -->
+
+    <string name="ar_tracking_light">光線不足。請確認已開啟相機存取權。</string>
+    <string name="ar_tracking_motion">請更緩慢地移動手機。</string>
+    <string name="ar_tracking_features">請對準紋理或細節更豐富的表面。</string>
+    <string name="ar_tracking_camera_busy">另一個應用程式正在使用相機。返回這裡即可繼續。</string>
+    <!-- "Retry" is the name of a button. -->
+    <string name="ar_tracking_bad_state">追蹤已中斷。輕觸「重試」重新啟動 AR。</string>
+
+    <!-- Screen reader label of the live camera view. -->
+    <string name="ar_camera_description">即時 AR 相機畫面</string>
+</resources>

@@ -1,0 +1,1 @@
+righello,distanza,area,angolo,lunghezza,altezza,pollici,centimetri,dimensioni,stanza

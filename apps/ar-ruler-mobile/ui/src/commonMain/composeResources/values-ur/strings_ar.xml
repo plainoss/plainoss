@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AR camera status. These short messages appear in the measurement panel while the
+         camera starts or tracking changes. "AR" means augmented reality. -->
+
+    <!-- Shown while the AR camera is starting. -->
+    <string name="ar_status_starting">کیمرا شروع ہو رہا ہے…</string>
+    <!-- Shown briefly after Undo while the AR view recalculates the measurement. -->
+    <string name="ar_status_updating">پیمائش اپ ڈیٹ ہو رہی ہے…</string>
+    <string name="ar_status_permission_needed">AR میں پیمائش کے لیے کیمرے کی اجازت درکار ہے۔</string>
+    <!-- Shown while the app asks Google whether this phone supports AR. -->
+    <string name="ar_status_checking_support">AR سپورٹ چیک کی جا رہی ہے…</string>
+    <!-- Keep the product name "Google Play Services for AR" as Google translates it in your language. -->
+    <string name="ar_status_install_services">پیمائش شروع کرنے کے لیے Google Play Services for AR انسٹال کریں۔</string>
+    <!-- Main hint while the camera looks for a flat surface to measure on. -->
+    <string name="ar_status_find_surface">سطح تلاش کرنے کے لیے اپنا فون آہستہ آہستہ حرکت دیں۔</string>
+    <!-- A point the user placed can no longer be seen by AR tracking. -->
+    <string name="ar_status_anchor_lost">لگائے گئے ایک پوائنٹ کی ٹریکنگ ختم ہو گئی۔ واپس اس کی طرف جائیں، یا اسے واپس لیں۔</string>
+    <!-- No surface is under the crosshair in the center of the screen. -->
+    <string name="ar_status_aim_textured">واضح ساخت والی سطح کی طرف رخ کریں اور آہستہ حرکت کریں۔</string>
+    <!-- %1$s: number of the selected point, such as 2. "Move" is the name of the button that moves the point. -->
+    <string name="ar_status_point_selected">پوائنٹ %1$s منتخب · رخ کریں اور “منتقل” پر ٹیپ کریں</string>
+    <!-- "+" is the round button that places a point; keep the symbol. -->
+    <string name="ar_status_surface_found">سطح مل گئی · پوائنٹ لگانے کے لیے + پر ٹیپ کریں</string>
+
+    <!-- AR errors, shown on a card with a Retry button. -->
+
+    <!-- "sample measurements" are example measurements that can be opened without AR. -->
+    <string name="ar_error_unsupported">یہ آلہ ARCore کو سپورٹ نہیں کرتا۔ آپ پھر بھی نمونہ پیمائشیں دیکھ سکتے ہیں۔</string>
+    <string name="ar_error_unsupported_arkit">یہ آلہ ARKit ورلڈ ٹریکنگ کو سپورٹ نہیں کرتا، اس لیے کیمرے سے پیمائش نہیں کر سکتا۔</string>
+    <string name="ar_error_check_failed">AR سپورٹ چیک نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <!-- "Retry" is the name of the button below this message. -->
+    <string name="ar_error_install_declined">Google Play Services for AR درکار ہے۔ اسے انسٹال کرنے کے لیے “دوبارہ کوشش کریں” پر ٹیپ کریں۔</string>
+    <string name="ar_error_install_update">Google Play Services for AR انسٹال یا اپ ڈیٹ کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="ar_error_app_too_old">Google Play Services for AR کے ساتھ کام کرنے کے لیے اس ایپ کو اپ ڈیٹ کی ضرورت ہے۔</string>
+    <!-- "Retry" is the name of the button below this message. -->
+    <string name="ar_error_camera_unavailable">کیمرا دستیاب نہیں۔ کیمرا استعمال کرنے والی دوسری ایپس بند کریں اور “دوبارہ کوشش کریں” پر ٹیپ کریں۔</string>
+    <string name="ar_error_camera_disabled">کیمرے تک رسائی بند ہے۔ Android کی ترتیبات میں کیمرے تک رسائی کی اجازت دیں، پھر دوبارہ کوشش کریں۔</string>
+    <!-- "Retry" is the name of the button below this message. -->
+    <string name="ar_error_start_failed">AR شروع نہیں ہو سکا۔ “دوبارہ کوشش کریں” پر ٹیپ کریں۔</string>
+    <!-- "Retry" is the name of the button below this message. -->
+    <string name="ar_error_display_failed">کیمرا ڈسپلے شروع نہیں ہو سکا۔ “دوبارہ کوشش کریں” پر ٹیپ کریں۔</string>
+    <!-- "Retry" is the name of the button below this message. -->
+    <string name="ar_error_tracking_unrecoverable">ٹریکنگ بحال نہیں ہو سکی۔ نئی پیمائش شروع کرنے کے لیے “دوبارہ کوشش کریں” پر ٹیپ کریں۔</string>
+    <!-- "Retry" is the name of the button below this message. -->
+    <string name="ar_error_tracking_interrupted">AR ٹریکنگ رک گئی۔ نئی پیمائش شروع کرنے کے لیے “دوبارہ کوشش کریں” پر ٹیپ کریں۔</string>
+
+    <!-- Placing a point failed. Shown for two seconds in the measurement panel. -->
+
+    <string name="ar_place_wait_tracking">پوائنٹ لگانے سے پہلے ٹریکنگ بحال ہونے کا انتظار کریں۔</string>
+    <string name="ar_place_no_surface">یہاں ابھی کوئی سطح نہیں ملی۔ آہستہ حرکت کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="ar_place_surface_lost">سطح ٹریکنگ سے باہر ہو گئی۔ فون ساکن رکھیں اور دوبارہ کوشش کریں۔</string>
+    <string name="ar_place_limit_reached">AR پوائنٹس کی حد تک پہنچ گیا ہے۔ یہ پیمائش محفوظ کریں، پھر اسے صاف کریں۔</string>
+    <string name="ar_place_surface_changed">سطح بدل گئی۔ فون ساکن رکھیں اور دوبارہ کوشش کریں۔</string>
+    <!-- %1$s: the maximum number of points in one measurement; currently always 128. -->
+    <string name="ar_place_max_points">اس پیمائش میں %1$s پوائنٹس ہیں۔ اسے محفوظ کریں، پھر نئی پیمائش شروع کریں۔</string>
+
+    <!-- Why AR tracking is paused. -->
+
+    <string name="ar_tracking_light">مزید روشنی درکار ہے۔ یقینی بنائیں کہ کیمرے تک رسائی آن ہے۔</string>
+    <string name="ar_tracking_motion">اپنا فون مزید آہستہ حرکت دیں۔</string>
+    <string name="ar_tracking_features">زیادہ ساخت یا تفصیل والی سطح کی طرف رخ کریں۔</string>
+    <string name="ar_tracking_camera_busy">کوئی دوسری ایپ کیمرا استعمال کر رہی ہے۔ جاری رکھنے کے لیے یہاں واپس آئیں۔</string>
+    <!-- "Retry" is the name of a button. -->
+    <string name="ar_tracking_bad_state">ٹریکنگ ختم ہو گئی۔ AR دوبارہ شروع کرنے کے لیے “دوبارہ کوشش کریں” پر ٹیپ کریں۔</string>
+
+    <!-- Screen reader label of the live camera view. -->
+    <string name="ar_camera_description">لائیو AR کیمرا</string>
+</resources>

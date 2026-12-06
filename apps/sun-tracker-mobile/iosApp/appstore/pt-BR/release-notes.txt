@@ -1,0 +1,1 @@
+Primeira versão para iPhone e iPad: horários do sol e do crepúsculo, direções do nascer e do pôr do sol no mapa, sombras para qualquer altura e o caminho do sol em RA sobre a câmera.

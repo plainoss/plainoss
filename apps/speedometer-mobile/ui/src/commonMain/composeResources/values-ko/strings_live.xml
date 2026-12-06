@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live screen: top bar -->
+
+    <!-- GPS status pill while waiting for a fix. -->
+    <string name="gps_searching">검색 중</string>
+    <!-- GPS status pill while waiting for a fix. %1$s: satellites used, %2$s: satellites in view, e.g. "Searching · 4 of 11". -->
+    <string name="gps_searching_sats">검색 중 · %1$s/%2$s</string>
+    <!-- GPS status pill with a good fix. %1$s: accuracy in metres, e.g. "GPS ±5 m". -->
+    <string name="gps_good">GPS ±%1$s m</string>
+    <!-- GPS status pill with an imprecise fix. %1$s: accuracy in metres. -->
+    <string name="gps_weak">GPS 약함 ±%1$s m</string>
+    <!-- GPS status pill when location is switched off in system settings. -->
+    <string name="gps_off">위치 꺼짐</string>
+    <!-- Line under the speed when fixes stopped arriving (tunnel, indoors). -->
+    <string name="gps_signal_lost">GPS 신호 끊김</string>
+    <!-- Line under the speed before the first fix. -->
+    <string name="gps_finding">위성 찾는 중…</string>
+    <!-- Button under the speed when location is switched off; opens system location settings. -->
+    <string name="gps_turn_on">위치 켜기</string>
+    <!-- Screen reader label of the unit chip. %1$s: current unit, e.g. "km/h". -->
+    <string name="unit_chip_description">단위 %1$s. 단위를 변경합니다.</string>
+    <!-- Screen reader label of the small vibration icon shown when the speed alert vibrates. -->
+    <string name="alert_indicator_vibrate">알림 시 진동</string>
+    <!-- Screen reader label of the small bell icon shown when the speed alert chimes. -->
+    <string name="alert_indicator_chime">알림 시 알림음</string>
+
+    <!-- Live screen: gauge -->
+
+    <!-- Screen reader label of the gauge area. -->
+    <string name="gauge_description">속도계. 옆으로 스와이프하면 스타일 변경, 길게 누르면 속도 알림 설정, 위로 스와이프하면 통계 표시.</string>
+    <!-- Screen reader action on the gauge. -->
+    <string name="gauge_set_alert">속도 알림 설정</string>
+    <!-- Screen reader action on the gauge and the Stats handle. -->
+    <string name="gauge_show_stats">통계 보기</string>
+    <!-- Gauge style names (settings and page dots). "Numeral" is giant digits. -->
+    <string name="gauge_numeral">숫자</string>
+    <!-- Analog 270° dial gauge. -->
+    <string name="gauge_dial">다이얼</string>
+    <!-- Aircraft-style vertical speed tape. -->
+    <string name="gauge_tape">테이프</string>
+    <!-- Calm colour glow that warms up near the limit. -->
+    <string name="gauge_ambient">앰비언트</string>
+    <!-- Screen reader label of a page dot. %1$s: gauge style name. -->
+    <string name="gauge_dot_description">%1$s 계기판</string>
+    <!-- Label above the limit mark on the speed bar. %1$s: limit number. Short, upper case where the script has case. -->
+    <string name="limit_label">제한 %1$s</string>
+    <!-- Red tag while over the speed alert limit. %1$s: how many units over, e.g. "+7 over". -->
+    <string name="over_by">+%1$s 초과</string>
+    <!-- Screen reader label of the speed bar while the alert is off. -->
+    <string name="limit_bar_off_description">속도 알림 꺼짐. 속도 알림을 설정합니다.</string>
+    <!-- Screen reader label of the speed bar. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="limit_bar_description">속도 알림 %1$s. 속도 알림을 변경합니다.</string>
+    <!-- Hint after tapping the screen in "Speed only" mode. -->
+    <string name="speed_only_hint">위로 스와이프하면 통계와 컨트롤 표시</string>
+    <!-- Spoken when the speed goes over the alert limit. %1$s: spoken speed, %2$s: spoken limit. -->
+    <string name="speak_over_limit">제한 속도 초과. %1$s, 제한 %2$s.</string>
+    <!-- Spoken when no GPS speed is available. -->
+    <string name="speak_no_speed">GPS 속도 없음</string>
+
+    <!-- Live screen: bottom actions -->
+
+    <!-- Main button: shows the speed in a small display over other apps. Keep "Float" short; it is the feature name. -->
+    <string name="float_title">Float</string>
+    <!-- Subtitle of the Float button. -->
+    <string name="float_subtitle">앱 위에 표시</string>
+    <!-- Subtitle of the Float button while Float is shown. -->
+    <string name="float_running">실행 중</string>
+    <string name="float_description">Float: 다른 앱 위에 속도 표시</string>
+    <!-- Head-up display button: mirrored speed to reflect in the windshield. Keep it very short. -->
+    <string name="hud_title">HUD</string>
+    <string name="hud_description">HUD: 앞유리용 반전 속도</string>
+    <!-- Trip button while no trip records. -->
+    <string name="trip_start">주행 시작</string>
+    <!-- Trip button title while a trip records. -->
+    <string name="trip_title">주행</string>
+    <!-- Badge on the Trip button when trips start automatically. Very short. -->
+    <string name="trip_auto_badge">자동</string>
+    <!-- Trip button subtitle while idle. -->
+    <string name="trip_tap_to_record">탭하여 기록</string>
+    <!-- Trip button subtitle while idle with automatic trips on. -->
+    <string name="trip_starts_when_moving">움직이면 시작</string>
+    <!-- Trip button subtitle while paused. %1$s: distance so far, e.g. "3.4 km". -->
+    <string name="trip_paused_distance">일시중지 · %1$s</string>
+    <!-- Screen reader label of the Trip button while idle. -->
+    <string name="trip_start_description">주행 기록 시작</string>
+    <!-- Screen reader label of the Trip button while recording. %1$s: distance so far. -->
+    <string name="trip_stop_description">주행 중지, %1$s 기록됨</string>
+    <!-- Short message after a trip starts. -->
+    <string name="trip_started">주행 기록 시작됨</string>
+    <!-- Handle at the bottom that opens the stats sheet. -->
+    <string name="stats_handle">통계</string>
+
+    <!-- Stats sheet -->
+
+    <string name="stats_title">이번 주행</string>
+    <!-- Badges next to the stats title: trip started automatically / recording / paused / not recording. Very short. -->
+    <string name="stats_badge_auto">자동</string>
+    <string name="stats_badge_recording">기록 중</string>
+    <string name="stats_badge_paused">일시중지</string>
+    <string name="stats_badge_off">꺼짐</string>
+    <!-- Opens the list of saved trips. -->
+    <string name="stats_history">기록</string>
+    <string name="stats_settings">설정</string>
+    <string name="stats_last_90s">최근 90초</string>
+    <!-- %1$s: limit with unit, e.g. "limit 80 km/h". -->
+    <string name="stats_limit">제한 %1$s</string>
+    <!-- Screen reader label of the sparkline. %1$s: highest speed in the last 90 seconds, with unit. -->
+    <string name="sparkline_description">최근 90초 동안의 속도, 최고 %1$s</string>
+    <!-- Max speed tile; "hold" tells the user a long-press resets it. -->
+    <string name="stats_max_hold">최고 · 길게 누르기</string>
+    <!-- Screen reader action that resets the max speed. -->
+    <string name="stats_reset_max">최고 속도 초기화</string>
+    <string name="stats_max">최고</string>
+    <!-- Moving average speed, long label. -->
+    <string name="stats_average">평균</string>
+    <!-- Moving average speed, short label for the landscape side panel. -->
+    <string name="stats_avg">평균</string>
+    <string name="stats_distance">거리</string>
+    <string name="stats_moving_time">이동 시간</string>
+    <!-- Moving time, short label for the landscape side panel. -->
+    <string name="stats_moving">이동</string>
+    <string name="stats_altitude">고도</string>
+    <string name="stats_heading">방향</string>
+    <!-- Lifetime distance; it is never reset. -->
+    <string name="stats_odometer">누적 거리 · 초기화되지 않음</string>
+    <string name="stats_speed_only">속도만</string>
+    <string name="stats_speed_only_summary">숫자 외에는 모두 숨기기</string>
+
+    <!-- Speed alert sheet -->
+
+    <string name="alert_title">속도 알림</string>
+    <!-- Shown instead of the limit number while the alert is off. -->
+    <string name="alert_off">꺼짐</string>
+    <!-- Screen reader label of the ruler dial. -->
+    <string name="alert_ruler">제한 속도</string>
+    <string name="alert_lower">제한 1 낮추기</string>
+    <string name="alert_raise">제한 1 높이기</string>
+    <!-- Hint under the ruler dial: it moves in steps of 1 and settles on nearby multiples of 5. -->
+    <string name="alert_hint">눈금자를 드래그하세요 · 1씩 움직이고 가까운 5 단위에 맞춰집니다</string>
+    <string name="alert_vibrate">진동</string>
+    <string name="alert_vibrate_summary">초과하면 짧게 두 번 진동</string>
+    <string name="alert_chime">알림음</string>
+    <string name="alert_chime_summary">음악 위로 재생되는 부드러운 소리</string>
+
+    <!-- Location permission, shown in place over a preview of the speed -->
+
+    <string name="location_intro">GPS로 측정하는 내 속도.\n어떤 데이터도 휴대전화 밖으로 나가지 않습니다.</string>
+    <string name="location_allow">위치 허용</string>
+    <string name="location_fine_print">무료 오픈소스 · 광고 없음 · 계정 없음</string>
+    <string name="location_denied_title">속도를 표시하려면 위치가 필요합니다</string>
+    <string name="location_denied_text">Speedometer는 GPS로 속도를 읽기 때문에 위치 정보가 없으면 표시할 것이 없습니다. 위치는 이 휴대전화 밖으로 나가지 않습니다.</string>
+    <string name="location_approximate_title">속도를 표시하려면 정확한 위치가 필요합니다</string>
+    <string name="location_approximate_text">대략적인 위치는 몇 킬로미터 단위로만 정확해서 속도를 측정하기에는 너무 부정확합니다. Android에서 물어보면 ‘정확한 위치’를 선택하세요.</string>
+
+    <!-- Live screen: Tape and Ambient gauges -->
+
+    <!-- Tape gauge: label over the speed predicted 10 seconds ahead. Very short; shown upper case. -->
+    <string name="tape_in_10_s">10초 후</string>
+    <!-- Tape gauge: label over the speed alert limit value. Very short; shown upper case. -->
+    <string name="tape_limit">제한</string>
+    <!-- Tape gauge: label over the altitude tape. %1$s: length unit symbol, e.g. "m" or "ft". Very short; shown upper case. -->
+    <string name="tape_altitude">고도 · %1$s</string>
+    <!-- Screen reader label of the heading strip. %1$s: heading such as "284° W". -->
+    <string name="gauge_heading_description">방향 %1$s</string>
+    <!-- Screen reader label of the altitude readout. %1$s: altitude with unit such as "412 m". -->
+    <string name="gauge_altitude_description">고도 %1$s</string>
+    <!-- Ambient gauge: line under the speed when it equals the alert limit. -->
+    <string name="ambient_at_limit">제한 속도</string>
+    <!-- Ambient gauge: line under the speed. %1$s: how many units (km/h, mph or knots) under the alert limit. -->
+    <plurals name="ambient_under_limit">
+        <item quantity="other">제한보다 %1$s 낮음</item>
+    </plurals>
+    <!-- Ambient gauge: line under the speed. %1$s: how many units over the alert limit. -->
+    <plurals name="ambient_over_limit">
+        <item quantity="other">제한보다 %1$s 초과</item>
+    </plurals>
+    <!-- Line under the speed before the first fix. %1$s: satellites used, %2$s: satellites in view, e.g. "Finding satellites · 4 of 11". -->
+    <string name="gps_finding_sats">위성 찾는 중 · %1$s/%2$s</string>
+</resources>

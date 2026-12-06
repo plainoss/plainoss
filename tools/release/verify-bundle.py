@@ -14,6 +14,8 @@ import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 
+import apps
+
 
 def run(*args):
     try:
@@ -54,6 +56,7 @@ def native_alignment(data, name):
 
 
 def verify(args):
+    app = apps.current()
     bundle = args.bundle.resolve()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -77,22 +80,29 @@ def verify(args):
     run(java, "-jar", tool, "validate", f"--bundle={bundle}")
     manifest = ET.fromstring(run(java, "-jar", tool, "dump", "manifest", f"--bundle={bundle}"))
     android = "{http://schemas.android.com/apk/res/android}"
-    expected = [(manifest, "package", "app.plainoss.arruler"),
+    expected = [(manifest, "package", app["applicationId"]),
                 (manifest, android + "versionCode", str(args.version_code)),
                 (manifest, android + "versionName", args.version_name),
                 (manifest.find("uses-sdk"), android + "targetSdkVersion", "36"),
-                (manifest.find("uses-sdk"), android + "minSdkVersion", "26")]
+                (manifest.find("uses-sdk"), android + "minSdkVersion", app["minSdk"])]
     for element, attribute, value in expected:
         if element is None or element.get(attribute) != value:
             raise ValueError(f"Unexpected manifest value for {attribute}")
     if manifest.find("application").get(android + "debuggable") == "true":
         raise ValueError("Release bundle is debuggable")
-    features = {item.get(android + "name"): item.get(android + "required", "true") for item in manifest.findall("uses-feature")}
-    if features.get("android.hardware.camera.ar") != "true" or features.get("android.hardware.camera") != "true":
-        raise ValueError("Release must require an ARCore-supported camera device")
-    metadata = {item.get(android + "name"): item.get(android + "value") for item in manifest.find("application").findall("meta-data")}
-    if metadata.get("com.google.ar.core") != "required":
-        raise ValueError("Release must require Google Play Services for AR")
+    if app["requiresArCore"]:
+        features = {item.get(android + "name"): item.get(android + "required", "true") for item in manifest.findall("uses-feature")}
+        if features.get("android.hardware.camera.ar") != "true" or features.get("android.hardware.camera") != "true":
+            raise ValueError("Release must require an ARCore-supported camera device")
+        metadata = {item.get(android + "name"): item.get(android + "value") for item in manifest.find("application").findall("meta-data")}
+        if metadata.get("com.google.ar.core") != "required":
+            raise ValueError("Release must require Google Play Services for AR")
+    if app["permissions"] is not None:
+        # androidx adds an app-private signature permission for its own receivers.
+        permissions = sorted(name for item in manifest.findall("uses-permission")
+                             if not (name := item.get(android + "name")).startswith(app["applicationId"] + "."))
+        if permissions != sorted(app["permissions"]):
+            raise ValueError(f"Unexpected permissions {permissions}; the listing promises only {app['permissions']}")
     native = []
     with zipfile.ZipFile(bundle) as archive:
         for name in archive.namelist():
@@ -119,7 +129,7 @@ def verify(args):
         packaging = run(str(zipalign), "-c", "-P", "16", "-v", "4", str(Path(temp) / "universal.apk"))
     checksum = hashlib.sha256(bundle.read_bytes()).hexdigest()
     result = {
-        "applicationId": "app.plainoss.arruler", "versionCode": args.version_code,
+        "applicationId": app["applicationId"], "versionCode": args.version_code,
         "versionName": args.version_name, "commit": args.commit,
         "sha256": checksum, "uploadCertificateSha256": fingerprint,
         "nativeLibraries": native, "pageSizeBytes": 16384,

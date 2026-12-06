@@ -1,0 +1,1 @@
+Rilis pertama: tuner gitar, bass, dan ukulele dengan tampilan dial, strobo, layar penuh, dan grafik, tuning kustom, serta nada referensi.

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tuning_title">টিউনিং</string>
+    <string name="instrument_guitar">গিটার</string>
+    <string name="instrument_bass">বেস</string>
+    <string name="instrument_ukulele">ইউকুলেলে</string>
+    <string name="your_tunings">আপনার টিউনিং</string>
+    <string name="recent_tunings">সাম্প্রতিক</string>
+    <string name="new_custom">নতুন কাস্টম টিউনিং</string>
+    <string name="delete_tuning">%1$s মুছুন</string>
+    <string name="tuning_std">স্ট্যান্ডার্ড</string>
+    <string name="tuning_dropd">Drop D</string>
+    <string name="tuning_half">হাফ স্টেপ ডাউন</string>
+    <string name="tuning_dstd">D স্ট্যান্ডার্ড</string>
+    <string name="tuning_dropc">Drop C</string>
+    <string name="tuning_dadgad">DADGAD</string>
+    <string name="tuning_openg">Open G</string>
+    <string name="tuning_opend">Open D</string>
+    <string name="tuning_opene">Open E</string>
+    <string name="tuning_openc">Open C</string>
+    <string name="tuning_std7">7-তার স্ট্যান্ডার্ড</string>
+    <string name="tuning_bass4">স্ট্যান্ডার্ড 4-তার</string>
+    <string name="tuning_bass5">স্ট্যান্ডার্ড 5-তার</string>
+    <string name="tuning_bass6">স্ট্যান্ডার্ড 6-তার</string>
+    <string name="tuning_bassdropd">Drop D</string>
+    <string name="tuning_basshalf">হাফ স্টেপ ডাউন</string>
+    <string name="tuning_uke">স্ট্যান্ডার্ড (উঁচু G)</string>
+    <string name="tuning_ukelow">নিচু G</string>
+    <string name="tuning_ukeD">D টিউনিং</string>
+    <string name="tuning_ukebari">ব্যারিটোন</string>
+    <string name="custom_title">নতুন টিউনিং</string>
+    <string name="custom_name">নাম</string>
+    <string name="custom_name_default">আমার টিউনিং</string>
+    <string name="custom_strings">তার, নিচু থেকে উঁচু সুরে</string>
+    <string name="custom_string_count">তারের সংখ্যা</string>
+    <string name="custom_fewer">একটি তার সরান</string>
+    <string name="custom_more">একটি তার যোগ করুন</string>
+    <string name="custom_string">তার %1$d</string>
+    <string name="custom_lower">তার %1$d নামান</string>
+    <string name="custom_raise">তার %1$d চড়ান</string>
+    <string name="custom_play">তার %1$d বাজান</string>
+</resources>

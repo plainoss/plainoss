@@ -1,0 +1,1 @@
+régua,medidor,metro,distância,área,ângulo,comprimento,altura,polegadas,centímetros

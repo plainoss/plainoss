@@ -1,0 +1,1 @@
+speedo,mph,km/h,knots,limit,car,bike,cycling,driving,velocity,distance,mileage,average,dashboard

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "HUD" (head-up display) is the windshield mode: the phone lies under the windshield and
+         the glass reflects the mirrored speed. Keep "HUD" short; it is also a button label. -->
+
+    <!-- One-time hint, first line. Explains why the digits look backwards. -->
+    <string name="hud_hint_title">ガラスに映ったときに正しく読めるよう、数字は反転しています</string>
+    <!-- One-time hint, second line. -->
+    <string name="hud_hint_text">フロントガラスの下にスマホを平らに置く · ダブルタップで反転を解除</string>
+    <!-- Toggle button. Shown as "Mirror: on" / "Mirror: off". -->
+    <string name="hud_mirror_on">反転: オン</string>
+    <string name="hud_mirror_off">反転: オフ</string>
+    <!-- Screen reader name of the mirror toggle. -->
+    <string name="hud_mirror">数字を反転</string>
+    <!-- Button that leaves the HUD. -->
+    <string name="hud_exit">HUD を終了</string>
+    <!-- Short message after a double-tap turned mirroring on. -->
+    <string name="hud_mirrored">フロントガラス用に反転しました</string>
+    <!-- Short message after a double-tap turned mirroring off. -->
+    <string name="hud_unmirrored">反転オフ · 直接読む用</string>
+    <!-- Screen reader label of the HUD area. -->
+    <string name="hud_area_description">フロントガラス HUD。タップするとコントロールを表示します。</string>
+    <!-- Screen reader hint for tapping the HUD area. -->
+    <string name="hud_action_controls">HUD のコントロールを表示</string>
+    <!-- Screen reader action that flips the mirroring (same as a double-tap). -->
+    <string name="hud_action_flip">反転を切り替え</string>
+</resources>

@@ -9,12 +9,11 @@ from pathlib import Path
 import urllib.error
 import urllib.request
 
-
-BASE = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/app.plainoss.arruler"
+import apps
 
 
 def api(method, suffix, body=None):
-    request = urllib.request.Request(BASE + suffix, method=method,
+    request = urllib.request.Request(apps.api_base() + suffix, method=method,
         data=json.dumps(body).encode() if body is not None else None,
         headers={"Authorization": "Bearer " + os.environ["PLAY_ACCESS_TOKEN"],
                  "Content-Type": "application/json"})
@@ -36,7 +35,7 @@ def api(method, suffix, body=None):
 def validate_artifact(directory, code, certificate):
     metadata = json.loads((directory / "release.json").read_text())
     checksum = hashlib.sha256((directory / "androidApp-release.aab").read_bytes()).hexdigest()
-    if (metadata["applicationId"] != "app.plainoss.arruler" or metadata["versionCode"] != code or
+    if (metadata["applicationId"] != apps.current()["applicationId"] or metadata["versionCode"] != code or
             metadata["sha256"] != checksum or
             metadata["uploadCertificateSha256"].lower() != certificate.replace(":", "").lower()):
         raise ValueError("Artifact identity, checksum or upload certificate mismatch")
@@ -108,7 +107,7 @@ def promote(directory, code, certificate):
                          f"Source: {provenance['runUrl']}\n\n"
                          f"Commit: `{metadata['commit']}`\n\nSHA-256: `{metadata['sha256']}`\n\n"
                          f"Device testing confirmed by: {provenance['actor']}\n\n"
-                         "[Check review and publishing status](https://play.google.com/console/u/0/developers/4770520382078237373/app/4974369210017680707/publishing)\n")
+                         f"[Check review and publishing status]({apps.publishing_url()})\n")
     return state
 
 

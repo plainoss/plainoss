@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">알림</string>
+    <string name="channel_alerts_description">아기 방의 소리, 연결 끊김, 배터리 부족</string>
+    <string name="channel_status">모니터링</string>
+    <string name="channel_status_description">이 휴대폰이 모니터링하는 동안 표시됩니다</string>
+
+    <string name="notification_stopped_title">모니터링이 중지됨</string>
+    <string name="notification_stopped_text">Android가 백그라운드에서 종료했습니다. 탭하여 다시 시작하세요.</string>
+
+    <string name="stop_confirm_title">모니터링을 중지할까요?</string>
+    <string name="stop_confirm_text">부모 휴대폰에서 더 이상 아기 방 소리를 들을 수 없습니다.</string>
+    <string name="stop_confirm_text_parent">이 휴대폰은 듣기를 멈춥니다. 아기 휴대폰도 중지하지 않으면 계속 듣습니다.</string>
+    <string name="stop_confirm_yes">중지</string>
+    <string name="stop_confirm_no">계속 듣기</string>
+</resources>

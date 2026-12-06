@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App name, shown under the launcher icon and in the top of the welcome screen. -->
+    <string name="app_name">Baby Monitor</string>
+
+    <!-- Welcome: choose what this phone does. -->
+    <string name="role_title">¿Qué teléfono es este?</string>
+    <string name="role_subtitle">Usa dos teléfonos: uno se queda con tu bebé y el otro contigo. Un teléfono viejo funciona muy bien en la habitación del bebé.</string>
+    <string name="role_nursery_hint">Escucha en la habitación</string>
+    <string name="role_parent_hint">Oye al bebé y recibe alertas</string>
+    <string name="role_privacy">Sin cuenta. No se graba nada ni se guarda en ningún servidor.</string>
+
+    <!-- Permission explanations before the system prompt. -->
+    <string name="perm_mic_title">Deja que escuche</string>
+    <string name="perm_mic_body">El teléfono del bebé necesita el micrófono para oír a tu bebé. El sonido llega directo a tu teléfono, cifrado, y nunca se graba.</string>
+    <string name="perm_camera_title">Video cuando quieras</string>
+    <string name="perm_camera_body">Permite la cámara para echar un vistazo desde tu teléfono. La cámara solo se enciende mientras miras.</string>
+    <string name="perm_allow">Permitir</string>
+    <string name="perm_skip">Ahora no</string>
+    <string name="perm_denied">El permiso está desactivado. Puedes activarlo en Ajustes.</string>
+    <string name="perm_open_settings">Abrir Ajustes</string>
+    <string name="perm_battery_title">Que funcione toda la noche</string>
+    <string name="perm_battery_body">Deja que Baby Monitor funcione sin restricciones de batería para que tu teléfono no lo pause mientras duermes.</string>
+
+    <!-- Pairing on the baby phone. -->
+    <string name="pair_show_title">Escanea esto con tu teléfono</string>
+    <string name="pair_show_body">En tu teléfono, abre Baby Monitor y elige «Teléfono de los padres».</string>
+    <string name="pair_or_code">o escribe este código</string>
+    <!-- %1$s is a time like 9:41 (minutes:seconds). -->
+    <string name="pair_waiting">Esperando a tu teléfono…</string>
+    <string name="pair_preparing">Obteniendo un código…</string>
+    <string name="pair_failed_network">No se puede conectar con el servicio de vinculación. Revisa la conexión a internet de este teléfono.</string>
+    <string name="pair_failed_generic">Algo salió mal al vincular.</string>
+    <string name="pair_retry">Reintentar</string>
+
+    <!-- Pairing on the parent phone. -->
+    <string name="scan_title">Apunta al teléfono del bebé</string>
+    <string name="scan_body">En su pantalla aparece un código QR.</string>
+    <string name="scan_type_code">Escribir el código</string>
+    <string name="scan_need_camera">Permite la cámara para escanear el código o escribe el código de 6 dígitos.</string>
+    <string name="code_title">Escribe el código</string>
+    <string name="code_body">Está debajo del código QR en el teléfono del bebé.</string>
+    <string name="code_scan_instead">Escanear</string>
+    <string name="code_delete">Borrar</string>
+    <string name="joining">Vinculando…</string>
+    <string name="err_code_wrong">Ese código no coincide. Revisa el teléfono del bebé.</string>
+    <string name="err_code_expired">Ese código caducó. El teléfono del bebé muestra uno nuevo.</string>
+    <string name="err_rate_limited">Demasiados intentos. Espera unos minutos y vuelve a intentarlo.</string>
+    <string name="err_room_full">Este teléfono del bebé ya está vinculado con cinco teléfonos. Desvincula uno primero.</string>
+    <string name="err_not_code">Ese no es un código de Baby Monitor.</string>
+    <string name="err_network">Sin conexión. Revisa internet y vuelve a intentarlo.</string>
+
+    <!-- After pairing. -->
+    <string name="paired_title">Vinculados</string>
+    <string name="paired_nursery_body">Tu teléfono está conectado. A partir de ahora, estos teléfonos se encontrarán solos cada noche, en casa o fuera.</string>
+    <!-- %1$s is the other phone's name, like "Pixel 8". -->
+    <string name="paired_with">Vinculado con %1$s</string>
+    <string name="paired_parent_body">A partir de ahora, estos teléfonos se encontrarán solos cada noche, en casa o fuera.</string>
+    <string name="baby_name_label">Nombre del bebé (opcional)</string>
+    <string name="baby_default">tu bebé</string>
+    <string name="setup_tips_title">Antes de la primera noche</string>
+    <string name="tip_place">Pon el teléfono del bebé a 1 m de la cuna como mínimo, fuera de su alcance, también el cable.</string>
+    <string name="tip_power">Conéctalo al cargador. Escuchar toda la noche gasta cerca de un tercio de la batería.</string>
+    <string name="tip_test">Prueba una alerta desde él y comprueba que tu teléfono te avisa.</string>
+    <string name="test_alert">Probar una alerta</string>
+    <string name="test_alert_sent">Alerta de prueba enviada a tu teléfono</string>
+    <string name="start_listening">Empezar a escuchar</string>
+    <string name="start_monitoring">Empezar a vigilar</string>
+    <string name="not_medical">No es un dispositivo médico. No controla la respiración ni sustituye las prácticas de sueño seguro.</string>
+
+    <!-- Home when paired but idle. -->
+    <string name="home_nursery_title">Teléfono del bebé</string>
+    <string name="home_nursery_body">Empieza antes de salir de la habitación. La pantalla se oscurece y sigue escuchando.</string>
+    <string name="add_parent_phone">Añadir otro teléfono</string>
+    <string name="settings">Ajustes</string>
+
+    <!-- Nursery night screen. -->
+    <!-- %1$s is the baby's name or "your baby". -->
+    <string name="nursery_listening">Escuchando</string>
+    <string name="nursery_hold_to_stop">Mantén presionado para detener</string>
+    <!-- %1$d is a number of phones, 2 or more. -->
+    <string name="nursery_connecting">Conectando a internet…</string>
+    <string name="nursery_camera_on">Cámara encendida · alguien está mirando</string>
+    <string name="nursery_parent_talking">Hablando desde otro teléfono</string>
+    <string name="nursery_no_mic">El micrófono no está disponible. Permítelo en Ajustes y vuelve a empezar.</string>
+    <string name="nursery_no_detection">La detección de sonidos no pudo iniciarse en este teléfono, así que los padres no recibirán avisos. Reinicia la app.</string>
+    <string name="nursery_unpaired">Este teléfono se desvinculó. Vuelve a vincularlo para seguir vigilando.</string>
+    <!-- %1$d percent battery. -->
+    <string name="nursery_battery">%1$d % de batería</string>
+    <string name="nursery_battery_charging">%1$d % · cargando</string>
+    <string name="nursery_plug_in">Conéctalo para la noche</string>
+
+    <!-- Parent monitor. -->
+    <string name="state_quiet">Tranquilo</string>
+    <string name="state_stirring">Inquieto</string>
+    <string name="state_crying">Llorando</string>
+    <string name="state_baby">Haciendo ruiditos</string>
+    <string name="state_sound">Sonido en la habitación</string>
+    <!-- %1$s is a duration like "2 h 14 min". -->
+    <string name="for_duration">desde hace %1$s</string>
+    <string name="sound_off_until_needed">sonido apagado hasta que haga falta</string>
+    <string name="hearing_now">estás oyendo la habitación</string>
+    <string name="hero_sound_off">sonido apagado aquí</string>
+    <string name="mode_alerts">Avisos: %1$s</string>
+    <string name="mode_live">Reproducir todo</string>
+    <string name="act_watch">Ver</string>
+    <string name="act_talk">Hablar</string>
+    <string name="act_glow">Luz</string>
+    <string name="alert_me_for">Avisarme por</string>
+    <string name="am_crying">Llanto</string>
+    <string name="am_crying_body">Solo cuando tu bebé llora. Otros ruidos, incluidos quejidos y balbuceos, no te despiertan.</string>
+    <string name="am_baby">Sonidos del bebé</string>
+    <string name="am_baby_body">Llanto, quejidos, balbuceos, risas o si te llama. Ningún otro ruido.</string>
+    <string name="am_sound">Cualquier sonido</string>
+    <string name="am_sound_body">Cualquier cosa claramente más fuerte de lo habitual en la habitación. Un ventilador o el ruido blanco no cuentan.</string>
+    <!-- %1$s is a percentage like "40%". -->
+    <string name="hears_now">Oye: %1$s</string>
+    <string name="hears_quiet">habitación tranquila</string>
+    <string name="hears_crying">llanto</string>
+    <string name="hears_baby">sonidos del bebé</string>
+    <string name="hears_talking">conversación</string>
+    <string name="hears_music">música o canto</string>
+    <string name="hears_breathing">respiración o ronquidos</string>
+    <string name="hears_coughing">tos o estornudos</string>
+    <string name="hears_noise">otros sonidos</string>
+    <string name="hears_detail_title">Lo que oye la habitación</string>
+    <string name="hears_detail_open">Detalles</string>
+    <string name="hears_detail_waiting">Esperando al teléfono del bebé…</string>
+    <!-- YAMNet is the name of the sound model; keep it as is. -->
+    <string name="hears_detail_note">Los nombres vienen del modelo de sonido YAMNet y están en inglés.</string>
+    <string name="percent">%1$d %</string>
+    <string name="tonight">Esta noche</string>
+    <string name="started_monitoring">Empezó la vigilancia</string>
+    <!-- %1$s is like "8 s" or "2 min". -->
+    <string name="nursery_battery_short">Habitación %1$d %</string>
+    <string name="nursery_battery_low">Batería baja en el teléfono del bebé: %1$d %. Conéctalo.</string>
+    <string name="mic_needed_to_talk">Permite el micrófono para hablarle a tu bebé.</string>
+    <string name="stop">Detener</string>
+    <string name="cancel">Cancelar</string>
+    <string name="security_problem">No se pudo verificar la identidad del teléfono del bebé, así que este teléfono no se conectó. Desvincúlalos y vuelve a vincularlos.</string>
+    <string name="unpaired_body">El teléfono del bebé se desvinculó. Vuelve a vincularlo para seguir vigilando.</string>
+    <string name="pair_again">Volver a vincular</string>
+
+    <!-- Video. -->
+    <string name="video_live">EN VIVO</string>
+    <string name="video_starting">Encendiendo la cámara…</string>
+    <string name="video_no_camera">El teléfono del bebé no tiene acceso a la cámara.</string>
+    <string name="video_full">Pantalla completa</string>
+    <string name="video_exit_full">Salir de pantalla completa</string>
+    <string name="video_close">Detener video</string>
+    <string name="video_pin">Mantener</string>
+    <!-- %1$d minutes. -->
+    <string name="video_auto_off">Se apaga en %1$d min</string>
+
+    <!-- Alert. -->
+    <!-- %1$s is the baby's name. -->
+    <string name="alert_crying">%1$s está llorando</string>
+    <string name="alert_baby">%1$s está haciendo ruiditos</string>
+    <string name="alert_sound">Sonido en la habitación del bebé</string>
+    <string name="alert_test">Alerta de prueba</string>
+    <!-- %1$s is a duration like 0:12. -->
+    <string name="alert_for">desde hace %1$s · estás oyendo la habitación</string>
+    <string name="alert_going">Ya voy</string>
+    <string name="alert_snooze">Pausar alertas 5 min</string>
+    <string name="alert_body">Toca para escuchar</string>
+    <string name="lost_title">No se puede conectar con el teléfono del bebé</string>
+    <string name="lost_body">Revisa su Wi‑Fi y su carga. La vigilancia sigue cuando vuelva.</string>
+    <string name="low_battery_title">Batería baja en el teléfono del bebé</string>
+    <!-- %1$d percent. -->
+    <string name="low_battery_body">Queda un %1$d %. Conéctalo para seguir vigilando.</string>
+
+    <string name="done">Listo</string>
+    <string name="ev_cry">Llanto</string>
+    <string name="ev_baby">Sonidos del bebé</string>
+    <string name="ev_sound">Sonido</string>
+    <string name="ev_lost">Conexión perdida</string>
+    <string name="ev_video">Viste el video</string>
+    <string name="ev_going">Fuiste a la habitación</string>
+
+    <!-- Settings. -->
+    <string name="set_alerts">Alertas</string>
+    <string name="set_alert_style">Sonido de alerta</string>
+    <string name="set_alert_loud">Alarma fuerte</string>
+    <string name="set_alert_gentle">Tono suave y vibración</string>
+    <string name="set_test_alarm">Probar la alarma</string>
+    <!-- %1$d minutes. -->
+    <string name="set_minutes">%1$d min</string>
+    <string name="set_video">Video</string>
+    <string name="set_video_auto_off">Apagar el video después de</string>
+    <string name="set_display">Pantalla</string>
+    <string name="set_night_mode">Colores nocturnos</string>
+    <string name="set_show_hears">Mostrar lo que se oye en el cuarto</string>
+    <string name="set_show_hears_body">Una etiqueta de sonido en el monitor. Tócala para ver los sonidos principales que oye el teléfono del bebé. Solo los envía mientras se muestran.</string>
+    <string name="set_night_auto">Automático</string>
+    <string name="set_night_on">Siempre</string>
+    <string name="set_night_off">Desactivados</string>
+    <string name="set_speaker">Usar el altavoz</string>
+    <string name="set_unpair_nursery">Desvincular todos los teléfonos</string>
+    <string name="set_unpair_confirm">¿Desvincular? Tendrás que volver a escanear un código para vigilar.</string>
+    <string name="set_about">Información</string>
+    <string name="set_privacy">Privacidad: sin cuenta, sin anuncios, sin análisis. El sonido y el video van directamente de un teléfono a otro, cifrados. Un pequeño servicio de Cloudflare solo ayuda a que los teléfonos se encuentren.</string>
+    <string name="set_safety">No es un dispositivo médico. No controla la respiración ni previene la muerte súbita del lactante. Mantén el teléfono y su cable fuera del alcance de tu bebé.</string>
+    <string name="set_reliability">Comprobar fiabilidad</string>
+    <string name="set_battery_ok">Restricciones de batería: desactivadas</string>
+    <string name="set_battery_limited">Las restricciones de batería pueden pausar la vigilancia</string>
+    <string name="set_fix">Solucionar</string>
+    <string name="back">Atrás</string>
+
+    <!-- Captions on the store screenshots: short, one line each if possible. -->
+    <string name="shot_pair">Vincula dos teléfonos en segundos</string>
+    <string name="shot_quiet">Duerme. El teléfono escucha por ti.</string>
+    <string name="shot_alert">Entérate en cuanto tu bebé despierte</string>
+    <string name="shot_video">Échale un vistazo solo cuando quieras</string>
+    <string name="shot_private">Gratis. Sin cuenta. Sin grabar nada.</string>
+    <string name="set_test_gentle">Probar el tono suave</string>
+    <string name="conn_offline_title">Este teléfono no tiene conexión</string>
+    <string name="conn_offline_body">Activa el Wi‑Fi o los datos móviles. Hasta entonces no podrán llegarte las alertas.</string>
+    <string name="stop_short">Detener</string>
+    <string name="nursery_connecting_hint">Sigue escuchando. Las alertas saldrán en cuanto vuelva internet.</string>
+    <string name="nursery_no_parent">Ningún teléfono de los padres escuchando</string>
+    <string name="nursery_no_parent_hint">Abre Baby Monitor en tu teléfono y toca «Empezar a vigilar».</string>
+    <string name="light_title">Luz en la habitación</string>
+    <string name="light_off">Apagada</string>
+    <string name="light_soft">Suave</string>
+    <string name="light_bright">Intensa</string>
+    <string name="light_torch">Linterna</string>
+    <string name="light_torch_hint">La linterna es muy intensa y se apaga sola a los 2 minutos.</string>
+    <string name="video_flip">Cambiar de cámara</string>
+    <string name="camera_check">Revisar cámara</string>
+    <string name="camera_check_hint">Inclina el teléfono para que toda la cuna se vea en la imagen.</string>
+    <string name="camera_check_front">Cámara frontal</string>
+    <string name="camera_check_no_permission">Permite el acceso a la cámara para revisar la imagen.</string>
+    <string name="talk_connecting">Conectando con el teléfono del bebé… mantén pulsado</string>
+    <string name="talk_live">Tu voz suena en el teléfono del bebé</string>
+    <string name="listen_volume">Volumen</string>
+    <string name="alert_buttons_hint">Ya voy: detiene la alarma y silencia el sonido aquí 10 min. Pausar alertas 5 min: sin alarmas durante 5 min y luego vuelven las alertas.</string>
+    <string name="sound_mute">Silenciar</string>
+    <string name="sound_unmute">Activar sonido</string>
+    <string name="sound_lowered_howl">Bajado: los teléfonos pitaban</string>
+    <string name="sound_restore">Volver a subir</string>
+    <string name="sound_alert_playing">Suena por el aviso</string>
+    <string name="sound_alert_stop">Apagar</string>
+    <string name="sound_muted">Sonido apagado aquí · las alarmas siguen activas</string>
+    <string name="night_colours">Colores nocturnos</string>
+    <string name="hero_not_hearing">Sin sonido</string>
+    <string name="last_heard_at">Oído por última vez a las %1$s</string>
+    <string name="conn_label_this">Este teléfono</string>
+    <string name="alarm_again_at">Alarma de nuevo a las %1$s</string>
+    <string name="now_in_nursery">Ahora en la habitación</string>
+    <string name="sending">Enviando…</string>
+    <string name="light_turn_off">Apagar</string>
+    <string name="light_torch_left">Linterna · se apaga en %1$s</string>
+    <string name="light_hold">mantén</string>
+    <string name="light_torch_hold_hint">Mantén pulsado para encender la linterna</string>
+    <!-- Status notifications (lock screen). -->
+    <string name="ntf_quiet_named">%1$s · todo tranquilo</string>
+    <string name="ntf_quiet">Todo tranquilo en la habitación</string>
+    <string name="ntf_stirring">Algo de ruido en la habitación</string>
+    <string name="ntf_reconnecting_text">La alarma suena cuando acabe el temporizador, salvo que vuelva</string>
+    <string name="ntf_lost_since">Desde las %1$s · revisa su Wi‑Fi y la carga</string>
+    <string name="ntf_alert_hearing">Estás oyendo la habitación</string>
+    <string name="ntf_going">De camino · sonido apagado aquí hasta las %1$s</string>
+    <string name="ntf_quiet_since">Tranquilo desde las %1$s</string>
+    <string name="ntf_muted_until">Sonido silenciado aquí hasta las %1$s</string>
+    <string name="ntf_paused_until">Alertas en pausa hasta las %1$s</string>
+    <string name="ntf_live">Escuchando en directo</string>
+    <string name="ntf_watching">Viendo la cámara</string>
+    <string name="ntf_battery_charging">Habitación %1$d % · cargando</string>
+    <string name="ntf_battery_low">Batería baja en la habitación: %1$d %</string>
+    <string name="ntf_nursery_title_named">Escuchando a %1$s</string>
+    <string name="ntf_nursery_title">Escuchando en la habitación</string>
+    <string name="ntf_nursery_offline">Sin conexión · reconectando…</string>
+    <string name="ntf_nursery_offline_text">Los teléfonos de los padres no lo oyen hasta que vuelva</string>
+    <string name="ntf_nursery_watching">Cámara encendida · un padre está mirando</string>
+    <string name="ntf_nursery_mic">No se puede usar el micrófono</string>
+    <string name="ntf_nursery_detection">No se pueden detectar sonidos · reinicia la app</string>
+    <string name="problem_mic">El teléfono del bebé no puede usar su micrófono</string>
+    <string name="problem_mic_body">No habrá avisos hasta que se resuelva. Permite el micrófono en ese teléfono y vuelve a empezar.</string>
+    <string name="problem_detection">El teléfono del bebé no puede detectar sonidos</string>
+    <string name="problem_detection_body">No habrá avisos hasta que se resuelva. Reinicia la app en el teléfono del bebé.</string>
+    <string name="ntf_mute">Silenciar 30 min</string>
+    <string name="ntf_unmute">Activar sonido</string>
+    <string name="ntf_stop">Detener</string>
+    <string name="stop_monitoring">Dejar de vigilar</string>
+    <string name="stopped_here">Detenido aquí · %1$s sigue escuchando</string>
+    <string name="stop_it_too">Detenerlo también</string>
+    <string name="stopping_nursery">Deteniendo el móvil del bebé…</string>
+    <string name="stopped_both">Ambos teléfonos detenidos</string>
+    <string name="stop_nursery_unreachable">No se pudo contactar con %1$s. Detenlo allí.</string>
+    <string name="mode_baby">Teléfono del bebé</string>
+    <string name="mode_parent">Teléfono de los padres</string>
+    <string name="mode_back">Teléfono del bebé o de los padres</string>
+    <string name="interrupted_parent">La vigilancia se detuvo inesperadamente a las %1$s</string>
+    <string name="interrupted_baby">La escucha se detuvo inesperadamente a las %1$s</string>
+    <string name="interrupted_body">La app se cerró o el teléfono se reinició. Ahora no se está vigilando nada.</string>
+    <string name="interrupted_start">Empezar de nuevo</string>
+    <string name="interrupted_dismiss">Entendido</string>
+    <string name="picker_title">¿Qué teléfono del bebé?</string>
+    <string name="picker_add">Añadir un teléfono del bebé</string>
+    <string name="home_start">Empezar</string>
+    <string name="home_listen_to">Escuchar en %1$s</string>
+    <string name="picker_one_at_a_time">Escuchas un solo teléfono del bebé a la vez. %1$s no te avisará.</string>
+    <string name="bp_start_listening_hint">Abre Baby Monitor en %1$s y toca «Empezar a escuchar».</string>
+    <string name="state_monitoring">Vigilando</string>
+    <string name="bp_checking">Comprobando…</string>
+    <string name="strip_checking">Comprobando la conexión…</string>
+    <string name="conn_live">En vivo</string>
+    <string name="switch_baby_phone">Cambiar de teléfono del bebé</string>
+    <string name="st_not_monitoring">Sin vigilancia</string>
+    <string name="st_checking_title">Buscando el teléfono del bebé…</string>
+    <string name="st_checking_body">Suele tardar un segundo.</string>
+    <string name="st_off_title">El teléfono del bebé no está escuchando</string>
+    <string name="st_stopped_title">El teléfono del bebé dejó de escuchar</string>
+    <string name="st_stopped_body">Alguien lo detuvo en el teléfono del bebé a las %1$s. Sin alarma.</string>
+    <string name="st_stop_here">Detener aquí también</string>
+    <string name="st_dropped_title">Se perdió el teléfono del bebé</string>
+    <string name="st_dropped_body">Reconectando · alarma en %1$d s</string>
+    <string name="st_lost_body">Desde las %1$s. Revisa su batería y su Wi‑Fi.</string>
+    <string name="st_pause_alarm">Pausar alarma 5 min</string>
+    <string name="listened_by">Escuchado por</string>
+    <string name="ntf_listened_by">Escuchado por %1$s</string>
+    <string name="set_baby_phones">Teléfonos del bebé</string>
+    <string name="set_parent_phones">Teléfonos de los padres</string>
+    <string name="set_unpair_short">Desvincular</string>
+    <string name="st_chime_when_on">Sonará un aviso cuando empiece.</string>
+    <string name="st_chime_when_back">Sonará un aviso cuando vuelva.</string>
+    <string name="bp_unreachable_since">Sin conexión · desde las %1$s</string>
+    <string name="bp_unreachable_hint">%1$s se desconectó sin que nadie lo detuviera. Comprueba que tenga batería y Wi‑Fi, y que Baby Monitor siga abierto allí.</string>
+    <string name="bp_not_listening">No escucha</string>
+    <string name="bp_not_listening_since">No escucha · desde las %1$s</string>
+    <string name="bp_unknown">No se pudo comprobar</string>
+    <string name="bp_offline_hint">Revisa el Wi‑Fi o los datos móviles. Puede que %1$s siga escuchando.</string>
+    <string name="bp_unknown_hint">El servidor de Baby Monitor no respondió. Reintentando…</string>
+    <string name="home_waiting_for">Esperando a %1$s</string>
+    <string name="home_waiting_connection">Esperando conexión</string>
+    <string name="home_trying_again">Reintentando…</string>
+    <string name="pair_show_code">Mostrar un código</string>
+    <string name="pair_code_failed">Ahora no hay código. Escanea el código QR o inténtalo de nuevo.</string>
+    <string name="approve_title">%1$s quiere escuchar</string>
+    <string name="approve_someone">Un teléfono</string>
+    <string name="approve_body">Permite solo un teléfono que conozcas. Oirá el cuarto del bebé y podrá encender la cámara.</string>
+    <string name="approve_via_qr">Escaneó el código QR</string>
+    <string name="approve_via_code">Escribió el código</string>
+    <string name="approve_check">Permite solo si ese teléfono muestra %1$s.</string>
+    <string name="approve_allow">Permitir</string>
+    <string name="approve_deny">Rechazar</string>
+    <string name="wait_title">Esperando permiso en el teléfono del bebé…</string>
+    <string name="wait_body">En el teléfono del bebé, comprueba que aparece este número y toca Permitir.</string>
+    <string name="err_not_approved">El teléfono del bebé no permitió este teléfono. Inténtalo de nuevo.</string>
+    <string name="pairing_request_body">Abre Baby Monitor para permitirlo o rechazarlo.</string>
+    <string name="nursery_headline_offline">Sin conexión</string>
+    <string name="nursery_headline_no_mic">No oye la habitación</string>
+    <string name="nursery_headline_unpaired">No vinculado</string>
+    <string name="ev_cry_missed">Llanto sin conexión</string>
+    <string name="ev_baby_missed">Sonidos del bebé sin conexión</string>
+    <string name="ev_sound_missed">Sonido sin conexión</string>
+    <string name="cry_missed_title">%1$s lloró mientras los teléfonos estaban desconectados</string>
+    <string name="baby_missed_title">%1$s hizo ruiditos mientras los teléfonos estaban desconectados</string>
+    <string name="sound_missed_title">Hubo sonido en la habitación del bebé mientras los teléfonos estaban desconectados</string>
+    <string name="cry_missed_body">Terminó antes de que llegara el aviso. Está en el registro de esta noche.</string>
+</resources>

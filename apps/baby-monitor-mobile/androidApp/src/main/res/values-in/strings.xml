@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">Peringatan</string>
+    <string name="channel_alerts_description">Suara di kamar bayi, koneksi terputus, dan baterai lemah</string>
+    <string name="channel_status">Pemantauan</string>
+    <string name="channel_status_description">Ditampilkan saat ponsel ini sedang memantau</string>
+
+    <string name="notification_stopped_title">Pemantauan berhenti</string>
+    <string name="notification_stopped_text">Android menghentikannya di latar belakang. Ketuk untuk melanjutkan.</string>
+
+    <string name="stop_confirm_title">Berhenti memantau?</string>
+    <string name="stop_confirm_text">Ponsel orang tua tidak akan lagi mendengar kamar bayi.</string>
+    <string name="stop_confirm_text_parent">Ponsel ini berhenti mendengarkan. Ponsel bayi tetap mendengarkan kecuali Anda menghentikannya juga.</string>
+    <string name="stop_confirm_yes">Berhenti</string>
+    <string name="stop_confirm_no">Tetap mendengarkan</string>
+</resources>

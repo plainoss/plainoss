@@ -1,0 +1,3 @@
+"NSMicrophoneUsageDescription" = "Das Kinderzimmer-Handy lauscht auf dein Baby, damit es dich alarmieren kann. Auf dem Eltern-Handy wird das Mikrofon nur verwendet, solange du „Sprechen“ gedrückt hältst.";
+"NSCameraUsageDescription" = "Die Kamera scannt den QR-Code zum Koppeln und zeigt auf dem Kinderzimmer-Handy dein Baby, während ein Elternteil zusieht.";
+"NSLocalNetworkUsageDescription" = "Baby Monitor verbindet die beiden Handys direkt, wenn sie im selben WLAN sind.";

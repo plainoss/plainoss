@@ -1,0 +1,11 @@
+.gradle/
+.kotlin/
+**/build/
+local.properties
+.idea/
+*.iml
+*.apk
+*.aab
+
+# Benchmark audio downloaded by tools/fetch-bench-sounds.py (third-party licenses, never commit)
+bench-sounds/

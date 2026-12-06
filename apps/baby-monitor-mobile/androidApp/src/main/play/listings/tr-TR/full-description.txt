@@ -1,0 +1,29 @@
+Basit araçlar. Ücretsiz ve açık kaynak. Reklam, gereksiz yük veya başka can sıkıcı şeyler yok.
+
+PlainOSS yaklaşımı budur: gereksiz karmaşa olmadan işe yarayan araçlar. Hesap gerekmez.
+
+Baby Monitor iki telefonu bebek telsizine dönüştürür. Bir telefon bebek odasında kalır ve dinler. Diğeri sizinle gelir ve bebeğinizin size ihtiyacı olduğunda haber verir. Bebek odası için eski bir telefon idealdir.
+
+BİR KEZ EŞLEYİN
+Uygulamayı iki telefonda da açın, bebek odasındaki telefonda görünen QR kodu tarayın veya 6 haneli kodu girin, hepsi bu. Bundan sonra iki telefon her gece, evde de dışarıda da, Wi-Fi veya mobil veri üzerinden birbirini bulur. Bir bebek odasını beş telefona kadar dinleyebilir; Android ile iPhone arasında da çalışır.
+
+ÖNEMLİ OLDUĞUNDA UYARI
+Bebek odasındaki telefonda çalışan bir yapay zekâ modeli bebeğinizin ağlamasını tanır, bu yüzden başka sesler sizi uyandırmaz. Ya da mızırdanma ve agulama gibi bebeğinizin tüm sesleri için veya vantilatör ya da beyaz gürültü hesaba katılarak odanın her zamankinden belirgin şekilde yüksek her ses için uyarı almayı seçin. Telefonunuz, kilitliyken bile, yüksek sesli bir alarm veya yumuşak bir zil sesi ve titreşimle sizi uyarır. Ekranınız, bebek odasında şu an ne duyulduğunu (konuşma, müzik ya da ağlama gibi) gösterir. İsterseniz “Her şeyi duy” moduna geçip canlı dinleyin. İki telefon aynı odada kalıp ötmeye başlarsa telefonunuz sesini kendiliğinden kısar.
+
+BİR BAKIŞ, BİR SÖZ, BİR IŞIK
+• İsteğe bağlı görüntü: bebek odasındaki kamera yalnızca siz izlerken açılır ve birkaç dakika sonra kendiliğinden kapanır.
+• Karşılıklı konuşma: basılı tutup konuşun, sesiniz bebek odasında duyulsun.
+• Işık: bebek odasındaki telefonun ekranında parlaklığı ayarlanabilen bir gece ışığı ya da varsa feneri; fener 2 dakika sonra kendiliğinden kapanır.
+
+DURURSA HABERİNİZ OLUR
+Bebek odasındaki telefon 30 saniye boyunca çevrimdışı kalırsa telefonunuzda alarm çalar. Bebek odasındaki telefonun pili azaldığında da uyarı alırsınız.
+
+GİZLİLİK ÖN PLANDA
+Hesap yok, reklam yok, analiz yok. Hiçbir şey kaydedilmez. Ses ve görüntü uçtan uca şifreli olarak telefondan telefona gider. Küçük bir Cloudflare hizmeti yalnızca telefonların birbirini bulmasına yardım eder; doğrudan bağlantı mümkün olmadığında şifreli yayını okuyamadan iletir.
+
+GÜVENLİK
+Baby Monitor tıbbi bir cihaz değildir. Nefes almayı izlemez, ani bebek ölümü sendromunu önlemez ve güvenli uyku önlemlerinin yerini tutmaz. Bebek odasındaki telefonu ve kablosunu bebeğinizin ulaşamayacağı yerde, beşikten en az 1 m uzakta tutun. Gece için şarja takın ve güvenmeden önce bir uyarıyı test edin.
+
+AÇIK KAYNAK
+Kaynak kodunu inceleyin, sorun bildirin veya GitHub üzerinden katkıda bulunun:
+https://github.com/plainoss/plainoss

@@ -1,0 +1,29 @@
+Ferramentas simples. Gratuitas e de código aberto. Sem anúncios, sem excessos e sem outros incómodos.
+
+É esta a abordagem da PlainOSS: ferramentas úteis, sem complicações desnecessárias. Não é preciso criar conta.
+
+O Baby Monitor transforma dois telemóveis num intercomunicador de bebé. Um telemóvel fica no quarto do bebé e está à escuta. O outro vai consigo e avisa-o quando o seu bebé precisa de si. Um telemóvel antigo funciona muito bem no quarto.
+
+EMPARELHE UMA SÓ VEZ
+Abra a app nos dois telemóveis, leia o código QR do telemóvel do bebé ou introduza o código de 6 dígitos, e está feito. A partir daí, os dois telemóveis encontram-se sozinhos todas as noites, em casa ou fora, por Wi-Fi ou dados móveis. Até cinco telemóveis podem ouvir o mesmo quarto, e funciona entre Android e iPhone.
+
+ALERTAS QUANDO É PRECISO
+Um modelo de IA no próprio telemóvel do bebé reconhece o choro do seu bebé, por isso outros ruídos não o acordam. Também pode escolher ser alertado para todos os sons do seu bebé, como gemidos e balbucios, ou para qualquer som claramente mais alto do que o habitual no quarto, tendo em conta uma ventoinha ou ruído branco. O seu telemóvel alerta-o com um alarme forte ou com um toque suave e vibração, mesmo bloqueado. O ecrã mostra o que o quarto ouve neste momento, como conversa, música ou choro. Ou mude para «Ouvir tudo» e ouça em direto. Se os dois telemóveis ficarem na mesma divisão e começarem a apitar, o seu telemóvel baixa o volume sozinho.
+
+UM OLHAR, UMA PALAVRA, UMA LUZ
+• Vídeo a pedido: a câmara do quarto só se liga enquanto está a ver e desliga-se sozinha ao fim de alguns minutos.
+• Falar: mantenha premido e a sua voz ouve-se no quarto.
+• Luz: uma luz de presença no ecrã do telemóvel do bebé, com brilho ajustável, ou a lanterna dele, se tiver, que se desliga sozinha após 2 minutos.
+
+FICA A SABER SE ELE PARAR
+Se o telemóvel do bebé ficar offline durante 30 segundos, toca um alarme no seu telemóvel. Também recebe um aviso quando a bateria do telemóvel do bebé está a acabar.
+
+PRIVACIDADE DE RAIZ
+Sem conta, sem anúncios, sem estatísticas. Nada é gravado. O som e o vídeo vão de telemóvel para telemóvel, com encriptação ponto a ponto. Um pequeno serviço da Cloudflare só ajuda os telemóveis a encontrarem-se; quando não é possível uma ligação direta, reencaminha o fluxo encriptado sem o conseguir ler.
+
+SEGURANÇA
+O Baby Monitor não é um dispositivo médico. Não monitoriza a respiração, não previne a morte súbita do lactente e não substitui as práticas de sono seguro. Mantenha o telemóvel do bebé e o respetivo cabo fora do alcance do bebé, a pelo menos 1 m do berço. Deixe-o ligado à corrente durante a noite e teste um alerta antes de confiar nele.
+
+CÓDIGO ABERTO
+Consulte o código-fonte, comunique problemas ou contribua no GitHub:
+https://github.com/plainoss/plainoss

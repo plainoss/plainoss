@@ -1,0 +1,3 @@
+"NSMicrophoneUsageDescription" = "O telemóvel do bebé ouve o seu bebé para o poder alertar. No telemóvel dos pais, o microfone só é utilizado enquanto mantiver premido «Falar».";
+"NSCameraUsageDescription" = "A câmara lê o código QR de emparelhamento e, no telemóvel do bebé, mostra o seu bebé enquanto um dos pais está a ver.";
+"NSLocalNetworkUsageDescription" = "O Baby Monitor liga os dois telemóveis diretamente quando estão na mesma rede Wi‑Fi.";

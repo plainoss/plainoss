@@ -1,0 +1,667 @@
+package app.plainoss.babymonitor.ui
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.plainoss.babymonitor.pairing.Pairing
+import app.plainoss.babymonitor.platform.Permission
+import app.plainoss.babymonitor.platform.ask
+import app.plainoss.babymonitor.session.AppController
+import app.plainoss.babymonitor.session.CodeState
+import app.plainoss.babymonitor.session.NurseryPairingFlow
+import app.plainoss.babymonitor.session.NurseryPairingState
+import app.plainoss.babymonitor.session.PairingError
+import app.plainoss.babymonitor.session.PairingFailure
+import app.plainoss.babymonitor.session.PhoneMode
+import app.plainoss.babymonitor.session.RunningSession
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import app.plainoss.babymonitor.ui.res.Res
+import app.plainoss.babymonitor.ui.res.*
+import io.github.alexzhirkevich.qrose.rememberQrCodePainter
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
+
+// ---------- Mode ----------
+
+/**
+ * What this phone is: the baby phone or a parent phone. Every launch starts here (nothing connects by itself), and
+ * both start screens lead back here; each mode keeps its pairings. [interrupted]: the last session ended without a
+ * Stop, said here so nobody believes it still runs.
+ */
+@Composable
+fun ModeScreen(
+    onBaby: () -> Unit,
+    onParent: () -> Unit,
+    interrupted: RunningSession? = null,
+    now: Long = 0,
+    onStartAgain: () -> Unit = {},
+    onDismissInterrupted: () -> Unit = {},
+) {
+    Screen {
+        Row(Modifier.padding(top = 18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Icon(BmIcon.MOON, Bm.c.accent, 26.dp)
+            Text(stringResource(Res.string.app_name), style = MaterialTheme.typography.titleMedium, color = Bm.c.fg)
+        }
+        interrupted?.let { InterruptedNote(it, now, onStartAgain, onDismissInterrupted) }
+        VSpace(18.dp)
+        Text(stringResource(Res.string.role_title), style = MaterialTheme.typography.headlineLarge, color = Bm.c.fg)
+        Body(stringResource(Res.string.role_subtitle))
+        VSpace(4.dp)
+        ChoiceCard(BmIcon.CRIB, stringResource(Res.string.mode_baby), stringResource(Res.string.role_nursery_hint), onBaby)
+        ChoiceCard(BmIcon.EAR, stringResource(Res.string.mode_parent), stringResource(Res.string.role_parent_hint), onParent)
+        Spacer(Modifier.weight(1f))
+        Small(stringResource(Res.string.role_privacy), Modifier.fillMaxWidth(), align = TextAlign.Center)
+    }
+}
+
+/** "Monitoring stopped unexpectedly at 03:12 · Start again". */
+@Composable
+private fun InterruptedNote(session: RunningSession, now: Long, onStartAgain: () -> Unit, onDismiss: () -> Unit) {
+    VSpace(12.dp)
+    Card(Modifier.semantics(mergeDescendants = false) { liveRegion = LiveRegionMode.Polite }, color = Bm.c.surface2) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(BmIcon.BELL, Bm.c.warn, 24.dp)
+            Text(
+                stringResource(
+                    if (session.mode == PhoneMode.PARENT) Res.string.interrupted_parent else Res.string.interrupted_baby,
+                    formatSince(session.aliveAt, now),
+                ),
+                Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = Bm.c.fg,
+            )
+        }
+        Body(stringResource(Res.string.interrupted_body))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            PrimaryButton(stringResource(Res.string.interrupted_start), onStartAgain, Modifier.weight(1f))
+            TextLink(stringResource(Res.string.interrupted_dismiss), onDismiss)
+        }
+    }
+}
+
+/** A start screen's header: back to the mode screen, which phone this is, and the settings. */
+@Composable
+fun ModeHeader(icon: BmIcon, title: String, onBack: () -> Unit, onSettings: () -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        RoundIcon(BmIcon.BACK, stringResource(Res.string.mode_back), onBack, background = Bm.c.bg)
+        Icon(icon, Bm.c.accent, 24.dp)
+        Text(title, Modifier.padding(start = 10.dp).weight(1f), style = MaterialTheme.typography.titleMedium, color = Bm.c.fg)
+        RoundIcon(BmIcon.GEAR, stringResource(Res.string.settings), onSettings, background = Bm.c.bg)
+    }
+}
+
+// ---------- Permissions ----------
+
+private data class PermStep(val permission: Permission, val icon: BmIcon, val title: StringResource, val body: StringResource, val required: Boolean)
+
+/** Explains each permission before the system asks; the microphone is required, the rest optional. */
+@Composable
+fun NurserySetupScreen(controller: AppController, onDone: () -> Unit) {
+    val perms = controller.platform.permissions
+    val steps = remember {
+        listOf(
+            PermStep(Permission.MICROPHONE, BmIcon.MIC, Res.string.perm_mic_title, Res.string.perm_mic_body, true),
+            PermStep(Permission.CAMERA, BmIcon.CAMERA, Res.string.perm_camera_title, Res.string.perm_camera_body, false),
+        ).filter { !perms.has(it.permission) }
+    }
+    var index by remember { mutableIntStateOf(0) }
+    LaunchedEffect(index) { if (index >= steps.size) onDone() }
+    val step = steps.getOrNull(index) ?: return
+    PermissionStepScreen(controller, step.permission, step.icon, stringResource(step.title), stringResource(step.body), step.required) { index++ }
+}
+
+@Composable
+fun PermissionStepScreen(
+    controller: AppController,
+    permission: Permission,
+    icon: BmIcon,
+    title: String,
+    body: String,
+    required: Boolean,
+    onNext: () -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    var denied by remember(permission) { mutableStateOf(false) }
+    val perms = controller.platform.permissions
+    Screen {
+        Spacer(Modifier.weight(1f))
+        Box(Modifier.size(88.dp).clip(RoundedCornerShape(28.dp)).background(Bm.c.surface), contentAlignment = Alignment.Center) {
+            Icon(icon, Bm.c.accent, 40.dp)
+        }
+        Title(title)
+        Body(body)
+        if (denied) Body(stringResource(Res.string.perm_denied), color = Bm.c.warn)
+        Spacer(Modifier.weight(1f))
+        if (denied) {
+            PrimaryButton(stringResource(Res.string.perm_open_settings), { perms.openAppSettings() })
+            SecondaryButton(stringResource(Res.string.pair_retry), {
+                if (perms.has(permission)) onNext() else scope.launch { if (perms.ask(permission)) onNext() }
+            })
+        } else {
+            PrimaryButton(stringResource(Res.string.perm_allow), {
+                scope.launch {
+                    if (perms.ask(permission) || !required) onNext() else denied = true
+                }
+            })
+        }
+        if (!required) SecondaryButton(stringResource(Res.string.perm_skip), onNext)
+    }
+}
+
+// ---------- Nursery pairing ----------
+
+@Composable
+fun NurseryPairScreen(
+    controller: AppController,
+    onPaired: (String) -> Unit,
+    onBack: () -> Unit,
+    flow: NurseryPairingFlow = remember { controller.nurseryPairing() },
+) {
+    DisposableEffect(flow) {
+        flow.start()
+        onDispose { flow.stop() }
+    }
+    val state by flow.state.collectAsState()
+    LaunchedEffect(state) {
+        (state as? NurseryPairingState.Paired)?.let {
+            controller.refresh()
+            onPaired(it.parentName)
+        }
+    }
+    val requests by controller.parentRequests.requests.collectAsState()
+    Screen {
+        Title(stringResource(Res.string.pair_show_title))
+        Body(stringResource(Res.string.pair_show_body))
+        // A phone asks to listen: it gets in only with Allow.
+        requests.forEach { request ->
+            ParentRequestCard(request, onAllow = { controller.approveParent(request.id) }, onDeny = { controller.denyParent(request.id) })
+        }
+        when (val s = state) {
+            NurseryPairingState.Preparing, is NurseryPairingState.Paired -> {
+                QrFrame { Spinner(color = Color(0xFF14152E)) }
+                Small(stringResource(Res.string.pair_preparing), Modifier.fillMaxWidth(), align = TextAlign.Center)
+            }
+            is NurseryPairingState.Ready -> {
+                val link = s.invite.link()
+                QrFrame {
+                    Image(
+                        rememberQrCodePainter(link),
+                        contentDescription = stringResource(Res.string.pair_show_title),
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+                    BreathingDot(Bm.c.accent)
+                    Small(stringResource(Res.string.pair_waiting), color = Bm.c.fg)
+                }
+                // The QR code's secret never leaves the two phones; a code passes the server, so it is only made on request.
+                when (val code = s.code) {
+                    CodeState.Hidden -> TextLink(stringResource(Res.string.pair_show_code), { flow.showCode() }, Modifier.align(Alignment.CenterHorizontally))
+                    CodeState.Loading -> Small(stringResource(Res.string.pair_preparing), Modifier.fillMaxWidth(), align = TextAlign.Center)
+                    is CodeState.Shown -> {
+                        Small(stringResource(Res.string.pair_or_code), Modifier.fillMaxWidth(), align = TextAlign.Center)
+                        Text(
+                            Pairing.formatCode(code.code),
+                            Modifier.fillMaxWidth().semantics { contentDescription = code.code.toList().joinToString(" ") },
+                            style = MaterialTheme.typography.displayMedium.copy(letterSpacing = 6.sp, fontWeight = FontWeight.SemiBold),
+                            color = Bm.c.fg,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                    CodeState.Failed -> {
+                        Small(stringResource(Res.string.pair_code_failed), Modifier.fillMaxWidth(), align = TextAlign.Center)
+                        TextLink(stringResource(Res.string.pair_retry), { flow.showCode() }, Modifier.align(Alignment.CenterHorizontally))
+                    }
+                }
+            }
+            is NurseryPairingState.Failed -> {
+                Card {
+                    Body(
+                        stringResource(if (s.error == PairingError.NETWORK) Res.string.pair_failed_network else Res.string.pair_failed_generic),
+                        color = Bm.c.fg,
+                    )
+                }
+                PrimaryButton(stringResource(Res.string.pair_retry), { flow.start() })
+            }
+        }
+        Spacer(Modifier.weight(1f))
+        TextLink(stringResource(Res.string.back), onBack, Modifier.align(Alignment.CenterHorizontally), Bm.c.muted)
+    }
+}
+
+@Composable
+private fun QrFrame(content: @Composable () -> Unit) {
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier
+                .fillMaxWidth(0.72f)
+                .aspectRatio(1f)
+                .border(6.dp, Bm.c.surface, RoundedCornerShape(30.dp))
+                .padding(6.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .background(Color.White)
+                .padding(18.dp),
+            contentAlignment = Alignment.Center,
+        ) { content() }
+    }
+}
+
+@Composable
+fun NurseryPairedScreen(controller: AppController, views: PlatformViews, parentName: String, onStart: () -> Unit) {
+    var check by remember { mutableStateOf(false) }
+    if (check) return PreSessionCameraCheck(controller, views) { check = false }
+    Screen {
+        VSpace(16.dp)
+        SuccessBadge()
+        Title(if (friendlyName(parentName) != null) stringResource(Res.string.paired_with, parentName) else stringResource(Res.string.paired_title))
+        Body(stringResource(Res.string.paired_nursery_body))
+        ReliabilityCard(controller)
+        Tips()
+        Spacer(Modifier.weight(1f))
+        SecondaryButton(stringResource(Res.string.camera_check), { check = true })
+        PrimaryButton(stringResource(Res.string.start_listening), onStart)
+        Small(stringResource(Res.string.not_medical), Modifier.fillMaxWidth(), align = TextAlign.Center)
+    }
+}
+
+/**
+ * Android only: asks to lift battery limits so the OS doesn't pause monitoring overnight. Hidden once allowed
+ * (and on iOS, which has no such setting).
+ */
+@Composable
+fun ReliabilityCard(controller: AppController) {
+    val perms = controller.platform.permissions
+    var optimized by remember { mutableStateOf(perms.batteryOptimized()) }
+    LaunchedEffect(Unit) {
+        // The system dialog returns without a callback: re-check while the card is visible.
+        while (optimized == true) {
+            delay(1_500)
+            optimized = perms.batteryOptimized()
+        }
+    }
+    if (optimized != true) return
+    Card(color = Bm.c.surface2) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(BmIcon.BATTERY, Bm.c.warn, 26.dp)
+            Text(stringResource(Res.string.perm_battery_title), style = MaterialTheme.typography.titleMedium, color = Bm.c.fg)
+        }
+        Body(stringResource(Res.string.perm_battery_body))
+        SecondaryButton(stringResource(Res.string.perm_allow), { perms.requestBatteryExemption() })
+    }
+}
+
+@Composable
+private fun SuccessBadge() {
+    Box(Modifier.size(76.dp).clip(CircleShape).background(Bm.c.ok), contentAlignment = Alignment.Center) {
+        Icon(BmIcon.CHECK, Bm.c.bg, 38.dp)
+    }
+}
+
+@Composable
+private fun Tips() {
+    Card {
+        Text(stringResource(Res.string.setup_tips_title), style = MaterialTheme.typography.titleMedium, color = Bm.c.fg)
+        listOf(Res.string.tip_place, Res.string.tip_power, Res.string.tip_test).forEach {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Box(Modifier.padding(top = 8.dp).size(6.dp).clip(CircleShape).background(Bm.c.accent))
+                Body(stringResource(it))
+            }
+        }
+    }
+}
+
+// ---------- Parent pairing ----------
+
+@Composable
+private fun pairingErrorText(error: PairingError): String = stringResource(
+    when (error) {
+        PairingError.CODE_WRONG -> Res.string.err_code_wrong
+        PairingError.CODE_EXPIRED -> Res.string.err_code_expired
+        PairingError.RATE_LIMITED -> Res.string.err_rate_limited
+        PairingError.ROOM_FULL -> Res.string.err_room_full
+        PairingError.NOT_A_PAIRING_CODE -> Res.string.err_not_code
+        PairingError.NETWORK -> Res.string.err_network
+        PairingError.NOT_APPROVED -> Res.string.err_not_approved
+        PairingError.UNKNOWN -> Res.string.pair_failed_generic
+    },
+)
+
+@Composable
+fun ParentScanScreen(
+    controller: AppController,
+    views: PlatformViews,
+    onTypeCode: () -> Unit,
+    onPaired: (roomId: String) -> Unit,
+    onBack: () -> Unit,
+) {
+    val perms = controller.platform.permissions
+    val scope = rememberCoroutineScope()
+    var camera by remember { mutableStateOf(perms.has(Permission.CAMERA)) }
+    var asked by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    var waiting by remember { mutableStateOf<String?>(null) }
+    var error by remember { mutableStateOf<PairingError?>(null) }
+    var lastText by remember { mutableStateOf("") }
+    val flow = remember { controller.parentPairing() }
+    val link by controller.pairingLink.collectAsState()
+    suspend fun join(text: String) {
+        busy = true
+        error = null
+        try {
+            val paired = flow.joinWithScan(text, babyName = "", onWaiting = { waiting = it })
+            controller.refresh()
+            onPaired(paired.roomId)
+        } catch (e: PairingFailure) {
+            error = e.error
+        } finally {
+            busy = false
+            waiting = null
+        }
+    }
+    LaunchedEffect(link) {
+        val text = link ?: return@LaunchedEffect
+        controller.consumePairingLink()
+        // Not in this effect: consuming the link restarts it, and the join waits for the baby phone's approval.
+        scope.launch { join(text) }
+    }
+    LaunchedEffect(Unit) {
+        if (!camera) {
+            camera = perms.ask(Permission.CAMERA)
+            asked = true
+        }
+    }
+    Screen {
+        Title(stringResource(Res.string.scan_title))
+        Body(stringResource(Res.string.scan_body))
+        Box(
+            Modifier.fillMaxWidth().aspectRatio(0.9f).clip(MaterialTheme.shapes.extraLarge).background(Color(0xFF0E0F1F)),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (camera && !busy) {
+                views.QrScanner(
+                    onResult = { text ->
+                        if (busy || text == lastText) return@QrScanner
+                        lastText = text
+                        scope.launch { join(text) }
+                    },
+                    modifier = Modifier.fillMaxSize(),
+                )
+                ScanCorners()
+            } else if (waiting != null) {
+                WaitingForApproval(waiting.orEmpty())
+            } else if (busy) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Spinner()
+                    Small(stringResource(Res.string.joining), color = Bm.c.fg)
+                }
+            } else if (asked) {
+                Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Icon(BmIcon.CAMERA, Bm.c.muted, 36.dp)
+                    Small(stringResource(Res.string.scan_need_camera), align = TextAlign.Center, color = Bm.c.fg)
+                    TextLink(stringResource(Res.string.perm_open_settings), { perms.openAppSettings() })
+                }
+            }
+        }
+        error?.let { Body(pairingErrorText(it), color = Bm.c.alert) }
+        Spacer(Modifier.weight(1f))
+        SecondaryButton(stringResource(Res.string.scan_type_code), onTypeCode)
+        TextLink(stringResource(Res.string.back), onBack, Modifier.align(Alignment.CenterHorizontally), Bm.c.muted)
+    }
+}
+
+@Composable
+private fun ScanCorners() {
+    val c = Bm.c.accent
+    androidx.compose.foundation.Canvas(Modifier.fillMaxSize().padding(40.dp)) {
+        val l = size.minDimension * 0.18f
+        val w = 4.dp.toPx()
+        val r = androidx.compose.ui.graphics.StrokeCap.Round
+        fun line(x1: Float, y1: Float, x2: Float, y2: Float) =
+            drawLine(c, androidx.compose.ui.geometry.Offset(x1, y1), androidx.compose.ui.geometry.Offset(x2, y2), w, r)
+        line(0f, 0f, l, 0f); line(0f, 0f, 0f, l)
+        line(size.width, 0f, size.width - l, 0f); line(size.width, 0f, size.width, l)
+        line(0f, size.height, l, size.height); line(0f, size.height, 0f, size.height - l)
+        line(size.width, size.height, size.width - l, size.height); line(size.width, size.height, size.width, size.height - l)
+    }
+}
+
+@Composable
+fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (roomId: String) -> Unit) {
+    var code by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var waiting by remember { mutableStateOf<String?>(null) }
+    var error by remember { mutableStateOf<PairingError?>(null) }
+    val scope = rememberCoroutineScope()
+    val flow = remember { controller.parentPairing() }
+    fun submit(c: String) {
+        busy = true
+        error = null
+        scope.launch {
+            try {
+                val paired = flow.joinWithCode(c, babyName = "", onWaiting = { waiting = it })
+                controller.refresh()
+                onPaired(paired.roomId)
+            } catch (e: PairingFailure) {
+                error = e.error
+                code = ""
+            } finally {
+                busy = false
+                waiting = null
+            }
+        }
+    }
+    Screen {
+        Title(stringResource(Res.string.code_title))
+        Body(stringResource(Res.string.code_body))
+        VSpace(4.dp)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
+            for (i in 0 until Pairing.CODE_LENGTH) {
+                if (i == 3) Spacer(Modifier.width(8.dp))
+                val current = i == code.length && !busy
+                Box(
+                    Modifier
+                        .size(width = 42.dp, height = 56.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(Bm.c.surface)
+                        .border(2.dp, if (current) Bm.c.accent else Color.Transparent, RoundedCornerShape(14.dp)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(code.getOrNull(i)?.toString() ?: "", style = MaterialTheme.typography.headlineMedium, color = Bm.c.fg)
+                }
+            }
+        }
+        if (waiting != null) WaitingForApproval(waiting.orEmpty(), Modifier.fillMaxWidth())
+        else if (busy) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) { Spinner() }
+        error?.let { Body(pairingErrorText(it), Modifier.fillMaxWidth(), color = Bm.c.alert, align = TextAlign.Center) }
+        Spacer(Modifier.weight(1f))
+        val keys = listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫")
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            keys.chunked(3).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { k ->
+                        Box(Modifier.weight(1f)) {
+                            if (k.isNotEmpty()) {
+                                val label = if (k == "⌫") stringResource(Res.string.code_delete) else k
+                                Box(
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(min = 58.dp)
+                                        .clip(RoundedCornerShape(18.dp))
+                                        .background(Bm.c.surface)
+                                        .clickable(enabled = !busy, role = Role.Button) {
+                                            error = null
+                                            if (k == "⌫") code = code.dropLast(1)
+                                            else if (code.length < Pairing.CODE_LENGTH) {
+                                                code += k
+                                                if (code.length == Pairing.CODE_LENGTH) submit(code)
+                                            }
+                                        }
+                                        .semantics { contentDescription = label },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    if (k == "⌫") Icon(BmIcon.BACK, Bm.c.fg, 22.dp)
+                                    else Text(k, style = MaterialTheme.typography.headlineSmall, color = Bm.c.fg)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        TextLink(stringResource(Res.string.code_scan_instead), onScan, Modifier.align(Alignment.CenterHorizontally))
+    }
+}
+
+@Composable
+fun ParentPairedScreen(controller: AppController, roomId: String) {
+    val focus = LocalFocusManager.current
+    var name by remember { mutableStateOf(controller.store.pairings.parent(roomId)?.babyName ?: "") }
+    val scope = rememberCoroutineScope()
+    val perms = controller.platform.permissions
+    Screen {
+        VSpace(16.dp)
+        SuccessBadge()
+        Title(stringResource(Res.string.paired_title))
+        Body(stringResource(Res.string.paired_parent_body))
+        OutlinedTextField(
+            value = name,
+            onValueChange = { name = it.take(40) },
+            label = { Text(stringResource(Res.string.baby_name_label)) },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.medium,
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = Bm.c.accent, unfocusedBorderColor = Bm.c.surface2,
+                focusedLabelColor = Bm.c.accent, cursorColor = Bm.c.accent,
+            ),
+        )
+        ReliabilityCard(controller)
+        Tips()
+        val gentle = controller.store.settings.style == app.plainoss.babymonitor.session.AlertStyle.GENTLE
+        SecondaryButton(stringResource(if (gentle) Res.string.set_test_gentle else Res.string.set_test_alarm), {
+            if (gentle) app.plainoss.babymonitor.session.gentleAlert(controller.platform)
+            else {
+                controller.testAlarm()
+            }
+        })
+        Spacer(Modifier.weight(1f))
+        PrimaryButton(stringResource(Res.string.start_monitoring), {
+            controller.setBabyName(roomId, name)
+            scope.launch {
+                if (!perms.has(Permission.NOTIFICATIONS)) perms.ask(Permission.NOTIFICATIONS)
+                controller.startParent(roomId)
+            }
+        })
+        Small(stringResource(Res.string.not_medical), Modifier.fillMaxWidth(), align = TextAlign.Center)
+    }
+}
+
+// ---------- Home ----------
+
+/** The baby phone's start screen: Start listening, the camera check and pairing another parent phone. */
+@Composable
+fun NurseryHomeScreen(controller: AppController, views: PlatformViews, onBack: () -> Unit, onSettings: () -> Unit, onAddPhone: () -> Unit) {
+    var check by remember { mutableStateOf(false) }
+    if (check) return PreSessionCameraCheck(controller, views) { check = false }
+    val scope = rememberCoroutineScope()
+    val perms = controller.platform.permissions
+    Screen {
+        Box(Modifier.padding(top = 8.dp)) { ModeHeader(BmIcon.CRIB, stringResource(Res.string.mode_baby), onBack, onSettings) }
+        VSpace(24.dp)
+        Box(Modifier.size(96.dp).clip(RoundedCornerShape(30.dp)).background(Bm.c.surface), contentAlignment = Alignment.Center) {
+            Icon(BmIcon.CRIB, Bm.c.accent, 44.dp)
+        }
+        Title(stringResource(Res.string.home_nursery_title))
+        Body(stringResource(Res.string.home_nursery_body))
+        ReliabilityCard(controller)
+        Spacer(Modifier.weight(1f))
+        PrimaryButton(stringResource(Res.string.start_listening), {
+            scope.launch {
+                if (!perms.has(Permission.MICROPHONE)) perms.ask(Permission.MICROPHONE)
+                controller.startNursery()
+            }
+        })
+        SecondaryButton(stringResource(Res.string.camera_check), { check = true })
+        SecondaryButton(stringResource(Res.string.add_parent_phone), onAddPhone)
+        Small(stringResource(Res.string.not_medical), Modifier.fillMaxWidth(), align = TextAlign.Center)
+    }
+}
+
+/** A device name worth showing, or null for technical ones like "sdk_gphone64_arm64" or a bare "iPhone". */
+fun friendlyName(name: String): String? {
+    val n = name.trim()
+    if (n.isEmpty() || n.contains('_') || n.startsWith("sdk", ignoreCase = true)) return null
+    if (n.equals("iPhone", true) || n.equals("iPad", true) || n.equals("Parent phone", true)) return null
+    return n
+}
+
+/** The placement check before monitoring starts: the camera choice is remembered for the session. */
+@Composable
+private fun PreSessionCameraCheck(controller: AppController, views: PlatformViews, onClose: () -> Unit) {
+    val media = controller.platform.media
+    var front by remember { mutableStateOf(controller.store.settings.frontCamera) }
+    var torch by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { media.setCameraFacing(front) }
+    DisposableEffect(Unit) { onDispose { if (torch) media.setTorch(false) } }
+    CameraCheck(
+        controller, views, front,
+        onFlip = {
+            front = !front
+            controller.updateSettings { it.copy(frontCamera = front) }
+            media.setCameraFacing(front)
+        },
+        torch = torch,
+        onTorch = { torch = !torch; media.setTorch(torch) },
+        onClose = onClose,
+    )
+}

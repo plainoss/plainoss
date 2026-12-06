@@ -1,0 +1,29 @@
+Einfache Tools. Kostenlos und Open Source. Ohne Werbung, Ballast oder sonstige Ärgernisse.
+
+Das ist der PlainOSS-Ansatz: nützliche Tools ohne unnötiges Drumherum. Kein Konto erforderlich.
+
+Baby Monitor macht aus zwei Handys ein Babyphone. Ein Handy bleibt im Kinderzimmer und hört zu. Das andere nimmst du mit, und es sagt dir Bescheid, wenn dein Baby dich braucht. Ein altes Handy eignet sich gut fürs Kinderzimmer.
+
+EINMAL KOPPELN
+Öffne die App auf beiden Handys, scanne den QR-Code auf dem Kinderzimmer-Handy oder gib den 6-stelligen Code ein – fertig. Ab dann finden sich die beiden Handys jede Nacht von selbst, zu Hause oder unterwegs, über WLAN oder mobile Daten. Bis zu fünf Handys können ein Kinderzimmer hören, und es funktioniert zwischen Android und iPhone.
+
+ALARM, WENN ES DARAUF ANKOMMT
+Ein KI-Modell auf dem Kinderzimmer-Handy selbst erkennt, wenn dein Baby weint, andere Geräusche wecken dich also nicht. Oder lass dich bei allen Lauten deines Babys alarmieren, etwa Wimmern und Brabbeln, oder bei jedem Geräusch, das deutlich lauter ist als sonst im Raum, wobei ein Ventilator oder weißes Rauschen berücksichtigt wird. Dein Handy alarmiert dich mit einem lauten Alarm oder einem sanften Ton mit Vibration, auch wenn es gesperrt ist. Dein Bildschirm zeigt, was im Kinderzimmer gerade zu hören ist, etwa Sprechen, Musik oder Weinen. Oder du schaltest auf „Alles hören“ und hörst live mit. Liegen beide Handys im selben Raum und fängt es an zu pfeifen, dreht dein Handy die Lautstärke von selbst herunter.
+
+EIN BLICK, EIN WORT, EIN LICHT
+• Video auf Abruf: Die Kamera im Kinderzimmer ist nur an, während du zusiehst, und schaltet sich nach ein paar Minuten von selbst ab.
+• Sprechen: Gedrückt halten, und deine Stimme ist im Kinderzimmer zu hören.
+• Licht: ein Nachtlicht auf dem Bildschirm des Kinderzimmer-Handys mit einstellbarer Helligkeit oder, falls vorhanden, seine Taschenlampe, die sich nach 2 Minuten selbst ausschaltet.
+
+DU MERKST, WENN ES AUSFÄLLT
+Ist das Kinderzimmer-Handy 30 Sekunden lang offline, ertönt auf deinem Handy ein Alarm. Außerdem wirst du gewarnt, wenn der Akku des Kinderzimmer-Handys schwach wird.
+
+DATENSCHUTZ VON ANFANG AN
+Kein Konto, keine Werbung, kein Tracking. Nichts wird aufgenommen. Ton und Video gehen direkt von Handy zu Handy, Ende-zu-Ende-verschlüsselt. Ein kleiner Cloudflare-Dienst hilft den Handys nur, sich zu finden. Ist keine direkte Verbindung möglich, leitet er den verschlüsselten Datenstrom weiter, ohne ihn lesen zu können.
+
+SICHERHEIT
+Baby Monitor ist kein Medizinprodukt. Die App überwacht nicht die Atmung, verhindert keinen plötzlichen Kindstod und ersetzt keine sichere Schlafumgebung. Stell das Kinderzimmer-Handy samt Kabel außer Reichweite deines Babys auf, mindestens 1 m vom Bettchen entfernt. Schließ es über Nacht an und teste einen Alarm, bevor du dich darauf verlässt.
+
+OPEN SOURCE
+Sieh dir den Quellcode an, melde Probleme oder mach auf GitHub mit:
+https://github.com/plainoss/plainoss

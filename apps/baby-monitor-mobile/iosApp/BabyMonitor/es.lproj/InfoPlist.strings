@@ -1,0 +1,3 @@
+"NSMicrophoneUsageDescription" = "El teléfono del bebé escucha a tu bebé para poder avisarte. En el teléfono de los padres, el micrófono solo se usa mientras mantienes presionado «Hablar».";
+"NSCameraUsageDescription" = "La cámara escanea el código QR para vincular los teléfonos y, en el teléfono del bebé, muestra a tu bebé mientras uno de los padres mira.";
+"NSLocalNetworkUsageDescription" = "Baby Monitor conecta los dos teléfonos directamente cuando están en la misma red Wi‑Fi.";

@@ -1,0 +1,29 @@
+Công cụ đơn giản. Miễn phí và mã nguồn mở. Không quảng cáo, không rườm rà, không phiền toái.
+
+Đó là cách làm của PlainOSS: công cụ hữu ích, không phức tạp thừa thãi. Không cần tài khoản.
+
+Baby Monitor biến hai điện thoại thành một máy báo khóc. Một chiếc ở trong phòng bé và lắng nghe. Chiếc còn lại đi cùng bạn và báo cho bạn biết khi bé cần bạn. Một chiếc điện thoại cũ rất hợp để đặt trong phòng bé.
+
+GHÉP NỐI MỘT LẦN
+Mở ứng dụng trên cả hai điện thoại, quét mã QR trên điện thoại phòng bé hoặc nhập mã 6 chữ số là xong. Từ đó, mỗi đêm hai điện thoại tự tìm thấy nhau, dù ở nhà hay đi xa, qua Wi-Fi hay dữ liệu di động. Tối đa năm điện thoại có thể cùng nghe một phòng bé, và ứng dụng hoạt động giữa Android và iPhone.
+
+CẢNH BÁO KHI CẦN THIẾT
+Một mô hình AI ngay trên điện thoại phòng bé nhận biết tiếng khóc của bé, nên tiếng động khác không đánh thức bạn. Hoặc chọn được báo cho mọi tiếng của bé, như tiếng rên hay bi bô, hoặc cho bất kỳ âm thanh nào to hơn hẳn mức thường ngày của phòng, có tính đến quạt hay tiếng ồn trắng. Điện thoại của bạn báo bằng chuông báo to hoặc chuông nhẹ kèm rung, kể cả khi đang khóa. Màn hình cho bạn thấy phòng bé đang nghe thấy gì, như tiếng nói chuyện, nhạc hay tiếng khóc. Hoặc chuyển sang chế độ nghe tất cả để nghe trực tiếp. Nếu hai điện thoại ở cùng phòng và bắt đầu rú lên, điện thoại của bạn tự giảm âm lượng.
+
+NHÌN BÉ, NÓI VỚI BÉ, BẬT ĐÈN NGỦ
+• Video theo yêu cầu: camera phòng bé chỉ bật khi bạn đang xem và tự tắt sau vài phút.
+• Nói với bé: giữ để nói, giọng của bạn sẽ phát trong phòng bé.
+• Đèn: đèn ngủ trên màn hình điện thoại phòng bé với độ sáng điều chỉnh được, hoặc đèn pin nếu máy có, tự tắt sau 2 phút.
+
+BIẾT NGAY KHI MẤT KẾT NỐI
+Nếu điện thoại phòng bé mất kết nối 30 giây, chuông báo sẽ reo trên điện thoại của bạn. Bạn cũng được cảnh báo khi pin điện thoại phòng bé sắp hết.
+
+RIÊNG TƯ NGAY TỪ THIẾT KẾ
+Không tài khoản, không quảng cáo, không phân tích dữ liệu. Không ghi lại bất cứ điều gì. Âm thanh và video truyền từ điện thoại đến điện thoại, được mã hóa đầu cuối. Một dịch vụ Cloudflare nhỏ chỉ giúp các điện thoại tìm thấy nhau; khi không thể kết nối trực tiếp, dịch vụ này chỉ chuyển tiếp luồng dữ liệu đã mã hóa mà không thể đọc được nội dung.
+
+AN TOÀN
+Baby Monitor không phải thiết bị y tế. Ứng dụng không theo dõi nhịp thở, không ngăn ngừa hội chứng đột tử ở trẻ sơ sinh (SIDS) và không thay thế các biện pháp ngủ an toàn. Hãy để điện thoại phòng bé và dây cáp ngoài tầm với của bé, cách cũi ít nhất 1 m. Cắm sạc qua đêm và thử một cảnh báo trước khi tin dùng.
+
+MÃ NGUỒN MỞ
+Xem mã nguồn, báo cáo sự cố hoặc đóng góp trên GitHub:
+https://github.com/plainoss/plainoss

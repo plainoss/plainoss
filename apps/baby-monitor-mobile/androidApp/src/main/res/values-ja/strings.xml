@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">アラート</string>
+    <string name="channel_alerts_description">赤ちゃんの部屋の物音、接続切れ、バッテリー残量低下</string>
+    <string name="channel_status">見守り</string>
+    <string name="channel_status_description">このスマホで見守り中に表示</string>
+
+    <string name="notification_stopped_title">見守りが停止しました</string>
+    <string name="notification_stopped_text">Android がバックグラウンドで停止しました。タップして再開します。</string>
+
+    <string name="stop_confirm_title">見守りを停止しますか？</string>
+    <string name="stop_confirm_text">親側のスマホで赤ちゃんの部屋の音が聞こえなくなります。</string>
+    <string name="stop_confirm_text_parent">このスマホは聞き取りを止めます。赤ちゃん側のスマホも停止しない限り、聞き取りを続けます。</string>
+    <string name="stop_confirm_yes">停止</string>
+    <string name="stop_confirm_no">聞き続ける</string>
+</resources>

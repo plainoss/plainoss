@@ -43,26 +43,43 @@ Like AR Ruler and Sun Tracker, the UI lives in the Compose Multiplatform `ui` mo
 
     Clean results are unchanged. False pitch in the room alone falls from 24% to 18% with strings and rises to 27% in chromatic mode. Room learning raises wrong readings among other instruments (music room 33% → 42%). Off-string notes pay for the prior: about 80 ms later, and more of them pulled toward a string. Other instruments remain the hardest room in every mode: a single frame cannot separate a string from a louder sustained tone in the same register.
 
-- Experimental, off by default: a learned string detector (`StringVoicing`, `TrackerOptions.voicingGate`). A 65 000-parameter network (three convolutions over 90 semitone bands, a GRU, 166 000 multiply-adds per 21 ms step, 0.15 ms on a laptop JVM, 260 KB of weights in `StringVoicingWeights.kt`) hears whether a plucked string is sounding and at which semitone; the pitch itself still comes from MPM. With the gate, a pitch shows only while the detector gives a string at least 0.1; `voicingSemitoneCheck` also drops a pitch more than a semitone from the one it hears (octaves pass). Training is in `tools/tuner-voicing` (NSynth train, modelled plucks, Speech Commands; nothing from the bench).
-  - Results of 6 December 2026 on `NoiseRobustnessBench`, all 191 notes, each as an open string near pitch ("matched"). Locked / within 5 ¢ / wrong / pitch shown in the room alone:
+- Experimental, off by default: a learned string listener leads the tracker (`StringNet`, `TrackerOptions.stringLead`, preset `TrackerOptions.StringLed`).
+  - Every 21 ms a 19 700-parameter network says whether a plucked guitar or bass string is sounding and near which pitch (204 candidates, a third of a semitone apart, A0 to E6). For each candidate the same small network reads the bands at its harmonics, so every note is one pattern to it.
+  - The frequency still comes from signal processing, measured only around the pitch the listener names: from the clear MPM period if there is one, else from the string's partials (`StringHarmonics`), however unclear the frame.
+  - A note starts after three steps at 0.6 or more, or at 0.1 or more with a clear period at the pitch heard; it stays while the listener gives a string 0.1 or more. The thresholds were chosen on a validation copy of the bench, by a rule fixed beforehand.
+  - Cost: 1.6 million multiply-adds per step, 0.16 ms on a laptop JVM, 105 KB of weights in `StringNetWeights.kt`. Training is in `tools/tuner-voicing` (NSynth train, modelled plucks, Speech Commands; nothing from the bench).
+  - Results of 7 December 2026 on `NoiseRobustnessBench`, all 191 notes, each as an open string near pitch ("matched"). Locked / within 5 ¢ / wrong / pitch shown in the room alone:
 
-    | Room      | SNR   | Recommended           | With gate             | Gate and semitone check |
-    | --------- | ----- | --------------------- | --------------------- | ----------------------- |
-    | None      | clean | 96% / 86% / 0% / 0%   | 94% / 85% / 0% / 0%   | 94% / 85% / 0% / 0%     |
-    | Steady    | 20 dB | 95% / 84% / 1% / 0%   | 95% / 83% / 1% / 0%   | 95% / 83% / 1% / 0%     |
-    |           | 5 dB  | 91% / 64% / 0% / 0%   | 90% / 63% / 0% / 0%   | 89% / 63% / 0% / 0%     |
-    | Voices    | 20 dB | 95% / 82% / 2% / 26%  | 94% / 81% / 2% / 9%   | 94% / 82% / 1% / 9%     |
-    |           | 10 dB | 94% / 76% / 4% / 26%  | 92% / 74% / 4% / 12%  | 92% / 75% / 3% / 11%    |
-    |           | 5 dB  | 88% / 65% / 7% / 26%  | 83% / 60% / 7% / 12%  | 84% / 61% / 5% / 11%    |
-    |           | 0 dB  | 62% / 42% / 15% / 26% | 58% / 39% / 10% / 12% | 58% / 41% / 5% / 11%    |
-    | Music, TV | 20 dB | 95% / 80% / 3% / 45%  | 94% / 80% / 3% / 35%  | 94% / 80% / 2% / 26%    |
-    |           | 10 dB | 94% / 70% / 7% / 45%  | 93% / 70% / 7% / 38%  | 90% / 67% / 6% / 28%    |
-    |           | 5 dB  | 80% / 51% / 17% / 45% | 77% / 49% / 17% / 38% | 73% / 49% / 12% / 28%   |
-    |           | 0 dB  | 49% / 29% / 33% / 46% | 45% / 26% / 31% / 38% | 41% / 22% / 20% / 27%   |
+    | Room      | SNR   | Recommended           | Listener leads        |
+    | --------- | ----- | --------------------- | --------------------- |
+    | None      | clean | 96% / 86% / 0% / 0%   | 97% / 86% / 0% / 0%   |
+    | Steady    | 20 dB | 95% / 84% / 1% / 0%   | 95% / 85% / 0% / 0%   |
+    |           | 10 dB | 94% / 77% / 1% / 0%   | 95% / 82% / 0% / 0%   |
+    |           | 5 dB  | 91% / 64% / 0% / 0%   | 93% / 80% / 1% / 0%   |
+    |           | 0 dB  | 50% / 28% / 1% / 0%   | 81% / 65% / 2% / 0%   |
+    | Voices    | 20 dB | 95% / 82% / 2% / 26%  | 95% / 84% / 0% / 0%   |
+    |           | 10 dB | 94% / 76% / 4% / 26%  | 94% / 82% / 1% / 1%   |
+    |           | 5 dB  | 88% / 65% / 7% / 26%  | 92% / 76% / 1% / 1%   |
+    |           | 0 dB  | 62% / 42% / 15% / 26% | 86% / 62% / 4% / 1%   |
+    | Music, TV | 20 dB | 95% / 80% / 3% / 45%  | 97% / 82% / 2% / 24%  |
+    |           | 10 dB | 94% / 70% / 7% / 45%  | 96% / 77% / 2% / 28%  |
+    |           | 5 dB  | 80% / 51% / 17% / 45% | 91% / 66% / 6% / 30%  |
+    |           | 0 dB  | 49% / 29% / 33% / 46% | 72% / 46% / 15% / 30% |
 
-  - It is not in `Recommended` because it is not free: the four clean notes lost are one synthetic bass played high, and in loud voices or music 4 to 7 in 100 notes no longer lock. Lock time is unchanged (0.23 to 0.29 s). Notes off every string (E standard) lose 1 to 4 points of locks and gain nothing but fewer wrong readings (5 dB: 13% to 8%).
-  - Gating only the harmonic rescue (`voicingRescueGate`) does not tame it: music fools the rescue while the string is sounding, when the detector rightly says "string".
-  - What limits it is the variety of instruments it has heard (274 guitars and basses): a larger network only learns those better, and a piano or a second guitar is a string to it.
+  - Notes off every string (E standard set, all rooms), same columns:
+
+    | SNR   | Recommended           | Listener leads      |
+    | ----- | --------------------- | ------------------- |
+    | clean | 94% / 84% / 1% / 0%   | 97% / 85% / 0% / 0% |
+    | 20 dB | 92% / 82% / 2% / 18%  | 95% / 82% / 1% / 6% |
+    | 10 dB | 88% / 73% / 7% / 18%  | 93% / 78% / 1% / 7% |
+    | 5 dB  | 73% / 54% / 13% / 18% | 89% / 71% / 3% / 7% |
+    | 0 dB  | 31% / 21% / 19% / 19% | 73% / 53% / 5% / 8% |
+
+  - What it costs: a note locks 0.04 to 0.08 s later (clean 0.23 s → 0.30 s), because the listener needs three steps to be sure.
+  - What it cannot do: a piano or a second guitar is a string to it, so music with plucked sounds still shows a pitch a quarter to a third of the time. A held tone with a clear period (a whistle, a synthesizer) passes part of the time; raising `leadAgree` to 0.4 stops that, and then synthetic basses played high, which sound the same, lose their lock (2 to 3 in 100 notes at 20 dB on validation).
+  - It is not in `Recommended` yet because the bench is recordings mixed by formula: it has not been tried on phones in real rooms, and the bench's instruments are the ones validation used (other notes).
+  - Tried first and dropped: the same idea as a gate, where the pitch detector proposes and a network vetoes. It removed a third to a half of the false readings and found no buried string.
 
 ## Commands
 

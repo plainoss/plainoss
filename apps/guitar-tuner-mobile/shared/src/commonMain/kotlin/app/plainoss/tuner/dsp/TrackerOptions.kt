@@ -33,7 +33,8 @@ package app.plainoss.tuner.dsp
  *   however unclear the frame. A note starts after [PitchTracker.LEAD_START_HOPS] hops at
  *   [leadStart] or more, or at [leadAgree] or more with a clear period at the pitch it hears;
  *   it goes on while the listener gives a string [leadKeep] or more, measured around the note
- *   shown. Voices, music and held tones show no pitch, and strings the room buries are found.
+ *   shown. Voices show almost no pitch, music far less, and strings the room buries are found.
+ *   A piano or a second guitar is a string to it.
  *
  * Tried on the bench and left out: spectral compression before the autocorrelation
  * (generalized autocorrelation; it flattens MPM's clarity so strings fall under the threshold),
@@ -53,8 +54,8 @@ data class TrackerOptions(
     val harmonicMinSalience: Double = 4.0,
     val harmonicStartHops: Int = 4,
     val stringLead: Boolean = false,
-    val leadStart: Double = 0.5,
-    val leadAgree: Double = 0.2,
+    val leadStart: Double = 0.6,
+    val leadAgree: Double = 0.1,
     val leadKeep: Double = 0.1,
 ) {
     companion object {
@@ -71,6 +72,14 @@ data class TrackerOptions(
             preferTargets = true,
             offTargetConfirmHops = 5,
         )
+
+        /**
+         * [Recommended] with the learned listener leading ([stringLead]). On the same bench, notes
+         * as an open string near pitch at 0 dB SNR: locked 50 % → 81 % in steady noise, 62 % → 86 %
+         * among voices, 49 % → 72 % in music; a pitch shown for voices alone 26 % → 1 %, for music
+         * alone 46 % → 30 %. Clean notes and 20 dB are unchanged but lock about 0.05 s later.
+         */
+        val StringLed = Recommended.copy(stringLead = true)
 
         const val START_CENTS = 20.0
         const val ROOM_RUN_SECONDS = 0.4

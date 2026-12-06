@@ -1,5 +1,5 @@
 """Builds a validation copy of the tuner bench folder (notes/ and noise/) from NSynth valid and
-the validation words, for choosing the gate threshold without looking at the real bench.
+the validation words, for choosing the thresholds without looking at the real bench.
 
   python3 make_valid_bench.py <data dir> <out dir>
 

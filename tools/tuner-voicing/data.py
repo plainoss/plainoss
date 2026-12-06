@@ -1,4 +1,4 @@
-"""Training clips for the string-voicing detector: sources, synthesis, labels, shards.
+"""Training clips for the string listener: sources, synthesis, labels, shards.
 
   python3 data.py pack <data dir>                 wav folders -> packed .npy sources (once)
   python3 data.py shard <data dir> train|valid <seed> <clips> <out.npz>

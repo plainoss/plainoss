@@ -222,14 +222,20 @@ class FakeServer(private val clock: () -> Long, scope: CoroutineScope? = null) :
                 // A parent that lost its pairing while the room kept it: with its own key and a live invite it leaves
                 // the room and asks again like a new phone.
                 val live = room.invites[invite.claimToken]
-                if (member.role != Role.PARENT || member.pub != key.publicKey || live == null || live < clock()) fail(409, "conflict")
+                if (member.role != Role.PARENT || member.pub != key.publicKey || live == null || live <= clock()) fail(409, "conflict")
+            }
+            val exp = room.invites[invite.claimToken] ?: fail(404, "not_found")
+            if (exp <= clock()) fail(410, "expired")
+            val returning = room.devices[deviceId] != null
+            if (room.devices.values.count { it.role == Role.PARENT } - (if (returning) 1 else 0) + room.pending.size >= 5) fail(409, "room_full")
+            if (room.pending.size >= 3) fail(409, "conflict")
+            room.invites.remove(invite.claimToken)
+            if (returning) {
+                // It leaves the room as it starts to wait; its sockets are closed as unpaired.
                 room.devices.remove(deviceId)
+                sockets.filter { it.roomId == room.id && it.deviceId == deviceId && it.open }.forEach { serverCloses(it, 4003, "unpaired") }
                 broadcastDevices(room)
             }
-            val exp = room.invites.remove(invite.claimToken) ?: fail(404, "not_found")
-            if (exp < clock()) fail(410, "expired")
-            if (room.devices.values.count { it.role == Role.PARENT } + room.pending.size >= 5) fail(409, "room_full")
-            if (room.pending.size >= 3) fail(409, "conflict")
             codes.entries.removeAll { it.value.first == invite.roomId && it.value.second == invite.secret.b64u() }
             val until = clock() + 600_000
             room.pending[deviceId] = Waiting(PendingDevice(deviceId, name, key.publicKey, proof, until), invite.claimToken)

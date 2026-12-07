@@ -191,6 +191,31 @@ class EndToEndTest {
     }
 
     @Test
+    fun aReturningParentApprovedAfterTheBabyPhoneReopenedItsScreenStillMovesItOn() = runTest {
+        val s = Scenario(this)
+        s.pair()
+        s.parent.store.forgetPairings()
+        val first = s.nursery.nurseryPairing()
+        first.start()
+        runCurrent()
+        val ready = assertIs<NurseryPairingState.Ready>(first.state.value)
+        val join = backgroundScope.async { s.parent.parentPairing().joinWithScan(ready.invite.link(), "Mila") }
+        runCurrent()
+        // The baby phone leaves the screen and opens it again: the returning parent waits outside the room now.
+        first.stop()
+        val again = s.nursery.nurseryPairing()
+        again.start()
+        runCurrent()
+        s.nursery.approveParent(s.nursery.parentRequests.requests.value.single().id)
+        runCurrent()
+        advanceTimeBy(ParentPairingFlow.APPROVAL_POLL_MS)
+        runCurrent()
+        assertTrue(join.isCompleted)
+        assertIs<NurseryPairingState.Paired>(again.state.value)
+        again.stop()
+    }
+
+    @Test
     fun aDeniedParentIsToldAndKeepsNothing() = runTest {
         val s = Scenario(this)
         val flow = s.nursery.nurseryPairing()

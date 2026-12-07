@@ -173,7 +173,7 @@ class NurseryPairingFlow(
         val client = SignalClient(scope, ws, { api.wsUrl(roomId, key(), store.deviceId, listening = false) }, elapsed, onServerTime = api::learnServerTime)
         signal = client
         // When each parent paired, as the room said first: a parent paired again from this screen (one that lost its
-        // pairing while the room kept it) comes back with a later time.
+        // pairing while the room kept it) is missing from it or comes back with a later time.
         var pairedAtFirst: Map<String, Long?>? = null
         // Connected only while the app is in the foreground (a frozen app's socket would look alive for a while).
         socketJob = scope.launch {
@@ -206,9 +206,15 @@ class NurseryPairingFlow(
         }
     }
 
+    /**
+     * A parent this phone knew that paired again while the screen was open: it was missing from the room's first
+     * list (it had left to ask again before the screen connected), or it comes back with a later pairing time.
+     */
     private fun pairedAgain(device: DeviceInfo, first: Map<String, Long?>?): Boolean {
+        if (first == null) return false
+        if (device.id !in first) return true
         val now = device.pairedAt ?: return false
-        val before = first?.get(device.id) ?: return false
+        val before = first[device.id] ?: return false
         return now > before
     }
 

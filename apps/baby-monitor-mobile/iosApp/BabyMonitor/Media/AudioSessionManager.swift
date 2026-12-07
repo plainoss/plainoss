@@ -160,7 +160,11 @@ final class AudioSessionManager {
         do {
             try session.setCategory(.playAndRecord, mode: .default, options: options)
             try? session.setPreferredIOBufferDuration(0.02)
-            try? session.overrideOutputAudioPort(.speaker)
+            // Headphones and Bluetooth take over; without them it is the loudspeaker, never the earpiece.
+            try? session.overrideOutputAudioPort(.none)
+            if session.currentRoute.outputs.contains(where: { $0.portType == .builtInReceiver }) {
+                try? session.overrideOutputAudioPort(.speaker)
+            }
         } catch {
             Log.audio.error("Audio session category failed: \(error.localizedDescription)")
         }
@@ -190,7 +194,13 @@ final class AudioSessionManager {
     }
 
     private func onRouteChange(_ reason: String) {
-        locked { keepDefaultMode() }
+        locked {
+            keepDefaultMode()
+            // Headphones unplugged: back to the loudspeaker, never the earpiece.
+            if active, session.currentRoute.outputs.contains(where: { $0.portType == .builtInReceiver }) {
+                try? session.overrideOutputAudioPort(.speaker)
+            }
+        }
         Log.audio.info("Audio route changed (\(reason, privacy: .public)): \(self.session.currentRoute.outputs.map(\.portType.rawValue).joined(separator: ","), privacy: .public)")
         NotificationCenter.default.post(name: Self.didChangeRoute, object: self)
     }

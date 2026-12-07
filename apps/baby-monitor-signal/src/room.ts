@@ -529,11 +529,6 @@ export class Room extends DurableObject<Env> {
           live.expiresAt <= now
         )
           return fail(409, "conflict", "this device is already in the room");
-        this.sql.exec("DELETE FROM devices WHERE id = ?", device.id);
-        this.sql.exec("DELETE FROM goodbyes WHERE id = ?", device.id);
-        for (const ws of this.ctx.getWebSockets(device.id))
-          this.closeSocket(ws, CLOSE_UNPAIRED, "unpaired", "unpaired");
-        this.broadcastDevices();
       }
       this.purgePending(now);
       const waiting = this.pendingDevice(device.id);
@@ -553,7 +548,8 @@ export class Room extends DurableObject<Env> {
         return fail(410, "expired", "the invite has expired");
       }
       const waitingCount = this.pendingDevices().length;
-      if (this.parentCount() + waitingCount >= MAX_PARENTS)
+      // A returning parent leaves the room as it starts to wait: it doesn't count twice.
+      if (this.parentCount() - (member ? 1 : 0) + waitingCount >= MAX_PARENTS)
         return fail(
           409,
           "room_full",
@@ -563,6 +559,10 @@ export class Room extends DurableObject<Env> {
         return fail(409, "conflict", "too many phones are waiting");
       const expiresAt = now + PENDING_TTL_MS;
       this.ctx.storage.transactionSync(() => {
+        if (member) {
+          this.sql.exec("DELETE FROM devices WHERE id = ?", device.id);
+          this.sql.exec("DELETE FROM goodbyes WHERE id = ?", device.id);
+        }
         this.sql.exec("DELETE FROM invites WHERE claimToken = ?", claimToken);
         this.sql.exec(
           "INSERT INTO pending (id, pub, name, claimToken, proof, expiresAt) VALUES (?, ?, ?, ?, ?, ?)",
@@ -574,6 +574,11 @@ export class Room extends DurableObject<Env> {
           expiresAt,
         );
       });
+      if (member) {
+        for (const ws of this.ctx.getWebSockets(device.id))
+          this.closeSocket(ws, CLOSE_UNPAIRED, "unpaired", "unpaired");
+        this.broadcastDevices();
+      }
       await this.codes().revoke(roomId, [claimToken]);
       await this.armAlarm();
       this.touch(now);

@@ -383,20 +383,31 @@ describe("POST /v1/rooms/:roomId/join", () => {
   it("a paired parent that lost its pairing asks again with its own key, and is approved like a new phone", async () => {
     const { roomId, baby, parents } = await setupRoom(1);
     const parent = parents[0]!;
-    const before = Date.now();
+    type Listed = { devices: { id: string; pairedAt: number }[] };
+    const pairedAt = async () =>
+      (await json<Listed>(await listDevices(baby, roomId))).devices.find(
+        (d) => d.id === parent.id,
+      )?.pairedAt;
+    const before = (await pairedAt())!;
+    await new Promise((r) => setTimeout(r, 5));
     const res = await joinWaiting(baby, parent, roomId);
     expect(res.status).toBe(202);
     expect(await json(res)).toMatchObject({ pending: true });
     // Out of the room until the baby phone allows it again.
     expect((await listDevices(parent, roomId)).status).toBe(202);
     expect((await approve(baby, roomId, parent)).status).toBe(201);
-    const listed = await json<{ devices: { id: string; pairedAt: number }[] }>(
-      await listDevices(parent, roomId),
-    );
     // Paired again now, so the baby phone's pairing screen can tell.
-    expect(
-      listed.devices.find((d) => d.id === parent.id)!.pairedAt,
-    ).toBeGreaterThanOrEqual(before);
+    expect(await pairedAt()).toBeGreaterThan(before);
+  });
+
+  it("a returning parent turned away for too many waiting phones stays in the room", async () => {
+    const { roomId, baby, parents } = await setupRoom(1);
+    for (let i = 0; i < 3; i++)
+      expect((await joinWaiting(baby, await newDevice(), roomId)).status).toBe(
+        202,
+      );
+    expect((await joinWaiting(baby, parents[0]!, roomId)).status).toBe(409);
+    expect((await listDevices(parents[0]!, roomId)).status).toBe(200);
   });
 
   it("a member's join with a dead invite changes nothing", async () => {

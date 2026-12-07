@@ -46,19 +46,19 @@ import kotlin.test.assertTrue
 class TunerAppFlowTest {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    /** A sustained tone at [hz], delivered in real time so the UI sees a live signal. */
+    /**
+     * A string at [hz] plucked again every three seconds, delivered in real time so the UI sees a
+     * live signal. (A plucked string, not a held sine: the tracker's listener ignores held tones.)
+     */
     private class SteadyTone(var hz: Double) : AudioInput {
         override val sampleRate = 48000
         override fun samples(chunkSize: Int): Flow<FloatArray> = flow {
-            var phase = 0.0
             while (true) {
-                val chunk = FloatArray(chunkSize) { i ->
-                    val v = 0.4 * kotlin.math.sin(phase)
-                    phase += 2 * Math.PI * hz / sampleRate
-                    v.toFloat()
+                val pluck = ToneSynth.pluck(hz, sampleRate, 3.0)
+                for (start in 0..pluck.size - chunkSize step chunkSize) {
+                    emit(pluck.copyOfRange(start, start + chunkSize))
+                    delay(chunkSize * 1000L / sampleRate)
                 }
-                emit(chunk)
-                delay(chunkSize * 1000L / sampleRate)
             }
         }
     }

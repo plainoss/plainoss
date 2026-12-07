@@ -194,7 +194,6 @@
     <string name="set_night_auto">자동</string>
     <string name="set_night_on">항상</string>
     <string name="set_night_off">끄기</string>
-    <string name="set_speaker">스피커로 재생</string>
     <string name="set_unpair_nursery">모든 휴대폰 페어링 해제</string>
     <string name="set_unpair_confirm">페어링을 해제할까요? 다시 모니터링하려면 코드를 다시 스캔해야 합니다.</string>
     <string name="set_about">정보</string>

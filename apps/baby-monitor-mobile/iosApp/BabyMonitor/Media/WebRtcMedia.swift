@@ -122,10 +122,6 @@ final class WebRtcMedia: NSObject, MediaPlatform {
         startRecording()
     }
 
-    func setLoudspeaker(on: Bool) {
-        AudioSessionManager.shared.setLoudspeaker(on)
-    }
-
     // MARK: nursery microphone
 
     /**

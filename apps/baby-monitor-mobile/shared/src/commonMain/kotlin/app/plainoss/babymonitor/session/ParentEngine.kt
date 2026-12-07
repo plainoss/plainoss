@@ -162,7 +162,6 @@ class ParentEngine(
         log(NightEvent.Started(now))
         platform.session.startParent(p.babyName)
         store.lastBabyPhone = p.roomId
-        platform.media.setLoudspeaker(settings.loudspeaker)
 
         val client = SignalClient(
             scope, ws, { api.wsUrl(p.roomId, key(), p.myDeviceId, listening = true) }, elapsed,

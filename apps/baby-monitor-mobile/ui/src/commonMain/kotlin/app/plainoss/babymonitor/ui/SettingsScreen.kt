@@ -60,10 +60,6 @@ fun SettingsScreen(
                         controller.testAlarm()
                     }
                 })
-                ToggleRow(stringResource(Res.string.set_speaker), s.loudspeaker) { on ->
-                    controller.updateSettings { it.copy(loudspeaker = on) }
-                    controller.platform.media.setLoudspeaker(on)
-                }
             }
         }
         if (isParent) {

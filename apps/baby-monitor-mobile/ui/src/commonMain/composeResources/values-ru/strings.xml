@@ -170,7 +170,6 @@
     <string name="set_night_auto">Автоматически</string>
     <string name="set_night_on">Всегда</string>
     <string name="set_night_off">Выкл.</string>
-    <string name="set_speaker">Через громкоговоритель</string>
     <string name="set_unpair_nursery">Отвязать все телефоны</string>
     <string name="set_unpair_confirm">Отвязать? Для наблюдения снова понадобится отсканировать код.</string>
     <string name="set_about">О приложении</string>

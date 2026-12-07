@@ -6,7 +6,7 @@ import LiveKitWebRTC
  * player) acquires it while it needs it; it is deactivated when nobody does.
  *
  * Category playAndRecord (the nursery records, both sides play; the parent's mic only runs while talking),
- * default mode (no system voice processing: the nursery detector needs real levels), loudspeaker by default,
+ * default mode (no system voice processing: the nursery detector needs real levels), the loudspeaker,
  * Bluetooth allowed, not mixable (a baby monitor shouldn't be ducked under music). The ring/silent switch does
  * not mute playAndRecord, so alarms are heard.
  *
@@ -41,7 +41,6 @@ final class AudioSessionManager {
     private let lock = NSRecursiveLock()
     private var clients = Set<Client>()
     private var active = false
-    private var speaker = true
     private var observers: [NSObjectProtocol] = []
 
     private init() {
@@ -125,22 +124,9 @@ final class AudioSessionManager {
         }
     }
 
-    /** Parent preference: loudspeaker (default) or earpiece. Headsets and Bluetooth take precedence either way. */
-    func setLoudspeaker(_ on: Bool) {
-        Self.queue.async {
-            self.locked {
-                guard on != self.speaker else { return }
-                self.speaker = on
-                if self.active { self.configure() }
-            }
-        }
-    }
-
     private var options: AVAudioSession.CategoryOptions {
         // Bluetooth headsets (HFP: `allowBluetooth`, renamed `allowBluetoothHFP` in iOS 26, same raw value 0x4).
-        var options: AVAudioSession.CategoryOptions = [.allowBluetoothA2DP, AVAudioSession.CategoryOptions(rawValue: 0x4)]
-        if speaker { options.insert(.defaultToSpeaker) }
-        return options
+        [.defaultToSpeaker, .allowBluetoothA2DP, AVAudioSession.CategoryOptions(rawValue: 0x4)]
     }
 
     /**
@@ -174,7 +160,7 @@ final class AudioSessionManager {
         do {
             try session.setCategory(.playAndRecord, mode: .default, options: options)
             try? session.setPreferredIOBufferDuration(0.02)
-            try? session.overrideOutputAudioPort(speaker ? .speaker : .none)
+            try? session.overrideOutputAudioPort(.speaker)
         } catch {
             Log.audio.error("Audio session category failed: \(error.localizedDescription)")
         }

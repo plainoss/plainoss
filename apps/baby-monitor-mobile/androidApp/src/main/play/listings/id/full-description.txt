@@ -1,0 +1,29 @@
+Aplikasi sederhana. Gratis dan open source. Tanpa iklan, fitur berlebihan, atau gangguan lainnya.
+
+Itulah pendekatan PlainOSS: alat yang berguna tanpa repot yang tidak perlu. Tidak perlu akun.
+
+Baby Monitor mengubah dua ponsel menjadi monitor bayi. Satu ponsel tetap di kamar bayi dan mendengarkan. Ponsel lainnya ikut bersama Anda dan memberi tahu saat bayi Anda membutuhkan Anda. Ponsel lama cocok untuk di kamar bayi.
+
+SAMBUNGKAN SEKALI
+Buka aplikasi di kedua ponsel, pindai kode QR di ponsel bayi atau ketik kode 6 digitnya, dan selesai. Setelah itu kedua ponsel saling menemukan setiap malam, di rumah maupun di luar, lewat Wi-Fi atau data seluler. Hingga lima ponsel bisa mendengarkan satu kamar bayi, dan aplikasi ini bekerja antara Android dan iPhone.
+
+PERINGATAN SAAT DIPERLUKAN
+Model AI di ponsel bayi itu sendiri mengenali tangisan bayi Anda, jadi suara lain tidak membangunkan Anda. Atau pilih untuk diberi tahu tentang semua suara bayi Anda, seperti rengekan dan celotehan, atau tentang suara apa pun yang jelas lebih keras dari biasanya di ruangan, dengan memperhitungkan kipas angin atau white noise. Ponsel Anda memberi peringatan dengan alarm keras atau nada lembut dan getar, juga saat terkunci. Layar Anda menunjukkan apa yang sedang terdengar di kamar bayi, seperti orang bicara, musik, atau tangisan. Atau beralih ke mode dengar semua dan dengarkan secara langsung. Jika kedua ponsel berada di ruangan yang sama dan mulai berdengung, ponsel Anda mengecilkan volumenya sendiri.
+
+MELIHAT, BICARA, MENERANGI
+• Video sesuai permintaan: kamera di kamar bayi hanya menyala selama Anda melihat, dan mati sendiri setelah beberapa menit.
+• Bicara: tahan untuk bicara dan suara Anda terdengar di kamar bayi.
+• Lampu: lampu tidur di layar ponsel bayi dengan kecerahan yang bisa diatur, atau senternya jika ada, yang mati sendiri setelah 2 menit.
+
+ANDA TAHU JIKA TERPUTUS
+Jika ponsel bayi offline selama 30 detik, alarm berbunyi di ponsel Anda. Anda juga mendapat peringatan saat baterai ponsel bayi hampir habis.
+
+PRIVASI SEJAK AWAL
+Tanpa akun, tanpa iklan, tanpa analitik. Tidak ada yang direkam. Suara dan video dikirim dari ponsel ke ponsel dengan enkripsi end-to-end. Layanan kecil Cloudflare hanya membantu ponsel saling menemukan; jika koneksi langsung tidak memungkinkan, layanan ini meneruskan aliran terenkripsi tanpa bisa membacanya.
+
+KESELAMATAN
+Baby Monitor bukan alat medis. Aplikasi ini tidak memantau napas atau mencegah sindrom kematian bayi mendadak (SIDS), dan tidak menggantikan kebiasaan tidur yang aman. Jauhkan ponsel bayi dan kabelnya dari jangkauan bayi Anda, minimal 1 m dari boks bayi. Colokkan ke charger untuk malam hari dan uji peringatan sebelum Anda mengandalkannya.
+
+OPEN SOURCE
+Lihat kode sumber, laporkan masalah, atau berkontribusi di GitHub:
+https://github.com/plainoss/plainoss

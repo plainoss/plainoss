@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App name, shown under the launcher icon and in the top of the welcome screen. -->
+    <string name="app_name">Baby Monitor</string>
+
+    <!-- Welcome: choose what this phone does. -->
+    <string name="role_title">Welches Handy ist das?</string>
+    <string name="role_subtitle">Du brauchst zwei Handys: Eins bleibt bei deinem Baby, eins bei dir. Ein altes Handy eignet sich gut fürs Kinderzimmer.</string>
+    <string name="role_nursery_hint">Hört im Kinderzimmer zu</string>
+    <string name="role_parent_hint">Hört das Baby, meldet sich</string>
+    <string name="role_privacy">Kein Konto. Nichts wird aufgenommen oder auf einem Server gespeichert.</string>
+
+    <!-- Permission explanations before the system prompt. -->
+    <string name="perm_mic_title">Zuhören erlauben</string>
+    <string name="perm_mic_body">Das Kinderzimmer-Handy braucht das Mikrofon, um dein Baby zu hören. Der Ton geht verschlüsselt direkt an dein Handy und wird nie aufgenommen.</string>
+    <string name="perm_camera_title">Video, wenn du willst</string>
+    <string name="perm_camera_body">Erlaube die Kamera, damit du von deinem Handy aus nachsehen kannst. Die Kamera ist nur an, während du zusiehst.</string>
+    <string name="perm_allow">Erlauben</string>
+    <string name="perm_skip">Später</string>
+    <string name="perm_denied">Die Berechtigung ist aus. Du kannst sie in den Einstellungen einschalten.</string>
+    <string name="perm_open_settings">Einstellungen öffnen</string>
+    <string name="perm_battery_title">Die ganze Nacht aktiv</string>
+    <string name="perm_battery_body">Lass Baby Monitor ohne Akku-Einschränkungen laufen, damit dein Handy die App nicht pausiert, während du schläfst.</string>
+
+    <!-- Pairing on the baby phone. -->
+    <string name="pair_show_title">Scanne das mit deinem Handy</string>
+    <string name="pair_show_body">Öffne auf deinem Handy Baby Monitor und wähle „Eltern-Handy“.</string>
+    <string name="pair_or_code">oder gib diesen Code ein</string>
+    <!-- %1$s is a time like 9:41 (minutes:seconds). -->
+    <string name="pair_waiting">Warte auf dein Handy…</string>
+    <string name="pair_preparing">Code wird erstellt…</string>
+    <string name="pair_failed_network">Der Kopplungsdienst ist nicht erreichbar. Prüfe die Internetverbindung dieses Handys.</string>
+    <string name="pair_failed_generic">Beim Koppeln ist etwas schiefgelaufen.</string>
+    <string name="pair_retry">Noch mal versuchen</string>
+
+    <!-- Pairing on the parent phone. -->
+    <string name="scan_title">Richte die Kamera aufs Kinderzimmer-Handy</string>
+    <string name="scan_body">Dort wird ein QR-Code angezeigt.</string>
+    <string name="scan_type_code">Code lieber eingeben</string>
+    <string name="scan_need_camera">Erlaube die Kamera, um den Code zu scannen, oder gib stattdessen den 6-stelligen Code ein.</string>
+    <string name="code_title">Code eingeben</string>
+    <string name="code_body">Er steht unter dem QR-Code auf dem Kinderzimmer-Handy.</string>
+    <string name="code_scan_instead">Lieber scannen</string>
+    <string name="code_delete">Löschen</string>
+    <string name="joining">Wird gekoppelt…</string>
+    <string name="err_code_wrong">Der Code passt nicht. Sieh auf dem Kinderzimmer-Handy nach.</string>
+    <string name="err_code_expired">Der Code ist abgelaufen. Das Kinderzimmer-Handy zeigt einen neuen an.</string>
+    <string name="err_rate_limited">Zu viele Versuche. Warte ein paar Minuten und versuche es dann noch mal.</string>
+    <string name="err_room_full">Dieses Kinderzimmer-Handy ist schon mit fünf Handys gekoppelt. Entkopple zuerst eins.</string>
+    <string name="err_not_code">Das ist kein Code von Baby Monitor.</string>
+    <string name="err_network">Keine Verbindung. Prüfe das Internet und versuche es noch mal.</string>
+
+    <!-- After pairing. -->
+    <string name="paired_title">Gekoppelt</string>
+    <string name="paired_nursery_body">Dein Handy ist verbunden. Ab jetzt finden sich die beiden Handys jede Nacht von selbst, zu Hause oder unterwegs.</string>
+    <!-- %1$s is the other phone's name, like "Pixel 8". -->
+    <string name="paired_with">Gekoppelt mit %1$s</string>
+    <string name="paired_parent_body">Ab jetzt finden sich die beiden Handys jede Nacht von selbst, zu Hause oder unterwegs.</string>
+    <string name="baby_name_label">Name des Babys (optional)</string>
+    <string name="baby_default">dein Baby</string>
+    <string name="setup_tips_title">Vor der ersten Nacht</string>
+    <string name="tip_place">Stell das Kinderzimmer-Handy mindestens 1 m vom Bettchen entfernt auf, außer Reichweite – auch das Kabel.</string>
+    <string name="tip_power">Schließ es ans Ladegerät an. Eine ganze Nacht Zuhören braucht etwa ein Drittel des Akkus.</string>
+    <string name="tip_test">Spiel dort einen Testalarm ab und prüfe, ob dein Handy dich alarmiert.</string>
+    <string name="test_alert">Testalarm abspielen</string>
+    <string name="test_alert_sent">Testalarm an dein Handy gesendet</string>
+    <string name="start_listening">Zuhören starten</string>
+    <string name="start_monitoring">Überwachung starten</string>
+    <string name="not_medical">Kein Medizinprodukt. Die App überwacht nicht die Atmung und ersetzt keine sichere Schlafumgebung.</string>
+
+    <!-- Home when paired but idle. -->
+    <string name="home_nursery_title">Kinderzimmer-Handy</string>
+    <string name="home_nursery_body">Starte, bevor du das Zimmer verlässt. Der Bildschirm wird dunkel, das Handy hört weiter zu.</string>
+    <string name="add_parent_phone">Weiteres Handy hinzufügen</string>
+    <string name="settings">Einstellungen</string>
+
+    <!-- Nursery night screen. -->
+    <!-- %1$s is the baby's name or "your baby". -->
+    <string name="nursery_listening">Hört zu</string>
+    <string name="nursery_hold_to_stop">Zum Beenden gedrückt halten</string>
+    <!-- %1$d is a number of phones, 2 or more. -->
+    <string name="nursery_connecting">Verbinde mit dem Internet…</string>
+    <string name="nursery_camera_on">Kamera an · jemand sieht zu</string>
+    <string name="nursery_parent_talking">Ein Elternteil spricht</string>
+    <string name="nursery_no_mic">Das Mikrofon ist nicht verfügbar. Erlaube es in den Einstellungen und starte dann neu.</string>
+    <string name="nursery_no_detection">Die Geräuscherkennung konnte auf diesem Handy nicht starten, Eltern bekommen also keinen Alarm. Starte die App neu.</string>
+    <string name="nursery_unpaired">Dieses Handy wurde entkoppelt. Kopple es neu, um weiter zu überwachen.</string>
+    <!-- %1$d percent battery. -->
+    <string name="nursery_battery">Akku %1$d %</string>
+    <string name="nursery_battery_charging">%1$d % · lädt</string>
+    <string name="nursery_plug_in">Für die Nacht anschließen</string>
+
+    <!-- Parent monitor. -->
+    <string name="state_quiet">Ruhig</string>
+    <string name="state_stirring">Unruhig</string>
+    <string name="state_crying">Weint</string>
+    <string name="state_baby">Macht Laute</string>
+    <string name="state_sound">Geräusch im Raum</string>
+    <!-- %1$s is a duration like "2 h 14 min". -->
+    <string name="for_duration">seit %1$s</string>
+    <string name="sound_off_until_needed">Ton aus, bis es wichtig ist</string>
+    <string name="hearing_now">du hörst ins Kinderzimmer</string>
+    <string name="hero_sound_off">Ton hier aus</string>
+    <string name="mode_alerts">Alarm: %1$s</string>
+    <string name="mode_live">Alles abspielen</string>
+    <string name="act_watch">Sehen</string>
+    <string name="act_talk">Sprechen</string>
+    <string name="act_glow">Licht</string>
+    <string name="alert_me_for">Alarm bei</string>
+    <string name="am_crying">Weinen</string>
+    <string name="am_crying_body">Nur wenn dein Baby weint. Andere Geräusche, auch Wimmern und Brabbeln, wecken dich nicht.</string>
+    <string name="am_baby">Babylaute</string>
+    <string name="am_baby_body">Weinen, Wimmern, Brabbeln, Lachen oder Rufen. Keine anderen Geräusche.</string>
+    <string name="am_sound">Jedes Geräusch</string>
+    <string name="am_sound_body">Alles, was deutlich lauter ist als sonst im Raum. Ein Ventilator oder weißes Rauschen zählt nicht.</string>
+    <!-- %1$s is a percentage like "40%". -->
+    <string name="hears_now">Hört: %1$s</string>
+    <string name="hears_quiet">ruhiger Raum</string>
+    <string name="hears_crying">Weinen</string>
+    <string name="hears_baby">Babylaute</string>
+    <string name="hears_talking">Sprechen</string>
+    <string name="hears_music">Musik oder Gesang</string>
+    <string name="hears_breathing">Atmen oder Schnarchen</string>
+    <string name="hears_coughing">Husten oder Niesen</string>
+    <string name="hears_noise">andere Geräusche</string>
+    <string name="hears_detail_title">Was das Kinderzimmer hört</string>
+    <string name="hears_detail_open">Details</string>
+    <string name="hears_detail_waiting">Warte auf das Kinderzimmer-Handy…</string>
+    <!-- YAMNet is the name of the sound model; keep it as is. -->
+    <string name="hears_detail_note">Die Namen stammen vom Geräuschmodell YAMNet und sind auf Englisch.</string>
+    <string name="percent">%1$d %</string>
+    <string name="tonight">Heute Nacht</string>
+    <string name="started_monitoring">Überwachung gestartet</string>
+    <!-- %1$s is like "8 s" or "2 min". -->
+    <string name="nursery_battery_short">Kinderzimmer %1$d %</string>
+    <string name="nursery_battery_low">Akku des Kinderzimmer-Handys schwach: %1$d %. Bitte anschließen.</string>
+    <string name="mic_needed_to_talk">Erlaube das Mikrofon, um mit deinem Baby zu sprechen.</string>
+    <string name="stop">Beenden</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="security_problem">Die Identität des Kinderzimmer-Handys konnte nicht bestätigt werden, deshalb hat sich dieses Handy nicht verbunden. Entkopple die Handys und kopple sie neu.</string>
+    <string name="unpaired_body">Das Kinderzimmer-Handy wurde entkoppelt. Kopple es neu, um weiter zu überwachen.</string>
+    <string name="pair_again">Neu koppeln</string>
+
+    <!-- Video. -->
+    <string name="video_live">LIVE</string>
+    <string name="video_starting">Kamera wird eingeschaltet…</string>
+    <string name="video_no_camera">Das Kinderzimmer-Handy hat keinen Kamerazugriff.</string>
+    <string name="video_full">Vollbild</string>
+    <string name="video_exit_full">Vollbild beenden</string>
+    <string name="video_close">Video beenden</string>
+    <string name="video_pin">Anlassen</string>
+    <!-- %1$d minutes. -->
+    <string name="video_auto_off">Aus in %1$d min</string>
+
+    <!-- Alert. -->
+    <!-- %1$s is the baby's name. -->
+    <string name="alert_crying">%1$s weint</string>
+    <string name="alert_baby">%1$s macht Laute</string>
+    <string name="alert_sound">Geräusch im Kinderzimmer</string>
+    <string name="alert_test">Testalarm</string>
+    <!-- %1$s is a duration like 0:12. -->
+    <string name="alert_for">seit %1$s · du hörst ins Kinderzimmer</string>
+    <string name="alert_going">Ich gehe hin</string>
+    <string name="alert_snooze">Alarme 5 Min. pausieren</string>
+    <string name="alert_body">Zum Zuhören tippen</string>
+    <string name="lost_title">Kinderzimmer-Handy nicht erreichbar</string>
+    <string name="lost_body">Prüfe dort WLAN und Strom. Die Überwachung geht weiter, sobald es wieder da ist.</string>
+    <string name="low_battery_title">Akku des Kinderzimmer-Handys schwach</string>
+    <!-- %1$d percent. -->
+    <string name="low_battery_body">Noch %1$d %. Schließ es an, damit die Überwachung weiterläuft.</string>
+
+    <string name="done">Fertig</string>
+    <string name="ev_cry">Weinen</string>
+    <string name="ev_baby">Babylaute</string>
+    <string name="ev_sound">Geräusch</string>
+    <string name="ev_lost">Verbindung verloren</string>
+    <string name="ev_video">Video angesehen</string>
+    <string name="ev_going">Du bist hingegangen</string>
+
+    <!-- Settings. -->
+    <string name="set_alerts">Alarme</string>
+    <string name="set_alert_style">Alarmton</string>
+    <string name="set_alert_loud">Lauter Alarm</string>
+    <string name="set_alert_gentle">Sanfter Ton und Vibration</string>
+    <string name="set_test_alarm">Alarm testen</string>
+    <!-- %1$d minutes. -->
+    <string name="set_minutes">%1$d min</string>
+    <string name="set_video">Video</string>
+    <string name="set_video_auto_off">Video ausschalten nach</string>
+    <string name="set_display">Anzeige</string>
+    <string name="set_night_mode">Nachtfarben</string>
+    <string name="set_show_hears">Zeigen, was im Kinderzimmer zu hören ist</string>
+    <string name="set_show_hears_body">Ein Geräusch-Hinweis auf dem Monitor. Antippen zeigt die häufigsten Geräusche, die das Kinderzimmer-Handy hört. Es sendet sie nur, solange sie angezeigt werden.</string>
+    <string name="set_night_auto">Automatisch</string>
+    <string name="set_night_on">Immer</string>
+    <string name="set_night_off">Aus</string>
+    <string name="set_speaker">Über Lautsprecher abspielen</string>
+    <string name="set_unpair_nursery">Alle Handys entkoppeln</string>
+    <string name="set_unpair_confirm">Entkoppeln? Zum Überwachen musst du dann wieder einen Code scannen.</string>
+    <string name="set_about">Info</string>
+    <string name="set_privacy">Datenschutz: kein Konto, keine Werbung, kein Tracking. Ton und Video gehen verschlüsselt direkt zwischen deinen Handys hin und her. Ein kleiner Cloudflare-Dienst hilft den Handys nur, sich zu finden.</string>
+    <string name="set_safety">Kein Medizinprodukt. Die App überwacht nicht die Atmung und verhindert keinen plötzlichen Kindstod. Halte das Handy und sein Kabel außer Reichweite deines Babys.</string>
+    <string name="set_reliability">Zuverlässigkeit prüfen</string>
+    <string name="set_battery_ok">Akku-Einschränkungen: aus</string>
+    <string name="set_battery_limited">Akku-Einschränkungen können die Überwachung pausieren</string>
+    <string name="set_fix">Beheben</string>
+    <string name="back">Zurück</string>
+
+    <!-- Captions on the store screenshots: short, one line each if possible. -->
+    <string name="shot_pair">Zwei Handys in Sekunden koppeln</string>
+    <string name="shot_quiet">Schlaf ruhig. Es hört für dich zu.</string>
+    <string name="shot_alert">Sofort wissen, wenn dein Baby aufwacht</string>
+    <string name="shot_video">Reinschauen, nur wenn du willst</string>
+    <string name="shot_private">Kostenlos. Kein Konto. Nichts aufgezeichnet.</string>
+    <string name="set_test_gentle">Ton testen</string>
+    <string name="conn_offline_title">Dieses Handy ist offline</string>
+    <string name="conn_offline_body">Schalte WLAN oder mobile Daten ein. Bis dahin erreichen dich keine Alarme.</string>
+    <string name="stop_short">Beenden</string>
+    <string name="nursery_connecting_hint">Hört weiter zu. Alarme gehen raus, sobald das Internet wieder da ist.</string>
+    <string name="nursery_no_parent">Kein Eltern-Handy hört zu</string>
+    <string name="nursery_no_parent_hint">Öffne Baby Monitor auf deinem Handy und tippe auf „Überwachung starten“.</string>
+    <string name="light_title">Licht im Kinderzimmer</string>
+    <string name="light_off">Aus</string>
+    <string name="light_soft">Sanft</string>
+    <string name="light_bright">Hell</string>
+    <string name="light_torch">Taschenlampe</string>
+    <string name="light_torch_hint">Die Taschenlampe ist sehr hell und schaltet sich nach 2 Minuten selbst aus.</string>
+    <string name="video_flip">Kamera wechseln</string>
+    <string name="camera_check">Kamera prüfen</string>
+    <string name="camera_check_hint">Neige das Handy so, dass das ganze Bettchen im Bild ist.</string>
+    <string name="camera_check_front">Frontkamera</string>
+    <string name="camera_check_no_permission">Erlaube die Kamera, um das Bild zu prüfen.</string>
+    <string name="talk_connecting">Verbinde mit dem Kinderzimmer-Handy… gedrückt halten</string>
+    <string name="talk_live">Deine Stimme ist im Kinderzimmer zu hören</string>
+    <string name="listen_volume">Lautstärke</string>
+    <string name="alert_buttons_hint">Ich gehe hin: Alarm aus und Ton hier 10 Min. stumm. Pausieren: 5 Min. keine Alarme, danach wieder aktiv.</string>
+    <string name="sound_mute">Stumm</string>
+    <string name="sound_unmute">Ton an</string>
+    <string name="sound_lowered_howl">Leiser gestellt: Die Handys haben gepfiffen</string>
+    <string name="sound_restore">Wieder lauter</string>
+    <string name="sound_alert_playing">Läuft wegen des Alarms</string>
+    <string name="sound_alert_stop">Ausschalten</string>
+    <string name="sound_muted">Ton hier aus · Alarme bleiben an</string>
+    <string name="night_colours">Nachtfarben</string>
+    <string name="hero_not_hearing">Nichts zu hören</string>
+    <string name="last_heard_at">Zuletzt gehört um %1$s</string>
+    <string name="conn_label_this">Dieses Handy</string>
+    <string name="alarm_again_at">Alarm wieder um %1$s</string>
+    <string name="now_in_nursery">Gerade im Kinderzimmer</string>
+    <string name="sending">Wird gesendet…</string>
+    <string name="light_turn_off">Ausschalten</string>
+    <string name="light_torch_left">Taschenlampe · aus in %1$s</string>
+    <string name="light_hold">halten</string>
+    <string name="light_torch_hold_hint">Zum Einschalten der Taschenlampe gedrückt halten</string>
+    <!-- Status notifications (lock screen). -->
+    <string name="ntf_quiet_named">%1$s · alles ruhig</string>
+    <string name="ntf_quiet">Alles ruhig im Kinderzimmer</string>
+    <string name="ntf_stirring">Etwas Geräusch im Kinderzimmer</string>
+    <string name="ntf_reconnecting_text">Wenn der Timer abläuft, ertönt der Alarm – außer sie ist wieder da</string>
+    <string name="ntf_lost_since">Seit %1$s · WLAN und Strom dort prüfen</string>
+    <string name="ntf_alert_hearing">Du hörst das Kinderzimmer</string>
+    <string name="ntf_going">Unterwegs · Ton hier aus bis %1$s</string>
+    <string name="ntf_quiet_since">Ruhig seit %1$s</string>
+    <string name="ntf_muted_until">Ton hier stumm bis %1$s</string>
+    <string name="ntf_paused_until">Alarme pausiert bis %1$s</string>
+    <string name="ntf_live">Live zuhören</string>
+    <string name="ntf_watching">Kamera ansehen</string>
+    <string name="ntf_battery_charging">Kinderzimmer %1$d % · lädt</string>
+    <string name="ntf_battery_low">Kinderzimmer-Akku schwach: %1$d %</string>
+    <string name="ntf_nursery_title_named">Hört für %1$s zu</string>
+    <string name="ntf_nursery_title">Hört im Kinderzimmer zu</string>
+    <string name="ntf_nursery_offline">Keine Verbindung · verbinde neu…</string>
+    <string name="ntf_nursery_offline_text">Eltern-Handys hören dieses erst wieder, wenn sie zurück ist</string>
+    <string name="ntf_nursery_watching">Kamera an · ein Elternteil schaut zu</string>
+    <string name="ntf_nursery_mic">Mikrofon nicht verfügbar</string>
+    <string name="ntf_nursery_detection">Geräusche werden nicht erkannt · App neu starten</string>
+    <string name="problem_mic">Das Kinderzimmer-Handy kann sein Mikrofon nicht nutzen</string>
+    <string name="problem_mic_body">Bis dahin kein Alarm. Erlaube dort das Mikrofon und starte dann neu.</string>
+    <string name="problem_detection">Das Kinderzimmer-Handy kann keine Geräusche erkennen</string>
+    <string name="problem_detection_body">Bis dahin kein Alarm. Starte die App auf dem Kinderzimmer-Handy neu.</string>
+    <string name="ntf_mute">30 Min. stumm</string>
+    <string name="ntf_unmute">Ton an</string>
+    <string name="ntf_stop">Beenden</string>
+    <string name="stop_monitoring">Überwachung beenden</string>
+    <string name="stopped_here">Hier beendet · %1$s hört weiter zu</string>
+    <string name="stop_it_too">Dort auch beenden</string>
+    <string name="stopping_nursery">Kinderzimmer-Handy wird beendet…</string>
+    <string name="stopped_both">Beide Handys beendet</string>
+    <string name="stop_nursery_unreachable">%1$s ist nicht erreichbar. Beende es dort.</string>
+    <string name="mode_baby">Kinderzimmer-Handy</string>
+    <string name="mode_parent">Eltern-Handy</string>
+    <string name="mode_back">Kinderzimmer-Handy oder Eltern-Handy</string>
+    <string name="interrupted_parent">Überwachung um %1$s unerwartet beendet</string>
+    <string name="interrupted_baby">Zuhören um %1$s unerwartet beendet</string>
+    <string name="interrupted_body">Die App wurde geschlossen oder das Handy neu gestartet. Gerade wird nichts überwacht.</string>
+    <string name="interrupted_start">Neu starten</string>
+    <string name="interrupted_dismiss">OK</string>
+    <string name="picker_title">Welches Kinderzimmer-Handy?</string>
+    <string name="picker_add">Kinderzimmer-Handy hinzufügen</string>
+    <string name="home_start">Starten</string>
+    <string name="home_listen_to">Auf %1$s hören</string>
+    <string name="picker_one_at_a_time">Du hörst immer nur ein Kinderzimmer-Handy. %1$s meldet dir dann nichts.</string>
+    <string name="bp_start_listening_hint">Öffne Baby Monitor auf %1$s und tippe auf „Zuhören starten“.</string>
+    <string name="state_monitoring">Überwachung läuft</string>
+    <string name="bp_checking">Wird geprüft …</string>
+    <string name="strip_checking">Verbindung wird geprüft …</string>
+    <string name="conn_live">Live</string>
+    <string name="switch_baby_phone">Kinderzimmer-Handy wechseln</string>
+    <string name="st_not_monitoring">Keine Überwachung</string>
+    <string name="st_checking_title">Kinderzimmer-Handy wird gesucht …</string>
+    <string name="st_checking_body">Dauert meist nur eine Sekunde.</string>
+    <string name="st_off_title">Das Kinderzimmer-Handy hört nicht zu</string>
+    <string name="st_stopped_title">Das Kinderzimmer-Handy hört nicht mehr zu</string>
+    <string name="st_stopped_body">Jemand hat es um %1$s auf dem Kinderzimmer-Handy beendet. Kein Alarm.</string>
+    <string name="st_stop_here">Hier auch beenden</string>
+    <string name="st_dropped_title">Verbindung zum Kinderzimmer-Handy verloren</string>
+    <string name="st_dropped_body">Neue Verbindung wird aufgebaut · Alarm in %1$d s</string>
+    <string name="st_lost_body">Seit %1$s. Prüfe dort Strom und WLAN.</string>
+    <string name="st_pause_alarm">Alarm 5 Min. pausieren</string>
+    <string name="listened_by">Hören gerade zu</string>
+    <string name="ntf_listened_by">Hören gerade zu: %1$s</string>
+    <string name="set_baby_phones">Kinderzimmer-Handys</string>
+    <string name="set_parent_phones">Eltern-Handys</string>
+    <string name="set_unpair_short">Entkoppeln</string>
+    <string name="st_chime_when_on">Wir spielen einen Ton, sobald es startet.</string>
+    <string name="st_chime_when_back">Wir spielen einen Ton, sobald es wieder da ist.</string>
+    <string name="bp_unreachable_since">Nicht erreichbar · seit %1$s</string>
+    <string name="bp_unreachable_hint">%1$s ist weg, ohne gestoppt zu werden. Prüfe, ob es Strom und WLAN hat und Baby Monitor dort noch offen ist.</string>
+    <string name="bp_not_listening">Hört nicht zu</string>
+    <string name="bp_not_listening_since">Hört nicht zu · seit %1$s</string>
+    <string name="bp_unknown">Prüfen fehlgeschlagen</string>
+    <string name="bp_offline_hint">Prüfe WLAN oder mobile Daten. %1$s hört vielleicht trotzdem zu.</string>
+    <string name="bp_unknown_hint">Der Server von Baby Monitor hat nicht geantwortet. Neuer Versuch …</string>
+    <string name="home_waiting_for">Warte auf %1$s</string>
+    <string name="home_waiting_connection">Warte auf Verbindung</string>
+    <string name="home_trying_again">Neuer Versuch …</string>
+    <string name="pair_show_code">Lieber einen Code zeigen</string>
+    <string name="pair_code_failed">Gerade kein Code. Scanne den QR-Code oder versuch es noch mal.</string>
+    <string name="approve_title">%1$s möchte zuhören</string>
+    <string name="approve_someone">Ein Handy</string>
+    <string name="approve_body">Erlaube nur ein Handy, das du kennst. Es hört das Kinderzimmer und kann die Kamera einschalten.</string>
+    <string name="approve_via_qr">Hat den QR-Code gescannt</string>
+    <string name="approve_via_code">Hat den Code eingegeben</string>
+    <string name="approve_check">Nur erlauben, wenn das andere Handy %1$s zeigt.</string>
+    <string name="approve_allow">Erlauben</string>
+    <string name="approve_deny">Ablehnen</string>
+    <string name="wait_title">Warte auf die Freigabe am Kinderzimmer-Handy…</string>
+    <string name="wait_body">Prüfe, ob das Kinderzimmer-Handy diese Zahl zeigt, und tippe dort auf „Erlauben“.</string>
+    <string name="err_not_approved">Das Kinderzimmer-Handy hat dieses Handy nicht erlaubt. Versuch es noch mal.</string>
+    <string name="pairing_request_body">Öffne Baby Monitor, um es zu erlauben oder abzulehnen.</string>
+    <string name="nursery_headline_offline">Nicht verbunden</string>
+    <string name="nursery_headline_no_mic">Hört den Raum nicht</string>
+    <string name="nursery_headline_unpaired">Nicht gekoppelt</string>
+    <string name="ev_cry_missed">Weinen ohne Verbindung</string>
+    <string name="ev_baby_missed">Babylaute ohne Verbindung</string>
+    <string name="ev_sound_missed">Geräusch ohne Verbindung</string>
+    <string name="cry_missed_title">%1$s hat geweint, während die Handys getrennt waren</string>
+    <string name="baby_missed_title">%1$s hat Laute gemacht, während die Handys getrennt waren</string>
+    <string name="sound_missed_title">Im Kinderzimmer gab es ein Geräusch, während die Handys getrennt waren</string>
+    <string name="cry_missed_body">Es war vorbei, bevor die Meldung durchkam. Es steht im Protokoll der Nacht.</string>
+</resources>

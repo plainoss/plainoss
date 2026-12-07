@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A crescent moon and stars over a crib rail: Moonlight indigo and amber (matches the iOS icon). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#F4B968" android:pathData="M59.41,25.23 A15,15 0 1,0 76.21,44.82 A13,13 0 0,1 59.41,25.23 Z" />
+    <path android:fillColor="#F4B968" android:pathData="M37,31.5 Q37,35 40.5,35 Q37,35 37,38.5 Q37,35 33.5,35 Q37,35 37,31.5 Z" />
+    <path android:fillColor="#F4B968" android:pathData="M46,22.8 Q46,25 48.2,25 Q46,25 46,27.2 Q46,25 43.8,25 Q46,25 46,22.8 Z" />
+    <path android:fillColor="#F4B968" android:pathData="M33,48.2 Q33,50 34.8,50 Q33,50 33,51.8 Q33,50 31.2,50 Q33,50 33,48.2 Z" />
+    <path android:fillColor="#E9E6F7" android:pathData="M31,63.5 h46 a1.75,1.75 0 0 1 0,3.5 h-46 a1.75,1.75 0 0 1 0,-3.5 Z" />
+    <path android:fillColor="#E9E6F7" android:pathData="M31,76.5 h46 a1.75,1.75 0 0 1 0,3.5 h-46 a1.75,1.75 0 0 1 0,-3.5 Z" />
+    <path android:fillColor="#E9E6F7" android:pathData="M31.25,60 a1.75,1.75 0 0 1 1.75,1.75 v22.5 a1.75,1.75 0 0 1 -3.5,0 v-22.5 a1.75,1.75 0 0 1 1.75,-1.75 Z" />
+    <path android:fillColor="#E9E6F7" android:pathData="M76.75,60 a1.75,1.75 0 0 1 1.75,1.75 v22.5 a1.75,1.75 0 0 1 -3.5,0 v-22.5 a1.75,1.75 0 0 1 1.75,-1.75 Z" />
+    <path android:fillColor="#E9E6F7" android:pathData="M38,66 h2.4 v11.5 h-2.4 Z" />
+    <path android:fillColor="#E9E6F7" android:pathData="M44,66 h2.4 v11.5 h-2.4 Z" />
+    <path android:fillColor="#E9E6F7" android:pathData="M50,66 h2.4 v11.5 h-2.4 Z" />
+    <path android:fillColor="#E9E6F7" android:pathData="M56,66 h2.4 v11.5 h-2.4 Z" />
+    <path android:fillColor="#E9E6F7" android:pathData="M62,66 h2.4 v11.5 h-2.4 Z" />
+    <path android:fillColor="#E9E6F7" android:pathData="M68,66 h2.4 v11.5 h-2.4 Z" />
+</vector>

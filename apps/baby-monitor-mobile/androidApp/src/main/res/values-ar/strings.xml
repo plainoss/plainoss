@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">التنبيهات</string>
+    <string name="channel_alerts_description">ضجيج في غرفة الطفل وانقطاع الاتصال وانخفاض البطارية</string>
+    <string name="channel_status">المراقبة</string>
+    <string name="channel_status_description">يظهر أثناء قيام هذا الهاتف بالمراقبة</string>
+
+    <string name="notification_stopped_title">توقفت المراقبة</string>
+    <string name="notification_stopped_text">أوقفها Android في الخلفية. انقر للاستئناف.</string>
+
+    <string name="stop_confirm_title">إيقاف المراقبة؟</string>
+    <string name="stop_confirm_text">لن تسمع هواتف الوالدين غرفة الطفل بعد الآن.</string>
+    <string name="stop_confirm_text_parent">سيتوقف هذا الهاتف عن الاستماع. يواصل هاتف الطفل الاستماع ما لم توقفه أيضًا.</string>
+    <string name="stop_confirm_yes">إيقاف</string>
+    <string name="stop_confirm_no">مواصلة الاستماع</string>
+</resources>

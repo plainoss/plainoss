@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">الرٹ</string>
+    <string name="channel_alerts_description">بچے کے کمرے میں شور، کنکشن ٹوٹنا اور کم بیٹری</string>
+    <string name="channel_status">نگرانی</string>
+    <string name="channel_status_description">جب یہ فون نگرانی کر رہا ہو تو دکھائی دیتا ہے</string>
+
+    <string name="notification_stopped_title">نگرانی رک گئی</string>
+    <string name="notification_stopped_text">Android نے اسے بیک گراؤنڈ میں بند کر دیا۔ دوبارہ شروع کرنے کے لیے تھپتھپائیں۔</string>
+
+    <string name="stop_confirm_title">نگرانی روک دیں؟</string>
+    <string name="stop_confirm_text">والدین کے فون اب بچے کا کمرہ نہیں سن سکیں گے۔</string>
+    <string name="stop_confirm_text_parent">یہ فون سننا بند کر دے گا۔ جب تک آپ اسے بھی نہ روکیں، بچے کا فون سنتا رہے گا۔</string>
+    <string name="stop_confirm_yes">روکیں</string>
+    <string name="stop_confirm_no">سنتے رہیں</string>
+</resources>

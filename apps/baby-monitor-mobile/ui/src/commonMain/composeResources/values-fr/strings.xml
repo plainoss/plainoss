@@ -194,7 +194,6 @@
     <string name="set_night_auto">Automatique</string>
     <string name="set_night_on">Toujours</string>
     <string name="set_night_off">Désactivées</string>
-    <string name="set_speaker">Utiliser le haut-parleur</string>
     <string name="set_unpair_nursery">Dissocier tous les téléphones</string>
     <string name="set_unpair_confirm">Dissocier ? Il faudra scanner un nouveau code pour reprendre la surveillance.</string>
     <string name="set_about">À propos</string>

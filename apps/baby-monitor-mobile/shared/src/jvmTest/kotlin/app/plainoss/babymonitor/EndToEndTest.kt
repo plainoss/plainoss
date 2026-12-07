@@ -48,6 +48,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -159,6 +160,59 @@ class EndToEndTest {
         assertIs<NurseryPairingState.Paired>(flow.state.value)
         assertEquals(s.room, join.getCompleted().roomId)
         flow.stop()
+    }
+
+    @Test
+    fun aParentThatLostItsPairingAsksAgainAndBothPhonesMoveOnWithTheNewKey() = runTest {
+        val s = Scenario(this)
+        val first = s.pair()
+        // The parent phone forgets the pairing (a dev build, data restored); the room still has it.
+        s.parent.store.forgetPairings()
+        advanceTimeBy(60_000)
+        val flow = s.nursery.nurseryPairing()
+        flow.start()
+        runCurrent()
+        val ready = assertIs<NurseryPairingState.Ready>(flow.state.value)
+        val join = backgroundScope.async { s.parent.parentPairing().joinWithScan(ready.invite.link(), "Mila") }
+        runCurrent()
+        // It asks like a new phone, so the baby phone learns the key of the code it scanned.
+        val request = s.nursery.parentRequests.requests.value.single()
+        assertEquals(first.myDeviceId, request.id)
+        s.nursery.approveParent(request.id)
+        runCurrent()
+        advanceTimeBy(ParentPairingFlow.APPROVAL_POLL_MS)
+        runCurrent()
+        val again = join.getCompleted()
+        // The baby phone's screen moves on by itself.
+        assertIs<NurseryPairingState.Paired>(flow.state.value)
+        assertNotEquals(first.pairKey, again.pairKey)
+        assertEquals(again.pairKey, s.nursery.store.pairings.nursery!!.parentKeys.getValue(again.myDeviceId).key)
+        flow.stop()
+    }
+
+    @Test
+    fun aReturningParentApprovedAfterTheBabyPhoneReopenedItsScreenStillMovesItOn() = runTest {
+        val s = Scenario(this)
+        s.pair()
+        s.parent.store.forgetPairings()
+        val first = s.nursery.nurseryPairing()
+        first.start()
+        runCurrent()
+        val ready = assertIs<NurseryPairingState.Ready>(first.state.value)
+        val join = backgroundScope.async { s.parent.parentPairing().joinWithScan(ready.invite.link(), "Mila") }
+        runCurrent()
+        // The baby phone leaves the screen and opens it again: the returning parent waits outside the room now.
+        first.stop()
+        val again = s.nursery.nurseryPairing()
+        again.start()
+        runCurrent()
+        s.nursery.approveParent(s.nursery.parentRequests.requests.value.single().id)
+        runCurrent()
+        advanceTimeBy(ParentPairingFlow.APPROVAL_POLL_MS)
+        runCurrent()
+        assertTrue(join.isCompleted)
+        assertIs<NurseryPairingState.Paired>(again.state.value)
+        again.stop()
     }
 
     @Test

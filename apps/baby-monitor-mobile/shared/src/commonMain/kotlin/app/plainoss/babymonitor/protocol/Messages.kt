@@ -36,6 +36,8 @@ data class DeviceInfo(
     val pub: String? = null,
     val name: String = "",
     val role: Role? = null,
+    /** When it joined the room, or last paired again (server clock). */
+    val pairedAt: Long? = null,
     val online: Boolean = false,
     val listening: Boolean = false,
     val lastSeen: Long? = null,

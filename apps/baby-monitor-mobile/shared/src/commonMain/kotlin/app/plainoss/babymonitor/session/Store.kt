@@ -117,7 +117,6 @@ data class Settings(
     val alertStyle: String = AlertStyle.LOUD.name,
     val videoAutoStopMinutes: Int = 10,
     val nightMode: String = "auto",
-    val loudspeaker: Boolean = true,
     /** Nursery: last night-light brightness (used when the light is turned on) and camera choice. */
     val glowLevel: Float = NightLight.DEFAULT_LEVEL,
     val frontCamera: Boolean = false,

@@ -194,7 +194,6 @@
     <string name="set_night_auto">自動</string>
     <string name="set_night_on">一律開啟</string>
     <string name="set_night_off">關閉</string>
-    <string name="set_speaker">透過揚聲器播放</string>
     <string name="set_unpair_nursery">解除所有手機的配對</string>
     <string name="set_unpair_confirm">要解除配對嗎？之後需要重新掃描代碼才能監測。</string>
     <string name="set_about">關於</string>

@@ -170,7 +170,6 @@
     <string name="set_night_auto">Otomatik</string>
     <string name="set_night_on">Her zaman</string>
     <string name="set_night_off">Kapalı</string>
-    <string name="set_speaker">Hoparlörden çal</string>
     <string name="set_unpair_nursery">Tüm telefonların eşlemesini kaldır</string>
     <string name="set_unpair_confirm">Eşleme kaldırılsın mı? İzlemek için yeniden kod taramanız gerekir.</string>
     <string name="set_about">Hakkında</string>

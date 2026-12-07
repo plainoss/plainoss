@@ -194,7 +194,6 @@
     <string name="set_night_auto">Automático</string>
     <string name="set_night_on">Siempre</string>
     <string name="set_night_off">Desactivados</string>
-    <string name="set_speaker">Usar el altavoz</string>
     <string name="set_unpair_nursery">Desvincular todos los teléfonos</string>
     <string name="set_unpair_confirm">¿Desvincular? Tendrás que volver a escanear un código para vigilar.</string>
     <string name="set_about">Información</string>

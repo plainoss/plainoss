@@ -114,9 +114,6 @@ interface MediaPlatform {
 
     /** Nursery: the flashlight on or off, whether or not the camera runs. */
     fun setTorch(on: Boolean)
-
-    /** Speaker routing on the parent: true = loudspeaker, false = earpiece/headset. */
-    fun setLoudspeaker(on: Boolean)
 }
 
 /** Loudest playback boost (about +12 dB): WebRTC limits the result, so speech stays clean. */

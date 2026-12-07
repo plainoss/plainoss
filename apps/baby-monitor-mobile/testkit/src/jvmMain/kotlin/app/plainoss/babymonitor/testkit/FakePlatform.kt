@@ -150,7 +150,6 @@ class FakeMedia(val hub: MediaHub, private val scope: CoroutineScope? = null) : 
     var micAvailable = true
     var micDelivers = true
     private var micJob: Job? = null
-    var speakerOn = true
     val created = mutableListOf<FakePeer>()
 
     override fun createPeer(config: PeerConfig, listener: PeerListener): Peer =
@@ -180,7 +179,6 @@ class FakeMedia(val hub: MediaHub, private val scope: CoroutineScope? = null) : 
     var torchOn = false
     override fun setCameraFacing(front: Boolean) { frontCamera = front }
     override fun setTorch(on: Boolean) { torchOn = on }
-    override fun setLoudspeaker(on: Boolean) { speakerOn = on }
 
     fun feed(pcm: ShortArray) { micCallback?.invoke(pcm, pcm.size) }
 }

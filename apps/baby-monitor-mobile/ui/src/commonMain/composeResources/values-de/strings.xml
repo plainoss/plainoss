@@ -194,7 +194,6 @@
     <string name="set_night_auto">Automatisch</string>
     <string name="set_night_on">Immer</string>
     <string name="set_night_off">Aus</string>
-    <string name="set_speaker">Über Lautsprecher abspielen</string>
     <string name="set_unpair_nursery">Alle Handys entkoppeln</string>
     <string name="set_unpair_confirm">Entkoppeln? Zum Überwachen musst du dann wieder einen Code scannen.</string>
     <string name="set_about">Info</string>

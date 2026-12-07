@@ -194,7 +194,6 @@
     <string name="set_night_auto">自动</string>
     <string name="set_night_on">始终开启</string>
     <string name="set_night_off">关闭</string>
-    <string name="set_speaker">通过扬声器播放</string>
     <string name="set_unpair_nursery">取消所有手机的配对</string>
     <string name="set_unpair_confirm">要取消配对吗？之后需要重新扫描代码才能监护。</string>
     <string name="set_about">关于</string>

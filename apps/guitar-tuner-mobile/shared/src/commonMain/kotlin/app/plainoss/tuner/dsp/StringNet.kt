@@ -8,7 +8,6 @@ import kotlin.math.log2
 import kotlin.math.max
 import kotlin.math.pow
 import kotlin.math.roundToInt
-import kotlin.math.tanh
 
 /**
  * A small learned listener that says whether a plucked guitar or bass string is sounding and
@@ -89,11 +88,15 @@ class StringNet(val sampleRate: Int, weights: List<FloatArray> = StringNetWeight
     var stringLogit: Float = 0f
         private set
 
-    private val stacked = FloatArray(inputs * pitchBins)
-    private val a1 = FloatArray(channels * pitchBins)
-    private val a2 = FloatArray(channels * pitchBins)
+    private val pad = kernel / 2
+    // Activations are laid out [candidate][channel], so that a convolution tap window and a GRU
+    // input are contiguous; the convolution inputs carry `pad` zero candidates at both ends.
+    private val stacked = FloatArray((pitchBins + 2 * pad) * inputs)
+    private val a1 = FloatArray((pitchBins + 2 * pad) * channels)
+    private val a2 = FloatArray(pitchBins * channels)
+    private val conv1 = tapsFirst(w[0], channels, inputs)
+    private val conv2 = tapsFirst(w[2], channels, channels)
     private val state = FloatArray(pitchBins * hidden)
-    private val column = FloatArray(channels)
     private val gateIn = FloatArray(3 * hidden)
     private val gateState = FloatArray(3 * hidden)
     private val semitones = FloatArray(fineBins / FINE)
@@ -132,7 +135,7 @@ class StringNet(val sampleRate: Int, weights: List<FloatArray> = StringNetWeight
         bandStart[fineBins] = weightsList.size
         bandWeight = weightsList.toDoubleArray()
         require(w.size == 21 && w[4].size == 3 * hidden * channels && w[12].size == head * (3 * hidden + coarse + LEVEL_ALPHAS.size)) { "Weights do not match the network layout" }
-        for (p in 0 until pitchBins) stacked[HARMONICS.size * pitchBins + p] = -1f + 2f * p / (pitchBins - 1)
+        for (p in 0 until pitchBins) stacked[(p + pad) * inputs + HARMONICS.size] = -1f + 2f * p / (pitchBins - 1)
     }
 
     /** Takes one sample; true when this sample completed a step and the outputs are new. */
@@ -188,22 +191,18 @@ class StringNet(val sampleRate: Int, weights: List<FloatArray> = StringNetWeight
     }
 
     private fun forward() {
-        for (h in HARMONICS.indices) {
-            val shift = SHIFTS[h]
-            val base = h * pitchBins
-            for (p in 0 until pitchBins) {
-                val b = p + shift
-                stacked[base + p] = if (b in 0 until fineBins) features[b] else 0f
-            }
-        }
-        for (i in LEVEL_ALPHAS.indices) stacked.fill(levelInputs[i], (HARMONICS.size + 1 + i) * pitchBins, (HARMONICS.size + 2 + i) * pitchBins)
-        conv(stacked, inputs, w[0], w[1], a1, channels)
-        conv(a1, channels, w[2], w[3], a2, channels)
-        // One GRU step per candidate pitch, the same weights for all.
         for (p in 0 until pitchBins) {
-            for (c in 0 until channels) column[c] = a2[c * pitchBins + p]
-            gru(column, channels, state, p * hidden, hidden, w[4], w[5], w[6], w[7], gateIn, gateState)
+            val base = (p + pad) * inputs
+            for (h in HARMONICS.indices) {
+                val b = p + SHIFTS[h]
+                stacked[base + h] = if (b in 0 until fineBins) features[b] else 0f
+            }
+            for (i in LEVEL_ALPHAS.indices) stacked[base + HARMONICS.size + 1 + i] = levelInputs[i]
         }
+        conv(stacked, inputs, conv1, w[1], a1, pad * channels)
+        conv(a1, channels, conv2, w[3], a2, 0)
+        // One GRU step per candidate pitch, the same weights for all.
+        for (p in 0 until pitchBins) gru(a2, p * channels, channels, state, p * hidden, hidden, w[4], w[5], w[6], w[7], gateIn, gateState)
         // Salience: 3 wide over the candidates.
         var best = 0
         var top = Float.NEGATIVE_INFINITY
@@ -248,50 +247,76 @@ class StringNet(val sampleRate: Int, weights: List<FloatArray> = StringNetWeight
         }
         for (i in LEVEL_ALPHAS.indices) pooled[3 * hidden + coarse + i] = levelInputs[i]
         linear(pooled, w[12], w[13], dense, relu = true)
-        gru(dense, head, memory, 0, head, w[14], w[15], w[16], w[17], memoryIn, memoryState)
+        gru(dense, 0, head, memory, 0, head, w[14], w[15], w[16], w[17], memoryIn, memoryState)
         linear(memory, w[18], w[19], one, relu = false)
         stringLogit = one[0]
         stringProbability = 1f / (1f + exp(-stringLogit))
     }
 
-    /** 1-D convolution over the candidates, zero-padded, then ReLU. Layouts: [channel][candidate], weights [out][in][tap]. */
-    private fun conv(x: FloatArray, cin: Int, weight: FloatArray, bias: FloatArray, y: FloatArray, cout: Int) {
-        val pad = kernel / 2
-        for (o in 0 until cout) {
-            val yBase = o * pitchBins
-            for (p in 0 until pitchBins) y[yBase + p] = bias[o]
-            for (c in 0 until cin) {
-                val wBase = (o * cin + c) * kernel
-                val xBase = c * pitchBins
-                for (t in 0 until kernel) {
-                    val weightT = weight[wBase + t]
-                    val shift = t - pad
-                    for (p in max(0, -shift) until pitchBins - max(0, shift)) y[yBase + p] += weightT * x[xBase + p + shift]
-                }
-            }
-            for (p in 0 until pitchBins) if (y[yBase + p] < 0f) y[yBase + p] = 0f
+    /** Convolution weights [out][in][tap] reordered to [out][tap][in], the order of a window of [x]. */
+    private fun tapsFirst(weight: FloatArray, cout: Int, cin: Int): FloatArray {
+        val taps = weight.size / (cout * cin)
+        return FloatArray(weight.size) { i ->
+            val o = i / (taps * cin)
+            val t = i % (taps * cin) / cin
+            val c = i % cin
+            weight[(o * cin + c) * taps + t]
         }
     }
 
-    /** One GRU step (gates r, z, n as in PyTorch) on [h] at [at]. */
+    /**
+     * 1-D convolution over the candidates, then ReLU. [x] is [candidate + pad][cin] with zero
+     * candidates at both ends, [weight] from [tapsFirst]; writes [candidate][cout] into [y] from
+     * [yAt] on.
+     */
+    private fun conv(x: FloatArray, cin: Int, weight: FloatArray, bias: FloatArray, y: FloatArray, yAt: Int) {
+        val cout = bias.size
+        val span = kernel * cin
+        for (p in 0 until pitchBins) {
+            val xBase = p * cin
+            val yBase = yAt + p * cout
+            for (o in 0 until cout) {
+                val v = bias[o] + dot(weight, o * span, x, xBase, span)
+                y[yBase + o] = if (v < 0f) 0f else v
+            }
+        }
+    }
+
+    /** Σ a[ao + i]·b[bo + i] over [n], four sums at a time: the hot loop of every layer. */
+    private fun dot(a: FloatArray, ao: Int, b: FloatArray, bo: Int, n: Int): Float {
+        var s0 = 0f
+        var s1 = 0f
+        var s2 = 0f
+        var s3 = 0f
+        var i = 0
+        val end = n - 3
+        while (i < end) {
+            s0 += a[ao + i] * b[bo + i]
+            s1 += a[ao + i + 1] * b[bo + i + 1]
+            s2 += a[ao + i + 2] * b[bo + i + 2]
+            s3 += a[ao + i + 3] * b[bo + i + 3]
+            i += 4
+        }
+        while (i < n) {
+            s0 += a[ao + i] * b[bo + i]
+            i++
+        }
+        return (s0 + s1) + (s2 + s3)
+    }
+
+    /** One GRU step (gates r, z, n as in PyTorch) on [h] at [at], input [x] at [xAt]. */
     private fun gru(
-        x: FloatArray, n: Int, h: FloatArray, at: Int, size: Int,
+        x: FloatArray, xAt: Int, n: Int, h: FloatArray, at: Int, size: Int,
         wih: FloatArray, whh: FloatArray, bih: FloatArray, bhh: FloatArray, gi: FloatArray, gh: FloatArray,
     ) {
         for (o in 0 until 3 * size) {
-            var s = bih[o]
-            val base = o * n
-            for (i in 0 until n) s += wih[base + i] * x[i]
-            gi[o] = s
-            var u = bhh[o]
-            val hBase = o * size
-            for (i in 0 until size) u += whh[hBase + i] * h[at + i]
-            gh[o] = u
+            gi[o] = bih[o] + dot(wih, o * n, x, xAt, n)
+            gh[o] = bhh[o] + dot(whh, o * size, h, at, size)
         }
         for (i in 0 until size) {
             val r = sigmoid(gi[i] + gh[i])
             val z = sigmoid(gi[size + i] + gh[size + i])
-            val c = tanh(gi[2 * size + i] + r * gh[2 * size + i])
+            val c = 2f * sigmoid(2f * (gi[2 * size + i] + r * gh[2 * size + i])) - 1f
             h[at + i] = (1f - z) * c + z * h[at + i]
         }
     }
@@ -299,14 +324,20 @@ class StringNet(val sampleRate: Int, weights: List<FloatArray> = StringNetWeight
     private fun linear(x: FloatArray, weight: FloatArray, bias: FloatArray, y: FloatArray, relu: Boolean) {
         val n = x.size
         for (o in y.indices) {
-            var s = bias[o]
-            val base = o * n
-            for (i in 0 until n) s += weight[base + i] * x[i]
+            val s = bias[o] + dot(weight, o * n, x, 0, n)
             y[o] = if (relu && s < 0f) 0f else s
         }
     }
 
-    private fun sigmoid(x: Float): Float = 1f / (1f + exp(-x))
+    /** The logistic function from a table, linear between entries: within 1e-6 of the exact value. */
+    private fun sigmoid(x: Float): Float {
+        if (x <= -SIGMOID_RANGE) return 0f
+        if (x >= SIGMOID_RANGE) return 1f
+        val at = (x + SIGMOID_RANGE) * SIGMOID_STEPS
+        val i = at.toInt()
+        val lo = SIGMOID[i]
+        return lo + (at - i) * (SIGMOID[i + 1] - lo)
+    }
 
     private fun bandHz(band: Int): Double = 440.0 * 2.0.pow((firstMidi + band.toDouble() / FINE - 69) / 12.0)
 
@@ -322,6 +353,10 @@ class StringNet(val sampleRate: Int, weights: List<FloatArray> = StringNetWeight
         private val LEVEL_ALPHAS = doubleArrayOf(1.0 / 141.0, 1.0 / 24.0)
         private const val LEVEL_CLIP = 30.0
         private const val LEVEL_SCALE = 10.0
+        private const val SIGMOID_RANGE = 16f
+        /** Table entries per unit. */
+        private const val SIGMOID_STEPS = 128f
+        private val SIGMOID = FloatArray((2 * SIGMOID_RANGE * SIGMOID_STEPS).toInt() + 2) { (1.0 / (1.0 + exp(SIGMOID_RANGE - it / SIGMOID_STEPS.toDouble()))).toFloat() }
         private val SHIFTS = IntArray(HARMONICS.size) { (12 * FINE * log2(HARMONICS[it])).roundToInt() }
 
         private fun nextPowerOfTwo(n: Int): Int {

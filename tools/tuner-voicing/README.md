@@ -8,7 +8,8 @@ pitch it names. Results are in the app's README.
 
 ## The network
 
-19 715 parameters, about 1.6 million multiply-adds per step, 0.16 ms on a laptop JVM.
+19 715 parameters, about 1.6 million multiply-adds per step: 0.12 ms on a laptop JVM, 1.3 ms on a
+Pixel 10 Pro (Android runs these loops about ten times slower than a desktop JVM).
 
 - Input: 279 bands, three per semitone from A0 up, as log power minus the frame's mean
   (`features.py`; the same code in Kotlin, at any sample rate), and the frame's level against

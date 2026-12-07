@@ -3,6 +3,7 @@ package app.plainoss.tuner.state
 import app.plainoss.tuner.audio.AudioInput
 import app.plainoss.tuner.audio.TonePlayer
 import app.plainoss.tuner.dsp.PitchTracker
+import app.plainoss.tuner.dsp.TrackerOptions
 import app.plainoss.tuner.music.Instrument
 import app.plainoss.tuner.music.Pitches
 import app.plainoss.tuner.music.Tuning
@@ -101,6 +102,8 @@ class TunerController(
         listenJob = scope.launch {
             var instrument: Instrument? = null
             var tracker: PitchTracker? = null
+            var targetsFor: Triple<Tuning, Int, DetectMode>? = null
+            var targets: DoubleArray? = null
             var wasMuted = false
             var restarts = 0
             while (true) {
@@ -111,9 +114,23 @@ class TunerController(
                             val tuningNow = engine.tuning
                             if (tracker == null || instrument != tuningNow.instrument) {
                                 instrument = tuningNow.instrument
-                                tracker = PitchTracker(audio.sampleRate, if (tuningNow.instrument.needsLongWindow) 8192 else 4096)
+                                tracker = PitchTracker(
+                                    audio.sampleRate,
+                                    if (tuningNow.instrument.needsLongWindow) 8192 else 4096,
+                                    options = TrackerOptions.StringLed,
+                                )
                             }
                             val t = tracker!!
+                            // The strings being tuned steer the tracker away from other sounds;
+                            // chromatic mode has no strings.
+                            val settingsNow = engine.settings
+                            val key = Triple(tuningNow, settingsNow.a4, settingsNow.mode)
+                            if (key != targetsFor) {
+                                targetsFor = key
+                                targets = if (settingsNow.mode == DetectMode.Chromatic) null
+                                else tuningNow.notes.distinct().map { Pitches.hz(it, settingsNow.a4.toDouble()) }.toDoubleArray()
+                            }
+                            t.targetsHz = targets
                             var reading = t.process(chunk) ?: return@mapNotNull null
                             val now = nowMs()
                             if (now < mutedUntilMs) {

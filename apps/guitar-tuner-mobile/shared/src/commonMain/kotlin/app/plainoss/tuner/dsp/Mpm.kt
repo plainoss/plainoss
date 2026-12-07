@@ -7,8 +7,11 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-/** A single-frame pitch estimate. [clarity] is the NSDF peak height, 1 for a perfectly periodic frame. */
-data class PitchEstimate(val hz: Double, val clarity: Double)
+/**
+ * A single-frame pitch estimate. [clarity] is the NSDF peak height, 1 for a perfectly periodic
+ * frame. [fromHarmonics]: found by [StringHarmonics] where the period was unclear.
+ */
+data class PitchEstimate(val hz: Double, val clarity: Double, val fromHarmonics: Boolean = false)
 
 /**
  * McLeod Pitch Method (McLeod & Wyvill, "A smarter way to find pitch", 2005) on frames of
@@ -27,6 +30,7 @@ class Mpm(
     val minHz: Double = 27.0,
     val maxHz: Double = 1600.0,
     private val keyThreshold: Double = 0.9,
+    private val options: TrackerOptions = TrackerOptions(),
 ) {
     private val minLag = max(2, floor(sampleRate / maxHz).toInt())
     private val maxLag = min(windowSize - 2, ceil(sampleRate / minHz).toInt())
@@ -43,6 +47,7 @@ class Mpm(
     private val peaks = IntArray(maxLag / 2 + 1)
     private val noisePower = DoubleArray(autocorrelation.bins)
     private var noiseLearned = false
+    private val harmonics = if (options.stringLead) StringHarmonics(sampleRate, windowSize) else null
 
     /**
      * Learns [frame] as background (hum, rumble, room noise). Later [detect] calls subtract the
@@ -66,17 +71,20 @@ class Mpm(
         for (i in 0 until windowSize) signal[i] = frame[i] - mean
     }
 
-    /** Estimates the pitch of the first [windowSize] samples of [frame], or null if none is found. */
-    fun detect(frame: FloatArray): PitchEstimate? {
+    /**
+     * Estimates the pitch of the first [windowSize] samples of [frame], or null if none is found.
+     * With [targetsHz] and [TrackerOptions.preferTargets], a key maximum near a target wins over
+     * a stronger one elsewhere.
+     */
+    fun detect(frame: FloatArray, targetsHz: DoubleArray? = null): PitchEstimate? {
         removeMean(frame)
         var energy = 0.0
         for (i in 0 until windowSize) energy += signal[i] * signal[i]
         if (energy <= 0.0) return null
-        autocorrelation.compute(signal, acf, if (noiseLearned) noisePower else null)
+        val energyLeft = autocorrelation.compute(signal, acf, if (noiseLearned) noisePower else null, options.oversubtract).coerceIn(0.0, 1.0)
+        if (acf[0] <= 0.0 || energyLeft < options.minEnergyLeft) return null
         // m(τ) is a sum of squares of the raw frame; after noise subtraction it is scaled by the
         // share of energy that is left, which assumes the noise is spread evenly over the frame.
-        val energyLeft = (acf[0] / energy).coerceIn(0.0, 1.0)
-        if (acf[0] <= 0.0 || energyLeft < MIN_ENERGY_LEFT) return null
         var m = 2.0 * energy
         for (tau in 0 until nsdf.size) {
             if (tau > 0) {
@@ -113,8 +121,45 @@ class Mpm(
             lag = refinedLag(peaks[chosen])
             clarity = refinedValue(peaks[chosen])
         }
+        if (options.preferTargets && targetsHz != null && targetsHz.isNotEmpty() && !nearTarget(sampleRate / lag, targetsHz)) {
+            var best = -1
+            for (i in 0 until count) {
+                val f = sampleRate / refinedLag(peaks[i])
+                if (!nearTarget(f, targetsHz)) continue
+                // A candidate related to the sound that won by a whole-number ratio is that sound:
+                // an overtone (hum's 150 Hz next to D3) or an undertone, whose key maximum every
+                // periodic sound has at 2T, 3T… (a clean 170 Hz must not read as E2 at 85 Hz).
+                if (harmonicallyRelated(f, sampleRate / lag)) continue
+                if (best < 0 || nsdf[peaks[i]] > nsdf[peaks[best]]) best = i
+            }
+            // The swap must itself be a clear pitch, or a clear frame would turn unclear.
+            if (best >= 0 && refinedValue(peaks[best]) >= max(PRIOR_MIN_CLARITY, PRIOR_MIN_SHARE * clarity)) {
+                chosen = best
+                lag = refinedLag(peaks[chosen])
+                clarity = refinedValue(peaks[chosen])
+            }
+        }
         return PitchEstimate(sampleRate / refine(lag), min(clarity, 1.0))
     }
+
+    private val oneTarget = DoubleArray(1)
+
+    /** The pitch [StringHarmonics] finds near [hz] in the frame last given to [detect], or null. */
+    fun harmonicsNear(hz: Double, minSalience: Double, cents: Double): PitchEstimate? {
+        val h = harmonics ?: return null
+        oneTarget[0] = hz
+        val found = h.find(signal, oneTarget, minSalience, cents) ?: return null
+        return PitchEstimate(found.hz, HARMONICS_CLARITY, fromHarmonics = true)
+    }
+
+    private fun harmonicallyRelated(a: Double, b: Double): Boolean {
+        val ratio = if (a > b) a / b else b / a
+        val k = ratio.roundToInt()
+        return k >= 2 && abs(ratio / k - 1.0) < HARMONIC_TOLERANCE
+    }
+
+    private fun nearTarget(hz: Double, targetsHz: DoubleArray): Boolean =
+        targetsHz.any { abs(1200.0 * kotlin.math.log2(hz / it)) <= PRIOR_CENTS }
 
     /** Re-estimates [lag] from the NSDF peak nearest its largest multiple up to [refineLag]. */
     private fun refine(lag: Double): Double {
@@ -179,7 +224,14 @@ class Mpm(
         /** Weight of each new background frame: about a quarter second of memory at 45 hops/s. */
         const val NOISE_ALPHA = 0.08
 
-        /** A frame that is almost all learned background has no pitch of its own. */
-        const val MIN_ENERGY_LEFT = 0.05
+        /** A key maximum within this distance of a target string counts as that string. */
+        const val PRIOR_CENTS = 150.0
+        /** A near-target key maximum must reach this share of the default choice's clarity. */
+        const val PRIOR_MIN_SHARE = 0.5
+        /** Matches [PitchTracker.MIN_CLARITY]: a swap never produces an unclear pitch. */
+        const val PRIOR_MIN_CLARITY = 0.85
+        const val HARMONIC_TOLERANCE = 0.015
+        /** Clarity reported for a pitch found from a string's harmonics: clear enough to show. */
+        const val HARMONICS_CLARITY = 0.9
     }
 }

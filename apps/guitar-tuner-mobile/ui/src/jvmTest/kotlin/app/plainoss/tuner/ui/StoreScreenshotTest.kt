@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import app.plainoss.tuner.audio.AudioInput
 import app.plainoss.tuner.audio.TonePlayer
 import app.plainoss.tuner.music.Pitches
+import app.plainoss.tuner.tone.ToneSynth
 import app.plainoss.tuner.music.Tunings
 import app.plainoss.tuner.state.DetectMode
 import app.plainoss.tuner.state.DisplayStyle
@@ -27,7 +28,6 @@ import kotlinx.coroutines.flow.flow
 import org.jetbrains.skia.EncodedImageFormat
 import java.io.File
 import java.util.Locale
-import kotlin.math.sin
 import kotlin.test.Test
 
 /**
@@ -75,17 +75,17 @@ class StoreScreenshotTest {
     /** Locales rendered side by side from one controller; more is faster but shifts the captured moment. */
     private val batch = System.getProperty("tuner.storeBatch")?.toIntOrNull() ?: 6
 
-    /** Plays each (MIDI note + cents, seconds) step in real time; the last step repeats forever. */
+    /** Plays each (MIDI note + cents, seconds) step as a plucked string in real time; the last step repeats forever. */
     private class Script(val steps: List<Pair<Double, Double>>) : AudioInput {
         override val sampleRate = 48000
         override fun samples(chunkSize: Int): Flow<FloatArray> = flow {
-            var phase = 0.0
             var i = 0
             while (true) {
                 val (midi, seconds) = steps[minOf(i, steps.lastIndex)]
-                val hz = Pitches.hz(midi)
-                repeat((seconds * sampleRate / chunkSize).toInt().coerceAtLeast(1)) {
-                    emit(FloatArray(chunkSize) { (0.4 * sin(phase).also { phase += 2 * Math.PI * hz / sampleRate }).toFloat() })
+                val chunks = (seconds * sampleRate / chunkSize).toInt().coerceAtLeast(1)
+                val pluck = ToneSynth.pluck(Pitches.hz(midi), sampleRate, (chunks * chunkSize).toDouble() / sampleRate)
+                repeat(chunks) {
+                    emit(FloatArray(chunkSize) { k -> pluck.getOrElse(it * chunkSize + k) { 0f } })
                     delay(chunkSize * 1000L / sampleRate)
                 }
                 // A short gap between strings, like lifting the finger before the next pluck.

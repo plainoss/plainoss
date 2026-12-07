@@ -108,14 +108,24 @@ data class NoiseScore(val correct: Double, val wrong: Double, val silent: Double
  * Plucks [midi] once in [scene] at [snrDb] and scores hops between 0.25 s and 1.6 s:
  * correct = within ±[tolCents] of the true pitch, wrong = a pitch more than 50 ¢ off.
  */
-fun scorePluck(midi: Int, scene: NoiseScene, snrDb: Double, rate: Int = 48000, window: Int = 4096, tolCents: Double = 5.0): NoiseScore {
+fun scorePluck(
+    midi: Int,
+    scene: NoiseScene,
+    snrDb: Double,
+    rate: Int = 48000,
+    window: Int = 4096,
+    tolCents: Double = 5.0,
+    options: TrackerOptions = TrackerOptions(),
+    targets: List<Int>? = null,
+): NoiseScore {
     val hz = Pitches.hz(midi)
     val seconds = 2.0
     val pluck = ToneSynth.pluck(hz, rate, seconds, seed = midi)
     // One second of room before the pluck, so an adaptive gate can learn the room first.
     val room = scene.render(rate, seconds + 1.0, seed = 31 + midi)
     val noisy = mixAfterLead(pluck, room, snrDb, rate)
-    val tracker = PitchTracker(rate, window)
+    val tracker = PitchTracker(rate, window, options = options)
+    tracker.targetsHz = targets?.map { Pitches.hz(it) }?.toDoubleArray()
     val readings = Signals.track(tracker, noisy)
     val hop = tracker.hopSize.toDouble() / rate
     var c = 0; var w = 0; var s = 0; var total = 0

@@ -21,6 +21,14 @@ production = module("promote-production")
 artifact = module("production-artifact")
 
 
+def setUpModule():
+    # The fixtures below are AR Ruler's. Each app's release workflow runs these tests with its
+    # own RELEASE_APP, which must not change what they check.
+    selected = patch.dict(os.environ, {"RELEASE_APP": "ar-ruler"})
+    selected.start()
+    unittest.addModuleCleanup(selected.stop)
+
+
 def track(code, status="completed", name="production"):
     return {"track": name, "releases": [{"versionCodes": [str(code)], "status": status}]}
 

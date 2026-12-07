@@ -20,6 +20,14 @@ bundle = module("verify-bundle")
 play = module("play-state")
 
 
+def setUpModule():
+    # The fixtures below are AR Ruler's. Each app's release workflow runs these tests with its
+    # own RELEASE_APP, which must not change what they check.
+    selected = patch.dict(os.environ, {"RELEASE_APP": "ar-ruler"})
+    selected.start()
+    unittest.addModuleCleanup(selected.stop)
+
+
 def elf(headers):
     data = bytearray(64 + 56 * len(headers))
     data[:6] = b"\x7fELF\x02\x01"

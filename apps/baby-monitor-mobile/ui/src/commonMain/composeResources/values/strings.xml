@@ -65,7 +65,6 @@
     <string name="test_alert">Play a test alert</string>
     <string name="test_alert_sent">Test alert sent to your phone</string>
     <string name="start_listening">Start listening</string>
-    <string name="start_monitoring">Start monitoring</string>
     <string name="not_medical">Not a medical device. It doesn't monitor breathing and doesn't replace safe sleep practice.</string>
 
     <!-- Home when paired but idle. -->
@@ -218,7 +217,7 @@
     <!-- Connection status (nursery) -->
     <string name="nursery_connecting_hint">Still listening. Alerts go out as soon as the internet is back.</string>
     <string name="nursery_no_parent">No parent phone listening</string>
-    <string name="nursery_no_parent_hint">Open Baby Monitor on your phone and tap Start monitoring.</string>
+    <string name="nursery_no_parent_hint">Open Baby Monitor on your phone and tap Start.</string>
     <!-- Night light and camera -->
     <string name="light_title">Light in the nursery</string>
     <string name="light_off">Off</string>
@@ -366,9 +365,8 @@
     <string name="set_baby_phones">Baby phones</string>
     <string name="set_parent_phones">Parent phones</string>
     <string name="set_unpair_short">Unpair</string>
-    <!-- The state screen while the baby phone isn't listening (or can't be reached): the chime when it is. -->
+    <!-- The state screen after the baby phone was stopped mid-session: the chime when it listens again. -->
     <string name="st_chime_when_on">We'll chime when it starts.</string>
-    <string name="st_chime_when_back">We'll chime when it's back.</string>
     <string name="pair_show_code">Show a code instead</string>
     <string name="pair_code_failed">No code right now. Scan the QR code, or try again.</string>
     <string name="approve_title">%1$s wants to listen</string>

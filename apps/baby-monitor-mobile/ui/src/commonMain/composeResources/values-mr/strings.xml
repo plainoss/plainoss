@@ -57,7 +57,6 @@
     <string name="test_alert">टेस्ट अलर्ट वाजवा</string>
     <string name="test_alert_sent">तुमच्या फोनवर टेस्ट अलर्ट पाठवला</string>
     <string name="start_listening">ऐकणे सुरू करा</string>
-    <string name="start_monitoring">देखरेख सुरू करा</string>
     <string name="not_medical">हे वैद्यकीय उपकरण नाही. हे श्वासोच्छ्वासावर लक्ष ठेवत नाही आणि सुरक्षित झोपेच्या सवयींची जागा घेत नाही.</string>
 
     <string name="home_nursery_title">बाळाचा फोन</string>
@@ -192,7 +191,7 @@
     <string name="stop_short">थांबवा</string>
     <string name="nursery_connecting_hint">ऐकणे सुरू आहे. इंटरनेट परत येताच अलर्ट पाठवले जातील.</string>
     <string name="nursery_no_parent">पालकांचा कोणताही फोन ऐकत नाही</string>
-    <string name="nursery_no_parent_hint">तुमच्या फोनवर Baby Monitor उघडा आणि “देखरेख सुरू करा” वर टॅप करा.</string>
+    <string name="nursery_no_parent_hint">तुमच्या फोनवर Baby Monitor उघडा आणि “सुरू करा” वर टॅप करा.</string>
     <string name="light_title">बाळाच्या खोलीतील प्रकाश</string>
     <string name="light_off">बंद</string>
     <string name="light_soft">मंद</string>
@@ -297,7 +296,6 @@
     <string name="set_parent_phones">पालकांचे फोन</string>
     <string name="set_unpair_short">अनपेअर करा</string>
     <string name="st_chime_when_on">सुरू होताच एक घंटी वाजेल.</string>
-    <string name="st_chime_when_back">तो परत येताच एक घंटी वाजेल.</string>
     <string name="bp_unreachable_since">संपर्क नाही · %1$s पासून</string>
     <string name="bp_unreachable_hint">%1$s न थांबवता संपर्कातून गेला. त्याची वीज आणि वाय-फाय तपासा, आणि तिथे Baby Monitor अजून उघडे आहे का ते पाहा.</string>
     <string name="bp_not_listening">ऐकत नाही</string>

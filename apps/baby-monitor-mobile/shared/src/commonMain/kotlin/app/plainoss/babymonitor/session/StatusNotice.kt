@@ -39,9 +39,6 @@ open class NoticeStrings {
     // Where this phone stands with the baby phone (the same words as on the screen).
     open val checking: String = "Looking for the baby phone…"
     open val checkingText: String = "Usually takes a second."
-    open val off: String = "The baby phone isn't listening"
-    open val offSince: String = "Not listening · since %1\$s"
-    open val offText: String = "Not listening"
     open val stopped: String = "The baby phone stopped listening"
     open val stoppedAt: String = "Someone stopped it on the baby phone at %1\$s. No alarm."
     open val offline: String = "This phone is offline"
@@ -115,10 +112,7 @@ fun parentNotice(u: ParentUi, babyName: String, now: Long, s: NoticeStrings, tim
 
     when (val conn = u.conn) {
         ParentConn.Checking -> return StatusNotice(s.checking, s.checkingText, actions = stop)
-        is ParentConn.Off -> return StatusNotice(s.off, conn.since?.let { s.offSince.with(time(it)) } ?: s.offText, NoticeTone.ATTENTION, actions = stop)
         is ParentConn.Stopped -> return StatusNotice(s.stopped, s.stoppedAt.with(time(conn.at)), NoticeTone.ATTENTION, actions = stop)
-        // Not monitored yet, so no alarm: the same words as the alarm's, without its tone and buttons.
-        is ParentConn.Unreachable -> return StatusNotice(s.lost, s.lostSince.with(time(conn.since)), NoticeTone.ATTENTION, actions = stop)
         is ParentConn.ThisPhoneOffline -> {
             // Offline in the middle of a night still sounds the alarm when the link has been gone too long.
             val alarming = conn.alarming(now)

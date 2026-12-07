@@ -57,7 +57,6 @@
     <string name="test_alert">آزمائشی الرٹ چلائیں</string>
     <string name="test_alert_sent">آزمائشی الرٹ آپ کے فون پر بھیج دیا گیا</string>
     <string name="start_listening">سننا شروع کریں</string>
-    <string name="start_monitoring">نگرانی شروع کریں</string>
     <string name="not_medical">یہ طبی آلہ نہیں ہے۔ یہ سانس کی نگرانی نہیں کرتا اور محفوظ نیند کی احتیاطوں کا متبادل نہیں ہے۔</string>
 
     <string name="home_nursery_title">بچے کے کمرے والا فون</string>
@@ -192,7 +191,7 @@
     <string name="stop_short">روکیں</string>
     <string name="nursery_connecting_hint">سننا جاری ہے۔ انٹرنیٹ واپس آتے ہی الرٹ بھیج دیے جائیں گے۔</string>
     <string name="nursery_no_parent">والدین کا کوئی فون نہیں سن رہا</string>
-    <string name="nursery_no_parent_hint">اپنے فون پر Baby Monitor کھولیں اور “نگرانی شروع کریں” کو تھپتھپائیں۔</string>
+    <string name="nursery_no_parent_hint">اپنے فون پر Baby Monitor کھولیں اور “شروع کریں” کو تھپتھپائیں۔</string>
     <string name="light_title">بچے کے کمرے میں روشنی</string>
     <string name="light_off">بند</string>
     <string name="light_soft">ہلکی</string>
@@ -297,7 +296,6 @@
     <string name="set_parent_phones">والدین کے فون</string>
     <string name="set_unpair_short">الگ کریں</string>
     <string name="st_chime_when_on">شروع ہونے پر ایک گھنٹی بجے گی۔</string>
-    <string name="st_chime_when_back">واپس آنے پر ایک گھنٹی بجے گی۔</string>
     <string name="bp_unreachable_since">رابطہ نہیں · %1$s سے</string>
     <string name="bp_unreachable_hint">%1$s روکے بغیر رابطے سے باہر ہو گیا۔ اس کی بجلی اور Wi‑Fi چیک کریں، اور دیکھیں کہ وہاں Baby Monitor ابھی کھلا ہے۔</string>
     <string name="bp_not_listening">نہیں سن رہا</string>

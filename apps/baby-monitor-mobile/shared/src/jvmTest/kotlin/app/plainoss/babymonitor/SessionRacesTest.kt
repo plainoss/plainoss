@@ -130,6 +130,7 @@ class SessionRacesTest {
     fun onlyTheSystemRestartingAJustEndedSessionsServiceResumesIt() = runTest {
         val s = Scenario(this)
         val room = pair(s)
+        s.nursery.startNursery()
         val first = launchApp(s, s.parentPlatform)
         first.app.startParent(room)
         advanceTimeBy(2_000)
@@ -172,23 +173,26 @@ class SessionRacesTest {
         s.parent.watchBabyPhones(false)
         s.parent.startParent(room)
         advanceTimeBy(5_000)
-        assertIs<ParentConn.Off>(s.parent.conn())
+        // Back on the start screen, which says it isn't listening.
+        assertNull(s.parent.state.value.parent)
+        assertIs<BabyPhoneStatus.NotListening>(s.parent.state.value.babyPhones[room])
         assertTrue(s.parentPlatform.sound.chimes.isEmpty())
-        // It starts listening: its session's socket replaces the pairing one, and now it is monitored, with the chime.
+        // It starts listening: its session's socket replaces the pairing one; Start now monitors it.
         s.nursery.startNursery()
         advanceTimeBy(1_500)
         assertEquals(1, s.server.openSockets(s.babyId, room), "one socket per phone and room")
         assertTrue(s.server.isListening(s.babyId, room))
+        s.parent.startParent(room)
+        advanceTimeBy(1_500)
         assertEquals(ParentConn.Monitoring, s.parent.conn())
-        assertEquals(listOf(AlarmKind.CONNECTED), s.parentPlatform.sound.chimes)
     }
 
     /**
      * Start is only offered while the baby phone listens, but it can stop in the second before the server's answer:
-     * the session then says it isn't listening (no alarm, nothing was monitored), and monitors once it starts again.
+     * this phone is then back on the start screen, which says it isn't listening (no alarm, nothing was monitored).
      */
     @Test
-    fun aBabyPhoneThatStopsRightAfterStartIsNotListeningAndThenMonitored() = runTest {
+    fun aBabyPhoneThatStopsRightAfterStartSendsThisPhoneBackToTheStartScreen() = runTest {
         val s = Scenario(this)
         val room = pair(s)
         s.nursery.startNursery()
@@ -201,14 +205,40 @@ class SessionRacesTest {
         s.nursery.stopSession()
         val stoppedAt = s.clock()
         advanceTimeBy(1_500)
-        val off = assertIs<ParentConn.Off>(s.parent.conn())
+        assertNull(s.parent.state.value.parent)
+        assertEquals(room, s.parent.state.value.homePick)
+        val off = assertIs<BabyPhoneStatus.NotListening>(s.parent.state.value.babyPhones[room])
         assertTrue(off.since == null || off.since!! >= stoppedAt - 1_000, "since it stopped: ${off.since}")
+        // A look at the baby phones that left before can't bring back "Listening".
+        s.parent.watchBabyPhones(true)
         advanceTimeBy(60_000)
+        assertIs<BabyPhoneStatus.NotListening>(s.parent.state.value.babyPhones[room])
+        s.parent.watchBabyPhones(false)
         assertTrue(s.parentPlatform.sound.alarms.isEmpty(), "nothing was monitored: no alarm")
+        assertTrue(s.parentPlatform.sound.chimes.isEmpty())
+    }
+
+    /** Switching to a baby phone not known to listen shows it on the start screen; the pick lasts until a start. */
+    @Test
+    fun switchingToABabyPhoneNotKnownToListenShowsTheStartScreen() = runTest {
+        val s = Scenario(this)
+        val home = pair(s)
+        val away = pair(s, baby = relaunch(s, FakePlatform(s.clock, s.hub, "Tablet")))
         s.nursery.startNursery()
+        s.parent.startParent(home)
         advanceTimeBy(1_500)
         assertEquals(ParentConn.Monitoring, s.parent.conn())
-        assertEquals(listOf(AlarmKind.CONNECTED), s.parentPlatform.sound.chimes)
+        // Nothing asked about the other one yet.
+        assertNull(s.parent.state.value.babyPhones[away])
+        s.parent.switchBabyPhone(away)
+        runCurrent()
+        assertNull(s.parent.state.value.parent)
+        assertNull(s.parent.state.value.parentStopped, "switching is not a Stop")
+        assertEquals(away, s.parent.state.value.homePick)
+        // Starting the first again clears the pick: next time the start screen picks itself.
+        s.parent.startParent(home)
+        runCurrent()
+        assertNull(s.parent.state.value.homePick)
     }
 
     @Test
@@ -227,17 +257,16 @@ class SessionRacesTest {
         assertFalse(s.parent.state.value.parent!!.ui.value.everConnected)
         // The server finds the socket silent (by its alarm, as nothing else happens): it was listening and went away
         // without being stopped, so it can't be reached (not "isn't listening": nobody needs to start it). Nothing
-        // was monitored, so no alarm.
+        // was monitored, so no alarm; but this is long after Start, when the parent may have put the phone away:
+        // the session that ends says so, with a warning, rather than vanishing.
         val goneBy = s.clock()
         advanceTimeBy(2 * FakeServer.LIVENESS_MS)
-        val unreachable = assertIs<ParentConn.Unreachable>(s.parent.conn())
+        assertNull(s.parent.state.value.parent, "back on the start screen")
+        val unreachable = assertIs<BabyPhoneStatus.Unreachable>(s.parent.state.value.babyPhones[room])
         assertTrue(unreachable.since in goneBy..s.clock())
         assertTrue(s.parentPlatform.sound.alarms.isEmpty())
-        // Its next start: monitored, with the chime promised on the screen.
-        launchApp(s, s.nurseryPlatform).app.startNursery()
-        advanceTimeBy(2_000)
-        assertEquals(ParentConn.Monitoring, s.parent.conn())
-        assertEquals(listOf(AlarmKind.CONNECTED), s.parentPlatform.sound.chimes)
+        assertEquals(listOf(AlarmKind.WARNING), s.parentPlatform.sound.chimes)
+        assertEquals(listOf("Not monitoring" to AlarmKind.WARNING), s.parentPlatform.notifier.shown)
     }
 
     @Test
@@ -312,12 +341,12 @@ class SessionRacesTest {
         val gone = assertIs<BabyPhoneStatus.Unreachable>(s.parent.state.value.babyPhones[room])
         assertTrue(gone.since <= diedAt + 10_000, "since it was last heard of")
         s.parent.watchBabyPhones(false)
-        // Starting now: the same, at once, from the server's welcome.
+        // Starting now: the same, at once, from the server's welcome, back on the start screen.
         s.parent.startParent(room)
         advanceTimeBy(1_000)
-        assertEquals(ParentConn.Unreachable(gone.since), s.parent.conn())
+        assertNull(s.parent.state.value.parent)
+        assertEquals(BabyPhoneStatus.Unreachable(gone.since), s.parent.state.value.babyPhones[room])
         // Much later it is just not listening: it may have been closed on purpose since.
-        s.parent.stopSession()
         advanceTimeBy(UNREACHABLE_FOR_MS)
         s.parent.watchBabyPhones(true)
         runCurrent()
@@ -478,10 +507,11 @@ class SessionRacesTest {
     fun theRemembersSessionIsKeptAliveWhileItRuns() = runTest {
         val s = Scenario(this)
         val room = pair(s)
+        s.nursery.startNursery()
         s.parent.startParent(room)
         runCurrent()
         val first = assertNotNull(s.parent.store.session)
-        assertEquals(RunningSession(PhoneMode.PARENT, room, first.startedAt, first.startedAt), first)
+        assertEquals(RunningSession(PhoneMode.PARENT, room, first.startedAt, first.startedAt, monitored = true), first)
         advanceTimeBy(3 * AppController.ALIVE_EVERY_MS + 1)
         assertNotEquals(first.aliveAt, s.parent.store.session!!.aliveAt)
         s.parent.stopSession()

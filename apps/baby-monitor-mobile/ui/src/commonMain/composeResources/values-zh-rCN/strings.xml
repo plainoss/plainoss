@@ -65,7 +65,6 @@
     <string name="test_alert">播放测试提醒</string>
     <string name="test_alert_sent">测试提醒已发送到你的手机</string>
     <string name="start_listening">开始聆听</string>
-    <string name="start_monitoring">开始监护</string>
     <string name="not_medical">本应用不是医疗设备。它不监测呼吸，也不能替代安全睡眠措施。</string>
 
     <!-- Home when paired but idle. -->
@@ -217,7 +216,7 @@
     <string name="stop_short">停止</string>
     <string name="nursery_connecting_hint">仍在聆听。网络一恢复，就会发出提醒。</string>
     <string name="nursery_no_parent">没有家长手机在收听</string>
-    <string name="nursery_no_parent_hint">在你的手机上打开 Baby Monitor，轻点“开始监护”。</string>
+    <string name="nursery_no_parent_hint">在你的手机上打开 Baby Monitor，轻点“开始”。</string>
     <string name="light_title">宝宝房间的灯光</string>
     <string name="light_off">关闭</string>
     <string name="light_soft">柔和</string>
@@ -322,7 +321,6 @@
     <string name="set_parent_phones">家长手机</string>
     <string name="set_unpair_short">取消配对</string>
     <string name="st_chime_when_on">它开始后会响一声提示。</string>
-    <string name="st_chime_when_back">它恢复后会响一声提示。</string>
     <string name="bp_unreachable_since">无法连接 · 自 %1$s 起</string>
     <string name="bp_unreachable_hint">%1$s 在没有被停止的情况下断开了。请检查它的电源和 Wi‑Fi，以及 Baby Monitor 是否仍在那里打开。</string>
     <string name="bp_not_listening">没有在聆听</string>

@@ -65,7 +65,6 @@
     <string name="test_alert">播放測試提醒</string>
     <string name="test_alert_sent">測試提醒已傳送到你的手機</string>
     <string name="start_listening">開始聆聽</string>
-    <string name="start_monitoring">開始監測</string>
     <string name="not_medical">本 App 不是醫療器材。它不會監測呼吸，也無法取代安全睡眠的做法。</string>
 
     <!-- Home when paired but idle. -->
@@ -217,7 +216,7 @@
     <string name="stop_short">停止</string>
     <string name="nursery_connecting_hint">仍在聆聽。網路一恢復，就會發出提醒。</string>
     <string name="nursery_no_parent">沒有家長手機在收聽</string>
-    <string name="nursery_no_parent_hint">在你的手機上開啟 Baby Monitor，輕觸「開始監測」。</string>
+    <string name="nursery_no_parent_hint">在你的手機上開啟 Baby Monitor，輕觸「開始」。</string>
     <string name="light_title">寶寶房間的燈光</string>
     <string name="light_off">關閉</string>
     <string name="light_soft">柔和</string>
@@ -322,7 +321,6 @@
     <string name="set_parent_phones">家長手機</string>
     <string name="set_unpair_short">解除配對</string>
     <string name="st_chime_when_on">它開始後會響一聲提示。</string>
-    <string name="st_chime_when_back">它恢復後會響一聲提示。</string>
     <string name="bp_unreachable_since">無法連線 · 自 %1$s 起</string>
     <string name="bp_unreachable_hint">%1$s 在沒有被停止的情況下斷線了。請檢查它的電源和 Wi‑Fi，以及 Baby Monitor 是否仍在那裡開著。</string>
     <string name="bp_not_listening">沒有在聆聽</string>

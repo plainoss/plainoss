@@ -516,8 +516,20 @@ export class Room extends DurableObject<Env> {
         return unauthorized("bad signature");
       }
       this.useNonce(nonce, now);
-      if (this.device(device.id))
-        return fail(409, "conflict", "this device is already in the room");
+      const member = this.device(device.id);
+      if (member) {
+        // A parent phone that lost its pairing while the room kept it scans again. Only with its own key and a live
+        // invite: then it leaves the room and asks like any new phone, so the baby phone approves it and learns the
+        // pair key of the invite it used. A key is never replaced, and the baby phone can't join as a parent.
+        const live = this.invite(claimToken);
+        if (
+          member.role !== "parent" ||
+          !timingSafeEqualStr(member.pub, device.pub) ||
+          !live ||
+          live.expiresAt <= now
+        )
+          return fail(409, "conflict", "this device is already in the room");
+      }
       this.purgePending(now);
       const waiting = this.pendingDevice(device.id);
       if (waiting) {
@@ -536,7 +548,8 @@ export class Room extends DurableObject<Env> {
         return fail(410, "expired", "the invite has expired");
       }
       const waitingCount = this.pendingDevices().length;
-      if (this.parentCount() + waitingCount >= MAX_PARENTS)
+      // A returning parent leaves the room as it starts to wait: it doesn't count twice.
+      if (this.parentCount() - (member ? 1 : 0) + waitingCount >= MAX_PARENTS)
         return fail(
           409,
           "room_full",
@@ -546,6 +559,10 @@ export class Room extends DurableObject<Env> {
         return fail(409, "conflict", "too many phones are waiting");
       const expiresAt = now + PENDING_TTL_MS;
       this.ctx.storage.transactionSync(() => {
+        if (member) {
+          this.sql.exec("DELETE FROM devices WHERE id = ?", device.id);
+          this.sql.exec("DELETE FROM goodbyes WHERE id = ?", device.id);
+        }
         this.sql.exec("DELETE FROM invites WHERE claimToken = ?", claimToken);
         this.sql.exec(
           "INSERT INTO pending (id, pub, name, claimToken, proof, expiresAt) VALUES (?, ?, ?, ?, ?, ?)",
@@ -557,6 +574,11 @@ export class Room extends DurableObject<Env> {
           expiresAt,
         );
       });
+      if (member) {
+        for (const ws of this.ctx.getWebSockets(device.id))
+          this.closeSocket(ws, CLOSE_UNPAIRED, "unpaired", "unpaired");
+        this.broadcastDevices();
+      }
       await this.codes().revoke(roomId, [claimToken]);
       await this.armAlarm();
       this.touch(now);
@@ -1081,6 +1103,7 @@ export class Room extends DurableObject<Env> {
     id: string;
     role: Role;
     name: string;
+    pairedAt: number;
     online: boolean;
     listening: boolean;
     lastSeen?: number;
@@ -1098,6 +1121,7 @@ export class Room extends DurableObject<Env> {
         id: d.id,
         role: d.role,
         name: d.name,
+        pairedAt: d.addedAt,
         online,
         listening,
         ...(listening

@@ -33,7 +33,7 @@ import kotlin.math.sin
  * WebRTC for both roles. One [PeerConnectionFactory] at a time, configured for the phone's role: the nursery
  * captures the room as it is (no hardware echo cancelling or noise suppression, a recognition/unprocessed source)
  * and plays talk-back on the loudspeaker; the parent uses the voice-call path (hardware AEC for talk-back,
- * earpiece or loudspeaker routing).
+ * the loudspeaker unless a headset is connected).
  *
  * Everything WebRTC is touched from one thread ([rtc]), so peers, the shared camera and the shared microphone
  * track need no further locking.
@@ -58,7 +58,6 @@ class AndroidMedia(private val context: Context) : MediaPlatform {
     private var micRefs = 0
     private val previewSinks = mutableMapOf<VideoSink, VideoTrack>()
     private val routing = AudioRouting(context)
-    @Volatile private var loudspeaker = true
 
     /** Tests: replaces what WebRTC captures with a sine of this frequency (0 = off). */
     @Volatile var testToneHz: Double = 0.0
@@ -67,7 +66,7 @@ class AndroidMedia(private val context: Context) : MediaPlatform {
     override fun createPeer(config: PeerConfig, listener: PeerListener): Peer =
         rtc.submit<RtcPeer> {
             val e = engineFor(config.role)
-            if (config.role == PeerRole.PARENT && peers.none { it.role == PeerRole.PARENT }) routing.start(loudspeaker)
+            if (config.role == PeerRole.PARENT && peers.none { it.role == PeerRole.PARENT }) routing.start()
             RtcPeer(this, e, config, listener).also { peers += it }
         }.get()
 
@@ -107,11 +106,6 @@ class AndroidMedia(private val context: Context) : MediaPlatform {
 
     override fun setTorch(on: Boolean) {
         rtc.execute { nurseryCamera.setTorch(on) }
-    }
-
-    override fun setLoudspeaker(on: Boolean) {
-        loudspeaker = on
-        rtc.execute { if (peers.any { it.role == PeerRole.PARENT }) routing.route(on) }
     }
 
     // ---------- shared nursery microphone track (rtc thread) ----------
@@ -231,32 +225,23 @@ class AndroidMedia(private val context: Context) : MediaPlatform {
     }
 }
 
-/** Parent-side speaker routing while a call runs: loudspeaker, or the earpiece / a connected headset. */
+/** Parent-side speaker routing while a call runs: a connected headset, otherwise the loudspeaker. */
 private class AudioRouting(context: Context) {
     private val am = context.getSystemService(AudioManager::class.java)
     private var active = false
 
-    fun start(loudspeaker: Boolean) {
+    fun start() {
         active = true
         am.mode = AudioManager.MODE_IN_COMMUNICATION
-        route(loudspeaker)
-    }
-
-    fun route(loudspeaker: Boolean) {
-        if (!active) return
         if (Build.VERSION.SDK_INT >= 31) {
             val devices = am.availableCommunicationDevices
             val headset = devices.firstOrNull { it.type in HEADSETS }
-            val target = when {
-                headset != null -> headset
-                loudspeaker -> devices.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
-                else -> devices.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_EARPIECE }
-            }
+            val target = headset ?: devices.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
             if (target != null) am.setCommunicationDevice(target) else am.clearCommunicationDevice()
         } else {
             val headset = am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).any { it.type in HEADSETS }
             @Suppress("DEPRECATION")
-            am.isSpeakerphoneOn = loudspeaker && !headset
+            am.isSpeakerphoneOn = !headset
         }
     }
 

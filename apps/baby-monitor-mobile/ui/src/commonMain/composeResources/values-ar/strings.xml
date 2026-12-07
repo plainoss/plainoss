@@ -170,7 +170,6 @@
     <string name="set_night_auto">تلقائي</string>
     <string name="set_night_on">دائمًا</string>
     <string name="set_night_off">إيقاف</string>
-    <string name="set_speaker">التشغيل عبر مكبّر الصوت</string>
     <string name="set_unpair_nursery">إلغاء ربط جميع الهواتف</string>
     <string name="set_unpair_confirm">إلغاء الربط؟ ستحتاج إلى مسح رمز من جديد لتتمكن من المراقبة.</string>
     <string name="set_about">حول التطبيق</string>

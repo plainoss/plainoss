@@ -194,7 +194,6 @@
     <string name="set_night_auto">自動</string>
     <string name="set_night_on">常にオン</string>
     <string name="set_night_off">オフ</string>
-    <string name="set_speaker">スピーカーで再生</string>
     <string name="set_unpair_nursery">すべてのスマホのペアリングを解除</string>
     <string name="set_unpair_confirm">ペアリングを解除しますか？見守るには、もう一度コードをスキャンする必要があります。</string>
     <string name="set_about">このアプリについて</string>

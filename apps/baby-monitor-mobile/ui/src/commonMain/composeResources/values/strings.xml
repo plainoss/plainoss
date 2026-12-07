@@ -193,7 +193,6 @@
     <string name="set_night_auto">Automatic</string>
     <string name="set_night_on">Always</string>
     <string name="set_night_off">Off</string>
-    <string name="set_speaker">Play through loudspeaker</string>
     <string name="set_unpair_nursery">Unpair all phones</string>
     <string name="set_unpair_confirm">Unpair? You'll need to scan a code again to monitor.</string>
     <string name="set_about">About</string>

@@ -191,7 +191,7 @@
     <string name="stop_short">ఆపండి</string>
     <string name="nursery_connecting_hint">ఇంకా వింటోంది. ఇంటర్నెట్ రాగానే అలర్ట్‌లు వెళ్తాయి.</string>
     <string name="nursery_no_parent">ఏ పేరెంట్ ఫోన్ వినడం లేదు</string>
-    <string name="nursery_no_parent_hint">మీ ఫోన్‌లో Baby Monitor తెరిచి “పర్యవేక్షణ ప్రారంభించండి” ని ట్యాప్ చేయండి.</string>
+    <string name="nursery_no_parent_hint">మీ ఫోన్‌లో Baby Monitor తెరిచి “ప్రారంభించండి” ని ట్యాప్ చేయండి.</string>
     <string name="light_title">బేబీ గదిలో లైట్</string>
     <string name="light_off">ఆఫ్</string>
     <string name="light_soft">మృదువు</string>
@@ -282,6 +282,7 @@
     <string name="st_not_monitoring">పర్యవేక్షణ లేదు</string>
     <string name="st_checking_title">బేబీ ఫోన్ కోసం వెతుకుతోంది…</string>
     <string name="st_checking_body">సాధారణంగా ఒక సెకను పడుతుంది.</string>
+    <string name="st_off_title">బేబీ ఫోన్ వినడం లేదు</string>
     <string name="st_stopped_title">బేబీ ఫోన్ వినడం ఆపేసింది</string>
     <string name="st_stopped_body">ఎవరో %1$sకి బేబీ ఫోన్‌లో దాన్ని ఆపారు. అలారం లేదు.</string>
     <string name="st_stop_here">ఇక్కడ కూడా ఆపండి</string>

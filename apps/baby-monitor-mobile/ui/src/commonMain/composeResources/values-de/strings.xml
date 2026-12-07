@@ -216,7 +216,7 @@
     <string name="stop_short">Beenden</string>
     <string name="nursery_connecting_hint">Hört weiter zu. Alarme gehen raus, sobald das Internet wieder da ist.</string>
     <string name="nursery_no_parent">Kein Eltern-Handy hört zu</string>
-    <string name="nursery_no_parent_hint">Öffne Baby Monitor auf deinem Handy und tippe auf „Überwachung starten“.</string>
+    <string name="nursery_no_parent_hint">Öffne Baby Monitor auf deinem Handy und tippe auf „Starten“.</string>
     <string name="light_title">Licht im Kinderzimmer</string>
     <string name="light_off">Aus</string>
     <string name="light_soft">Sanft</string>
@@ -307,6 +307,7 @@
     <string name="st_not_monitoring">Keine Überwachung</string>
     <string name="st_checking_title">Kinderzimmer-Handy wird gesucht …</string>
     <string name="st_checking_body">Dauert meist nur eine Sekunde.</string>
+    <string name="st_off_title">Das Kinderzimmer-Handy hört nicht zu</string>
     <string name="st_stopped_title">Das Kinderzimmer-Handy hört nicht mehr zu</string>
     <string name="st_stopped_body">Jemand hat es um %1$s auf dem Kinderzimmer-Handy beendet. Kein Alarm.</string>
     <string name="st_stop_here">Hier auch beenden</string>

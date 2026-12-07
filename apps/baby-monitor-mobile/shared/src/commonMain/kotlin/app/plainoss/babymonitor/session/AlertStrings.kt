@@ -19,6 +19,8 @@ open class AlertStrings {
     open val offlineBody: String = "Turn on Wi‑Fi or mobile data. Alerts can't reach you until then."
     open val unpairedTitle: String = "Not monitoring"
     open val unpairedBody: String = "The baby phone was unpaired. Pair again to keep monitoring."
+    /** A session ended before it monitored anything, with nobody looking: the baby phone isn't listening. */
+    open val notListeningBody: String = "The baby phone isn't listening"
     /** An alert that started and ended while the phones couldn't reach each other. */
     open fun missedTitle(mode: AlertMode, name: String): String = when (mode) {
         AlertMode.CRYING -> "${name.ifBlank { "Your baby" }} cried while the phones were disconnected"

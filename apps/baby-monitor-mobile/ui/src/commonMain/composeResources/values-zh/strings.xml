@@ -216,7 +216,7 @@
     <string name="stop_short">停止</string>
     <string name="nursery_connecting_hint">仍在聆听。网络一恢复，就会发出提醒。</string>
     <string name="nursery_no_parent">没有家长手机在收听</string>
-    <string name="nursery_no_parent_hint">在你的手机上打开 Baby Monitor，轻点“开始监护”。</string>
+    <string name="nursery_no_parent_hint">在你的手机上打开 Baby Monitor，轻点“开始”。</string>
     <string name="light_title">宝宝房间的灯光</string>
     <string name="light_off">关闭</string>
     <string name="light_soft">柔和</string>
@@ -307,6 +307,7 @@
     <string name="st_not_monitoring">未在监护</string>
     <string name="st_checking_title">正在寻找宝宝端手机…</string>
     <string name="st_checking_body">通常只需一秒钟。</string>
+    <string name="st_off_title">宝宝端手机没有在聆听</string>
     <string name="st_stopped_title">宝宝端手机已停止聆听</string>
     <string name="st_stopped_body">有人在 %1$s 于宝宝端手机上停止了它。不会响警报。</string>
     <string name="st_stop_here">这里也停止</string>

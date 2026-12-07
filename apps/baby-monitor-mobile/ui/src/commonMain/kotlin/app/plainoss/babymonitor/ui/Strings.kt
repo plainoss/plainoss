@@ -26,6 +26,7 @@ class LocalizedAlertStrings : AlertStrings() {
         loaded["lowBody"]?.replace("%1\$d", percent.toString()) ?: super.lowBatteryBody(percent)
     override val unpairedTitle: String get() = loaded["unpairedTitle"] ?: super.unpairedTitle
     override val unpairedBody: String get() = loaded["unpairedBody"] ?: super.unpairedBody
+    override val notListeningBody: String get() = loaded["notListeningBody"] ?: super.notListeningBody
     override fun missedTitle(mode: AlertMode, name: String): String =
         loaded["missed_" + mode.key]?.replace("%1\$s", name.ifBlank { loaded["baby"] ?: "" }) ?: super.missedTitle(mode, name)
     override val missedBody: String get() = loaded["missedBody"] ?: super.missedBody
@@ -66,6 +67,7 @@ class LocalizedAlertStrings : AlertStrings() {
                 "detectionTitle" to getString(Res.string.problem_detection),
                 "detectionBody" to getString(Res.string.problem_detection_body),
                 "unpairedTitle" to getString(Res.string.st_not_monitoring),
+                "notListeningBody" to getString(Res.string.st_off_title),
                 "unpairedBody" to getString(Res.string.unpaired_body),
                 "missed_crying" to getString(Res.string.cry_missed_title),
                 "missed_babySounds" to getString(Res.string.baby_missed_title),

@@ -191,7 +191,7 @@
     <string name="stop_short">थांबवा</string>
     <string name="nursery_connecting_hint">ऐकणे सुरू आहे. इंटरनेट परत येताच अलर्ट पाठवले जातील.</string>
     <string name="nursery_no_parent">पालकांचा कोणताही फोन ऐकत नाही</string>
-    <string name="nursery_no_parent_hint">तुमच्या फोनवर Baby Monitor उघडा आणि “देखरेख सुरू करा” वर टॅप करा.</string>
+    <string name="nursery_no_parent_hint">तुमच्या फोनवर Baby Monitor उघडा आणि “सुरू करा” वर टॅप करा.</string>
     <string name="light_title">बाळाच्या खोलीतील प्रकाश</string>
     <string name="light_off">बंद</string>
     <string name="light_soft">मंद</string>
@@ -282,6 +282,7 @@
     <string name="st_not_monitoring">देखरेख नाही</string>
     <string name="st_checking_title">बाळाचा फोन शोधत आहे…</string>
     <string name="st_checking_body">साधारण एक सेकंद लागतो.</string>
+    <string name="st_off_title">बाळाचा फोन ऐकत नाही</string>
     <string name="st_stopped_title">बाळाच्या फोनने ऐकणे थांबवले आहे</string>
     <string name="st_stopped_body">कोणीतरी %1$s वाजता बाळाच्या फोनवर ते थांबवले. अलार्म नाही.</string>
     <string name="st_stop_here">इथेही थांबवा</string>

@@ -124,7 +124,8 @@ class AppController(
     /** The mode screen: what this phone is now (the pairings of the other mode stay), or back to the choice (null). */
     fun setMode(mode: PhoneMode?) {
         if (mode == null && running) return
-        _state.update { it.copy(mode = mode) }
+        // A mode chosen afresh: the start screen picks its baby phone itself again.
+        _state.update { it.copy(mode = mode, homePick = null) }
     }
 
     private val running: Boolean get() = _state.value.nursery != null || _state.value.parent != null
@@ -282,7 +283,7 @@ class AppController(
         testAlarmJob?.cancel()
         clearParentStopped()
         setMode(PhoneMode.PARENT)
-        pickBabyPhone(roomId)
+        val startedAt = elapsed()
         // Looks at this baby phone still on their way are older than what the session will say.
         forgetProbes(roomId)
         lateinit var engine: ParentEngine
@@ -294,10 +295,18 @@ class AppController(
             // Start once it listens). Outside the engine's own call, which mustn't end itself.
             onNotListening = { status ->
                 scope.launch {
-                    if (_state.value.parent !== engine) return@launch
+                    // Stopped, switched or started again meanwhile, or the baby phone came back first: nothing to do.
+                    if (_state.value.parent !== engine || engine.ui.value.everConnected || engine.ui.value.nurseryOnline) return@launch
                     endSession()
                     setBabyPhone(roomId, status)
                     pickBabyPhone(roomId)
+                    // Nobody may be looking any more (the app went away, or this came long after Start): monitoring
+                    // that ends by itself must never end silently.
+                    if (_background.value || elapsed() - startedAt > NOT_LISTENING_SEEN_MS) {
+                        val body = if (status is BabyPhoneStatus.Unreachable) strings.lostTitle else strings.notListeningBody
+                        platform.notifier.showAlert(strings.unpairedTitle, body, AlarmKind.WARNING)
+                        platform.sound.chime(AlarmKind.WARNING)
+                    }
                 }
             },
         )
@@ -333,7 +342,7 @@ class AppController(
     /**
      * Stops monitoring on this phone, at once. A parent phone then offers, for [STOP_OFFER_MS], to stop the baby
      * phone too ([stopNurseryToo]); left alone, the baby phone keeps listening for the other
-     * parent phones. With the baby phone not listening (off, stopped, unreachable) there is nothing to offer.
+     * parent phones. With the baby phone not listening (stopped there, or out of reach) there is nothing to offer.
      */
     fun stopSession() {
         val parent = _state.value.parent
@@ -569,5 +578,10 @@ class AppController(
         const val ALIVE_EVERY_MS = 60_000L
         /** Android: a session the system ended longer ago than this isn't resumed when it restarts the service. */
         const val RESUME_WINDOW_MS = 10 * 60_000L
+        /**
+         * A parent session that finds its baby phone not listening within this long after Start goes back to the start
+         * screen quietly (the parent is looking at it); later, it also says so with a warning notification and chime.
+         */
+        const val NOT_LISTENING_SEEN_MS = 10_000L
     }
 }

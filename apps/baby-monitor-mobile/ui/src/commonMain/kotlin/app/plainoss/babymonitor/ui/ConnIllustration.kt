@@ -25,7 +25,7 @@ import kotlin.math.sin
 enum class ConnLook {
     /** Dots travelling from the baby phone to this one: asking the server. */
     CHECKING,
-    /** A sleeping, dimmed baby phone: it isn't listening (off or stopped). */
+    /** A sleeping, dimmed baby phone: it was stopped (or this phone was unpaired). */
     ASLEEP,
     /** This phone has no connection: its side of the link is cut. */
     OFFLINE,

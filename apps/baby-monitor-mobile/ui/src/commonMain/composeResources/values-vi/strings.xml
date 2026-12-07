@@ -216,7 +216,7 @@
     <string name="stop_short">Dừng</string>
     <string name="nursery_connecting_hint">Vẫn đang nghe. Cảnh báo sẽ được gửi ngay khi có Internet trở lại.</string>
     <string name="nursery_no_parent">Không có điện thoại của bố mẹ nào đang nghe</string>
-    <string name="nursery_no_parent_hint">Mở Baby Monitor trên điện thoại của bạn và chạm “Bắt đầu theo dõi”.</string>
+    <string name="nursery_no_parent_hint">Mở Baby Monitor trên điện thoại của bạn và chạm “Bắt đầu”.</string>
     <string name="light_title">Đèn ở phòng bé</string>
     <string name="light_off">Tắt</string>
     <string name="light_soft">Dịu</string>
@@ -307,6 +307,7 @@
     <string name="st_not_monitoring">Không theo dõi</string>
     <string name="st_checking_title">Đang tìm điện thoại phòng bé…</string>
     <string name="st_checking_body">Thường chỉ mất một giây.</string>
+    <string name="st_off_title">Điện thoại phòng bé không nghe</string>
     <string name="st_stopped_title">Điện thoại phòng bé đã ngừng nghe</string>
     <string name="st_stopped_body">Có người đã dừng nó trên điện thoại phòng bé lúc %1$s. Không có chuông báo.</string>
     <string name="st_stop_here">Dừng cả ở đây</string>

@@ -191,7 +191,7 @@
     <string name="stop_short">Berhenti</string>
     <string name="nursery_connecting_hint">Tetap mendengarkan. Peringatan terkirim begitu internet kembali.</string>
     <string name="nursery_no_parent">Tidak ada ponsel orang tua yang mendengarkan</string>
-    <string name="nursery_no_parent_hint">Buka Baby Monitor di ponsel Anda dan ketuk “Mulai memantau”.</string>
+    <string name="nursery_no_parent_hint">Buka Baby Monitor di ponsel Anda dan ketuk “Mulai”.</string>
     <string name="light_title">Lampu di kamar bayi</string>
     <string name="light_off">Mati</string>
     <string name="light_soft">Redup</string>
@@ -282,6 +282,7 @@
     <string name="st_not_monitoring">Tidak dipantau</string>
     <string name="st_checking_title">Mencari ponsel bayi…</string>
     <string name="st_checking_body">Biasanya hanya sedetik.</string>
+    <string name="st_off_title">Ponsel bayi tidak mendengarkan</string>
     <string name="st_stopped_title">Ponsel bayi berhenti mendengarkan</string>
     <string name="st_stopped_body">Seseorang menghentikannya di ponsel bayi pukul %1$s. Tidak ada alarm.</string>
     <string name="st_stop_here">Hentikan di sini juga</string>

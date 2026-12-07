@@ -191,7 +191,7 @@
     <string name="stop_short">থামান</string>
     <string name="nursery_connecting_hint">এখনও শুনছে। ইন্টারনেট ফিরলেই অ্যালার্ট চলে যাবে।</string>
     <string name="nursery_no_parent">অভিভাবকের কোনো ফোন শুনছে না</string>
-    <string name="nursery_no_parent_hint">আপনার ফোনে Baby Monitor খুলে “নজর রাখা শুরু করুন”-এ ট্যাপ করুন।</string>
+    <string name="nursery_no_parent_hint">আপনার ফোনে Baby Monitor খুলে “শুরু করুন”-এ ট্যাপ করুন।</string>
     <string name="light_title">শিশুর ঘরের আলো</string>
     <string name="light_off">বন্ধ</string>
     <string name="light_soft">মৃদু</string>
@@ -282,6 +282,7 @@
     <string name="st_not_monitoring">নজর রাখা হচ্ছে না</string>
     <string name="st_checking_title">শিশুর ফোন খোঁজা হচ্ছে…</string>
     <string name="st_checking_body">সাধারণত এক সেকেন্ড লাগে।</string>
+    <string name="st_off_title">শিশুর ফোন শুনছে না</string>
     <string name="st_stopped_title">শিশুর ফোন শোনা বন্ধ করেছে</string>
     <string name="st_stopped_body">কেউ %1$s-এ শিশুর ফোনে এটি থামিয়েছেন। কোনো অ্যালার্ম নেই।</string>
     <string name="st_stop_here">এখানেও থামান</string>

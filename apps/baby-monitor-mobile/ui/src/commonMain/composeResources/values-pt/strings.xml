@@ -216,7 +216,7 @@
     <string name="stop_short">Parar</string>
     <string name="nursery_connecting_hint">Continua escutando. Os alertas saem assim que a internet voltar.</string>
     <string name="nursery_no_parent">Nenhum celular dos pais escutando</string>
-    <string name="nursery_no_parent_hint">Abra o Baby Monitor no seu celular e toque em “Começar a monitorar”.</string>
+    <string name="nursery_no_parent_hint">Abra o Baby Monitor no seu celular e toque em “Começar”.</string>
     <string name="light_title">Luz no quarto</string>
     <string name="light_off">Desligada</string>
     <string name="light_soft">Suave</string>
@@ -307,6 +307,7 @@
     <string name="st_not_monitoring">Sem monitorar</string>
     <string name="st_checking_title">Procurando o celular do bebê…</string>
     <string name="st_checking_body">Costuma levar um segundo.</string>
+    <string name="st_off_title">O celular do bebê não está escutando</string>
     <string name="st_stopped_title">O celular do bebê parou de escutar</string>
     <string name="st_stopped_body">Alguém o parou no celular do bebê às %1$s. Sem alarme.</string>
     <string name="st_stop_here">Parar aqui também</string>

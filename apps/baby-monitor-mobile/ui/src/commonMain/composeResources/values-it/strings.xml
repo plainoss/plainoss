@@ -216,7 +216,7 @@
     <string name="stop_short">Ferma</string>
     <string name="nursery_connecting_hint">Sta ancora ascoltando. Gli avvisi partiranno appena torna Internet.</string>
     <string name="nursery_no_parent">Nessun telefono dei genitori in ascolto</string>
-    <string name="nursery_no_parent_hint">Apri Baby Monitor sul tuo telefono e tocca «Inizia il monitoraggio».</string>
+    <string name="nursery_no_parent_hint">Apri Baby Monitor sul tuo telefono e tocca «Avvia».</string>
     <string name="light_title">Luce nella cameretta</string>
     <string name="light_off">Spenta</string>
     <string name="light_soft">Soffusa</string>
@@ -307,6 +307,7 @@
     <string name="st_not_monitoring">Nessun monitoraggio</string>
     <string name="st_checking_title">Cerco il telefono della cameretta…</string>
     <string name="st_checking_body">Di solito basta un secondo.</string>
+    <string name="st_off_title">Il telefono della cameretta non è in ascolto</string>
     <string name="st_stopped_title">Il telefono della cameretta ha smesso di ascoltare</string>
     <string name="st_stopped_body">Qualcuno l'ha fermato sul telefono della cameretta alle %1$s. Nessun allarme.</string>
     <string name="st_stop_here">Ferma anche qui</string>

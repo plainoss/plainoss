@@ -216,7 +216,7 @@
     <string name="stop_short">停止</string>
     <string name="nursery_connecting_hint">聞き続けています。インターネットにつながり次第、アラートを送ります。</string>
     <string name="nursery_no_parent">聞いている親のスマホはありません</string>
-    <string name="nursery_no_parent_hint">お手持ちのスマホで Baby Monitor を開き、「見守りを開始」をタップしてください。</string>
+    <string name="nursery_no_parent_hint">お手持ちのスマホで Baby Monitor を開き、「開始」をタップしてください。</string>
     <string name="light_title">赤ちゃんの部屋の明かり</string>
     <string name="light_off">オフ</string>
     <string name="light_soft">やさしい</string>
@@ -307,6 +307,7 @@
     <string name="st_not_monitoring">見守っていません</string>
     <string name="st_checking_title">赤ちゃん側のスマホを探しています…</string>
     <string name="st_checking_body">ふつうは1秒ほどです。</string>
+    <string name="st_off_title">赤ちゃん側のスマホが聞いていません</string>
     <string name="st_stopped_title">赤ちゃん側のスマホが聞くのをやめました</string>
     <string name="st_stopped_body">%1$s に赤ちゃん側のスマホで停止されました。アラームは鳴りません。</string>
     <string name="st_stop_here">こちらも停止</string>

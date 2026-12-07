@@ -216,7 +216,7 @@
     <string name="stop_short">Arrêter</string>
     <string name="nursery_connecting_hint">Il écoute toujours. Les alertes partiront dès que la connexion Internet reviendra.</string>
     <string name="nursery_no_parent">Aucun téléphone parent à l'écoute</string>
-    <string name="nursery_no_parent_hint">Ouvrez Baby Monitor sur votre téléphone et touchez « Démarrer la surveillance ».</string>
+    <string name="nursery_no_parent_hint">Ouvrez Baby Monitor sur votre téléphone et touchez « Démarrer ».</string>
     <string name="light_title">Lumière dans la chambre</string>
     <string name="light_off">Éteinte</string>
     <string name="light_soft">Douce</string>
@@ -307,6 +307,7 @@
     <string name="st_not_monitoring">Pas de surveillance</string>
     <string name="st_checking_title">Recherche du téléphone bébé…</string>
     <string name="st_checking_body">Ça prend en général une seconde.</string>
+    <string name="st_off_title">Le téléphone bébé n'écoute pas</string>
     <string name="st_stopped_title">Le téléphone bébé a arrêté l'écoute</string>
     <string name="st_stopped_body">Quelqu'un l'a arrêté sur le téléphone bébé à %1$s. Pas d'alarme.</string>
     <string name="st_stop_here">Arrêter ici aussi</string>

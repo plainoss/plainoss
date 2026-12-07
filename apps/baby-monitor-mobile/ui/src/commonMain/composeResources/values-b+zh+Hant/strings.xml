@@ -216,7 +216,7 @@
     <string name="stop_short">停止</string>
     <string name="nursery_connecting_hint">仍在聆聽。網路一恢復，就會發出提醒。</string>
     <string name="nursery_no_parent">沒有家長手機在收聽</string>
-    <string name="nursery_no_parent_hint">在你的手機上開啟 Baby Monitor，輕觸「開始監測」。</string>
+    <string name="nursery_no_parent_hint">在你的手機上開啟 Baby Monitor，輕觸「開始」。</string>
     <string name="light_title">寶寶房間的燈光</string>
     <string name="light_off">關閉</string>
     <string name="light_soft">柔和</string>
@@ -307,6 +307,7 @@
     <string name="st_not_monitoring">未在監測</string>
     <string name="st_checking_title">正在尋找寶寶端手機…</string>
     <string name="st_checking_body">通常只需一秒鐘。</string>
+    <string name="st_off_title">寶寶端手機沒有在聆聽</string>
     <string name="st_stopped_title">寶寶端手機已停止聆聽</string>
     <string name="st_stopped_body">有人在 %1$s 於寶寶端手機上停止了它。不會響警報。</string>
     <string name="st_stop_here">這裡也停止</string>

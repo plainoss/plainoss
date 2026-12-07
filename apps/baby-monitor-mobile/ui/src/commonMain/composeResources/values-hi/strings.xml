@@ -191,7 +191,7 @@
     <string name="stop_short">रोकें</string>
     <string name="nursery_connecting_hint">सुनना जारी है। इंटरनेट लौटते ही अलर्ट भेज दिए जाएँगे।</string>
     <string name="nursery_no_parent">माता-पिता का कोई फ़ोन नहीं सुन रहा</string>
-    <string name="nursery_no_parent_hint">अपने फ़ोन पर Baby Monitor खोलें और “निगरानी शुरू करें” पर टैप करें।</string>
+    <string name="nursery_no_parent_hint">अपने फ़ोन पर Baby Monitor खोलें और “शुरू करें” पर टैप करें।</string>
     <string name="light_title">बच्चे के कमरे में रोशनी</string>
     <string name="light_off">बंद</string>
     <string name="light_soft">हल्की</string>
@@ -282,6 +282,7 @@
     <string name="st_not_monitoring">निगरानी नहीं हो रही</string>
     <string name="st_checking_title">बच्चे के कमरे वाला फ़ोन खोजा जा रहा है…</string>
     <string name="st_checking_body">आमतौर पर एक सेकंड लगता है।</string>
+    <string name="st_off_title">बच्चे के कमरे वाला फ़ोन नहीं सुन रहा</string>
     <string name="st_stopped_title">बच्चे के कमरे वाले फ़ोन ने सुनना बंद कर दिया</string>
     <string name="st_stopped_body">किसी ने इसे %1$s बजे बच्चे के कमरे वाले फ़ोन पर रोक दिया। कोई अलार्म नहीं।</string>
     <string name="st_stop_here">यहाँ भी रोकें</string>

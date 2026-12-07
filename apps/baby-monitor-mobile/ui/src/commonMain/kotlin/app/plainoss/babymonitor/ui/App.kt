@@ -83,6 +83,12 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
         if (running && mode != null) nav.replaceAll(modeStack(mode, app))
     }
 
+    // Sent to the start screen with a baby phone (a session that found it not listening ended) while the mode screen
+    // shows, as after the system restarted a session with no screen open: the start screen says what happened.
+    LaunchedEffect(app.homePick) {
+        if (app.homePick != null && !running && app.mode == PhoneMode.PARENT && nav.top == Route.Mode) nav.replaceAll(modeStack(PhoneMode.PARENT, app))
+    }
+
     // Opened from a scanned pairing link: go straight to pairing this phone as a parent phone (one more baby phone).
     val link by controller.pairingLink.collectAsState()
     LaunchedEffect(link, running) {

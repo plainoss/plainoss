@@ -216,7 +216,7 @@
     <string name="stop_short">중지</string>
     <string name="nursery_connecting_hint">계속 듣고 있어요. 인터넷이 다시 연결되면 바로 알림을 보내요.</string>
     <string name="nursery_no_parent">듣고 있는 부모 휴대폰이 없어요</string>
-    <string name="nursery_no_parent_hint">내 휴대폰에서 Baby Monitor를 열고 ‘모니터링 시작’을 탭하세요.</string>
+    <string name="nursery_no_parent_hint">내 휴대폰에서 Baby Monitor를 열고 ‘시작’을 탭하세요.</string>
     <string name="light_title">아기 방 조명</string>
     <string name="light_off">끄기</string>
     <string name="light_soft">은은하게</string>
@@ -307,6 +307,7 @@
     <string name="st_not_monitoring">모니터링 안 함</string>
     <string name="st_checking_title">아기 쪽 휴대폰을 찾는 중…</string>
     <string name="st_checking_body">보통 1초면 돼요.</string>
+    <string name="st_off_title">아기 쪽 휴대폰이 듣고 있지 않아요</string>
     <string name="st_stopped_title">아기 쪽 휴대폰이 듣기를 멈췄어요</string>
     <string name="st_stopped_body">누군가 %1$s에 아기 쪽 휴대폰에서 멈췄어요. 알람은 울리지 않아요.</string>
     <string name="st_stop_here">여기서도 중지</string>

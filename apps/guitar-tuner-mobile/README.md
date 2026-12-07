@@ -15,6 +15,8 @@ Like AR Ruler and Sun Tracker, the UI lives in the Compose Multiplatform `ui` mo
 
 ## Pitch engine
 
+A talk on how the listener-led tracker works and how it was trained: [docs/string-listener-talk.html](docs/string-listener-talk.html) (open in a browser; arrow keys move, N shows the speaker notes).
+
 - Window 4096 samples (guitar, ukulele) or 8192 (bass, down to B0), hop of a quarter window: about 45 readings per second at 48 kHz.
 - MPM via FFT autocorrelation, key-maximum peak picking (k = 0.9), parabolic interpolation, an octave guard, and a period refinement over several cycles for noisy input.
 - Gate at −55 dBFS and clarity 0.85; a pluck's attack (energy × 2.5) skips two hops.

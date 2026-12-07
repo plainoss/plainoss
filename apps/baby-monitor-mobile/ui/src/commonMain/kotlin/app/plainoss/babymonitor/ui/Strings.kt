@@ -26,6 +26,7 @@ class LocalizedAlertStrings : AlertStrings() {
         loaded["lowBody"]?.replace("%1\$d", percent.toString()) ?: super.lowBatteryBody(percent)
     override val unpairedTitle: String get() = loaded["unpairedTitle"] ?: super.unpairedTitle
     override val unpairedBody: String get() = loaded["unpairedBody"] ?: super.unpairedBody
+    override val notListeningBody: String get() = loaded["notListeningBody"] ?: super.notListeningBody
     override fun missedTitle(mode: AlertMode, name: String): String =
         loaded["missed_" + mode.key]?.replace("%1\$s", name.ifBlank { loaded["baby"] ?: "" }) ?: super.missedTitle(mode, name)
     override val missedBody: String get() = loaded["missedBody"] ?: super.missedBody
@@ -66,6 +67,7 @@ class LocalizedAlertStrings : AlertStrings() {
                 "detectionTitle" to getString(Res.string.problem_detection),
                 "detectionBody" to getString(Res.string.problem_detection_body),
                 "unpairedTitle" to getString(Res.string.st_not_monitoring),
+                "notListeningBody" to getString(Res.string.st_off_title),
                 "unpairedBody" to getString(Res.string.unpaired_body),
                 "missed_crying" to getString(Res.string.cry_missed_title),
                 "missed_babySounds" to getString(Res.string.baby_missed_title),
@@ -94,9 +96,6 @@ class LocalizedNoticeStrings : NoticeStrings() {
     override val test get() = t("test", super.test)
     override val checking get() = t("checking", super.checking)
     override val checkingText get() = t("checkingText", super.checkingText)
-    override val off get() = t("off", super.off)
-    override val offSince get() = t("offSince", super.offSince)
-    override val offText get() = t("offText", super.offText)
     override val stopped get() = t("stopped", super.stopped)
     override val stoppedAt get() = t("stoppedAt", super.stoppedAt)
     override val offline get() = t("offline", super.offline)
@@ -156,9 +155,6 @@ class LocalizedNoticeStrings : NoticeStrings() {
                 "test" to getString(Res.string.alert_test),
                 "checking" to getString(Res.string.st_checking_title),
                 "checkingText" to getString(Res.string.st_checking_body),
-                "off" to getString(Res.string.st_off_title),
-                "offSince" to getString(Res.string.bp_not_listening_since),
-                "offText" to getString(Res.string.bp_not_listening),
                 "stopped" to getString(Res.string.st_stopped_title),
                 "stoppedAt" to getString(Res.string.st_stopped_body),
                 "offline" to getString(Res.string.conn_offline_title),

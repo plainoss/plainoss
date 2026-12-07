@@ -38,6 +38,12 @@ data class AppState(
     /** How each paired baby phone stands (by room id), while a screen asks ([AppController.watchBabyPhones]). */
     val babyPhones: Map<String, BabyPhoneStatus> = emptyMap(),
     /**
+     * The baby phone the parent's start screen shows (by room id): the one picked there, or the one this phone was
+     * just sent there for (paired, interrupted, switched to or started while it wasn't listening). Null: the start
+     * screen picks one itself.
+     */
+    val homePick: String? = null,
+    /**
      * The last session ended without a Stop (the system ended the app, it crashed, the phone restarted): the mode
      * screen says so until it is started again or dismissed, so nobody believes it still runs.
      */
@@ -118,7 +124,8 @@ class AppController(
     /** The mode screen: what this phone is now (the pairings of the other mode stay), or back to the choice (null). */
     fun setMode(mode: PhoneMode?) {
         if (mode == null && running) return
-        _state.update { it.copy(mode = mode) }
+        // A mode chosen afresh: the start screen picks its baby phone itself again.
+        _state.update { it.copy(mode = mode, homePick = null) }
     }
 
     private val running: Boolean get() = _state.value.nursery != null || _state.value.parent != null
@@ -276,6 +283,7 @@ class AppController(
         testAlarmJob?.cancel()
         clearParentStopped()
         setMode(PhoneMode.PARENT)
+        val startedAt = elapsed()
         // Looks at this baby phone still on their way are older than what the session will say.
         forgetProbes(roomId)
         lateinit var engine: ParentEngine
@@ -283,6 +291,24 @@ class AppController(
             scope, pairing, platform, api, store, key, ws, keepCallInBackground, strings, wasMonitoring,
             // Remembered, so a session the system ends and restarts still sounds the alarm if the baby phone is gone.
             onMonitored = { if (_state.value.parent === engine) store.session = store.session?.copy(monitored = true) },
+            // Never monitored and the baby phone isn't listening: back to the start screen, which says so (and offers
+            // Start once it listens). Outside the engine's own call, which mustn't end itself.
+            onNotListening = { status ->
+                scope.launch {
+                    // Stopped, switched or started again meanwhile, or the baby phone came back first: nothing to do.
+                    if (_state.value.parent !== engine || engine.ui.value.everConnected || engine.ui.value.nurseryOnline) return@launch
+                    endSession()
+                    setBabyPhone(roomId, status)
+                    pickBabyPhone(roomId)
+                    // Nobody may be looking any more (the app went away, or this came long after Start): monitoring
+                    // that ends by itself must never end silently.
+                    if (_background.value || elapsed() - startedAt > NOT_LISTENING_SEEN_MS) {
+                        val body = if (status is BabyPhoneStatus.Unreachable) strings.lostTitle else strings.notListeningBody
+                        platform.notifier.showAlert(strings.unpairedTitle, body, AlarmKind.WARNING)
+                        platform.sound.chime(AlarmKind.WARNING)
+                    }
+                }
+            },
         )
         _state.update { it.copy(parent = engine) }
         sessionStarted(PhoneMode.PARENT, roomId, monitored = wasMonitoring)
@@ -298,18 +324,25 @@ class AppController(
         }
     }
 
-    /** "Switch": monitors another baby phone instead, without the Stop in between (no "Stop it too" offer). */
+    /**
+     * "Switch": monitors another baby phone instead, without the Stop in between (no "Stop it too" offer). One that
+     * isn't known to listen isn't started: the start screen shows it instead, with Start once it listens.
+     */
     fun switchBabyPhone(roomId: String) {
-        val current = _state.value.parent ?: return startParent(roomId)
-        if (current.roomId == roomId) return
-        endSession()
-        startParent(roomId)
+        val current = _state.value.parent
+        if (current?.roomId == roomId) return
+        if (current != null) endSession()
+        pickBabyPhone(roomId)
+        if (_state.value.babyPhones[roomId] == BabyPhoneStatus.Listening) startParent(roomId)
     }
+
+    /** The parent's start screen shows [roomId]'s baby phone ([AppState.homePick]). */
+    fun pickBabyPhone(roomId: String) = _state.update { it.copy(homePick = roomId) }
 
     /**
      * Stops monitoring on this phone, at once. A parent phone then offers, for [STOP_OFFER_MS], to stop the baby
      * phone too ([stopNurseryToo]); left alone, the baby phone keeps listening for the other
-     * parent phones. With the baby phone not listening (off, stopped, unreachable) there is nothing to offer.
+     * parent phones. With the baby phone not listening (stopped there, or out of reach) there is nothing to offer.
      */
     fun stopSession() {
         val parent = _state.value.parent
@@ -336,9 +369,7 @@ class AppController(
 
     /** How the baby phone stands as this session knows it, first-hand; null when it doesn't (it is asked instead). */
     private fun ParentEngine.babyPhoneNow(): BabyPhoneStatus? = if (babyReachable) BabyPhoneStatus.Listening else when (val conn = ui.value.conn) {
-        is ParentConn.Off -> BabyPhoneStatus.NotListening(conn.since)
         is ParentConn.Stopped -> BabyPhoneStatus.NotListening(conn.at)
-        is ParentConn.Unreachable -> BabyPhoneStatus.Unreachable(conn.since)
         else -> null
     }
 
@@ -547,5 +578,10 @@ class AppController(
         const val ALIVE_EVERY_MS = 60_000L
         /** Android: a session the system ended longer ago than this isn't resumed when it restarts the service. */
         const val RESUME_WINDOW_MS = 10 * 60_000L
+        /**
+         * A parent session that finds its baby phone not listening within this long after Start goes back to the start
+         * screen quietly (the parent is looking at it); later, it also says so with a warning notification and chime.
+         */
+        const val NOT_LISTENING_SEEN_MS = 10_000L
     }
 }

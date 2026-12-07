@@ -57,7 +57,6 @@
     <string name="test_alert">टेस्ट अलर्ट चलाएँ</string>
     <string name="test_alert_sent">टेस्ट अलर्ट आपके फ़ोन पर भेज दिया गया</string>
     <string name="start_listening">सुनना शुरू करें</string>
-    <string name="start_monitoring">निगरानी शुरू करें</string>
     <string name="not_medical">यह कोई मेडिकल डिवाइस नहीं है। यह साँस की निगरानी नहीं करता और सुरक्षित नींद की सावधानियों की जगह नहीं ले सकता।</string>
 
     <string name="home_nursery_title">बच्चे के कमरे वाला फ़ोन</string>
@@ -192,7 +191,7 @@
     <string name="stop_short">रोकें</string>
     <string name="nursery_connecting_hint">सुनना जारी है। इंटरनेट लौटते ही अलर्ट भेज दिए जाएँगे।</string>
     <string name="nursery_no_parent">माता-पिता का कोई फ़ोन नहीं सुन रहा</string>
-    <string name="nursery_no_parent_hint">अपने फ़ोन पर Baby Monitor खोलें और “निगरानी शुरू करें” पर टैप करें।</string>
+    <string name="nursery_no_parent_hint">अपने फ़ोन पर Baby Monitor खोलें और “शुरू करें” पर टैप करें।</string>
     <string name="light_title">बच्चे के कमरे में रोशनी</string>
     <string name="light_off">बंद</string>
     <string name="light_soft">हल्की</string>
@@ -297,7 +296,6 @@
     <string name="set_parent_phones">माता-पिता के फ़ोन</string>
     <string name="set_unpair_short">अनपेयर करें</string>
     <string name="st_chime_when_on">शुरू होते ही एक घंटी बजेगी।</string>
-    <string name="st_chime_when_back">वापस आते ही एक घंटी बजेगी।</string>
     <string name="bp_unreachable_since">संपर्क नहीं · %1$s से</string>
     <string name="bp_unreachable_hint">%1$s बिना रोके संपर्क से बाहर हो गया। उसकी बिजली और वाई-फ़ाई जाँचें, और देखें कि वहाँ Baby Monitor अब भी खुला है।</string>
     <string name="bp_not_listening">नहीं सुन रहा</string>

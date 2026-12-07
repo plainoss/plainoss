@@ -3,6 +3,8 @@ package app.plainoss.babymonitor.session
 /**
  * Where a monitoring parent phone stands with its baby phone, decided from the server's answer (about a second after
  * Start) rather than after a fixed wait. There is always exactly one, and each has its own words, colour and picture.
+ * A session whose baby phone turns out not to be listening before it was ever monitored has no state here: it ends,
+ * and the start screen says how that baby phone stands ([ParentEngine]'s onNotListening).
  */
 sealed interface ParentConn {
     /** The first moments: waiting for the server's answer. */
@@ -14,23 +16,8 @@ sealed interface ParentConn {
     /** Monitoring, but nothing arrived for a few seconds: "Checking connection…". */
     data object Gap : ParentConn
 
-    /**
-     * Not monitored yet this session, and the baby phone isn't listening (stopped, closed, on its pairing screen), since
-     * [since] (this phone's clock) if known. The start screen only offers Start while it listens, so this is the rare
-     * case: it stopped in the second after Start, or this phone switched to it, started right after pairing or after
-     * an interrupted session.
-     */
-    data class Off(val since: Long?) : ParentConn
-
     /** It was monitored this session, and someone stopped the baby phone on purpose at [at]. No alarm. */
     data class Stopped(val at: Long) : ParentConn
-
-    /**
-     * Not monitored yet this session, and the baby phone was listening until [since] (this phone's clock) but went
-     * away without being stopped: it lost its power or network, or the app there ended. Nobody needs to start it, so
-     * the screen says to check it rather than to tap Start listening. No alarm, as nothing was monitored.
-     */
-    data class Unreachable(val since: Long) : ParentConn
 
     /**
      * This phone has no internet (or can't reach the service): the baby phone may still be listening. When it happens

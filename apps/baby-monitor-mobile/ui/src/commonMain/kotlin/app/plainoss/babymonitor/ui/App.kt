@@ -83,6 +83,12 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
         if (running && mode != null) nav.replaceAll(modeStack(mode, app))
     }
 
+    // Sent to the start screen with a baby phone (a session that found it not listening ended) while the mode screen
+    // shows, as after the system restarted a session with no screen open: the start screen says what happened.
+    LaunchedEffect(app.homePick) {
+        if (app.homePick != null && !running && app.mode == PhoneMode.PARENT && nav.top == Route.Mode) nav.replaceAll(modeStack(PhoneMode.PARENT, app))
+    }
+
     // Opened from a scanned pairing link: go straight to pairing this phone as a parent phone (one more baby phone).
     val link by controller.pairingLink.collectAsState()
     LaunchedEffect(link, running) {
@@ -128,7 +134,8 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
                 if (!perms.has(Permission.MICROPHONE)) perms.ask(Permission.MICROPHONE)
                 controller.startNursery()
             }
-            PhoneMode.PARENT -> controller.startParent(last.roomId)
+            // The start screen with that baby phone: Start once it listens, as always.
+            PhoneMode.PARENT -> controller.pickBabyPhone(last.roomId)
         }
     }
 
@@ -165,7 +172,7 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
                             onScan = { nav.back() },
                             onPaired = { roomId -> nav.replaceAll(listOf(Route.ParentHome, Route.ParentPaired(roomId))) },
                         )
-                        is Route.ParentPaired -> ParentPairedScreen(controller, route.roomId)
+                        is Route.ParentPaired -> ParentPairedScreen(controller, route.roomId, onDone = { nav.replaceAll(modeStack(PhoneMode.PARENT, controller.state.value)) })
                         Route.NurseryHome -> NurseryHomeScreen(
                             controller, views,
                             onBack = { nav.back() },

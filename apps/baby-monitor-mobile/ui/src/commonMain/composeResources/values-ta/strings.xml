@@ -57,7 +57,6 @@
     <string name="test_alert">சோதனை அலர்ட்டை இயக்கு</string>
     <string name="test_alert_sent">சோதனை அலர்ட் உங்கள் ஃபோனுக்கு அனுப்பப்பட்டது</string>
     <string name="start_listening">கேட்கத் தொடங்கு</string>
-    <string name="start_monitoring">கண்காணிக்கத் தொடங்கு</string>
     <string name="not_medical">இது மருத்துவச் சாதனம் அல்ல. இது சுவாசத்தைக் கண்காணிக்காது, பாதுகாப்பான உறக்க முறைகளுக்கு மாற்றும் அல்ல.</string>
 
     <string name="home_nursery_title">குழந்தை ஃபோன்</string>
@@ -192,7 +191,7 @@
     <string name="stop_short">நிறுத்து</string>
     <string name="nursery_connecting_hint">இன்னும் கேட்கிறது. இணையம் திரும்பியதும் அலர்ட்கள் சென்றுவிடும்.</string>
     <string name="nursery_no_parent">எந்தப் பெற்றோர் ஃபோனும் கேட்கவில்லை</string>
-    <string name="nursery_no_parent_hint">உங்கள் ஃபோனில் Baby Monitor-ஐத் திறந்து “கண்காணிக்கத் தொடங்கு” என்பதைத் தட்டவும்.</string>
+    <string name="nursery_no_parent_hint">உங்கள் ஃபோனில் Baby Monitor-ஐத் திறந்து “தொடங்கு” என்பதைத் தட்டவும்.</string>
     <string name="light_title">குழந்தை அறையில் வெளிச்சம்</string>
     <string name="light_off">அணை</string>
     <string name="light_soft">மென்மை</string>
@@ -297,7 +296,6 @@
     <string name="set_parent_phones">பெற்றோர் ஃபோன்கள்</string>
     <string name="set_unpair_short">இணைப்பை நீக்கு</string>
     <string name="st_chime_when_on">அது தொடங்கியதும் ஒரு மணியோசை ஒலிக்கும்.</string>
-    <string name="st_chime_when_back">அது திரும்பியதும் ஒரு மணியோசை ஒலிக்கும்.</string>
     <string name="bp_unreachable_since">அணுக முடியவில்லை · %1$s முதல்</string>
     <string name="bp_unreachable_hint">%1$s நிறுத்தப்படாமலேயே தொடர்பை இழந்தது. அதன் மின்சாரம், Wi‑Fi, மேலும் அங்கே Baby Monitor இன்னும் திறந்திருக்கிறதா எனச் சரிபாருங்கள்.</string>
     <string name="bp_not_listening">கேட்கவில்லை</string>

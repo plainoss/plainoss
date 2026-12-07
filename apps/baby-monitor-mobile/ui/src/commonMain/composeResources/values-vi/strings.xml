@@ -65,7 +65,6 @@
     <string name="test_alert">Phát cảnh báo thử</string>
     <string name="test_alert_sent">Đã gửi cảnh báo thử đến điện thoại của bạn</string>
     <string name="start_listening">Bắt đầu nghe</string>
-    <string name="start_monitoring">Bắt đầu theo dõi</string>
     <string name="not_medical">Đây không phải thiết bị y tế. Ứng dụng không theo dõi nhịp thở và không thay thế các biện pháp ngủ an toàn.</string>
 
     <!-- Home when paired but idle. -->
@@ -217,7 +216,7 @@
     <string name="stop_short">Dừng</string>
     <string name="nursery_connecting_hint">Vẫn đang nghe. Cảnh báo sẽ được gửi ngay khi có Internet trở lại.</string>
     <string name="nursery_no_parent">Không có điện thoại của bố mẹ nào đang nghe</string>
-    <string name="nursery_no_parent_hint">Mở Baby Monitor trên điện thoại của bạn và chạm “Bắt đầu theo dõi”.</string>
+    <string name="nursery_no_parent_hint">Mở Baby Monitor trên điện thoại của bạn và chạm “Bắt đầu”.</string>
     <string name="light_title">Đèn ở phòng bé</string>
     <string name="light_off">Tắt</string>
     <string name="light_soft">Dịu</string>
@@ -322,7 +321,6 @@
     <string name="set_parent_phones">Các điện thoại của bố mẹ</string>
     <string name="set_unpair_short">Hủy ghép nối</string>
     <string name="st_chime_when_on">Sẽ có tiếng chuông khi nó bắt đầu.</string>
-    <string name="st_chime_when_back">Sẽ có tiếng chuông khi nó kết nối lại.</string>
     <string name="bp_unreachable_since">Không kết nối được · từ %1$s</string>
     <string name="bp_unreachable_hint">%1$s đã mất kết nối mà không ai dừng. Hãy kiểm tra nguồn điện, Wi‑Fi và xem Baby Monitor còn mở trên đó không.</string>
     <string name="bp_not_listening">Không nghe</string>

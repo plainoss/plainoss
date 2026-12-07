@@ -65,7 +65,6 @@
     <string name="test_alert">テストアラートを鳴らす</string>
     <string name="test_alert_sent">お手元のスマホにテストアラートを送りました</string>
     <string name="start_listening">聞き始める</string>
-    <string name="start_monitoring">見守りを開始</string>
     <string name="not_medical">医療機器ではありません。呼吸は監視せず、安全な睡眠環境づくりの代わりにはなりません。</string>
 
     <!-- Home when paired but idle. -->
@@ -217,7 +216,7 @@
     <string name="stop_short">停止</string>
     <string name="nursery_connecting_hint">聞き続けています。インターネットにつながり次第、アラートを送ります。</string>
     <string name="nursery_no_parent">聞いている親のスマホはありません</string>
-    <string name="nursery_no_parent_hint">お手持ちのスマホで Baby Monitor を開き、「見守りを開始」をタップしてください。</string>
+    <string name="nursery_no_parent_hint">お手持ちのスマホで Baby Monitor を開き、「開始」をタップしてください。</string>
     <string name="light_title">赤ちゃんの部屋の明かり</string>
     <string name="light_off">オフ</string>
     <string name="light_soft">やさしい</string>
@@ -322,7 +321,6 @@
     <string name="set_parent_phones">親のスマホ</string>
     <string name="set_unpair_short">解除</string>
     <string name="st_chime_when_on">始まったらチャイムでお知らせします。</string>
-    <string name="st_chime_when_back">戻ったらチャイムでお知らせします。</string>
     <string name="bp_unreachable_since">接続できません · %1$s から</string>
     <string name="bp_unreachable_hint">%1$s は停止されないまま接続が切れました。電源と Wi‑Fi、そして Baby Monitor が開いたままか確認してください。</string>
     <string name="bp_not_listening">聞いていません</string>

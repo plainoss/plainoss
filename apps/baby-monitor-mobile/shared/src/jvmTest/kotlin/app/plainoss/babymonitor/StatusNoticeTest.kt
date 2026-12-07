@@ -120,27 +120,12 @@ class StatusNoticeTest {
     }
 
     @Test
-    fun aBabyPhoneThatIsOffOrStoppedSaysSinceWhenWithoutAlarm() {
-        val off = parent(ParentUi(conn = ParentConn.Off(since = 4 * 60_000L)))
-        assertEquals("The baby phone isn't listening", off.title)
-        assertEquals("Not listening · since t4", off.text)
-        assertEquals(NoticeTone.ATTENTION, off.tone)
-        assertEquals("Not listening", parent(ParentUi(conn = ParentConn.Off(null))).text)
-
+    fun aStoppedBabyPhoneSaysSinceWhenWithoutAlarm() {
         val stopped = parent(ok.copy(conn = ParentConn.Stopped(at = 3 * 60_000L)))
         assertEquals("The baby phone stopped listening", stopped.title)
         assertEquals("Someone stopped it on the baby phone at t3. No alarm.", stopped.text)
         assertEquals(NoticeTone.ATTENTION, stopped.tone)
         assertEquals(listOf(NoticeAction.STOP), stopped.actions)
-    }
-
-    @Test
-    fun aBabyPhoneThatWentAwayBeforeMonitoringCantBeReachedWithoutAlarm() {
-        val n = parent(ParentUi(conn = ParentConn.Unreachable(since = 4 * 60_000L)))
-        assertEquals("Can't reach the baby phone", n.title)
-        assertEquals("Since t4 · check its Wi‑Fi and power", n.text)
-        assertEquals(NoticeTone.ATTENTION, n.tone)
-        assertEquals(listOf(NoticeAction.STOP), n.actions)
     }
 
     @Test

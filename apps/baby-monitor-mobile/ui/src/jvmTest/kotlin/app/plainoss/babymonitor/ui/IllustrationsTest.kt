@@ -81,9 +81,7 @@ class IllustrationsTest {
         val now = 1_796_247_600_000L + 3 * 3_600_000L
         val cases = listOf(
             "52-checking" to ParentUi(conn = ParentConn.Checking),
-            "53-off" to ParentUi(conn = ParentConn.Off(since = now - 47 * 60_000L)),
             "54-stopped" to ParentUi(conn = ParentConn.Stopped(at = now - 60_000L)),
-            "54a-unreachable" to ParentUi(conn = ParentConn.Unreachable(since = now - 3 * 60_000L)),
             "54b-this-phone-offline" to ParentUi(conn = ParentConn.ThisPhoneOffline(), networkUp = false),
             "54c-dropped" to ParentUi(conn = ParentConn.Dropped(since = now - 8_000L), everConnected = true),
             "54d-lost" to ParentUi(conn = ParentConn.Lost(since = now - 4 * 60_000L), everConnected = true),

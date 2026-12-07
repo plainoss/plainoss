@@ -561,7 +561,7 @@ fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (r
 }
 
 @Composable
-fun ParentPairedScreen(controller: AppController, roomId: String) {
+fun ParentPairedScreen(controller: AppController, roomId: String, onDone: () -> Unit) {
     val focus = LocalFocusManager.current
     var name by remember { mutableStateOf(controller.store.pairings.parent(roomId)?.babyName ?: "") }
     val scope = rememberCoroutineScope()
@@ -595,11 +595,14 @@ fun ParentPairedScreen(controller: AppController, roomId: String) {
             }
         })
         Spacer(Modifier.weight(1f))
-        PrimaryButton(stringResource(Res.string.start_monitoring), {
+        // On to the start screen with this baby phone, which offers Start once it listens (it rarely does yet: it was
+        // just on its pairing screen).
+        PrimaryButton(stringResource(Res.string.done), {
             controller.setBabyName(roomId, name)
+            controller.pickBabyPhone(roomId)
             scope.launch {
                 if (!perms.has(Permission.NOTIFICATIONS)) perms.ask(Permission.NOTIFICATIONS)
-                controller.startParent(roomId)
+                onDone()
             }
         })
         Small(stringResource(Res.string.not_medical), Modifier.fillMaxWidth(), align = TextAlign.Center)

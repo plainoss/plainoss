@@ -20,7 +20,7 @@ Like AR Ruler and Sun Tracker, the UI lives in the Compose Multiplatform `ui` mo
 - Gate at −55 dBFS and clarity 0.85; a pluck's attack (energy × 2.5) skips two hops.
 - Accuracy in tests: below 0.001 cent on clean sines from B0 to E6, under 0.1 cent on synthetic plucks, under 3 cents at 15 dB SNR.
 - Noise: steady mains hum (50/60 Hz and harmonics, pitched, never preceded by a pluck) is learned and subtracted from the spectrum before pitch detection; a string fading into background cannot slip to an integer subharmonic without a new pluck; loud sound without a clear pitch for a second sets `PitchReading.noisy`, shown as "Too noisy".
-- The app runs `TrackerOptions.Recommended`, two further stages:
+- The signal-processing preset is `TrackerOptions.Recommended`, two further stages (the app runs it with the learned listener below, `TrackerOptions.StringLed`):
   - Steady room sound (fan, traffic, a running tap, room tone) is learned and subtracted like hum, but only while no note is held, at least 1.5 s after the last pluck, and once the room has been unclear for 0.4 s with a level steady to 1.5 dB. Voices and music never qualify, because subtracting sound that comes and goes bends the string's spectrum where that sound is absent.
   - The tracker knows the tuning's strings (not in chromatic mode). When the strongest period is away from every string, a key maximum near a string wins instead, unless it is an overtone of the winner, as hum's 150 Hz is next to D3. A pitch more than 1.5 semitones from every string must hold for 5 hops before it shows, so a big retune still shows but passing voices and other instruments mostly do not.
 - `NoiseBenchTest` plucks every guitar string in six synthetic rooms (pink noise, rumble, hum 50/60 Hz, speech bursts, a band) at 20/10/5/0 dB SNR. It asserts no wrong notes from steady noise or hum at 5 dB and above, and that the recommended options are never worse than the plain tracker in any scene. Run with `--info` to print the table.
@@ -43,7 +43,7 @@ Like AR Ruler and Sun Tracker, the UI lives in the Compose Multiplatform `ui` mo
 
     Clean results are unchanged. False pitch in the room alone falls from 24% to 18% with strings and rises to 27% in chromatic mode. Room learning raises wrong readings among other instruments (music room 33% → 42%). Off-string notes pay for the prior: about 80 ms later, and more of them pulled toward a string. Other instruments remain the hardest room in every mode: a single frame cannot separate a string from a louder sustained tone in the same register.
 
-- Experimental, off by default: a learned string listener leads the tracker (`StringNet`, `TrackerOptions.stringLead`, preset `TrackerOptions.StringLed`).
+- What the app runs: a learned string listener leads the tracker (`StringNet`, `TrackerOptions.stringLead`, preset `TrackerOptions.StringLed`, which is `Recommended` plus the listener).
   - Every 21 ms a 19 700-parameter network says whether a plucked guitar or bass string is sounding and near which pitch (204 candidates, a third of a semitone apart, A0 to E6). For each candidate the same small network reads the bands at its harmonics, so every note is one pattern to it.
   - The frequency still comes from signal processing, measured only around the pitch the listener names: from the clear MPM period if there is one, else from the string's partials (`StringHarmonics`), however unclear the frame.
   - A note starts after three steps at 0.6 or more, or at 0.1 or more with a clear period at the pitch heard; it stays while the listener gives a string 0.1 or more. The thresholds were chosen on a validation copy of the bench, by a rule fixed beforehand.
@@ -78,7 +78,7 @@ Like AR Ruler and Sun Tracker, the UI lives in the Compose Multiplatform `ui` mo
 
   - What it costs: a note locks 0.04 to 0.08 s later (clean 0.23 s → 0.30 s), because the listener needs three steps to be sure.
   - What it cannot do: a piano or a second guitar is a string to it, so music with plucked sounds still shows a pitch a quarter to a third of the time. A held tone with a clear period (a whistle, a synthesizer) passes part of the time; raising `leadAgree` to 0.4 stops that, and then synthetic basses played high, which sound the same, lose their lock (2 to 3 in 100 notes at 20 dB on validation).
-  - It is not in `Recommended` yet because the bench is recordings mixed by formula: it has not been tried on phones in real rooms, and the bench's instruments are the ones validation used (other notes).
+  - What the numbers do not cover: the bench is recordings mixed by formula, and its instruments are the ones validation used (other notes). On a phone it has been tried by hand only.
   - Tried first and dropped: the same idea as a gate, where the pitch detector proposes and a network vetoes. It removed a third to a half of the false readings and found no buried string.
 
 ## Commands

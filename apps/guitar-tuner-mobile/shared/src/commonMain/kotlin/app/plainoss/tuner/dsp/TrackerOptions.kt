@@ -2,7 +2,7 @@ package app.plainoss.tuner.dsp
 
 /**
  * Optional noise-robustness stages of [PitchTracker]. The defaults are the plain tracker;
- * the app runs [Recommended]. NoiseRobustnessBench measures each stage on recorded notes.
+ * the app runs [StringLed]. NoiseRobustnessBench measures each stage on recorded notes.
  *
  * - [learnRoom]: learn steady room sound (fan, traffic, tap, room tone), not only mains hum,
  *   while no note is held, and subtract it from later frames.
@@ -60,7 +60,7 @@ data class TrackerOptions(
 ) {
     companion object {
         /**
-         * What the app runs: learn steady rooms and prefer the tuning's strings. On the recorded
+         * The signal-processing stages the app runs: learn steady rooms and prefer the tuning's strings. On the recorded
          * noise bench (NSynth guitar and bass in eight rooms, 48 kHz), for notes on a string at
          * 5 dB SNR, notes locked rise from 75 % to 92 % and wrong readings fall from 9 % to 4 %;
          * notes off every string lose a little (see the README table).
@@ -74,8 +74,8 @@ data class TrackerOptions(
         )
 
         /**
-         * [Recommended] with the learned listener leading ([stringLead]). On the same bench, notes
-         * as an open string near pitch at 0 dB SNR: locked 50 % → 81 % in steady noise, 62 % → 86 %
+         * What the app runs: [Recommended] with the learned listener leading ([stringLead]). On the
+         * same bench, notes as an open string near pitch at 0 dB SNR: locked 50 % → 81 % in steady noise, 62 % → 86 %
          * among voices, 49 % → 72 % in music; a pitch shown for voices alone 26 % → 1 %, for music
          * alone 46 % → 30 %. Clean notes and 20 dB are unchanged but lock about 0.05 s later.
          */

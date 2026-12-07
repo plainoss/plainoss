@@ -117,7 +117,7 @@ class TunerController(
                                 tracker = PitchTracker(
                                     audio.sampleRate,
                                     if (tuningNow.instrument.needsLongWindow) 8192 else 4096,
-                                    options = TrackerOptions.Recommended,
+                                    options = TrackerOptions.StringLed,
                                 )
                             }
                             val t = tracker!!

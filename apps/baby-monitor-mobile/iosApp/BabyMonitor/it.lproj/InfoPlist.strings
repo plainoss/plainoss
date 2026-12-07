@@ -1,0 +1,3 @@
+"NSMicrophoneUsageDescription" = "Il telefono della cameretta ascolta il tuo bimbo per poterti avvisare. Sul telefono del genitore il microfono viene usato solo mentre tieni premuto “Parla”.";
+"NSCameraUsageDescription" = "La fotocamera scansiona il codice QR per l’abbinamento e, sul telefono della cameretta, mostra il tuo bimbo mentre un genitore guarda.";
+"NSLocalNetworkUsageDescription" = "Baby Monitor collega direttamente i due telefoni quando sono sulla stessa rete Wi‑Fi.";

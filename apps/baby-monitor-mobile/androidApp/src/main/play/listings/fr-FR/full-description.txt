@@ -1,0 +1,29 @@
+Des outils simples. Gratuits et open source. Sans publicité, sans superflu, sans désagréments.
+
+C'est l'approche PlainOSS : des outils utiles, sans complications inutiles. Aucun compte requis.
+
+Baby Monitor transforme deux téléphones en babyphone. L'un reste dans la chambre de bébé et écoute. L'autre vous accompagne et vous prévient quand votre bébé a besoin de vous. Un ancien téléphone fait très bien l'affaire dans la chambre.
+
+UNE SEULE ASSOCIATION
+Ouvrez l'application sur les deux téléphones, scannez le code QR du téléphone bébé ou saisissez son code à 6 chiffres, et c'est fini. Ensuite, les deux téléphones se retrouvent chaque nuit, à la maison comme en déplacement, en Wi-Fi ou en données mobiles. Jusqu'à cinq téléphones peuvent écouter la même chambre, et tout fonctionne entre Android et iPhone.
+
+DES ALERTES QUAND C'EST IMPORTANT
+Un modèle d'IA sur le téléphone bébé lui-même reconnaît les pleurs de votre bébé, les autres bruits ne vous réveillent donc pas. Ou choisissez d'être alerté pour tous les sons de votre bébé, comme les gémissements et le babillage, ou pour tout son nettement plus fort que d'habitude dans la pièce, en tenant compte d'un ventilateur ou d'un bruit blanc. Votre téléphone vous alerte par une alarme forte ou par un carillon doux avec vibration, même verrouillé. Votre écran montre ce que la chambre entend en ce moment, comme des voix, de la musique ou des pleurs. Vous pouvez aussi tout entendre et écouter en direct. Si les deux téléphones se retrouvent dans la même pièce et se mettent à siffler, votre téléphone baisse son volume tout seul.
+
+UN REGARD, UN MOT, UNE LUMIÈRE
+• Vidéo à la demande : la caméra de la chambre ne s'allume que pendant que vous regardez, et s'éteint toute seule au bout de quelques minutes.
+• Parler : maintenez le bouton et votre voix est diffusée dans la chambre.
+• Lumière : une veilleuse sur l'écran du téléphone bébé, à la luminosité réglable, ou sa lampe torche s'il en a une, qui s'éteint toute seule après 2 minutes.
+
+VOUS SAUREZ S'IL S'ARRÊTE
+Si le téléphone bébé est hors ligne pendant 30 secondes, une alarme sonne sur votre téléphone. Vous êtes aussi prévenu quand sa batterie devient faible.
+
+CONFIDENTIEL PAR NATURE
+Aucun compte, aucune publicité, aucune statistique. Rien n'est enregistré. Le son et la vidéo passent d'un téléphone à l'autre, chiffrés de bout en bout. Un petit service Cloudflare aide seulement les téléphones à se trouver ; quand une connexion directe est impossible, il relaie le flux chiffré sans pouvoir le lire.
+
+SÉCURITÉ
+Baby Monitor n'est pas un dispositif médical. Il ne surveille pas la respiration, ne prévient pas la mort subite du nourrisson et ne remplace pas les règles de couchage sûr. Gardez le téléphone bébé et son câble hors de portée de votre enfant, à au moins 1 m du lit. Branchez-le pour la nuit et testez une alerte avant de compter dessus.
+
+OPEN SOURCE
+Consultez le code source, signalez un problème ou contribuez sur GitHub :
+https://github.com/plainoss/plainoss

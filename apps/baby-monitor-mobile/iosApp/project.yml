@@ -1,0 +1,115 @@
+# XcodeGen spec for the iOS host app. Generate with `xcodegen generate` (scripts/build-ios.sh does it).
+# The shared Kotlin code (engines + Compose UI) comes in as the static BabyMonitorKit framework, built by
+# Gradle in the "Build BabyMonitorKit" phase; this app adds the iOS platform layer (WebRTC, audio, keys, views).
+name: BabyMonitor
+options:
+  bundleIdPrefix: app.plainoss
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  postGenCommand: ""
+
+packages:
+  LiveKitWebRTC:
+    # LiveKit's libwebrtc build, same M144 line as Android (io.github.webrtc-sdk:android 144.7559.15).
+    url: https://github.com/livekit/webrtc-xcframework
+    exactVersion: 144.7559.15
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    DEAD_CODE_STRIPPING: YES
+
+targets:
+  BabyMonitor:
+    type: application
+    platform: iOS
+    sources:
+      - path: BabyMonitor
+        excludes:
+          - "**/*.md"
+          - "BabyMonitor.entitlements"
+          - "BabyMonitor-personal.entitlements"
+      # The YAMNet model, shared with Android (see the README there).
+      - path: ../androidApp/src/main/assets/yamnet/yamnet.tflite
+        buildPhase: resources
+    dependencies:
+      - package: LiveKitWebRTC
+      # TensorFlow Lite C runtime (static, vendored: see Vendor/README.md) for YAMNet, the cry detection.
+      - framework: Vendor/TensorFlowLiteC.xcframework
+        embed: false
+      - sdk: AVFoundation.framework
+      - sdk: Network.framework
+      - sdk: UserNotifications.framework
+      - sdk: Security.framework
+    preBuildScripts:
+      - name: Build BabyMonitorKit
+        basedOnDependencyAnalysis: false
+        shell: /bin/bash
+        script: |
+          "$SRCROOT/scripts/build-kotlin-framework.sh"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.plainoss.babymonitor
+        PRODUCT_NAME: BabyMonitor
+        INFOPLIST_FILE: BabyMonitor/Info.plist
+        CODE_SIGN_ENTITLEMENTS: BabyMonitor/BabyMonitor.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        # Gradle's embedAndSignAppleFrameworkForXcode puts the framework here per configuration and SDK.
+        FRAMEWORK_SEARCH_PATHS:
+          - "$(inherited)"
+          - "$(SRCROOT)/../ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-framework"
+          - "BabyMonitorKit"
+          - "-lc++"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+      configs:
+        Debug:
+          # The simulator reaches `wrangler dev` on the host machine.
+          BM_SERVER_URL: "http://localhost:8787"
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG"
+        Release:
+          BM_SERVER_URL: "https://babymonitor.plainoss.app"
+
+  BabyMonitorTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: BabyMonitorTests
+    dependencies:
+      - target: BabyMonitor
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.plainoss.babymonitor.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/BabyMonitor.app/BabyMonitor"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        FRAMEWORK_SEARCH_PATHS:
+          - "$(inherited)"
+          - "$(SRCROOT)/../ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+
+schemes:
+  BabyMonitor:
+    build:
+      targets:
+        BabyMonitor: all
+        BabyMonitorTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - BabyMonitorTests
+    archive:
+      config: Release

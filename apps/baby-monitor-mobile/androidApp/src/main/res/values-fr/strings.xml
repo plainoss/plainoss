@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">Alertes</string>
+    <string name="channel_alerts_description">Bruit dans la chambre, connexion perdue et batterie faible</string>
+    <string name="channel_status">Surveillance</string>
+    <string name="channel_status_description">Affichée pendant que ce téléphone surveille</string>
+
+    <string name="notification_stopped_title">Surveillance arrêtée</string>
+    <string name="notification_stopped_text">Android l\'a arrêtée en arrière-plan. Touchez pour reprendre.</string>
+
+    <string name="stop_confirm_title">Arrêter la surveillance ?</string>
+    <string name="stop_confirm_text">Les téléphones parents n\'entendront plus la chambre.</string>
+    <string name="stop_confirm_text_parent">Ce téléphone arrête d\'écouter. Le téléphone du bébé continue, sauf si vous l\'arrêtez aussi.</string>
+    <string name="stop_confirm_yes">Arrêter</string>
+    <string name="stop_confirm_no">Continuer l\'écoute</string>
+</resources>

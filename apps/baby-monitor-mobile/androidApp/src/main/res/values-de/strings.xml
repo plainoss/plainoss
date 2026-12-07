@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">Alarme</string>
+    <string name="channel_alerts_description">Geräusche im Kinderzimmer, Verbindungsabbruch und schwacher Akku</string>
+    <string name="channel_status">Überwachung</string>
+    <string name="channel_status_description">Wird angezeigt, solange dieses Handy überwacht</string>
+
+    <string name="notification_stopped_title">Überwachung beendet</string>
+    <string name="notification_stopped_text">Android hat sie im Hintergrund beendet. Zum Fortsetzen tippen.</string>
+
+    <string name="stop_confirm_title">Überwachung beenden?</string>
+    <string name="stop_confirm_text">Die Eltern-Handys hören das Kinderzimmer dann nicht mehr.</string>
+    <string name="stop_confirm_text_parent">Dieses Handy hört nicht mehr zu. Das Kinderzimmer-Handy hört weiter zu, außer du beendest es auch.</string>
+    <string name="stop_confirm_yes">Beenden</string>
+    <string name="stop_confirm_no">Weiter zuhören</string>
+</resources>

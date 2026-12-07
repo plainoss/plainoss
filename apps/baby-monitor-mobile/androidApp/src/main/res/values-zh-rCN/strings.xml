@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">提醒</string>
+    <string name="channel_alerts_description">宝宝房间有声响、连接中断和电量低</string>
+    <string name="channel_status">监护</string>
+    <string name="channel_status_description">这台手机监护时显示</string>
+
+    <string name="notification_stopped_title">监护已停止</string>
+    <string name="notification_stopped_text">Android 在后台结束了监护。轻点即可恢复。</string>
+
+    <string name="stop_confirm_title">停止监护？</string>
+    <string name="stop_confirm_text">家长端手机将无法再听到宝宝房间的声音。</string>
+    <string name="stop_confirm_text_parent">这台手机将停止聆听。除非你也停止宝宝手机，否则它会继续聆听。</string>
+    <string name="stop_confirm_yes">停止</string>
+    <string name="stop_confirm_no">继续聆听</string>
+</resources>

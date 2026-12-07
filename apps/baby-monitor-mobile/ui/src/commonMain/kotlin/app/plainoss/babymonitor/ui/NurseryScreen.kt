@@ -1,0 +1,288 @@
+package app.plainoss.babymonitor.ui
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import app.plainoss.babymonitor.protocol.NurseryProblem
+import app.plainoss.babymonitor.session.AppController
+import app.plainoss.babymonitor.session.NurseryEngine
+import app.plainoss.babymonitor.ui.res.Res
+import app.plainoss.babymonitor.ui.res.*
+import kotlinx.coroutines.delay
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * The nursery phone during a session: almost black, so it doesn't light up the room. A tap wakes the controls
+ * for ten seconds; stopping needs a long press so a curious toddler can't end the session.
+ */
+@Composable
+fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views: PlatformViews) {
+    val ui by engine.ui.collectAsState()
+    val device = controller.platform.device
+    var wokeAt by remember { mutableLongStateOf(device.nowMs()) }
+    var tick by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(1_000)
+            tick++
+        }
+    }
+    val awake = remember(tick, wokeAt) { device.nowMs() - wokeAt < WAKE_MS }
+    var lightSheet by remember { mutableStateOf(false) }
+    var cameraCheck by remember { mutableStateOf(false) }
+    val requests by controller.parentRequests.requests.collectAsState()
+    // Someone asks to listen: the screen wakes so the prompt can be read and answered.
+    LaunchedEffect(requests.isNotEmpty()) { if (requests.isNotEmpty()) wokeAt = device.nowMs() }
+
+    // The glow sets the screen to its own brightness and keeps it on; otherwise the screen dims when asleep and
+    // stays on only while the camera runs (iOS can't film from the background).
+    val glow = ui.light.level
+    LaunchedEffect(awake, glow, cameraCheck) {
+        if (cameraCheck) return@LaunchedEffect
+        device.setScreenBrightness(if (glow > 0f) glow else if (awake) null else 0f)
+    }
+    LaunchedEffect(ui.cameraOn, glow, cameraCheck) { device.keepScreenOn(ui.cameraOn || glow > 0f || cameraCheck) }
+    DisposableEffect(Unit) {
+        onDispose {
+            device.setScreenBrightness(null)
+            device.keepScreenOn(false)
+        }
+    }
+
+    val bg by animateColorAsState(if (awake) Color(0xFF0B0B12) else Color.Black, tween(600))
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(bg)
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { wokeAt = device.nowMs() },
+    ) {
+        if (glow > 0f) GlowLight(glow)
+        Column(
+            Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Spacer(Modifier.weight(1f))
+            // On the glow, text turns dark brown so it stays readable on the warm light.
+            val onGlow = glow > 0f
+            val ink = if (onGlow) GLOW_INK else Moonlight.fg
+            BreathingDot(if (onGlow) GLOW_INK else Moonlight.accent)
+            Spacer(Modifier.height(14.dp))
+            val dim = if (awake || onGlow) 1f else 0.45f
+            // Says "Listening" only while it is true: not while the microphone fails, the pairing is gone or the
+            // parents can't be reached (the status below says what to do).
+            val headline = when {
+                ui.unpaired -> Res.string.nursery_headline_unpaired
+                ui.problem == NurseryProblem.MICROPHONE -> Res.string.nursery_headline_no_mic
+                !ui.connected -> Res.string.nursery_headline_offline
+                else -> Res.string.nursery_listening
+            }
+            val healthy = headline == Res.string.nursery_listening
+            Text(
+                stringResource(headline),
+                Modifier.alpha(if (healthy) dim else 1f),
+                style = MaterialTheme.typography.headlineSmall,
+                color = if (healthy || onGlow) ink else Moonlight.warn,
+            )
+            Spacer(Modifier.height(12.dp))
+            LevelBar(ui.level, Modifier.width(120.dp).alpha(dim), if (onGlow) GLOW_INK else Moonlight.accent)
+            Spacer(Modifier.height(16.dp))
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val nightChip = Color(0xFF1B1B26)
+                NurseryStatus(ui, controller.state.collectAsState().value.pairings.nursery?.parents.orEmpty(), dimmed = !awake && !onGlow, onGlow = onGlow)
+                val chipBg = if (onGlow) Color(0x26000000) else nightChip
+                if (ui.cameraOn) Chip(stringResource(Res.string.nursery_camera_on), dot = Color(0xFFFF5A5A), color = ink, background = chipBg)
+                if (ui.parentTalking) Chip(stringResource(Res.string.nursery_parent_talking), dot = Moonlight.accent, color = ink, background = chipBg)
+            }
+            ui.problem?.let { problem ->
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    stringResource(if (problem == NurseryProblem.MICROPHONE) Res.string.nursery_no_mic else Res.string.nursery_no_detection),
+                    color = Moonlight.alert,
+                    textAlign = TextAlign.Center,
+                )
+            }
+            if (ui.unpaired) {
+                Spacer(Modifier.height(16.dp))
+                Text(stringResource(Res.string.nursery_unpaired), color = Moonlight.alert, textAlign = TextAlign.Center)
+            }
+            Spacer(Modifier.weight(1f))
+            AnimatedVisibility(awake, enter = fadeIn(), exit = fadeOut()) {
+                Column(Modifier.widthIn(max = 420.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    if (ui.batteryPercent >= 0) {
+                        val text = if (ui.charging) stringResource(Res.string.nursery_battery_charging, ui.batteryPercent)
+                        else stringResource(Res.string.nursery_battery, ui.batteryPercent) + " · " + stringResource(Res.string.nursery_plug_in)
+                        Text(text, style = MaterialTheme.typography.bodySmall, color = if (glow > 0f) GLOW_INK else if (ui.charging) Moonlight.muted else Moonlight.warn)
+                    }
+                    BmTheme(Moonlight) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            ActionTile(BmIcon.BULB, stringResource(Res.string.act_glow), ui.light.on, Modifier.weight(1f), onClick = {
+                                wokeAt = device.nowMs()
+                                lightSheet = true
+                            })
+                            ActionTile(BmIcon.CAMERA, stringResource(Res.string.camera_check), false, Modifier.weight(1f), onClick = {
+                                cameraCheck = true
+                            })
+                        }
+                        if (ui.listeners.isNotEmpty()) {
+                            var sent by remember { mutableStateOf(false) }
+                            TextLink(
+                                stringResource(if (sent) Res.string.test_alert_sent else Res.string.test_alert),
+                                { wokeAt = device.nowMs(); engine.testAlert(); sent = true },
+                                color = Moonlight.accent,
+                            )
+                        }
+                        HoldButton(stringResource(Res.string.nursery_hold_to_stop), onHeld = { controller.stopSession() })
+                    }
+                }
+            }
+        }
+        if (requests.isNotEmpty() && !cameraCheck) BmTheme(Moonlight) {
+            Column(
+                Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp).widthIn(max = 480.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                requests.forEach { request ->
+                    ParentRequestCard(
+                        request,
+                        onAllow = { wokeAt = device.nowMs(); controller.approveParent(request.id) },
+                        onDeny = { wokeAt = device.nowMs(); controller.denyParent(request.id) },
+                    )
+                }
+            }
+        }
+        if (lightSheet) BmTheme(Moonlight) {
+            LightSheet(ui.light, controller.platform.media.cameras.hasTorch, { wokeAt = device.nowMs(); engine.setLight(it) }, onClose = { lightSheet = false; wokeAt = device.nowMs() })
+        }
+        if (cameraCheck) BmTheme(Moonlight) {
+            CameraCheck(
+                controller, views, ui.frontCamera, onFlip = { engine.setFrontCamera(!ui.frontCamera) },
+                torch = ui.light.torch, onTorch = { engine.setLight(ui.light.copy(torch = !ui.light.torch)) },
+                onClose = { cameraCheck = false; wokeAt = device.nowMs() },
+            )
+        }
+    }
+}
+
+/**
+ * Says in words who hears this phone right now: "Listened to by" with the parent phones that monitor it (live, not
+ * merely paired), or "No parent phone listening" with what to do. Muted colours at night so it doesn't light the
+ * room, but always readable.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun NurseryStatus(ui: app.plainoss.babymonitor.session.NurseryUi, paired: List<app.plainoss.babymonitor.protocol.DeviceInfo>, dimmed: Boolean, onGlow: Boolean) {
+    val parentPhone = stringResource(Res.string.mode_parent)
+    // Numbered among all paired parent phones, so "Parent phone (2)" is the same phone here and in Settings.
+    val labels = parentPhoneLabels(paired)
+    val listening = ui.connected && ui.listeners.isNotEmpty()
+    val color = if (listening) Moonlight.ok else Moonlight.warn
+    val ink = if (onGlow) GLOW_INK else Color(0xFFE4E0F0)
+    Column(
+        Modifier
+            .widthIn(max = 420.dp)
+            .alpha(if (dimmed) 0.7f else 1f)
+            .clip(MaterialTheme.shapes.medium)
+            .background(if (onGlow) Color(0x26000000) else color.copy(alpha = 0.12f))
+            .padding(horizontal = 16.dp, vertical = 10.dp)
+            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        if (listening) {
+            Text(stringResource(Res.string.listened_by), style = MaterialTheme.typography.labelMedium, color = if (onGlow) GLOW_INK else Color(0xFFB9B5C8))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                ui.listeners.forEach { parent ->
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(color))
+                        Text(labels[parent.id] ?: friendlyName(parent.name) ?: parentPhone, style = MaterialTheme.typography.titleMedium, color = ink)
+                    }
+                }
+            }
+            return@Column
+        }
+        val (title, hint) = if (!ui.connected) stringResource(Res.string.nursery_connecting) to stringResource(Res.string.nursery_connecting_hint)
+        else stringResource(Res.string.nursery_no_parent) to stringResource(Res.string.nursery_no_parent_hint)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.size(10.dp).clip(CircleShape).background(color))
+            Text(title, style = MaterialTheme.typography.titleMedium, color = ink)
+        }
+        Text(hint, style = MaterialTheme.typography.bodySmall, color = if (onGlow) GLOW_INK else Color(0xFFB9B5C8), textAlign = TextAlign.Center)
+    }
+}
+
+/**
+ * A warm night light drawn by the whole screen. The screen's own brightness follows [level]; the colour stays
+ * strong so even "soft" gives usable light, with a slow breathing so it feels alive rather than broken.
+ */
+@Composable
+private fun GlowLight(level: Float) {
+    val t = rememberInfiniteTransition()
+    val a by t.animateFloat(0.9f, 1f, infiniteRepeatable(tween(6000), RepeatMode.Reverse))
+    Box(
+        Modifier.fillMaxSize().alpha(a).drawBehind {
+            drawRect(Color(0xFFFF9A4A).copy(alpha = 0.55f + 0.35f * level))
+            drawRect(
+                Brush.radialGradient(
+                    listOf(Color(0xFFFFD9A0), Color(0xFFFFB061).copy(alpha = 0.6f), Color.Transparent),
+                    center = Offset(size.width / 2, size.height * 0.45f),
+                    radius = size.maxDimension * 0.75f,
+                ),
+            )
+        },
+    )
+}
+
+private const val WAKE_MS = 10_000L
+private val GLOW_INK = Color(0xFF3B2210)

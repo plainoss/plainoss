@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">Avvisi</string>
+    <string name="channel_alerts_description">Rumori in cameretta, connessione persa e batteria scarica</string>
+    <string name="channel_status">Monitoraggio</string>
+    <string name="channel_status_description">Visibile mentre questo telefono è in monitoraggio</string>
+
+    <string name="notification_stopped_title">Monitoraggio interrotto</string>
+    <string name="notification_stopped_text">Android l\'ha chiuso in background. Tocca per riprendere.</string>
+
+    <string name="stop_confirm_title">Interrompere il monitoraggio?</string>
+    <string name="stop_confirm_text">I telefoni dei genitori non sentiranno più la cameretta.</string>
+    <string name="stop_confirm_text_parent">Questo telefono smette di ascoltare. Il telefono del bebè continua, a meno che tu non fermi anche quello.</string>
+    <string name="stop_confirm_yes">Ferma</string>
+    <string name="stop_confirm_no">Continua ad ascoltare</string>
+</resources>

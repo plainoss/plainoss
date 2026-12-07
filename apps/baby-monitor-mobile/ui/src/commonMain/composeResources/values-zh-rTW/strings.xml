@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App name, shown under the launcher icon and in the top of the welcome screen. -->
+    <string name="app_name">Baby Monitor</string>
+
+    <!-- Welcome: choose what this phone does. -->
+    <string name="role_title">這支手機要做什麼？</string>
+    <string name="role_subtitle">需要兩支手機：一支放在寶寶身邊，一支留在你身邊。舊手機很適合放在寶寶房間。</string>
+    <string name="role_nursery_hint">在寶寶房間聆聽</string>
+    <string name="role_parent_hint">聽寶寶動靜，接收提醒</string>
+    <string name="role_privacy">不需要帳號。不會錄音，也不會在伺服器上儲存任何內容。</string>
+
+    <!-- Permission explanations before the system prompt. -->
+    <string name="perm_mic_title">允許聆聽</string>
+    <string name="perm_mic_body">寶寶端手機需要使用麥克風來聽寶寶的聲音。聲音經過加密後直接傳到你的手機，絕不會被錄下來。</string>
+    <string name="perm_camera_title">想看時隨時看</string>
+    <string name="perm_camera_body">允許使用相機，就能在你的手機上看看寶寶。相機只在你觀看時開啟。</string>
+    <string name="perm_allow">允許</string>
+    <string name="perm_skip">稍後再說</string>
+    <string name="perm_denied">權限已關閉。你可以在設定中開啟。</string>
+    <string name="perm_open_settings">開啟設定</string>
+    <string name="perm_battery_title">整夜保持運作</string>
+    <string name="perm_battery_body">允許 Baby Monitor 不受電池限制執行，這樣你睡覺時手機就不會把它暫停。</string>
+
+    <!-- Pairing on the baby phone. -->
+    <string name="pair_show_title">用你的手機掃描</string>
+    <string name="pair_show_body">在你的手機上開啟 Baby Monitor，選擇「家長手機」。</string>
+    <string name="pair_or_code">或輸入這組代碼</string>
+    <!-- %1$s is a time like 9:41 (minutes:seconds). -->
+    <string name="pair_waiting">正在等待你的手機…</string>
+    <string name="pair_preparing">正在取得代碼…</string>
+    <string name="pair_failed_network">無法連上配對服務。請檢查這支手機的網路連線。</string>
+    <string name="pair_failed_generic">配對時發生問題。</string>
+    <string name="pair_retry">再試一次</string>
+
+    <!-- Pairing on the parent phone. -->
+    <string name="scan_title">對準寶寶端手機</string>
+    <string name="scan_body">它的螢幕上會顯示 QR 碼。</string>
+    <string name="scan_type_code">改為輸入代碼</string>
+    <string name="scan_need_camera">請允許使用相機來掃描代碼，或直接輸入 6 位數代碼。</string>
+    <string name="code_title">輸入代碼</string>
+    <string name="code_body">代碼在寶寶端手機的 QR 碼下方。</string>
+    <string name="code_scan_instead">改為掃描</string>
+    <string name="code_delete">刪除</string>
+    <string name="joining">正在配對…</string>
+    <string name="err_code_wrong">代碼不符。請查看寶寶端手機。</string>
+    <string name="err_code_expired">代碼已過期。寶寶端手機會顯示新的代碼。</string>
+    <string name="err_rate_limited">嘗試次數過多。請等幾分鐘再試。</string>
+    <string name="err_room_full">這支寶寶端手機已與 5 支手機配對。請先解除其中一支的配對。</string>
+    <string name="err_not_code">這不是 Baby Monitor 的代碼。</string>
+    <string name="err_network">沒有網路連線。請檢查網路後再試一次。</string>
+
+    <!-- After pairing. -->
+    <string name="paired_title">已配對</string>
+    <string name="paired_nursery_body">你的手機已連線。從現在起，每晚不論在家或外出，這兩支手機都會自動找到彼此。</string>
+    <!-- %1$s is the other phone's name, like "Pixel 8". -->
+    <string name="paired_with">已與 %1$s 配對</string>
+    <string name="paired_parent_body">從現在起，每晚不論在家或外出，這兩支手機都會自動找到彼此。</string>
+    <string name="baby_name_label">寶寶的名字（選填）</string>
+    <string name="baby_default">寶寶</string>
+    <string name="setup_tips_title">第一晚之前</string>
+    <string name="tip_place">將寶寶端手機放在距離嬰兒床至少 1 公尺的地方，連同充電線都要放在寶寶碰不到的位置。</string>
+    <string name="tip_power">請接上電源。整夜聆聽大約會用掉三分之一的電量。</string>
+    <string name="tip_test">在它上面播放測試提醒，確認你的手機會發出提醒。</string>
+    <string name="test_alert">播放測試提醒</string>
+    <string name="test_alert_sent">測試提醒已傳送到你的手機</string>
+    <string name="start_listening">開始聆聽</string>
+    <string name="start_monitoring">開始監測</string>
+    <string name="not_medical">本 App 不是醫療器材。它不會監測呼吸，也無法取代安全睡眠的做法。</string>
+
+    <!-- Home when paired but idle. -->
+    <string name="home_nursery_title">寶寶端手機</string>
+    <string name="home_nursery_body">離開房間前開始。螢幕會變暗，並持續聆聽。</string>
+    <string name="add_parent_phone">新增另一支手機</string>
+    <string name="settings">設定</string>
+
+    <!-- Nursery night screen. -->
+    <!-- %1$s is the baby's name or "your baby". -->
+    <string name="nursery_listening">正在聆聽</string>
+    <string name="nursery_hold_to_stop">長按停止</string>
+    <!-- %1$d is a number of phones, 2 or more. -->
+    <string name="nursery_connecting">正在連線到網際網路…</string>
+    <string name="nursery_camera_on">相機已開啟 · 有人在看</string>
+    <string name="nursery_parent_talking">家長正在說話</string>
+    <string name="nursery_no_mic">無法使用麥克風。請在設定中允許，然後重新開始。</string>
+    <string name="nursery_no_detection">這支手機無法啟動聲音偵測，因此家長收不到提醒。請重新啟動應用程式。</string>
+    <string name="nursery_unpaired">這支手機已解除配對。請重新配對以繼續監測。</string>
+    <!-- %1$d percent battery. -->
+    <string name="nursery_battery">電量 %1$d%</string>
+    <string name="nursery_battery_charging">%1$d% · 充電中</string>
+    <string name="nursery_plug_in">夜間請接上電源</string>
+
+    <!-- Parent monitor. -->
+    <string name="state_quiet">安靜</string>
+    <string name="state_stirring">翻動</string>
+    <string name="state_crying">哭鬧</string>
+    <string name="state_baby">發出聲音</string>
+    <string name="state_sound">房間有聲音</string>
+    <!-- %1$s is a duration like "2 h 14 min". -->
+    <string name="for_duration">已持續 %1$s</string>
+    <string name="sound_off_until_needed">有狀況時才出聲</string>
+    <string name="hearing_now">正在收聽寶寶房間</string>
+    <string name="hero_sound_off">此手機已靜音</string>
+    <string name="mode_alerts">提醒：%1$s</string>
+    <string name="mode_live">播放全部聲音</string>
+    <string name="act_watch">查看</string>
+    <string name="act_talk">說話</string>
+    <string name="act_glow">燈光</string>
+    <string name="alert_me_for">提醒條件</string>
+    <string name="am_crying">哭鬧</string>
+    <string name="am_crying_body">只在寶寶哭鬧時提醒。其他聲音，包括哼唧和咿呀聲，都不會吵醒你。</string>
+    <string name="am_baby">寶寶的聲音</string>
+    <string name="am_baby_body">哭鬧、哼唧、咿呀、笑聲或呼喊。不包括其他聲音。</string>
+    <string name="am_sound">任何聲音</string>
+    <string name="am_sound_body">任何明顯比房間平時更大聲的聲音。電扇或白噪音不算。</string>
+    <!-- %1$s is a percentage like "40%". -->
+    <string name="hears_now">聽到：%1$s</string>
+    <string name="hears_quiet">房間安靜</string>
+    <string name="hears_crying">哭聲</string>
+    <string name="hears_baby">寶寶的聲音</string>
+    <string name="hears_talking">說話聲</string>
+    <string name="hears_music">音樂或歌聲</string>
+    <string name="hears_breathing">呼吸或打鼾</string>
+    <string name="hears_coughing">咳嗽或打噴嚏</string>
+    <string name="hears_noise">其他聲音</string>
+    <string name="hears_detail_title">寶寶端聽到的聲音</string>
+    <string name="hears_detail_open">詳細資料</string>
+    <string name="hears_detail_waiting">正在等待寶寶端手機…</string>
+    <!-- YAMNet is the name of the sound model; keep it as is. -->
+    <string name="hears_detail_note">名稱來自 YAMNet 聲音模型，為英文。</string>
+    <string name="percent">%1$d%</string>
+    <string name="tonight">今晚</string>
+    <string name="started_monitoring">開始監測</string>
+    <!-- %1$s is like "8 s" or "2 min". -->
+    <string name="nursery_battery_short">寶寶端 %1$d%</string>
+    <string name="nursery_battery_low">寶寶端手機電量低：%1$d%。請接上電源。</string>
+    <string name="mic_needed_to_talk">請允許使用麥克風，才能對寶寶說話。</string>
+    <string name="stop">停止</string>
+    <string name="cancel">取消</string>
+    <string name="security_problem">無法驗證寶寶端手機的身分，因此這支手機沒有連線。請解除配對後重新配對。</string>
+    <string name="unpaired_body">寶寶端手機已解除配對。請重新配對以繼續監測。</string>
+    <string name="pair_again">重新配對</string>
+
+    <!-- Video. -->
+    <string name="video_live">直播</string>
+    <string name="video_starting">正在開啟相機…</string>
+    <string name="video_no_camera">寶寶端手機沒有相機權限。</string>
+    <string name="video_full">全螢幕</string>
+    <string name="video_exit_full">結束全螢幕</string>
+    <string name="video_close">停止影片</string>
+    <string name="video_pin">保持開啟</string>
+    <!-- %1$d minutes. -->
+    <string name="video_auto_off">%1$d 分鐘後關閉</string>
+
+    <!-- Alert. -->
+    <!-- %1$s is the baby's name. -->
+    <string name="alert_crying">%1$s在哭</string>
+    <string name="alert_baby">%1$s在發出聲音</string>
+    <string name="alert_sound">寶寶房間有聲音</string>
+    <string name="alert_test">測試提醒</string>
+    <!-- %1$s is a duration like 0:12. -->
+    <string name="alert_for">已持續 %1$s · 正在收聽寶寶房間</string>
+    <string name="alert_going">我去看看</string>
+    <string name="alert_snooze">暫停提醒 5 分鐘</string>
+    <string name="alert_body">輕觸收聽</string>
+    <string name="lost_title">無法連線到寶寶端手機</string>
+    <string name="lost_body">請檢查它的 Wi‑Fi 和電源。恢復連線後會繼續監測。</string>
+    <string name="low_battery_title">寶寶端手機電量低</string>
+    <!-- %1$d percent. -->
+    <string name="low_battery_body">剩餘 %1$d%。請接上電源以繼續監測。</string>
+
+    <string name="done">完成</string>
+    <string name="ev_cry">哭鬧</string>
+    <string name="ev_baby">寶寶的聲音</string>
+    <string name="ev_sound">聲音</string>
+    <string name="ev_lost">連線中斷</string>
+    <string name="ev_video">看了影片</string>
+    <string name="ev_going">你去看了寶寶</string>
+
+    <!-- Settings. -->
+    <string name="set_alerts">提醒</string>
+    <string name="set_alert_style">提醒聲音</string>
+    <string name="set_alert_loud">響亮警報</string>
+    <string name="set_alert_gentle">輕柔鈴聲和震動</string>
+    <string name="set_test_alarm">測試警報</string>
+    <!-- %1$d minutes. -->
+    <string name="set_minutes">%1$d 分鐘</string>
+    <string name="set_video">影片</string>
+    <string name="set_video_auto_off">影片自動關閉時間</string>
+    <string name="set_display">顯示</string>
+    <string name="set_night_mode">夜間色彩</string>
+    <string name="set_show_hears">顯示嬰兒房聽到的聲音</string>
+    <string name="set_show_hears_body">在監看畫面顯示聲音類別。點一下可查看寶寶端手機聽到的主要聲音。只會在顯示時傳送。</string>
+    <string name="set_night_auto">自動</string>
+    <string name="set_night_on">一律開啟</string>
+    <string name="set_night_off">關閉</string>
+    <string name="set_speaker">透過揚聲器播放</string>
+    <string name="set_unpair_nursery">解除所有手機的配對</string>
+    <string name="set_unpair_confirm">要解除配對嗎？之後需要重新掃描代碼才能監測。</string>
+    <string name="set_about">關於</string>
+    <string name="set_privacy">隱私權：不需要帳號，沒有廣告，沒有數據分析。聲音和影像經過加密，直接在你的手機之間傳送。一個小型 Cloudflare 服務只負責幫手機找到彼此。</string>
+    <string name="set_safety">本 App 不是醫療器材。它不會監測呼吸，也無法預防嬰兒猝死症（SIDS）。請將手機和充電線放在寶寶碰不到的地方。</string>
+    <string name="set_reliability">穩定性檢查</string>
+    <string name="set_battery_ok">電池限制：已關閉</string>
+    <string name="set_battery_limited">電池限制可能會暫停監測</string>
+    <string name="set_fix">修正</string>
+    <string name="back">返回</string>
+
+    <!-- Captions on the store screenshots: short, one line each if possible. -->
+    <string name="shot_pair">兩支手機，幾秒完成配對</string>
+    <string name="shot_quiet">安心睡吧，它幫你聽著</string>
+    <string name="shot_alert">寶寶一醒，馬上知道</string>
+    <string name="shot_video">想看的時候，再看一眼</string>
+    <string name="shot_private">免費。不需帳號。不錄音錄影。</string>
+    <string name="set_test_gentle">測試輕柔鈴聲</string>
+    <string name="conn_offline_title">這支手機沒有網路</string>
+    <string name="conn_offline_body">請開啟 Wi‑Fi 或行動數據。在此之前，你收不到提醒。</string>
+    <string name="stop_short">停止</string>
+    <string name="nursery_connecting_hint">仍在聆聽。網路一恢復，就會發出提醒。</string>
+    <string name="nursery_no_parent">沒有家長手機在收聽</string>
+    <string name="nursery_no_parent_hint">在你的手機上開啟 Baby Monitor，輕觸「開始監測」。</string>
+    <string name="light_title">寶寶房間的燈光</string>
+    <string name="light_off">關閉</string>
+    <string name="light_soft">柔和</string>
+    <string name="light_bright">明亮</string>
+    <string name="light_torch">手電筒</string>
+    <string name="light_torch_hint">手電筒非常亮，2 分鐘後會自動關閉。</string>
+    <string name="video_flip">切換相機</string>
+    <string name="camera_check">檢查相機</string>
+    <string name="camera_check_hint">請傾斜手機，讓整張嬰兒床都出現在畫面裡。</string>
+    <string name="camera_check_front">前置相機</string>
+    <string name="camera_check_no_permission">請允許使用相機以檢查畫面。</string>
+    <string name="talk_connecting">正在連線寶寶端手機… 請按住</string>
+    <string name="talk_live">你的聲音正在寶寶端手機上播放</string>
+    <string name="listen_volume">音量</string>
+    <string name="alert_buttons_hint">我去看看：停止警報，並在這裡靜音 10 分鐘。暫停提醒 5 分鐘：5 分鐘內不響警報，之後提醒恢復。</string>
+    <string name="sound_mute">靜音</string>
+    <string name="sound_unmute">取消靜音</string>
+    <string name="sound_lowered_howl">已調低：兩支手機在嘯叫</string>
+    <string name="sound_restore">調回</string>
+    <string name="sound_alert_playing">因提醒正在播放</string>
+    <string name="sound_alert_stop">關閉</string>
+    <string name="sound_muted">此處已靜音 · 警報仍會響</string>
+    <string name="night_colours">夜間色彩</string>
+    <string name="hero_not_hearing">聽不到聲音</string>
+    <string name="last_heard_at">最後有聲音是 %1$s</string>
+    <string name="conn_label_this">這支手機</string>
+    <string name="alarm_again_at">警報將在 %1$s 再次響起</string>
+    <string name="now_in_nursery">寶寶房間現在</string>
+    <string name="sending">正在傳送…</string>
+    <string name="light_turn_off">關閉</string>
+    <string name="light_torch_left">手電筒 · %1$s後關閉</string>
+    <string name="light_hold">長按</string>
+    <string name="light_torch_hold_hint">長按開啟手電筒</string>
+    <!-- Status notifications (lock screen). -->
+    <string name="ntf_quiet_named">%1$s · 一切安靜</string>
+    <string name="ntf_quiet">寶寶房間很安靜</string>
+    <string name="ntf_stirring">寶寶房間有些聲音</string>
+    <string name="ntf_reconnecting_text">計時結束時若仍未恢復，將響起警報</string>
+    <string name="ntf_lost_since">自 %1$s 起 · 請檢查它的 Wi‑Fi 和電源</string>
+    <string name="ntf_alert_hearing">你正在聽寶寶房間</string>
+    <string name="ntf_going">正在過去 · 本機聲音關閉至 %1$s</string>
+    <string name="ntf_quiet_since">自 %1$s 起安靜</string>
+    <string name="ntf_muted_until">本機靜音至 %1$s</string>
+    <string name="ntf_paused_until">提醒暫停至 %1$s</string>
+    <string name="ntf_live">正在即時收聽</string>
+    <string name="ntf_watching">正在查看攝影機</string>
+    <string name="ntf_battery_charging">寶寶端 %1$d% · 充電中</string>
+    <string name="ntf_battery_low">寶寶端電量低：%1$d%</string>
+    <string name="ntf_nursery_title_named">正在為%1$s監聽</string>
+    <string name="ntf_nursery_title">正在監聽寶寶房間</string>
+    <string name="ntf_nursery_offline">無連線 · 正在重新連線…</string>
+    <string name="ntf_nursery_offline_text">恢復連線前，家長手機聽不到這裡</string>
+    <string name="ntf_nursery_watching">攝影機已開 · 家長正在查看</string>
+    <string name="ntf_nursery_mic">無法使用麥克風</string>
+    <string name="ntf_nursery_detection">無法偵測聲音 · 請重新啟動應用程式</string>
+    <string name="problem_mic">寶寶端手機無法使用麥克風</string>
+    <string name="problem_mic_body">在修好之前不會有提醒。請在那支手機上允許麥克風，然後重新開始。</string>
+    <string name="problem_detection">寶寶端手機無法偵測聲音</string>
+    <string name="problem_detection_body">在修好之前不會有提醒。請重新啟動寶寶端手機上的應用程式。</string>
+    <string name="ntf_mute">靜音 30 分鐘</string>
+    <string name="ntf_unmute">取消靜音</string>
+    <string name="ntf_stop">停止</string>
+    <string name="stop_monitoring">停止監看</string>
+    <string name="stopped_here">已在這裡停止 · %1$s 仍在聆聽</string>
+    <string name="stop_it_too">也停止它</string>
+    <string name="stopping_nursery">正在停止寶寶端手機…</string>
+    <string name="stopped_both">兩支手機都已停止</string>
+    <string name="stop_nursery_unreachable">無法連線到 %1$s。請在那支手機上停止。</string>
+    <string name="mode_baby">寶寶端手機</string>
+    <string name="mode_parent">家長手機</string>
+    <string name="mode_back">寶寶端手機或家長手機</string>
+    <string name="interrupted_parent">監測在 %1$s 意外停止</string>
+    <string name="interrupted_baby">聆聽在 %1$s 意外停止</string>
+    <string name="interrupted_body">App 已被關閉或手機已重新啟動。目前沒有在監測。</string>
+    <string name="interrupted_start">重新開始</string>
+    <string name="interrupted_dismiss">好</string>
+    <string name="picker_title">選擇哪支寶寶端手機？</string>
+    <string name="picker_add">新增寶寶端手機</string>
+    <string name="home_start">開始</string>
+    <string name="home_listen_to">收聽 %1$s</string>
+    <string name="picker_one_at_a_time">一次只能收聽一支寶寶端手機。%1$s 不會提醒你。</string>
+    <string name="bp_start_listening_hint">在 %1$s 上開啟 Baby Monitor，輕觸「開始聆聽」。</string>
+    <string name="state_monitoring">監測中</string>
+    <string name="bp_checking">正在檢查…</string>
+    <string name="strip_checking">正在檢查連線…</string>
+    <string name="conn_live">即時</string>
+    <string name="switch_baby_phone">切換寶寶端手機</string>
+    <string name="st_not_monitoring">未在監測</string>
+    <string name="st_checking_title">正在尋找寶寶端手機…</string>
+    <string name="st_checking_body">通常只需一秒鐘。</string>
+    <string name="st_off_title">寶寶端手機沒有在聆聽</string>
+    <string name="st_stopped_title">寶寶端手機已停止聆聽</string>
+    <string name="st_stopped_body">有人在 %1$s 於寶寶端手機上停止了它。不會響警報。</string>
+    <string name="st_stop_here">這裡也停止</string>
+    <string name="st_dropped_title">與寶寶端手機失去連線</string>
+    <string name="st_dropped_body">正在重新連線 · %1$d 秒後響警報</string>
+    <string name="st_lost_body">自 %1$s 起。請檢查它的電源和 Wi‑Fi。</string>
+    <string name="st_pause_alarm">暫停警報 5 分鐘</string>
+    <string name="listened_by">正在收聽的手機</string>
+    <string name="ntf_listened_by">正在收聽：%1$s</string>
+    <string name="set_baby_phones">寶寶端手機</string>
+    <string name="set_parent_phones">家長手機</string>
+    <string name="set_unpair_short">解除配對</string>
+    <string name="st_chime_when_on">它開始後會響一聲提示。</string>
+    <string name="st_chime_when_back">它恢復後會響一聲提示。</string>
+    <string name="bp_unreachable_since">無法連線 · 自 %1$s 起</string>
+    <string name="bp_unreachable_hint">%1$s 在沒有被停止的情況下斷線了。請檢查它的電源和 Wi‑Fi，以及 Baby Monitor 是否仍在那裡開著。</string>
+    <string name="bp_not_listening">沒有在聆聽</string>
+    <string name="bp_not_listening_since">沒有在聆聽 · 自 %1$s 起</string>
+    <string name="bp_unknown">無法檢查</string>
+    <string name="bp_offline_hint">請檢查 Wi‑Fi 或行動數據。%1$s 可能仍在聆聽。</string>
+    <string name="bp_unknown_hint">Baby Monitor 的伺服器沒有回應。正在重試…</string>
+    <string name="home_waiting_for">正在等待 %1$s</string>
+    <string name="home_waiting_connection">正在等待網路連線</string>
+    <string name="home_trying_again">正在重試…</string>
+    <string name="pair_show_code">改為顯示代碼</string>
+    <string name="pair_code_failed">目前無法取得代碼。請掃描 QR 碼，或再試一次。</string>
+    <string name="approve_title">%1$s 想要收聽</string>
+    <string name="approve_someone">一支手機</string>
+    <string name="approve_body">只允許你認識的手機。它將能聽到寶寶房間，並可以開啟相機。</string>
+    <string name="approve_via_qr">掃描了 QR 碼</string>
+    <string name="approve_via_code">輸入了代碼</string>
+    <string name="approve_check">只有在那部手機顯示 %1$s 時才允許。</string>
+    <string name="approve_allow">允許</string>
+    <string name="approve_deny">拒絕</string>
+    <string name="wait_title">正在等待寶寶端手機允許…</string>
+    <string name="wait_body">請確認寶寶端手機上顯示這個數字，然後點按「允許」。</string>
+    <string name="err_not_approved">寶寶端手機沒有允許這支手機。請再試一次。</string>
+    <string name="pairing_request_body">開啟 Baby Monitor 以允許或拒絕。</string>
+    <string name="nursery_headline_offline">未連線</string>
+    <string name="nursery_headline_no_mic">聽不到房間裡的聲音</string>
+    <string name="nursery_headline_unpaired">未配對</string>
+    <string name="ev_cry_missed">中斷期間的哭鬧</string>
+    <string name="ev_baby_missed">中斷期間的寶寶聲音</string>
+    <string name="ev_sound_missed">中斷期間的聲音</string>
+    <string name="cry_missed_title">手機中斷連線期間%1$s哭鬧過</string>
+    <string name="baby_missed_title">手機中斷連線期間%1$s發出過聲音</string>
+    <string name="sound_missed_title">手機中斷連線期間寶寶房間有過聲音</string>
+    <string name="cry_missed_body">提醒送達前就已結束。已記錄在今晚的紀錄中。</string>
+</resources>

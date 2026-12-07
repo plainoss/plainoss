@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">अलर्ट</string>
+    <string name="channel_alerts_description">बाळाच्या खोलीतील आवाज, तुटलेले कनेक्शन आणि कमी बॅटरी</string>
+    <string name="channel_status">देखरेख</string>
+    <string name="channel_status_description">हा फोन देखरेख करत असताना दिसते</string>
+
+    <string name="notification_stopped_title">देखरेख थांबली</string>
+    <string name="notification_stopped_text">Android ने बॅकग्राउंडमध्ये ती बंद केली. पुन्हा सुरू करण्यासाठी टॅप करा.</string>
+
+    <string name="stop_confirm_title">देखरेख थांबवायची?</string>
+    <string name="stop_confirm_text">पालकांच्या फोनवर बाळाची खोली यापुढे ऐकू येणार नाही.</string>
+    <string name="stop_confirm_text_parent">हा फोन ऐकणे थांबवेल. तुम्ही तोही थांबवला नाही तर बाळाचा फोन ऐकत राहील.</string>
+    <string name="stop_confirm_yes">थांबवा</string>
+    <string name="stop_confirm_no">ऐकणे सुरू ठेवा</string>
+</resources>

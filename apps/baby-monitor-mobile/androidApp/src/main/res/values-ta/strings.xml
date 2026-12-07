@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">அலர்ட்கள்</string>
+    <string name="channel_alerts_description">குழந்தை அறையில் சத்தம், இணைப்புத் துண்டிப்பு, குறைந்த பேட்டரி</string>
+    <string name="channel_status">கண்காணிப்பு</string>
+    <string name="channel_status_description">இந்த ஃபோன் கண்காணிக்கும்போது காட்டப்படும்</string>
+
+    <string name="notification_stopped_title">கண்காணிப்பு நின்றது</string>
+    <string name="notification_stopped_text">பின்னணியில் Android இதை நிறுத்திவிட்டது. தொடரத் தட்டவும்.</string>
+
+    <string name="stop_confirm_title">கண்காணிப்பை நிறுத்தவா?</string>
+    <string name="stop_confirm_text">பெற்றோர் ஃபோன்களில் இனி குழந்தை அறை கேட்காது.</string>
+    <string name="stop_confirm_text_parent">இந்த ஃபோன் கேட்பதை நிறுத்தும். அதையும் நிறுத்தாவிட்டால் குழந்தையின் போன் தொடர்ந்து கேட்கும்.</string>
+    <string name="stop_confirm_yes">நிறுத்து</string>
+    <string name="stop_confirm_no">கேட்பதைத் தொடர்</string>
+</resources>

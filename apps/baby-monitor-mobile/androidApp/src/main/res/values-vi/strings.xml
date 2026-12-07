@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baby Monitor</string>
+
+    <string name="channel_alerts">Cảnh báo</string>
+    <string name="channel_alerts_description">Tiếng động trong phòng bé, mất kết nối và pin yếu</string>
+    <string name="channel_status">Đang theo dõi</string>
+    <string name="channel_status_description">Hiển thị khi điện thoại này đang theo dõi</string>
+
+    <string name="notification_stopped_title">Đã dừng theo dõi</string>
+    <string name="notification_stopped_text">Android đã dừng ứng dụng khi chạy nền. Chạm để tiếp tục.</string>
+
+    <string name="stop_confirm_title">Dừng theo dõi?</string>
+    <string name="stop_confirm_text">Điện thoại của bố mẹ sẽ không còn nghe thấy phòng bé.</string>
+    <string name="stop_confirm_text_parent">Điện thoại này sẽ ngừng nghe. Điện thoại của bé vẫn tiếp tục nghe, trừ khi bạn dừng cả máy đó.</string>
+    <string name="stop_confirm_yes">Dừng</string>
+    <string name="stop_confirm_no">Tiếp tục nghe</string>
+</resources>

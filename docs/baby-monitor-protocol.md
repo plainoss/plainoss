@@ -81,7 +81,7 @@ Returns `202 { "pending": true, "expiresAt" }`: the device now waits up to 10 mi
 Rules:
 
 - The invite must match `claimToken` (else `404`, also for an unknown room) and not be expired (else `410`). It is consumed, and its code (if any) deleted.
-- A device already in the room can't join again (`409 conflict`): its key can't be replaced. To pair again it removes itself first.
+- A parent already in the room may join again only with its own key and a live invite (it lost its pairing while the room kept it): it leaves the room (its sockets close with `4003`, the room gets `devices`) and waits for approval like any new phone, so the baby phone learns the pair key of the invite it used. Anything else from a device in the room is `409 conflict`: a key is never replaced. An approved device's `pairedAt` is the time of that approval, so the baby phone's pairing screen sees a returning phone as paired.
 - The same join again (same device, key and `claimToken`, e.g. after a lost answer) gets the same answer; another key for a waiting device id is `409`.
 - Parents plus waiting devices are at most 5 (`409 room_full`), and at most 3 devices wait at once (`409`).
 - The baby's own device id cannot join as a parent (`409 conflict`).
@@ -101,7 +101,7 @@ Denying is `DELETE /v1/rooms/:roomId/devices/:deviceId` by the baby. A waiting d
 
 Auth headers: `x-bm-device`, `x-bm-ts`, `x-bm-nonce`, `x-bm-sig`. The signature covers `bm-devices-v1|<roomId>|<deviceId>|<ts>|<nonce>`.
 
-- Returns `200 { "devices": [{"id","role","name","online","listening","lastSeen","stopped"}], "serverTime" }`: the same list as `welcome`. A baby phone is "listening" for the parent's start screen only with `listening: true`.
+- Returns `200 { "devices": [{"id","role","name","pairedAt","online","listening","lastSeen","stopped"}], "serverTime" }`: the same list as `welcome`. A baby phone is "listening" for the parent's start screen only with `listening: true`.
 - For a device still waiting for approval: `202 { "pending": true, "expiresAt" }`. The joining phone asks every 2 s until it gets `200` (allowed) or `401 unpaired` twice (denied or expired). Leaving its waiting screen withdraws (`DELETE` of itself).
 - Opens no socket: it can't replace the caller's own socket in the room and produces no `presence`. A parent phone uses it for its list of baby phones while it may be monitoring one of them.
 - Unknown room or device, bad signature: `401 unpaired`; clock skew or a reused nonce `401 unauthorized`.
@@ -154,10 +154,10 @@ Text frames hold JSON objects with a type field `t`. Frames over 64 KiB close th
 
 **Server → client:**
 
-- `{"t":"welcome","you":"<deviceId>","role":"baby|parent","devices":[{"id","role","name","online","listening","lastSeen","stopped"}],"pending":[…],"iceServers":[RTCIceServer…],"serverTime":…}`: sent right after connect. `online`: the device has a live socket; `listening`: that socket is a running session's (`listening=1`). A device that isn't listening also carries `lastSeen` (ms, server clock: when its last session ended, or when it was added) and `stopped` (true when it sent `leave` on that session's socket before it ended: stopped on purpose; false when it just went away; its next session clears it at once). A pairing socket changes neither. `pending` (baby only) is as in `pending` below.
+- `{"t":"welcome","you":"<deviceId>","role":"baby|parent","devices":[{"id","role","name","pairedAt","online","listening","lastSeen","stopped"}],"pending":[…],"iceServers":[RTCIceServer…],"serverTime":…}`: sent right after connect. `pairedAt`: when the device joined the room, or last paired again (server clock); `online`: the device has a live socket; `listening`: that socket is a running session's (`listening=1`). A device that isn't listening also carries `lastSeen` (ms, server clock: when its last session ended, or when it was added) and `stopped` (true when it sent `leave` on that session's socket before it ended: stopped on purpose; false when it just went away; its next session clears it at once). A pairing socket changes neither. `pending` (baby only) is as in `pending` below.
 - `{"t":"pending","devices":[{"id","name","pub","proof","expiresAt"}]}`: to the baby phone only, whenever the list of devices waiting for its approval changes (a join, an approval, a denial, an expiry).
 - `{"t":"presence","id":"<deviceId>","online":true|false,"listening":true|false}`: when another device's `online` or `listening` changes (it connects, closes, is found silent, or its session's socket replaces its pairing socket or the other way round), and when a session that said `leave` is replaced by a new one. A replaced socket (`4001`) or a removed device (`4003`) produces nothing else.
-- `{"t":"devices","devices":[{"id","role","name","online","listening","lastSeen","stopped"}]}`: after a join or unpair (same fields as in `welcome`).
+- `{"t":"devices","devices":[{"id","role","name","pairedAt","online","listening","lastSeen","stopped"}]}`: after a join or unpair (same fields as in `welcome`).
 
 **Client → server only:** `{"t":"leave"}`: the device is stopping its session on purpose (sent right before closing). The server remembers it for `stopped` and relays nothing.
 

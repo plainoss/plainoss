@@ -8,6 +8,7 @@ import app.plainoss.babymonitor.pairing.DeviceKey
 import app.plainoss.babymonitor.pairing.Pairing
 import app.plainoss.babymonitor.pairing.PairingInvite
 import app.plainoss.babymonitor.pairing.PairingVia
+import app.plainoss.babymonitor.protocol.DeviceInfo
 import app.plainoss.babymonitor.protocol.Devices
 import app.plainoss.babymonitor.protocol.DevicesResponse
 import app.plainoss.babymonitor.protocol.PendingDevices
@@ -171,6 +172,9 @@ class NurseryPairingFlow(
         closeSocket()
         val client = SignalClient(scope, ws, { api.wsUrl(roomId, key(), store.deviceId, listening = false) }, elapsed, onServerTime = api::learnServerTime)
         signal = client
+        // When each parent paired, as the room said first: a parent paired again from this screen (one that lost its
+        // pairing while the room kept it) comes back with a later time.
+        var pairedAtFirst: Map<String, Long?>? = null
         // Connected only while the app is in the foreground (a frozen app's socket would look alive for a while).
         socketJob = scope.launch {
             background.collect { bg ->
@@ -184,6 +188,7 @@ class NurseryPairingFlow(
                     is Devices -> msg.devices
                     is Welcome -> {
                         requests.update(msg.pending)
+                        if (pairedAtFirst == null) pairedAtFirst = msg.devices.associate { it.id to it.pairedAt }
                         msg.devices
                     }
                     is PendingDevices -> {
@@ -192,12 +197,19 @@ class NurseryPairingFlow(
                     }
                     else -> return@collect
                 }
-                val newcomer = devices.firstOrNull { it.role == Role.PARENT && it.id !in known } ?: return@collect
+                val newcomer = devices.firstOrNull { it.role == Role.PARENT && (it.id !in known || pairedAgain(it, pairedAtFirst)) }
+                    ?: return@collect
                 store.updatePairings { all -> all.copy(nursery = all.nursery?.copy(devices = devices.map { it.copy(online = false) })) }
                 _state.value = NurseryPairingState.Paired(newcomer.name.ifBlank { "Parent phone" })
                 stop()
             }
         }
+    }
+
+    private fun pairedAgain(device: DeviceInfo, first: Map<String, Long?>?): Boolean {
+        val now = device.pairedAt ?: return false
+        val before = first?.get(device.id) ?: return false
+        return now > before
     }
 
     private var socketJob: Job? = null
@@ -276,10 +288,12 @@ class ParentPairingFlow(
         try {
             api.join(invite, key(), deviceId, deviceName, proof)
         } catch (e: ApiException) {
+            println("Baby Monitor: joining failed: ${e.status} ${e.code}: ${e.message}")
             throw PairingFailure(if (e.status == 404 || e.status == 410) PairingError.CODE_EXPIRED else e.toPairingError())
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            println("Baby Monitor: joining failed: ${e::class.simpleName}: ${e.message}")
             throw PairingFailure(PairingError.NETWORK)
         }
         onWaiting(Pairing.checkNumber(proof))

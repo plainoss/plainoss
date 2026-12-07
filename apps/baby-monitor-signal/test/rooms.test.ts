@@ -380,6 +380,34 @@ describe("POST /v1/rooms/:roomId/join", () => {
     expect((await listDevices(fresh, roomId)).status).toBe(401);
   });
 
+  it("a paired parent that lost its pairing asks again with its own key, and is approved like a new phone", async () => {
+    const { roomId, baby, parents } = await setupRoom(1);
+    const parent = parents[0]!;
+    const before = Date.now();
+    const res = await joinWaiting(baby, parent, roomId);
+    expect(res.status).toBe(202);
+    expect(await json(res)).toMatchObject({ pending: true });
+    // Out of the room until the baby phone allows it again.
+    expect((await listDevices(parent, roomId)).status).toBe(202);
+    expect((await approve(baby, roomId, parent)).status).toBe(201);
+    const listed = await json<{ devices: { id: string; pairedAt: number }[] }>(
+      await listDevices(parent, roomId),
+    );
+    // Paired again now, so the baby phone's pairing screen can tell.
+    expect(
+      listed.devices.find((d) => d.id === parent.id)!.pairedAt,
+    ).toBeGreaterThanOrEqual(before);
+  });
+
+  it("a member's join with a dead invite changes nothing", async () => {
+    const { roomId, parents } = await setupRoom(1);
+    const parent = parents[0]!;
+    expect(
+      (await join(parent, roomId, (await newPairing()).claimToken)).status,
+    ).toBe(409);
+    expect((await listDevices(parent, roomId)).status).toBe(200);
+  });
+
   it("the baby device cannot join as a parent", async () => {
     const baby = await newDevice();
     const { roomId } = await createRoom(baby);
@@ -467,6 +495,7 @@ describe("approval", () => {
         id: baby.id,
         role: "baby",
         name: "Nursery",
+        pairedAt: expect.any(Number),
         online: true,
         listening: true,
       },
@@ -474,6 +503,7 @@ describe("approval", () => {
         id: parent.id,
         role: "parent",
         name: "Dad",
+        pairedAt: expect.any(Number),
         online: false,
         listening: false,
         lastSeen: expect.any(Number),
@@ -572,6 +602,7 @@ describe("GET /v1/rooms/:roomId/devices", () => {
         id: baby.id,
         role: "baby",
         name: "Nursery",
+        pairedAt: expect.any(Number),
         online: true,
         listening: true,
       },
@@ -579,6 +610,7 @@ describe("GET /v1/rooms/:roomId/devices", () => {
         id: parents[0]!.id,
         role: "parent",
         name: "Parent 1",
+        pairedAt: expect.any(Number),
         online: false,
         listening: false,
         lastSeen: expect.any(Number),

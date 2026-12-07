@@ -60,6 +60,8 @@ class FakeServer(private val clock: () -> Long, scope: CoroutineScope? = null) :
         /** When its last session ended, and whether it said it was leaving first (stopped on purpose). */
         var lastSeen = 0L
         var stopped = false
+        /** When it joined the room, or last paired again. */
+        var pairedAt = 0L
     }
     private class Waiting(val device: PendingDevice, val claimToken: String)
     private class Room(val id: String) {
@@ -187,7 +189,7 @@ class FakeServer(private val clock: () -> Long, scope: CoroutineScope? = null) :
         override suspend fun openInvite(roomId: String, key: DeviceKey, deviceId: String, name: String, claimToken: String): Long {
             if (!reachable) fail(503, "unreachable")
             val room = rooms.getOrPut(roomId) { Room(roomId) }
-            val baby = room.devices.getOrPut(deviceId) { Device(deviceId, Role.BABY, name, key.publicKey).also { it.lastSeen = clock() } }
+            val baby = room.devices.getOrPut(deviceId) { Device(deviceId, Role.BABY, name, key.publicKey).also { it.lastSeen = clock(); it.pairedAt = clock() } }
             if (baby.role != Role.BABY || baby.pub != key.publicKey) fail(409, "conflict")
             val exp = clock() + 600_000
             room.invites[claimToken] = exp
@@ -216,7 +218,14 @@ class FakeServer(private val clock: () -> Long, scope: CoroutineScope? = null) :
 
         override suspend fun join(invite: PairingInvite, key: DeviceKey, deviceId: String, name: String, proof: String): Long {
             val room = rooms[invite.roomId] ?: fail(404, "not_found")
-            if (deviceId in room.devices) fail(409, "conflict")
+            room.devices[deviceId]?.let { member ->
+                // A parent that lost its pairing while the room kept it: with its own key and a live invite it leaves
+                // the room and asks again like a new phone.
+                val live = room.invites[invite.claimToken]
+                if (member.role != Role.PARENT || member.pub != key.publicKey || live == null || live < clock()) fail(409, "conflict")
+                room.devices.remove(deviceId)
+                broadcastDevices(room)
+            }
             val exp = room.invites.remove(invite.claimToken) ?: fail(404, "not_found")
             if (exp < clock()) fail(410, "expired")
             if (room.devices.values.count { it.role == Role.PARENT } + room.pending.size >= 5) fail(409, "room_full")
@@ -235,7 +244,7 @@ class FakeServer(private val clock: () -> Long, scope: CoroutineScope? = null) :
             val waiting = room.pending[target.id] ?: fail(404, "not_found")
             if (waiting.device.pub != target.pub) fail(409, "conflict")
             room.pending.remove(target.id)
-            room.devices[target.id] = Device(target.id, Role.PARENT, waiting.device.name, target.pub).also { it.lastSeen = clock() }
+            room.devices[target.id] = Device(target.id, Role.PARENT, waiting.device.name, target.pub).also { it.lastSeen = clock(); it.pairedAt = clock() }
             broadcastDevices(room)
             sendPending(room)
         }
@@ -514,7 +523,7 @@ class FakeServer(private val clock: () -> Long, scope: CoroutineScope? = null) :
     private fun deviceList(room: Room) = room.devices.values.map {
         val (online, listening) = presenceOf(room.id, it.id)
         DeviceInfo(
-            it.id, name = it.name, role = it.role, online = online, listening = listening,
+            it.id, name = it.name, role = it.role, pairedAt = it.pairedAt, online = online, listening = listening,
             lastSeen = if (listening) null else it.lastSeen, stopped = !listening && it.stopped,
         )
     }

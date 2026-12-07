@@ -110,3 +110,7 @@ of locks at 5 and 0 dB minus pitch shown in the room alone. Of 14 settings, 5 pa
 | Candidates from B0 instead of A0                                                     | The lowest note sits at the edge of the candidates and is always heard wrong.                                                                      |
 | Lone notes of other instruments as negatives, keyboards and mallets excepted         | Organ, brass, reed, voice mostly rejected. A piano note still passes, and music stays the hardest room.                                            |
 | A higher "agree" threshold (0.2 and up)                                              | Held tones show nothing at all, but synthetic basses played high, which sound like held tones, lose their lock: 2 to 3 in 100 notes at 20 dB.      |
+
+## The documentation page
+
+`apps/guitar-tuner-mobile/docs/string-listener.html` explains the listener and plays seven bench scenes with what each tracker showed. `ListenerScenes` (jvmTest, opt-in) writes the scenes and `make_doc.py` embeds them; the commands are at the top of `make_doc.py`. Needs ffmpeg.

@@ -8,11 +8,11 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.sqrt
 
-/** A pitch found from the harmonics of an expected string, with its [salience] score. */
+/** A pitch found from the harmonics of a string near an expected pitch, with its [salience] score. */
 data class StringPitch(val hz: Double, val salience: Double)
 
 /**
- * Looks for the harmonics of the strings being tuned in one frame (subharmonic summation, as in
+ * Looks for the harmonics of a string near given pitches in one frame (subharmonic summation, as in
  * Hermes 1988 and PEFAC, Gonzalez & Brookes 2014, restricted to the strings' neighbourhoods).
  *
  * The frame is Hann-windowed and transformed with 4× zero padding. Magnitudes are compressed
@@ -25,16 +25,14 @@ data class StringPitch(val hz: Double, val salience: Double)
  * partials (f_k = k·f0·√(1 + B·k²)). Candidates whose odd partials are much weaker than their
  * even ones are an octave below the true note and are rejected.
  *
- * The frequency of the best candidate is then measured from its strongest low partials, each
- * refined by parabolic interpolation of the log magnitude: f0 = mean of f_k / k weighted by peak
- * strength over k ≤ [MEASURE_PARTIALS]. With [robust] (used when a learned listener has named
- * the note, [TrackerOptions.stringLead]) each partial up to [ROBUST_PARTIALS] votes instead and
- * the votes near the weighted median are averaged, so one partial of another sound moves one
- * vote, not the result.
+ * The frequency of the best candidate is then measured from its low partials, each refined by
+ * parabolic interpolation of the log magnitude: each partial k ≤ [MEASURE_PARTIALS] votes
+ * f_k / k, the weighted median names the pitch and the votes within [MEASURE_CENTS] of it are
+ * averaged, so a partial of another sound moves one vote, not the result.
  */
-class StringHarmonics(val sampleRate: Int, val windowSize: Int, private val robust: Boolean = false) {
-    private val partialHz = DoubleArray(ROBUST_PARTIALS)
-    private val partialWeight = DoubleArray(ROBUST_PARTIALS)
+class StringHarmonics(val sampleRate: Int, val windowSize: Int) {
+    private val partialHz = DoubleArray(MEASURE_PARTIALS)
+    private val partialWeight = DoubleArray(MEASURE_PARTIALS)
     private val fft = Fft(nextPowerOfTwo(4 * windowSize))
     private val half = fft.size / 2
     private val binHz = sampleRate.toDouble() / fft.size
@@ -125,15 +123,10 @@ class StringHarmonics(val sampleRate: Int, val windowSize: Int, private val robu
         return odd >= MIN_ODD_SHARE * even
     }
 
-    /**
-     * The robust measure: each partial up to [ROBUST_PARTIALS] votes f_k / k; the weighted median
-     * names the pitch and the votes within [ROBUST_CENTS] of it are averaged. A partial of
-     * another sound that falls into one tolerance window moves one vote, not the result.
-     */
-    private fun measureRobust(f0: Double): Double {
+    private fun measure(f0: Double): Double {
         var n = 0
         var total = 0.0
-        for (k in 1..ROBUST_PARTIALS) {
+        for (k in 1..MEASURE_PARTIALS) {
             var bin = peakBin(f0, k)
             if (bin == 0 || white[bin] < MEASURE_MIN_PEAK) continue
             while (bin + 2 < half && magnitude[bin + 1] > magnitude[bin]) bin++
@@ -149,7 +142,7 @@ class StringHarmonics(val sampleRate: Int, val windowSize: Int, private val robu
             n++
         }
         if (n == 0) return f0
-        // Weighted median by selection: n is at most ROBUST_PARTIALS.
+        // Weighted median by selection: n is at most MEASURE_PARTIALS.
         var median = partialHz[0]
         var bestGap = Double.MAX_VALUE
         for (i in 0 until n) {
@@ -158,40 +151,17 @@ class StringHarmonics(val sampleRate: Int, val windowSize: Int, private val robu
             val gap = kotlin.math.abs(below + 0.5 * partialWeight[i] - 0.5 * total)
             if (gap < bestGap) { bestGap = gap; median = partialHz[i] }
         }
-        val span = median * (2.0.pow(ROBUST_CENTS / 1200.0) - 1.0)
+        val span = median * (2.0.pow(MEASURE_CENTS / 1200.0) - 1.0)
         var sum = 0.0
         var weight = 0.0
         for (i in 0 until n) if (kotlin.math.abs(partialHz[i] - median) <= span) { sum += partialWeight[i] * partialHz[i]; weight += partialWeight[i] }
         return if (weight > 0.0) sum / weight else median
     }
 
-    private fun measure(f0: Double): Double {
-        if (robust) return measureRobust(f0)
-        var sum = 0.0
-        var weight = 0.0
-        for (k in 1..MEASURE_PARTIALS) {
-            var bin = peakBin(f0, k)
-            if (bin == 0 || white[bin] < MEASURE_MIN_PEAK) continue
-            // The tolerance can end on the flank of the peak: climb to its top.
-            while (bin + 2 < half && magnitude[bin + 1] > magnitude[bin]) bin++
-            while (bin > 1 && magnitude[bin - 1] > magnitude[bin]) bin--
-            val a = ln(max(magnitude[bin - 1], TINY))
-            val b = ln(max(magnitude[bin], TINY))
-            val c = ln(max(magnitude[bin + 1], TINY))
-            val d = a - 2.0 * b + c
-            val offset = if (d < 0.0) (0.5 * (a - c) / d).coerceIn(-0.5, 0.5) else 0.0
-            val w = ln(white[bin])
-            sum += w * (bin + offset) * binHz / k
-            weight += w
-        }
-        return if (weight > 0.0) sum / weight else f0
-    }
-
     companion object {
         const val SEARCH_CENTS = 150.0
         const val STEP_CENTS = 3.0
         const val PARTIALS = 8
-        const val MEASURE_PARTIALS = 4
         const val PARTIAL_DECAY = 0.5
         const val WHITEN_HZ = 200.0
         const val FLOOR_PASSES = 3
@@ -202,8 +172,8 @@ class StringHarmonics(val sampleRate: Int, val windowSize: Int, private val robu
         const val HIGH_TOLERANCE = 0.02
         const val MIN_ODD_SHARE = 0.35
         const val MEASURE_MIN_PEAK = 2.0
-        const val ROBUST_PARTIALS = 6
-        const val ROBUST_CENTS = 12.0
+        const val MEASURE_PARTIALS = 6
+        const val MEASURE_CENTS = 12.0
         private const val TINY = 1e-30
         private val WEIGHTS = DoubleArray(PARTIALS + 1) { if (it == 0) 0.0 else it.toDouble().pow(-PARTIAL_DECAY) }
 

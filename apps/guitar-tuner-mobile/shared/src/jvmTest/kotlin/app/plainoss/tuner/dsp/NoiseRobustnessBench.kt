@@ -176,7 +176,6 @@ class NoiseRobustnessBench {
             Strings.Matched -> matchedTuning(note)
             Strings.Fixed -> fixedTuning(note)
         }?.map { Pitches.hz(it) }?.toDoubleArray()
-        if (System.getenv("TUNER_BENCH_ORACLE") != null && options.stringLead) tracker.guide = { seen -> if (seen > RATE + RATE / 20) note.midi else null }
         val readings = Signals.track(tracker, mixed)
         val hop = tracker.hopSize.toDouble() / RATE
         val s = Score().also { it.trials = 1 }
@@ -248,17 +247,7 @@ class NoiseRobustnessBench {
             Variant("prior", prior, Strings.Fixed),
             Variant("prior-matched", prior, Strings.Matched),
             Variant("recommended+start2", TrackerOptions.Recommended.copy(startConfirmHops = 2), Strings.Fixed),
-        ) + listOf(2.5, 3.0, 4.0, 5.0).flatMap { s ->
-            val harm = prior.copy(harmonicRescue = true, harmonicMinSalience = s)
-            val both = TrackerOptions.Recommended.copy(harmonicRescue = true, harmonicMinSalience = s)
-            val t = if (s % 1.0 == 0.0) s.toInt().toString() else s.toString()
-            listOf(
-                Variant("harm$t", harm, Strings.Fixed),
-                Variant("harm$t-matched", harm, Strings.Matched),
-                Variant("harm$t+room", both, Strings.Fixed),
-                Variant("harm$t+room-matched", both, Strings.Matched),
-            )
-        } + leadVariants()
+        ) + leadVariants()
 
         /**
          * The learned listener leads ([TrackerOptions.stringLead]): chromatic ("lead"), with the

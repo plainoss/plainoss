@@ -22,11 +22,6 @@ package app.plainoss.tuner.dsp
  *   and other instruments do not); 0 disables.
  * - [startConfirmHops]: consecutive hops within [START_CENTS] needed to start any note (1 starts
  *   at once); steady strings pass, gliding speech does not.
- * - [harmonicRescue]: with strings known, when the autocorrelation finds no clear pitch, look
- *   for the strings' own harmonics in the spectrum ([StringHarmonics]) and take the best one
- *   whose salience reaches [harmonicMinSalience]. Such a pitch continues the note shown at once
- *   but starts or switches to a note only after [harmonicStartHops] consecutive agreeing hops:
- *   other sounds have partials near a string now and then.
  * - [stringLead]: a learned listener ([StringNet]) leads. It says whether a plucked string is
  *   sounding and near which pitch; the frequency is then measured around that pitch only, from
  *   the clear period if there is one and else from the string's partials ([StringHarmonics]),
@@ -38,8 +33,10 @@ package app.plainoss.tuner.dsp
  *
  * Tried on the bench and left out: spectral compression before the autocorrelation
  * (generalized autocorrelation; it flattens MPM's clarity so strings fall under the threshold),
- * a harmonic-share gate (rejects true notes before voices), a minimum-tracking room estimate
- * and a hard string prior (no better than [offTargetConfirmHops], and it hides big retunes).
+ * a harmonic-share gate (rejects true notes before voices), a minimum-tracking room estimate,
+ * a hard string prior (no better than [offTargetConfirmHops], and it hides big retunes), and
+ * looking for the strings' harmonics whenever the period is unclear (music has partials near
+ * a string too; with [stringLead] the listener says when and where to look).
  */
 data class TrackerOptions(
     val learnRoom: Boolean = false,
@@ -50,9 +47,6 @@ data class TrackerOptions(
     val preferTargets: Boolean = false,
     val offTargetConfirmHops: Int = 0,
     val startConfirmHops: Int = 1,
-    val harmonicRescue: Boolean = false,
-    val harmonicMinSalience: Double = 4.0,
-    val harmonicStartHops: Int = 4,
     val stringLead: Boolean = false,
     val leadStart: Double = 0.6,
     val leadAgree: Double = 0.1,

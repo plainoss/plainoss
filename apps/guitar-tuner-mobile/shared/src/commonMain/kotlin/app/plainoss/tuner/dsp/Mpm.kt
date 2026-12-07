@@ -47,7 +47,7 @@ class Mpm(
     private val peaks = IntArray(maxLag / 2 + 1)
     private val noisePower = DoubleArray(autocorrelation.bins)
     private var noiseLearned = false
-    private val harmonics = if (options.harmonicRescue || options.stringLead) StringHarmonics(sampleRate, windowSize, robust = options.stringLead) else null
+    private val harmonics = if (options.stringLead) StringHarmonics(sampleRate, windowSize) else null
 
     /**
      * Learns [frame] as background (hum, rumble, room noise). Later [detect] calls subtract the
@@ -77,18 +77,6 @@ class Mpm(
      * a stronger one elsewhere.
      */
     fun detect(frame: FloatArray, targetsHz: DoubleArray? = null): PitchEstimate? {
-        val estimate = detectPeriod(frame, targetsHz)
-        val harmonics = harmonics ?: return estimate
-        if (!options.harmonicRescue) return estimate
-        if (targetsHz == null || targetsHz.isEmpty()) return estimate
-        // Only where the period is unclear: a clear pitch off every string is a fretted note or
-        // another sound, which the string prior and the off-target confirmation deal with.
-        if (estimate != null && estimate.clarity >= PRIOR_MIN_CLARITY) return estimate
-        val found = harmonics.find(signal, targetsHz, options.harmonicMinSalience) ?: return estimate
-        return PitchEstimate(found.hz, RESCUE_CLARITY, fromHarmonics = true)
-    }
-
-    private fun detectPeriod(frame: FloatArray, targetsHz: DoubleArray?): PitchEstimate? {
         removeMean(frame)
         var energy = 0.0
         for (i in 0 until windowSize) energy += signal[i] * signal[i]
@@ -161,7 +149,7 @@ class Mpm(
         val h = harmonics ?: return null
         oneTarget[0] = hz
         val found = h.find(signal, oneTarget, minSalience, cents) ?: return null
-        return PitchEstimate(found.hz, RESCUE_CLARITY, fromHarmonics = true)
+        return PitchEstimate(found.hz, HARMONICS_CLARITY, fromHarmonics = true)
     }
 
     private fun harmonicallyRelated(a: Double, b: Double): Boolean {
@@ -244,6 +232,6 @@ class Mpm(
         const val PRIOR_MIN_CLARITY = 0.85
         const val HARMONIC_TOLERANCE = 0.015
         /** Clarity reported for a pitch found from a string's harmonics: clear enough to show. */
-        const val RESCUE_CLARITY = 0.9
+        const val HARMONICS_CLARITY = 0.9
     }
 }

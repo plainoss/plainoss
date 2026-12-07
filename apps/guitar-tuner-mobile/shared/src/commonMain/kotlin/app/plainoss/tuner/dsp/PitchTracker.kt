@@ -46,9 +46,6 @@ class PitchTracker(
     private val mpm = Mpm(sampleRate, windowSize, minHz, maxHz, options = options)
     /** The learned listener of [TrackerOptions.stringLead], fed every sample. */
     private val net = if (options.stringLead) StringNet(sampleRate) else null
-    /** Test seam: stands in for the listener of [TrackerOptions.stringLead]; given the samples seen, returns the MIDI note sounding or null. */
-    internal var guide: ((Long) -> Int?)? = null
-    private var samplesSeen = 0L
     private var sureHops = 0
     private var doubtHops = 0
     private var agreeHops = 0
@@ -73,7 +70,7 @@ class PitchTracker(
     private val sorted = DoubleArray(MEDIAN_SIZE)
     private var recentCount = 0
     private var recentPos = 0
-    private val pending = DoubleArray(maxOf(JUMP_CONFIRM_HOPS, options.startConfirmHops, options.offTargetConfirmHops, options.harmonicStartHops))
+    private val pending = DoubleArray(maxOf(JUMP_CONFIRM_HOPS, options.startConfirmHops, options.offTargetConfirmHops, HARMONIC_START_HOPS))
     private var pendingCount = 0
     /** Smoothed pitch in cents relative to A4 = 440 Hz; NaN when no note is held. */
     private var smoothedCents = Double.NaN
@@ -85,7 +82,6 @@ class PitchTracker(
             ring[writePos] = s
             writePos = if (writePos + 1 == windowSize) 0 else writePos + 1
             net?.add(s)
-            samplesSeen++
             hopEnergy += s * s
             if (++hopFill == hopSize) {
                 reading = analyzeHop()
@@ -189,11 +185,9 @@ class PitchTracker(
      * string or nothing can be measured there.
      */
     private fun led(estimate: PitchEstimate?): PitchEstimate? {
-        val guided = guide
-        val heard = guided?.invoke(samplesSeen)
-        val p = if (guided != null) (if (heard != null) 1f else 0f) else net!!.stringProbability
-        val heardMidi = heard?.toDouble() ?: net!!.midi
-        val heardHz = A4_HZ * 2.0.pow((heardMidi - 69.0) / 12.0)
+        val net = net ?: return estimate
+        val p = net.stringProbability
+        val heardHz = A4_HZ * 2.0.pow((net.midi - 69.0) / 12.0)
         val held = !smoothedCents.isNaN()
         val heldHz = if (held) A4_HZ * 2.0.pow(smoothedCents / 1200.0) else 0.0
         val string = p >= options.leadKeep
@@ -269,7 +263,7 @@ class PitchTracker(
     }
 
     private fun accept(cents: Double, fromHarmonics: Boolean = false) {
-        val harmonicHops = if (fromHarmonics) options.harmonicStartHops else 1
+        val harmonicHops = if (fromHarmonics) HARMONIC_START_HOPS else 1
         if (smoothedCents.isNaN()) {
             if (pendingCount > 0 && abs(cents - pending[pendingCount - 1]) > TrackerOptions.START_CENTS) pendingCount = 0
             pending[pendingCount++] = cents
@@ -366,6 +360,8 @@ class PitchTracker(
         private const val ROOM_CHANGE_RUNS = 3
         private const val ROOM_STEADY_ALPHA = 0.1
         private const val OFF_TARGET_CENTS = 150.0
+        /** A pitch measured from partials, not from a clear period, starts a note only after this many agreeing hops. */
+        const val HARMONIC_START_HOPS = 4
         /** [TrackerOptions.stringLead]: hops the listener must be sure (or agree with a clear period) to start a note. */
         const val LEAD_START_HOPS = 3
         /** Hops without a string after which the note shown is dropped, without the usual hold. */

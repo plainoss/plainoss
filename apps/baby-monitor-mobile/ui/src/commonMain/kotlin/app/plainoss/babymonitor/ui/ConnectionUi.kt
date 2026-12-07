@@ -62,19 +62,19 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun connTint(conn: ParentConn): Color = when (conn) {
     ParentConn.Monitoring -> Bm.c.ok
-    ParentConn.Checking, ParentConn.Gap, is ParentConn.Unreachable -> Bm.c.warn
+    ParentConn.Checking, ParentConn.Gap -> Bm.c.warn
     is ParentConn.ThisPhoneOffline -> if (conn.alarmAt != null) Bm.c.alert else Bm.c.warn
-    is ParentConn.Off, is ParentConn.Stopped -> Bm.c.muted
+    is ParentConn.Stopped -> Bm.c.muted
     is ParentConn.Dropped, is ParentConn.Lost -> Bm.c.alert
     ParentConn.Unpaired -> Bm.c.muted
 }
 
 private fun ParentConn.look(): ConnLook = when (this) {
     ParentConn.Checking, ParentConn.Monitoring, ParentConn.Gap -> ConnLook.CHECKING
-    is ParentConn.Off, is ParentConn.Stopped, ParentConn.Unpaired -> ConnLook.ASLEEP
+    is ParentConn.Stopped, ParentConn.Unpaired -> ConnLook.ASLEEP
     is ParentConn.ThisPhoneOffline -> ConnLook.OFFLINE
     is ParentConn.Dropped -> ConnLook.DROPPED
-    is ParentConn.Lost, is ParentConn.Unreachable -> ConnLook.LOST
+    is ParentConn.Lost -> ConnLook.LOST
 }
 
 /**
@@ -156,7 +156,7 @@ fun ParentStateScreen(
                     Text(stringResource(Res.string.conn_label_this), Modifier.width(110.dp), style = MaterialTheme.typography.labelMedium, color = Bm.c.muted, textAlign = TextAlign.Center)
                 }
                 Spacer(Modifier.height(20.dp))
-                StateCopy(conn, ui, now, tint, babyPhone)
+                StateCopy(conn, ui, now, tint)
                 Spacer(Modifier.height(24.dp))
                 Column(Modifier.widthIn(max = 480.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     when (conn) {
@@ -174,23 +174,15 @@ fun ParentStateScreen(
     }
 }
 
-/** "Not monitoring", the title and one line: read out whenever the state changes. [babyPhone]: its name. */
+/** "Not monitoring", the title and one line: read out whenever the state changes. */
 @Composable
-private fun StateCopy(conn: ParentConn, ui: ParentUi, now: Long, tint: Color, babyPhone: String) {
+private fun StateCopy(conn: ParentConn, ui: ParentUi, now: Long, tint: Color) {
     val title: String
     val body: String
     when (conn) {
         ParentConn.Checking, ParentConn.Monitoring, ParentConn.Gap -> {
             title = stringResource(Res.string.st_checking_title)
             body = stringResource(Res.string.st_checking_body)
-        }
-        is ParentConn.Off -> {
-            title = stringResource(Res.string.st_off_title)
-            body = listOfNotNull(
-                conn.since?.let { stringResource(Res.string.bp_not_listening_since, formatSince(it, now)) + "." },
-                stringResource(Res.string.bp_start_listening_hint, babyPhone),
-                stringResource(Res.string.st_chime_when_on),
-            ).joinToString(" ")
         }
         is ParentConn.Stopped -> {
             title = stringResource(Res.string.st_stopped_title)
@@ -214,14 +206,6 @@ private fun StateCopy(conn: ParentConn, ui: ParentUi, now: Long, tint: Color, ba
             val left = ((conn.alarmAt - now + 999) / 1000).coerceAtLeast(0).toInt()
             body = if (now < ui.snoozedUntil) stringResource(Res.string.alarm_again_at, formatTimeOfDay(ui.snoozedUntil))
             else stringResource(Res.string.st_dropped_body, left)
-        }
-        is ParentConn.Unreachable -> {
-            title = stringResource(Res.string.lost_title)
-            body = listOf(
-                stringResource(Res.string.bp_unreachable_since, formatSince(conn.since, now)) + ".",
-                stringResource(Res.string.bp_unreachable_hint, babyPhone),
-                stringResource(Res.string.st_chime_when_back),
-            ).joinToString(" ")
         }
         ParentConn.Unpaired -> {
             title = stringResource(Res.string.unpaired_body)

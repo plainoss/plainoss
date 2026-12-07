@@ -128,7 +128,8 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
                 if (!perms.has(Permission.MICROPHONE)) perms.ask(Permission.MICROPHONE)
                 controller.startNursery()
             }
-            PhoneMode.PARENT -> controller.startParent(last.roomId)
+            // The start screen with that baby phone: Start once it listens, as always.
+            PhoneMode.PARENT -> controller.pickBabyPhone(last.roomId)
         }
     }
 
@@ -165,7 +166,7 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
                             onScan = { nav.back() },
                             onPaired = { roomId -> nav.replaceAll(listOf(Route.ParentHome, Route.ParentPaired(roomId))) },
                         )
-                        is Route.ParentPaired -> ParentPairedScreen(controller, route.roomId)
+                        is Route.ParentPaired -> ParentPairedScreen(controller, route.roomId, onDone = { nav.replaceAll(modeStack(PhoneMode.PARENT, controller.state.value)) })
                         Route.NurseryHome -> NurseryHomeScreen(
                             controller, views,
                             onBack = { nav.back() },

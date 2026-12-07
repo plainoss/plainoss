@@ -7,6 +7,7 @@ import app.plainoss.babymonitor.platform.PeerRole
 import app.plainoss.babymonitor.protocol.AlertMode
 import app.plainoss.babymonitor.protocol.SessionState
 import app.plainoss.babymonitor.session.AppController
+import app.plainoss.babymonitor.session.BabyPhoneStatus
 import app.plainoss.babymonitor.session.CallState
 import app.plainoss.babymonitor.session.NurseryStop
 import app.plainoss.babymonitor.session.ParentConn
@@ -956,19 +957,26 @@ class EndToEndTest {
         assertTrue(parent.ui.value.events.any { it is NightEvent.LinkLost })
     }
 
-    /** "Start monitoring" right after pairing, before the baby phone was started: it waits, without an alarm. */
+    /**
+     * Started right after pairing, before the baby phone was started (it still shows its pairing screen): no session
+     * waits for it, the start screen says it isn't listening, without an alarm; Start then monitors it.
+     */
     @Test
-    fun parentStartedRightAfterPairingWaitsForTheNurseryWithoutAlarm() = runTest {
+    fun parentStartedRightAfterPairingGoesBackToTheStartScreenWithoutAlarm() = runTest {
         val s = Scenario(this)
         pairByQr(s)
         s.parent.startParent(s.room)
         runCurrent()
         advanceTimeBy(60_000)
-        val parent = s.parent.state.value.parent!!
-        assertFalse(parent.ui.value.everConnected)
+        assertNull(s.parent.state.value.parent)
+        assertIs<BabyPhoneStatus.NotListening>(s.parent.state.value.babyPhones[s.room])
+        assertEquals(s.room, s.parent.state.value.homePick)
         assertTrue(s.parentPlatform.sound.alarms.isEmpty(), "no alarm before the nursery was ever connected")
         s.nursery.startNursery()
+        advanceTimeBy(1_000)
+        s.parent.startParent(s.room)
         advanceTimeBy(3_000)
+        val parent = s.parent.state.value.parent!!
         assertEquals(LinkStatus.Ok, parent.ui.value.link)
         assertTrue(parent.ui.value.everConnected)
     }
@@ -1195,13 +1203,13 @@ class EndToEndTest {
         s.parent.startParent(s.room)
         s.server.reachable = true
         advanceTimeBy(REMOTE_STOP_TIMEOUT_MS + 3_000)
-        // The short stop connection finished first; the new session then connected and stays connected.
-        val parent = assertNotNull(s.parent.state.value.parent)
-        assertTrue(parent.ui.value.signalUp, "the new session is connected, not stuck")
-        assertTrue(s.server.isOnline(parentId))
+        // The short stop connection finished first; the new session then connected (not stuck) and heard that the
+        // baby phone stopped: back on the start screen, which says so.
+        assertFalse(s.server.isListening(s.nursery.store.deviceId, s.room))
+        assertNull(s.parent.state.value.parent)
+        assertIs<BabyPhoneStatus.NotListening>(s.parent.state.value.babyPhones[s.room])
         assertNull(s.parent.state.value.parentStopped)
-        advanceTimeBy(30_000)
-        assertTrue(parent.ui.value.signalUp)
+        assertFalse(s.server.isOnline(parentId), "no connection left behind")
     }
 
     @Test

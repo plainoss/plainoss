@@ -57,7 +57,6 @@
     <string name="test_alert">Putar peringatan uji</string>
     <string name="test_alert_sent">Peringatan uji dikirim ke ponsel Anda</string>
     <string name="start_listening">Mulai mendengarkan</string>
-    <string name="start_monitoring">Mulai memantau</string>
     <string name="not_medical">Bukan alat medis. Aplikasi ini tidak memantau napas dan tidak menggantikan kebiasaan tidur yang aman.</string>
 
     <string name="home_nursery_title">Ponsel bayi</string>
@@ -283,7 +282,6 @@
     <string name="st_not_monitoring">Tidak dipantau</string>
     <string name="st_checking_title">Mencari ponsel bayi…</string>
     <string name="st_checking_body">Biasanya hanya sedetik.</string>
-    <string name="st_off_title">Ponsel bayi tidak mendengarkan</string>
     <string name="st_stopped_title">Ponsel bayi berhenti mendengarkan</string>
     <string name="st_stopped_body">Seseorang menghentikannya di ponsel bayi pukul %1$s. Tidak ada alarm.</string>
     <string name="st_stop_here">Hentikan di sini juga</string>
@@ -297,7 +295,6 @@
     <string name="set_parent_phones">Ponsel orang tua</string>
     <string name="set_unpair_short">Putuskan</string>
     <string name="st_chime_when_on">Akan ada bunyi lonceng saat ponsel itu mulai.</string>
-    <string name="st_chime_when_back">Akan ada bunyi lonceng saat ponsel itu kembali.</string>
     <string name="bp_unreachable_since">Tidak terjangkau · sejak %1$s</string>
     <string name="bp_unreachable_hint">%1$s hilang tanpa dihentikan. Periksa daya dan Wi‑Fi-nya, dan apakah Baby Monitor masih terbuka di sana.</string>
     <string name="bp_not_listening">Tidak mendengarkan</string>

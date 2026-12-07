@@ -65,7 +65,6 @@
     <string name="test_alert">테스트 알림 재생</string>
     <string name="test_alert_sent">내 휴대폰으로 테스트 알림을 보냈습니다</string>
     <string name="start_listening">듣기 시작</string>
-    <string name="start_monitoring">모니터링 시작</string>
     <string name="not_medical">의료기기가 아닙니다. 호흡을 감지하지 않으며 안전한 수면 수칙을 대신하지 않습니다.</string>
 
     <!-- Home when paired but idle. -->
@@ -308,7 +307,6 @@
     <string name="st_not_monitoring">모니터링 안 함</string>
     <string name="st_checking_title">아기 쪽 휴대폰을 찾는 중…</string>
     <string name="st_checking_body">보통 1초면 돼요.</string>
-    <string name="st_off_title">아기 쪽 휴대폰이 듣고 있지 않아요</string>
     <string name="st_stopped_title">아기 쪽 휴대폰이 듣기를 멈췄어요</string>
     <string name="st_stopped_body">누군가 %1$s에 아기 쪽 휴대폰에서 멈췄어요. 알람은 울리지 않아요.</string>
     <string name="st_stop_here">여기서도 중지</string>
@@ -322,7 +320,6 @@
     <string name="set_parent_phones">부모 휴대폰</string>
     <string name="set_unpair_short">페어링 해제</string>
     <string name="st_chime_when_on">시작되면 알림음으로 알려 드려요.</string>
-    <string name="st_chime_when_back">다시 연결되면 알림음으로 알려 드려요.</string>
     <string name="bp_unreachable_since">연결 불가 · %1$s부터</string>
     <string name="bp_unreachable_hint">%1$s 휴대폰이 중지하지 않은 채 연결이 끊겼어요. 전원과 Wi‑Fi, 그리고 Baby Monitor가 아직 열려 있는지 확인하세요.</string>
     <string name="bp_not_listening">듣고 있지 않음</string>

@@ -57,7 +57,6 @@
     <string name="test_alert">টেস্ট অ্যালার্ট বাজান</string>
     <string name="test_alert_sent">আপনার ফোনে টেস্ট অ্যালার্ট পাঠানো হয়েছে</string>
     <string name="start_listening">শোনা শুরু করুন</string>
-    <string name="start_monitoring">নজর রাখা শুরু করুন</string>
     <string name="not_medical">এটি কোনো চিকিৎসা যন্ত্র নয়। এটি শ্বাস-প্রশ্বাসের ওপর নজর রাখে না এবং নিরাপদ ঘুমের নিয়মের বিকল্প নয়।</string>
 
     <string name="home_nursery_title">শিশুর ফোন</string>
@@ -283,7 +282,6 @@
     <string name="st_not_monitoring">নজর রাখা হচ্ছে না</string>
     <string name="st_checking_title">শিশুর ফোন খোঁজা হচ্ছে…</string>
     <string name="st_checking_body">সাধারণত এক সেকেন্ড লাগে।</string>
-    <string name="st_off_title">শিশুর ফোন শুনছে না</string>
     <string name="st_stopped_title">শিশুর ফোন শোনা বন্ধ করেছে</string>
     <string name="st_stopped_body">কেউ %1$s-এ শিশুর ফোনে এটি থামিয়েছেন। কোনো অ্যালার্ম নেই।</string>
     <string name="st_stop_here">এখানেও থামান</string>
@@ -297,7 +295,6 @@
     <string name="set_parent_phones">অভিভাবকের ফোনগুলো</string>
     <string name="set_unpair_short">আনপেয়ার করুন</string>
     <string name="st_chime_when_on">চালু হলেই একটি ঘণ্টি বাজবে।</string>
-    <string name="st_chime_when_back">ফিরে এলেই একটি ঘণ্টি বাজবে।</string>
     <string name="bp_unreachable_since">পৌঁছানো যাচ্ছে না · %1$s থেকে</string>
     <string name="bp_unreachable_hint">%1$s বন্ধ না করেই যোগাযোগের বাইরে চলে গেছে। এর চার্জ আর Wi‑Fi দেখুন, আর সেখানে Baby Monitor এখনও খোলা আছে কি না দেখুন।</string>
     <string name="bp_not_listening">শুনছে না</string>

@@ -65,7 +65,6 @@
     <string name="test_alert">Testalarm abspielen</string>
     <string name="test_alert_sent">Testalarm an dein Handy gesendet</string>
     <string name="start_listening">Zuhören starten</string>
-    <string name="start_monitoring">Überwachung starten</string>
     <string name="not_medical">Kein Medizinprodukt. Die App überwacht nicht die Atmung und ersetzt keine sichere Schlafumgebung.</string>
 
     <!-- Home when paired but idle. -->
@@ -308,7 +307,6 @@
     <string name="st_not_monitoring">Keine Überwachung</string>
     <string name="st_checking_title">Kinderzimmer-Handy wird gesucht …</string>
     <string name="st_checking_body">Dauert meist nur eine Sekunde.</string>
-    <string name="st_off_title">Das Kinderzimmer-Handy hört nicht zu</string>
     <string name="st_stopped_title">Das Kinderzimmer-Handy hört nicht mehr zu</string>
     <string name="st_stopped_body">Jemand hat es um %1$s auf dem Kinderzimmer-Handy beendet. Kein Alarm.</string>
     <string name="st_stop_here">Hier auch beenden</string>
@@ -322,7 +320,6 @@
     <string name="set_parent_phones">Eltern-Handys</string>
     <string name="set_unpair_short">Entkoppeln</string>
     <string name="st_chime_when_on">Wir spielen einen Ton, sobald es startet.</string>
-    <string name="st_chime_when_back">Wir spielen einen Ton, sobald es wieder da ist.</string>
     <string name="bp_unreachable_since">Nicht erreichbar · seit %1$s</string>
     <string name="bp_unreachable_hint">%1$s ist weg, ohne gestoppt zu werden. Prüfe, ob es Strom und WLAN hat und Baby Monitor dort noch offen ist.</string>
     <string name="bp_not_listening">Hört nicht zu</string>

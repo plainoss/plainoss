@@ -45,7 +45,7 @@ class BabyPhonesTest {
     private fun AppController.conn() = state.value.parent!!.ui.value.conn
 
     @Test
-    fun aBabyPhoneThatIsOffIsKnownWithinASecondWithSinceWhenAndNoAlarm() = runTest {
+    fun startingABabyPhoneThatIsOffGoesBackToTheStartScreenWithinASecondWithSinceWhenAndNoAlarm() = runTest {
         val s = Scenario(this)
         val pairedAt = s.clock()
         pair(s.nursery, s.parent)
@@ -53,18 +53,20 @@ class BabyPhonesTest {
         s.parent.startParent(s.room)
         runCurrent()
         advanceTimeBy(1_000)
-        val off = assertIs<ParentConn.Off>(s.parent.conn())
-        // Last connected while it showed its QR code, an hour ago.
-        assertEquals(pairedAt, off.since)
-        advanceTimeBy(60_000)
-        assertIs<ParentConn.Off>(s.parent.conn())
+        // No session waits for it: the start screen shows this baby phone, last connected while it showed its QR code.
+        assertNull(s.parent.state.value.parent)
+        assertNull(s.parent.store.session, "nothing runs, so nothing was interrupted")
+        assertEquals(s.room, s.parent.state.value.homePick)
+        assertEquals(BabyPhoneStatus.NotListening(pairedAt), s.parent.state.value.babyPhones[s.room])
         assertTrue(s.parentPlatform.sound.alarms.isEmpty(), "nothing was monitored: no alarm")
         assertTrue(s.parentPlatform.sound.chimes.isEmpty())
-        // It comes on: monitoring, by itself, with the promised chime.
+        // It comes on: the start screen offers Start; nothing starts without the tap.
         s.nursery.startNursery()
-        advanceTimeBy(1_000)
-        assertEquals(ParentConn.Monitoring, s.parent.conn())
-        assertEquals(listOf(AlarmKind.CONNECTED), s.parentPlatform.sound.chimes)
+        s.parent.watchBabyPhones(true)
+        advanceTimeBy(2_000)
+        assertEquals(BabyPhoneStatus.Listening, s.parent.state.value.babyPhones[s.room])
+        assertNull(s.parent.state.value.parent)
+        s.parent.watchBabyPhones(false)
     }
 
     @Test
@@ -89,12 +91,13 @@ class BabyPhonesTest {
         assertNull(s.parent.state.value.parent)
         assertNull(s.parent.state.value.parentStopped)
 
-        // Next time (switched to it, say) the server remembers since when it isn't listening.
+        // Next time the server remembers since when it isn't listening: back on the start screen, which says so.
         advanceTimeBy(10 * 60_000L)
         s.parent.startParent(s.room)
         runCurrent()
         advanceTimeBy(1_000)
-        assertEquals(ParentConn.Off(stoppedAt), s.parent.conn())
+        assertNull(s.parent.state.value.parent)
+        assertEquals(BabyPhoneStatus.NotListening(stoppedAt), s.parent.state.value.babyPhones[s.room])
     }
 
     @Test
@@ -209,11 +212,12 @@ class BabyPhonesTest {
         s.parent.stopSession()
         runCurrent()
         assertTrue(nursery.ui.value.listeners.isEmpty())
-        // A baby phone that starts after the parent phone also counts it.
-        s.nursery.stopSession()
-        runCurrent()
+        // A baby phone started again while the parent phone waits for it (stopped there mid-session) counts it again.
         s.parent.startParent(s.room)
         advanceTimeBy(1_500)
+        s.nursery.stopSession()
+        runCurrent()
+        assertIs<ParentConn.Stopped>(s.parent.conn())
         s.nursery.startNursery()
         advanceTimeBy(1_500)
         assertEquals(1, s.nursery.state.value.nursery!!.ui.value.listeners.size)

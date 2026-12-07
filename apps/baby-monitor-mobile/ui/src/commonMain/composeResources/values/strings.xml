@@ -65,7 +65,6 @@
     <string name="test_alert">Play a test alert</string>
     <string name="test_alert_sent">Test alert sent to your phone</string>
     <string name="start_listening">Start listening</string>
-    <string name="start_monitoring">Start monitoring</string>
     <string name="not_medical">Not a medical device. It doesn't monitor breathing and doesn't replace safe sleep practice.</string>
 
     <!-- Home when paired but idle. -->
@@ -345,7 +344,6 @@
     <string name="st_not_monitoring">Not monitoring</string>
     <string name="st_checking_title">Looking for the baby phone…</string>
     <string name="st_checking_body">Usually takes a second.</string>
-    <string name="st_off_title">The baby phone isn't listening</string>
     <string name="st_stopped_title">The baby phone stopped listening</string>
     <!-- %1$s is a time like 23:02. -->
     <string name="st_stopped_body">Someone stopped it on the baby phone at %1$s. No alarm.</string>
@@ -368,7 +366,6 @@
     <string name="set_unpair_short">Unpair</string>
     <!-- The state screen while the baby phone isn't listening (or can't be reached): the chime when it is. -->
     <string name="st_chime_when_on">We'll chime when it starts.</string>
-    <string name="st_chime_when_back">We'll chime when it's back.</string>
     <string name="pair_show_code">Show a code instead</string>
     <string name="pair_code_failed">No code right now. Scan the QR code, or try again.</string>
     <string name="approve_title">%1$s wants to listen</string>

@@ -82,6 +82,11 @@ class ParentEngine(
     wasMonitoring: Boolean = false,
     /** Called once when this session monitors the baby phone (or at once if [wasMonitoring]), to be remembered. */
     private val onMonitored: () -> Unit = {},
+    /**
+     * Called once if, before it was ever monitored, the baby phone turns out not to be listening (stopped, closed, on its
+     * pairing screen, or gone without a goodbye), with how it stands: the session ends and the start screen says so.
+     */
+    private val onNotListening: (BabyPhoneStatus) -> Unit = {},
 ) {
     private val scope = CoroutineScope(parentScope.coroutineContext + SupervisorJob(parentScope.coroutineContext[Job]))
     /** Wall clock: for what is shown and logged. */
@@ -888,22 +893,25 @@ class ParentEngine(
                 val heard = maxOf(heardAt, screenSinceAt)
                 if (!screenAsked || mono - heard <= PULSE_GAP_MS) ParentConn.Monitoring else ParentConn.Gap
             }
-            LinkStatus.Ended -> ParentConn.Stopped(endedAt)
+            LinkStatus.Ended -> if (u.everConnected) ParentConn.Stopped(endedAt) else ParentConn.Checking
             is LinkStatus.Lost -> if (u.everConnected) ParentConn.Lost(link.since) else beforeConnected(mono)
             is LinkStatus.Degraded -> if (u.everConnected) ParentConn.Dropped(link.since) else beforeConnected(mono)
         }
+        if (!u.everConnected && !toldNotListening) notListening()?.let {
+            toldNotListening = true
+            onNotListening(it)
+        }
         if (conn == u.conn) return
         _ui.update { it.copy(conn = conn) }
-        // Waiting for a baby phone that stopped (or wasn't listening yet): a chime when it starts, as the waiting
-        // screen promises.
-        if (conn is ParentConn.Off || conn is ParentConn.Stopped || conn is ParentConn.Unreachable) waitedForBaby = true
+        // Waiting for a baby phone that stopped: a chime when it starts again, as the stopped screen promises.
+        if (conn is ParentConn.Stopped) waitedForBaby = true
         if (conn == ParentConn.Monitoring && waitedForBaby) {
             waitedForBaby = false
             platform.sound.chime(AlarmKind.CONNECTED)
         }
     }
 
-    /** This session showed the baby phone off, stopped or out of reach: it chimes once it is monitored. */
+    /** This session showed the baby phone stopped: it chimes once it is monitored again. */
     private var waitedForBaby = false
 
     /** Offline mid-session: when the connection-lost alarm sounds (the link to the baby phone counts as dropped). */
@@ -913,17 +921,25 @@ class ParentEngine(
         else -> null
     }
 
-    /** Not monitored yet this session: what the server said about the baby phone, or why it hasn't said anything. */
-    private fun beforeConnected(mono: Long): ParentConn = if (!welcomed) {
-        if (mono - startedElapsed < CHECK_MAX_MS) ParentConn.Checking else ParentConn.ThisPhoneOffline()
-    } else if (_ui.value.nurseryOnline) {
-        // Listening, says the server: checking until the baby phone itself answers.
-        ParentConn.Checking
-    } else goneAt?.let { ParentConn.Unreachable(it) } ?: when (val baby = babyAtWelcome) {
-        is BabyPhoneStatus.NotListening -> ParentConn.Off(baby.since)
-        is BabyPhoneStatus.Unreachable -> ParentConn.Unreachable(baby.since)
-        // Listed as listening in the welcome, then stopped or on its pairing screen: not started there.
-        else -> ParentConn.Off(null)
+    /** Not monitored yet this session: checking, unless this phone can't reach the server. */
+    private fun beforeConnected(mono: Long): ParentConn =
+        if (welcomed || mono - startedElapsed < CHECK_MAX_MS) ParentConn.Checking else ParentConn.ThisPhoneOffline()
+
+    /** [onNotListening] was called. */
+    private var toldNotListening = false
+
+    /**
+     * Not monitored yet: how the baby phone stands if the server says it isn't listening (null while it does, or before
+     * the server answered).
+     */
+    private fun notListening(): BabyPhoneStatus? = when {
+        !welcomed || _ui.value.nurseryOnline || _ui.value.unpaired -> null
+        nurseryEnded -> BabyPhoneStatus.NotListening(endedAt)
+        else -> goneAt?.let { BabyPhoneStatus.Unreachable(it) } ?: when (val baby = babyAtWelcome) {
+            is BabyPhoneStatus.NotListening, is BabyPhoneStatus.Unreachable -> baby
+            // Listed as listening in the welcome, then stopped or on its pairing screen: not started there.
+            else -> BabyPhoneStatus.NotListening(null)
+        }
     }
 
     private fun startAlarm(kind: AlarmKind) {

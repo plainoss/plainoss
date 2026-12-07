@@ -65,7 +65,6 @@
     <string name="test_alert">Tocar um alerta de teste</string>
     <string name="test_alert_sent">Alerta de teste enviado ao seu celular</string>
     <string name="start_listening">Começar a escutar</string>
-    <string name="start_monitoring">Começar a monitorar</string>
     <string name="not_medical">Não é um dispositivo médico. Não monitora a respiração e não substitui as práticas de sono seguro.</string>
 
     <!-- Home when paired but idle. -->
@@ -308,7 +307,6 @@
     <string name="st_not_monitoring">Sem monitorar</string>
     <string name="st_checking_title">Procurando o celular do bebê…</string>
     <string name="st_checking_body">Costuma levar um segundo.</string>
-    <string name="st_off_title">O celular do bebê não está escutando</string>
     <string name="st_stopped_title">O celular do bebê parou de escutar</string>
     <string name="st_stopped_body">Alguém o parou no celular do bebê às %1$s. Sem alarme.</string>
     <string name="st_stop_here">Parar aqui também</string>
@@ -322,7 +320,6 @@
     <string name="set_parent_phones">Celulares dos pais</string>
     <string name="set_unpair_short">Desparear</string>
     <string name="st_chime_when_on">Vamos tocar um aviso quando ele começar.</string>
-    <string name="st_chime_when_back">Vamos tocar um aviso quando ele voltar.</string>
     <string name="bp_unreachable_since">Sem contato · desde %1$s</string>
     <string name="bp_unreachable_hint">%1$s sumiu sem ser parado. Verifique se ele tem energia e Wi‑Fi e se o Baby Monitor ainda está aberto nele.</string>
     <string name="bp_not_listening">Não está escutando</string>

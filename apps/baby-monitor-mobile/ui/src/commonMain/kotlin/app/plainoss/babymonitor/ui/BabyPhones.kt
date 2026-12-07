@@ -115,11 +115,10 @@ fun ParentHomeScreen(
     WatchBabyPhones(controller)
     val now by minuteClock(controller)
     val online by controller.platform.device.online.collectAsState()
-    // Offered until the parent picks one in the sheet; then their pick stays.
-    var picked by remember { mutableStateOf<String?>(null) }
     var choosing by remember { mutableStateOf(false) }
     val paired = app.pairings.parents
-    val selectedId = picked?.takeIf { id -> paired.any { it.roomId == id } }
+    // The one picked (in the sheet, or the one this phone was sent here for), else the likeliest.
+    val selectedId = app.homePick?.takeIf { id -> paired.any { it.roomId == id } }
         ?: preselectBabyPhone(paired.map { it.roomId }, app.babyPhones, controller.store.lastBabyPhone)
     val selected = paired.firstOrNull { it.roomId == selectedId }
     val status = selected?.let { app.babyPhones[it.roomId] } ?: BabyPhoneStatus.Checking
@@ -232,7 +231,7 @@ fun ParentHomeScreen(
         if (choosing) {
             BabyPhoneSheet(
                 controller, selected = selectedId,
-                onPick = { picked = it; choosing = false },
+                onPick = { controller.pickBabyPhone(it); choosing = false },
                 onAdd = { choosing = false; onAdd() },
                 onClose = { choosing = false },
             )
@@ -301,7 +300,7 @@ private fun statusDot(status: BabyPhoneStatus, online: Boolean): Color? = when {
 /** The monitored one's dot: the session screen's colour, green only while monitoring; a ring when it isn't running. */
 @Composable
 private fun connDot(conn: ParentConn): Color? = when (conn) {
-    is ParentConn.Off, is ParentConn.Stopped, ParentConn.Unpaired -> null
+    is ParentConn.Stopped, ParentConn.Unpaired -> null
     else -> connTint(conn)
 }
 
@@ -485,9 +484,7 @@ private fun monitoredText(conn: ParentConn, now: Long): String = when (conn) {
     ParentConn.Monitoring -> stringResource(Res.string.state_monitoring)
     ParentConn.Gap -> stringResource(Res.string.strip_checking)
     ParentConn.Checking -> stringResource(Res.string.bp_checking)
-    is ParentConn.Off -> notListeningText(conn.since, now)
     is ParentConn.Stopped -> notListeningText(conn.at, now)
-    is ParentConn.Unreachable -> stringResource(Res.string.bp_unreachable_since, formatSince(conn.since, now))
     is ParentConn.ThisPhoneOffline -> stringResource(Res.string.conn_offline_title)
     is ParentConn.Dropped -> stringResource(Res.string.st_dropped_title)
     is ParentConn.Lost -> stringResource(Res.string.lost_title)

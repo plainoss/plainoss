@@ -26,6 +26,8 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.runDesktopComposeUiTest
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Density
@@ -595,7 +597,10 @@ class ScreensTest {
         onNodeWithText("Which phone is this?").assertExists()
     }
 
-    /** A session that ended without a Stop is said on the choice screen at the next launch, and starts again in one tap. */
+    /**
+     * A session that ended without a Stop is said on the choice screen at the next launch; Start again leads to the
+     * start screen with that baby phone, where Start monitors it (as always, only while it listens).
+     */
     @Test
     fun aSessionThatDiedIsSaidOnTheChoiceScreen() = runDesktopComposeUiTest(1080, 2340) {
         val p = Phones()
@@ -619,6 +624,10 @@ class ScreensTest {
         assertNull(again.state.value.parent)
         shot("01b-mode-interrupted")
         onNodeWithText("Start again").performClick()
+        waitForIdle(); p.step(1_500); waitForIdle()
+        assertNull(again.state.value.parent, "nothing starts without Start")
+        assertEquals(room, again.state.value.homePick)
+        onNodeWithText("Listen to Old Pixel").performClick()
         p.step(1_500); waitForIdle()
         assertEquals(room, again.state.value.parent?.roomId)
         onNodeWithText("Live").assertExists()
@@ -673,22 +682,26 @@ class ScreensTest {
 
     /**
      * Two baby phones with the same name are told apart by their pairing order everywhere; the one monitored shows in
-     * the switch list as it stands (here: not listening), never as "Monitoring".
+     * the switch list as it stands (here: stopped there, so not listening), never as "Monitoring". Switching to one
+     * that isn't listening shows the start screen with it instead.
      */
     @Test
     fun theSwitchListSaysTheTruthAndTellsSameNamedPhonesApart() = runDesktopComposeUiTest(1080, 2340) {
         val p = Phones()
         val first = p.phone("iPhone")
         val second = p.phone("iPhone")
-        p.pair(first, name = "")
+        val firstRoom = p.pair(first, name = "")
         val room = p.pair(second, name = "")
-        // The second one isn't listening: this phone waits for it.
-        first.startNursery()
+        first.startNursery(); second.startNursery()
+        p.step(1_000)
         p.s.parent.startParent(room)
         p.step(1_500)
+        // The second one is stopped there: this phone waits for it.
+        second.stopSession()
+        p.step(1_000)
         setContent { Phone { BabyMonitorApp(p.s.parent, FakeViews) } }
         waitForIdle(); p.step(); waitForIdle()
-        onNodeWithText("The baby phone isn't listening").assertExists()
+        onNodeWithText("The baby phone stopped listening").assertExists()
         onNodeWithText("Baby phone (2)").assertExists()
         onNode(hasClickLabel("Switch baby phone")).performClick()
         waitForIdle(); p.step(); waitForIdle()
@@ -697,10 +710,10 @@ class ScreensTest {
         onNodeWithText("Monitoring").assertDoesNotExist()
         // The header behind the sheet, and its row.
         assertEquals(2, onAllNodesWithText("Baby phone (2)").fetchSemanticsNodes().size)
-        // The other one, listening, can be picked.
+        // The other one, listening, can be picked: monitored at once.
         onNodeWithText("Listening").performClick()
         p.step(1_500); waitForIdle()
-        assertEquals(p.s.parent.state.value.pairings.parents.first().roomId, p.s.parent.state.value.parent?.roomId)
+        assertEquals(firstRoom, p.s.parent.state.value.parent?.roomId)
         onNode(hasClickLabel("Switch baby phone")).performClick()
         waitForIdle(); p.step(); waitForIdle()
         onNodeWithText("Monitoring").assertExists()
@@ -710,28 +723,60 @@ class ScreensTest {
         waitForIdle(); p.step(); waitForIdle()
         onNodeWithText("Monitoring").assertDoesNotExist()
         assertTrue(monitored === p.s.parent.state.value.parent, "the same session, not a restart")
+        // Switching to the one not listening: no session waits for it, the start screen shows it.
+        onNode(hasClickLabel("Switch baby phone")).performClick()
+        waitForIdle(); p.step(); waitForIdle()
+        onNode(hasText("Not listening", substring = true) and SemanticsMatcher.expectValue(SemanticsProperties.Role, androidx.compose.ui.semantics.Role.RadioButton)).performClick()
+        p.step(1_000); waitForIdle()
+        assertNull(p.s.parent.state.value.parent)
+        assertNull(p.s.parent.state.value.parentStopped, "switching is not a Stop")
+        onNodeWithText("Baby phone (2)").assertExists()
+        onNodeWithText("Waiting for Baby phone (2)").assertExists()
     }
 
     /**
-     * A session whose baby phone isn't listening (started right after pairing, switched to it, or it stopped right
-     * after Start): decided at once, with its own look and words; it connects by itself later.
+     * Started while the baby phone isn't listening (it stopped in the second after Start): no session waits for it,
+     * the start screen shows it at once, says so and offers Start once it listens. Nothing starts by itself.
      */
     @Test
-    fun aSessionWaitingForItsBabyPhone() = runDesktopComposeUiTest(1080, 2340) {
+    fun startingABabyPhoneThatIsntListeningShowsTheStartScreen() = runDesktopComposeUiTest(1080, 2340) {
         val p = Phones()
         p.pair(p.s.nursery)
-        p.s.parent.startParent(p.s.room)
-        p.step(1_000)
         setContent { Phone { BabyMonitorApp(p.s.parent, FakeViews) } }
         waitForIdle()
-        onNodeWithText("The baby phone isn't listening").assertExists()
-        onNodeWithText("Not monitoring").assertExists()
-        onNodeWithText("Open Baby Monitor on Old Pixel and tap “Start listening”.", substring = true).assertExists()
-        shot("21-parent-session-not-listening")
-        p.s.nursery.startNursery()
+        onNodeWithText("Parent phone").performClick()
+        waitForIdle(); p.step(); waitForIdle()
+        p.s.parent.startParent(p.s.room)
         p.step(1_000); waitForIdle()
-        onNodeWithText("Live").assertExists()
-        onNodeWithText("The baby phone isn't listening").assertDoesNotExist()
+        assertNull(p.s.parent.state.value.parent)
+        onNodeWithText("Not listening", substring = true).assertExists()
+        onNodeWithText("Open Baby Monitor on Old Pixel and tap “Start listening”.").assertExists()
+        onNodeWithText("Waiting for Old Pixel").assertExists().assertHasNoClickAction()
+        shot("21-parent-home-not-listening")
+        p.s.nursery.startNursery()
+        p.step(6_000); waitForIdle()
+        onNodeWithText("Listen to Old Pixel").assertIsDisplayed().assertHasClickAction()
+        assertNull(p.s.parent.state.value.parent, "no automatic start")
+    }
+
+    /** Done after pairing: the name is kept, and the start screen shows the new baby phone. */
+    @Test
+    fun pairingDoneLeadsToTheStartScreenWithTheNewBabyPhone() = runDesktopComposeUiTest(1080, 2340) {
+        val p = Phones()
+        val tablet = p.phone("Tablet at home")
+        p.pair(p.s.nursery)
+        val room = p.pair(tablet, name = "")
+        var done = false
+        setContent { Phone { BmTheme(Moonlight) { ParentPairedScreen(p.s.parent, room, onDone = { done = true }) } } }
+        waitForIdle()
+        onNodeWithText("Paired").assertExists()
+        onNode(hasSetTextAction()).performTextInput("Noah")
+        onNodeWithText("Done").performScrollTo().performClick()
+        p.step(); waitForIdle()
+        assertTrue(done)
+        assertEquals(room, p.s.parent.state.value.homePick)
+        assertEquals("Noah", p.s.parent.store.pairings.parent(room)?.babyName)
+        assertNull(p.s.parent.state.value.parent, "nothing starts without Start")
     }
 
     /** This phone offline: said as this phone's problem, the baby phone may still listen; nothing to start. */

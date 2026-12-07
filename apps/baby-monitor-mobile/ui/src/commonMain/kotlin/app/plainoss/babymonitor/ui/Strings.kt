@@ -94,9 +94,6 @@ class LocalizedNoticeStrings : NoticeStrings() {
     override val test get() = t("test", super.test)
     override val checking get() = t("checking", super.checking)
     override val checkingText get() = t("checkingText", super.checkingText)
-    override val off get() = t("off", super.off)
-    override val offSince get() = t("offSince", super.offSince)
-    override val offText get() = t("offText", super.offText)
     override val stopped get() = t("stopped", super.stopped)
     override val stoppedAt get() = t("stoppedAt", super.stoppedAt)
     override val offline get() = t("offline", super.offline)
@@ -156,9 +153,6 @@ class LocalizedNoticeStrings : NoticeStrings() {
                 "test" to getString(Res.string.alert_test),
                 "checking" to getString(Res.string.st_checking_title),
                 "checkingText" to getString(Res.string.st_checking_body),
-                "off" to getString(Res.string.st_off_title),
-                "offSince" to getString(Res.string.bp_not_listening_since),
-                "offText" to getString(Res.string.bp_not_listening),
                 "stopped" to getString(Res.string.st_stopped_title),
                 "stoppedAt" to getString(Res.string.st_stopped_body),
                 "offline" to getString(Res.string.conn_offline_title),

@@ -57,7 +57,6 @@
     <string name="test_alert">టెస్ట్ అలర్ట్ ప్లే చేయండి</string>
     <string name="test_alert_sent">టెస్ట్ అలర్ట్ మీ ఫోన్‌కు పంపబడింది</string>
     <string name="start_listening">వినడం ప్రారంభించండి</string>
-    <string name="start_monitoring">పర్యవేక్షణ ప్రారంభించండి</string>
     <string name="not_medical">ఇది వైద్య పరికరం కాదు. ఇది శ్వాసను పర్యవేక్షించదు, సురక్షితమైన నిద్ర పద్ధతులకు ప్రత్యామ్నాయం కాదు.</string>
 
     <string name="home_nursery_title">బేబీ ఫోన్</string>
@@ -283,7 +282,6 @@
     <string name="st_not_monitoring">పర్యవేక్షణ లేదు</string>
     <string name="st_checking_title">బేబీ ఫోన్ కోసం వెతుకుతోంది…</string>
     <string name="st_checking_body">సాధారణంగా ఒక సెకను పడుతుంది.</string>
-    <string name="st_off_title">బేబీ ఫోన్ వినడం లేదు</string>
     <string name="st_stopped_title">బేబీ ఫోన్ వినడం ఆపేసింది</string>
     <string name="st_stopped_body">ఎవరో %1$sకి బేబీ ఫోన్‌లో దాన్ని ఆపారు. అలారం లేదు.</string>
     <string name="st_stop_here">ఇక్కడ కూడా ఆపండి</string>
@@ -297,7 +295,6 @@
     <string name="set_parent_phones">పేరెంట్ ఫోన్‌లు</string>
     <string name="set_unpair_short">జత తీసివేయండి</string>
     <string name="st_chime_when_on">అది మొదలవగానే ఒక గంట శబ్దం వినిపిస్తుంది.</string>
-    <string name="st_chime_when_back">అది తిరిగి రాగానే ఒక గంట శబ్దం వినిపిస్తుంది.</string>
     <string name="bp_unreachable_since">చేరుకోలేకపోతోంది · %1$s నుండి</string>
     <string name="bp_unreachable_hint">%1$s ఆపకుండానే కనెక్షన్ కోల్పోయింది. దాని పవర్, Wi‑Fi, అక్కడ Baby Monitor ఇంకా తెరిచి ఉందో లేదో చూడండి.</string>
     <string name="bp_not_listening">వినడం లేదు</string>

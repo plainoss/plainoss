@@ -65,7 +65,6 @@
     <string name="test_alert">播放测试提醒</string>
     <string name="test_alert_sent">测试提醒已发送到你的手机</string>
     <string name="start_listening">开始聆听</string>
-    <string name="start_monitoring">开始监护</string>
     <string name="not_medical">本应用不是医疗设备。它不监测呼吸，也不能替代安全睡眠措施。</string>
 
     <!-- Home when paired but idle. -->
@@ -308,7 +307,6 @@
     <string name="st_not_monitoring">未在监护</string>
     <string name="st_checking_title">正在寻找宝宝端手机…</string>
     <string name="st_checking_body">通常只需一秒钟。</string>
-    <string name="st_off_title">宝宝端手机没有在聆听</string>
     <string name="st_stopped_title">宝宝端手机已停止聆听</string>
     <string name="st_stopped_body">有人在 %1$s 于宝宝端手机上停止了它。不会响警报。</string>
     <string name="st_stop_here">这里也停止</string>
@@ -322,7 +320,6 @@
     <string name="set_parent_phones">家长手机</string>
     <string name="set_unpair_short">取消配对</string>
     <string name="st_chime_when_on">它开始后会响一声提示。</string>
-    <string name="st_chime_when_back">它恢复后会响一声提示。</string>
     <string name="bp_unreachable_since">无法连接 · 自 %1$s 起</string>
     <string name="bp_unreachable_hint">%1$s 在没有被停止的情况下断开了。请检查它的电源和 Wi‑Fi，以及 Baby Monitor 是否仍在那里打开。</string>
     <string name="bp_not_listening">没有在聆听</string>

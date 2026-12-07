@@ -21,8 +21,22 @@ object PitchFiles {
     }
 }
 
-/** Opt-in: parity and cost of a network file (TUNER_PITCH_WEIGHTS, TUNER_PITCH_GOLDEN). */
+/** Cost of the built-in network, and opt-in parity of a network file (TUNER_PITCH_WEIGHTS, TUNER_PITCH_GOLDEN). */
 class StringNetFileTest {
+    /** A JVM-only check: unoptimised native test builds and simulators run many times slower. */
+    @Test
+    fun aStepIsCheap() {
+        val net = StringNet(48000)
+        val signal = Signals.goldenPluck()
+        repeat(5) { signal.forEach { net.add(it) } }
+        val start = TimeSource.Monotonic.markNow()
+        val before = net.steps
+        repeat(10) { signal.forEach { net.add(it) } }
+        val ms = start.elapsedNow().inWholeMicroseconds / 1000.0 / (net.steps - before)
+        println("StringNet: $ms ms per step")
+        assertTrue(ms < 2.0, "a step took $ms ms")
+    }
+
     @Test
     fun matchesPyTorch() {
         val golden = System.getenv("TUNER_PITCH_GOLDEN")?.let(PitchFiles::read) ?: return

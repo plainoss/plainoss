@@ -6,7 +6,6 @@ import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlin.time.TimeSource
 
 class StringNetTest {
     @Test
@@ -70,18 +69,5 @@ class StringNetTest {
         net.reset()
         val second = signal.toList().mapNotNull { if (net.add(it)) net.stringLogit else null }
         assertEquals(first, second)
-    }
-
-    @Test
-    fun aStepIsCheap() {
-        val net = StringNet(48000)
-        val signal = Signals.goldenPluck()
-        repeat(3) { signal.forEach { net.add(it) } }
-        val start = TimeSource.Monotonic.markNow()
-        val before = net.steps
-        repeat(10) { signal.forEach { net.add(it) } }
-        val ms = start.elapsedNow().inWholeMicroseconds / 1000.0 / (net.steps - before)
-        println("StringNet: $ms ms per step")
-        assertTrue(ms < 5.0, "a step took $ms ms")
     }
 }

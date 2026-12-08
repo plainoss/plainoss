@@ -1,4 +1,4 @@
-package app.plainoss.arruler.ui
+package app.plainoss.foundation.testing
 
 import android.app.Activity
 import android.os.Bundle

@@ -1,7 +1,7 @@
 package app.plainoss.suntracker.ui.map
 
 import app.plainoss.suntracker.resources.*
-import app.plainoss.suntracker.ui.components.BackHandler
+import app.plainoss.foundation.ui.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut

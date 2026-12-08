@@ -1,4 +1,4 @@
-package app.plainoss.arruler.ui
+package app.plainoss.foundation.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -9,7 +9,7 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 
 /** Runs [onBack] on the system back gesture or button while [enabled]. */
 @Composable
-internal fun BackHandler(enabled: Boolean, onBack: () -> Unit) {
+fun BackHandler(enabled: Boolean = true, onBack: () -> Unit) {
     val currentOnBack by rememberUpdatedState(onBack)
     NavigationBackHandler(
         state = rememberNavigationEventState(NavigationEventInfo.None),

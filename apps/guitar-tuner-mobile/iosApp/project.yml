@@ -81,7 +81,7 @@ targets:
             done
           fi
           cd "$SRCROOT/.."
-          ./gradlew -Ptuner.ios=true :ui:embedAndSignAppleFrameworkForXcode
+          ./gradlew :ui:embedAndSignAppleFrameworkForXcode
 # A shared scheme, so command-line builds (CI and tools/release/build-ios.sh) archive Release.
 schemes:
   iosApp:

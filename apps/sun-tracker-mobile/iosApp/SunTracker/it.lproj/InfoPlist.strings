@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Sun Tracker";
+"NSCameraUsageDescription" = "La vista AR disegna il percorso del sole sull'immagine della fotocamera. Non viene registrato né salvato nulla.";
+"NSLocationWhenInUseUsageDescription" = "La tua posizione viene usata per calcolare dov'è il sole nel luogo in cui ti trovi. Resta su questo dispositivo.";
+"NSMotionUsageDescription" = "La vista AR usa i sensori di movimento per sapere dove è puntato il telefono.";

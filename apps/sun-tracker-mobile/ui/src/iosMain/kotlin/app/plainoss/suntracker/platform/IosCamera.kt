@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.viewinterop.UIKitInteropProperties
 import androidx.compose.ui.viewinterop.UIKitView
 import app.plainoss.suntracker.ui.ar.CameraAccess
 import app.plainoss.suntracker.ui.ar.CameraFrame
@@ -22,6 +23,7 @@ import platform.AVFoundation.AVCaptureDeviceTypeBuiltInWideAngleCamera
 import platform.AVFoundation.AVCaptureSession
 import platform.AVFoundation.AVCaptureSessionPresetPhoto
 import platform.AVFoundation.AVCaptureSessionRuntimeErrorNotification
+import platform.AVFoundation.AVCaptureSessionWasInterruptedNotification
 import platform.AVFoundation.AVCaptureVideoOrientationLandscapeLeft
 import platform.AVFoundation.AVCaptureVideoOrientationLandscapeRight
 import platform.AVFoundation.AVCaptureVideoOrientationPortrait
@@ -99,20 +101,30 @@ internal class IosCamera : CameraPlatform {
                 currentOnUnavailable()
                 return@DisposableEffect onDispose { }
             }
-            // "In use by another app" and hardware failures arrive as notifications, not exceptions.
-            val observer = NSNotificationCenter.defaultCenter.addObserverForName(
+            // "In use by another app", interruptions and hardware failures arrive as notifications, not exceptions.
+            val center = NSNotificationCenter.defaultCenter
+            val observers = listOf(
                 AVCaptureSessionRuntimeErrorNotification,
-                session,
-                NSOperationQueue.mainQueue,
-            ) { _ -> currentOnUnavailable() }
+                AVCaptureSessionWasInterruptedNotification,
+            ).map { name ->
+                center.addObserverForName(
+                    name,
+                    session,
+                    NSOperationQueue.mainQueue,
+                ) { _ -> currentOnUnavailable() }
+            }
             onDispose {
-                NSNotificationCenter.defaultCenter.removeObserver(observer)
+                observers.forEach { center.removeObserver(it) }
                 view.previewLayer.session = null
                 dispatch_async(sessionQueue) { session.stopRunning() }
             }
         }
 
-        UIKitView(factory = { view }, modifier = modifier)
+        UIKitView(
+            factory = { view },
+            modifier = modifier,
+            properties = UIKitInteropProperties(interactionMode = null),
+        )
     }
 
     private fun startSession(view: CameraPreviewView, onFrame: (CameraFrame) -> Unit): AVCaptureSession? {
@@ -120,11 +132,19 @@ internal class IosCamera : CameraPlatform {
         val input = AVCaptureDeviceInput.deviceInputWithDevice(device, null) ?: return null
         val session = AVCaptureSession()
         session.beginConfiguration()
-        // The photo preset streams the full 4:3 sensor, the widest view for the overlay.
-        if (session.canSetSessionPreset(AVCaptureSessionPresetPhoto)) session.sessionPreset = AVCaptureSessionPresetPhoto
-        if (!session.canAddInput(input)) return null
-        session.addInput(input)
-        session.commitConfiguration()
+        val added = try {
+            // The photo preset streams the full 4:3 sensor, the widest view for the overlay.
+            if (session.canSetSessionPreset(AVCaptureSessionPresetPhoto)) session.sessionPreset = AVCaptureSessionPresetPhoto
+            if (!session.canAddInput(input)) {
+                false
+            } else {
+                session.addInput(input)
+                true
+            }
+        } finally {
+            session.commitConfiguration()
+        }
+        if (!added) return null
         view.previewLayer.session = session
         onFrame(frameFor(device))
         dispatch_async(sessionQueue) { session.startRunning() }

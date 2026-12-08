@@ -40,6 +40,8 @@ import platform.Foundation.dataWithContentsOfFile
 import platform.Foundation.localTimeZone
 import platform.Foundation.timeIntervalSinceDate
 import platform.darwin.NSObject
+import platform.darwin.dispatch_async
+import platform.darwin.dispatch_get_main_queue
 import platform.posix.memcpy
 import kotlin.coroutines.resume
 
@@ -79,8 +81,13 @@ class IosPlaceLookup : PlaceLookup {
 
     override suspend fun currentPlace(): LocationResult = withContext(Dispatchers.Main) {
         if (!hasLocationPermission()) {
-            val off = manager.authorizationStatus == kCLAuthorizationStatusDenied && !CLLocationManager.locationServicesEnabled()
-            return@withContext if (off) LocationResult.Disabled else LocationResult.PermissionMissing
+            val denied = manager.authorizationStatus == kCLAuthorizationStatusDenied
+            val servicesEnabled = if (denied) {
+                withContext(Dispatchers.Default) { CLLocationManager.locationServicesEnabled() }
+            } else {
+                true
+            }
+            return@withContext if (denied && !servicesEnabled) LocationResult.Disabled else LocationResult.PermissionMissing
         }
         val cached = manager.location
         val recent = cached?.takeIf { NSDate().timeIntervalSinceDate(it.timestamp) < RECENT_FIX_SECONDS }
@@ -100,7 +107,11 @@ class IosPlaceLookup : PlaceLookup {
     }
 
     private suspend fun requestFix(): CLLocation? = suspendCancellableCoroutine { cont ->
-        delegate.fixWaiters += { location -> if (cont.isActive) cont.resume(location) }
+        val waiter: (CLLocation?) -> Unit = { location -> if (cont.isActive) cont.resume(location) }
+        delegate.fixWaiters += waiter
+        cont.invokeOnCancellation {
+            dispatch_async(dispatch_get_main_queue()) { delegate.fixWaiters.remove(waiter) }
+        }
         manager.requestLocation()
     }
 

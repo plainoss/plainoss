@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Sun Tracker";
+"NSCameraUsageDescription" = "AR 檢視會在相機畫面上繪製太陽軌跡。不會錄製或儲存任何內容。";
+"NSLocationWhenInUseUsageDescription" = "系統會使用你的位置來計算你所在地的太陽方位，並僅保留在此裝置上。";
+"NSMotionUsageDescription" = "AR 檢視會使用動作感測器來判斷手機所指的方向。";

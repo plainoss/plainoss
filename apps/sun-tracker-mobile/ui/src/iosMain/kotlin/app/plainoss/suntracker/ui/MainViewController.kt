@@ -4,6 +4,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.window.ComposeUIViewController
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.plainoss.suntracker.SunViewModel
@@ -30,7 +32,7 @@ fun MainViewController(): UIViewController {
     val host = SunHostController()
     val platform = IosSunPlatform(host)
     val lookup = IosPlaceLookup()
-    val viewModel = SunViewModel(PlaceStore(settingsDataStore(settingsPath())), lookup)
+    val viewModel = SunViewModel(PlaceStore(IosSettingsStore.get()), lookup)
 
     fun requestLocation() {
         // After a denial iOS shows no prompt; the view model then reports the missing permission.
@@ -55,6 +57,13 @@ fun MainViewController(): UIViewController {
         }
     }
     return host
+}
+
+/** DataStore allows only one active instance per file and process. */
+private object IosSettingsStore {
+    val instance: DataStore<Preferences> by lazy { settingsDataStore(settingsPath()) }
+
+    fun get(): DataStore<Preferences> = instance
 }
 
 /** `Library/Application Support/sun_tracker.preferences_pb`, which iOS backs up with the app. */

@@ -31,6 +31,7 @@ import platform.darwin.DISPATCH_QUEUE_PRIORITY_DEFAULT
 import platform.darwin.NSObject
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_global_queue
+import platform.darwin.dispatch_get_main_queue
 
 /** Monotonic milliseconds since boot (sleep excluded), the clock the speed engine runs on. */
 fun uptimeMs(): Long = (NSProcessInfo.processInfo.systemUptime * 1000).toLong()
@@ -55,6 +56,9 @@ class IosLocationFeed : LocationFeed {
 
     /** Called on the main thread when the permission changed, with true after our own request. */
     var onAuthorizationChanged: ((afterRequest: Boolean) -> Unit)? = null
+
+    /** Called on the main thread when the system-wide Location Services toggle changes. */
+    var onServicesEnabledChanged: ((Boolean) -> Unit)? = null
 
     init {
         manager.delegate = delegate
@@ -95,7 +99,13 @@ class IosLocationFeed : LocationFeed {
 
     private fun refreshServicesEnabled() {
         dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT.toLong(), 0u)) {
-            servicesEnabled = CLLocationManager.locationServicesEnabled()
+            val enabled = CLLocationManager.locationServicesEnabled()
+            dispatch_async(dispatch_get_main_queue()) {
+                if (enabled != servicesEnabled) {
+                    servicesEnabled = enabled
+                    onServicesEnabledChanged?.invoke(enabled)
+                }
+            }
         }
     }
 

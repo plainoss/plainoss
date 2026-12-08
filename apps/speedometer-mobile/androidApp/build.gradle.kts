@@ -73,7 +73,12 @@ android {
     }
 
     packaging {
-        resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        resources.excludes += listOf(
+            "/META-INF/{AL2.0,LGPL2.1}",
+            "/META-INF/*.version",
+            "DebugProbesKt.bin",
+        )
+        jniLibs.useLegacyPackaging = false
     }
 
     buildTypes {
@@ -86,7 +91,10 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (hasReleaseSigning) signingConfig = signingConfigs.getByName("upload")
-            ndk.debugSymbolLevel = "FULL"
+            ndk {
+                abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+                debugSymbolLevel = "FULL"
+            }
         }
     }
 }

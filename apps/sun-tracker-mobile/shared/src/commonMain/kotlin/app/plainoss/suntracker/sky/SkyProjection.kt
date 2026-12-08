@@ -1,7 +1,6 @@
 package app.plainoss.suntracker.sky
 
 import kotlin.math.PI
-import kotlin.math.atan
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.tan
@@ -53,9 +52,7 @@ data class CameraPose(val right: Vec3, val up: Vec3, val forward: Vec3) {
 }
 
 /** Screen position in pixels, plus whether the point is in front of the camera. */
-data class ScreenPoint(val x: Double, val y: Double, val inFront: Boolean) {
-    fun isVisible(width: Double, height: Double): Boolean = inFront && x in 0.0..width && y in 0.0..height
-}
+data class ScreenPoint(val x: Double, val y: Double, val inFront: Boolean)
 
 /**
  * Pinhole projection of sky directions onto a screen of [width]×[height] pixels whose
@@ -67,8 +64,6 @@ class SkyProjection(
     verticalFovDegrees: Double,
 ) {
     private val focal = (height / 2) / tan(verticalFovDegrees / 2 * RAD)
-
-    val horizontalFovDegrees: Double = 2 * atan((width / 2) / focal) * DEG
 
     fun project(pose: CameraPose, azimuth: Double, altitude: Double): ScreenPoint {
         val d = Vec3.fromHorizontal(azimuth, altitude)

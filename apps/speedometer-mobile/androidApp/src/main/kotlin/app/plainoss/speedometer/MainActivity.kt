@@ -116,10 +116,6 @@ class MainActivity : ComponentActivity() {
         app.session.refreshLocation()
     }
 
-    override fun onUserLeaveHint() {
-        super.onUserLeaveHint()
-    }
-
     override fun onDestroy() {
         removeOnPictureInPictureModeChangedListener(pipListener)
         super.onDestroy()

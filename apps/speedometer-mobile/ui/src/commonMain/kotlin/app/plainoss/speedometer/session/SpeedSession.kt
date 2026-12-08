@@ -14,6 +14,7 @@ import app.plainoss.speedometer.state.SpeedState
 import app.plainoss.speedometer.state.TripRecovery
 import app.plainoss.speedometer.state.TripStatus
 import app.plainoss.speedometer.trip.TripSummary
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
@@ -99,6 +100,7 @@ class SpeedSession(
     /** False until start-up recovery ran: writing earlier would overwrite what it needs to read. */
     private var recovered = false
     private var lastCheckpointMs: Long? = null
+    private var odometerJob: Job? = null
 
     init {
         scope.launch { playAlerts() }
@@ -144,6 +146,20 @@ class SpeedSession(
         checkpointWrites.trySend { checkpoints.writeActive(checkpoint) }
     }
 
+    /**
+     * Waits for pending checkpoint, odometer, and speed-setting writes to finish. Call when
+     * leaving the foreground so the OS can keep the process alive until the flush lands.
+     */
+    suspend fun flush() {
+        odometerJob?.join()
+        if (_ready.value) {
+            runCatching { settingsStore.saveSpeed(_state.value.settings) }
+        }
+        val drained = CompletableDeferred<Unit>()
+        if (checkpointWrites.trySend { drained.complete(Unit) }.isSuccess) {
+            drained.await()
+        }
+    }
     /** Re-reads permission and the location switch, e.g. on resume or after a permission result. */
     fun refreshLocation() {
         val access = feed.access()
@@ -305,7 +321,7 @@ class SpeedSession(
         val meters = _state.value.odometerM
         if (!_ready.value || meters - savedOdometerM < ODOMETER_MIN_CHANGE_M) return
         savedOdometerM = meters
-        scope.launch { runCatching { settingsStore.saveOdometer(meters) } }
+        odometerJob = scope.launch { runCatching { settingsStore.saveOdometer(meters) } }
     }
 
     companion object {

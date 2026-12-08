@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import app.plainoss.suntracker.geo.GeomagneticDeclination
 import app.plainoss.suntracker.sky.CameraPose
 import app.plainoss.suntracker.ui.ar.PoseMath
 import app.plainoss.suntracker.ui.ar.PoseSmoother
@@ -20,13 +21,15 @@ import platform.CoreMotion.CMAttitudeReferenceFrameXTrueNorthZVertical
 import platform.CoreMotion.CMDeviceMotion
 import platform.CoreMotion.CMMagneticFieldCalibrationAccuracyLow
 import platform.CoreMotion.CMMotionManager
+import platform.Foundation.NSDate
 import platform.Foundation.NSOperationQueue
+import platform.Foundation.timeIntervalSince1970
 
 /**
  * Device orientation from Core Motion's fused device motion. Uses the true-north reference
  * frame where the device offers it (it needs the compass and location services), so no separate
- * declination correction is needed; otherwise magnetic north. Publishes a smoothed [pose] on the
- * main queue while started.
+ * declination correction is needed; otherwise falls back to magnetic north with [declinationDegrees].
+ * Publishes a smoothed [pose] on the main queue while started.
  */
 @Stable
 @OptIn(ExperimentalForeignApi::class)
@@ -45,6 +48,11 @@ class MotionPoseSource : PoseSource {
     /** Quarter turns of the interface from portrait, as Android's `Display.getRotation()`. */
     var displayQuarterTurns = 0
 
+    /** Magnetic declination (east positive, degrees), applied when using magnetic-north fallback. */
+    var declinationDegrees = 0.0
+
+    private var usingMagneticNorth = false
+
     override fun applyHeadingOffset(degrees: Double) {
         headingOffset = wrap180(degrees)
     }
@@ -55,8 +63,10 @@ class MotionPoseSource : PoseSource {
         if (!available || manager.deviceMotionActive) return
         val frames = CMMotionManager.availableAttitudeReferenceFrames()
         val frame = if (frames and CMAttitudeReferenceFrameXTrueNorthZVertical != 0uL) {
+            usingMagneticNorth = false
             CMAttitudeReferenceFrameXTrueNorthZVertical
         } else {
+            usingMagneticNorth = true
             CMAttitudeReferenceFrameXMagneticNorthZVertical
         }
         manager.deviceMotionUpdateInterval = 1.0 / 60.0
@@ -77,7 +87,8 @@ class MotionPoseSource : PoseSource {
         val accuracy = motion.magneticField.useContents { accuracy }
         val unreliable = accuracy <= CMMagneticFieldCalibrationAccuracyLow
         if (unreliable != compassUnreliable) compassUnreliable = unreliable
-        pose = PoseMath.cameraPose(smoother.update(r), displayQuarterTurns, headingOffset)
+        val declination = if (usingMagneticNorth) declinationDegrees else 0.0
+        pose = PoseMath.cameraPose(smoother.update(r), displayQuarterTurns, declination + headingOffset)
     }
 
     companion object {
@@ -103,9 +114,17 @@ class MotionPoseSource : PoseSource {
 
 /** A [MotionPoseSource] that runs while the screen is resumed and stops when paused or left. */
 @Composable
-internal fun rememberMotionPoseSource(displayRotationDegrees: Int): MotionPoseSource {
+internal fun rememberMotionPoseSource(
+    latitude: Double,
+    longitude: Double,
+    displayRotationDegrees: Int,
+): MotionPoseSource {
     val source = remember { MotionPoseSource() }
     source.displayQuarterTurns = displayRotationDegrees / 90
+    source.declinationDegrees = remember(latitude, longitude) {
+        val nowMs = (NSDate().timeIntervalSince1970 * 1000.0).toLong()
+        GeomagneticDeclination.declinationDegrees(latitude, longitude, nowMs)
+    }
     LifecycleResumeEffect(source) {
         source.start()
         onPauseOrDispose { source.stop() }

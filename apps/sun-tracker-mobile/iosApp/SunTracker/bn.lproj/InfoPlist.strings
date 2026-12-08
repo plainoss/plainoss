@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Sun Tracker";
+"NSCameraUsageDescription" = "AR ভিউ ক্যামেরার ছবির ওপর সূর্যের পথ এঁকে দেখায়। কিছুই রেকর্ড বা সংরক্ষণ করা হয় না।";
+"NSLocationWhenInUseUsageDescription" = "আপনি যেখানে আছেন সেখানে সূর্য কোথায় আছে তা হিসাব করতে আপনার অবস্থান ব্যবহার করা হয়। এটি এই ডিভাইসেই থাকে।";
+"NSMotionUsageDescription" = "ফোনটি কোন দিকে তাক করা আছে তা জানতে AR ভিউ মোশন সেন্সর ব্যবহার করে।";

@@ -101,12 +101,6 @@ object PhaseColors {
         SunPhase.Daylight -> Day
     }
 
-    /** Text colour that reads on top of [of]. */
-    fun onPhase(phase: SunPhase): Color = when (phase) {
-        SunPhase.GoldenHour, SunPhase.Daylight -> Color(0xFF2A1A00)
-        else -> Color(0xFFEFF1FF)
-    }
-
     fun ofEvent(event: SunEvent): Color = when (event) {
         SunEvent.AstronomicalDawn, SunEvent.AstronomicalDusk -> Astronomical
         SunEvent.NauticalDawn, SunEvent.NauticalDusk -> Nautical

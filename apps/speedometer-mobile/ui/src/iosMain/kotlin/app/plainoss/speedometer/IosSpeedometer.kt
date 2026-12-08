@@ -14,6 +14,7 @@ import app.plainoss.speedometer.session.SpeedSession
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import okio.Path
 import okio.Path.Companion.toPath
 import platform.Foundation.NSApplicationSupportDirectory
@@ -56,6 +57,17 @@ object IosSpeedometer {
 
     /** iOS has no Float. */
     val floatShowing = MutableStateFlow(false)
+
+    /** Flushes pending session writes on the app scope and runs [onDone] on the main thread when complete. */
+    fun flush(onDone: () -> Unit) {
+        scope.launch {
+            try {
+                session.flush()
+            } finally {
+                onDone()
+            }
+        }
+    }
 
     @OptIn(ExperimentalForeignApi::class)
     private fun appDirectory(): Path {

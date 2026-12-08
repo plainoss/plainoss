@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Sun Tracker";
+"NSCameraUsageDescription" = "AR 보기는 카메라 화면 위에 태양의 이동 경로를 표시합니다. 아무것도 녹화되거나 저장되지 않습니다.";
+"NSLocationWhenInUseUsageDescription" = "현재 위치에서 태양의 위치를 계산하는 데 위치 정보가 사용됩니다. 위치는 이 기기에만 남습니다.";
+"NSMotionUsageDescription" = "AR 보기는 휴대전화가 향하는 방향을 파악하기 위해 모션 센서를 사용합니다.";

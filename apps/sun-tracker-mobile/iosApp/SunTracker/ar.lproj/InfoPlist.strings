@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Sun Tracker";
+"NSCameraUsageDescription" = "يرسم عرض الواقع المعزز مسار الشمس فوق صورة الكاميرا. لا يتم تسجيل أي شيء أو حفظه.";
+"NSLocationWhenInUseUsageDescription" = "يُستخدم موقعك لحساب موضع الشمس في مكانك الحالي. ويبقى على هذا الجهاز.";
+"NSMotionUsageDescription" = "يستخدم عرض الواقع المعزز مستشعرات الحركة لمعرفة الاتجاه الذي يشير إليه الهاتف.";

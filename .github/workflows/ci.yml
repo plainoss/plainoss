@@ -66,8 +66,9 @@ jobs:
       - name: Check Baby Monitor privacy policy is in sync
         run: |
           node apps/baby-monitor-signal/scripts/gen-privacy.mjs
+          pnpm exec prettier --write apps/baby-monitor-signal/src/privacy.ts
           if ! git diff --exit-code -- apps/baby-monitor-signal/src/privacy.ts; then
-            echo "::error::apps/baby-monitor-signal/src/privacy.ts is out of sync with docs/baby-monitor-privacy.md. Run 'node apps/baby-monitor-signal/scripts/gen-privacy.mjs' and commit the result."
+            echo "::error::apps/baby-monitor-signal/src/privacy.ts is out of sync with docs/baby-monitor-privacy.md. Run 'node apps/baby-monitor-signal/scripts/gen-privacy.mjs' and format the result."
             exit 1
           fi
 
@@ -511,6 +512,15 @@ jobs:
           sudo xcode-select --switch "$XCODE_APP"
           xcodebuild -version
 
+      - name: Run iOS pre-build script
+        shell: bash
+        run: |
+          project="$(python3 tools/release/apps.py --ios project)"
+          script="$(python3 tools/release/apps.py --ios preBuildScript)"
+          if [[ -n "$script" ]]; then
+            bash "$project/$script"
+          fi
+
       - name: Check or generate Xcode project from project.yml
         shell: bash
         run: |
@@ -528,15 +538,6 @@ jobs:
               echo "::error::$ios_dir is out of sync with project.yml. Run 'xcodegen generate' ($XCODEGEN_VERSION) there and commit the result."
               exit 1
             fi
-          fi
-
-      - name: Run iOS pre-build script
-        shell: bash
-        run: |
-          project="$(python3 tools/release/apps.py --ios project)"
-          script="$(python3 tools/release/apps.py --ios preBuildScript)"
-          if [[ -n "$script" ]]; then
-            bash "$project/$script"
           fi
 
       - name: Setup Java

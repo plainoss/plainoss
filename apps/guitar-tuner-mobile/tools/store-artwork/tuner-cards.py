@@ -7,12 +7,12 @@ run this script on macOS:
 
     cd apps/guitar-tuner-mobile
     ./gradlew :ui:jvmTest -Ptuner.storeShots=true --tests '*StoreScreenshot*'
-    python3 ../../tools/store-artwork/tuner-cards.py
+    python3 tools/store-artwork/tuner-cards.py
 
 For a quick look at a few locales, render and compose only those:
 
     ./gradlew :ui:jvmTest -Ptuner.storeShots=true -Ptuner.storeLocales=de-DE,ar --tests '*StoreScreenshot*'
-    python3 ../../tools/store-artwork/tuner-cards.py de-DE ar
+    python3 tools/store-artwork/tuner-cards.py de-DE ar
 
 Input: apps/guitar-tuner-mobile/ui/build/store/<locale>/*.png
 Output: apps/guitar-tuner-mobile/androidApp/src/main/play/listings/<locale>/graphics/
@@ -44,8 +44,8 @@ if not features.check("raqm"):
 
 from fontTools.ttLib import TTFont  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
-APP = ROOT / "apps/guitar-tuner-mobile"
+APP = Path(__file__).resolve().parents[2]
+ROOT = APP.parents[1]
 SHOTS = APP / "ui/build/store"
 LISTINGS = APP / "androidApp/src/main/play/listings"
 OUT = LISTINGS / "en-US/graphics"

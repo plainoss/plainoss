@@ -64,7 +64,7 @@ python3 data.py pack $D
 python3 data.py shard $D valid 4 6000 $D/gvalid1.npz
 for i in 1 2 3 4 5; do python3 data.py shard $D train 5$i 22500 $D/gtrain$i.npz; done
 python3 trainp.py $D/model.pt --train $D/gtrain?.npz --valid $D/gvalid1.npz --epochs 10 --shape 24 24 32 5 24
-python3 exportp.py $D/model.pt --kotlin ../../apps/guitar-tuner-mobile/shared
+python3 exportp.py $D/model.pt --kotlin ../../shared
 ```
 
 Training takes 3.4 hours on an M1 Max (AdamW, one-cycle learning rate, batches of 64, every

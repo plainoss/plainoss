@@ -1,5 +1,7 @@
 # AR Ruler store artwork
 
+> Note: This directory holds AR Ruler's store artwork scripts and source captures only (it is not a shared artwork library). Other mobile apps keep their store artwork scripts under `apps/<tool>-mobile/tools/store-artwork/`.
+
 Run `python3 tools/store-artwork/render.py` with `rsvg-convert` (librsvg) installed to export the Play icon, feature graphic and screenshots into `apps/ar-ruler-mobile/androidApp/src/main/play/listings/en-US/graphics/`.
 
 The icon is exported directly from the Android vector drawable so the store and installed app share the same mark. The feature graphic and four 1440 × 2560 store cards use the app's dark-green/lime identity, consistent headlines and generous margins. The maintainer supplied the genuine Android camera capture showing a distance of 0.91 metres. Its camera scene and measurement are preserved in the first card, with the current controls presented separately below it. No camera scenes or tracked measurements are generated.

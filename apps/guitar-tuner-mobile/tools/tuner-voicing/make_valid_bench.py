@@ -3,7 +3,7 @@ the validation words, for choosing the thresholds without looking at the real be
 
   python3 make_valid_bench.py <data dir> <out dir>
 
-Same recipe as tools/tuner-bench/make_noise.py, other material: notes are NSynth valid guitar
+Same recipe as apps/guitar-tuner-mobile/tools/tuner-bench/make_noise.py, other material: notes are NSynth valid guitar
 and bass at velocity 100; talker, babble, music and tv use the validation words (bird happy stop
 zero) and NSynth valid notes of other instruments; the four steady rooms are synthetic (band
 noise for the tap, a fan for the bike, clatter for the dishes, pink noise).

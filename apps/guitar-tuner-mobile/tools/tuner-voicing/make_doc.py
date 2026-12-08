@@ -3,7 +3,7 @@
     cd apps/guitar-tuner-mobile
     TUNER_BENCH_DIR=~/.cache/plain-tuner-bench TUNER_SCENES_OUT=/tmp/scenes \
       ./gradlew :shared:cleanJvmTest :shared:jvmTest --tests '*ListenerScenes*' --no-configuration-cache
-    python3 ../../tools/tuner-voicing/make_doc.py /tmp/scenes docs/string-listener.html
+    python3 tools/tuner-voicing/make_doc.py /tmp/scenes docs/string-listener.html
 
 Each scene's audio is embedded as MP3 (needs ffmpeg) and its input bands as bytes, so the page
 stays one file. Only the JSON inside <script id="scenes"> is replaced; the text is edited by hand.

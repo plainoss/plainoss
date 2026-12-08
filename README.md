@@ -24,11 +24,12 @@ plainoss/
 │       ├── shared/src/         # Portable Kotlin commonMain and commonTest
 │       ├── ui/src/             # Shared Compose Multiplatform UI and resources
 │       ├── androidApp/         # Native Android platform APIs and entry point
-│       └── iosApp/             # Native iOS platform APIs and Xcode host app
+│       ├── iosApp/             # Native iOS platform APIs and Xcode host app
+│       └── tools/              # App-specific scripts & store artwork
 ├── packages/                   # Shared packages
 │   ├── core/                   # 100% pure math/logic engines (Vitest)
 │   └── tsconfig/               # Shared TypeScript configuration
-├── tools/                      # Scaffolding & CI tooling
+├── tools/                      # Cross-repo scaffolding, release & CI tooling
 └── .agents/                    # Agent blueprints & system standards
 ```
 

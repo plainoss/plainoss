@@ -33,11 +33,12 @@ plainoss/
 │       ├── shared/src/                # Portable Kotlin logic & commonTest
 │       ├── ui/src/                    # Shared Compose Multiplatform UI & resources
 │       ├── androidApp/                # Native Android platform APIs
-│       └── iosApp/                    # Native iOS platform APIs & Xcode host app
+│       ├── iosApp/                    # Native iOS platform APIs & Xcode host app
+│       └── tools/                     # App-specific scripts & store artwork
 ├── packages/
 │   ├── core/                          # Web computational engines + Vitest tests
 │   └── tsconfig/                      # Shared tsconfig bases
-├── tools/                             # Automation, release & scaffolding scripts
+├── tools/                             # Cross-repo automation, release & scaffolding scripts
 ├── .agents/                           # System instructions & agent guidelines
 └── .github/workflows/                 # CI/CD pipelines
 ```

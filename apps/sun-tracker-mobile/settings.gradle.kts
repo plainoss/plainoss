@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("../../mobile-build-logic")
     repositories {
         google()
         mavenCentral()
@@ -12,8 +13,16 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
     }
+    versionCatalogs {
+        create("libs") {
+            from(files("../../mobile-build-logic/gradle/libs.versions.toml"))
+        }
+    }
 }
 
 rootProject.name = "sun-tracker-mobile"
 
-include(":shared", ":ui", ":androidApp")
+include(":shared", ":ui", ":androidApp", ":kmp-foundation", ":kmp-foundation-ui", ":kmp-foundation-testing")
+project(":kmp-foundation").projectDir = file("../../packages/kmp-foundation")
+project(":kmp-foundation-ui").projectDir = file("../../packages/kmp-foundation/ui")
+project(":kmp-foundation-testing").projectDir = file("../../packages/kmp-foundation/testing")

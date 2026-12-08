@@ -15,6 +15,7 @@ import app.plainoss.arruler.ar.ArKitSession
 import app.plainoss.arruler.platform.IosMeasurementStore
 import app.plainoss.arruler.platform.IosRulerPlatform
 import app.plainoss.arruler.platform.LocalRulerPlatform
+import app.plainoss.foundation.ui.KeepScreenOn
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
 import platform.UIKit.UIApplication
@@ -61,7 +62,6 @@ private fun IosRulerApp(platform: IosRulerPlatform, session: ArKitSession) {
         val observers = listOf(
             notifications.addObserverForName(UIApplicationDidBecomeActiveNotification, null, NSOperationQueue.mainQueue) { _ ->
                 active = true
-                UIApplication.sharedApplication.idleTimerDisabled = true
                 // Access may have changed in Settings while the app was in the background.
                 val previouslyGranted = cameraGranted
                 cameraGranted = IosRulerPlatform.cameraAuthorized
@@ -69,14 +69,11 @@ private fun IosRulerApp(platform: IosRulerPlatform, session: ArKitSession) {
             },
             notifications.addObserverForName(UIApplicationWillResignActiveNotification, null, NSOperationQueue.mainQueue) { _ ->
                 active = false
-                UIApplication.sharedApplication.idleTimerDisabled = false
                 session.pause()
             },
         )
-        if (active) UIApplication.sharedApplication.idleTimerDisabled = true
         startCamera()
         onDispose {
-            UIApplication.sharedApplication.idleTimerDisabled = false
             observers.forEach(notifications::removeObserver)
             session.pause()
             session.onFrame = null
@@ -84,6 +81,7 @@ private fun IosRulerApp(platform: IosRulerPlatform, session: ArKitSession) {
             session.onPointAdded = null
         }
     }
+    KeepScreenOn(active)
     CompositionLocalProvider(LocalRulerPlatform provides platform) {
         RulerApp(
             frame = frame,

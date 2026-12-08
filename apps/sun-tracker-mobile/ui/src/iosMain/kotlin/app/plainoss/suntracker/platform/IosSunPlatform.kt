@@ -54,12 +54,7 @@ class IosSunPlatform internal constructor(private val host: SunHostController) :
     }
 
     @Composable
-    override fun KeepScreenOn() {
-        DisposableEffect(Unit) {
-            UIApplication.sharedApplication.idleTimerDisabled = true
-            onDispose { UIApplication.sharedApplication.idleTimerDisabled = false }
-        }
-    }
+    override fun KeepScreenOn() = app.plainoss.foundation.ui.KeepScreenOn()
 
     /**
      * Android's display rotation for the current interface orientation. Observes device orientation

@@ -1,24 +1,12 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.android.multiplatform.library)
-    alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.compose.multiplatform)
+    id("plainoss.kmp.ui")
 }
-
-val withIos = providers.gradleProperty("tuner.ios").orNull == "true"
 
 kotlin {
     android {
         namespace = "app.plainoss.tuner.ui"
-        compileSdk = 37
-        minSdk = 26
-        compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_17)
-        }
-        // Compose Multiplatform resources (composeResources/) packed into Android assets.
-        androidResources.enable = true
     }
 
     // Host target for UI logic tests and headless screen renders.
@@ -28,32 +16,21 @@ kotlin {
         }
     }
 
-    if (withIos) {
-        listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
-            target.binaries.framework {
-                baseName = "TunerUi"
-                isStatic = true
-            }
+    listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
+        target.binaries.framework {
+            baseName = "TunerUi"
+            isStatic = true
         }
     }
 
     sourceSets {
         commonMain.dependencies {
             api(project(":shared"))
-            api(libs.compose.runtime)
-            api(libs.compose.foundation)
-            api(libs.compose.ui)
-            api(libs.compose.material3)
-            implementation(libs.compose.resources)
+            implementation(project(":kmp-foundation-ui"))
         }
-        commonTest.dependencies {
-            implementation(kotlin("test"))
-        }
-        if (withIos) {
-            iosMain.dependencies {
-                // Same Preferences file format as the Android app's DataStore, at a path on disk.
-                implementation(libs.androidx.datastore.preferences.core)
-            }
+        iosMain.dependencies {
+            // Same Preferences file format as the Android app's DataStore, at a path on disk.
+            implementation(libs.androidx.datastore.preferences.core)
         }
         jvmTest.dependencies {
             implementation(libs.compose.ui.test)
@@ -62,32 +39,7 @@ kotlin {
     }
 }
 
-/**
- * Compose picks a resource folder by the exact language code a device reports, unlike Android.
- * The translations are kept once in src/commonMain/composeResources; this adds the copies
- * Compose needs: values-id (newer Android reports Indonesian as "id", older as "in"),
- * values-zh (Simplified Chinese), and values-b+zh+Hant (devices that report only the script,
- * such as zh-Hant-HK).
- */
-val composeResourceDir = layout.buildDirectory.dir("generated/composeResourceSources")
-val composeResourceSources = tasks.register<Sync>("composeResourceSources") {
-    val source = layout.projectDirectory.dir("src/commonMain/composeResources")
-    from(source)
-    from(source.dir("values-in")) { into("values-id") }
-    from(source.dir("values-zh-rTW")) { into("values-b+zh+Hant") }
-    from(source.dir("values-zh-rCN")) { into("values-zh") }
-    into(composeResourceDir)
-}
-// The resource tasks read the folder by path, so they need the copy to run first.
-tasks.matching { it.name.endsWith("ForCommonMain") && it.name != composeResourceSources.name }.configureEach {
-    dependsOn(composeResourceSources)
-}
-
 compose.resources {
-    customDirectory(
-        sourceSetName = "commonMain",
-        directoryProvider = composeResourceSources.flatMap { composeResourceDir },
-    )
     packageOfResClass = "app.plainoss.tuner.ui.res"
     publicResClass = false
 }

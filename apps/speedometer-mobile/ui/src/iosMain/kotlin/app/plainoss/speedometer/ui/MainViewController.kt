@@ -13,6 +13,7 @@ import androidx.compose.ui.window.ComposeUIViewController
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.plainoss.foundation.ui.IosBrightnessEffect
 import app.plainoss.speedometer.IosSpeedometer
 import app.plainoss.speedometer.SpeedViewModel
 import app.plainoss.speedometer.platform.IosSpeedPlatform
@@ -20,17 +21,10 @@ import app.plainoss.speedometer.platform.LocalSpeedPlatform
 import app.plainoss.speedometer.ui.hud.HudScreen
 import app.plainoss.speedometer.ui.theme.SpeedTheme
 import kotlinx.cinterop.ExperimentalForeignApi
-import platform.Foundation.NSNotificationCenter
-import platform.Foundation.NSOperationQueue
 import platform.Foundation.NSURL
 import platform.UIKit.UIApplication
-import platform.UIKit.UIApplicationDidBecomeActiveNotification
 import platform.UIKit.UIApplicationOpenSettingsURLString
-import platform.UIKit.UIApplicationState
-import platform.UIKit.UIApplicationWillResignActiveNotification
-import platform.UIKit.UIApplicationWillTerminateNotification
 import platform.UIKit.UIBackgroundTaskInvalid
-import platform.UIKit.UIScreen
 import platform.UIKit.UIStatusBarAnimation
 import platform.UIKit.UIStatusBarStyle
 import platform.UIKit.UIStatusBarStyleLightContent
@@ -140,45 +134,7 @@ private fun SpeedometerRoot(onHudChanged: (Boolean) -> Unit) {
  */
 @Composable
 private fun HudBrightness(boost: Boolean) {
-    DisposableEffect(boost) {
-        val screen = UIScreen.mainScreen
-        var savedBrightness: Double? = null
-        var active = UIApplication.sharedApplication.applicationState == UIApplicationState.UIApplicationStateActive
-
-        fun applyBrightness() {
-            if (!boost || !active) return
-            if (savedBrightness == null) savedBrightness = screen.brightness
-            screen.brightness = 1.0
-        }
-
-        fun restoreBrightness() {
-            savedBrightness?.let { screen.brightness = it }
-            savedBrightness = null
-        }
-
-        applyBrightness()
-
-        val center = NSNotificationCenter.defaultCenter
-        val observers = listOf(
-            center.addObserverForName(UIApplicationWillResignActiveNotification, null, NSOperationQueue.mainQueue) { _ ->
-                active = false
-                restoreBrightness()
-            },
-            center.addObserverForName(UIApplicationWillTerminateNotification, null, NSOperationQueue.mainQueue) { _ ->
-                active = false
-                restoreBrightness()
-            },
-            center.addObserverForName(UIApplicationDidBecomeActiveNotification, null, NSOperationQueue.mainQueue) { _ ->
-                active = true
-                applyBrightness()
-            },
-        )
-
-        onDispose {
-            observers.forEach { center.removeObserver(it) }
-            restoreBrightness()
-        }
-    }
+    IosBrightnessEffect(if (boost) 1f else null)
 }
 
 private fun flushInBackground(app: IosSpeedometer) {

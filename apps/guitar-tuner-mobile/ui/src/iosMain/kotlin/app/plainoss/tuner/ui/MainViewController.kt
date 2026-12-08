@@ -9,6 +9,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.uikit.LocalUIViewController
 import androidx.compose.ui.window.ComposeUIViewController
+import app.plainoss.foundation.ui.KeepScreenOn
 import app.plainoss.tuner.audio.AudioSession
 import app.plainoss.tuner.audio.IosAudioInput
 import app.plainoss.tuner.audio.IosTonePlayer
@@ -90,7 +91,6 @@ private fun IosTunerHost(controller: TunerController) {
             },
         )
         onDispose {
-            UIApplication.sharedApplication.idleTimerDisabled = false
             observers.forEach(center::removeObserver)
         }
     }
@@ -98,9 +98,7 @@ private fun IosTunerHost(controller: TunerController) {
     LaunchedEffect(loaded, settings.onboarded, mic) {
         if (loaded && settings.onboarded && mic == MicAccess.CanAsk && !autoAsked) askMic()
     }
-    LaunchedEffect(settings.keepScreenOn, foreground) {
-        UIApplication.sharedApplication.idleTimerDisabled = settings.keepScreenOn && foreground
-    }
+    KeepScreenOn(settings.keepScreenOn && foreground)
     // An explicit app theme also sets the status bar's light or dark content.
     LaunchedEffect(settings.theme) {
         viewController.overrideUserInterfaceStyle = when (settings.theme) {

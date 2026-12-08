@@ -40,7 +40,7 @@ import app.plainoss.speedometer.resources.summary_trivial_body
 import app.plainoss.speedometer.resources.summary_trivial_title
 import app.plainoss.speedometer.resources.trip_date_time
 import app.plainoss.speedometer.session.FinishedTrip
-import app.plainoss.speedometer.ui.components.BackHandler
+import app.plainoss.foundation.ui.BackHandler
 import app.plainoss.speedometer.ui.components.ScreenScaffold
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
 import app.plainoss.speedometer.ui.theme.LabelStyle

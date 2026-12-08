@@ -28,4 +28,4 @@ if [ -z "${JAVA_HOME:-}" ]; then
 fi
 
 cd "$SRCROOT/.."
-./gradlew --console=plain :ui:embedAndSignAppleFrameworkForXcode -Pbm.ios=true
+./gradlew --console=plain :ui:embedAndSignAppleFrameworkForXcode

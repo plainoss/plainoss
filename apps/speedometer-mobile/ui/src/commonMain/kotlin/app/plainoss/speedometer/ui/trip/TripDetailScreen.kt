@@ -30,7 +30,7 @@ import app.plainoss.speedometer.resources.summary_delete
 import app.plainoss.speedometer.resources.summary_delete_title
 import app.plainoss.speedometer.resources.summary_title
 import app.plainoss.speedometer.resources.trip_not_found
-import app.plainoss.speedometer.ui.components.BackHandler
+import app.plainoss.foundation.ui.BackHandler
 import app.plainoss.speedometer.ui.components.ScreenScaffold
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
 import app.plainoss.speedometer.ui.theme.SpeedTheme

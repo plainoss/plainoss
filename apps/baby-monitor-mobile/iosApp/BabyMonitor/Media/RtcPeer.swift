@@ -166,7 +166,7 @@ final class RtcPeer: NSObject, Peer, LKRTCPeerConnectionDelegate {
     func setPlaybackGain(gain: Float) {
         guard !closed else { return }
         playbackGain = gain
-        remoteAudio?.source.volume = Double(gain)
+        applyVolume()
     }
 
     /** Hands the received audio (16 kHz mono, before the volume) to the parent's howl detector, or stops. */
@@ -178,9 +178,12 @@ final class RtcPeer: NSObject, Peer, LKRTCPeerConnectionDelegate {
     func setPlaybackMuted(muted: Bool) {
         guard !closed else { return }
         playbackMuted = muted
-        // A disabled remote track plays silence; the call (and the level meter, which taps before the volume)
-        // keeps running.
-        remoteAudio?.isEnabled = !muted
+        // Zero volume rather than disabling the track, matching Android: keeps decoding and level/howl taps running.
+        applyVolume()
+    }
+
+    private func applyVolume() {
+        remoteAudio?.source.volume = playbackMuted ? 0.0 : Double(playbackGain)
     }
 
     func stats(callback: @escaping (PeerStats) -> Void) {
@@ -262,8 +265,7 @@ final class RtcPeer: NSObject, Peer, LKRTCPeerConnectionDelegate {
             remoteAudio = track
             track.add(level)
             if role == .parent { track.add(received) }
-            track.isEnabled = !playbackMuted
-            track.source.volume = Double(playbackGain)
+            applyVolume()
         }
         if role == .parent, remoteVideo == nil, let track = videoTransceiver?.receiver.track as? LKRTCVideoTrack {
             remoteVideo = track

@@ -243,6 +243,6 @@ p{color:#a6a3c2;margin:.5rem 0}
 </style></head><body><main>
 <div class="moon" aria-hidden="true">☾</div>
 <h1>Open Baby Monitor to pair</h1>
-<p>This code pairs two phones in the free Baby Monitor app by PlainOSS. On the phone you carry, open Baby Monitor, choose “Comes with me” and scan the code from inside the app.</p>
+<p>This code pairs two phones in the free Baby Monitor app by PlainOSS. On the phone you carry, open Baby Monitor, choose “Parent phone” and scan the code from inside the app.</p>
 <p>No account, no ads. Sound and video go directly between your phones, encrypted.</p>
 </main></body></html>`;

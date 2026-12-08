@@ -1,0 +1,4 @@
+"qr.simulator" = "La fotocamera non è disponibile nel simulatore.\nUsa invece il codice di 6 cifre.";
+"qr.denied" = "L'accesso alla fotocamera è disattivato.\nConsentilo in Impostazioni o usa il codice di 6 cifre.";
+"qr.no_camera" = "Nessuna fotocamera trovata.\nUsa invece il codice di 6 cifre.";
+"qr.busy" = "La fotocamera è occupata.\nUsa invece il codice di 6 cifre.";

@@ -28,7 +28,11 @@ final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
 
     private func setUp() {
         #if targetEnvironment(simulator)
-        showMessage("The camera isn't available in the simulator.\nUse the 6-digit code instead.")
+        showMessage(NSLocalizedString(
+            "qr.simulator",
+            value: "The camera isn't available in the simulator.\nUse the 6-digit code instead.",
+            comment: ""
+        ))
         #else
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized:
@@ -47,14 +51,22 @@ final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
     }
 
     private func showDenied() {
-        showMessage("Camera access is off.\nAllow it in Settings, or use the 6-digit code.")
+        showMessage(NSLocalizedString(
+            "qr.denied",
+            value: "Camera access is off.\nAllow it in Settings, or use the 6-digit code.",
+            comment: ""
+        ))
     }
 
     private func configure() {
         guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back)
             ?? AVCaptureDevice.default(for: .video),
               let input = try? AVCaptureDeviceInput(device: device) else {
-            showMessage("No camera found.\nUse the 6-digit code instead.")
+            showMessage(NSLocalizedString(
+                "qr.no_camera",
+                value: "No camera found.\nUse the 6-digit code instead.",
+                comment: ""
+            ))
             return
         }
         let output = AVCaptureMetadataOutput()
@@ -62,7 +74,11 @@ final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
         session.sessionPreset = .high
         guard session.canAddInput(input), session.canAddOutput(output) else {
             session.commitConfiguration()
-            showMessage("The camera is busy.\nUse the 6-digit code instead.")
+            showMessage(NSLocalizedString(
+                "qr.busy",
+                value: "The camera is busy.\nUse the 6-digit code instead.",
+                comment: ""
+            ))
             return
         }
         session.addInput(input)

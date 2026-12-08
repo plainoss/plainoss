@@ -1,20 +1,29 @@
 # Baby Monitor: plan
 
-Status: built, 2026-12-02 (branch `feat/baby-monitor`). Android and iOS share one Compose Multiplatform UI (`apps/baby-monitor-mobile/ui`); the signalling Worker runs at `https://babymonitor.plainoss.app`. Changes from the original proposal:
+> **Historical note:** Sections 1–8 below preserve the original design proposal as written before implementation. See [baby-monitor-protocol.md](baby-monitor-protocol.md), [baby-monitor-privacy.md](baby-monitor-privacy.md), and [baby-monitor-release.md](baby-monitor-release.md) for the live contract and current implementation.
 
-- iOS ships alongside Android instead of later.
-- Video on demand is in the MVP.
+Status: built, December 2026. Android and iOS share one Compose Multiplatform UI (`apps/baby-monitor-mobile/ui`); the signalling Worker runs at `https://babymonitor.plainoss.app`. Changes from the original proposal:
+
+- **iOS ships alongside Android** instead of later, sharing `:shared` and `:ui` via `BabyMonitorKit` (LiveKit `LiveKitWebRTC`, TensorFlow Lite C YAMNet, `AVAudioEngine`, `UserDefaults` + Keychain, and background `audio` keep-alive).
+- **Video on demand** (with full-screen, pinch-to-zoom/pan, 10-minute auto-stop or pin, camera flip, and remote flashlight/night-light glow) is in the release.
 - The domain is `babymonitor.plainoss.app`, because a two-level subdomain isn't covered by Cloudflare's free certificate.
-- The TURN relay is optional.
-- Alerts come from an on-device sound classifier (YAMNet) that recognises crying, not from a loudness and pitch detector: other noise no longer alerts. Parents pick what alerts (Crying, Baby sounds or Any sound), each with a fixed, tested threshold ([alert bench](../apps/baby-monitor-mobile/docs/noise-bench.md)).
+- The TURN relay is optional (`TURN_KEY_ID` / `TURN_KEY_API_TOKEN` Worker secrets, 24 h TTL cached 12 h per room, 1-minute failure retry backoff).
+- Alerts come from an on-device sound classifier (YAMNet) that recognises crying and baby/child sounds, plus an adaptive room-level detector (`AlertDetector` + `RoomLevel`). Parents pick what alerts (`CRYING`, `BABY_SOUNDS`, or `ANY_SOUND`), each with a fixed, tested threshold ([alert bench](../apps/baby-monitor-mobile/docs/noise-bench.md)).
+- WebRTC uses `io.github.webrtc-sdk:android` (M144) on Android and `LiveKitWebRTC` (M144) on iOS behind `MediaPlatform`/`Peer`, rather than `webrtc-kmp`.
+- Shared engines are `NurseryEngine`, `ParentEngine`, and `AppController` (rather than `BabyUnitMachine`/`ParentUnitMachine`); parent launch opens on the role/start screen with a single Start-screen picker (`BabyPhones`) rather than waiting inside a session.
+- Parent plays through the loudspeaker by default (headset/Bluetooth takes over automatically), with a monotonic-clock howl guard (`HowlGuard`) and a 20 s alarm volume ramp (`0.25 -> 1.0`).
 
 Build, test and release steps: [baby-monitor-release.md](baby-monitor-release.md). Privacy policy: [baby-monitor-privacy.md](baby-monitor-privacy.md).
+
+---
+
+_Original proposal below (kept for historical context):_
 
 Proposal as written: Interactive concept: https://claude.ai/artifact/Fu1FZNTbhDYzBTR4JFvntq (three visual directions, two-phone prototype, research, signalling diagram).
 
 Two phones become a baby monitor. An old phone stays in the nursery and listens. The parent's phone gets alerts, live sound, talk-back and a night light. The phones pair once with a QR code or a 6-digit code, then find each other every night, on the same Wi-Fi or across networks. Free, no account, no ads, nothing recorded.
 
-Android first (Kotlin Multiplatform, Compose Material 3); iOS target later. Signalling runs on a Cloudflare Worker with a Durable Object that uses the WebSocket Hibernation API. Audio and video go phone to phone over WebRTC.
+_Original target (superseded — see summary above; iOS shipped in v1.0):_ Android first (Kotlin Multiplatform, Compose Material 3); iOS target later. Signalling runs on a Cloudflare Worker with a Durable Object that uses the WebSocket Hibernation API. Audio and video go phone to phone over WebRTC.
 
 ## 1. What users want (research summary)
 
@@ -146,7 +155,7 @@ apps/baby-monitor-signal/            Cloudflare Worker + Durable Objects (TypeSc
   3. The baby phone checks the proof (which invite, QR or code) and asks "<name> wants to listen · Allow / Deny", with a four-digit check number the waiting phone shows too. Only Allow (signed by the baby's key) admits the phone; a denied or expired one is deleted.
 - **Nightly rejoin**: `GET /v1/rooms/<id>/ws?device&ts&nonce&sig`, with at most ±5 min clock skew and a nonce cache in SQLite. Every signed HTTP request carries a nonce too; unknown rooms, devices and signatures all answer the same `401 unpaired`.
 - **Untrusted server**: every relayed message (offer/answer with the DTLS fingerprints, status, alerts, commands, bye) is sealed end to end under the pair key (ChaCha20 + HMAC-SHA256, bound to a nonce the receiver picks whenever the channel opens, with counters), so a compromised Worker can't read, forge or replay them, or man-in-the-middle the media.
-- **TURN**: the Worker mints short-lived Cloudflare Realtime TURN credentials (`POST rtc.live.cloudflare.com/v1/turn/keys/<id>/credentials/generate-ice-servers`, TTL 12 h) and returns them in `welcome`. Relayed traffic costs $0.05/GB. An audio night is about 144 MB (≈ $0.007); a video night is about 2.25 GB (≈ $0.11), so video stays on demand.
+- **TURN**: the Worker mints short-lived Cloudflare Realtime TURN credentials (`POST rtc.live.cloudflare.com/v1/turn/keys/<id>/credentials/generate-ice-servers`, TTL 12 h) and returns them in `welcome`. Relayed traffic costs $0.05/GB. An audio night is about 144 MB (≈ $0.007); a video night is about 2.25 GB (≈ \$0.11), so video stays on demand.
 - **Alternative rejected**: relaying Opus through the DO keeps it awake all night (≈ 4,600 GB-s per pair-night). It also adds head-of-line blocking and isn't end-to-end encrypted.
 
 ### Media
@@ -163,7 +172,7 @@ apps/baby-monitor-signal/            Cloudflare Worker + Durable Objects (TypeSc
     - "Glow" (the dim warm screen on the baby phone) doubling as a soft light source. Never the torch.
   - **Parent view.** Video replaces the level hero. It has a full-screen mode, keeps live audio and the alert status overlaid, and opens straight from the alert screen. In v1.1: PiP and pinch-zoom.
   - **Limits and privacy.** Auto-stop after 10 minutes unless pinned (pinning is reset each night). A visible "Camera on · parent is watching" chip on the baby phone. Show the baby phone's battery impact (video on battery is roughly 15–25%/h on mid-range phones; prompt to plug in). Video over cellular: show the data use (≈ 225 MB/h at 500 kbps) and allow a "Wi-Fi only video" toggle.
-  - **Cost.** Video relayed through TURN is the expensive case (≈ $0.11 per 10 relayed hours). On demand plus auto-stop keeps typical use to minutes per night. The Worker can cap TURN credential TTL and flag heavy relay use per room.
+  - **Cost.** Video relayed through TURN is the expensive case (≈ \$0.11 per 10 relayed hours). On demand plus auto-stop keeps typical use to minutes per night. The Worker can cap TURN credential TTL and flag heavy relay use per room.
 - **Alerts-only mode streams nothing.** The baby unit's `NoiseDetector` sends `alert` over the WebSocket, then the parent starts the WebRTC session. Capture uses `AudioRecord` at 16 kHz mono with the `VOICE_RECOGNITION`/`UNPROCESSED` source, and no AGC so thresholds stay meaningful.
 
 ### Android platform constraints (target SDK 37)

@@ -14,7 +14,7 @@ object ToneSynth {
 
     /** One alarm cycle: a phrase of notes followed by a pause. Played in a loop. */
     fun alarmCycle(kind: AlarmKind): ShortArray = when (kind) {
-        // Rising three-note phrase, the most urgent: the link to the nursery is gone.
+        // Rising four-note phrase, the most urgent: the link to the nursery is gone.
         AlarmKind.CONNECTION_LOST -> phrase(listOf(784.0, 988.0, 1175.0, 1568.0), noteMs = 170, gapMs = 30, pauseMs = 450)
         AlarmKind.CRY -> phrase(listOf(880.0, 1109.0, 1319.0), noteMs = 260, gapMs = 60, pauseMs = 900)
         AlarmKind.WARNING -> phrase(listOf(1047.0, 784.0), noteMs = 300, gapMs = 80, pauseMs = 1500)

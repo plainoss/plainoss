@@ -16,7 +16,6 @@
     <plurals name="hint_too_high">
         <item quantity="other">너무 높음 · %1$d반음 풀어 주세요</item>
     </plurals>
-    <string name="hint_hearing">%1$s 감지</string>
     <string name="hint_all_done">모든 줄 튜닝 완료</string>
     <string name="hint_too_noisy">주변이 시끄러워 음을 정확히 들을 수 없습니다. 휴대폰을 기타에 더 가까이 대세요.</string>
     <string name="hint_not_a_string">%1$s 감지: 이 튜닝의 어느 줄과도 멀리 떨어져 있습니다. 튜닝 중인 줄을 탭하세요.</string>

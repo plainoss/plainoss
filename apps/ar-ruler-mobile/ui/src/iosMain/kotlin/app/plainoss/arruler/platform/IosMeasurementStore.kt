@@ -18,6 +18,7 @@ import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -39,25 +40,26 @@ import platform.Foundation.NSData
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSNumber
 import platform.Foundation.NSRecursiveLock
+import platform.Foundation.NSString
 import platform.Foundation.NSURL
 import platform.Foundation.NSURLIsExcludedFromBackupKey
 import platform.Foundation.NSUserDefaults
 import platform.Foundation.NSUserDomainMask
+import platform.Foundation.NSUTF8StringEncoding
 import platform.Foundation.create
 import platform.Foundation.dataWithContentsOfFile
+import platform.Foundation.stringWithContentsOfFile
 import platform.Foundation.writeToFile
 
 /**
- * History and preferences in UserDefaults with the Android store's keys and JSON layout, and
- * JPEG photos in Application Support, excluded from backups like Android's no-backup files.
+ * Preferences in UserDefaults with the Android store's keys, and history JSON and JPEG photos in
+ * Application Support, excluded from backups like Android's no-backup files.
  * [defaults] and [photoDirectory] are replaceable for tests.
  */
 class IosMeasurementStore(
     private val defaults: NSUserDefaults = NSUserDefaults.standardUserDefaults,
     private val photoDirectory: String = defaultPhotoDirectory(),
 ) : MeasurementStore {
-    private val lock = NSRecursiveLock()
-
     init {
         locked { cleanupPhotos(readHistory()) }
     }
@@ -87,7 +89,7 @@ class IosMeasurementStore(
         // Renaming or deleting a legacy record must not silently choose a limit or trim history.
         val preserveLegacy = limit == null && needsHistoryLimitChoice
         val retained = records.take(if (preserveLegacy) MAX_RECORDS else limit ?: historyLimit)
-        defaults.setObject(encode(retained), HISTORY)
+        writeHistoryFile(encode(retained))
         if (!preserveLegacy) defaults.setInteger((limit ?: historyLimit).toLong(), HISTORY_LIMIT)
         cleanupPhotos(retained)
         retained
@@ -99,12 +101,10 @@ class IosMeasurementStore(
         density: Density,
         history: List<MeasurementRecord>,
         limit: Int,
-    ): List<MeasurementRecord> {
-        val photo = capture?.let {
-            withContext(Dispatchers.Default) { measurementPhoto(it as ArKitSession.Capture, record, density) }
-        }
+    ): List<MeasurementRecord> = withContext(Dispatchers.IO) {
+        val photo = capture?.let { measurementPhoto(it as ArKitSession.Capture, record, density) }
         currentCoroutineContext().ensureActive()
-        return withContext(Dispatchers.Default) { saveMeasurement(record, photo, history, limit) }
+        saveMeasurement(record, photo, history, limit)
     }
 
     /** The photo and its reference are one transaction, including rollback. */
@@ -142,14 +142,28 @@ class IosMeasurementStore(
 
     @OptIn(BetaInteropApi::class)
     private fun writePhoto(id: String, jpeg: ByteArray) {
-        val files = NSFileManager.defaultManager
-        if (!files.fileExistsAtPath(photoDirectory)) {
-            check(files.createDirectoryAtPath(photoDirectory, true, null, null)) { "Could not create photo storage" }
-            NSURL.fileURLWithPath(photoDirectory).setResourceValue(NSNumber(bool = true), NSURLIsExcludedFromBackupKey, null)
-        }
+        ensureStorageDirectory()
         val data = jpeg.usePinned { NSData.create(bytes = it.addressOf(0), length = jpeg.size.toULong()) }
         check(data.writeToFile(photoPath(id), atomically = true)) { "Could not save photo" }
     }
+
+    @OptIn(BetaInteropApi::class)
+    private fun writeHistoryFile(json: String) {
+        ensureStorageDirectory()
+        val bytes = json.encodeToByteArray()
+        val data = bytes.usePinned { NSData.create(bytes = it.addressOf(0), length = bytes.size.toULong()) }
+        check(data.writeToFile(historyPath(), atomically = true)) { "Could not save history" }
+    }
+
+    private fun ensureStorageDirectory() {
+        val files = NSFileManager.defaultManager
+        if (!files.fileExistsAtPath(photoDirectory)) {
+            check(files.createDirectoryAtPath(photoDirectory, true, null, null)) { "Could not create photo storage" }
+        }
+        NSURL.fileURLWithPath(photoDirectory).setResourceValue(NSNumber(bool = true), NSURLIsExcludedFromBackupKey, null)
+    }
+
+    private fun historyPath(): String = "$photoDirectory/$HISTORY_FILE"
 
     private fun photoPath(id: String): String {
         require(id.matches(Regex("[A-Za-z0-9-]+"))) { "Invalid measurement ID" }
@@ -160,21 +174,42 @@ class IosMeasurementStore(
         val referenced = records.filter { it.hasPhoto }.map { "${it.id}.jpg" }.toSet()
         val files = NSFileManager.defaultManager
         files.contentsOfDirectoryAtPath(photoDirectory, null)?.forEach { name ->
-            if (name is String && name !in referenced) files.removeItemAtPath("$photoDirectory/$name", null)
+            if (name is String && name != HISTORY_FILE && name !in referenced) {
+                files.removeItemAtPath("$photoDirectory/$name", null)
+            }
         }
     }
 
+    @OptIn(BetaInteropApi::class)
+    private fun readHistoryJson(): String {
+        val files = NSFileManager.defaultManager
+        val path = historyPath()
+        if (files.fileExistsAtPath(path)) {
+            return NSString.stringWithContentsOfFile(path, NSUTF8StringEncoding, null) ?: "[]"
+        }
+        val legacy = defaults.stringForKey(HISTORY) ?: return "[]"
+        runCatching {
+            writeHistoryFile(legacy)
+            defaults.removeObjectForKey(HISTORY)
+        }
+        return legacy
+    }
+
     private fun readHistory(): List<MeasurementRecord> = runCatching {
-        Json.parseToJsonElement(defaults.stringForKey(HISTORY) ?: "[]").jsonArray.mapNotNull { element ->
+        val files = NSFileManager.defaultManager
+        Json.parseToJsonElement(readHistoryJson()).jsonArray.mapNotNull { element ->
             runCatching {
                 val item = element.jsonObject
+                val id = item.string("id")!!
                 val points = item.getValue("points").jsonArray.map { point ->
                     val xyz = point.jsonArray
                     Point3D(xyz[0].jsonPrimitive.double, xyz[1].jsonPrimitive.double, xyz[2].jsonPrimitive.double)
                 }
                 require(points.all { it.isFinite })
+                val storedHasPhoto = item["hasPhoto"]?.jsonPrimitive?.boolean ?: false
+                val hasPhoto = storedHasPhoto && files.fileExistsAtPath(photoPath(id))
                 MeasurementRecord(
-                    id = item.string("id")!!,
+                    id = id,
                     timestamp = item.getValue("timestamp").jsonPrimitive.long,
                     mode = MeasurementMode.valueOf(item.string("mode")!!),
                     value = item.getValue("value").jsonPrimitive.double,
@@ -182,7 +217,7 @@ class IosMeasurementStore(
                     angleUnit = enumValue(item.string("angleUnit"), AngleUnit.DEGREES),
                     points = points,
                     label = item.string("label") ?: "",
-                    hasPhoto = item["hasPhoto"]?.jsonPrimitive?.boolean ?: false,
+                    hasPhoto = hasPhoto,
                 )
             }.getOrNull()
         }.take(MAX_RECORDS)
@@ -207,11 +242,11 @@ class IosMeasurementStore(
     private fun JsonObject.string(key: String): String? = (get(key) as? JsonPrimitive)?.takeIf { it.isString }?.content
 
     private inline fun <T> locked(block: () -> T): T {
-        lock.lock()
+        storageLock.lock()
         try {
             return block()
         } finally {
-            lock.unlock()
+            storageLock.unlock()
         }
     }
 
@@ -219,7 +254,10 @@ class IosMeasurementStore(
         enumValues<T>().firstOrNull { it.name == value } ?: fallback
 
     private companion object {
+        // Shared across instances, matching AndroidMeasurementStore.storageLock.
+        val storageLock = NSRecursiveLock()
         const val HISTORY = "history"
+        const val HISTORY_FILE = "history.json"
         const val HISTORY_LIMIT = "historyLimit"
         const val UNIT = "unit"
         const val ANGLE_UNIT = "angleUnit"

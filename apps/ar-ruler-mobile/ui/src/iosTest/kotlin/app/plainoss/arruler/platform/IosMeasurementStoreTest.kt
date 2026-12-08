@@ -104,6 +104,13 @@ class IosMeasurementStoreTest {
         assertEquals(800, image.height)
         assertEquals(100, assertNotNull(store.loadPhotoImage("p", 50)).height)
         assertTrue(photo.size > 1000)
+        // History JSON lives in the backup-excluded directory, not NSUserDefaults.
+        assertTrue(NSFileManager.defaultManager.fileExistsAtPath("$photos/history.json"))
+        assertNull(defaults.stringForKey("history"))
+        // Missing photo files reconcile gracefully to hasPhoto = false on load.
+        NSFileManager.defaultManager.removeItemAtPath("$photos/p.jpg", null)
+        val reconciled = store().loadHistory()
+        assertEquals(listOf(record("p", photo = false)), reconciled)
         store.saveHistory(emptyList())
         assertNull(store.loadPhoto("p"))
     }

@@ -44,8 +44,6 @@ class ArKitSession(private val bridge: ArKitBridge) : ArSession, ArKitListener {
 
     override var mode: MeasurementMode = MeasurementMode.DISTANCE
 
-    val isSupported: Boolean get() = bridge.isSupported
-
     private val anchors = mutableListOf<String>()
     private val positions = mutableMapOf<String, Point3D>()
     /** Anchors added since the last ARKit frame, which does not list them yet. */

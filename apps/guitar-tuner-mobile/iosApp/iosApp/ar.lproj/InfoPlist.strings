@@ -1,0 +1,3 @@
+/* Generated from mic_body in ui/src/commonMain/composeResources. */
+"CFBundleDisplayName" = "Plain Tuner";
+"NSMicrophoneUsageDescription" = "يُحلَّل صوت الميكروفون مباشرةً على هذا الهاتف. لا يُسجَّل شيء ولا يُرسَل إلى أي مكان.";

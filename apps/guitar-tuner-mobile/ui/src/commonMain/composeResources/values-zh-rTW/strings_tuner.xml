@@ -16,7 +16,6 @@
     <plurals name="hint_too_high">
         <item quantity="other">太高 · 放鬆 %1$d 個半音</item>
     </plurals>
-    <string name="hint_hearing">聽到 %1$s</string>
     <string name="hint_all_done">所有弦都已調準</string>
     <string name="hint_too_noisy">太吵了，聽不清音符。請把手機靠近吉他。</string>
     <string name="hint_not_a_string">聽到 %1$s，與此調弦的每根弦都相差較遠。請點按你正在調的弦。</string>

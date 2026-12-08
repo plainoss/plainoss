@@ -20,7 +20,6 @@
         <item quantity="many">Alta demais · afrouxe %1$d semitons</item>
         <item quantity="other">Alta demais · afrouxe %1$d semitons</item>
     </plurals>
-    <string name="hint_hearing">Ouvindo %1$s</string>
     <string name="hint_all_done">Todas as cordas afinadas</string>
     <string name="hint_too_noisy">Muito barulho para ouvir uma nota clara. Aproxime o telefone do instrumento.</string>
     <string name="hint_not_a_string">Ouvindo %1$s, longe de todas as cordas desta afinação. Toque na corda que você está afinando.</string>

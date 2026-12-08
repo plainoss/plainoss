@@ -38,7 +38,10 @@ class IosTonePlayer(override val sampleRate: Int = 48000) : TonePlayer {
         node.play()
     }
 
-    override fun stop() = locked { player?.stop() }
+    override fun stop() = locked {
+        player?.stop()
+        engine?.stop()
+    }
 
     /** Starts the engine on first use, and again after the system stopped it (route change). */
     private fun ready(): AVAudioPlayerNode {

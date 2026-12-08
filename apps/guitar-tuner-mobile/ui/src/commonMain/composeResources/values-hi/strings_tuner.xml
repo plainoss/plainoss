@@ -18,7 +18,6 @@
         <item quantity="one">बहुत ऊँचा · %1$d सेमीटोन ढीला करें</item>
         <item quantity="other">बहुत ऊँचा · %1$d सेमीटोन ढीला करें</item>
     </plurals>
-    <string name="hint_hearing">%1$s सुनाई दे रहा है</string>
     <string name="hint_all_done">सभी तार ट्यून हैं</string>
     <string name="hint_too_noisy">बहुत शोर है, साफ़ सुर सुनाई नहीं दे रहा। फ़ोन को गिटार के और पास रखें।</string>
     <string name="hint_not_a_string">%1$s सुनाई दे रहा है, इस ट्यूनिंग के किसी तार के पास नहीं। जिस तार को ट्यून कर रहे हैं, उस पर टैप करें।</string>

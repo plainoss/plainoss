@@ -1,10 +1,14 @@
 import importlib.util
 import os
 from pathlib import Path
+import re
+import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 
-spec = importlib.util.spec_from_file_location("apps", Path(__file__).with_name("apps.py"))
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("apps", HERE / "apps.py")
 apps = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(apps)
 ROOT = Path(__file__).resolve().parents[2]
@@ -19,17 +23,38 @@ class AppsTest(unittest.TestCase):
         with patch.dict(os.environ, {"RELEASE_APP": "nope"}), self.assertRaises(ValueError):
             apps.current()
 
+    def test_all_five_apps_registered(self):
+        expected = {"baby-monitor", "sun-tracker", "ar-ruler", "guitar-tuner", "speedometer"}
+        self.assertEqual(set(apps.APPS), expected)
+        self.assertEqual(set(apps.IOS), expected)
+
     def test_every_app_points_at_real_files(self):
+        reusable = (ROOT / ".github/workflows/android-internal.yml").read_text()
+        self.assertIn("RELEASE_APP: ${{ inputs.app }}", reusable)
+        self.assertIn("${{ inputs.app }}-release-${{ github.run_id }}", reusable)
         for name, app in apps.APPS.items():
             with self.subTest(app=name), patch.dict(os.environ, {"RELEASE_APP": name}):
                 self.assertTrue((ROOT / app["project"] / "gradlew").exists())
-                self.assertTrue((ROOT / ".github/workflows" / app["workflow"]).exists())
                 self.assertTrue((ROOT / apps.notes_path()).exists())
-                workflow = (ROOT / ".github/workflows" / app["workflow"]).read_text()
-                self.assertIn(f"RELEASE_APP: {name}", workflow)
-                self.assertIn(app["artifact"], workflow)
-                self.assertIn(app["project"], workflow)
                 self.assertTrue(apps.api_base().endswith("/" + app["applicationId"]))
+                gradle = (ROOT / app["project"] / "androidApp/build.gradle.kts").read_text()
+                match = re.search(r"targetSdk\s*=\s*(\d+)", gradle)
+                self.assertIsNotNone(match)
+                self.assertEqual(app["targetSdk"], match.group(1))
+                if app["workflow"]:
+                    workflow_path = ROOT / ".github/workflows" / app["workflow"]
+                    self.assertTrue(workflow_path.exists())
+                    workflow = workflow_path.read_text()
+                    self.assertIn(f"app: {name}", workflow)
+                    self.assertIn("uses: ./.github/workflows/android-internal.yml", workflow)
+                    self.assertIn(app["project"], workflow)
+                    self.assertTrue(app["artifact"].startswith(name))
+
+    def test_ar_ruler_allows_only_the_camera(self):
+        self.assertEqual(apps.APPS["ar-ruler"]["permissions"], ["android.permission.CAMERA"])
+        manifest = (ROOT / "apps/ar-ruler-mobile/androidApp/src/main/AndroidManifest.xml").read_text()
+        self.assertIn("android.permission.CAMERA", manifest)
+        self.assertNotIn("android.permission.INTERNET", manifest)
 
     def test_guitar_tuner_allows_only_the_microphone(self):
         self.assertEqual(apps.APPS["guitar-tuner"]["permissions"], ["android.permission.RECORD_AUDIO"])
@@ -45,6 +70,25 @@ class AppsTest(unittest.TestCase):
             self.assertIn(permission, manifest)
         self.assertNotIn("android.permission.INTERNET", manifest)
         self.assertIn('foregroundServiceType="location"', manifest)
+
+    def test_ios_cli_formats_baby_monitor_fields(self):
+        checks = [
+            ("baby-monitor", "gradleFlags", "-Pbm.ios=true\n"),
+            ("baby-monitor", "embeddedFrameworks", "WebRTC.framework\n"),
+            ("baby-monitor", "needsXcodegen", "true\n"),
+            ("baby-monitor", "preBuildScript", "iosApp/scripts/fetch-tflite.sh\n"),
+            ("guitar-tuner", "gradleFlags", "-Ptuner.ios=true\n"),
+            ("ar-ruler", "needsXcodegen", "false\n"),
+            ("ar-ruler", "embeddedFrameworks", "\n"),
+            ("ar-ruler", "preBuildScript", "\n"),
+        ]
+        for app_name, field, expected in checks:
+            with self.subTest(app=app_name, field=field):
+                result = subprocess.run(
+                    [sys.executable, str(HERE / "apps.py"), "--ios", field],
+                    capture_output=True, text=True, env={**os.environ, "RELEASE_APP": app_name}, check=True,
+                )
+                self.assertEqual(result.stdout, expected)
 
 
 if __name__ == "__main__":

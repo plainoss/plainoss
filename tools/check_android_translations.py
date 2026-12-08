@@ -1,35 +1,40 @@
 #!/usr/bin/env python3
 """Checks translated string resources against the English ones.
 
-For every values-<locale>/strings_*.xml file it reports missing or extra keys, placeholder
+For every values-<locale>/strings*.xml file it reports missing or extra keys, placeholder
 mismatches (%1$s, %d, ...), string-array size mismatches, apostrophe escaping and XML errors.
-It covers Android resources (androidApp/src/main/res, apostrophes escaped as \') and Compose
-Multiplatform resources (ui/src/commonMain/composeResources, plain apostrophes, since Compose
-shows a backslash literally). The ui module's build adds the values-id and values-b+zh+Hant
-copies Compose needs, so they are not in the source tree.
+It covers Android resources (androidApp/src/main/res, apostrophes escaped as \\', Java
+String.format placeholders) and Compose Multiplatform resources
+(ui/src/commonMain/composeResources, plain apostrophes and Compose %<n>$[ds] placeholders,
+since Compose shows a backslash literally and uses its own simple formatter). The ui module's
+build adds the values-id and values-b+zh+Hant copies Compose needs, so they are not required in
+the source tree.
 
-It also checks every Play store listing and release note against Google Play's length limits.
+It also checks every Play store listing and release note against Google Play's length limits,
+and with --check-ios-lproj checks iOS <locale>.lproj/InfoPlist.strings against
+CFBundleLocalizations in Info.plist.
 
-Usage: python3 tools/check_android_translations.py <app dir> [locale ...]
+Usage: python3 tools/check_android_translations.py [--check-ios-lproj] <app dir> [locale ...]
        e.g. python3 tools/check_android_translations.py apps/ar-ruler-mobile de fr
 Exit code 1 on any problem.
 """
+import argparse
+import plistlib
 import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-if len(sys.argv) < 2:
-    sys.exit(__doc__)
-APP = Path(sys.argv[1]).resolve()
-LOCALES = sys.argv[2:]
-RES = APP / "androidApp/src/main/res"
-COMPOSE_RES = APP / "ui/src/commonMain/composeResources"
-PLAY = APP / "androidApp/src/main/play"
-if not (RES / "values").is_dir():
-    sys.exit(f"{RES / 'values'} not found: is {APP} an app directory?")
-PLAY_LIMITS = {"title.txt": 30, "short-description.txt": 80, "full-description.txt": 4000, "default.txt": 500}
-PLACEHOLDER = re.compile(r"%(\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[sdfxXc%]")
+PLAY_LIMITS = {
+    "title.txt": 30,
+    "short-description.txt": 80,
+    "full-description.txt": 4000,
+    "default.txt": 500,
+    "internal.txt": 500,
+}
+JAVA_PLACEHOLDER = re.compile(r"%(\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[sdfxXc%]")
+COMPOSE_PLACEHOLDER = re.compile(r"%(\d+)\$[ds]")
+STRINGS_ENTRY = re.compile(r'"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;')
 
 
 def load(path: Path) -> dict:
@@ -48,8 +53,8 @@ def load(path: Path) -> dict:
     return out
 
 
-def placeholders(text: str) -> list:
-    return sorted(m.group(0) for m in PLACEHOLDER.finditer(text) if m.group(0) != "%%")
+def placeholders(text: str, pattern: re.Pattern) -> list:
+    return sorted(m.group(0) for m in pattern.finditer(text) if m.group(0) != "%%")
 
 
 def raw_apostrophe_problems(path: Path, escaped: bool) -> list:
@@ -67,10 +72,11 @@ def raw_apostrophe_problems(path: Path, escaped: bool) -> list:
     return problems
 
 
-def check(res: Path, locale: str) -> list:
+def check(res: Path, locale: str, is_android_res: bool) -> list:
     problems = []
-    escaped = res == RES
-    for src in sorted(res.glob("values/strings_*.xml")):
+    escaped = is_android_res
+    pattern = JAVA_PLACEHOLDER if is_android_res else COMPOSE_PLACEHOLDER
+    for src in sorted(res.glob("values/strings*.xml")):
         dst = res / f"values-{locale}" / src.name
         if not dst.exists():
             problems.append(f"{dst.relative_to(res)}: missing file")
@@ -94,59 +100,154 @@ def check(res: Path, locale: str) -> list:
             elif kind == "string":
                 if not tvalue.strip():
                     problems.append(f"{where}: {key} is empty")
-                if placeholders(value) != placeholders(tvalue):
-                    problems.append(f"{where}: {key} placeholders {placeholders(tvalue)} != {placeholders(value)}")
+                if placeholders(value, pattern) != placeholders(tvalue, pattern):
+                    problems.append(
+                        f"{where}: {key} placeholders {placeholders(tvalue, pattern)} != {placeholders(value, pattern)}"
+                    )
             elif kind == "array" and len(value) != len(tvalue):
                 problems.append(f"{where}: {key} has {len(tvalue)} items, expected {len(value)}")
             elif kind == "plurals":
-                want = placeholders(value.get("other", ""))
+                want = placeholders(value.get("other", ""), pattern)
                 for q, t in tvalue.items():
-                    if placeholders(t) != want:
-                        problems.append(f"{where}: {key}[{q}] placeholders {placeholders(t)} != {want}")
+                    if placeholders(t, pattern) != want:
+                        problems.append(f"{where}: {key}[{q}] placeholders {placeholders(t, pattern)} != {want}")
     return problems
 
 
-def check_play() -> list:
+def check_play(play: Path) -> list:
     problems = []
-    for path in sorted(PLAY.glob("*/*/*.txt")):
+    for path in sorted(play.glob("*/*/*.txt")):
         limit = PLAY_LIMITS.get(path.name)
         if limit is None:
             continue
         length = len(path.read_text(encoding="utf-8").strip())
         if length > limit:
-            problems.append(f"{path.relative_to(PLAY)}: {length} characters, limit {limit}")
+            problems.append(f"{path.relative_to(play)}: {length} characters, limit {limit}")
     return problems
 
 
-def main() -> int:
+def _strip_strings_comments(text: str) -> str:
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return re.sub(r"(?m)^\s*//.*$", "", text)
+
+
+def parse_ios_strings(path: Path) -> tuple[dict[str, str], list[str]]:
+    raw = _strip_strings_comments(path.read_text(encoding="utf-8"))
+    entries: dict[str, str] = {}
+    pos = 0
+    problems = []
+    for match in STRINGS_ENTRY.finditer(raw):
+        between = raw[pos:match.start()].strip()
+        if between:
+            problems.append(f"unparseable content before {match.group(1)!r}: {between[:40]!r}")
+        key, val = match.group(1), match.group(2)
+        if key in entries:
+            problems.append(f"duplicate key {key}")
+        entries[key] = val
+        pos = match.end()
+    trailing = raw[pos:].strip()
+    if trailing:
+        problems.append(f"unparseable trailing content: {trailing[:40]!r}")
+    return entries, problems
+
+
+def check_ios_lproj(app: Path, locales_filter: list[str]) -> list:
+    problems = []
+    ios_dir = app / "iosApp"
+    if not ios_dir.is_dir():
+        return problems
+    plists = sorted(ios_dir.glob("*/Info.plist"))
+    if not plists:
+        return problems
+    for plist_path in plists:
+        target_dir = plist_path.parent
+        plist = plistlib.loads(plist_path.read_bytes())
+        cf_locales = plist.get("CFBundleLocalizations") or []
+        if not isinstance(cf_locales, list) or not all(isinstance(loc, str) for loc in cf_locales):
+            problems.append(f"{plist_path.relative_to(app)}: invalid CFBundleLocalizations")
+            continue
+        if not cf_locales:
+            problems.append(f"{plist_path.relative_to(app)}: missing CFBundleLocalizations")
+            continue
+        lproj_dirs = {p.name[:-6]: p for p in target_dir.glob("*.lproj") if p.is_dir()}
+        if not locales_filter:
+            for extra in sorted(lproj_dirs.keys() - set(cf_locales)):
+                problems.append(f"{(target_dir / (extra + '.lproj')).relative_to(app)}: not listed in CFBundleLocalizations")
+        en_strings = target_dir / "en.lproj/InfoPlist.strings"
+        en_entries: dict[str, str] | None = None
+        if en_strings.is_file():
+            en_entries, en_problems = parse_ios_strings(en_strings)
+            problems += [f"{en_strings.relative_to(app)}: {p}" for p in en_problems]
+        target_locales = [loc for loc in cf_locales if not locales_filter or loc in locales_filter]
+        for loc in target_locales:
+            strings_path = target_dir / f"{loc}.lproj/InfoPlist.strings"
+            where = strings_path.relative_to(app)
+            if not strings_path.is_file():
+                problems.append(f"{where}: missing InfoPlist.strings for CFBundleLocalizations entry {loc!r}")
+                continue
+            entries, parse_problems = parse_ios_strings(strings_path)
+            problems += [f"{where}: {p}" for p in parse_problems]
+            for key, val in entries.items():
+                if not val.strip():
+                    problems.append(f"{where}: {key} is empty")
+            if en_entries is not None and loc != "en":
+                for key in sorted(en_entries.keys() - entries.keys()):
+                    problems.append(f"{where}: missing {key}")
+                for key in sorted(entries.keys() - en_entries.keys()):
+                    problems.append(f"{where}: extra {key}")
+    return problems
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("app", type=Path, help="App directory (e.g. apps/ar-ruler-mobile)")
+    parser.add_argument("locales", nargs="*", help="Optional locale filter")
+    parser.add_argument("--check-ios-lproj", action="store_true",
+                        help="Verify iOS <locale>.lproj/InfoPlist.strings against CFBundleLocalizations")
+    args = parser.parse_args(argv)
+
+    app = args.app.resolve()
+    locales_filter = args.locales
+    res_dir = app / "androidApp/src/main/res"
+    compose_res_dir = app / "ui/src/commonMain/composeResources"
+    play_dir = app / "androidApp/src/main/play"
+    if not (res_dir / "values").is_dir():
+        sys.exit(f"{res_dir / 'values'} not found: is {app} an app directory?")
+
     total = 0
-    for res in (RES, COMPOSE_RES):
+    for res in (res_dir, compose_res_dir):
         if not (res / "values").is_dir():
             continue
+        is_android_res = res == res_dir
         found = sorted(p.name[len("values-"):] for p in res.glob("values-*") if p.name != "values-night")
-        locales = [l for l in found if l in LOCALES] if LOCALES else found
-        print(f"{res.relative_to(APP)}:")
-        problems = []
-        if res == RES:
-            # English strings must carry the escaping their own format expects, too.
-            problems += [f"values/{f.name}: {p}" for f in sorted(res.glob("values/strings_*.xml")) for p in raw_apostrophe_problems(f, True)]
-        else:
-            problems += [f"values/{f.name}: {p}" for f in sorted(res.glob("values/strings_*.xml")) for p in raw_apostrophe_problems(f, False)]
+        locales = [l for l in found if l in locales_filter] if locales_filter else found
+        print(f"{res.relative_to(app)}:")
+        problems = [
+            f"values/{f.name}: {p}"
+            for f in sorted(res.glob("values/strings*.xml"))
+            for p in raw_apostrophe_problems(f, is_android_res)
+        ]
         if problems:
             total += len(problems)
             print(f"  values: {len(problems)} problem(s)")
             for p in problems:
                 print("    " + p)
         for locale in locales:
-            problems = check(res, locale)
+            problems = check(res, locale, is_android_res)
             total += len(problems)
             print(f"  {locale}: {'ok' if not problems else f'{len(problems)} problem(s)'}")
             for p in problems:
                 print("    " + p)
-    if not LOCALES:
-        problems = check_play()
+    if not locales_filter:
+        problems = check_play(play_dir)
         total += len(problems)
         print(f"play listings: {'ok' if not problems else f'{len(problems)} problem(s)'}")
+        for p in problems:
+            print("  " + p)
+    if args.check_ios_lproj:
+        problems = check_ios_lproj(app, locales_filter)
+        total += len(problems)
+        print(f"ios InfoPlist.strings: {'ok' if not problems else f'{len(problems)} problem(s)'}")
         for p in problems:
             print("  " + p)
     return 1 if total else 0

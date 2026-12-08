@@ -20,6 +20,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -50,7 +51,17 @@ class Play:
         self.base = apps.api_base()
         self.upload = self.base.replace("/androidpublisher/v3/", "/upload/androidpublisher/v3/")
 
-    def call(self, method, path, body=None, data=None, content_type="application/json", upload=False):
+    def call(self, method, path, body=None, data=None, content_type="application/json", upload=False,
+             sleep=time.sleep):
+        for attempt in range(6):
+            try:
+                return self._call(method, path, body, data, content_type, upload)
+            except RuntimeError as error:
+                if "failed (5" not in str(error) or attempt == 5:
+                    raise
+                sleep(2 * (attempt + 1))
+
+    def _call(self, method, path, body=None, data=None, content_type="application/json", upload=False):
         url = (self.upload if upload else self.base) + path
         payload = data if data is not None else (json.dumps(body).encode() if body is not None else None)
         request = urllib.request.Request(url, method=method, data=payload, headers={
@@ -65,7 +76,7 @@ class Play:
 
 def listings(play_dir):
     result = {}
-    for directory in sorted((play_dir / "listings").iterdir()):
+    for directory in sorted(p for p in (play_dir / "listings").iterdir() if p.is_dir()):
         texts = {}
         for name, limit in LIMITS.items():
             text = (directory / name).read_text(encoding="utf-8").strip()
@@ -80,12 +91,23 @@ def listings(play_dir):
 
 def notes(play_dir, name):
     found = []
-    for directory in sorted((play_dir / "release-notes").iterdir()):
+    for directory in sorted(p for p in (play_dir / "release-notes").iterdir() if p.is_dir()):
         text = (directory / name).read_text(encoding="utf-8").strip()
         if not text or len(text) > 500:
             raise ValueError(f"release-notes/{directory.name}/{name}: 1–500 characters required")
         found.append({"language": directory.name, "text": text})
     return found
+
+
+def ensure_production_not_in_review(play):
+    production = play.call("GET", "/tracks/production/releases").get("releases", [])
+    busy = [r.get("releaseLifecycleState") for r in production
+            if r.get("releaseLifecycleState") in (
+                "RELEASE_LIFECYCLE_STATE_IN_REVIEW",
+                "RELEASE_LIFECYCLE_STATE_NOT_SENT_FOR_REVIEW",
+            )]
+    if busy:
+        raise SystemExit(f"Production review is active ({busy[0]}); nothing was changed. Retry after Google finishes.")
 
 
 def main():
@@ -100,9 +122,7 @@ def main():
     release_notes = notes(play_dir, app["notes"]) if args.bundle else None
     play = Play(token(args.key))
 
-    production = play.call("GET", "/tracks/production/releases").get("releases", [])
-    if any(r.get("releaseLifecycleState") == "RELEASE_LIFECYCLE_STATE_IN_REVIEW" for r in production):
-        raise SystemExit("Production is in review; nothing was changed. Retry after Google finishes.")
+    ensure_production_not_in_review(play)
 
     edit = play.call("POST", "/edits", {})["id"]
     committed = False

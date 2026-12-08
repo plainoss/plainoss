@@ -16,7 +16,7 @@ updates:
     commit-message:
       prefix: "chore(deps)"
 
-  # Maintain the native Android/Kotlin Multiplatform application
+  # Maintain the native Android/Kotlin Multiplatform applications
   - package-ecosystem: "gradle"
     directory: "/apps/ar-ruler-mobile"
     schedule:
@@ -24,6 +24,82 @@ updates:
     open-pull-requests-limit: 1
     groups:
       android-dependencies:
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+      - "automated"
+    commit-message:
+      prefix: "chore(deps)"
+
+  - package-ecosystem: "gradle"
+    directory: "/apps/sun-tracker-mobile"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 1
+    groups:
+      android-dependencies:
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+      - "automated"
+    commit-message:
+      prefix: "chore(deps)"
+
+  - package-ecosystem: "gradle"
+    directory: "/apps/guitar-tuner-mobile"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 1
+    groups:
+      android-dependencies:
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+      - "automated"
+    commit-message:
+      prefix: "chore(deps)"
+
+  - package-ecosystem: "gradle"
+    directory: "/apps/speedometer-mobile"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 1
+    groups:
+      android-dependencies:
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+      - "automated"
+    commit-message:
+      prefix: "chore(deps)"
+
+  - package-ecosystem: "gradle"
+    directory: "/apps/baby-monitor-mobile"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 1
+    groups:
+      android-dependencies:
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+      - "automated"
+    commit-message:
+      prefix: "chore(deps)"
+
+  # Maintain Python dependencies for release tooling
+  - package-ecosystem: "pip"
+    directory: "/tools/release"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 1
+    groups:
+      release-dependencies:
         patterns:
           - "*"
     labels:

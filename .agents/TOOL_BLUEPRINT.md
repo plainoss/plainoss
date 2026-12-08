@@ -27,7 +27,7 @@ This is the standard, repeatable recipe for building any new utility tool in Pla
 
 ## Step-by-Step Instructions
 
-Native apps use Kotlin Multiplatform projects in `apps/<tool>-mobile`. Start with Android and keep portable Kotlin logic in `shared/src/commonMain`; add iOS targets and a native platform adapter when needed. [AR Ruler Mobile](../apps/ar-ruler-mobile/README.md) is the existing example.
+Native apps use Kotlin Multiplatform and Compose Multiplatform projects in `apps/<tool>-mobile`. Keep portable Kotlin logic in `shared/src/commonMain` and shared UI in `ui/src/commonMain`; wire platform APIs in `androidApp` and `iosApp`. [AR Ruler Mobile](../apps/ar-ruler-mobile/README.md) is an existing example.
 
 ### Step 1: Scaffold the Tool
 
@@ -66,13 +66,13 @@ This creates the TypeScript core, web app, and Kotlin Multiplatform mobile proje
 
 ### Step 4: Implement Native Mobile App (`apps/<tool>-mobile`)
 
-1. Open the generated Gradle project in Android Studio. Use JDK 17 or 21 and Android SDK Platform 36.
-2. Connect the shared Kotlin engine to a native Jetpack Compose Material 3 UI in `androidApp`. Keep permissions, camera/sensors, lifecycle, persistence, and platform rendering in this module.
+1. Open the generated Gradle project in Android Studio. Use JDK 17 or 21 and Android SDK Platform 37.
+2. Connect the shared Kotlin engine to a Compose Material 3 UI (`androidApp` initially, or a shared Compose Multiplatform `:ui` module when supporting iOS). Keep permissions, camera/sensors, lifecycle, persistence, and platform rendering in platform modules (`androidApp`, `iosApp`).
 3. Use native Android APIs for platform capabilities. Start camera or sensor workflows directly when permission and availability checks allow it, with accessible recovery states when unavailable.
 4. Verify the native app independently of pnpm/Turbo:
    ```bash
    cd apps/<tool>-mobile
    ./gradlew :shared:jvmTest :androidApp:lintDebug :androidApp:assembleDebug
    ```
-5. Test hardware-dependent behavior and lifecycle on a suitable physical device. For AR Ruler, the root `pnpm run android:check` shortcut runs its Gradle checks; its README lists device verification scenarios.
-6. When iOS is needed, add Apple targets to `shared` and a native iOS app/platform adapter. Reuse the Kotlin engine and common tests while keeping permissions, lifecycle, and platform interface behavior native. No iOS app is generated yet.
+5. Test hardware-dependent behavior and lifecycle on a suitable physical device. For existing mobile apps, `pnpm run android:check` / `pnpm exec tsx tools/android.ts check --app <name>` runs the Gradle checks; each app's README lists device verification scenarios.
+6. Add Apple targets (`iosArm64`, `iosSimulatorArm64`) to `shared` and `ui` and a native `iosApp` host/adapter when targeting iOS; see [docs/ios-releases.md](../docs/ios-releases.md) and `tools/release/apps.py`.

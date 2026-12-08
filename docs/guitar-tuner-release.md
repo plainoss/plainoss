@@ -9,7 +9,7 @@ Application: `app.plainoss.tuner`; debug installs use `.debug`. Native project: 
 - **Listing** in 23 Play locales (English and 20 languages) under `androidApp/src/main/play/listings/`, release notes under `release-notes/<locale>/default.txt`, and graphics: icon, feature graphic and six phone screenshots per locale. The screenshots are real renders of the app driven by synthetic strings through its pitch engine (`StoreScreenshotTest`), captioned by `tools/store-artwork/tuner-cards.py`.
 - **Privacy policy:** <https://github.com/plainoss/plainoss/blob/main/docs/guitar-tuner-privacy.md> (live after merge).
 - **Upload script:** `tools/release/upload-listing.py` pushes all listings and graphics, and optionally the first bundle as a draft internal release, in one Play edit.
-- **CI:** `verify-guitar-tuner` also builds and verifies a release bundle with a disposable key on every PR. `publish-guitar-tuner-internal.yml` and `publish-guitar-tuner-production.yml` mirror AR Ruler's internal and production pipelines; they stay paused until the switches below are set.
+- **CI:** `verify-guitar-tuner` also builds and verifies a release bundle with a disposable key on every PR. `publish-guitar-tuner-internal.yml` and `publish-guitar-tuner-production.yml` call the shared `android-internal.yml` and `android-production.yml` pipelines; they stay paused until `GUITAR_TUNER_RELEASE_BUILD_ENABLED` and the switches below are set.
 
 Rebuild the bundle (for example after a fix) with:
 
@@ -98,7 +98,7 @@ Only needed if later versions should publish from CI on merge, the way AR Ruler 
 
 1. Create GitHub environments `guitar-tuner-release` (secrets `ANDROID_UPLOAD_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`; variables `ANDROID_UPLOAD_CERTIFICATE_SHA256`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `PLAY_SERVICE_ACCOUNT`, `PLAY_RELEASE_STATUS=completed`) and `guitar-tuner-production` (the variables only), both restricted to `main`.
 2. Create Plain Tuner service accounts and workload identity providers in `plainoss-releases`, pinned to the two tuner workflows exactly as described for AR Ruler, with Play permissions scoped to Plain Tuner only.
-3. Set repository variables `TUNER_VERSION_CODE_OFFSET=100001` (CI builds start at 100002, above the manual 1.0.0 upload), then `TUNER_PLAY_INTERNAL_ENABLED=true` and `TUNER_PLAY_PRODUCTION_ENABLED=true`.
+3. Set repository variables `TUNER_VERSION_CODE_OFFSET=100001` (CI builds start at 100002, above the manual 1.0.0 upload), then `GUITAR_TUNER_RELEASE_BUILD_ENABLED=true`, `TUNER_PLAY_INTERNAL_ENABLED=true` and `TUNER_PLAY_PRODUCTION_ENABLED=true`.
 
 CI versions are `1.0.<run number>` with code `TUNER_VERSION_CODE_OFFSET + run number`. Publish to production by running **Publish Plain Tuner to Production** with the exact version name or code tested from internal.
 

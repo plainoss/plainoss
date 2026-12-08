@@ -22,7 +22,7 @@ const referenceFiles = [
   "gradle/libs.versions.toml",
   "shared/build.gradle.kts",
   "androidApp/build.gradle.kts",
-  "androidApp/src/main/res/xml/data_extraction_rules.xml",
+  "androidApp/proguard-rules.pro",
 ];
 
 export function validateMobileTemplate(rootDir: string): void {
@@ -60,6 +60,12 @@ export function scaffoldMobile(tool: MobileTool): void {
       .replaceAll("app.plainoss.arruler", packageName)
       .replaceAll('"ar-ruler-mobile"', `"${toolKebab}-mobile"`)
       .replace("common measurement tests", "common logic tests");
+    if (relativeFile === "settings.gradle.kts") {
+      content = content.replace(
+        'include(":shared", ":ui", ":androidApp")',
+        'include(":shared", ":androidApp")',
+      );
+    }
     if (relativeFile === "gradle/libs.versions.toml") {
       content = content
         .split("\n")
@@ -76,7 +82,7 @@ export function scaffoldMobile(tool: MobileTool): void {
         .split("\n")
         .filter(
           (line) =>
-            !/libs\.(google\.arcore|androidx\.core\.ktx|androidx\.lifecycle\.|androidx\.compose\.ui\.tooling\.preview)/.test(
+            !/project\(":ui"\)|manifestPlaceholders\["arCore|libs\.(google\.arcore|androidx\.core\.ktx|androidx\.lifecycle\.|androidx\.compose\.ui\.tooling\.preview)/.test(
               line,
             ),
         )
@@ -85,6 +91,28 @@ export function scaffoldMobile(tool: MobileTool): void {
     fs.writeFileSync(destination, content);
   }
   fs.chmodSync(path.join(mobileDir, "gradlew"), 0o755);
+
+  write(
+    "androidApp/src/main/res/xml/data_extraction_rules.xml",
+    `<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </device-transfer>
+</data-extraction-rules>
+`,
+  );
 
   write(
     `shared/src/commonMain/kotlin/${packagePath}/core/${toolPascal}.kt`,

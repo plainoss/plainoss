@@ -9,6 +9,34 @@ import os
 import sys
 
 APPS = {
+    "baby-monitor": {
+        "applicationId": "app.plainoss.babymonitor",
+        "project": "apps/baby-monitor-mobile",
+        "workflow": None,
+        "artifact": None,
+        "gradleChecks": ":shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest",
+        "requiresArCore": False,
+        "permissions": None,
+        "consoleApp": "4974782095272702285",
+        "notes": "default.txt",
+        "versionPrefix": "1.0",
+        "minSdk": "26",
+        "targetSdk": "37",
+    },
+    "sun-tracker": {
+        "applicationId": "app.plainoss.suntracker",
+        "project": "apps/sun-tracker-mobile",
+        "workflow": None,
+        "artifact": None,
+        "gradleChecks": ":shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest",
+        "requiresArCore": False,
+        "permissions": None,
+        "consoleApp": None,
+        "notes": "default.txt",
+        "versionPrefix": "1.1",
+        "minSdk": "26",
+        "targetSdk": "36",
+    },
     "ar-ruler": {
         "applicationId": "app.plainoss.arruler",
         "project": "apps/ar-ruler-mobile",
@@ -16,11 +44,12 @@ APPS = {
         "artifact": "ar-ruler-release",
         "gradleChecks": ":shared:jvmTest :ui:testAndroidHostTest",
         "requiresArCore": True,
-        "permissions": None,
+        "permissions": ["android.permission.CAMERA"],
         "consoleApp": "4974369210017680707",
         "notes": "internal.txt",
         "versionPrefix": "0.1",
         "minSdk": "26",
+        "targetSdk": "36",
     },
     "guitar-tuner": {
         "applicationId": "app.plainoss.tuner",
@@ -36,6 +65,7 @@ APPS = {
         "notes": "default.txt",
         "versionPrefix": "1.0",
         "minSdk": "26",
+        "targetSdk": "36",
     },
     "speedometer": {
         "applicationId": "app.plainoss.speedometer",
@@ -58,16 +88,31 @@ APPS = {
         "notes": "default.txt",
         "versionPrefix": "1.0",
         "minSdk": "31",
+        "targetSdk": "36",
     },
 }
 
 DEVELOPER = "4770520382078237373"
 
 # iOS (App Store Connect) releases. Kept apart from APPS so Android behaviour and its
-# defaults are untouched; sun-tracker has an iOS entry but no Android release entry yet.
-# ascApp is the numeric App Store Connect app id: None until the app record exists (the
-# ASC helpers then look the app up by bundle id). xcodeProject is relative to project.
+# defaults are untouched. ascApp is the numeric App Store Connect app id: None until the
+# app record exists (the ASC helpers then look the app up by bundle id). xcodeProject is
+# relative to project.
 IOS = {
+    "baby-monitor": {
+        "bundleId": "app.plainoss.babymonitor",
+        "name": "Baby Monitor",
+        "project": "apps/baby-monitor-mobile",
+        "xcodeProject": "iosApp/BabyMonitor.xcodeproj",
+        "scheme": "BabyMonitor",
+        "ascApp": None,
+        "versionPrefix": "1.0",
+        "gradleFlags": "-Pbm.ios=true",
+        "embeddedFrameworks": ["WebRTC.framework"],
+        "needsXcodegen": True,
+        "preBuildScript": "iosApp/scripts/fetch-tflite.sh",
+        "hasAppstoreListing": False,
+    },
     "sun-tracker": {
         "bundleId": "app.plainoss.suntracker",
         "name": "Sun Tracker",
@@ -75,7 +120,11 @@ IOS = {
         "xcodeProject": "iosApp/SunTracker.xcodeproj",
         "scheme": "SunTracker",
         "ascApp": None,
-        "versionPrefix": "1.0",
+        "versionPrefix": "1.1",
+        "gradleFlags": "",
+        "embeddedFrameworks": [],
+        "needsXcodegen": False,
+        "preBuildScript": None,
     },
     "ar-ruler": {
         "bundleId": "app.plainoss.arruler",
@@ -85,6 +134,10 @@ IOS = {
         "scheme": "ArRuler",
         "ascApp": None,
         "versionPrefix": "0.1",
+        "gradleFlags": "",
+        "embeddedFrameworks": [],
+        "needsXcodegen": False,
+        "preBuildScript": None,
     },
     "guitar-tuner": {
         "bundleId": "app.plainoss.tuner",
@@ -94,6 +147,10 @@ IOS = {
         "scheme": "iosApp",
         "ascApp": None,
         "versionPrefix": "1.0",
+        "gradleFlags": "-Ptuner.ios=true",
+        "embeddedFrameworks": [],
+        "needsXcodegen": False,
+        "preBuildScript": None,
     },
     "speedometer": {
         "bundleId": "app.plainoss.speedometer",
@@ -103,6 +160,10 @@ IOS = {
         "scheme": "Speedometer",
         "ascApp": None,
         "versionPrefix": "1.0",
+        "gradleFlags": "",
+        "embeddedFrameworks": [],
+        "needsXcodegen": False,
+        "preBuildScript": None,
     },
 }
 
@@ -142,9 +203,18 @@ def ios_current():
     return IOS[ios_name()]
 
 
+def format_cli_value(value):
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, list):
+        return " ".join(str(item) for item in value)
+    return str(value)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "--ios":
-        value = ios_current()[sys.argv[2]]
-        print("" if value is None else value)
+        print(format_cli_value(ios_current()[sys.argv[2]]))
     else:
-        print(current()[sys.argv[1]])
+        print(format_cli_value(current()[sys.argv[1]]))

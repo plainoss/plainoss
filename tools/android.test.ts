@@ -141,6 +141,24 @@ test("--app selects the Gradle project and is not passed to Gradle", () => {
       path.join("apps", "guitar-tuner-mobile"),
     ),
   );
+  assert.ok(
+    projectFor("baby-monitor").endsWith(
+      path.join("apps", "baby-monitor-mobile"),
+    ),
+  );
+  assert.ok(
+    wrapperArguments("p", "check", [], "baby-monitor").includes(":ui:jvmTest"),
+  );
+  assert.ok(
+    wrapperArguments("p", "check", [], "baby-monitor").includes(
+      ":androidApp:testDebugUnitTest",
+    ),
+  );
+  assert.ok(
+    wrapperArguments("p", "check", [], "sun-tracker").includes(
+      ":ui:testAndroidHostTest",
+    ),
+  );
   assert.throws(() => projectFor("unknown"), /Unknown app/);
   assert.throws(() => selectApp(["--app"]), /needs a value/);
 });

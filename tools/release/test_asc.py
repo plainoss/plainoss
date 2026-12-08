@@ -600,6 +600,13 @@ class LocaleTest(unittest.TestCase):
             with self.subTest(app=name):
                 self.assertEqual(validate.problems_for(app), [])
 
+    def test_missing_appstore_dir_only_allowed_when_unconfigured(self):
+        with tempfile.TemporaryDirectory() as temp:
+            missing_dir = Path(temp) / "missing"
+            with patch.object(asc, "appstore_dir", lambda app=None: missing_dir):
+                self.assertEqual(validate.problems_for({"project": "x", "hasAppstoreListing": False}), [])
+                self.assertTrue(validate.problems_for({"project": "x"}))
+
     def test_validator_catches_banned_words_and_name_keywords(self):
         with tempfile.TemporaryDirectory() as temp:
             english = Path(temp) / "en-US"
@@ -633,7 +640,12 @@ class IosConfigTest(unittest.TestCase):
         for name, app in apps.IOS.items():
             with self.subTest(app=name):
                 project = asc.ROOT / app["project"]
-                self.assertTrue((project / app["xcodeProject"]).is_dir())
+                if app.get("needsXcodegen"):
+                    self.assertTrue((project / "iosApp/project.yml").is_file())
+                else:
+                    self.assertTrue((project / app["xcodeProject"]).is_dir())
+                if app.get("preBuildScript"):
+                    self.assertTrue((project / app["preBuildScript"]).is_file())
                 self.assertIn(f"PRODUCT_BUNDLE_IDENTIFIER: {app['bundleId']}", (project / "iosApp/project.yml").read_text())
                 self.assertTrue(app["bundleId"].startswith("app.plainoss."))
                 if name in apps.APPS:

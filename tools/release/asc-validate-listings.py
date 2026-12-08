@@ -30,7 +30,10 @@ def words(text):
 def problems_for(app):
     root = asc.appstore_dir(app)
     if not root.is_dir():
-        return [f"{root.relative_to(asc.ROOT)} is missing"]
+        if not app.get("hasAppstoreListing", True):
+            return []
+        label = root.relative_to(asc.ROOT) if root.is_relative_to(asc.ROOT) else root
+        return [f"{label} is missing"]
     problems = []
     for directory in sorted(p for p in root.iterdir() if p.is_dir()):
         locale = directory.name

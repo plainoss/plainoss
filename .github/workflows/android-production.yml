@@ -1,0 +1,89 @@
+name: Android Production Release (reusable)
+
+# Called by publish-<app>-production.yml. Promotes a verified, already-tested internal bundle to
+# Google Play production without rebuilding or uploading a new bundle.
+
+on:
+  workflow_call:
+    inputs:
+      app:
+        description: "RELEASE_APP key in tools/release/apps.py"
+        required: true
+        type: string
+      environment:
+        description: "GitHub environment holding production Play credentials"
+        required: true
+        type: string
+      version_code:
+        description: "Tested Play version name or numeric version code"
+        required: true
+        type: string
+      enabled:
+        description: "Whether production publishing is enabled for this app"
+        required: true
+        type: boolean
+      version_offset:
+        description: "Added to the run number to form versionCode"
+        required: false
+        type: string
+        default: "100000"
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+jobs:
+  promote:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ inputs.environment }}
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_APP: ${{ inputs.app }}
+      RELEASE_VERSION: ${{ inputs.version_code }}
+      VERSION_OFFSET: ${{ inputs.version_offset }}
+      ANDROID_UPLOAD_CERTIFICATE_SHA256: ${{ vars.ANDROID_UPLOAD_CERTIFICATE_SHA256 }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check production publishing is enabled
+        env:
+          ENABLED: ${{ inputs.enabled }}
+          ENV_NAME: ${{ inputs.environment }}
+        run: |
+          if [[ "$ENABLED" != true ]]; then
+            echo "::error::Production is paused. Configure $ENV_NAME and enable production publishing for $RELEASE_APP."
+            exit 1
+          fi
+          if [[ -z "$ANDROID_UPLOAD_CERTIFICATE_SHA256" ]]; then
+            echo "::error::Missing upload certificate fingerprint in $ENV_NAME."
+            exit 1
+          fi
+      - name: Find the selected tested release and verify its original bundle
+        id: candidate
+        run: python3 tools/release/production-artifact.py "$RELEASE_VERSION" release
+      - name: Authenticate production publisher using GitHub OIDC
+        id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.PLAY_SERVICE_ACCOUNT }}
+          create_credentials_file: false
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+      - name: Promote the existing bundle
+        id: promote
+        env:
+          VERSION_CODE: ${{ steps.candidate.outputs.version_code }}
+          PLAY_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          python3 tools/release/promote-production.py release "$VERSION_CODE"
+      - name: Report recovery instructions
+        if: failure() && steps.promote.outcome == 'failure'
+        run: |
+          echo '::error::Check Play Console before retrying. Rerun this run with the same tested version; do not rebuild or silently select another version.'

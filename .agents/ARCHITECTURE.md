@@ -10,10 +10,12 @@ PlainOSS is a monorepo containing a collection of standalone, single-purpose, pr
 2. **Strict Layering**:
    - `packages/core`: Pure TypeScript web business logic, math, astronomical calculations, parsing, and algorithms. Zero DOM, React, or Mobile dependencies.
    - `apps/web-<tool>`: Lightweight Vite + React + TypeScript static web apps adhering to Google Modern Web Baseline standards.
+   - `apps/baby-monitor-signal`: Cloudflare Worker + Durable Objects signalling relay (TypeScript, Vitest).
    - `apps/<tool>-mobile/shared/src/commonMain`: Portable Kotlin Multiplatform business logic, math, units, and state. Common code has no Android or Apple API dependencies; tests live in `shared/src/commonTest`.
-   - `apps/<tool>-mobile/androidApp`: Native Android app using Jetpack Compose Material 3 and Android platform APIs. Camera, sensors, permissions, lifecycle, rendering, and persistence belong here.
-   - iOS targets and a native iOS app/platform adapter are added to each mobile project when needed. Android is the first platform; an iOS app is not generated yet.
-   - Web and native calculation engines are separate TypeScript and Kotlin implementations. Keep their behavior aligned using the same reference inputs, expected results, and edge cases.
+   - `apps/<tool>-mobile/ui/src/commonMain`: Shared Compose Multiplatform UI and string resources (`composeResources`) shared across Android and iOS.
+   - `apps/<tool>-mobile/androidApp`: Native Android entry point and platform APIs (camera, sensors, permissions, lifecycle, services, persistence).
+   - `apps/<tool>-mobile/iosApp`: Native iOS host app and Swift/Kotlin platform adapters (Xcode / XcodeGen).
+   - Web and native calculation engines are separate TypeScript and Kotlin implementations where both exist. Keep their behavior aligned using the same reference inputs, expected results, and edge cases.
 3. **Zero Bloat Policy**:
    - No tracking, telemetry, ad SDKs, heavy UI libraries, or extraneous runtime dependencies.
    - Prioritize browser-native and OS-native primitives.
@@ -26,15 +28,16 @@ PlainOSS is a monorepo containing a collection of standalone, single-purpose, pr
 plainoss/
 ├── apps/                              # Standalone applications
 │   ├── web-<tool>/                    # Standalone Web app (Vite + React)
-│   └── <tool>-mobile/                 # Kotlin Multiplatform Gradle project
-│       ├── androidApp/                # Native Compose UI and Android APIs
-│       └── shared/src/
-│           ├── commonMain/            # Portable Kotlin logic
-│           └── commonTest/            # Common Kotlin tests
+│   ├── baby-monitor-signal/           # Cloudflare Worker signalling relay
+│   └── <tool>-mobile/                 # Kotlin Multiplatform + Compose Multiplatform project
+│       ├── shared/src/                # Portable Kotlin logic & commonTest
+│       ├── ui/src/                    # Shared Compose Multiplatform UI & resources
+│       ├── androidApp/                # Native Android platform APIs
+│       └── iosApp/                    # Native iOS platform APIs & Xcode host app
 ├── packages/
 │   ├── core/                          # Web computational engines + Vitest tests
 │   └── tsconfig/                      # Shared tsconfig bases
-├── tools/                             # Automation & scaffolding scripts
+├── tools/                             # Automation, release & scaffolding scripts
 ├── .agents/                           # System instructions & agent guidelines
 └── .github/workflows/                 # CI/CD pipelines
 ```
@@ -61,7 +64,8 @@ pnpm run nano-staged
 # Test AR Ruler Kotlin logic, lint Android, and assemble a debug APK
 pnpm run android:check
 
-# Check another native tool using its Gradle wrapper
+# Check another native tool via tools/android.ts or its Gradle wrapper
+pnpm exec tsx tools/android.ts check --app <tool-name>
 cd apps/<tool>-mobile
 ./gradlew :shared:jvmTest :androidApp:lintDebug :androidApp:assembleDebug
 ```

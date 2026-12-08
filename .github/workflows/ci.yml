@@ -35,7 +35,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Run Linter & Formatter Check
+      - name: Run Formatter Check
         run: pnpm run format:check
 
       - name: Run Typecheck
@@ -60,6 +60,16 @@ jobs:
           python3 tools/check_android_translations.py apps/sun-tracker-mobile
           python3 tools/check_android_translations.py apps/guitar-tuner-mobile
           python3 tools/check_android_translations.py apps/speedometer-mobile
+          python3 tools/check_android_translations.py apps/baby-monitor-mobile
+          python3 tools/release/asc-validate-listings.py
+
+      - name: Check Baby Monitor privacy policy is in sync
+        run: |
+          node apps/baby-monitor-signal/scripts/gen-privacy.mjs
+          if ! git diff --exit-code -- apps/baby-monitor-signal/src/privacy.ts; then
+            echo "::error::apps/baby-monitor-signal/src/privacy.ts is out of sync with docs/baby-monitor-privacy.md. Run 'node apps/baby-monitor-signal/scripts/gen-privacy.mjs' and commit the result."
+            exit 1
+          fi
 
       - name: Build Packages & Apps
         run: pnpm run build
@@ -165,6 +175,29 @@ jobs:
       - name: Verify shared engine, shared UI and app tests, lint and builds
         run: ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :ui:assembleAndroidDeviceTest
 
+      - name: Check release bundle with an ephemeral key (no repository secrets)
+        working-directory: .
+        shell: bash
+        env:
+          RELEASE_APP: sun-tracker
+        run: |
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/release-check.jks"
+          export ANDROID_KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
+          export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
+          export ANDROID_KEY_ALIAS=release-check
+          export ANDROID_VERSION_CODE=1
+          export ANDROID_VERSION_NAME=1.1.0-check
+          echo "::add-mask::$ANDROID_KEYSTORE_PASSWORD"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$ANDROID_KEYSTORE_PATH" \
+            -storetype JKS -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 3072 \
+            -validity 2 -dname 'CN=Disposable CI Release Check' \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD
+          export ANDROID_UPLOAD_CERTIFICATE_SHA256="$("$JAVA_HOME/bin/keytool" -exportcert \
+            -keystore "$ANDROID_KEYSTORE_PATH" -alias "$ANDROID_KEY_ALIAS" \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD | sha256sum | cut -d ' ' -f 1)"
+          bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
+
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v7
         with:
@@ -183,6 +216,8 @@ jobs:
             apps/sun-tracker-mobile/shared/build/reports/
             apps/sun-tracker-mobile/ui/build/reports/
             apps/sun-tracker-mobile/androidApp/build/reports/
+            release-check/verification.txt
+            release-check/release.json
           if-no-files-found: ignore
 
   verify-guitar-tuner:
@@ -256,6 +291,8 @@ jobs:
             apps/guitar-tuner-mobile/ui/build/reports/
             apps/guitar-tuner-mobile/ui/build/screens/
             apps/guitar-tuner-mobile/androidApp/build/reports/
+            release-check/verification.txt
+            release-check/release.json
           if-no-files-found: ignore
 
   verify-speedometer:
@@ -332,6 +369,80 @@ jobs:
             release-check/release.json
           if-no-files-found: ignore
 
+  verify-baby-monitor:
+    name: Baby Monitor Build, Lint & Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/baby-monitor-mobile
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-37.0 build-tools;36.0.0"
+          log-accepted-android-sdk-licenses: false
+
+      - name: Setup Gradle and validate wrapper
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Verify shared engine, UI, app unit tests, lint and builds
+        run: ./gradlew :shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest
+
+      - name: Check release bundle with an ephemeral key (no repository secrets)
+        working-directory: .
+        shell: bash
+        env:
+          RELEASE_APP: baby-monitor
+        run: |
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/release-check.jks"
+          export ANDROID_KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
+          export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
+          export ANDROID_KEY_ALIAS=release-check
+          export ANDROID_VERSION_CODE=1
+          export ANDROID_VERSION_NAME=1.0.0-check
+          echo "::add-mask::$ANDROID_KEYSTORE_PASSWORD"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$ANDROID_KEYSTORE_PATH" \
+            -storetype JKS -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 3072 \
+            -validity 2 -dname 'CN=Disposable CI Release Check' \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD
+          export ANDROID_UPLOAD_CERTIFICATE_SHA256="$("$JAVA_HOME/bin/keytool" -exportcert \
+            -keystore "$ANDROID_KEYSTORE_PATH" -alias "$ANDROID_KEY_ALIAS" \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD | sha256sum | cut -d ' ' -f 1)"
+          bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
+
+      - name: Upload installable debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: baby-monitor-mobile-debug-apk
+          path: apps/baby-monitor-mobile/androidApp/build/outputs/apk/debug/androidApp-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload verification reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: baby-monitor-mobile-verification-reports
+          path: |
+            apps/baby-monitor-mobile/shared/build/reports/
+            apps/baby-monitor-mobile/ui/build/reports/
+            apps/baby-monitor-mobile/androidApp/build/reports/
+            release-check/verification.txt
+            release-check/release.json
+          if-no-files-found: ignore
+
   # PR triggers stay unfiltered (see above); this cheap job picks the iOS apps a change touches,
   # so the macOS job only runs for iOS-relevant changes and is skipped otherwise.
   ios-changes:
@@ -364,7 +475,7 @@ jobs:
           esac
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, re
-          apps = ["sun-tracker", "ar-ruler", "guitar-tuner", "speedometer"]
+          apps = ["sun-tracker", "ar-ruler", "guitar-tuner", "speedometer", "baby-monitor"]
           files = open("files.txt").read().split()
           everything = re.compile(r"^(all|tools/release/build-ios\.sh|tools/release/apps\.py|\.github/workflows/ci\.yml)$")
           def touched(app):
@@ -400,7 +511,7 @@ jobs:
           sudo xcode-select --switch "$XCODE_APP"
           xcodebuild -version
 
-      - name: Check the Xcode project matches project.yml
+      - name: Check or generate Xcode project from project.yml
         shell: bash
         run: |
           curl --fail --location --silent --show-error --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" \
@@ -411,10 +522,21 @@ jobs:
           project="$(python3 tools/release/apps.py --ios project)"
           ios_dir="$(dirname "$project/$(python3 tools/release/apps.py --ios xcodeProject)")"
           (cd "$ios_dir" && "$xcodegen" generate --quiet)
-          if ! git diff --exit-code -- "$ios_dir" || [[ -n "$(git status --porcelain -- "$ios_dir")" ]]; then
-            git status --short -- "$ios_dir"
-            echo "::error::$ios_dir is out of sync with project.yml. Run 'xcodegen generate' ($XCODEGEN_VERSION) there and commit the result."
-            exit 1
+          if [[ "$(python3 tools/release/apps.py --ios needsXcodegen)" != true ]]; then
+            if ! git diff --exit-code -- "$ios_dir" || [[ -n "$(git status --porcelain -- "$ios_dir")" ]]; then
+              git status --short -- "$ios_dir"
+              echo "::error::$ios_dir is out of sync with project.yml. Run 'xcodegen generate' ($XCODEGEN_VERSION) there and commit the result."
+              exit 1
+            fi
+          fi
+
+      - name: Run iOS pre-build script
+        shell: bash
+        run: |
+          project="$(python3 tools/release/apps.py --ios project)"
+          script="$(python3 tools/release/apps.py --ios preBuildScript)"
+          if [[ -n "$script" ]]; then
+            bash "$project/$script"
           fi
 
       - name: Setup Java
@@ -430,7 +552,10 @@ jobs:
         shell: bash
         run: |
           args=()
-          if [[ "$RELEASE_APP" == guitar-tuner ]]; then args+=(-Ptuner.ios=true); fi
+          flags="$(python3 tools/release/apps.py --ios gradleFlags)"
+          if [[ -n "$flags" ]]; then
+            read -r -a args <<< "$flags"
+          fi
           cd "$(python3 tools/release/apps.py --ios project)"
           ./gradlew ${args[@]+"${args[@]}"} :shared:iosSimulatorArm64Test :ui:iosSimulatorArm64Test
 
@@ -441,7 +566,7 @@ jobs:
           xcodebuild build -project "$project/$(python3 tools/release/apps.py --ios xcodeProject)" \
             -scheme "$(python3 tools/release/apps.py --ios scheme)" -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/DerivedData" \
-            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
+            -packageAuthorizationProvider netrc ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
 
       - name: Upload verification reports
         if: failure()

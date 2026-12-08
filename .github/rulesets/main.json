@@ -49,6 +49,22 @@
           {
             "context": "Android Build, Lint & Shared Tests",
             "integration_id": 15368
+          },
+          {
+            "context": "Sun Tracker Build, Lint & Tests",
+            "integration_id": 15368
+          },
+          {
+            "context": "Guitar Tuner Build, Lint & Tests",
+            "integration_id": 15368
+          },
+          {
+            "context": "Speedometer Build, Lint & Tests",
+            "integration_id": 15368
+          },
+          {
+            "context": "Baby Monitor Build, Lint & Tests",
+            "integration_id": 15368
           }
         ]
       }

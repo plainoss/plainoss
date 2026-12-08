@@ -5,7 +5,7 @@
   "license": "MIT",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test android.test.ts"
+    "test": "tsx --test *.test.ts"
   },
   "devDependencies": {
     "@plainoss/tsconfig": "workspace:*",

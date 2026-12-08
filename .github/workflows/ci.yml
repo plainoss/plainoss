@@ -56,11 +56,11 @@ jobs:
 
       - name: Check Android translations and store listings
         run: |
-          python3 tools/check_android_translations.py apps/ar-ruler-mobile
-          python3 tools/check_android_translations.py apps/sun-tracker-mobile
-          python3 tools/check_android_translations.py apps/guitar-tuner-mobile
-          python3 tools/check_android_translations.py apps/speedometer-mobile
-          python3 tools/check_android_translations.py apps/baby-monitor-mobile
+          python3 tools/check_android_translations.py apps/ar-ruler-mobile --check-ios-lproj
+          python3 tools/check_android_translations.py apps/sun-tracker-mobile --check-ios-lproj
+          python3 tools/check_android_translations.py apps/guitar-tuner-mobile --check-ios-lproj
+          python3 tools/check_android_translations.py apps/speedometer-mobile --check-ios-lproj
+          python3 tools/check_android_translations.py apps/baby-monitor-mobile --check-ios-lproj
           python3 tools/release/asc-validate-listings.py
 
       - name: Check Baby Monitor privacy policy is in sync
@@ -478,7 +478,7 @@ jobs:
           import json, re
           apps = ["sun-tracker", "ar-ruler", "guitar-tuner", "speedometer", "baby-monitor"]
           files = open("files.txt").read().split()
-          everything = re.compile(r"^(all|tools/release/build-ios\.sh|tools/release/apps\.py|\.github/workflows/ci\.yml)$")
+          everything = re.compile(r"^(all|tools/release/build-ios\.sh|tools/release/apps\.py|\.github/workflows/ci\.yml|(mobile-build-logic|packages/kmp-foundation)/.*)$")
           def touched(app):
               pattern = re.compile(rf"^apps/{app}-mobile/(iosApp|ui|shared|gradle)/|"
                                    rf"^apps/{app}-mobile/[^/]+\.(kts|properties|toml)$")

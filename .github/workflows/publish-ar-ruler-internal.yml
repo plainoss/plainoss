@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "apps/ar-ruler-mobile/**"
+      - "mobile-build-logic/**"
+      - "packages/kmp-foundation/**"
       - "tools/release/**"
       - ".github/workflows/publish-ar-ruler-internal.yml"
       - ".github/workflows/android-internal.yml"

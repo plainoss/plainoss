@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "apps/guitar-tuner-mobile/**"
+      - "mobile-build-logic/**"
+      - "packages/kmp-foundation/**"
       - "tools/release/**"
       - ".github/workflows/publish-guitar-tuner-internal.yml"
       - ".github/workflows/android-internal.yml"

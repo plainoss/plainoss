@@ -1,0 +1,4 @@
+"qr.simulator" = "Simülatörde kamera kullanılamıyor.\nBunun yerine 6 haneli kodu kullanın.";
+"qr.denied" = "Kamera erişimi kapalı.\nAyarlar'dan izin verin veya 6 haneli kodu kullanın.";
+"qr.no_camera" = "Kamera bulunamadı.\nBunun yerine 6 haneli kodu kullanın.";
+"qr.busy" = "Kamera meşgul.\nBunun yerine 6 haneli kodu kullanın.";

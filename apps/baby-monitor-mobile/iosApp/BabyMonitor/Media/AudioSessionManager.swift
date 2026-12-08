@@ -23,7 +23,6 @@ final class AudioSessionManager {
 
     /** Serial queue for all blocking audio work: session activation, engine start/stop, WebRTC recording. */
     static let queue = DispatchQueue(label: "app.plainoss.babymonitor.audio", qos: .userInitiated)
-    private static let queueKey = DispatchSpecificKey<Bool>()
 
     /** Posted (on [queue]) after the session came back from an interruption or a reset; restart engines. */
     static let didResume = Notification.Name("app.plainoss.babymonitor.audioSessionDidResume")
@@ -44,7 +43,6 @@ final class AudioSessionManager {
     private var observers: [NSObjectProtocol] = []
 
     private init() {
-        Self.queue.setSpecific(key: Self.queueKey, value: true)
         let center = NotificationCenter.default
         observers.append(center.addObserver(forName: AVAudioSession.interruptionNotification, object: session, queue: nil) { [weak self] note in
             let type = (note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt).flatMap(AVAudioSession.InterruptionType.init(rawValue:))
@@ -58,9 +56,6 @@ final class AudioSessionManager {
             Self.queue.async { self?.onRouteChange(reason) }
         })
     }
-
-    /** True when called on [queue]. */
-    static var onQueue: Bool { DispatchQueue.getSpecific(key: queueKey) == true }
 
     /** Activates the session for [client], asynchronously on [queue]. */
     func acquire(_ client: Client) {

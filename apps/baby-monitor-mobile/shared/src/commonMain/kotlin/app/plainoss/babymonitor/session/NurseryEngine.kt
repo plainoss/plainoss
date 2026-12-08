@@ -136,7 +136,7 @@ class NurseryEngine(
     private val hearsViewers = mutableMapOf<String, Boolean>()
     /** What the last status told them, and when: changes go out at most every [HEARS_MIN_MS]. */
     private var hearsSent: HearsReport? = null
-    private var hearsSentAt = 0L
+    private var hearsSentAt = Long.MIN_VALUE / 2
 
     /** What the statuses tell the parents that show it, if any do. */
     private data class HearsReport(val heard: Heard, val top: List<HeardSound>?)
@@ -149,7 +149,7 @@ class NurseryEngine(
     /** Parents whose monitor screen is open ([Command.SCREEN]): quiet statuses come every [SCREEN_STATUS_MS]. */
     private val screenViewers = mutableSetOf<String>()
     private var alertStartedAt = 0L
-    private var lastStatusSent = 0L
+    private var lastStatusSent = Long.MIN_VALUE / 2
     private var lastStateSent: SessionState? = null
     private var running = false
 
@@ -243,10 +243,10 @@ class NurseryEngine(
         if (!running) return
         fedAtLastScores = samplesFed
         stalled = false
-        val now = clock()
-        // The detector times windows monotonically: a wall clock set back mustn't keep an alert from ending.
-        val change = detector.add(scores, roomLevel.takeSeconds(), elapsed())
-        heard.add(scores, now)
+        val mono = elapsed()
+        // The detector and heard tracker time windows monotonically: a wall clock set back mustn't keep an alert or sound from ending.
+        val change = detector.add(scores, roomLevel.takeSeconds(), mono)
+        heard.add(scores, mono)
         _ui.update { it.copy(state = detector.state) }
         when (change) {
             AlertDetector.Change.STARTED -> detectionStarted()
@@ -264,7 +264,7 @@ class NurseryEngine(
     private fun sendHearsIfChanged() {
         val report = hearsReport() ?: return
         if (report == hearsSent) return
-        if (clock() - hearsSentAt < HEARS_MIN_MS) return
+        if (elapsed() - hearsSentAt < HEARS_MIN_MS) return
         sendStatus(force = true)
     }
 
@@ -395,7 +395,7 @@ class NurseryEngine(
     private fun sendStatus(force: Boolean) {
         if (link == null) return
         val u = _ui.value
-        val now = clock()
+        val mono = elapsed()
         val changed = lastStateSent != u.state
         // Quiet nights send a status every 15 s (the parent treats 40 s of silence as a lost link); while there is noise,
         // the level goes out twice a second for the parent's meter.
@@ -405,8 +405,8 @@ class NurseryEngine(
             screenViewers.isNotEmpty() -> SCREEN_STATUS_MS
             else -> QUIET_STATUS_MS
         }
-        if (!force && !changed && now - lastStatusSent < interval) return
-        lastStatusSent = now
+        if (!force && !changed && mono - lastStatusSent < interval) return
+        lastStatusSent = mono
         lastStateSent = u.state
         broadcast(status())
     }
@@ -414,11 +414,11 @@ class NurseryEngine(
     /** How things stand here, for the parents (with what this phone hears while one shows it). */
     private fun status(): Status {
         val u = _ui.value
-        val now = clock()
+        val mono = elapsed()
         val hears = hearsReport()
         if (hears != null) {
             hearsSent = hears
-            hearsSentAt = now
+            hearsSentAt = mono
         }
         return (
             Status(
@@ -426,7 +426,7 @@ class NurseryEngine(
                 camera = u.cameraOn, talk = u.parentTalking, since = u.startedAt,
                 glowLevel = u.light.level, torch = u.light.torch, front = u.frontCamera,
                 canFlip = platform.media.cameras.canFlip, hasTorch = platform.media.cameras.hasTorch,
-                torchLeftS = if (u.light.torch && torchOffAt > 0) ((torchOffAt - now) / 1000).toInt().coerceAtLeast(0) else 0,
+                torchLeftS = if (u.light.torch && torchOffAt > 0) ((torchOffAt - mono) / 1000).toInt().coerceAtLeast(0) else 0,
                 problem = u.problem,
                 hears = hears?.heard, top = hears?.top,
             )
@@ -620,7 +620,7 @@ class NurseryEngine(
         torchJob?.cancel()
         torchOffAt = 0
         if (l.torch) {
-            torchOffAt = clock() + TORCH_MS
+            torchOffAt = elapsed() + TORCH_MS
             torchJob = scope.launch {
                 delay(TORCH_MS)
                 setLight(_ui.value.light.copy(torch = false))

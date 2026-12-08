@@ -13,6 +13,7 @@ node scripts/smoke.mjs https://babymonitor.plainoss.app
 
 - **Deploy before shipping.** Deploy server changes before shipping app versions that depend on them. Protocol changes must stay backwards compatible: old apps stay installed for months.
 - **TURN relay (optional).** Create a TURN key in the Cloudflare dashboard (Realtime → TURN), then run `npx wrangler secret put TURN_KEY_ID` and `npx wrangler secret put TURN_KEY_API_TOKEN`. Without these secrets the server hands out STUN only:
+
   - same Wi‑Fi works;
   - most cross-network pairs work;
   - phones behind strict carrier NAT (CGNAT) can't get live sound or video, though alerts still arrive.
@@ -70,6 +71,12 @@ All App content declarations are filled in: privacy policy, no ads, sign-in deta
 
 On the iPad: camera flips while filming, and an iOS-parent talk-back test.
 
+### Version history (1.0.2 – 1.0.8)
+
+- **1.0.2 – 1.0.6:** Post-launch fixes and Polish/verification updates across the signalling Worker, shared session engines, and Android/iOS platform layers.
+- **1.0.7 (7 December 2026):** Parent always plays through the loudspeaker (connected headsets/Bluetooth still take over; removed the loudspeaker toggle); a parent phone that lost its pairing can pair again with the same key on approval; iOS audio route fixes so headphones unplug back to the loudspeaker rather than the earpiece.
+- **1.0.8 (7 December 2026):** Unified parent start screen (`BabyPhones` picker after pairing, interrupted sessions, or switching), warning notification and chime when a session finds the baby phone not listening after Start or in the background, and monotonic-clock / iOS-Android audio & packaging parity fixes.
+
 ## Store listing
 
 Listings in 23 locales are in `androidApp/src/main/play/listings/`:
@@ -87,7 +94,7 @@ To re-render after UI or string changes:
 
 ## Play Console: first release (manual)
 
-1. **Create the app** in Console (account slot `/u/1/`): Baby Monitor, App, Free, default language en-US.
+1. **Create the app** in Console (account slot `/u/0/`): Baby Monitor, App, Free, default language en-US.
 2. **Grant API access.** Add the app to the `play-sun-tracker` service account's app permissions so that `tools/release/upload-listing.py` and the Play publisher can use it.
 3. **Privacy policy URL:** `https://babymonitor.plainoss.app/privacy`, served by the Worker. After editing `docs/baby-monitor-privacy.md`, run `node scripts/gen-privacy.mjs` in `apps/baby-monitor-signal` and deploy. The data deletion link is `https://babymonitor.plainoss.app/privacy#delete-your-data`.
 4. **App access:** all features are available without special access. Explain that the app needs two phones; reviewers can install it on two devices, or on one device plus an emulator.
@@ -101,11 +108,12 @@ To re-render after UI or string changes:
    - **Deletion:** users can delete their data by unpairing or uninstalling.
    - **Re-check:** review this answer against the current Play definitions before submitting.
 9. **Foreground service declarations.** Each needs a short video showing the feature.
+
    - `microphone` (nursery phone, user-started monitoring session, screen off);
    - `camera` (nursery phone, live video only while a parent watches);
    - `mediaPlayback` (parent phone: plays the nursery's live sound and keeps the alert connection while monitoring).
 
-   The FGS declaration videos can be unlisted YouTube uploads (see `play-console-setup` memory).
+   The FGS declaration videos can be unlisted YouTube uploads.
 
 10. **Full-screen intent (`USE_FULL_SCREEN_INTENT`):** declare it as an alarm-like use: crying and connection-lost alerts. If Play rejects it, the app falls back to high-priority notifications without code changes. Users can still grant it in system settings.
 11. **`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`:** core function is overnight monitoring, and OEM battery managers stop the connection. Justify it in the declaration, or remove the direct prompt and keep only the settings link.

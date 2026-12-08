@@ -64,7 +64,25 @@ kotlin {
     }
 }
 
+val composeResourceDir = layout.buildDirectory.dir("generated/composeResourceSources")
+val composeResourceSources = tasks.register<Sync>("composeResourceSources") {
+    val source = layout.projectDirectory.dir("src/commonMain/composeResources")
+    from(source)
+    from(source.dir("values-in")) { into("values-id") }
+    from(source.dir("values-zh")) { into("values-zh-rCN") }
+    from(source.dir("values-zh-rTW")) { into("values-b+zh+Hant") }
+    into(composeResourceDir)
+}
+// The resource tasks read the folder by path, so they need the copy to run first.
+tasks.matching { it.name.endsWith("ForCommonMain") && it.name != composeResourceSources.name }.configureEach {
+    dependsOn(composeResourceSources)
+}
+
 compose.resources {
+    customDirectory(
+        sourceSetName = "commonMain",
+        directoryProvider = composeResourceSources.flatMap { composeResourceDir },
+    )
     packageOfResClass = "app.plainoss.babymonitor.ui.res"
     publicResClass = false
 }

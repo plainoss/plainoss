@@ -84,7 +84,7 @@ android {
     }
 
     packaging {
-        resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        resources.excludes += listOf("/META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin", "META-INF/*.version")
         // Uncompressed, page-aligned native libraries (16 KB pages on Android 15+ devices).
         jniLibs.useLegacyPackaging = false
     }

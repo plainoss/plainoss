@@ -29,6 +29,8 @@ import platform.UIKit.UIDeviceBatteryStateDidChangeNotification
 import platform.UIKit.UIScreen
 import platform.darwin.dispatch_get_main_queue
 import platform.darwin.NSObjectProtocol
+import platform.posix.CLOCK_MONOTONIC_RAW
+import platform.posix.clock_gettime_nsec_np
 
 /**
  * iOS [DevicePlatform]: battery from UIDevice battery monitoring, network reachability from NWPathMonitor,
@@ -126,6 +128,9 @@ class IosDevicePlatform(private val vibrator: (LongArray) -> Unit) : DevicePlatf
     override fun vibrate(pattern: LongArray) = vibrator(pattern)
 
     override fun nowMs(): Long = (NSDate().timeIntervalSince1970 * 1000.0).toLong()
+
+    /** Counts deep sleep too, matching Android's `SystemClock.elapsedRealtime()`. */
+    override fun elapsedMs(): Long = (clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW.toUInt()) / 1_000_000uL).toLong()
 
     /** Stops observing (tests); the app keeps one instance for its lifetime. */
     fun dispose() {

@@ -77,6 +77,7 @@ class AndroidSound(private val context: Context, private val vibration: AndroidV
     }
 
     private fun requestFocus(attrs: AudioAttributes) {
+        abandonFocus()
         val request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
             .setAudioAttributes(attrs)
             .setOnAudioFocusChangeListener { }

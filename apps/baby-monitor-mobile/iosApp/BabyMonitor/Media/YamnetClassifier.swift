@@ -78,7 +78,25 @@ final class YamnetClassifier: NSObject, SoundClassifier {
     }
 
     func feed(pcm: KotlinShortArray, count: Int32) {
-        feed(IosBridge.shared.dataFrom(pcm: pcm, count: count))
+        let total = min(Int(count), Int(pcm.size))
+        guard total > 0 else { return }
+        let startOffset = max(0, total - Self.window)
+        let take = total - startOffset
+        var window: [Float]?
+        lock.lock()
+        guard onScores != nil else { lock.unlock(); return }
+        let first = min(take, Self.window - ringPos)
+        ring.withUnsafeMutableBufferPointer { buf in
+            let base = buf.baseAddress!
+            IosBridge.shared.writeShorts(pcm: pcm, offset: Int32(startOffset), count: Int32(first), dest: base.advanced(by: ringPos))
+            if take > first {
+                IosBridge.shared.writeShorts(pcm: pcm, offset: Int32(startOffset + first), count: Int32(take - first), dest: base)
+            }
+        }
+        ringPos = (ringPos + take) % Self.window
+        window = advanceRingLocked(samples: take)
+        lock.unlock()
+        if let window { queue.async { [weak self] in self?.classifyAndReport(window) } }
     }
 
     /** 16 kHz mono 16-bit little-endian PCM. Called on the microphone queue: copies, never blocks on the model. */
@@ -96,17 +114,20 @@ final class YamnetClassifier: NSObject, SoundClassifier {
                 ringPos = (ringPos + 1) % Self.window
             }
         }
-        filled = min(Self.window, filled + n)
-        sinceLast += n
-        if filled >= Self.window, sinceLast >= Self.hop, !busy {
-            sinceLast = 0
-            busy = true
-            let pos = ringPos
-            window = (0..<Self.window).map { Float(ring[(pos + $0) % Self.window]) / 32768 }
-        }
+        window = advanceRingLocked(samples: n)
         lock.unlock()
-        guard let window else { return }
-        queue.async { [weak self] in self?.classifyAndReport(window) }
+        if let window { queue.async { [weak self] in self?.classifyAndReport(window) } }
+    }
+
+    /** Updates ring counters under [lock] and returns the next 0.975 s window when ready. */
+    private func advanceRingLocked(samples: Int) -> [Float]? {
+        filled = min(Self.window, filled + samples)
+        sinceLast += samples
+        guard filled >= Self.window, sinceLast >= Self.hop, !busy else { return nil }
+        sinceLast = 0
+        busy = true
+        let pos = ringPos
+        return (0..<Self.window).map { Float(ring[(pos + $0) % Self.window]) / 32768 }
     }
 
     private func classifyAndReport(_ window: [Float]) {

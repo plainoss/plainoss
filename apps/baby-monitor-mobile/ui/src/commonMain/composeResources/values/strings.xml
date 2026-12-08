@@ -26,7 +26,6 @@
     <string name="pair_show_title">Scan this with your phone</string>
     <string name="pair_show_body">On your phone, open Baby Monitor and choose “Parent phone”.</string>
     <string name="pair_or_code">or type this code</string>
-    <!-- %1$s is a time like 9:41 (minutes:seconds). -->
     <string name="pair_waiting">Waiting for your phone…</string>
     <string name="pair_preparing">Getting a code…</string>
     <string name="pair_failed_network">Can't reach the pairing service. Check the internet connection on this phone.</string>

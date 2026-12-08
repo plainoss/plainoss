@@ -40,7 +40,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,9 +49,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
@@ -67,8 +64,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
-import kotlin.math.PI
-import kotlin.math.sin
 
 /** A full-height screen with safe-area padding and the theme background. Scrolls when content is taller. */
 @Composable
@@ -306,31 +301,6 @@ fun HoldButton(text: String, onHeld: () -> Unit, modifier: Modifier = Modifier, 
 
 private val Bm_alertFill = Color(0x66FF8F7A)
 
-/** The breathing rings: the sound level swells them; the dashed ring is the alert line. */
-@Composable
-fun SoundRings(level: Float, threshold: Float, alert: Boolean, modifier: Modifier = Modifier, history: FloatArray? = null) {
-    val c = Bm.c
-    val t = rememberInfiniteTransition()
-    val breath by t.animateFloat(0f, (2 * PI).toFloat(), infiniteRepeatable(tween(7000, easing = LinearEasing), RepeatMode.Restart))
-    val shown by animateFloatAsState(level, tween(140))
-    val color = if (alert) c.alert else c.accent
-    Canvas(modifier) {
-        val cx = size.width / 2
-        val cy = size.height / 2
-        val base = minOf(size.width, size.height) * 0.25f
-        val b = sin(breath) * 0.035f
-        val spread = 1.15f
-        drawCircle(c.muted.copy(alpha = 0.55f), radius = base * (1 + threshold * spread), center = Offset(cx, cy),
-            style = Stroke(1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 6.dp.toPx()))))
-        for (i in 4 downTo 0) {
-            val lv = history?.let { h -> h.getOrNull(h.size - 1 - i * 6) } ?: shown * (1 - i * 0.12f)
-            val r = base * (1 + b + lv * spread) + i * 4.dp.toPx()
-            drawCircle(color.copy(alpha = (0.6f - i * 0.11f).coerceAtLeast(0.05f)), r, Offset(cx, cy), style = Stroke(if (i == 0) 3.dp.toPx() else 1.5.dp.toPx()))
-        }
-        drawCircle(color.copy(alpha = 0.12f), base * (1 + b + shown * spread), Offset(cx, cy))
-    }
-}
-
 /** A slow breathing dot, for the nursery night screen. */
 @Composable
 fun BreathingDot(color: Color, modifier: Modifier = Modifier) {
@@ -373,11 +343,3 @@ fun RowScope.Weighted(content: @Composable () -> Unit) = Box(Modifier.weight(1f)
 
 @Composable
 fun VSpace(h: Dp) = Spacer(Modifier.height(h))
-
-@Composable
-fun AutoDismiss(key: Any?, ms: Long, onDone: () -> Unit) {
-    LaunchedEffect(key) {
-        kotlinx.coroutines.delay(ms)
-        onDone()
-    }
-}

@@ -110,9 +110,17 @@ class ParentEngine(
     private val pendingIce = mutableListOf<Ice>()
     private var answerTimeout: Job? = null
     private var callRetry = 0
-    private var wantedUntil = 0L
-    /** After an alert the parent hears the nursery for a while, even in "Alerts only". */
+    /** Monotonic: how long a call stays open past its need ([LINGER_MS]). */
+    private var wantedUntil = Long.MIN_VALUE / 2
+    /** Monotonic: after an alert the parent hears the nursery for a while, even in "Alerts only". */
     private var hearUntil = 0L
+    /** Monotonic deadlines for UI/engine state (`mutedUntil`, `snoozedUntil`, `sending`, `torchOffAt`, video). */
+    private var mutedUntilAt = 0L
+    private var snoozedUntilAt = 0L
+    private var sendingUntilAt = 0L
+    private var torchOffAtMono = 0L
+    private var videoEndsAtMono = 0L
+    private var videoRequestedAtMono = 0L
     /** The parent stopped the running alert's sound ([stopAlertSound]); the next alert plays again. */
     private var alertSoundStopped = false
     private var nurseryEnded = false
@@ -148,7 +156,8 @@ class ParentEngine(
     private var lowBatteryWarned = false
     private var problemWarned: NurseryProblem? = null
     private var alarmOn: AlarmKind? = null
-    private var alarmSentAt = 0L
+    /** Monotonic: when the last alarm confirmation went to the nursery. */
+    private var alarmSentAt = Long.MIN_VALUE / 2
     private val howlDetector = HowlDetector()
     private val howlLock = Mutex()
     private val howlGuard = HowlGuard()
@@ -331,11 +340,14 @@ class ParentEngine(
 
     private fun onStatus(s: Status) {
         val now = clock()
+        val mono = elapsed()
         babyHeard = true
-        heardAt = elapsed()
+        heardAt = mono
         // A status comes from a running session: whatever said it ended (a goodbye that crossed a reconnect) is past.
         nurseryEnded = false
         if (s.state != SessionState.QUIET) lastNoisyAt = heardAt
+        sendingUntilAt = 0L
+        torchOffAtMono = if (s.torch && s.torchLeftS > 0) mono + s.torchLeftS * 1000L else 0L
         _ui.update {
             it.copy(
                 nurseryOnline = true,
@@ -378,20 +390,22 @@ class ParentEngine(
         // A test alert never replaces a real one.
         if (test && current != null && !current.test) return
         val now = clock()
-        alertAt = elapsed()
+        val mono = elapsed()
+        alertAt = mono
         _ui.update { it.copy(alert = AlertUi(a.startedAt, test, a.mode), state = SessionState.ALERT, stateSince = now) }
         alertSoundStopped = false
-        hearUntil = maxOf(hearUntil, now + ALERT_LISTEN_MS)
-        wantCall(now + ALERT_LISTEN_MS)
+        hearUntil = maxOf(hearUntil, mono + ALERT_LISTEN_MS)
+        wantCall(mono + ALERT_LISTEN_MS)
         // A new alert always plays: whoever muted the sound while walking over should hear the next cry.
         // Muted after "I'm going": the parent is in the nursery. Unmuting would make the two phones echo and howl,
         // and an alarm there would wake the baby: a gentle chime and vibration instead, sound stays off.
-        val inNursery = !test && now < _ui.value.mutedUntil && _ui.value.goingMute
-        if (!test && !inNursery && _ui.value.mutedUntil > 0) {
+        val inNursery = !test && mono < mutedUntilAt && _ui.value.goingMute
+        if (!test && !inNursery && mutedUntilAt > 0) {
+            mutedUntilAt = 0L
             _ui.update { it.copy(mutedUntil = 0, goingMute = false) }
             updatePlayback()
         }
-        val snoozed = now < _ui.value.snoozedUntil
+        val snoozed = mono < snoozedUntilAt
         if (!snoozed || test) {
             val name = pairing.babyName
             val title = if (test) strings.testTitle else strings.alertTitle(a.mode, name)
@@ -424,14 +438,15 @@ class ParentEngine(
             if (!e.test) log(NightEvent.Alert(e.startedAt, e.endedAt, e.mode, alerted = true))
             return
         }
-        if (!alert.test) log(NightEvent.Alert(e.startedAt, e.endedAt, e.mode, alerted = clock() >= _ui.value.snoozedUntil))
+        val mono = elapsed()
+        if (!alert.test) log(NightEvent.Alert(e.startedAt, e.endedAt, e.mode, alerted = mono >= snoozedUntilAt))
         stopAlarm()
         platform.notifier.clearAlert()
         _ui.update { it.copy(alert = null, state = SessionState.QUIET, stateSince = clock()) }
         // A while longer to hear how things settle, unless the parent stopped the alert's sound.
         if (!alertSoundStopped) {
-            hearUntil = maxOf(hearUntil, clock() + AFTER_ALERT_MS)
-            wantCall(clock() + AFTER_ALERT_MS)
+            hearUntil = maxOf(hearUntil, mono + AFTER_ALERT_MS)
+            wantCall(mono + AFTER_ALERT_MS)
         }
     }
 
@@ -439,32 +454,43 @@ class ParentEngine(
 
     /** "I'm going": the alarm stops and the nursery sound mutes here, so it doesn't echo once you're in the room. */
     fun acknowledgeAlert() {
+        val now = clock()
+        val mono = elapsed()
         stopAlarm()
         platform.notifier.clearAlert()
-        _ui.update { it.copy(alert = it.alert?.copy(acknowledged = true), mutedUntil = clock() + GOING_MUTE_MS, goingMute = true) }
-        log(NightEvent.Action(clock(), "going"))
+        mutedUntilAt = mono + GOING_MUTE_MS
+        _ui.update { it.copy(alert = it.alert?.copy(acknowledged = true), mutedUntil = now + GOING_MUTE_MS, goingMute = true) }
+        log(NightEvent.Action(now, "going"))
         updatePlayback()
     }
 
     /** Mutes or unmutes the nursery's sound on this phone (alarms still sound). A mute ends by itself after a while. */
     fun setSoundMuted(muted: Boolean) {
-        _ui.update { it.copy(mutedUntil = if (muted) clock() + MANUAL_MUTE_MS else 0, goingMute = false) }
+        val now = clock()
+        val mono = elapsed()
+        mutedUntilAt = if (muted) mono + MANUAL_MUTE_MS else 0L
+        _ui.update { it.copy(mutedUntil = if (muted) now + MANUAL_MUTE_MS else 0, goingMute = false) }
         updatePlayback()
     }
 
     /** "Quiet 5 min": no alarm sounds for five minutes; alerts are still logged and shown. */
     fun snooze(minutes: Int = 5) {
+        val now = clock()
+        val mono = elapsed()
+        val duration = minutes * 60_000L
         stopAlarm()
         platform.notifier.clearAlert()
-        _ui.update { it.copy(snoozedUntil = clock() + minutes * 60_000L, alert = it.alert?.copy(acknowledged = true)) }
+        snoozedUntilAt = mono + duration
+        _ui.update { it.copy(snoozedUntil = now + duration, alert = it.alert?.copy(acknowledged = true)) }
     }
 
     fun setMode(mode: ListenMode) {
         // Choosing the mode that is already on changes nothing (stopping an alert's sound is [stopAlertSound]).
         if (mode == _ui.value.mode) return
+        val mono = elapsed()
         store.settings = store.settings.copy(listenMode = mode.name)
         _ui.update { it.copy(mode = mode) }
-        if (mode == ListenMode.LIVE) wantCall(clock()) else { wantedUntil = clock(); hearUntil = 0 }
+        if (mode == ListenMode.LIVE) wantCall(mono) else { wantedUntil = mono; hearUntil = 0 }
         updatePlayback()
     }
 
@@ -475,7 +501,7 @@ class ParentEngine(
     fun stopAlertSound() {
         alertSoundStopped = true
         hearUntil = 0
-        wantedUntil = clock()
+        wantedUntil = elapsed()
         updatePlayback()
     }
 
@@ -490,20 +516,25 @@ class ParentEngine(
         if (on == _ui.value.watching && pinned == _ui.value.videoPinned) return
         send(Command(Command.VIDEO, on))
         videoTimer?.cancel()
+        val now = clock()
+        val mono = elapsed()
         val minutes = store.settings.videoAutoStopMinutes
-        val endsAt = if (on && !pinned) clock() + minutes * 60_000L else 0L
+        val duration = minutes * 60_000L
+        videoEndsAtMono = if (on && !pinned) mono + duration else 0L
+        videoRequestedAtMono = if (on && !_ui.value.watching) mono else if (on) videoRequestedAtMono else 0L
+        val endsAt = if (on && !pinned) now + duration else 0L
         _ui.update {
             it.copy(
                 watching = on, videoPinned = on && pinned, videoEndsAt = endsAt, videoSound = on && it.videoSound,
                 videoActive = if (on) it.videoActive else false,
-                videoRequestedAt = if (on && !it.watching) clock() else if (on) it.videoRequestedAt else 0,
+                videoRequestedAt = if (on && !it.watching) now else if (on) it.videoRequestedAt else 0,
             )
         }
         if (on) {
-            log(NightEvent.Action(clock(), "video"))
-            wantCall(clock() + 60_000)
+            log(NightEvent.Action(now, "video"))
+            wantCall(mono + 60_000)
             if (!pinned) videoTimer = scope.launch {
-                delay(minutes * 60_000L)
+                delay(duration)
                 setWatching(false)
             }
         }
@@ -515,12 +546,13 @@ class ParentEngine(
      * just for this viewing; in "Hear everything" (or after an alert) turning it off is a mute.
      */
     fun setVideoSound(on: Boolean) {
-        val now = clock()
+        val mono = elapsed()
         if (on) {
+            mutedUntilAt = 0L
             _ui.update { it.copy(videoSound = it.watching, mutedUntil = 0, goingMute = false) }
         } else {
             _ui.update { it.copy(videoSound = false) }
-            if (hearing(now)) setSoundMuted(true)
+            if (hearing(mono)) setSoundMuted(true)
         }
         updatePlayback()
     }
@@ -529,7 +561,7 @@ class ParentEngine(
         if (on == _ui.value.talking) return
         _ui.update { it.copy(talking = on) }
         send(Command(Command.TALK, on))
-        if (on) wantCall(clock() + 60_000)
+        if (on) wantCall(elapsed() + 60_000)
         peer?.setTalking(on)
         applyPlaybackGain()
     }
@@ -554,8 +586,11 @@ class ParentEngine(
 
     /** The nursery's night light: screen glow brightness (0 = off) and flashlight. */
     fun setLight(light: NightLight) {
+        val now = clock()
+        val mono = elapsed()
         send(Command(Command.GLOW, light.on, level = light.level, torch = light.torch))
-        _ui.update { it.copy(light = light, sending = clock() + SEND_TIMEOUT_MS) }
+        sendingUntilAt = mono + SEND_TIMEOUT_MS
+        _ui.update { it.copy(light = light, sending = now + SEND_TIMEOUT_MS) }
     }
 
     /** Films with the nursery's other camera. */
@@ -568,7 +603,7 @@ class ParentEngine(
     /** The app moved to the background or came back; iOS needs the call to stay alive while away. */
     fun setInBackground(background: Boolean) {
         inBackground = background
-        if (background && keepCallInBackground) wantCall(clock())
+        if (background && keepCallInBackground) wantCall(elapsed())
         updatePlayback()
         updateHears()
         updateScreen()
@@ -677,18 +712,18 @@ class ParentEngine(
     }
 
     private fun onHowl() {
-        val now = clock()
+        val mono = elapsed()
         // Only this phone's own playback can howl here; a muted phone hears another parent's howl.
-        if (!hearing(now) || now < _ui.value.mutedUntil) return
-        if (!howlGuard.onHowl(now)) return
+        if (!hearing(mono) || mono < mutedUntilAt) return
+        if (!howlGuard.onHowl(mono)) return
         applyPlaybackGain()
     }
 
     /** Hear the nursery only when it matters; otherwise the stream stays silent. */
     private fun updatePlayback() {
-        val now = clock()
-        val hear = hearing(now)
-        peer?.setPlaybackMuted(!hear || now < _ui.value.mutedUntil)
+        val mono = elapsed()
+        val hear = hearing(mono)
+        peer?.setPlaybackMuted(!hear || mono < mutedUntilAt)
         _ui.update {
             val heard = hear && it.call == CallState.LIVE
             it.copy(hearing = heard, alertSound = heard && it.mode != ListenMode.LIVE && !chosenSound(it))
@@ -771,12 +806,12 @@ class ParentEngine(
         answerTimeout?.cancel()
         if (s != null && _ui.value.signalUp) send(Hangup(s))
         _ui.update { it.copy(call = CallState.OFF, hearing = false, videoActive = false, videoHandle = null, relayed = false, roundTripMs = null) }
-        if (retry && running && callWanted(clock())) {
+        if (retry && running && callWanted(elapsed())) {
             val wait = CALL_RETRY_MS[minOf(callRetry, CALL_RETRY_MS.lastIndex)]
             callRetry++
             scope.launch {
                 delay(wait)
-                if (peer == null && callWanted(clock()) && _ui.value.nurseryOnline && channelUp()) openCall()
+                if (peer == null && callWanted(elapsed()) && _ui.value.nurseryOnline && channelUp()) openCall()
             }
         }
     }
@@ -798,7 +833,7 @@ class ParentEngine(
         val link = updateLink()
         when (link) {
             // Only a link that was up can be lost: waiting for a nursery phone that hasn't started isn't an alarm.
-            is LinkStatus.Lost -> if (alarmOn == null && now >= u.snoozedUntil && _ui.value.everConnected) {
+            is LinkStatus.Lost -> if (alarmOn == null && mono >= snoozedUntilAt && _ui.value.everConnected) {
                 startAlarm(AlarmKind.CONNECTION_LOST)
                 // Blame the right phone: without internet here, the baby phone may be fine.
                 if (_ui.value.networkUp) platform.notifier.showAlert(strings.lostTitle, strings.lostBody, AlarmKind.CONNECTION_LOST)
@@ -820,26 +855,42 @@ class ParentEngine(
 
         // Open or close the call as needed.
         u = _ui.value
-        val wanted = callWanted(now)
+        val wanted = callWanted(mono)
         if (wanted && peer == null && u.nurseryOnline && channelUp() && callRetry == 0) openCall()
-        if (!wanted && peer != null && now - wantedUntil > LINGER_MS) closeCall(retry = false)
+        if (!wanted && peer != null && mono - wantedUntil > LINGER_MS) closeCall(retry = false)
 
-        // Live level from the call while it runs.
-        peer?.let { p ->
-            val stats = p.currentStats()
-            _ui.update {
-                it.copy(
-                    level = stats.inboundAudioLevel ?: it.level,
-                    relayed = stats.relayed,
-                    roundTripMs = stats.roundTripMs,
-                )
-            }
+        // Live level from the call while it runs, plus monotonic deadlines projected onto the wall clock.
+        val stats = peer?.currentStats()
+        _ui.update {
+            it.copy(
+                level = stats?.inboundAudioLevel ?: it.level,
+                relayed = stats?.relayed ?: it.relayed,
+                roundTripMs = stats?.roundTripMs ?: it.roundTripMs,
+                mutedUntil = wallDeadline(mutedUntilAt, mono, now, it.mutedUntil),
+                snoozedUntil = wallDeadline(snoozedUntilAt, mono, now, it.snoozedUntil),
+                sending = wallDeadline(sendingUntilAt, mono, now, it.sending),
+                torchOffAt = wallDeadline(torchOffAtMono, mono, now, it.torchOffAt),
+                videoEndsAt = wallDeadline(videoEndsAtMono, mono, now, it.videoEndsAt),
+                videoRequestedAt = wallPast(videoRequestedAtMono, mono, now, it.videoRequestedAt),
+            )
         }
-        if (howlGuard.tick(now)) applyPlaybackGain()
+        if (howlGuard.tick(mono)) applyPlaybackGain()
         // The nursery holds new alerts while this alarm rings, and forgets that unless reminded.
-        if (alarmOn != null && now - alarmSentAt >= ALARM_REPEAT_MS) sendAlarm(true)
+        if (alarmOn != null && mono - alarmSentAt >= ALARM_REPEAT_MS) sendAlarm(true)
         updatePlayback()
         updateConn()
+    }
+
+    private fun wallDeadline(deadlineMono: Long, mono: Long, now: Long, currentWall: Long): Long = when {
+        deadlineMono <= 0L || mono >= deadlineMono -> 0L
+        currentWall > 0L && kotlin.math.abs((now + (deadlineMono - mono)) - currentWall) < 1_000L -> currentWall
+        else -> now + (deadlineMono - mono)
+    }
+
+    private fun wallPast(startMono: Long, mono: Long, now: Long, currentWall: Long): Long = when {
+        startMono <= 0L -> 0L
+        currentWall > 0L && kotlin.math.abs((now - (mono - startMono)) - currentWall) < 1_000L -> currentWall
+        else -> now - (mono - startMono)
     }
 
     /**
@@ -860,7 +911,7 @@ class ParentEngine(
         // so a real loss alarms 30–45 s after the baby phone was last heard, while this phone's own brief network
         // change (found within 5–20 s, reconnected at once) recovers before it.
         if (stale) linkMonitor.badSinceAtLeast(heard + if (screenAsked) NurseryEngine.SCREEN_STATUS_MS else NurseryEngine.QUIET_STATUS_MS)
-        // Unpaired is over on purpose too: no alarm for a pairing that no longer exists.
+        // Unpaired ends monitoring via onUnpaired() (which sounds the alarm immediately once monitored), so LinkMonitor doesn't also run a 30 s loss timer.
         // No network on this phone means nothing can arrive, even before the old socket notices it's dead.
         val link = linkMonitor.update(mono, u.signalUp && u.networkUp, u.nurseryOnline && babyHeard && !stale, nurseryEnded || u.unpaired).toWall(mono)
         val monitored = !u.everConnected && link == LinkStatus.Ok
@@ -958,7 +1009,7 @@ class ParentEngine(
     }
 
     private fun sendAlarm(on: Boolean) {
-        alarmSentAt = clock()
+        alarmSentAt = elapsed()
         send(Command(Command.ALARM, on))
     }
 

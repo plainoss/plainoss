@@ -51,7 +51,7 @@ Each phone keeps in its private app storage:
 - your settings;
 - on the parent phone, a night log for the "Tonight" list on the monitor screen. It holds only what happened and when, such as "crying at 02:47 for 3 minutes" or "connection lost at 03:10", and no audio, video or sound levels. The log is kept for 7 days.
 
-Android cloud backup and device transfer are disabled for this data. Uninstalling the app removes it.
+Android cloud backup and device transfer are disabled for this data. On iOS, pairing details and the signing key stay in the Keychain (`ThisDeviceOnly`) and are excluded from iCloud backup and device transfer, while settings and the night log live in `UserDefaults`, which iOS includes in device backups. Uninstalling the app removes its local data.
 
 ## Notifications
 

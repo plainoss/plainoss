@@ -1,0 +1,3 @@
+/* Generated from mic_body in ui/src/commonMain/composeResources. */
+"CFBundleDisplayName" = "Plain Tuner";
+"NSMicrophoneUsageDescription" = "মাইক্রোফোনের শব্দ এই ফোনেই সরাসরি বিশ্লেষণ হয়। কিছুই রেকর্ড হয় না বা কোথাও পাঠানো হয় না।";

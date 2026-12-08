@@ -16,7 +16,6 @@
     <plurals name="hint_too_high">
         <item quantity="other">Terlalu tinggi · kendurkan %1$d semitone</item>
     </plurals>
-    <string name="hint_hearing">Terdengar %1$s</string>
     <string name="hint_all_done">Semua senar sudah pas</string>
     <string name="hint_too_noisy">Terlalu bising untuk mendengar nada yang jelas. Dekatkan ponsel ke gitar.</string>
     <string name="hint_not_a_string">Terdengar %1$s, jauh dari semua senar tuning ini. Ketuk senar yang sedang Anda setel.</string>

@@ -18,7 +18,6 @@
         <item quantity="one">खूप उंच · %1$d सेमीटोन सैल करा</item>
         <item quantity="other">खूप उंच · %1$d सेमीटोन सैल करा</item>
     </plurals>
-    <string name="hint_hearing">ऐकू येत आहे: %1$s</string>
     <string name="hint_all_done">सर्व तारा ट्यूनमध्ये</string>
     <string name="hint_too_noisy">खूप आवाज आहे, स्पष्ट स्वर ऐकू येत नाही. फोन गिटारच्या आणखी जवळ धरा.</string>
     <string name="hint_not_a_string">ऐकू येत आहे: %1$s, या ट्यूनिंगच्या कोणत्याही तारेजवळ नाही. तुम्ही ट्यून करत असलेल्या तारेवर टॅप करा.</string>

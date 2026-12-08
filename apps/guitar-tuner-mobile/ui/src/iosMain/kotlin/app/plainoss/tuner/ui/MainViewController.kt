@@ -20,6 +20,7 @@ import kotlinx.coroutines.MainScope
 import platform.Foundation.NSApplicationSupportDirectory
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSNotificationCenter
+import platform.Foundation.NSOperationQueue
 import platform.Foundation.NSURL
 import platform.Foundation.NSUserDomainMask
 import platform.UIKit.UIApplication
@@ -78,13 +79,20 @@ private fun IosTunerHost(controller: TunerController) {
     DisposableEffect(Unit) {
         val center = NSNotificationCenter.defaultCenter
         val observers = listOf(
-            center.addObserverForName(UIApplicationWillEnterForegroundNotification, null, null) { _ -> foreground = true },
-            center.addObserverForName(UIApplicationDidEnterBackgroundNotification, null, null) { _ -> foreground = false },
-            center.addObserverForName(UIApplicationDidBecomeActiveNotification, null, null) { _ ->
+            center.addObserverForName(UIApplicationWillEnterForegroundNotification, null, NSOperationQueue.mainQueue) { _ -> foreground = true },
+            center.addObserverForName(UIApplicationDidEnterBackgroundNotification, null, NSOperationQueue.mainQueue) { _ ->
+                foreground = false
+                controller.stopListening()
+                AudioSession.deactivate()
+            },
+            center.addObserverForName(UIApplicationDidBecomeActiveNotification, null, NSOperationQueue.mainQueue) { _ ->
                 if (!requestInFlight) mic = currentMic()
             },
         )
-        onDispose { observers.forEach(center::removeObserver) }
+        onDispose {
+            UIApplication.sharedApplication.idleTimerDisabled = false
+            observers.forEach(center::removeObserver)
+        }
     }
     // Returning users who never answered the prompt are asked once per launch, as on Android.
     LaunchedEffect(loaded, settings.onboarded, mic) {

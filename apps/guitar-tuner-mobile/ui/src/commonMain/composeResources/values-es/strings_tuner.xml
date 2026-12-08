@@ -20,7 +20,6 @@
         <item quantity="many">Muy alta · afloja %1$d semitonos</item>
         <item quantity="other">Muy alta · afloja %1$d semitonos</item>
     </plurals>
-    <string name="hint_hearing">Se oye %1$s</string>
     <string name="hint_all_done">Todas las cuerdas afinadas</string>
     <string name="hint_too_noisy">Hay demasiado ruido para oír una nota clara. Acerca el teléfono a la guitarra.</string>
     <string name="hint_not_a_string">Se oye %1$s, lejos de todas las cuerdas de esta afinación. Pulsa la cuerda que estás afinando.</string>

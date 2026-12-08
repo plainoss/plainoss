@@ -76,6 +76,7 @@ private fun IosRulerApp(platform: IosRulerPlatform, session: ArKitSession) {
         if (active) UIApplication.sharedApplication.idleTimerDisabled = true
         startCamera()
         onDispose {
+            UIApplication.sharedApplication.idleTimerDisabled = false
             observers.forEach(notifications::removeObserver)
             session.pause()
             session.onFrame = null

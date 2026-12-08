@@ -18,7 +18,6 @@
         <item quantity="one">بہت اونچا · %1$d سیمی ٹون ڈھیلی کریں</item>
         <item quantity="other">بہت اونچا · %1$d سیمی ٹون ڈھیلی کریں</item>
     </plurals>
-    <string name="hint_hearing">سنائی دے رہا ہے: %1$s</string>
     <string name="hint_all_done">سب تاریں ٹیون ہیں</string>
     <string name="hint_too_noisy">شور بہت زیادہ ہے، صاف سُر سنائی نہیں دے رہا۔ فون کو گٹار کے قریب رکھیں۔</string>
     <string name="hint_not_a_string">سنائی دے رہا ہے: %1$s، اس ٹیوننگ کی کسی تار کے قریب نہیں۔ جس تار کو ٹیون کر رہے ہیں اس پر ٹیپ کریں۔</string>

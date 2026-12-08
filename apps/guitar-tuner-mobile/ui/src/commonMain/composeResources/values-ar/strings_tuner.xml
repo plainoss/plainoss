@@ -26,7 +26,6 @@
         <item quantity="many">مرتفع جدًا · أرخِه %1$d نصف درجة</item>
         <item quantity="other">مرتفع جدًا · أرخِه %1$d نصف درجة</item>
     </plurals>
-    <string name="hint_hearing">يُسمَع %1$s</string>
     <string name="hint_all_done">كل الأوتار مضبوطة</string>
     <string name="hint_too_noisy">الضجيج عالٍ جدًا لسماع نغمة واضحة. قرّب الهاتف من الغيتار.</string>
     <string name="hint_not_a_string">يُسمَع %1$s، بعيدًا عن كل أوتار هذا الدوزان. اضغط على الوتر الذي تضبطه.</string>

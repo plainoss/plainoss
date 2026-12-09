@@ -33,6 +33,14 @@ ANDROID_VERSION_CODE=100001 ANDROID_VERSION_NAME=1.0.0 ./gradlew :shared:jvmTest
 
 The bundle is `androidApp/build/outputs/bundle/release/androidApp-release.aab`. Upload `androidApp/build/outputs/mapping/release/mapping.txt` with it.
 
+### GitHub Actions publishing pipeline
+
+Baby Monitor uses the same reusable keyless Android release workflows as AR Ruler, Speedometer and Plain Tuner ([`android-internal.yml`](../.github/workflows/android-internal.yml) and [`android-production.yml`](../.github/workflows/android-production.yml)):
+
+- **Internal workflow:** [`publish-baby-monitor-internal.yml`](../.github/workflows/publish-baby-monitor-internal.yml) → environment `baby-monitor-release` (`main`-only), WIF pool `baby-monitor`, service account `play-baby-monitor@plainoss-releases.iam.gserviceaccount.com` (testing tracks only).
+- **Production promotion:** [`publish-baby-monitor-production.yml`](../.github/workflows/publish-baby-monitor-production.yml) → environment `baby-monitor-production` (`main`-only, no signing secrets), WIF pool `baby-monitor-production`, service account `play-baby-monitor-production@plainoss-releases.iam.gserviceaccount.com` (production release only).
+- **Switches & version offset:** `BABY_MONITOR_RELEASE_BUILD_ENABLED`, `BABY_MONITOR_PLAY_INTERNAL_ENABLED`, `BABY_MONITOR_PLAY_PRODUCTION_ENABLED`, and `BABY_MONITOR_VERSION_CODE_OFFSET=100010` (version prefix `1.1`, so CI runs start at `1.1.1` / `100011`, cleanly above manually shipped `1.0.9` / `100010`).
+
 ## Verified before the first release (2 December 2026)
 
 - **Automated:**

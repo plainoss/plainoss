@@ -1,0 +1,32 @@
+name: Publish Baby Monitor to Production
+
+run-name: "Baby Monitor production: version ${{ inputs.version_code }} by @${{ github.actor }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: "Release installed and tested from Play: version name (e.g. 1.1.1) or code (e.g. 100011)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+concurrency:
+  group: play-app-plainoss-babymonitor
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/android-production.yml
+    with:
+      app: baby-monitor
+      environment: baby-monitor-production
+      version_code: ${{ inputs.version_code }}
+      enabled: ${{ vars.BABY_MONITOR_PLAY_PRODUCTION_ENABLED == 'true' }}
+      version_offset: ${{ vars.BABY_MONITOR_VERSION_CODE_OFFSET || '100010' }}
+    secrets: inherit

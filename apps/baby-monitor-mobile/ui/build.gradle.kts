@@ -1,3 +1,4 @@
+import java.time.Duration
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -58,7 +59,7 @@ tasks.named<Test>("jvmTest") {
     // Locale("in") stays "in" (Android's code for Indonesian, used by values-in).
     systemProperty("java.locale.useOldISOCodes", "true")
     // The renders take about a minute; fail well inside the job's limit if one gets stuck.
-    timeout.set(java.time.Duration.ofMinutes(10))
+    timeout.set(Duration.ofMinutes(10))
     // Names each test as it starts, so a stuck render shows up in the CI log.
     testLogging {
         events("started", "passed", "skipped", "failed")

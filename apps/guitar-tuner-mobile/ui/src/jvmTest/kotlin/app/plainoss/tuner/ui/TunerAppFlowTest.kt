@@ -190,6 +190,9 @@ class TunerAppFlowTest {
         waitUntil(timeoutMillis = 10_000) { c.state.value.reading.hasSignal }
         foreground = false
         waitForIdle()
+        // Stopping cancels the listener cooperatively: a chunk already on the DSP thread may still
+        // publish one last reading, so let that land before checking that nothing else follows.
+        Thread.sleep(300)
         // The tracker holds the last pitch about a second, then reports silence; without input it stops updating.
         val before = c.state.value
         Thread.sleep(500)

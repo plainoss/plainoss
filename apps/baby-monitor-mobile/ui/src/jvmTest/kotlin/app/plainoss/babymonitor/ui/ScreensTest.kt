@@ -68,6 +68,13 @@ class ScreensTest {
         const val SMALL_H = 1680
     }
 
+    /** A stuck screen fails with the test thread's stack instead of holding CI until the job times out. */
+    @get:org.junit.Rule
+    val timeout: org.junit.rules.Timeout = org.junit.rules.Timeout.builder()
+        .withTimeout(2, java.util.concurrent.TimeUnit.MINUTES)
+        .withLookingForStuckThread(true)
+        .build()
+
     private val dir = File(System.getProperty("bm.screensDir") ?: "build/screens").apply { mkdirs() }
 
     private fun SemanticsNodeInteractionsProvider.shot(name: String) {

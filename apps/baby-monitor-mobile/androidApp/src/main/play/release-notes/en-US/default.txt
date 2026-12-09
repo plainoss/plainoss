@@ -1,1 +1,1 @@
-First release.
+Fixed baby phone camera video aspect ratio and orientation, plus general stability improvements.

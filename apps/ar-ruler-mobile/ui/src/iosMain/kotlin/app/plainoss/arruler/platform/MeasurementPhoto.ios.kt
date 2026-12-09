@@ -36,6 +36,12 @@ import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image
+import platform.Foundation.NSBundle
+import platform.Foundation.NSLocale
+import platform.Foundation.NSLocaleLanguageDirectionRightToLeft
+import platform.Foundation.characterDirectionForLanguage
+import platform.Foundation.currentLocale
+import platform.Foundation.languageCode
 
 /**
  * The saved photo: the rendered camera view with exactly the same geometry as the live overlay
@@ -77,11 +83,18 @@ internal suspend fun measurementPhoto(
         areaClosed = frame.areaClosed)
     val area = ViewportRect(0.0, 0.0, frame.width.toDouble(), frame.height.toDouble())
     val photoDensity = Density(density.density * scale, density.fontScale)
+    val language = (NSBundle.mainBundle.preferredLocalizations.firstOrNull() as? String)
+        ?: NSLocale.currentLocale.languageCode
+    val layoutDirection = if (NSLocale.characterDirectionForLanguage(language) == NSLocaleLanguageDirectionRightToLeft) {
+        LayoutDirection.Rtl
+    } else {
+        LayoutDirection.Ltr
+    }
     val fonts = createFontFamilyResolver()
-    val labels = TextMeasurer(fonts, photoDensity, LayoutDirection.Ltr)
+    val labels = TextMeasurer(fonts, photoDensity, layoutDirection)
     // The footer is sized in photo pixels, as on Android.
-    val footerText = TextMeasurer(fonts, Density(1f), LayoutDirection.Ltr)
-    CanvasDrawScope().draw(photoDensity, LayoutDirection.Ltr, canvas, Size(width.toFloat(), height.toFloat())) {
+    val footerText = TextMeasurer(fonts, Density(1f), layoutDirection)
+    CanvasDrawScope().draw(photoDensity, layoutDirection, canvas, Size(width.toFloat(), height.toFloat())) {
         drawMeasurement(frame, record.mode, projection, projection, area, segmentTexts,
             frame.areaClosed, false, labels, FontWeight.Normal)
         val textSize = (width * .045f).coerceIn(18f, 48f)
@@ -94,7 +107,12 @@ internal suspend fun measurementPhoto(
             maxLines = 1,
             constraints = Constraints(maxWidth = (width - textSize).roundToInt().coerceAtLeast(1)),
         )
-        drawText(text, topLeft = Offset(textSize * .5f, height - textSize * .8f - text.firstBaseline))
+        val textX = if (layoutDirection == LayoutDirection.Rtl) {
+            width - textSize * .5f - text.size.width
+        } else {
+            textSize * .5f
+        }
+        drawText(text, topLeft = Offset(textX, height - textSize * .8f - text.firstBaseline))
     }
     return checkNotNull(Image.makeFromBitmap(bitmap.asSkiaBitmap()).encodeToData(EncodedImageFormat.JPEG, 88)) {
         "Could not encode photo"

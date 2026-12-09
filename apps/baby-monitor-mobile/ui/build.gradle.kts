@@ -1,24 +1,13 @@
+import java.time.Duration
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.android.multiplatform.library)
-    alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.compose.multiplatform)
+    id("plainoss.kmp.ui")
 }
-
-// iOS targets need a Mac with Xcode; enable with -Pbm.ios=true (the iOS build script sets it).
-val withIos = providers.gradleProperty("bm.ios").orNull == "true"
 
 kotlin {
     android {
         namespace = "app.plainoss.babymonitor.ui"
-        compileSdk = 37
-        minSdk = 26
-        compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_17)
-        }
-        androidResources.enable = true
     }
 
     // Host target for UI logic tests and headless screen renders.
@@ -28,33 +17,23 @@ kotlin {
         }
     }
 
-    if (withIos) {
-        listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
-            target.binaries.framework {
-                baseName = "BabyMonitorKit"
-                isStatic = true
-                // Swift implements the platform interfaces declared in :shared.
-                export(project(":shared"))
-            }
+    listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
+        target.binaries.framework {
+            baseName = "BabyMonitorKit"
+            isStatic = true
+            // Swift implements the platform interfaces declared in :shared.
+            export(project(":shared"))
         }
     }
 
     sourceSets {
         commonMain.dependencies {
             api(project(":shared"))
-            api(libs.compose.runtime)
-            api(libs.compose.foundation)
-            api(libs.compose.ui)
-            api(libs.compose.material3)
-            implementation(libs.compose.resources)
             implementation(libs.qrose)
             implementation(libs.kotlinx.datetime)
         }
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
-        }
-        commonTest.dependencies {
-            implementation(kotlin("test"))
         }
         jvmTest.dependencies {
             implementation(libs.compose.ui.test)
@@ -79,4 +58,11 @@ tasks.named<Test>("jvmTest") {
     systemProperty("bm.listingsDir", rootProject.file("androidApp/src/main/play/listings").absolutePath)
     // Locale("in") stays "in" (Android's code for Indonesian, used by values-in).
     systemProperty("java.locale.useOldISOCodes", "true")
+    // The renders take about a minute; fail well inside the job's limit if one gets stuck.
+    timeout.set(Duration.ofMinutes(10))
+    // Names each test as it starts, so a stuck render shows up in the CI log.
+    testLogging {
+        events("started", "passed", "skipped", "failed", "standard_error")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
 }

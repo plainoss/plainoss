@@ -32,9 +32,6 @@ object SunCalendar {
         return SunEvents.forDay(start, end, latitude, longitude)
     }
 
-    fun sunDayAt(epochMillis: Long, latitude: Double, longitude: Double, zoneId: String): SunDay =
-        sunDay(localDate(epochMillis, zoneId), latitude, longitude, zoneId)
-
     /** Keeps the local wall-clock time but moves to [date]; used when the user changes the day. */
     fun withDate(epochMillis: Long, date: LocalDate, zoneId: String): Long {
         val time = localDateTime(epochMillis, zoneId).time

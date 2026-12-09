@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Sun Tracker";
+"NSCameraUsageDescription" = "AR दृश्य कैमरे की छवि पर सूर्य का पथ दिखाता है। कुछ भी रिकॉर्ड या सहेजा नहीं जाता है।";
+"NSLocationWhenInUseUsageDescription" = "आप जहाँ हैं, वहाँ सूर्य की स्थिति की गणना करने के लिए आपके स्थान का उपयोग किया जाता है। यह इसी डिवाइस पर रहता है।";
+"NSMotionUsageDescription" = "फ़ोन किस दिशा में है यह जानने के लिए AR दृश्य मोशन सेंसर का उपयोग करता है।";

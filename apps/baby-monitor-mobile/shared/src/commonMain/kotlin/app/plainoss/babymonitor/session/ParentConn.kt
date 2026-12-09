@@ -35,7 +35,7 @@ sealed interface ParentConn {
     /** Dropped for [ParentEngine.LOST_AFTER_MS] or more: the alarm. */
     data class Lost(val since: Long) : ParentConn
 
-    /** The baby phone unpaired this phone (or deleted its room): it must be paired again. No alarm. */
+    /** The baby phone unpaired this phone (or deleted its room): it must be paired again. Once monitored, the alarm sounds at once. */
     data object Unpaired : ParentConn
 
     /** Sound arrives: the monitor screen shows, never a state screen. */

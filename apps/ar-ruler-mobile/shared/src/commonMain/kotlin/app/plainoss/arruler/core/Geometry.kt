@@ -87,9 +87,6 @@ fun vectorSubtract(a: Point3D, b: Point3D) = Point3D(a.x - b.x, a.y - b.y, a.z -
 
 fun vectorAdd(a: Point3D, b: Point3D) = Point3D(a.x + b.x, a.y + b.y, a.z + b.z)
 
-fun vectorScale(vector: Point3D, scale: Double) =
-    Point3D(vector.x * scale, vector.y * scale, vector.z * scale)
-
 fun dotProduct3D(a: Point3D, b: Point3D): Double = a.x * b.x + a.y * b.y + a.z * b.z
 
 fun crossProduct3D(a: Point3D, b: Point3D) =

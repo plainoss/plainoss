@@ -5,15 +5,22 @@ import android.graphics.Bitmap
 import androidx.core.graphics.createBitmap
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.Paint
+import android.view.View
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas as ComposeCanvas
+import androidx.compose.ui.graphics.Color as ComposeColor
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.createFontFamilyResolver
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.sp
 import app.plainoss.arruler.ar.ArController
 import app.plainoss.arruler.core.*
 import app.plainoss.arruler.resources.*
@@ -62,22 +69,47 @@ internal suspend fun measurementPhoto(
         val projection = projectMeasurement(record.mode, frame.clipPoints, frame.width, frame.height,
             areaClosed = frame.areaClosed)
         val area = ViewportRect(0.0, 0.0, frame.width.toDouble(), frame.height.toDouble())
-        val photoDensity = Density(density.density * scale, density.fontScale)
-        val textMeasurer = TextMeasurer(createFontFamilyResolver(context), photoDensity, LayoutDirection.Ltr)
-        CanvasDrawScope().draw(photoDensity, LayoutDirection.Ltr,
-            ComposeCanvas(Canvas(bitmap)), Size(width.toFloat(), height.toFloat())) {
-            drawMeasurement(frame, record.mode, projection, projection, area, segmentTexts,
-                frame.areaClosed, false, textMeasurer, FontWeight.Normal)
+        val layoutDirection = if (context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL) {
+            LayoutDirection.Rtl
+        } else {
+            LayoutDirection.Ltr
         }
-        val canvas = Canvas(bitmap)
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        paint.textSize = (width * .045f).coerceIn(18f, 48f)
-        val footer = paint.textSize * 2.5f
-        paint.color = Color.argb(200, 10, 20, 15)
-        canvas.drawRect(0f, height - footer, width.toFloat(), height.toFloat(), paint)
-        paint.color = Color.WHITE
-        canvas.drawText(summary, paint.textSize * .5f,
-            height - paint.textSize * .8f, paint)
+        val photoDensity = Density(density.density * scale, density.fontScale)
+        val fonts = createFontFamilyResolver(context)
+        val labels = TextMeasurer(fonts, photoDensity, layoutDirection)
+        // The footer is sized in photo pixels, matching iOS.
+        val footerText = TextMeasurer(fonts, Density(1f), layoutDirection)
+        CanvasDrawScope().draw(
+            photoDensity,
+            layoutDirection,
+            ComposeCanvas(Canvas(bitmap)),
+            Size(width.toFloat(), height.toFloat()),
+        ) {
+            drawMeasurement(
+                frame, record.mode, projection, projection, area, segmentTexts,
+                frame.areaClosed, false, labels, FontWeight.Normal,
+            )
+            val textSize = (width * .045f).coerceIn(18f, 48f)
+            val footer = textSize * 2.5f
+            drawRect(
+                ComposeColor(10, 20, 15, 200),
+                Offset(0f, height - footer),
+                Size(width.toFloat(), footer),
+            )
+            val text = footerText.measure(
+                summary,
+                TextStyle(color = ComposeColor.White, fontSize = textSize.sp),
+                overflow = TextOverflow.Ellipsis,
+                maxLines = 1,
+                constraints = Constraints(maxWidth = (width - textSize).roundToInt().coerceAtLeast(1)),
+            )
+            val textX = if (layoutDirection == LayoutDirection.Rtl) {
+                width - textSize * .5f - text.size.width
+            } else {
+                textSize * .5f
+            }
+            drawText(text, topLeft = Offset(textX, height - textSize * .8f - text.firstBaseline))
+        }
         return bitmap
     } catch (error: Throwable) {
         bitmap.recycle()

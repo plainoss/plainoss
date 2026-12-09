@@ -1,8 +1,8 @@
 # AR Ruler Android releases
 
-Speedometer uses the same pipeline with its own workflows, environments and switches; see [Speedometer releases](speedometer-releases.md). The release helpers in `tools/release/` default to AR Ruler; `RELEASE_APP=speedometer` selects Speedometer (see `tools/release/apps.py`). The iOS apps use a parallel pipeline to TestFlight and the App Store; see [iOS releases](ios-releases.md).
+Speedometer and Plain Tuner use the same reusable Android pipelines ([`android-internal.yml`](../.github/workflows/android-internal.yml) and [`android-production.yml`](../.github/workflows/android-production.yml)) with their own caller workflows, environments and switches; see [Speedometer releases](speedometer-releases.md) and [Plain Tuner release](guitar-tuner-release.md). The release helpers in `tools/release/` default to AR Ruler; `RELEASE_APP=<app>` selects another app (see `tools/release/apps.py`). The iOS apps use a parallel pipeline to TestFlight and the App Store; see [iOS releases](ios-releases.md).
 
-Application: `app.plainoss.arruler`; debug installs use `.debug`. Native project: `apps/ar-ruler-mobile`. Android SDK levels are already 36. Gradle Play Publisher 3.12.1 is pinned for the Gradle 8.14.3/AGP 8.11.1 toolchain; GPP 4.1.1 requires Gradle 9.1 and is not compatible with this setup.
+Application: `app.plainoss.arruler`; debug installs use `.debug`. Native project: `apps/ar-ruler-mobile`. Compile SDK is 37 and target SDK is 36 (37 for Baby Monitor); `tools/release/apps.py` defines each app's expected `minSdk` and `targetSdk`. Gradle Play Publisher 4.1.1 is used with the Gradle 9.8.2 / AGP 9.5.0 toolchain.
 
 ## Configured resources
 
@@ -63,7 +63,7 @@ Before uploading, the retry helper verifies source and checksum, compares all re
 
 Run the normal repository checks (`pnpm run format:check`, `pnpm run typecheck`, `pnpm run test`, `pnpm run build`, `pnpm run android:check`) and `python3 -m unittest discover -s tools/release -p 'test_*.py'`.
 
-`bash tools/release/build.sh <absolute-output-dir>` runs shared JVM tests, release lint and bundle generation. It uses checksum-pinned bundletool 1.18.3 to validate the bundle and manifest. It checks the JAR signature and expected upload certificate, 64-bit native ELF LOAD alignment and RELRO overlap, 16 KB bundle packaging configuration, and `zipalign -P 16` on a bundle-generated universal APK. This is static verification; separately test runtime on a 16 KB emulator/device. The report records native libraries checked.
+`bash tools/release/build.sh <absolute-output-dir>` runs the app's configured Gradle checks (`gradleChecks` in `tools/release/apps.py`), release lint and bundle generation. It uses checksum-pinned bundletool 1.18.3 to validate the bundle and manifest (package, versions, expected `minSdk`/`targetSdk`, permissions, not debuggable). It checks the JAR signature and expected upload certificate, 64-bit native ELF LOAD alignment and RELRO overlap, 16 KB bundle packaging configuration, and `zipalign -P 16` (from the highest installed `build-tools/*/zipalign`) on a bundle-generated universal APK. This is static verification; separately test runtime on a 16 KB emulator/device. The report records native libraries checked.
 
 PR checks generate a disposable signing key and use no repository/environment secrets or OIDC. Real upload signing runs only in the trusted environment, without configuration caching. The publishing job has OIDC permission and downloads the already-verified artifact; it does not rebuild or receive keystore secrets. Never upload `.release/`, a keystore, generated ADC files, or Gradle configuration caches as artifacts.
 

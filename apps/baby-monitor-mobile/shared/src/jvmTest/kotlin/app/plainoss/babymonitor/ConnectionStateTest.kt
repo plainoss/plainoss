@@ -4,13 +4,18 @@ import app.plainoss.babymonitor.core.fromB64u
 import app.plainoss.babymonitor.night.NightEvent
 import app.plainoss.babymonitor.platform.AlarmKind
 import app.plainoss.babymonitor.protocol.Bye
+import app.plainoss.babymonitor.protocol.Command
+import app.plainoss.babymonitor.protocol.Heard
 import app.plainoss.babymonitor.protocol.NurseryProblem
 import app.plainoss.babymonitor.protocol.Role
 import app.plainoss.babymonitor.protocol.Status
 import app.plainoss.babymonitor.session.AppController
 import app.plainoss.babymonitor.session.CallState
 import app.plainoss.babymonitor.session.ListenMode
+import app.plainoss.babymonitor.session.NightLight
+import app.plainoss.babymonitor.session.NurseryEngine
 import app.plainoss.babymonitor.session.ParentConn
+import app.plainoss.babymonitor.session.ParentEngine
 import app.plainoss.babymonitor.session.PhoneMode
 import app.plainoss.babymonitor.signal.PeerLink
 import app.plainoss.babymonitor.signal.SignalClient
@@ -27,6 +32,7 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
@@ -298,6 +304,141 @@ class ConnectionStateTest {
         assertTrue(s.server.refusals.any { it == "${s.babyId}: clock skew" }, s.server.refusals.toString())
         assertTrue(s.server.isListening(s.babyId, room))
         assertEquals(ParentConn.Monitoring, s.parent.conn())
+    }
+
+    @Test
+    fun nurseryIntervalsAndCountdownsIgnoreWallClockJumps() = runTest {
+        val s = Scenario(this)
+        monitoring(s)
+        val parent = s.parent.state.value.parent!!
+        val nursery = s.nursery.state.value.nursery!!
+        // Parent's monitor screen is closed -> quiet status every 15 s; open -> every 2 s.
+        parent.setScreenShown(false)
+        parent.setHearsShown(true)
+        runCurrent()
+        // Jump the nursery wall clock backward an hour: statuses, hears throttle, HeardTracker hold, and torch countdown must still advance normally.
+        s.nurseryPlatform.device.wallOffsetMs = -60 * 60_000L
+        s.nurseryPlatform.classifier.hears = { 0f }
+        s.nurseryPlatform.classifier.alsoHears = { mapOf(0 to 0.8f) } // Speech
+        feed(s, Sounds.room(2_000))
+        assertEquals(Heard.TALKING, parent.ui.value.hears)
+        // Switching back to quiet: HeardTracker holds for 3 s, then clears despite the negative wall offset; HEARS_MIN_MS still allows sending after 1 s.
+        s.nurseryPlatform.classifier.alsoHears = { emptyMap() }
+        feed(s, Sounds.room(4_000))
+        assertEquals(Heard.QUIET, parent.ui.value.hears, "HeardTracker cleared after 3 s despite backward wall-clock jump")
+
+        // Torch countdown: jump wall clock forward 30 min after starting torch; torchLeftS in Status must still reflect ~2 min remaining.
+        nursery.setLight(NightLight(torch = true))
+        runCurrent()
+        s.nurseryPlatform.device.wallOffsetMs = 30 * 60_000L
+        advanceTimeBy(16_000) // triggers QUIET_STATUS_MS (15 s)
+        val lastStatus = s.server.relayed.mapNotNull { s.open(it) as? Status }.last { it.torch }
+        assertTrue(lastStatus.torchLeftS in 95..110, "torchLeftS=${lastStatus.torchLeftS} should reflect monotonic ~104 s left")
+
+        // Screen-open status interval (2 s) keeps working after a backward jump too.
+        parent.setScreenShown(true)
+        runCurrent()
+        val beforeScreenStatuses = s.server.relayed.count { s.open(it) is Status }
+        s.nurseryPlatform.device.wallOffsetMs = -2 * 60 * 60_000L
+        advanceTimeBy(5_000)
+        val afterScreenStatuses = s.server.relayed.count { s.open(it) is Status }
+        assertTrue(afterScreenStatuses - beforeScreenStatuses >= 2, "screen-open 2 s status kept firing despite backward clock jump")
+    }
+
+    @Test
+    fun parentDeadlinesAndHowlGuardIgnoreWallClockJumps() = runTest {
+        val s = Scenario(this)
+        monitoring(s)
+        val parent = s.parent.state.value.parent!!
+        // 1. Sending timeout: while the nursery hasn't confirmed yet, jump forward 10 min -> ui.sending stays > now for SEND_TIMEOUT_MS, then jump backward 10 min -> clears after 3 s.
+        s.server.reachable = false
+        s.server.dropSocketSilently(s.babyId)
+        parent.setLight(NightLight(level = 0.5f))
+        assertTrue(parent.ui.value.sending > s.parentPlatform.device.nowMs())
+        s.parentPlatform.device.wallOffsetMs = 10 * 60_000L
+        advanceTimeBy(1_000)
+        assertTrue(parent.ui.value.sending > s.parentPlatform.device.nowMs(), "Sending... must not expire prematurely on forward clock jump")
+        s.parentPlatform.device.wallOffsetMs = -10 * 60_000L
+        advanceTimeBy(ParentEngine.SEND_TIMEOUT_MS + 1_000L)
+        assertEquals(0L, parent.ui.value.sending, "Sending... must expire after SEND_TIMEOUT_MS despite backward clock jump")
+        s.server.reachable = true
+        s.parentPlatform.device.wallOffsetMs = 0L
+        advanceTimeBy(25_000)
+        assertEquals(ParentConn.Monitoring, s.parent.conn())
+
+        // 2. Manual mute + howl guard in LIVE mode across forward/backward jumps.
+        parent.setMode(ListenMode.LIVE)
+        runCurrent()
+        val peer = s.parentPlatform.media.created.single()
+        parent.setSoundMuted(true)
+        runCurrent()
+        assertTrue(peer.muted)
+        s.parentPlatform.device.wallOffsetMs = 2 * 60 * 60_000L
+        advanceTimeBy(5_000)
+        assertTrue(peer.muted, "manual mute must survive +2 h wall jump")
+        parent.setSoundMuted(false)
+        runCurrent()
+        assertFalse(peer.muted)
+
+        // Howl guard cuts gain, then recovers after HOLD_MS + RAMP_MS even with wall-clock jumps.
+        val howl = ShortArray(Sounds.RATE * 2) { i ->
+            val t = i.toDouble() / Sounds.RATE
+            val a = Math.pow(10.0, minOf(-6.0, -45 + 12 * t) / 20) * 32767
+            (a * kotlin.math.sin(2 * Math.PI * 1375 * t)).toInt().toShort()
+        }
+        var idx = 0
+        val chunk = Sounds.RATE / 50
+        while (idx < howl.size) {
+            val end = minOf(howl.size, idx + chunk)
+            peer.receivedAudio?.invoke(howl.copyOfRange(idx, end), end - idx)
+            advanceTimeBy(20)
+            idx = end
+        }
+        runCurrent()
+        assertNotNull(parent.ui.value.loweredVolume, "howl guard cut volume")
+        // Jump +1 h: hold/ramp must NOT skip immediately to full volume.
+        s.parentPlatform.device.wallOffsetMs = 60 * 60_000L
+        advanceTimeBy(5_000)
+        assertNotNull(parent.ui.value.loweredVolume, "howl guard must hold for 30 s despite +1 h jump")
+        // Jump -1 h and advance past HOLD_MS + RAMP_MS (40 s): must still recover on time.
+        s.parentPlatform.device.wallOffsetMs = -60 * 60_000L
+        advanceTimeBy(40_000)
+        assertNull(parent.ui.value.loweredVolume, "howl guard must finish ramp despite -1 h jump")
+
+        // 3. After-alert call linger in ALERTS_ONLY across backward clock jump.
+        parent.setMode(ListenMode.ALERTS_ONLY)
+        advanceTimeBy(ParentEngine.LINGER_MS + 2_000L)
+        assertEquals(CallState.OFF, parent.ui.value.call)
+        feed(s, Sounds.room(2_000))
+        feed(s, Sounds.cry(4_000))
+        assertNotNull(parent.ui.value.alert)
+        assertEquals(CallState.LIVE, parent.ui.value.call)
+        feed(s, Sounds.room(12_000))
+        assertNull(parent.ui.value.alert)
+        s.parentPlatform.device.wallOffsetMs = -60 * 60_000L
+        advanceTimeBy(ParentEngine.AFTER_ALERT_MS + ParentEngine.ALERT_LISTEN_MS + ParentEngine.LINGER_MS)
+        assertEquals(CallState.OFF, parent.ui.value.call, "post-alert call must close after linger despite backward jump")
+
+        // 4. ALARM_REPEAT_MS during a cry alarm + snooze (5 min) across forward and backward jumps.
+        feed(s, Sounds.room(2_000))
+        feed(s, Sounds.cry(4_000))
+        assertEquals(AlarmKind.CRY, s.parentPlatform.sound.alarm)
+        val alarmMsgsBefore = s.server.relayed.count { (s.open(it) as? Command)?.let { c -> c.name == Command.ALARM && c.on } == true }
+        // Alarm repeat keeps firing every 15 s despite a -1 h jump.
+        s.parentPlatform.device.wallOffsetMs = -60 * 60_000L
+        advanceTimeBy(ParentEngine.ALARM_REPEAT_MS + 2_000L)
+        val alarmMsgsAfter = s.server.relayed.count { (s.open(it) as? Command)?.let { c -> c.name == Command.ALARM && c.on } == true }
+        assertTrue(alarmMsgsAfter > alarmMsgsBefore, "ALARM_REPEAT_MS must still fire after backward clock jump")
+
+        parent.snooze(5)
+        assertNull(s.parentPlatform.sound.alarm)
+        // Jump forward +1 h: snooze must still hold for the remaining 5 min, even on a lost link!
+        s.server.reachable = false
+        s.server.dropSocket(s.babyId, notifyClient = true)
+        s.parentPlatform.device.wallOffsetMs = 60 * 60_000L
+        advanceTimeBy(45_000)
+        assertNull(s.parentPlatform.sound.alarm, "snooze must not expire early on +1 h wall jump")
+        assertTrue(parent.ui.value.snoozedUntil > s.parentPlatform.device.nowMs())
     }
 
     // ---------- 8 ----------

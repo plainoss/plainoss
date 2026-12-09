@@ -25,7 +25,8 @@ final class IosPlatform: NSObject, Platform {
         self.haptics = haptics
         webrtc = WebRtcMedia()
         sessionHost = IosSessionHost()
-        lifecycle = AppLifecycle(media: webrtc, session: sessionHost)
+        let localNotifier = LocalNotifier()
+        lifecycle = AppLifecycle(media: webrtc, session: sessionHost, notifier: localNotifier)
         media = webrtc
         sound = SoundPlayer(haptics: haptics)
         device = IosDevicePlatform(vibrator: { pattern in
@@ -35,25 +36,28 @@ final class IosPlatform: NSObject, Platform {
         secure = KeychainStore()
         keys = KeychainDeviceKeyStore()
         session = sessionHost
-        notifier = LocalNotifier()
+        notifier = localNotifier
         permissions = IosPermissions()
         classifier = YamnetClassifier()
         super.init()
     }
 }
 
-/** Foreground/background transitions the platform layer cares about (the camera and the parent keep-alive). */
+/** Foreground/background transitions the platform layer cares about (the camera, parent keep-alive, and alert gating). */
 final class AppLifecycle {
     private let media: WebRtcMedia
     private let session: IosSessionHost
+    private let notifier: LocalNotifier
     private(set) var inBackground = false
 
-    init(media: WebRtcMedia, session: IosSessionHost) {
+    init(media: WebRtcMedia, session: IosSessionHost, notifier: LocalNotifier) {
         self.media = media
         self.session = session
+        self.notifier = notifier
     }
 
     func setBackground(_ background: Bool) {
+        notifier.setAppVisible(!background)
         guard background != inBackground else { return }
         inBackground = background
         media.setInBackground(background)

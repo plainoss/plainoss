@@ -37,6 +37,8 @@ def download(code, directory, expected_name=None):
     if not 1 <= code <= 2100000000:
         raise ValueError("Invalid Android version code")
     app = apps.current()
+    if not app["workflow"] or not app["artifact"]:
+        raise ValueError(f"Automated Play internal/production workflows are not configured for {app['applicationId']}")
     repository = os.environ["GITHUB_REPOSITORY"]
     offset = int(os.environ["VERSION_OFFSET"])
     run_number = code - offset
@@ -55,7 +57,7 @@ def download(code, directory, expected_name=None):
         raise ValueError("Source must be a successful trusted internal workflow run on main")
     jobs = json.loads(gh("api", "--paginate", "--slurp",
         f"repos/{repository}/actions/runs/{run['id']}/jobs?per_page=100"))
-    if not any(job["name"] == "publish" and job["conclusion"] == "success"
+    if not any(job["name"].split(" / ")[-1] == "publish" and job["conclusion"] == "success"
                for page in jobs for job in page["jobs"]):
         raise ValueError("The source run did not successfully publish to internal testing")
     directory.mkdir(parents=True, exist_ok=False)

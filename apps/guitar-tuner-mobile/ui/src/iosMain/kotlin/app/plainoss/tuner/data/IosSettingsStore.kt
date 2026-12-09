@@ -12,9 +12,11 @@ import app.plainoss.tuner.music.TuningCodec
 import app.plainoss.tuner.state.SettingsCodec
 import app.plainoss.tuner.state.SettingsStore
 import app.plainoss.tuner.state.TunerSettings
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.retry
 import okio.IOException
 import okio.Path.Companion.toPath
 
@@ -30,7 +32,9 @@ class IosSettingsStore(path: String) : SettingsStore {
         produceFile = { path.toPath() },
     )
 
+    // Retry transient read errors before falling back to defaults, matching Android's DataStoreSettingsStore.
     private val prefs: Flow<Preferences> = store.data
+        .retry(2) { e -> (e is IOException).also { if (it) delay(150) } }
         .catch { e -> if (e is IOException) emit(emptyPreferences()) else throw e }
 
     override val settings: Flow<TunerSettings> = prefs.map { p ->

@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Sun Tracker";
+"NSCameraUsageDescription" = "Tampilan AR menggambar lintasan matahari di atas gambar kamera. Tidak ada yang direkam atau disimpan.";
+"NSLocationWhenInUseUsageDescription" = "Lokasi Anda digunakan untuk menghitung posisi matahari di tempat Anda berada. Data ini tetap di perangkat ini.";
+"NSMotionUsageDescription" = "Tampilan AR menggunakan sensor gerak untuk mengetahui ke mana ponsel diarahkan.";

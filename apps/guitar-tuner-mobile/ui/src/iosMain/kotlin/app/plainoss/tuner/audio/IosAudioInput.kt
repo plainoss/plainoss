@@ -12,16 +12,23 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import platform.AVFAudio.AVAudioEngine
 import platform.AVFAudio.AVAudioEngineConfigurationChangeNotification
+import platform.AVFAudio.AVAudioSession
 import platform.AVFAudio.AVAudioSessionInterruptionNotification
+import platform.AVFAudio.AVAudioSessionInterruptionTypeBegan
+import platform.AVFAudio.AVAudioSessionInterruptionTypeEnded
+import platform.AVFAudio.AVAudioSessionInterruptionTypeKey
 import platform.Foundation.NSError
+import platform.Foundation.NSLock
 import platform.Foundation.NSNotificationCenter
+import platform.Foundation.NSNumber
 import kotlin.concurrent.Volatile
 
 /**
  * Microphone via an [AVAudioEngine] input tap, as mono float samples (the first channel).
  * The tap delivers whatever buffer size the system picks; samples are re-cut into chunks of the
- * requested size, in order and without gaps. A route change or an interruption (a call, Siri)
- * ends the flow with an error, which the controller answers with one quiet restart.
+ * requested size, in order and without gaps. A route change ends the flow with an error, which
+ * the controller answers with one quiet restart; an interruption (a call, Siri) pauses capture
+ * and resumes when the interruption ends.
  */
 @OptIn(ExperimentalForeignApi::class)
 class IosAudioInput : AudioInput {
@@ -58,13 +65,65 @@ class IosAudioInput : AudioInput {
             }
         }
 
+        val lock = NSLock()
+        var closed = false
+        var interrupted = false
+        var routeChangedDuringInterruption = false
+        fun locked(block: () -> Unit) {
+            lock.lock()
+            try {
+                block()
+            } finally {
+                lock.unlock()
+            }
+        }
+
         val center = NSNotificationCenter.defaultCenter
         val observers = listOf(
             center.addObserverForName(AVAudioEngineConfigurationChangeNotification, engine, null) { _ ->
-                close(IllegalStateException("Audio route changed"))
+                var closeNow = false
+                locked {
+                    if (closed) return@locked
+                    if (interrupted) routeChangedDuringInterruption = true
+                    else closeNow = true
+                }
+                if (closeNow) close(IllegalStateException("Audio route changed"))
             },
-            center.addObserverForName(AVAudioSessionInterruptionNotification, null, null) { _ ->
-                close(IllegalStateException("Audio interrupted"))
+            center.addObserverForName(AVAudioSessionInterruptionNotification, AVAudioSession.sharedInstance(), null) { note ->
+                val type = (note?.userInfo?.get(AVAudioSessionInterruptionTypeKey) as? NSNumber)?.unsignedLongValue
+                when (type) {
+                    AVAudioSessionInterruptionTypeBegan -> locked {
+                        if (!closed) {
+                            interrupted = true
+                            engine.pause()
+                        }
+                    }
+                    AVAudioSessionInterruptionTypeEnded -> {
+                        var errorCause: Throwable? = null
+                        locked {
+                            if (closed) return@locked
+                            interrupted = false
+                            if (routeChangedDuringInterruption) {
+                                routeChangedDuringInterruption = false
+                                errorCause = IllegalStateException("Audio route changed")
+                                return@locked
+                            }
+                            try {
+                                AudioSession.activate()
+                                engine.prepare()
+                                memScoped {
+                                    val error = alloc<ObjCObjectVar<NSError?>>()
+                                    check(engine.startAndReturnError(error.ptr)) {
+                                        "Microphone: ${error.value?.localizedDescription}"
+                                    }
+                                }
+                            } catch (e: Throwable) {
+                                errorCause = IllegalStateException("Audio interruption resume failed", e)
+                            }
+                        }
+                        errorCause?.let(::close)
+                    }
+                }
             },
         )
 
@@ -75,15 +134,22 @@ class IosAudioInput : AudioInput {
                 check(engine.startAndReturnError(error.ptr)) { "Microphone: ${error.value?.localizedDescription}" }
             }
         } catch (e: Throwable) {
-            observers.forEach(center::removeObserver)
-            input.removeTapOnBus(0u)
+            locked {
+                closed = true
+                observers.forEach(center::removeObserver)
+                input.removeTapOnBus(0u)
+            }
             throw e
         }
 
         awaitClose {
-            observers.forEach(center::removeObserver)
-            input.removeTapOnBus(0u)
-            engine.stop()
+            locked {
+                closed = true
+                observers.forEach(center::removeObserver)
+                input.removeTapOnBus(0u)
+                engine.stop()
+            }
+            AudioSession.deactivateIfBackgrounded()
         }
     }
 }

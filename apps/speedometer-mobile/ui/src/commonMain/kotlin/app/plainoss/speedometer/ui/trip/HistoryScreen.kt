@@ -61,7 +61,7 @@ import app.plainoss.speedometer.resources.history_row_description_over
 import app.plainoss.speedometer.resources.history_subtitle
 import app.plainoss.speedometer.resources.history_title
 import app.plainoss.speedometer.trip.TripSummary
-import app.plainoss.speedometer.ui.components.BackHandler
+import app.plainoss.foundation.ui.BackHandler
 import app.plainoss.speedometer.ui.components.ScreenScaffold
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
 import app.plainoss.speedometer.ui.format.uppercase

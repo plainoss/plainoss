@@ -18,7 +18,6 @@
         <item quantity="one">Zu hoch · %1$d Halbton lockern</item>
         <item quantity="other">Zu hoch · %1$d Halbtöne lockern</item>
     </plurals>
-    <string name="hint_hearing">Höre %1$s</string>
     <string name="hint_all_done">Alle Saiten gestimmt</string>
     <string name="hint_too_noisy">Zu laut für einen klaren Ton. Halte das Handy näher an die Gitarre.</string>
     <string name="hint_not_a_string">Höre %1$s, keine Saite dieser Stimmung liegt nah. Tippe auf die Saite, die du stimmst.</string>

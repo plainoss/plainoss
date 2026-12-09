@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Sun Tracker";
+"NSCameraUsageDescription" = "La vista de RA dibuja la trayectoria del sol sobre la imagen de la cámara. No se graba ni se guarda nada.";
+"NSLocationWhenInUseUsageDescription" = "Tu ubicación se usa para calcular dónde está el sol en el lugar donde te encuentras. Permanece en este dispositivo.";
+"NSMotionUsageDescription" = "La vista de RA usa los sensores de movimiento para saber hacia dónde apunta el teléfono.";

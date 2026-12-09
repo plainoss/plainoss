@@ -50,21 +50,8 @@ class MonitorApplication : Application() {
     lateinit var controller: AppController
         private set
 
-    private val _pendingPairingLink = MutableStateFlow<String?>(null)
-
-    /**
-     * A pairing link (https://babymonitor.plainoss.app/p#bm1:…) the app was opened with, for the pairing screen.
-     * The UI parses it with `PairingInvite.parse` and calls [consumePairingLink] once handled.
-     */
-    val pendingPairingLink: StateFlow<String?> = _pendingPairingLink.asStateFlow()
-
     fun offerPairingLink(link: String) {
-        _pendingPairingLink.value = link
         controller.offerPairingLink(link)
-    }
-
-    fun consumePairingLink() {
-        _pendingPairingLink.value = null
     }
 
     private val _stopRequested = MutableStateFlow(false)

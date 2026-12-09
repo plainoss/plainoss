@@ -12,10 +12,11 @@ import app.plainoss.tuner.state.TunerController
 /** Holds the shared [TunerController] across configuration changes. */
 class TunerViewModel(app: Application) : AndroidViewModel(app) {
     private val audioManager = app.getSystemService(AudioManager::class.java)
-    private val tones = AndroidTonePlayer(AndroidAudioInput(audioManager).sampleRate)
+    private val audio = AndroidAudioInput(audioManager)
+    private val tones = AndroidTonePlayer(audio.sampleRate)
 
     val controller = TunerController(
-        audio = AndroidAudioInput(audioManager),
+        audio = audio,
         tones = tones,
         store = DataStoreSettingsStore(app),
         scope = viewModelScope,

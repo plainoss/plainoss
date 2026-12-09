@@ -12,8 +12,11 @@ import app.plainoss.arruler.core.MeasurementRecord
 import app.plainoss.arruler.resources.*
 import app.plainoss.arruler.ui.labelRes
 import kotlin.experimental.ExperimentalNativeApi
+import kotlin.uuid.ExperimentalUuidApi
+import kotlin.uuid.Uuid
 import kotlinx.cinterop.useContents
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
 import platform.AVFoundation.AVAuthorizationStatusAuthorized
@@ -24,9 +27,12 @@ import platform.AVFoundation.authorizationStatusForMediaType
 import platform.AVFoundation.requestAccessForMediaType
 import platform.CoreGraphics.CGRectMake
 import platform.Foundation.NSBundle
+import platform.Foundation.NSDate
 import platform.Foundation.NSFileManager
+import platform.Foundation.NSFileModificationDate
 import platform.Foundation.NSTemporaryDirectory
 import platform.Foundation.NSURL
+import platform.Foundation.timeIntervalSinceDate
 import platform.UIKit.UIActivityViewController
 import platform.UIKit.UIApplication
 import platform.UIKit.UIApplicationOpenSettingsURLString
@@ -100,18 +106,29 @@ private class IosSharing(
         present(listOf(text))
     }
 
+    @OptIn(ExperimentalUuidApi::class)
     override suspend fun sharePhoto(record: MeasurementRecord) {
         require(record.hasPhoto) { "This measurement has no photo" }
         // Resolved before the copy exists, so a failed lookup leaves no file behind.
         val caption = getString(Res.string.share_photo_text, record.label, getString(record.mode.labelRes), record.formatted)
-        val path = withContext(Dispatchers.Default) {
+        val path = withContext(Dispatchers.IO) {
             val directory = NSTemporaryDirectory() + "measurement-shares"
             val files = NSFileManager.defaultManager
-            // A copy stays readable if history is cleared while the recipient reads it; only the
-            // latest share is kept.
-            files.removeItemAtPath(directory, null)
             check(files.createDirectoryAtPath(directory, true, null, null)) { "Could not prepare photo sharing" }
-            "$directory/${shareFileName(record.label)}.jpg".also { store.copyPhoto(record.id, it) }
+            // Prune temp shares older than 24 h (matching Android) rather than wiping active shares.
+            val now = NSDate()
+            files.contentsOfDirectoryAtPath(directory, null)?.forEach { entry ->
+                if (entry is String) {
+                    val itemPath = "$directory/$entry"
+                    val modified = files.attributesOfItemAtPath(itemPath, null)?.get(NSFileModificationDate) as? NSDate
+                    if (modified != null && now.timeIntervalSinceDate(modified) > 86_400.0) {
+                        files.removeItemAtPath(itemPath, null)
+                    }
+                }
+            }
+            val shareDirectory = "$directory/${Uuid.random()}"
+            check(files.createDirectoryAtPath(shareDirectory, true, null, null)) { "Could not prepare photo sharing" }
+            "$shareDirectory/${shareFileName(record.label)}.jpg".also { store.copyPhoto(record.id, it) }
         }
         present(listOf(NSURL.fileURLWithPath(path), caption))
     }

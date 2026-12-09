@@ -1,24 +1,12 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.android.multiplatform.library)
-    alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.compose.multiplatform)
+    id("plainoss.kmp.ui")
 }
-
-val withIos = providers.gradleProperty("tuner.ios").orNull == "true"
 
 kotlin {
     android {
         namespace = "app.plainoss.tuner.ui"
-        compileSdk = 37
-        minSdk = 26
-        compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_17)
-        }
-        // Compose Multiplatform resources (composeResources/) packed into Android assets.
-        androidResources.enable = true
     }
 
     // Host target for UI logic tests and headless screen renders.
@@ -28,32 +16,21 @@ kotlin {
         }
     }
 
-    if (withIos) {
-        listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
-            target.binaries.framework {
-                baseName = "TunerUi"
-                isStatic = true
-            }
+    listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
+        target.binaries.framework {
+            baseName = "TunerUi"
+            isStatic = true
         }
     }
 
     sourceSets {
         commonMain.dependencies {
             api(project(":shared"))
-            api(libs.compose.runtime)
-            api(libs.compose.foundation)
-            api(libs.compose.ui)
-            api(libs.compose.material3)
-            implementation(libs.compose.resources)
+            implementation(project(":kmp-foundation-ui"))
         }
-        commonTest.dependencies {
-            implementation(kotlin("test"))
-        }
-        if (withIos) {
-            iosMain.dependencies {
-                // Same Preferences file format as the Android app's DataStore, at a path on disk.
-                implementation(libs.androidx.datastore.preferences.core)
-            }
+        iosMain.dependencies {
+            // Same Preferences file format as the Android app's DataStore, at a path on disk.
+            implementation(libs.androidx.datastore.preferences.core)
         }
         jvmTest.dependencies {
             implementation(libs.compose.ui.test)

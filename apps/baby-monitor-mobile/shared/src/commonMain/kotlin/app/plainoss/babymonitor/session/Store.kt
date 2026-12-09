@@ -172,8 +172,6 @@ class AppStore(private val plain: KeyValueStore, private val secure: KeyValueSto
         plain.put(K_NIGHT, ProtocolJson.encodeToString(eventsSerializer, pruned))
     }
 
-    fun clearNight() = plain.remove(K_NIGHT)
-
     /** Drops all pairings (they were made against another server) and what belonged to them. */
     fun forgetPairings() {
         secure.remove(K_PAIRINGS)

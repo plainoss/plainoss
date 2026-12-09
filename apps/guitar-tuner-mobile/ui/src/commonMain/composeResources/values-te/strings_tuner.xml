@@ -18,7 +18,6 @@
         <item quantity="one">చాలా ఎక్కువ · %1$d సెమిటోన్ వదులు చేయండి</item>
         <item quantity="other">చాలా ఎక్కువ · %1$d సెమిటోన్‌లు వదులు చేయండి</item>
     </plurals>
-    <string name="hint_hearing">వినిపిస్తోంది: %1$s</string>
     <string name="hint_all_done">అన్ని తీగలు ట్యూన్‌లో ఉన్నాయి</string>
     <string name="hint_too_noisy">శబ్దం ఎక్కువగా ఉంది, స్పష్టమైన స్వరం వినిపించడం లేదు. ఫోన్‌ను గిటార్‌కు దగ్గరగా పట్టుకోండి.</string>
     <string name="hint_not_a_string">వినిపిస్తోంది: %1$s, ఈ ట్యూనింగ్‌లోని ఏ తీగకూ దగ్గరగా లేదు. మీరు ట్యూన్ చేస్తున్న తీగను ట్యాప్ చేయండి.</string>

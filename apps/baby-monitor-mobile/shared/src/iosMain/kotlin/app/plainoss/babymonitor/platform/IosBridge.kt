@@ -3,11 +3,12 @@
 package app.plainoss.babymonitor.platform
 
 import kotlinx.cinterop.BetaInteropApi
+import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.ShortVar
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.usePinned
 import platform.Foundation.NSData
-import platform.Foundation.create
 import platform.posix.memcpy
 
 /** Helpers for Swift: moving PCM and scores between Swift buffers and Kotlin arrays without per-element calls. */
@@ -20,11 +21,11 @@ object IosBridge {
         return out
     }
 
-    /** The first [count] samples of [pcm] → 16-bit little-endian bytes (for the Swift sound classifier). */
-    fun dataFrom(pcm: ShortArray, count: Int): NSData {
-        val n = count.coerceIn(0, pcm.size)
-        if (n == 0) return NSData()
-        return pcm.usePinned { NSData.create(bytes = it.addressOf(0), length = (n * 2).toULong()) }
+    /** Copies up to [count] samples of [pcm] starting at [offset] directly into [dest]. */
+    fun writeShorts(pcm: ShortArray, offset: Int, count: Int, dest: CPointer<ShortVar>) {
+        val start = offset.coerceIn(0, pcm.size)
+        val n = count.coerceIn(0, pcm.size - start)
+        if (n > 0) pcm.usePinned { memcpy(dest, it.addressOf(start), (n * 2).toULong()) }
     }
 
     /** Native-endian 32-bit floats → FloatArray (the sound classifier's scores). */

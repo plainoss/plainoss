@@ -25,7 +25,6 @@
         <item quantity="other">Too high · loosen %1$d semitones</item>
     </plurals>
     <!-- %1$s the note the microphone hears, such as E2 -->
-    <string name="hint_hearing">Hearing %1$s</string>
     <string name="hint_all_done">All strings in tune</string>
     <!-- Auto mode heard a note far from every string of the tuning. %1$s the heard note, e.g. E2 -->
     <string name="hint_not_a_string">Hearing %1$s, not near any string of this tuning. Tap the string you are tuning.</string>

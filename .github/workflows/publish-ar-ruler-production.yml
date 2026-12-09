@@ -13,9 +13,7 @@ on:
 permissions:
   contents: read
   actions: read
-
-env:
-  RELEASE_APP: ar-ruler
+  id-token: write
 
 concurrency:
   group: play-app-plainoss-arruler
@@ -24,52 +22,11 @@ concurrency:
 jobs:
   promote:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    environment: android-production
-    permissions:
-      contents: read
-      actions: read
-      id-token: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      RELEASE_VERSION: ${{ inputs.version_code }}
-      VERSION_OFFSET: ${{ vars.ANDROID_VERSION_CODE_OFFSET || '100000' }}
-      ANDROID_UPLOAD_CERTIFICATE_SHA256: ${{ vars.ANDROID_UPLOAD_CERTIFICATE_SHA256 }}
-    steps:
-      - uses: actions/checkout@v7
-      - name: Check production publishing is enabled
-        env:
-          ENABLED: ${{ vars.PLAY_PRODUCTION_ENABLED }}
-        run: |
-          if [[ "$ENABLED" != true ]]; then
-            echo '::error::Production is paused. Configure android-production and set PLAY_PRODUCTION_ENABLED=true.'
-            exit 1
-          fi
-          if [[ -z "$ANDROID_UPLOAD_CERTIFICATE_SHA256" ]]; then
-            echo '::error::Missing upload certificate fingerprint in android-production.'
-            exit 1
-          fi
-      - name: Find the selected tested release and verify its original bundle
-        id: candidate
-        run: python3 tools/release/production-artifact.py "$RELEASE_VERSION" release
-      - name: Authenticate production publisher using GitHub OIDC
-        id: auth
-        uses: google-github-actions/auth@v3
-        with:
-          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          service_account: ${{ vars.PLAY_SERVICE_ACCOUNT }}
-          create_credentials_file: false
-          token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
-      - name: Promote the existing bundle
-        id: promote
-        env:
-          VERSION_CODE: ${{ steps.candidate.outputs.version_code }}
-          PLAY_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
-        run: |
-          python3 tools/release/promote-production.py release "$VERSION_CODE"
-      - name: Report recovery instructions
-        if: failure() && steps.promote.outcome == 'failure'
-        run: |
-          echo '::error::Check Play Console before retrying. Rerun this run with the same tested version; do not rebuild or silently select another version.'
+    uses: ./.github/workflows/android-production.yml
+    with:
+      app: ar-ruler
+      environment: android-production
+      version_code: ${{ inputs.version_code }}
+      enabled: ${{ vars.PLAY_PRODUCTION_ENABLED == 'true' }}
+      version_offset: ${{ vars.ANDROID_VERSION_CODE_OFFSET || '100000' }}
+    secrets: inherit

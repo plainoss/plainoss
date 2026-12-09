@@ -68,6 +68,21 @@ class ScreensTest {
         const val SMALL_H = 1680
     }
 
+    /** A stuck screen fails with the test thread's stack instead of holding CI until the job times out. */
+    @get:org.junit.Rule
+    val timeout: org.junit.rules.RuleChain = org.junit.rules.RuleChain
+        .outerRule(object : org.junit.rules.TestWatcher() {
+            override fun failed(e: Throwable, description: org.junit.runner.Description) {
+                if (e !is org.junit.runners.model.TestTimedOutException) return
+                System.err.println("Threads when ${description.methodName} timed out:")
+                Thread.getAllStackTraces().forEach { (t, stack) ->
+                    System.err.println("\"${t.name}\" ${t.state}")
+                    stack.take(40).forEach { System.err.println("    at $it") }
+                }
+            }
+        })
+        .around(org.junit.rules.Timeout.builder().withTimeout(2, java.util.concurrent.TimeUnit.MINUTES).build())
+
     private val dir = File(System.getProperty("bm.screensDir") ?: "build/screens").apply { mkdirs() }
 
     private fun SemanticsNodeInteractionsProvider.shot(name: String) {

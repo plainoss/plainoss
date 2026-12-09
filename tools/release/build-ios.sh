@@ -34,8 +34,24 @@ bundle_id="$(field bundleId)"
 project="$root/$(field project)"
 xcode_project="$project/$(field xcodeProject)"  # relative to the app's project directory
 scheme="$(field scheme)"
-[[ -d "$project" && -d "$xcode_project" ]] || { echo "Missing $project or $xcode_project" >&2; exit 1; }
+needs_xcodegen="$(field needsXcodegen)"
+pre_build_script="$(field preBuildScript)"
+gradle_flags_raw="$(field gradleFlags)"
+embedded_frameworks_raw="$(field embeddedFrameworks)"
+[[ -d "$project" ]] || { echo "Missing $project" >&2; exit 1; }
 ios_dir="$(dirname "$xcode_project")"
+
+if [[ -n "$pre_build_script" ]]; then
+  [[ -f "$project/$pre_build_script" ]] || { echo "Missing preBuildScript $project/$pre_build_script" >&2; exit 1; }
+  bash "$project/$pre_build_script"
+fi
+
+if [[ "$needs_xcodegen" == true ]]; then
+  [[ -f "$ios_dir/project.yml" ]] || { echo "Missing $ios_dir/project.yml for xcodegen" >&2; exit 1; }
+  (cd "$ios_dir" && xcodegen generate --quiet)
+fi
+
+[[ -d "$xcode_project" ]] || { echo "Missing $xcode_project" >&2; exit 1; }
 
 mkdir -p "$output"
 output="$(cd "$output" && pwd)"
@@ -44,7 +60,10 @@ trap 'rm -rf "$work"' EXIT
 
 # 1. The app's iOS tests on the simulator (shared engine and shared Compose UI).
 gradle_args=(--no-daemon --no-configuration-cache)
-if [[ "$RELEASE_APP" == guitar-tuner ]]; then gradle_args+=(-Ptuner.ios=true); fi
+if [[ -n "$gradle_flags_raw" ]]; then
+  read -r -a extra_gradle_flags <<< "$gradle_flags_raw"
+  gradle_args+=("${extra_gradle_flags[@]}")
+fi
 (cd "$project" && ./gradlew "${gradle_args[@]}" :shared:iosSimulatorArm64Test :ui:iosSimulatorArm64Test)
 
 # 2. Archive. Versions are build settings, so project.yml never changes per build.
@@ -67,8 +86,8 @@ explain_signing_failure() {
   fi
 }
 if ! xcodebuild archive -project "$xcode_project" -scheme "$scheme" -configuration Release \
-  -destination 'generic/platform=iOS' -archivePath "$archive" ${auth[@]+"${auth[@]}"} "${settings[@]}" \
-  > "$work/archive.log" 2>&1; then
+  -destination 'generic/platform=iOS' -archivePath "$archive" -packageAuthorizationProvider netrc \
+  ${auth[@]+"${auth[@]}"} "${settings[@]}" > "$work/archive.log" 2>&1; then
   tail -n 80 "$work/archive.log" >&2
   explain_signing_failure "$work/archive.log"
   exit 1
@@ -112,9 +131,17 @@ fail() { echo "ipa check failed: $*" >&2; exit 1; }
 executable="$app/$(info CFBundleExecutable)"
 [[ "$(lipo -archs "$executable")" == arm64 ]] || fail "executable is not arm64-only: $(lipo -archs "$executable")"
 # The Kotlin UI is a static framework linked into the executable; the Swift runtime ships with
-# iOS 16+. Anything embedded (frameworks, dylibs, extensions) is unexpected for these apps.
-embedded="$(cd "$app" && find Frameworks PlugIns Extensions Watch -mindepth 1 -maxdepth 1 2>/dev/null || true)"
-[[ -z "$embedded" ]] || fail "unexpected embedded code: $embedded"
+# iOS 16+. Only frameworks listed in apps.py embeddedFrameworks may be embedded.
+read -r -a allowed_frameworks <<< "$embedded_frameworks_raw"
+embedded="$(cd "$app" && find Frameworks PlugIns Extensions Watch -mindepth 1 -maxdepth 1 2>/dev/null | sort || true)"
+expected_embedded=""
+if (( ${#allowed_frameworks[@]} )); then
+  for fw in "${allowed_frameworks[@]}"; do
+    [[ -d "$app/Frameworks/$fw" ]] || fail "missing expected embedded framework: Frameworks/$fw"
+  done
+  expected_embedded="$(printf 'Frameworks/%s\n' "${allowed_frameworks[@]}" | sort)"
+fi
+[[ "$embedded" == "$expected_embedded" ]] || fail "unexpected embedded code: $embedded (expected: ${expected_embedded:-none})"
 if [[ -z "$unsigned" ]]; then
   codesign --verify --deep --strict "$app" || fail "signature does not verify"
   signature="$(codesign -dv --verbose=4 "$app" 2>&1)"

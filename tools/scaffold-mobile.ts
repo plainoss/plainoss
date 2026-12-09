@@ -9,8 +9,9 @@ interface MobileTool {
   toolClean: string;
 }
 
-// Reuse the repository's verified Gradle toolchain instead of maintaining a
-// second wrapper binary or a separately versioned copy of the Android setup.
+// Reuse the repository's verified Gradle toolchain, shared convention plugins,
+// and central version catalog instead of maintaining a second wrapper binary or
+// a separately versioned copy of the Android setup.
 const referenceFiles = [
   "settings.gradle.kts",
   "build.gradle.kts",
@@ -19,15 +20,27 @@ const referenceFiles = [
   "gradlew.bat",
   "gradle/wrapper/gradle-wrapper.jar",
   "gradle/wrapper/gradle-wrapper.properties",
-  "gradle/libs.versions.toml",
   "shared/build.gradle.kts",
   "androidApp/build.gradle.kts",
-  "androidApp/src/main/res/xml/data_extraction_rules.xml",
+  "androidApp/proguard-rules.pro",
+];
+
+const sharedReferenceFiles = [
+  "mobile-build-logic/settings.gradle.kts",
+  "mobile-build-logic/build.gradle.kts",
+  "mobile-build-logic/gradle/libs.versions.toml",
+  "packages/kmp-foundation/build.gradle.kts",
 ];
 
 export function validateMobileTemplate(rootDir: string): void {
   for (const relativeFile of referenceFiles) {
     const source = path.join(rootDir, "apps/ar-ruler-mobile", relativeFile);
+    if (!fs.existsSync(source)) {
+      throw new Error(`Missing native scaffold reference: ${source}`);
+    }
+  }
+  for (const relativeFile of sharedReferenceFiles) {
+    const source = path.join(rootDir, relativeFile);
     if (!fs.existsSync(source)) {
       throw new Error(`Missing native scaffold reference: ${source}`);
     }
@@ -60,31 +73,65 @@ export function scaffoldMobile(tool: MobileTool): void {
       .replaceAll("app.plainoss.arruler", packageName)
       .replaceAll('"ar-ruler-mobile"', `"${toolKebab}-mobile"`)
       .replace("common measurement tests", "common logic tests");
-    if (relativeFile === "gradle/libs.versions.toml") {
-      content = content
+    if (relativeFile === "settings.gradle.kts") {
+      const updated = content
+        .replace(
+          /^include\([^\n]*\)$/m,
+          'include(":shared", ":androidApp", ":kmp-foundation")',
+        )
         .split("\n")
         .filter(
-          (line) =>
-            !/^(arcore|core|lifecycle|google-arcore|androidx-core-ktx|androidx-lifecycle-[\w-]+|androidx-compose-ui-tooling-preview)\s*=/.test(
-              line,
-            ),
+          (line) => !/project\(":kmp-foundation-(ui|testing)"\)/.test(line),
         )
         .join("\n");
+      if (updated === content) {
+        throw new Error(
+          `Unexpected settings.gradle.kts format in ${source}: could not update module includes`,
+        );
+      }
+      content = updated;
     }
     if (relativeFile === "androidApp/build.gradle.kts") {
       content = content
+        .replace(
+          'implementation(project(":ui"))',
+          'implementation(project(":shared"))',
+        )
         .split("\n")
         .filter(
           (line) =>
-            !/libs\.(google\.arcore|androidx\.core\.ktx|androidx\.lifecycle\.|androidx\.compose\.ui\.tooling\.preview)/.test(
+            !/interface's UI tests live in :ui|manifestPlaceholders\["arCore|libs\.(google\.arcore|androidx\.core\.ktx|androidx\.lifecycle\.|androidx\.compose\.ui\.tooling\.preview)/.test(
               line,
             ),
         )
-        .join("\n");
+        .join("\n")
+        .replace(/\n\s*buildTypes\s*\{\s*debug\s*\{\s*\}\s*\}\n/g, "\n");
     }
     fs.writeFileSync(destination, content);
   }
   fs.chmodSync(path.join(mobileDir, "gradlew"), 0o755);
+
+  write(
+    "androidApp/src/main/res/xml/data_extraction_rules.xml",
+    `<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </device-transfer>
+</data-extraction-rules>
+`,
+  );
 
   write(
     `shared/src/commonMain/kotlin/${packagePath}/core/${toolPascal}.kt`,
@@ -280,7 +327,7 @@ The debug APK is written to androidApp/build/outputs/apk/debug/androidApp-debug.
 - Build platform interactions and Compose UI in androidApp. Native projects run independently of the repository's pnpm/Turbo web commands.
 - Add iOS targets/frameworks to shared and an iOS app when ready; Android builds do not need Xcode.
 
-The scaffolder copies the verified Gradle wrapper and pinned toolchain from ar-ruler-mobile and excludes its AR-specific dependencies. This app has no camera permission, ARCore dependency, telemetry, or network permission by default.
+The scaffolder copies the verified Gradle wrapper from ar-ruler-mobile, wires in mobile-build-logic and packages/kmp-foundation, and excludes AR-specific dependencies. This app has no camera permission, ARCore dependency, telemetry, or network permission by default.
 `,
   );
 }

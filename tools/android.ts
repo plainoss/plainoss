@@ -15,6 +15,7 @@ const apps = [
   "sun-tracker",
   "guitar-tuner",
   "speedometer",
+  "baby-monitor",
 ] as const;
 type App = (typeof apps)[number];
 
@@ -37,13 +38,47 @@ export function selectApp(args: string[]): { app: string; rest: string[] } {
 }
 const javaBinary = process.platform === "win32" ? "java.exe" : "java";
 const javacBinary = process.platform === "win32" ? "javac.exe" : "javac";
-const tasks = {
-  build: [":androidApp:assembleDebug"],
-  check: [
+const checkTasks: Record<App, readonly string[]> = {
+  "ar-ruler": [
     ":shared:jvmTest",
+    ":ui:testAndroidHostTest",
+    ":androidApp:testDebugUnitTest",
     ":androidApp:lintDebug",
     ":androidApp:assembleDebug",
   ],
+  "sun-tracker": [
+    ":shared:jvmTest",
+    ":ui:testAndroidHostTest",
+    ":androidApp:testDebugUnitTest",
+    ":androidApp:lintDebug",
+    ":androidApp:assembleDebug",
+  ],
+  "guitar-tuner": [
+    ":shared:jvmTest",
+    ":ui:jvmTest",
+    ":androidApp:testDebugUnitTest",
+    ":androidApp:lintDebug",
+    ":androidApp:assembleDebug",
+  ],
+  speedometer: [
+    ":shared:jvmTest",
+    ":ui:testAndroidHostTest",
+    ":androidApp:testDebugUnitTest",
+    ":androidApp:lintDebug",
+    ":androidApp:assembleDebug",
+  ],
+  "baby-monitor": [
+    ":shared:jvmTest",
+    ":ui:jvmTest",
+    ":androidApp:testDebugUnitTest",
+    ":androidApp:lintDebug",
+    ":androidApp:assembleDebug",
+  ],
+};
+
+const tasks = {
+  build: [":androidApp:assembleDebug"],
+  check: checkTasks["ar-ruler"],
   install: [":androidApp:installDebug"],
 };
 
@@ -230,7 +265,14 @@ export function wrapperArguments(
   project: string,
   action: keyof typeof tasks | "--version",
   extra: string[],
+  app: App = "ar-ruler",
 ): string[] {
+  const actionTasks =
+    action === "--version"
+      ? ["--version"]
+      : action === "check"
+        ? checkTasks[app]
+        : tasks[action];
   return [
     "-Xmx64m",
     "-Xms64m",
@@ -238,7 +280,7 @@ export function wrapperArguments(
     "-classpath",
     path.join(project, "gradle/wrapper/gradle-wrapper.jar"),
     "org.gradle.wrapper.GradleWrapperMain",
-    ...(action === "--version" ? ["--version"] : tasks[action]),
+    ...actionTasks,
     ...extra,
   ];
 }
@@ -247,7 +289,7 @@ function main(): void {
   const [action, ...rawArgs] = process.argv.slice(2);
   if (!action || (action !== "--version" && !Object.hasOwn(tasks, action))) {
     console.error(
-      "Usage: tsx tools/android.ts <build|check|install|--version> [--app ar-ruler|sun-tracker|guitar-tuner|speedometer] [Gradle arguments…]",
+      `Usage: tsx tools/android.ts <build|check|install|--version> [--app ${apps.join("|")}] [Gradle arguments…]`,
     );
     process.exitCode = 1;
     return;
@@ -265,6 +307,7 @@ function main(): void {
         projectDir,
         action as keyof typeof tasks | "--version",
         args[0] === "--" ? args.slice(1) : args,
+        app as App,
       ),
       {
         cwd: projectDir,

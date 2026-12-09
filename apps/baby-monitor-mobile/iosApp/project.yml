@@ -54,6 +54,18 @@ targets:
         shell: /bin/bash
         script: |
           "$SRCROOT/scripts/build-kotlin-framework.sh"
+    postBuildScripts:
+      - name: Debug ATS Local Networking
+        basedOnDependencyAnalysis: false
+        shell: /bin/bash
+        script: |
+          # Plain http to local hosts (wrangler dev) only in Debug; Release ships without ATS exceptions.
+          if [ "$CONFIGURATION" = "Debug" ]; then
+            PLIST="${TARGET_BUILD_DIR}/${INFOPLIST_PATH}"
+            /usr/libexec/PlistBuddy -c "Delete :NSAppTransportSecurity" "$PLIST" 2>/dev/null || true
+            /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" "$PLIST"
+            /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true" "$PLIST"
+          fi
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.plainoss.babymonitor

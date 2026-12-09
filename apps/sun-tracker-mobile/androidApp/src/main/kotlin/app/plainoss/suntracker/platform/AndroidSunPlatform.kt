@@ -4,7 +4,10 @@ import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.hardware.display.DisplayManager
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -14,10 +17,12 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -60,20 +65,31 @@ class AndroidSunPlatform(private val activity: ComponentActivity) : SunPlatform 
     }
 
     @Composable
-    override fun KeepScreenOn() {
-        val view = LocalView.current
-        DisposableEffect(view) {
-            view.keepScreenOn = true
-            onDispose { view.keepScreenOn = false }
-        }
-    }
+    override fun KeepScreenOn() = app.plainoss.foundation.ui.KeepScreenOn()
 
-    /** Refreshed when the configuration changes orientation; the activity handles rotation itself. */
+    /** Refreshed via [DisplayManager.DisplayListener] so 180-degree flips also update rotation. */
     @Composable
     override fun displayRotationDegrees(): Int {
         val view = LocalView.current
-        val orientation = LocalConfiguration.current.orientation
-        return remember(view, orientation) { (view.display?.rotation ?: 0) * 90 }
+        val context = LocalContext.current
+        var rotation by remember(view) { mutableIntStateOf((view.display?.rotation ?: 0) * 90) }
+        DisposableEffect(view, context) {
+            val displayManager = context.getSystemService(DisplayManager::class.java)
+            val listener = object : DisplayManager.DisplayListener {
+                override fun onDisplayAdded(displayId: Int) = Unit
+                override fun onDisplayRemoved(displayId: Int) = Unit
+                override fun onDisplayChanged(displayId: Int) {
+                    val viewDisplay = view.display ?: return
+                    if (viewDisplay.displayId == displayId) {
+                        rotation = viewDisplay.rotation * 90
+                    }
+                }
+            }
+            displayManager?.registerDisplayListener(listener, Handler(Looper.getMainLooper()))
+            rotation = (view.display?.rotation ?: 0) * 90
+            onDispose { displayManager?.unregisterDisplayListener(listener) }
+        }
+        return rotation
     }
 }
 

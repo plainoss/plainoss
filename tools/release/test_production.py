@@ -218,6 +218,18 @@ class ArtifactTest(unittest.TestCase):
             self.download()
         self.assertEqual(self.downloads, 0)
 
+    def test_accepts_reusable_workflow_publish_job_name(self):
+        orig_gh = self.gh
+
+        def gh(*args):
+            if "/jobs?" in args[-1]:
+                return json.dumps([{"jobs": [{"name": "release / publish", "conclusion": "success"}]}])
+            return orig_gh(*args)
+
+        with patch.object(artifact, "gh", gh), patch.dict(os.environ, {
+                "GITHUB_REPOSITORY": "plainoss/plainoss", "VERSION_OFFSET": "100001", "GITHUB_ACTOR": "developer"}):
+            self.assertEqual(artifact.download(100003, self.directory), self.metadata)
+
     def test_records_the_developer_who_reruns_the_workflow(self):
         with patch.dict(os.environ, {"GITHUB_TRIGGERING_ACTOR": "rerun-developer"}):
             self.download()

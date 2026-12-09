@@ -2,6 +2,7 @@
 
 package app.plainoss.babymonitor.platform
 
+import app.plainoss.foundation.IosBrightnessManager
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,16 +20,14 @@ import platform.Network.nw_path_monitor_set_update_handler
 import platform.Network.nw_path_monitor_start
 import platform.Network.nw_path_status_satisfied
 import platform.UIKit.UIApplication
-import platform.UIKit.UIApplicationDidBecomeActiveNotification
-import platform.UIKit.UIApplicationWillResignActiveNotification
-import platform.UIKit.UIApplicationWillTerminateNotification
 import platform.UIKit.UIDevice
 import platform.UIKit.UIDeviceBatteryLevelDidChangeNotification
 import platform.UIKit.UIDeviceBatteryState
 import platform.UIKit.UIDeviceBatteryStateDidChangeNotification
-import platform.UIKit.UIScreen
 import platform.darwin.dispatch_get_main_queue
 import platform.darwin.NSObjectProtocol
+import platform.posix.CLOCK_MONOTONIC_RAW
+import platform.posix.clock_gettime_nsec_np
 
 /**
  * iOS [DevicePlatform]: battery from UIDevice battery monitoring, network reachability from NWPathMonitor,
@@ -45,11 +44,7 @@ class IosDevicePlatform(private val vibrator: (LongArray) -> Unit) : DevicePlatf
     private val _networkChanges = MutableStateFlow(0L)
     private val observers = mutableListOf<NSObjectProtocol>()
     private val pathMonitor = nw_path_monitor_create()
-    /** What the user had before this app first changed the brightness; restored whenever the app isn't in front. */
-    private var savedBrightness: Double? = null
-    /** The brightness this app wants while in front (null = the user's own). */
-    private var wantedBrightness: Double? = null
-    private var active = true
+    private val brightness = IosBrightnessManager()
 
     override val battery: StateFlow<Battery> = _battery.asStateFlow()
     override val online: StateFlow<Boolean> = _online.asStateFlow()
@@ -68,21 +63,6 @@ class IosDevicePlatform(private val vibrator: (LongArray) -> Unit) : DevicePlatf
             observers += center.addObserverForName(name, null, NSOperationQueue.mainQueue) { _ -> readBattery() }
         }
         readBattery()
-
-        // iOS brightness is system-wide and outlives the app: give the user theirs back whenever the app leaves the
-        // front (home, app switcher, lock, closing it) and take ours again when it returns.
-        observers += center.addObserverForName(UIApplicationWillResignActiveNotification, null, NSOperationQueue.mainQueue) { _ ->
-            active = false
-            restoreUserBrightness()
-        }
-        observers += center.addObserverForName(UIApplicationWillTerminateNotification, null, NSOperationQueue.mainQueue) { _ ->
-            active = false
-            restoreUserBrightness()
-        }
-        observers += center.addObserverForName(UIApplicationDidBecomeActiveNotification, null, NSOperationQueue.mainQueue) { _ ->
-            active = true
-            applyBrightness()
-        }
 
         // Called with every new path (another interface, lost, back): sockets on the old one may be dead.
         nw_path_monitor_set_update_handler(pathMonitor) { path ->
@@ -106,29 +86,18 @@ class IosDevicePlatform(private val vibrator: (LongArray) -> Unit) : DevicePlatf
     }
 
     /** 0–1 sets the screen brightness (0 = the minimum); null restores what the user had before we first changed it. */
-    override fun setScreenBrightness(level: Float?) {
-        wantedBrightness = level?.toDouble()?.coerceIn(0.0, 1.0)
-        if (wantedBrightness == null) restoreUserBrightness() else if (active) applyBrightness()
-    }
-
-    private fun applyBrightness() {
-        val level = wantedBrightness ?: return
-        val screen = UIScreen.mainScreen
-        if (savedBrightness == null) savedBrightness = screen.brightness
-        screen.brightness = level
-    }
-
-    private fun restoreUserBrightness() {
-        savedBrightness?.let { UIScreen.mainScreen.brightness = it }
-        savedBrightness = null
-    }
+    override fun setScreenBrightness(level: Float?) = brightness.setBrightness(level)
 
     override fun vibrate(pattern: LongArray) = vibrator(pattern)
 
     override fun nowMs(): Long = (NSDate().timeIntervalSince1970 * 1000.0).toLong()
 
+    /** Counts deep sleep too, matching Android's `SystemClock.elapsedRealtime()`. */
+    override fun elapsedMs(): Long = (clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW.toUInt()) / 1_000_000uL).toLong()
+
     /** Stops observing (tests); the app keeps one instance for its lifetime. */
     fun dispose() {
+        brightness.dispose()
         observers.forEach { NSNotificationCenter.defaultCenter.removeObserver(it) }
         observers.clear()
         nw_path_monitor_cancel(pathMonitor)

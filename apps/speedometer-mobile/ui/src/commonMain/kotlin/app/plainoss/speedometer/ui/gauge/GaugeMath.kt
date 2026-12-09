@@ -63,9 +63,6 @@ object GaugeMath {
     /** Wraps a heading tick value into 0 until 360. */
     fun wrapDeg(deg: Int): Int = ((deg % 360) + 360) % 360
 
-    /** Speed in whole units minus the limit: positive is over, negative under. */
-    fun limitDelta(speed: Int, limit: Int): Int = speed - limit
-
     /** Signed shortest rotation from [from] to [to] in degrees (−180 to 180), for animating a heading. */
     fun shortestTurn(from: Double, to: Double): Double {
         var d = (to - from) % 360.0

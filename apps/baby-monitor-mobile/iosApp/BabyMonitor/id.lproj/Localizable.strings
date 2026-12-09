@@ -1,0 +1,4 @@
+"qr.simulator" = "Kamera tidak tersedia di simulator.\nGunakan kode 6 digit saja.";
+"qr.denied" = "Akses kamera nonaktif.\nIzinkan di Pengaturan, atau gunakan kode 6 digit.";
+"qr.no_camera" = "Kamera tidak ditemukan.\nGunakan kode 6 digit saja.";
+"qr.busy" = "Kamera sedang digunakan.\nGunakan kode 6 digit saja.";

@@ -55,8 +55,6 @@ class CameraSource(
         if (--refs == 0) teardown()
     }
 
-    val running: Boolean get() = refs > 0
-
     private fun teardown() {
         runCatching { capturer?.stopCapture() }
         capturer?.dispose(); capturer = null

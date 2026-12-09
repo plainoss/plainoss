@@ -7,7 +7,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -109,5 +108,3 @@ fun BmTheme(colors: BmColors, content: @Composable () -> Unit) {
         MaterialTheme(colorScheme = scheme, typography = type, shapes = shapes, content = content)
     }
 }
-
-val MonoDigits = TextStyle(fontWeight = FontWeight.SemiBold, letterSpacing = 4.sp)

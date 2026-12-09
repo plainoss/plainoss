@@ -56,7 +56,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         UNUserNotificationCenter.current().delegate = self
         Log.app.info("Launch, server \(AppConfig.serverURL, privacy: .public)")
         if AppConfig.isRunningTests { return true }
-        _ = app // Resumes a session that was running when the app was last stopped.
+        _ = app // Initialises the controller (loads interrupted-session state; nothing auto-resumes at launch).
+        platform.lifecycle.setBackground(application.applicationState == .background)
         if let notifier = platform.notifier as? LocalNotifier {
             let app = self.app
             notifier.actionTitles = { (app.goingActionTitle, app.pauseActionTitle) }

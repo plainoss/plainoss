@@ -1,12 +1,15 @@
 import hashlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
 import struct
 import tempfile
 import unittest
+import urllib.error
 from unittest.mock import patch
+import xml.etree.ElementTree as ET
 
 
 def module(name):
@@ -18,6 +21,7 @@ def module(name):
 
 bundle = module("verify-bundle")
 play = module("play-state")
+upload_listing = module("upload-listing")
 
 
 def setUpModule():
@@ -156,6 +160,109 @@ class PlayRetryTest(unittest.TestCase):
         self.production = [{"releaseLifecycleState": "RELEASE_LIFECYCLE_STATE_IN_REVIEW"}]
         self.inspect()
         self.assertFalse(any(method == "PUT" for method, _ in self.calls))
+
+
+class UploadListingTest(unittest.TestCase):
+    def test_retries_http_5xx_up_to_six_attempts_with_backoff(self):
+        attempts = []
+        sleeps = []
+
+        def fake_urlopen(request, timeout=300):
+            attempts.append(request.full_url)
+            if len(attempts) < 6:
+                raise urllib.error.HTTPError(request.full_url, 503, "Unavailable", {}, io.BytesIO(b"busy"))
+            return Response({"ok": True})
+
+        client = upload_listing.Play("token")
+        with patch.object(upload_listing.urllib.request, "urlopen", fake_urlopen):
+            result = client.call("GET", "/edits", sleep=sleeps.append)
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(len(attempts), 6)
+        self.assertEqual(sleeps, [2, 4, 6, 8, 10])
+
+    def test_does_not_retry_http_4xx_or_exhaust_past_six_attempts(self):
+        for status, expected_attempts in [(400, 1), (502, 6)]:
+            with self.subTest(status=status):
+                attempts = []
+
+                def fake_urlopen(request, timeout=300):
+                    attempts.append(1)
+                    raise urllib.error.HTTPError(request.full_url, status, "Err", {}, io.BytesIO(b"fail"))
+
+                client = upload_listing.Play("token")
+                with patch.object(upload_listing.urllib.request, "urlopen", fake_urlopen):
+                    with self.assertRaisesRegex(RuntimeError, f"failed \\({status}\\)"):
+                        client.call("GET", "/edits", sleep=lambda _: None)
+                self.assertEqual(len(attempts), expected_attempts)
+
+    def test_blocks_both_in_review_and_not_sent_for_review(self):
+        class FakePlay:
+            def __init__(self, releases):
+                self.releases = releases
+
+            def call(self, *_):
+                return {"releases": self.releases}
+
+        for state in ("RELEASE_LIFECYCLE_STATE_IN_REVIEW", "RELEASE_LIFECYCLE_STATE_NOT_SENT_FOR_REVIEW"):
+            with self.subTest(state=state), self.assertRaises(SystemExit):
+                upload_listing.ensure_production_not_in_review(FakePlay([{"releaseLifecycleState": state}]))
+        upload_listing.ensure_production_not_in_review(FakePlay([{"releaseLifecycleState": "RELEASE_LIFECYCLE_STATE_LIVE"}]))
+
+    def test_listings_and_notes_ignore_non_directories_like_ds_store(self):
+        with tempfile.TemporaryDirectory() as temp:
+            play_dir = Path(temp)
+            en = play_dir / "listings/en-US"
+            en.mkdir(parents=True)
+            (en / "title.txt").write_text("Title")
+            (en / "short-description.txt").write_text("Short")
+            (en / "full-description.txt").write_text("Full")
+            (play_dir / "listings/.DS_Store").write_bytes(b"junk")
+            notes_en = play_dir / "release-notes/en-US"
+            notes_en.mkdir(parents=True)
+            (notes_en / "default.txt").write_text("Notes")
+            (play_dir / "release-notes/.DS_Store").write_bytes(b"junk")
+            parsed_listings = upload_listing.listings(play_dir)
+            parsed_notes = upload_listing.notes(play_dir, "default.txt")
+        self.assertEqual(list(parsed_listings), ["en-US"])
+        self.assertEqual(parsed_notes, [{"language": "en-US", "text": "Notes"}])
+
+
+class VerifyBundleHelpersTest(unittest.TestCase):
+    def test_find_zipalign_picks_highest_build_tools_version(self):
+        with tempfile.TemporaryDirectory() as temp:
+            sdk = Path(temp)
+            for version in ("35.0.1", "36.0.0", "37.0.0-rc1", "37.0.0", "38.0.0-empty"):
+                d = sdk / "build-tools" / version
+                d.mkdir(parents=True)
+                if version != "38.0.0-empty":
+                    (d / "zipalign").write_text("")
+            self.assertEqual(bundle.find_zipalign(sdk), sdk / "build-tools/37.0.0/zipalign")
+            with self.assertRaises(FileNotFoundError):
+                bundle.find_zipalign(sdk / "missing")
+
+    def test_check_manifest_uses_app_target_sdk_and_permissions(self):
+        xml = ET.fromstring("""
+            <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+                package="app.plainoss.babymonitor"
+                android:versionCode="100001"
+                android:versionName="1.0.0">
+                <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="37" />
+                <application android:debuggable="false" />
+            </manifest>
+        """)
+        apps_mod = module("apps")
+        bundle.check_manifest(xml, apps_mod.APPS["baby-monitor"], 100001, "1.0.0")
+        wrong_target = ET.fromstring("""
+            <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+                package="app.plainoss.babymonitor"
+                android:versionCode="100001"
+                android:versionName="1.0.0">
+                <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
+                <application android:debuggable="false" />
+            </manifest>
+        """)
+        with self.assertRaisesRegex(ValueError, "targetSdkVersion"):
+            bundle.check_manifest(wrong_target, apps_mod.APPS["baby-monitor"], 100001, "1.0.0")
 
 
 if __name__ == "__main__":

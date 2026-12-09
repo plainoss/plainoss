@@ -158,10 +158,10 @@ fun ParentHomeScreen(
                 ) {
                     Column(
                         Modifier.fillMaxWidth().padding(top = 12.dp).onSizeChanged {
-                            // Sizes round to whole pixels, so each pass can be a fraction off the last; settling on
-                            // changes under 1 dp stops the picture and the layout from chasing each other forever.
+                            // Sizes round to whole pixels, so each pass can be a fraction off the last; ignoring
+                            // changes under a pixel stops the picture and the layout from chasing each other forever.
                             val around = with(density) { it.height.toDp() } - babySize
-                            if (abs((around - aroundBaby).value) >= 1f) aroundBaby = around
+                            if (abs((around - aroundBaby).value) * density.density >= 1f) aroundBaby = around
                         },
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -208,7 +208,7 @@ fun ParentHomeScreen(
                     Column(
                         Modifier.fillMaxWidth().padding(top = 24.dp).onSizeChanged {
                             val below = with(density) { it.height.toDp() }
-                            if (abs((below - belowBaby).value) >= 1f) belowBaby = below
+                            if (abs((below - belowBaby).value) * density.density >= 1f) belowBaby = below
                         },
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(14.dp),

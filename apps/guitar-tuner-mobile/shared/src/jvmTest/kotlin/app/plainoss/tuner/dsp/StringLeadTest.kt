@@ -47,17 +47,24 @@ class StringLeadTest {
 
     @Test
     fun cleanStringsStayWithinTwoCents() {
-        for (rate in listOf(44100, 48000)) for ((window, strings) in listOf(4096 to listOf(40, 45, 50, 55, 59, 64), 8192 to listOf(28, 33, 38, 43))) {
-            for (midi in strings) {
-                val hz = Pitches.hz(midi)
-                val tracker = PitchTracker(rate, window, options = lead)
-                tracker.targetsHz = strings.map { Pitches.hz(it) }.toDoubleArray()
-                val readings = Signals.track(tracker, ToneSynth.pluck(hz, rate, 2.0, seed = midi))
-                val from = (0.3 * rate / tracker.hopSize).roundToInt()
-                for (reading in readings.subList(from, (1.8 * rate / tracker.hopSize).roundToInt())) {
-                    val error = Signals.cents(assertNotNull(reading.hz, "MIDI $midi at $rate Hz lost the pitch"), hz)
-                    assertTrue(abs(error) < 2.0, "MIDI $midi at $rate Hz: off by $error¢")
+        StringNetWeights.tensors
+        val cases = buildList {
+            for (rate in listOf(44100, 48000)) {
+                for ((window, strings) in listOf(4096 to listOf(40, 45, 50, 55, 59, 64), 8192 to listOf(28, 33, 38, 43))) {
+                    for (midi in strings) add(Triple(rate, window to strings, midi))
                 }
+            }
+        }
+        cases.parallelStream().forEach { (rate, ws, midi) ->
+            val (window, strings) = ws
+            val hz = Pitches.hz(midi)
+            val tracker = PitchTracker(rate, window, options = lead)
+            tracker.targetsHz = strings.map { Pitches.hz(it) }.toDoubleArray()
+            val readings = Signals.track(tracker, ToneSynth.pluck(hz, rate, 2.0, seed = midi))
+            val from = (0.3 * rate / tracker.hopSize).roundToInt()
+            for (reading in readings.subList(from, (1.8 * rate / tracker.hopSize).roundToInt())) {
+                val error = Signals.cents(assertNotNull(reading.hz, "MIDI $midi at $rate Hz lost the pitch"), hz)
+                assertTrue(abs(error) < 2.0, "MIDI $midi at $rate Hz: off by $error¢")
             }
         }
     }
@@ -105,15 +112,21 @@ class StringLeadTest {
      */
     @Test
     fun heldTonesShowFarLessPitch() {
-        var plain = 0
-        var led = 0
-        var strict = 0
-        for (hz in listOf(110.0, 150.0, 220.0, 330.0, 440.0)) for (harmonics in listOf(1, 4, 10)) {
-            val tone = heldTone(hz, 48000, 3.0, harmonics)
-            plain += pitched(TrackerOptions.Recommended, tone, 48000)
-            led += pitched(lead, tone, 48000)
-            strict += pitched(lead.copy(leadAgree = 0.4), tone, 48000)
+        StringNetWeights.tensors
+        val cases = listOf(110.0, 150.0, 220.0, 330.0, 440.0).flatMap { hz ->
+            listOf(1, 4, 10).map { harmonics -> hz to harmonics }
         }
+        val counts = cases.parallelStream().map { (hz, harmonics) ->
+            val tone = heldTone(hz, 48000, 3.0, harmonics)
+            Triple(
+                pitched(TrackerOptions.Recommended, tone, 48000),
+                pitched(lead, tone, 48000),
+                pitched(lead.copy(leadAgree = 0.4), tone, 48000),
+            )
+        }.toList()
+        val plain = counts.sumOf { it.first }
+        val led = counts.sumOf { it.second }
+        val strict = counts.sumOf { it.third }
         assertTrue(plain > 1000, "the plain tracker should show these tones, it showed $plain readings")
         assertTrue(led < plain / 2, "held tones showed $led readings against $plain without the listener")
         assertEquals(0, strict, "held tones with a strict listener")
@@ -121,7 +134,8 @@ class StringLeadTest {
 
     @Test
     fun noRoomShowsMorePitchesThanWithoutTheListener() {
-        for (scene in NoiseScene.entries) {
+        StringNetWeights.tensors
+        NoiseScene.entries.parallelStream().forEach { scene ->
             val room = scene.render(48000, 6.0)
             val quiet = FloatArray(room.size) { 0.1f * room[it] }
             val plain = pitched(TrackerOptions.Recommended, quiet, 48000)

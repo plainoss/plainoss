@@ -1,6 +1,7 @@
 package app.plainoss.tuner.dsp
 
 import java.io.File
+import java.lang.management.ManagementFactory
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.abs
@@ -29,10 +30,14 @@ class StringNetFileTest {
         val net = StringNet(48000)
         val signal = Signals.goldenPluck()
         repeat(5) { signal.forEach { net.add(it) } }
-        val start = TimeSource.Monotonic.markNow()
+        // Measure thread CPU time so parallel CI tasks (R8, Lint) sharing the VM do not cause false timeouts.
+        val threads = ManagementFactory.getThreadMXBean()
+        val useCpuTime = threads.isCurrentThreadCpuTimeSupported && threads.isThreadCpuTimeEnabled
+        val startNs = if (useCpuTime) threads.currentThreadCpuTime else System.nanoTime()
         val before = net.steps
         repeat(10) { signal.forEach { net.add(it) } }
-        val ms = start.elapsedNow().inWholeMicroseconds / 1000.0 / (net.steps - before)
+        val elapsedNs = (if (useCpuTime) threads.currentThreadCpuTime else System.nanoTime()) - startNs
+        val ms = elapsedNs / 1_000_000.0 / (net.steps - before)
         println("StringNet: $ms ms per step")
         assertTrue(ms < 2.0, "a step took $ms ms")
     }

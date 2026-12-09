@@ -52,6 +52,8 @@ tasks.named<Test>("jvmTest") {
     systemProperty("java.awt.headless", "true")
     systemProperty("skiko.renderApi", "SOFTWARE")
     systemProperty("bm.screensDir", layout.buildDirectory.dir("screens").get().asFile.absolutePath)
+    // Skip PNG dumps in CI where build/screens is unused: -Pbm.screens=false
+    systemProperty("bm.screens", providers.gradleProperty("bm.screens").orElse("true").get())
     // Store screenshots render only on request: -Pbm.storeShots=true [-Pbm.storeLocales=de-DE,ar]
     systemProperty("bm.storeShots", providers.gradleProperty("bm.storeShots").orElse("false").get())
     systemProperty("bm.storeLocales", providers.gradleProperty("bm.storeLocales").orElse("").get())

@@ -57,6 +57,8 @@ tasks.named<Test>("jvmTest") {
     systemProperty("bm.listingsDir", rootProject.file("androidApp/src/main/play/listings").absolutePath)
     // Locale("in") stays "in" (Android's code for Indonesian, used by values-in).
     systemProperty("java.locale.useOldISOCodes", "true")
+    // The renders take about a minute; fail well inside the job's limit if one gets stuck.
+    timeout.set(java.time.Duration.ofMinutes(10))
     // Names each test as it starts, so a stuck render shows up in the CI log.
     testLogging {
         events("started", "passed", "skipped", "failed")

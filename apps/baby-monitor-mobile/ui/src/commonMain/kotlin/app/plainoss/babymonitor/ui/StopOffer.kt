@@ -115,10 +115,13 @@ fun StopOffer(stopped: ParentStopped, name: String, clock: () -> Long, onStopToo
 private fun Countdown(until: Long, clock: () -> Long, reduced: Boolean, modifier: Modifier) {
     var now by remember { mutableLongStateOf(clock()) }
     LaunchedEffect(until, reduced) {
+        val step = if (reduced) 1_000L else 33L
         while (now < until) {
-            // About 30 updates a second look smooth on a 3 dp bar; a plain delay also lets UI tests go idle.
-            delay(if (reduced) 1_000 else 33)
-            now = clock()
+            // About 30 updates a second look smooth on a 3 dp bar.
+            delay(step)
+            // At least the time waited: a wall clock set back (or a test clock that stands still) can't keep
+            // the bar, and this loop, running past the offer.
+            now = maxOf(clock(), now + step)
         }
     }
     val left = ((until - now).toFloat() / AppController.STOP_OFFER_MS).coerceIn(0f, 1f)

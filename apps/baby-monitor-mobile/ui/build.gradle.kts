@@ -57,4 +57,9 @@ tasks.named<Test>("jvmTest") {
     systemProperty("bm.listingsDir", rootProject.file("androidApp/src/main/play/listings").absolutePath)
     // Locale("in") stays "in" (Android's code for Indonesian, used by values-in).
     systemProperty("java.locale.useOldISOCodes", "true")
+    // Names each test as it starts, so a stuck render shows up in the CI log.
+    testLogging {
+        events("started", "passed", "skipped", "failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
 }

@@ -62,7 +62,7 @@ tasks.named<Test>("jvmTest") {
     timeout.set(Duration.ofMinutes(10))
     // Names each test as it starts, so a stuck render shows up in the CI log.
     testLogging {
-        events("started", "passed", "skipped", "failed")
+        events("started", "passed", "skipped", "failed", "standard_error")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
 }

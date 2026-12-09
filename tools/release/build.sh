@@ -19,12 +19,14 @@ if actual != 'a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29':
     raise SystemExit('bundletool checksum mismatch')
 PY
 project="$root/$(python3 "$root/tools/release/apps.py" project)"
-read -r -a checks <<< "$(python3 "$root/tools/release/apps.py" gradleChecks)"
-(
-  cd "$project"
-  ./gradlew --no-daemon --no-configuration-cache \
-    "${checks[@]}" :androidApp:lintRelease :androidApp:bundleRelease
-)
+if [[ "${SKIP_GRADLE:-0}" != 1 ]]; then
+  read -r -a checks <<< "$(python3 "$root/tools/release/apps.py" gradleChecks)"
+  (
+    cd "$project"
+    ./gradlew --no-daemon --no-configuration-cache \
+      "${checks[@]}" :androidApp:lintRelease :androidApp:bundleRelease
+  )
+fi
 bundle="$project/androidApp/build/outputs/bundle/release/androidApp-release.aab"
 cp "$bundle" "$output/androidApp-release.aab"
 python3 "$root/tools/release/verify-bundle.py" \

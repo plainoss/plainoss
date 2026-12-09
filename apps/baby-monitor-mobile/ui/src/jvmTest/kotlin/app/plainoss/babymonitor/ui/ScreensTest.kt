@@ -83,9 +83,11 @@ class ScreensTest {
         })
         .around(org.junit.rules.Timeout.builder().withTimeout(2, java.util.concurrent.TimeUnit.MINUTES).build())
 
-    private val dir = File(System.getProperty("bm.screensDir") ?: "build/screens").apply { mkdirs() }
+    private val captureScreens = System.getProperty("bm.screens") != "false"
+    private val dir = File(System.getProperty("bm.screensDir") ?: "build/screens").apply { if (captureScreens) mkdirs() }
 
     private fun SemanticsNodeInteractionsProvider.shot(name: String) {
+        if (!captureScreens) return
         val img = onRoot().captureToImage().toAwtImage()
         ImageIO.write(img, "png", File(dir, "$name.png"))
     }

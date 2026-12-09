@@ -1,5 +1,6 @@
 package app.plainoss.tuner.dsp
 
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -8,21 +9,53 @@ import kotlin.test.assertTrue
  * The tracker in noisy rooms: six guitar strings plucked in each scene at 20, 10, 5 and 0 dB
  * SNR. The table prints with `--info`; the assertions pin what the app relies on: steady noise
  * and hum must never produce a wrong note, and the right note must win clearly.
+ *
+ * Kept in jvmTest: pure-Kotlin DSP simulations are ~10x slower on unoptimized Kotlin/Native
+ * debug binaries, and JVM covers the same platform-independent tracker code.
  */
 class NoiseBenchTest {
-    private val strings = listOf(40, 45, 50, 55, 59, 64)
+    private data class ScoreKey(val scene: NoiseScene, val snr: Double, val options: TrackerOptions, val targets: List<Int>?)
 
-    /** The plain tracker, the app in chromatic mode (no strings) and the app tuning strings. */
-    private val configs = listOf(
-        "plain" to (TrackerOptions() to null),
-        "chromatic" to (TrackerOptions.Recommended to null),
-        "strings" to (TrackerOptions.Recommended to strings),
-    )
+    private companion object {
+        val strings = listOf(40, 45, 50, 55, 59, 64)
 
-    private fun score(scene: NoiseScene, snr: Double, options: TrackerOptions = TrackerOptions.Recommended, targets: List<Int>? = strings): NoiseScore {
-        val s = strings.map { scorePluck(it, scene, snr, options = options, targets = targets) }
-        return NoiseScore(s.sumOf { it.correct } / s.size, s.sumOf { it.wrong } / s.size, s.sumOf { it.silent } / s.size)
+        /** The plain tracker, the app in chromatic mode (no strings) and the app tuning strings. */
+        val configs = listOf(
+            "plain" to (TrackerOptions() to null),
+            "chromatic" to (TrackerOptions.Recommended to null),
+            "strings" to (TrackerOptions.Recommended to strings),
+        )
+
+        val scores: Map<ScoreKey, NoiseScore> by lazy {
+            // Decode shared read-only weights once before parallel evaluation.
+            StringNetWeights.tensors
+            val keys = buildList {
+                for ((_, config) in configs) {
+                    for (scene in NoiseScene.entries) {
+                        for (snr in listOf(20.0, 10.0, 5.0, 0.0)) {
+                            add(ScoreKey(scene, snr, config.first, config.second))
+                        }
+                    }
+                }
+            }
+            val results = ConcurrentHashMap<ScoreKey, NoiseScore>(keys.size)
+            keys.parallelStream().forEach { key ->
+                val s = strings.map { scorePluck(it, key.scene, key.snr, options = key.options, targets = key.targets) }
+                results[key] = NoiseScore(
+                    s.sumOf { it.correct } / s.size,
+                    s.sumOf { it.wrong } / s.size,
+                    s.sumOf { it.silent } / s.size,
+                )
+            }
+            results
+        }
     }
+
+    private fun score(scene: NoiseScene, snr: Double, options: TrackerOptions = TrackerOptions.Recommended, targets: List<Int>? = strings): NoiseScore =
+        scores[ScoreKey(scene, snr, options, targets)] ?: run {
+            val s = strings.map { scorePluck(it, scene, snr, options = options, targets = targets) }
+            NoiseScore(s.sumOf { it.correct } / s.size, s.sumOf { it.wrong } / s.size, s.sumOf { it.silent } / s.size)
+        }
 
     @Test
     fun steadyNoiseNeverGivesAWrongNote() {

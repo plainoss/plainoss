@@ -29,7 +29,13 @@ import kotlin.test.Test
 /** Renders the baby and the phone-link illustrations, and the "not connected" screens, to build/screens for review. */
 @OptIn(ExperimentalTestApi::class)
 class IllustrationsTest {
-    private val dir = File(System.getProperty("bm.screensDir") ?: "build/screens").apply { mkdirs() }
+    private val captureScreens = System.getProperty("bm.screens") != "false"
+    private val dir = File(System.getProperty("bm.screensDir") ?: "build/screens").apply { if (captureScreens) mkdirs() }
+
+    private fun androidx.compose.ui.test.ComposeUiTest.writeScreen(name: String) {
+        if (!captureScreens) return
+        ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", File(dir, name))
+    }
 
     @Test
     fun babyAndLinkStates() = runDesktopComposeUiTest(1500, 1100) {
@@ -56,7 +62,7 @@ class IllustrationsTest {
             }
         }
         mainClock.advanceTimeBy(1300)
-        ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", File(dir, "50-illustrations.png"))
+        writeScreen("50-illustrations.png")
     }
 
     @Test
@@ -72,7 +78,7 @@ class IllustrationsTest {
             }
         }
         mainClock.advanceTimeBy(1300)
-        ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", File(dir, "51-illustrations-night.png"))
+        writeScreen("51-illustrations-night.png")
     }
 
     /** One screen per state while no sound arrives (design "decide fast, distinct looks"), by day and at night. */
@@ -102,7 +108,7 @@ class IllustrationsTest {
                 }
             }
             mainClock.advanceTimeBy(900)
-            ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", File(dir, "$name${if (night) "-night" else ""}.png"))
+            writeScreen("$name${if (night) "-night" else ""}.png")
         }
     }
 
@@ -119,7 +125,7 @@ class IllustrationsTest {
             }
         }
         mainClock.advanceTimeBy(500)
-        ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", File(dir, "55-light-card.png"))
+        writeScreen("55-light-card.png")
     }
 
     /** The offer after Stop on a parent phone, in each of its states (offer, stopping, stopped, unreachable). */
@@ -149,6 +155,6 @@ class IllustrationsTest {
             }
         }
         mainClock.advanceTimeBy(1_000)
-        ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", File(dir, "55-stop-offer.png"))
+        writeScreen("55-stop-offer.png")
     }
 }

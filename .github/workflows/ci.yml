@@ -7,10 +7,111 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
 jobs:
+  # PR triggers stay unfiltered so required checks always report a result; this cheap job picks
+  # which Android and iOS apps a change touches so unchanged apps finish in seconds.
+  changes:
+    name: Detect changed apps
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      android_ar_ruler: ${{ steps.detect.outputs.android_ar_ruler }}
+      android_sun_tracker: ${{ steps.detect.outputs.android_sun_tracker }}
+      android_guitar_tuner: ${{ steps.detect.outputs.android_guitar_tuner }}
+      android_speedometer: ${{ steps.detect.outputs.android_speedometer }}
+      android_baby_monitor: ${{ steps.detect.outputs.android_baby_monitor }}
+      ios_apps: ${{ steps.detect.outputs.ios_apps }}
+    steps:
+      - name: List changed files and select apps
+        id: detect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+          BEFORE: ${{ github.event.before }}
+        shell: bash
+        run: |
+          case "$EVENT" in
+            pull_request)
+              gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" \
+                --jq '.[] | .filename, (.previous_filename // empty)' > files.txt || echo all > files.txt ;;
+            push)
+              if [[ "$BEFORE" =~ ^0+$ ]]; then echo all > files.txt; else
+                gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$GITHUB_SHA" \
+                  --jq 'if (.files | length) >= 300 then "all" else (.files[] | .filename, (.previous_filename // empty)) end' > files.txt || echo all > files.txt
+              fi ;;
+            *) echo all > files.txt ;;
+          esac
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, re
+
+          apps = ["ar-ruler", "sun-tracker", "guitar-tuner", "speedometer", "baby-monitor"]
+          files = [line for line in open("files.txt").read().splitlines() if line]
+
+          doc_only = re.compile(r"\.md$", re.IGNORECASE)
+          ios_only = re.compile(r"(/iosApp/|/src/ios(Main|Test|SimulatorArm64\w*)/|\.ios\.kt$)")
+          android_jvm_only = re.compile(r"(/src/(android|jvm)\w*/|\.(android|jvm)\.kt$)")
+
+          android_shared = re.compile(
+              r"^(all|tools/release/(build\.sh|verify-bundle\.py|apps\.py)|\.github/workflows/ci\.yml|"
+              r"mobile-build-logic/.*|packages/kmp-foundation/.*)$"
+          )
+          ios_shared = re.compile(
+              r"^(all|tools/release/(build-ios\.sh|apps\.py)|\.github/workflows/ci\.yml|"
+              r"mobile-build-logic/.*|packages/kmp-foundation/.*)$"
+          )
+
+          def touches_android(app):
+              prefix = f"apps/{app}-mobile/"
+              for f in files:
+                  if f == "all":
+                      return True
+                  if doc_only.search(f):
+                      continue
+                  if android_shared.match(f) and not ios_only.search(f):
+                      return True
+                  if f.startswith(prefix) and not ios_only.search(f):
+                      return True
+              return False
+
+          def touches_ios(app):
+              app_ios = re.compile(
+                  rf"^apps/{app}-mobile/(iosApp|ui|shared|gradle|androidApp/src/main/assets)/|"
+                  rf"^apps/{app}-mobile/(gradlew|[^/]+\.(kts|properties|toml))$"
+              )
+              for f in files:
+                  if f == "all":
+                      return True
+                  if doc_only.search(f):
+                      continue
+                  if f == "mobile-build-logic/src/main/kotlin/plainoss.android.app.gradle.kts":
+                      continue
+                  if f.startswith("packages/kmp-foundation/testing/"):
+                      continue
+                  if ios_shared.match(f) and not android_jvm_only.search(f):
+                      return True
+                  if app_ios.match(f):
+                      if f.startswith(f"apps/{app}-mobile/androidApp/src/main/assets/") or not android_jvm_only.search(f):
+                          return True
+              return False
+
+          for app in apps:
+              key = "android_" + app.replace("-", "_")
+              print(f"{key}={'true' if touches_android(app) else 'false'}")
+          print("ios_apps=" + json.dumps([app for app in apps if touches_ios(app)]))
+          PY
+          cat "$GITHUB_OUTPUT"
+
   # These job names are required by .github/rulesets/main.json; update the live
   # ruleset together with any rename, and keep PR triggers free of path filters.
   verify:
@@ -77,41 +178,38 @@ jobs:
 
   verify-android:
     name: Android Build, Lint & Shared Tests
+    needs: changes
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: apps/ar-ruler-mobile
     steps:
+      - name: Skip unchanged app
+        if: needs.changes.outputs.android_ar_ruler != 'true'
+        run: echo "No relevant changes for ar-ruler Android; skipping."
+
       - name: Checkout repository
+        if: needs.changes.outputs.android_ar_ruler == 'true'
         uses: actions/checkout@v7
 
       - name: Setup Java
+        if: needs.changes.outputs.android_ar_ruler == 'true'
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Setup Android SDK
+        if: needs.changes.outputs.android_ar_ruler == 'true'
         uses: android-actions/setup-android@v4
         with:
           packages: "platform-tools platforms;android-37.0 build-tools;36.0.0"
           log-accepted-android-sdk-licenses: false
 
       - name: Setup Gradle and validate wrapper
+        if: needs.changes.outputs.android_ar_ruler == 'true'
         uses: gradle/actions/setup-gradle@v6
 
-      # The first configuration resolves mobile-build-logic's plugins and classpath. A repository
-      # hiccup there (or a "not found" Gradle cached from one) fails the job in seconds, so it
-      # gets one more try that re-checks the repositories.
-      - name: Resolve build logic
-        run: ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
-
-      - name: Verify Android app and shared core
-        run: ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest :ui:assembleAndroidDeviceTest
-
-      - name: Check release bundle with an ephemeral key (no repository secrets)
-        working-directory: .
+      - name: Verify tests, lint, debug APK and ephemeral release bundle
+        if: needs.changes.outputs.android_ar_ruler == 'true'
         shell: bash
         run: |
           export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/release-check.jks"
@@ -129,9 +227,18 @@ jobs:
           export ANDROID_UPLOAD_CERTIFICATE_SHA256="$("$JAVA_HOME/bin/keytool" -exportcert \
             -keystore "$ANDROID_KEYSTORE_PATH" -alias "$ANDROID_KEY_ALIAS" \
             -storepass:env ANDROID_KEYSTORE_PASSWORD | sha256sum | cut -d ' ' -f 1)"
-          bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
+          (
+            cd apps/ar-ruler-mobile
+            ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
+            ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:lintRelease \
+              :androidApp:assembleDebug :androidApp:bundleRelease \
+              :androidApp:compileDebugAndroidTestKotlin :ui:compileAndroidDeviceTest \
+              -x :androidApp:lintVitalRelease
+          )
+          SKIP_GRADLE=1 bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
 
       - name: Upload installable debug APK
+        if: needs.changes.outputs.android_ar_ruler == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: ar-ruler-mobile-debug-apk
@@ -141,7 +248,7 @@ jobs:
           compression-level: 0
 
       - name: Upload Android verification reports
-        if: failure()
+        if: failure() && needs.changes.outputs.android_ar_ruler == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: ar-ruler-mobile-verification-reports
@@ -155,41 +262,38 @@ jobs:
 
   verify-sun-tracker:
     name: Sun Tracker Build, Lint & Tests
+    needs: changes
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: apps/sun-tracker-mobile
     steps:
+      - name: Skip unchanged app
+        if: needs.changes.outputs.android_sun_tracker != 'true'
+        run: echo "No relevant changes for sun-tracker Android; skipping."
+
       - name: Checkout repository
+        if: needs.changes.outputs.android_sun_tracker == 'true'
         uses: actions/checkout@v7
 
       - name: Setup Java
+        if: needs.changes.outputs.android_sun_tracker == 'true'
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Setup Android SDK
+        if: needs.changes.outputs.android_sun_tracker == 'true'
         uses: android-actions/setup-android@v4
         with:
           packages: "platform-tools platforms;android-37.0 build-tools;36.0.0"
           log-accepted-android-sdk-licenses: false
 
       - name: Setup Gradle and validate wrapper
+        if: needs.changes.outputs.android_sun_tracker == 'true'
         uses: gradle/actions/setup-gradle@v6
 
-      # The first configuration resolves mobile-build-logic's plugins and classpath. A repository
-      # hiccup there (or a "not found" Gradle cached from one) fails the job in seconds, so it
-      # gets one more try that re-checks the repositories.
-      - name: Resolve build logic
-        run: ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
-
-      - name: Verify shared engine, shared UI and app tests, lint and builds
-        run: ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :ui:assembleAndroidDeviceTest
-
-      - name: Check release bundle with an ephemeral key (no repository secrets)
-        working-directory: .
+      - name: Verify tests, lint, debug APK and ephemeral release bundle
+        if: needs.changes.outputs.android_sun_tracker == 'true'
         shell: bash
         env:
           RELEASE_APP: sun-tracker
@@ -209,9 +313,17 @@ jobs:
           export ANDROID_UPLOAD_CERTIFICATE_SHA256="$("$JAVA_HOME/bin/keytool" -exportcert \
             -keystore "$ANDROID_KEYSTORE_PATH" -alias "$ANDROID_KEY_ALIAS" \
             -storepass:env ANDROID_KEYSTORE_PASSWORD | sha256sum | cut -d ' ' -f 1)"
-          bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
+          (
+            cd apps/sun-tracker-mobile
+            ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
+            ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest \
+              :androidApp:lintRelease :androidApp:assembleDebug :androidApp:bundleRelease \
+              :ui:compileAndroidDeviceTest -x :androidApp:lintVitalRelease
+          )
+          SKIP_GRADLE=1 bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
 
       - name: Upload installable debug APK
+        if: needs.changes.outputs.android_sun_tracker == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: sun-tracker-mobile-debug-apk
@@ -221,7 +333,7 @@ jobs:
           compression-level: 0
 
       - name: Upload verification reports
-        if: failure()
+        if: failure() && needs.changes.outputs.android_sun_tracker == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: sun-tracker-mobile-verification-reports
@@ -235,41 +347,38 @@ jobs:
 
   verify-guitar-tuner:
     name: Guitar Tuner Build, Lint & Tests
+    needs: changes
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: apps/guitar-tuner-mobile
     steps:
+      - name: Skip unchanged app
+        if: needs.changes.outputs.android_guitar_tuner != 'true'
+        run: echo "No relevant changes for guitar-tuner Android; skipping."
+
       - name: Checkout repository
+        if: needs.changes.outputs.android_guitar_tuner == 'true'
         uses: actions/checkout@v7
 
       - name: Setup Java
+        if: needs.changes.outputs.android_guitar_tuner == 'true'
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Setup Android SDK
+        if: needs.changes.outputs.android_guitar_tuner == 'true'
         uses: android-actions/setup-android@v4
         with:
           packages: "platform-tools platforms;android-37.0 build-tools;36.0.0"
           log-accepted-android-sdk-licenses: false
 
       - name: Setup Gradle and validate wrapper
+        if: needs.changes.outputs.android_guitar_tuner == 'true'
         uses: gradle/actions/setup-gradle@v6
 
-      # The first configuration resolves mobile-build-logic's plugins and classpath. A repository
-      # hiccup there (or a "not found" Gradle cached from one) fails the job in seconds, so it
-      # gets one more try that re-checks the repositories.
-      - name: Resolve build logic
-        run: ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
-
-      - name: Verify shared engine, app unit tests, lint and builds
-        run: ./gradlew :shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest
-
-      - name: Check release bundle with an ephemeral key (no repository secrets)
-        working-directory: .
+      - name: Verify tests, lint, debug APK and ephemeral release bundle
+        if: needs.changes.outputs.android_guitar_tuner == 'true'
         shell: bash
         env:
           RELEASE_APP: guitar-tuner
@@ -289,9 +398,17 @@ jobs:
           export ANDROID_UPLOAD_CERTIFICATE_SHA256="$("$JAVA_HOME/bin/keytool" -exportcert \
             -keystore "$ANDROID_KEYSTORE_PATH" -alias "$ANDROID_KEY_ALIAS" \
             -storepass:env ANDROID_KEYSTORE_PASSWORD | sha256sum | cut -d ' ' -f 1)"
-          bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
+          (
+            cd apps/guitar-tuner-mobile
+            ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
+            ./gradlew :shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest \
+              :androidApp:lintRelease :androidApp:assembleDebug :androidApp:bundleRelease \
+              :androidApp:compileDebugAndroidTestKotlin -x :androidApp:lintVitalRelease
+          )
+          SKIP_GRADLE=1 bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
 
       - name: Upload installable debug APK
+        if: needs.changes.outputs.android_guitar_tuner == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: guitar-tuner-mobile-debug-apk
@@ -301,7 +418,7 @@ jobs:
           compression-level: 0
 
       - name: Upload verification reports
-        if: failure()
+        if: failure() && needs.changes.outputs.android_guitar_tuner == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: guitar-tuner-mobile-verification-reports
@@ -316,41 +433,38 @@ jobs:
 
   verify-speedometer:
     name: Speedometer Build, Lint & Tests
+    needs: changes
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: apps/speedometer-mobile
     steps:
+      - name: Skip unchanged app
+        if: needs.changes.outputs.android_speedometer != 'true'
+        run: echo "No relevant changes for speedometer Android; skipping."
+
       - name: Checkout repository
+        if: needs.changes.outputs.android_speedometer == 'true'
         uses: actions/checkout@v7
 
       - name: Setup Java
+        if: needs.changes.outputs.android_speedometer == 'true'
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Setup Android SDK
+        if: needs.changes.outputs.android_speedometer == 'true'
         uses: android-actions/setup-android@v4
         with:
           packages: "platform-tools platforms;android-37.0 build-tools;36.0.0"
           log-accepted-android-sdk-licenses: false
 
       - name: Setup Gradle and validate wrapper
+        if: needs.changes.outputs.android_speedometer == 'true'
         uses: gradle/actions/setup-gradle@v6
 
-      # The first configuration resolves mobile-build-logic's plugins and classpath. A repository
-      # hiccup there (or a "not found" Gradle cached from one) fails the job in seconds, so it
-      # gets one more try that re-checks the repositories.
-      - name: Resolve build logic
-        run: ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
-
-      - name: Verify shared engine, app unit tests, lint and builds
-        run: ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest :ui:assembleAndroidDeviceTest
-
-      - name: Check release bundle with an ephemeral key (no repository secrets)
-        working-directory: .
+      - name: Verify tests, lint, debug APK and ephemeral release bundle
+        if: needs.changes.outputs.android_speedometer == 'true'
         shell: bash
         env:
           RELEASE_APP: speedometer
@@ -370,9 +484,18 @@ jobs:
           export ANDROID_UPLOAD_CERTIFICATE_SHA256="$("$JAVA_HOME/bin/keytool" -exportcert \
             -keystore "$ANDROID_KEYSTORE_PATH" -alias "$ANDROID_KEY_ALIAS" \
             -storepass:env ANDROID_KEYSTORE_PASSWORD | sha256sum | cut -d ' ' -f 1)"
-          bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
+          (
+            cd apps/speedometer-mobile
+            ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
+            ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest \
+              :androidApp:lintRelease :androidApp:assembleDebug :androidApp:bundleRelease \
+              :androidApp:compileDebugAndroidTestKotlin :ui:compileAndroidDeviceTest \
+              -x :androidApp:lintVitalRelease
+          )
+          SKIP_GRADLE=1 bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
 
       - name: Upload installable debug APK
+        if: needs.changes.outputs.android_speedometer == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: speedometer-mobile-debug-apk
@@ -382,7 +505,7 @@ jobs:
           compression-level: 0
 
       - name: Upload verification reports
-        if: failure()
+        if: failure() && needs.changes.outputs.android_speedometer == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: speedometer-mobile-verification-reports
@@ -396,41 +519,38 @@ jobs:
 
   verify-baby-monitor:
     name: Baby Monitor Build, Lint & Tests
+    needs: changes
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: apps/baby-monitor-mobile
     steps:
+      - name: Skip unchanged app
+        if: needs.changes.outputs.android_baby_monitor != 'true'
+        run: echo "No relevant changes for baby-monitor Android; skipping."
+
       - name: Checkout repository
+        if: needs.changes.outputs.android_baby_monitor == 'true'
         uses: actions/checkout@v7
 
       - name: Setup Java
+        if: needs.changes.outputs.android_baby_monitor == 'true'
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Setup Android SDK
+        if: needs.changes.outputs.android_baby_monitor == 'true'
         uses: android-actions/setup-android@v4
         with:
           packages: "platform-tools platforms;android-37.0 build-tools;36.0.0"
           log-accepted-android-sdk-licenses: false
 
       - name: Setup Gradle and validate wrapper
+        if: needs.changes.outputs.android_baby_monitor == 'true'
         uses: gradle/actions/setup-gradle@v6
 
-      # The first configuration resolves mobile-build-logic's plugins and classpath. A repository
-      # hiccup there (or a "not found" Gradle cached from one) fails the job in seconds, so it
-      # gets one more try that re-checks the repositories.
-      - name: Resolve build logic
-        run: ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
-
-      - name: Verify shared engine, UI, app unit tests, lint and builds
-        run: ./gradlew :shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest
-
-      - name: Check release bundle with an ephemeral key (no repository secrets)
-        working-directory: .
+      - name: Verify tests, lint, debug APK and ephemeral release bundle
+        if: needs.changes.outputs.android_baby_monitor == 'true'
         shell: bash
         env:
           RELEASE_APP: baby-monitor
@@ -450,9 +570,17 @@ jobs:
           export ANDROID_UPLOAD_CERTIFICATE_SHA256="$("$JAVA_HOME/bin/keytool" -exportcert \
             -keystore "$ANDROID_KEYSTORE_PATH" -alias "$ANDROID_KEY_ALIAS" \
             -storepass:env ANDROID_KEYSTORE_PASSWORD | sha256sum | cut -d ' ' -f 1)"
-          bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
+          (
+            cd apps/baby-monitor-mobile
+            ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
+            ./gradlew -Pbm.screens=false :shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest \
+              :androidApp:lintRelease :androidApp:assembleDebug :androidApp:bundleRelease \
+              :androidApp:compileDebugAndroidTestKotlin -x :androidApp:lintVitalRelease
+          )
+          SKIP_GRADLE=1 bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
 
       - name: Upload installable debug APK
+        if: needs.changes.outputs.android_baby_monitor == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: baby-monitor-mobile-debug-apk
@@ -462,7 +590,7 @@ jobs:
           compression-level: 0
 
       - name: Upload verification reports
-        if: failure()
+        if: failure() && needs.changes.outputs.android_baby_monitor == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: baby-monitor-mobile-verification-reports
@@ -474,59 +602,16 @@ jobs:
             release-check/release.json
           if-no-files-found: ignore
 
-  # PR triggers stay unfiltered (see above); this cheap job picks the iOS apps a change touches,
-  # so the macOS job only runs for iOS-relevant changes and is skipped otherwise.
-  ios-changes:
-    name: Detect iOS changes
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      pull-requests: read
-    outputs:
-      apps: ${{ steps.detect.outputs.apps }}
-    steps:
-      - name: List changed files and select apps
-        id: detect
-        env:
-          GH_TOKEN: ${{ github.token }}
-          EVENT: ${{ github.event_name }}
-          PR: ${{ github.event.pull_request.number }}
-          BEFORE: ${{ github.event.before }}
-        shell: bash
-        run: |
-          case "$EVENT" in
-            pull_request)
-              gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > files.txt ;;
-            push)
-              if [[ "$BEFORE" =~ ^0+$ ]]; then echo all > files.txt; else
-                gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$GITHUB_SHA" --jq '.files[].filename' > files.txt
-              fi ;;
-            *) echo all > files.txt ;;
-          esac
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, re
-          apps = ["sun-tracker", "ar-ruler", "guitar-tuner", "speedometer", "baby-monitor"]
-          files = open("files.txt").read().split()
-          everything = re.compile(r"^(all|tools/release/build-ios\.sh|tools/release/apps\.py|\.github/workflows/ci\.yml|(mobile-build-logic|packages/kmp-foundation)/.*)$")
-          def touched(app):
-              pattern = re.compile(rf"^apps/{app}-mobile/(iosApp|ui|shared|gradle)/|"
-                                   rf"^apps/{app}-mobile/[^/]+\.(kts|properties|toml)$")
-              return any(everything.match(f) or pattern.match(f) for f in files)
-          print("apps=" + json.dumps([app for app in apps if touched(app)]))
-          PY
-          cat "$GITHUB_OUTPUT"
-
   verify-ios:
     name: iOS Simulator Build & Tests (${{ matrix.app }})
-    needs: ios-changes
-    if: needs.ios-changes.outputs.apps != '[]'
+    needs: changes
+    if: needs.changes.outputs.ios_apps != '[]'
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        app: ${{ fromJSON(needs.ios-changes.outputs.apps) }}
+        app: ${{ fromJSON(needs.changes.outputs.ios_apps) }}
     env:
       RELEASE_APP: ${{ matrix.app }}
       XCODE_APP: /Applications/Xcode_26.6.app
@@ -542,6 +627,13 @@ jobs:
           sudo xcode-select --switch "$XCODE_APP"
           xcodebuild -version
 
+      - name: Cache TensorFlowLiteC framework (Baby Monitor)
+        if: matrix.app == 'baby-monitor'
+        uses: actions/cache@v6
+        with:
+          path: apps/baby-monitor-mobile/iosApp/Vendor/TensorFlowLiteC.xcframework
+          key: tflite-${{ hashFiles('apps/baby-monitor-mobile/iosApp/scripts/fetch-tflite.sh') }}
+
       - name: Run iOS pre-build script
         shell: bash
         run: |
@@ -551,14 +643,25 @@ jobs:
             bash "$project/$script"
           fi
 
+      - name: Cache XcodeGen
+        id: xcodegen-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/xcodegen-${{ env.XCODEGEN_VERSION }}
+          key: xcodegen-${{ runner.os }}-${{ runner.arch }}-${{ env.XCODEGEN_VERSION }}-${{ env.XCODEGEN_SHA256 }}
+
       - name: Check or generate Xcode project from project.yml
         shell: bash
         run: |
-          curl --fail --location --silent --show-error --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" \
-            "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
-          echo "$XCODEGEN_SHA256  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 --check
-          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen"
-          xcodegen="$RUNNER_TEMP/xcodegen/xcodegen/bin/xcodegen"
+          xcodegen_dir="$HOME/.cache/xcodegen-$XCODEGEN_VERSION"
+          xcodegen="$xcodegen_dir/xcodegen/bin/xcodegen"
+          if [[ ! -x "$xcodegen" ]]; then
+            mkdir -p "$xcodegen_dir"
+            curl --fail --location --silent --show-error --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" \
+              "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
+            echo "$XCODEGEN_SHA256  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 --check
+            unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$xcodegen_dir"
+          fi
           project="$(python3 tools/release/apps.py --ios project)"
           ios_dir="$(dirname "$project/$(python3 tools/release/apps.py --ios xcodeProject)")"
           (cd "$ios_dir" && "$xcodegen" generate --quiet)
@@ -579,25 +682,99 @@ jobs:
       - name: Setup Gradle and validate wrapper
         uses: gradle/actions/setup-gradle@v6
 
-      - name: Run the iOS tests on the simulator
+      # Kotlin/Native compiles all external KMP dependencies (Compose, Skiko, Material3, Ktor, etc.)
+      # into ~/.konan/kotlin-native-prebuilt-.../klib/cache. Caching only klib/cache under one shared
+      # key (saved on main only) avoids ~5 min of native cache rebuilding while staying ~300 MB instead
+      # of duplicating 5x full ~/.konan toolchains against GitHub's 10 GB repository cache limit.
+      - name: Resolve Kotlin/Native klib cache path
+        id: konan-meta
         shell: bash
         run: |
+          kotlin_ver="$(python3 -c '
+          import re
+          text = open("mobile-build-logic/gradle/libs.versions.toml").read()
+          m = re.search(r"^kotlin\s*=\s*\"([^\"]+)\"", text, re.M)
+          assert m, "kotlin version not found in libs.versions.toml"
+          print(m.group(1))
+          ')"
+          case "$(uname -m)" in
+            arm64) arch="aarch64" ;;
+            *) arch="$(uname -m)" ;;
+          esac
+          {
+            echo "kotlin=$kotlin_ver"
+            echo "cache_path=$HOME/.konan/kotlin-native-prebuilt-macos-$arch-$kotlin_ver/klib/cache"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Restore Kotlin/Native klib cache
+        id: konan-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ steps.konan-meta.outputs.cache_path }}
+          key: konan-klib-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.konan-meta.outputs.kotlin }}-${{ hashFiles('mobile-build-logic/gradle/libs.versions.toml') }}
+          restore-keys: |
+            konan-klib-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.konan-meta.outputs.kotlin }}-
+
+      - name: Restore SwiftPM packages (Baby Monitor)
+        if: matrix.app == 'baby-monitor'
+        id: spm-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/SourcePackages
+          key: spm-baby-monitor-${{ hashFiles('apps/baby-monitor-mobile/iosApp/project.yml') }}
+          restore-keys: |
+            spm-baby-monitor-
+
+      - name: Run iOS-specific tests on the simulator
+        shell: bash
+        run: |
+          project="$(python3 tools/release/apps.py --ios project)"
+          test_tasks=()
+          for mod in shared ui; do
+            if find "$project/$mod/src/iosTest" "$project/$mod/src/iosSimulatorArm64Test" \
+              -type f -name '*.kt' 2>/dev/null | grep -q .; then
+              test_tasks+=(":$mod:iosSimulatorArm64Test")
+            fi
+          done
+          if (( ${#test_tasks[@]} == 0 )); then
+            echo "No iOS-specific Kotlin tests in $project (commonTest already ran on JVM); skipping simulator test binary."
+            exit 0
+          fi
           args=()
           flags="$(python3 tools/release/apps.py --ios gradleFlags)"
           if [[ -n "$flags" ]]; then
             read -r -a args <<< "$flags"
           fi
-          cd "$(python3 tools/release/apps.py --ios project)"
-          ./gradlew ${args[@]+"${args[@]}"} :shared:iosSimulatorArm64Test :ui:iosSimulatorArm64Test
+          cd "$project"
+          ./gradlew ${args[@]+"${args[@]}"} "${test_tasks[@]}"
 
       - name: Build the app for the simulator, unsigned
         shell: bash
         run: |
           project="$(python3 tools/release/apps.py --ios project)"
+          spm_args=()
+          if [[ "$RELEASE_APP" == baby-monitor ]]; then
+            spm_args=(-clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages")
+          fi
           xcodebuild build -project "$project/$(python3 tools/release/apps.py --ios xcodeProject)" \
             -scheme "$(python3 tools/release/apps.py --ios scheme)" -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            ${spm_args[@]+"${spm_args[@]}"} \
             -packageAuthorizationProvider netrc ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
+
+      - name: Save Kotlin/Native klib cache (main only)
+        if: github.ref == 'refs/heads/main' && steps.konan-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ steps.konan-meta.outputs.cache_path }}
+          key: ${{ steps.konan-cache.outputs.cache-primary-key }}
+
+      - name: Save SwiftPM packages (Baby Monitor, main only)
+        if: matrix.app == 'baby-monitor' && github.ref == 'refs/heads/main' && steps.spm-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/SourcePackages
+          key: ${{ steps.spm-cache.outputs.cache-primary-key }}
 
       - name: Upload verification reports
         if: failure()

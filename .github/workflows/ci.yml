@@ -101,6 +101,12 @@ jobs:
       - name: Setup Gradle and validate wrapper
         uses: gradle/actions/setup-gradle@v6
 
+      # The first configuration resolves mobile-build-logic's plugins and classpath. A repository
+      # hiccup there (or a "not found" Gradle cached from one) fails the job in seconds, so it
+      # gets one more try that re-checks the repositories.
+      - name: Resolve build logic
+        run: ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
+
       - name: Verify Android app and shared core
         run: ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest :ui:assembleAndroidDeviceTest
 
@@ -172,6 +178,12 @@ jobs:
 
       - name: Setup Gradle and validate wrapper
         uses: gradle/actions/setup-gradle@v6
+
+      # The first configuration resolves mobile-build-logic's plugins and classpath. A repository
+      # hiccup there (or a "not found" Gradle cached from one) fails the job in seconds, so it
+      # gets one more try that re-checks the repositories.
+      - name: Resolve build logic
+        run: ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
 
       - name: Verify shared engine, shared UI and app tests, lint and builds
         run: ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :ui:assembleAndroidDeviceTest
@@ -246,6 +258,12 @@ jobs:
 
       - name: Setup Gradle and validate wrapper
         uses: gradle/actions/setup-gradle@v6
+
+      # The first configuration resolves mobile-build-logic's plugins and classpath. A repository
+      # hiccup there (or a "not found" Gradle cached from one) fails the job in seconds, so it
+      # gets one more try that re-checks the repositories.
+      - name: Resolve build logic
+        run: ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
 
       - name: Verify shared engine, app unit tests, lint and builds
         run: ./gradlew :shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest
@@ -322,6 +340,12 @@ jobs:
       - name: Setup Gradle and validate wrapper
         uses: gradle/actions/setup-gradle@v6
 
+      # The first configuration resolves mobile-build-logic's plugins and classpath. A repository
+      # hiccup there (or a "not found" Gradle cached from one) fails the job in seconds, so it
+      # gets one more try that re-checks the repositories.
+      - name: Resolve build logic
+        run: ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
+
       - name: Verify shared engine, app unit tests, lint and builds
         run: ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest :ui:assembleAndroidDeviceTest
 
@@ -395,6 +419,12 @@ jobs:
 
       - name: Setup Gradle and validate wrapper
         uses: gradle/actions/setup-gradle@v6
+
+      # The first configuration resolves mobile-build-logic's plugins and classpath. A repository
+      # hiccup there (or a "not found" Gradle cached from one) fails the job in seconds, so it
+      # gets one more try that re-checks the repositories.
+      - name: Resolve build logic
+        run: ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
 
       - name: Verify shared engine, UI, app unit tests, lint and builds
         run: ./gradlew :shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest

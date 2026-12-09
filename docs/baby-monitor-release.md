@@ -71,11 +71,12 @@ All App content declarations are filled in: privacy policy, no ads, sign-in deta
 
 On the iPad: camera flips while filming, and an iOS-parent talk-back test.
 
-### Version history (1.0.2 – 1.0.8)
+### Version history (1.0.2 – 1.0.9)
 
 - **1.0.2 – 1.0.6:** Post-launch fixes and Polish/verification updates across the signalling Worker, shared session engines, and Android/iOS platform layers.
 - **1.0.7 (7 December 2026):** Parent always plays through the loudspeaker (connected headsets/Bluetooth still take over; removed the loudspeaker toggle); a parent phone that lost its pairing can pair again with the same key on approval; iOS audio route fixes so headphones unplug back to the loudspeaker rather than the earpiece.
 - **1.0.8 (7 December 2026):** Unified parent start screen (`BabyPhones` picker after pairing, interrupted sessions, or switching), warning notification and chime when a session finds the baby phone not listening after Start or in the background, and monotonic-clock / iOS-Android audio & packaging parity fixes.
+- **1.0.9 (9 December 2026):** Fix Android nursery camera aspect ratio and orientation by undoing Camera2's sensor-orientation transform matrix before encoding and following physical phone orientation via `OrientationEventListener` even when auto-rotate is off.
 
 ## Store listing
 

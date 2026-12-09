@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Matrix
 import android.graphics.SurfaceTexture
+import android.hardware.SensorManager
 import android.hardware.camera2.CameraAccessException
 import android.hardware.camera2.CameraCaptureSession
 import android.hardware.camera2.CameraCharacteristics
@@ -15,6 +16,7 @@ import android.os.Handler
 import android.util.Log
 import android.util.Range
 import android.util.Size
+import android.view.OrientationEventListener
 import android.view.Surface
 import android.view.WindowManager
 import app.plainoss.babymonitor.platform.CameraInfo
@@ -101,6 +103,14 @@ class NurseryCamera(private val context: Context) {
             private set
         private var sensorOrientation = 90
         private var isFront = false
+        /** Physical clockwise rotation (0/90/180/270) from the accelerometer; null until a non-flat reading arrives. */
+        @Volatile private var sensorDeviceOrientation: Int? = null
+        private val orientationListener = object : OrientationEventListener(context, SensorManager.SENSOR_DELAY_NORMAL) {
+            override fun onOrientationChanged(orientation: Int) {
+                val next = snapDeviceOrientation(orientation, sensorDeviceOrientation)
+                if (next != null) sensorDeviceOrientation = next
+            }
+        }
 
         override fun initialize(helper: SurfaceTextureHelper, context: Context, observer: CapturerObserver) {
             this.helper = helper
@@ -112,12 +122,15 @@ class NurseryCamera(private val context: Context) {
             size = Size(width, height)
             fps = framerate
             started = true
+            sensorDeviceOrientation = null
+            if (orientationListener.canDetectOrientation()) orientationListener.enable()
             handler?.post { open() }
         }
 
         override fun stopCapture() {
             if (!started) return
             started = false
+            orientationListener.disable()
             val h = handler ?: return
             val done = java.util.concurrent.CountDownLatch(1)
             h.post {
@@ -234,31 +247,28 @@ class NurseryCamera(private val context: Context) {
                 ?.minWithOrNull(compareBy<Range<Int>> { it.upper }.thenBy { it.lower })
 
         private fun onFrame(frame: VideoFrame) {
-            val rotation = frameRotation()
-            val buffer = if (isFront) {
-                val tb = frame.buffer as VideoFrame.TextureBuffer
-                val m = Matrix().apply { preTranslate(0.5f, 0.5f); preScale(-1f, 1f); preTranslate(-0.5f, -0.5f) }
-                tb.applyTransformMatrix(m, tb.width, tb.height)
-            } else {
-                frame.buffer.also { it.retain() }
+            val rotation = frameRotation(sensorOrientation, isFront, currentDeviceOrientationCw())
+            val tb = frame.buffer as VideoFrame.TextureBuffer
+            // Camera2 bakes sensor orientation (and front-camera mirroring) into SurfaceTexture's transform matrix.
+            // Undo both here (matching WebRTC's Camera2Session) so the encoded texture keeps the sensor's aspect ratio
+            // and WebRTC applies the live device rotation via VideoFrame.rotation.
+            val m = Matrix().apply {
+                preTranslate(0.5f, 0.5f)
+                if (isFront) preScale(-1f, 1f)
+                preRotate(-sensorOrientation.toFloat())
+                preTranslate(-0.5f, -0.5f)
             }
+            val buffer = tb.applyTransformMatrix(m, tb.width, tb.height)
             val out = VideoFrame(buffer, rotation, frame.timestampNs)
             observer?.onFrameCaptured(out)
             out.release()
         }
 
-        private fun frameRotation(): Int {
-            val display = deviceRotationDegrees()
-            return if (isFront) (sensorOrientation + display) % 360 else (sensorOrientation - display + 360) % 360
-        }
+        private fun currentDeviceOrientationCw(): Int = sensorDeviceOrientation ?: displayOrientationCw()
 
         @Suppress("DEPRECATION")
-        private fun deviceRotationDegrees(): Int = when (context.getSystemService(WindowManager::class.java).defaultDisplay.rotation) {
-            Surface.ROTATION_90 -> 90
-            Surface.ROTATION_180 -> 180
-            Surface.ROTATION_270 -> 270
-            else -> 0
-        }
+        private fun displayOrientationCw(): Int =
+            displayRotationToCw(context.getSystemService(WindowManager::class.java).defaultDisplay.rotation)
 
         private fun close() {
             runCatching { session?.close() }
@@ -279,4 +289,34 @@ class NurseryCamera(private val context: Context) {
     private companion object {
         const val TAG = "NurseryCamera"
     }
+}
+
+/**
+ * Snaps an [OrientationEventListener] reading (0–359° clockwise from natural upright, or -1 when flat)
+ * to the nearest cardinal angle (0, 90, 180, 270) with hysteresis so a phone propped near 45° doesn't flap.
+ */
+internal fun snapDeviceOrientation(rawDegrees: Int, current: Int?, hysteresisDeg: Int = 15): Int? {
+    if (rawDegrees == OrientationEventListener.ORIENTATION_UNKNOWN || rawDegrees < 0) return current
+    val normalized = rawDegrees % 360
+    if (current != null) {
+        val delta = abs(normalized - current).let { minOf(it, 360 - it) }
+        if (delta < 45 + hysteresisDeg) return current
+    }
+    return ((normalized + 45) / 90 * 90) % 360
+}
+
+/**
+ * Clockwise rotation for WebRTC's [VideoFrame] given the camera's [sensorOrientation], facing, and the phone's
+ * clockwise [deviceOrientationCw] (0, 90, 180, 270) from its natural orientation.
+ */
+internal fun frameRotation(sensorOrientation: Int, isFront: Boolean, deviceOrientationCw: Int): Int =
+    if (isFront) (sensorOrientation - deviceOrientationCw + 360) % 360
+    else (sensorOrientation + deviceOrientationCw) % 360
+
+/** Converts [Surface.ROTATION_0]..[Surface.ROTATION_270] (CCW) into clockwise device orientation degrees. */
+internal fun displayRotationToCw(surfaceRotation: Int): Int = when (surfaceRotation) {
+    Surface.ROTATION_90 -> 270
+    Surface.ROTATION_180 -> 180
+    Surface.ROTATION_270 -> 90
+    else -> 0
 }

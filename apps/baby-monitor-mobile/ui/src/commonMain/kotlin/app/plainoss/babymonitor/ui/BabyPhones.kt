@@ -76,6 +76,7 @@ import app.plainoss.babymonitor.ui.res.Res
 import app.plainoss.babymonitor.ui.res.*
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
+import kotlin.math.abs
 
 /**
  * A paired baby phone as the parent sees it now: the one this phone monitors, where that session stands ([conn]), or
@@ -156,7 +157,12 @@ fun ParentHomeScreen(
                     verticalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Column(
-                        Modifier.fillMaxWidth().padding(top = 12.dp).onSizeChanged { aroundBaby = with(density) { it.height.toDp() } - babySize },
+                        Modifier.fillMaxWidth().padding(top = 12.dp).onSizeChanged {
+                            // Sizes round to whole pixels, so each pass can be a fraction off the last; settling on
+                            // changes under 1 dp stops the picture and the layout from chasing each other forever.
+                            val around = with(density) { it.height.toDp() } - babySize
+                            if (abs((around - aroundBaby).value) >= 1f) aroundBaby = around
+                        },
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
@@ -200,7 +206,10 @@ fun ParentHomeScreen(
                         }
                     }
                     Column(
-                        Modifier.fillMaxWidth().padding(top = 24.dp).onSizeChanged { belowBaby = with(density) { it.height.toDp() } },
+                        Modifier.fillMaxWidth().padding(top = 24.dp).onSizeChanged {
+                            val below = with(density) { it.height.toDp() }
+                            if (abs((below - belowBaby).value) >= 1f) belowBaby = below
+                        },
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(14.dp),
                     ) {

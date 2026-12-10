@@ -1,0 +1,38 @@
+name: Sun Tracker Internal Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/sun-tracker-mobile/**"
+      - "mobile-build-logic/**"
+      - "packages/kmp-foundation/**"
+      - "tools/release/**"
+      - ".github/workflows/publish-sun-tracker-internal.yml"
+      - ".github/workflows/android-internal.yml"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+# Both build and publishing are serialized. Reruns keep their original run number
+# and reuse the immutable artifact from the first successful build attempt.
+# Nothing runs until SUN_TRACKER_RELEASE_BUILD_ENABLED is true, and nothing is
+# published until SUN_TRACKER_PLAY_INTERNAL_ENABLED is also true.
+concurrency:
+  group: play-app-plainoss-suntracker
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && vars.SUN_TRACKER_RELEASE_BUILD_ENABLED == 'true'
+    uses: ./.github/workflows/android-internal.yml
+    with:
+      app: sun-tracker
+      environment: sun-tracker-release
+      internal_enabled: ${{ vars.SUN_TRACKER_PLAY_INTERNAL_ENABLED == 'true' }}
+      version_offset: ${{ vars.SUN_TRACKER_VERSION_CODE_OFFSET || '100005' }}
+    secrets: inherit

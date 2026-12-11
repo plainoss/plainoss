@@ -61,10 +61,20 @@ fun CameraCheck(
     val scope = rememberCoroutineScope()
     var allowed by remember { mutableStateOf(perms.has(Permission.CAMERA)) }
     var asked by remember { mutableStateOf(false) }
+    var canRetry by remember { mutableStateOf(true) }
     LaunchedEffect(Unit) {
         if (!allowed) {
-            allowed = perms.ask(Permission.CAMERA)
+            val ok = perms.ask(Permission.CAMERA)
+            allowed = ok
             asked = true
+            if (!ok) canRetry = perms.canAskAgain(Permission.CAMERA)
+        }
+    }
+    // Returning from OS Settings grants the camera without a callback: pick it up while this screen is open.
+    LaunchedEffect(allowed, asked) {
+        while (!allowed && asked) {
+            delay(1_500)
+            if (perms.has(Permission.CAMERA)) allowed = true
         }
     }
     LaunchedEffect(Unit) {
@@ -88,12 +98,18 @@ fun CameraCheck(
             Icon(BmIcon.CAMERA, Color(0xFFB9BCD0), 36.dp)
             Small(stringResource(Res.string.camera_check_no_permission), color = Color.White, align = TextAlign.Center)
             if (asked) {
-                val retryable = perms.canAskAgain(Permission.CAMERA)
                 TextLink(
-                    stringResource(if (retryable) Res.string.pair_retry else Res.string.perm_open_settings),
+                    stringResource(if (canRetry) Res.string.pair_retry else Res.string.perm_open_settings),
                     {
-                        if (retryable) scope.launch { allowed = perms.ask(Permission.CAMERA) }
-                        else perms.openAppSettings()
+                        if (canRetry) {
+                            scope.launch {
+                                val ok = perms.ask(Permission.CAMERA)
+                                allowed = ok
+                                if (!ok) canRetry = perms.canAskAgain(Permission.CAMERA)
+                            }
+                        } else {
+                            perms.openAppSettings()
+                        }
                     },
                 )
             }

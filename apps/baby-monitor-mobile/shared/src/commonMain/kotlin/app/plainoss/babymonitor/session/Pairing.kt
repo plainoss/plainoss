@@ -131,6 +131,7 @@ class NurseryPairingFlow(
      * With [refresh], makes a brand-new invite and 6-digit code (e.g. after a consumed code was denied or expired).
      */
     fun showCode(refresh: Boolean = false) {
+        if (job?.isActive != true) return
         val ready = _state.value as? NurseryPairingState.Ready ?: return
         if (!refresh && (ready.code is CodeState.Loading || ready.code is CodeState.Shown)) return
         codeJob?.cancel()
@@ -153,7 +154,7 @@ class NurseryPairingFlow(
 
     /** A code-based request was denied: the one-time code was consumed on the server, so replace it right away. */
     fun onRequestDenied(via: PairingVia) {
-        if (via != PairingVia.CODE) return
+        if (via != PairingVia.CODE || job?.isActive != true) return
         val ready = _state.value as? NurseryPairingState.Ready ?: return
         if (ready.code is CodeState.Shown) showCode(refresh = true)
     }
@@ -254,6 +255,7 @@ class NurseryPairingFlow(
         codeJob = null
         codeInvite = null
         closeSocket()
+        if (_state.value !is NurseryPairingState.Paired) _state.value = NurseryPairingState.Preparing
     }
 
     companion object {

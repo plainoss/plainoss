@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -79,6 +78,7 @@ import org.jetbrains.compose.resources.stringResource
  * The nursery phone during a session: almost black, so it doesn't light up the room. A tap wakes the controls
  * for ten seconds; stopping needs a long press so a curious toddler can't end the session.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views: PlatformViews) {
     val ui by engine.ui.collectAsState()
@@ -209,7 +209,11 @@ fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views
                                 cameraCheck = true
                             })
                         }
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        FlowRow(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
                             if (ui.listeners.isNotEmpty()) {
                                 TextLink(
                                     stringResource(if (testSent) Res.string.test_alert_sent else Res.string.test_alert),

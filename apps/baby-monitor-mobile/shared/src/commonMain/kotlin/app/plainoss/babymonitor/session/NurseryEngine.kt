@@ -504,7 +504,10 @@ class NurseryEngine(
             notAlerted -= it
             undelivered -= it
         }
-        store.updatePairings { all -> all.copy(nursery = all.nursery?.let { it.copy(parentKeys = it.parentKeys - gone.toSet()) }) }
+        val goneSet = gone.toSet()
+        store.updatePairings { all ->
+            all.copy(nursery = all.nursery?.let { it.copy(parentKeys = it.parentKeys - goneSet, parentNames = it.parentNames - goneSet) })
+        }
     }
 
     private fun saveDevices(devices: List<DeviceInfo>) =

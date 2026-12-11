@@ -143,8 +143,11 @@ fun ParentSessionScreen(controller: AppController, engine: ParentEngine, views: 
         if (ui.videoActive && !zoomHintDone) {
             zoomHintDone = true
             showZoomHint = true
-            delay(3_500)
-            showZoomHint = false
+            try {
+                delay(3_500)
+            } finally {
+                showZoomHint = false
+            }
         }
     }
     val scope = rememberCoroutineScope()
@@ -436,10 +439,6 @@ private fun VideoBox(
             views.VideoView(ui.videoHandle, Modifier.fillMaxSize())
             // Horizon keeps even the video red-shifted at night.
             if (Bm.c.night) Box(Modifier.fillMaxSize().background(Color(0x66FF3A00)))
-            // One-time subtle hint that pinch & double-tap zoom are available.
-            AnimatedVisibility(showZoomHint, Modifier.align(Alignment.BottomCenter).padding(bottom = 52.dp), enter = fadeIn(), exit = fadeOut()) {
-                Chip(stringResource(Res.string.video_zoom_hint), color = Color.White, background = Color(0x88000000))
-            }
         } else {
             val slow = ui.videoRequestedAt > 0 && now - ui.videoRequestedAt > 8_000 && ui.call == CallState.LIVE
             Column(Modifier.align(Alignment.Center).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -453,28 +452,30 @@ private fun VideoBox(
             }
         }
         val insets = if (fullScreen) Modifier.windowInsetsPadding(WindowInsets.safeDrawing) else Modifier
-        Row(insets.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Chip(stringResource(Res.string.video_live), dot = Color(0xFFFF4D4D), color = Color.White, background = Color(0x73000000))
-            Spacer(Modifier.weight(1f))
+        Column(insets.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Chip(stringResource(Res.string.video_live), dot = Color(0xFFFF4D4D), color = Color.White, background = Color(0x73000000))
+                Spacer(Modifier.weight(1f))
+                // Watching keeps the listening mode; the speaker shows whether the nursery is heard and toggles it here.
+                val audible = ui.hearing && !ui.soundMuted(now)
+                RoundIcon(
+                    if (audible) BmIcon.SPEAKER else BmIcon.SPEAKER_OFF,
+                    stringResource(if (audible) Res.string.sound_mute else Res.string.sound_unmute),
+                    { engine.setVideoSound(!audible) },
+                    if (audible) Color.White else Color(0xB3FFFFFF), Color(0x73000000),
+                )
+                if (ui.canFlip) RoundIcon(BmIcon.FLIP, stringResource(Res.string.video_flip), engine::flipCamera, Color.White, Color(0x73000000))
+                if (onFull != null) {
+                    RoundIcon(if (fullScreen) BmIcon.SHRINK else BmIcon.EXPAND, stringResource(if (fullScreen) Res.string.video_exit_full else Res.string.video_full), onFull, Color.White, Color(0x73000000))
+                }
+                RoundIcon(BmIcon.CLOSE, stringResource(Res.string.video_close), { engine.setWatching(false) }, Color.White, Color(0x73000000))
+            }
             if (!ui.videoPinned && ui.videoEndsAt > 0) {
                 val left = ((ui.videoEndsAt - now + 59_999) / 60_000).toInt().coerceAtLeast(1)
-                Box(Modifier.weight(1f, fill = false).clip(RoundedCornerShape(50)).clickable(role = Role.Button) { engine.setWatching(true, pinned = true) }) {
+                Box(Modifier.clip(RoundedCornerShape(50)).clickable(role = Role.Button) { engine.setWatching(true, pinned = true) }) {
                     Chip(stringResource(Res.string.video_auto_off, left) + " · " + stringResource(Res.string.video_pin), color = Color.White, background = Color(0x73000000))
                 }
             }
-            // Watching keeps the listening mode; the speaker shows whether the nursery is heard and toggles it here.
-            val audible = ui.hearing && !ui.soundMuted(now)
-            RoundIcon(
-                if (audible) BmIcon.SPEAKER else BmIcon.SPEAKER_OFF,
-                stringResource(if (audible) Res.string.sound_mute else Res.string.sound_unmute),
-                { engine.setVideoSound(!audible) },
-                if (audible) Color.White else Color(0xB3FFFFFF), Color(0x73000000),
-            )
-            if (ui.canFlip) RoundIcon(BmIcon.FLIP, stringResource(Res.string.video_flip), engine::flipCamera, Color.White, Color(0x73000000))
-            if (onFull != null) {
-                RoundIcon(if (fullScreen) BmIcon.SHRINK else BmIcon.EXPAND, stringResource(if (fullScreen) Res.string.video_exit_full else Res.string.video_full), onFull, Color.White, Color(0x73000000))
-            }
-            RoundIcon(BmIcon.CLOSE, stringResource(Res.string.video_close), { engine.setWatching(false) }, Color.White, Color(0x73000000))
         }
         // Subtle bottom scrim so the state and "Hears" labels remain readable over bright cot/wall video.
         Box(
@@ -484,6 +485,10 @@ private fun VideoBox(
                 .height(88.dp)
                 .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xB3000000)))),
         )
+        // One-time subtle hint that pinch & double-tap zoom are available (drawn above the bottom scrim).
+        AnimatedVisibility(ui.videoActive && showZoomHint, Modifier.align(Alignment.BottomCenter).padding(bottom = 52.dp), enter = fadeIn(), exit = fadeOut()) {
+            Chip(stringResource(Res.string.video_zoom_hint), color = Color.White, background = Color(0x99000000))
+        }
         val state = if (ui.alert != null) SessionState.ALERT else ui.state
         Column((if (fullScreen) Modifier.windowInsetsPadding(WindowInsets.safeDrawing) else Modifier).align(Alignment.BottomStart).padding(14.dp)) {
             Text(stateText(state, ui.alertingFor), style = MaterialTheme.typography.titleMedium, color = Color.White)

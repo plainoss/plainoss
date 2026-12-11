@@ -255,6 +255,7 @@ class AppController(
         if (running) return
         clearParentStopped()
         pairing?.stop()
+        pairing = null
         setMode(PhoneMode.BABY)
         val engine = NurseryEngine(scope, platform, api, store, key, ws, parentRequests)
         // Also when a parent phone stops it: the session is over, on purpose.

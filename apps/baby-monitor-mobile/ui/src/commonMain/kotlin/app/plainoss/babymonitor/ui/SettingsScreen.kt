@@ -13,8 +13,10 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -32,6 +34,7 @@ import app.plainoss.babymonitor.session.AppController
 import app.plainoss.babymonitor.session.ParentEngine
 import app.plainoss.babymonitor.ui.res.Res
 import app.plainoss.babymonitor.ui.res.*
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -93,14 +96,22 @@ fun SettingsScreen(
                 Small(stringResource(Res.string.set_show_hears_body))
             }
         }
-        val optimized = perms.batteryOptimized()
-        val fullScreenAllowed = if (isParent) perms.fullScreenAlertsAllowed() else null
+        var optimized by remember { mutableStateOf(perms.batteryOptimized()) }
+        var fullScreenAllowed by remember(isParent) { mutableStateOf(if (isParent) perms.fullScreenAlertsAllowed() else null) }
+        // Re-check after the user taps "Fix" and comes back from OS Settings.
+        LaunchedEffect(optimized, fullScreenAllowed, isParent) {
+            while (optimized == true || fullScreenAllowed == false) {
+                delay(1_500)
+                optimized = perms.batteryOptimized()
+                if (isParent) fullScreenAllowed = perms.fullScreenAlertsAllowed()
+            }
+        }
         if (optimized != null || fullScreenAllowed == false) {
             Section(stringResource(Res.string.set_reliability)) {
                 if (optimized != null) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Body(stringResource(if (optimized) Res.string.set_battery_limited else Res.string.set_battery_ok), Modifier.weight(1f), color = if (optimized) Bm.c.warn else Bm.c.fg)
-                        if (optimized) TextLink(stringResource(Res.string.set_fix), { perms.requestBatteryExemption() })
+                        Body(stringResource(if (optimized == true) Res.string.set_battery_limited else Res.string.set_battery_ok), Modifier.weight(1f), color = if (optimized == true) Bm.c.warn else Bm.c.fg)
+                        if (optimized == true) TextLink(stringResource(Res.string.set_fix), { perms.requestBatteryExemption() })
                     }
                 }
                 if (fullScreenAllowed == false) {
@@ -114,14 +125,16 @@ fun SettingsScreen(
         if (isParent) {
             if (app.pairings.parents.isNotEmpty()) Section(stringResource(Res.string.set_baby_phones)) {
                 app.pairings.parents.forEach { p ->
-                    val label = listOfNotNull(babyPhoneLabel(p, app.pairings.parents), p.babyName.ifBlank { null }).joinToString(" · ")
-                    PairedPhoneRow(
-                        label,
-                        currentName = p.babyName,
-                        nameHint = stringResource(Res.string.baby_name_label),
-                        onRename = { controller.setBabyName(p.roomId, it) },
-                        onUnpair = { controller.forgetBabyPhone(p.roomId) },
-                    )
+                    key(p.roomId) {
+                        val label = listOfNotNull(babyPhoneLabel(p, app.pairings.parents), p.babyName.ifBlank { null }).joinToString(" · ")
+                        PairedPhoneRow(
+                            label,
+                            currentName = p.babyName,
+                            nameHint = stringResource(Res.string.baby_name_label),
+                            onRename = { controller.setBabyName(p.roomId, it) },
+                            onUnpair = { controller.forgetBabyPhone(p.roomId) },
+                        )
+                    }
                 }
                 onAddBabyPhone?.let { TextLink("+ " + stringResource(Res.string.picker_add), it) }
             }
@@ -129,13 +142,15 @@ fun SettingsScreen(
             Section(stringResource(Res.string.set_parent_phones)) {
                 val labels = parentPhoneLabels(room.parents, room.parentNames)
                 room.parents.forEach { p ->
-                    PairedPhoneRow(
-                        labels.getValue(p.id),
-                        currentName = room.parentNames[p.id].orEmpty(),
-                        nameHint = stringResource(Res.string.set_phone_name_label),
-                        onRename = { controller.setParentName(p.id, it) },
-                        onUnpair = { controller.unpairParentPhone(p.id) },
-                    )
+                    key(p.id) {
+                        PairedPhoneRow(
+                            labels.getValue(p.id),
+                            currentName = room.parentNames[p.id].orEmpty(),
+                            nameHint = stringResource(Res.string.set_phone_name_label),
+                            onRename = { controller.setParentName(p.id, it) },
+                            onUnpair = { controller.unpairParentPhone(p.id) },
+                        )
+                    }
                 }
                 onAddParentPhone?.let { TextLink("+ " + stringResource(Res.string.add_parent_phone), it) }
                 var confirmAll by remember { mutableStateOf(false) }

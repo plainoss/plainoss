@@ -176,6 +176,16 @@ fun PermissionStepScreen(
     var denied by remember(permission) { mutableStateOf(false) }
     var canRetry by remember(permission) { mutableStateOf(true) }
     val perms = controller.platform.permissions
+    // Returning from OS Settings grants the permission without a callback: advance automatically.
+    LaunchedEffect(denied, permission) {
+        while (denied) {
+            delay(1_500)
+            if (perms.has(permission)) {
+                onNext()
+                break
+            }
+        }
+    }
     fun retry() {
         if (perms.has(permission)) onNext()
         else scope.launch {
@@ -432,27 +442,42 @@ fun ParentScanScreen(
     var error by remember { mutableStateOf<PairingError?>(null) }
     var lastText by remember { mutableStateOf("") }
     var joinJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var joinSeq by remember { mutableStateOf(0) }
     val flow = remember { controller.parentPairing() }
     val link by controller.pairingLink.collectAsState()
     fun startJoin(text: String) {
         joinJob?.cancel()
+        val seq = ++joinSeq
+        busy = true
+        error = null
         joinJob = scope.launch {
-            busy = true
-            error = null
             try {
-                val paired = flow.joinWithScan(text, babyName = "", onWaiting = { waiting = it })
-                controller.refresh()
-                onPaired(paired.roomId)
+                val paired = flow.joinWithScan(text, babyName = "", onWaiting = { if (joinSeq == seq) waiting = it })
+                if (joinSeq == seq) {
+                    controller.refresh()
+                    onPaired(paired.roomId)
+                }
             } catch (e: kotlinx.coroutines.CancellationException) {
-                lastText = ""
+                if (joinSeq == seq) lastText = ""
                 throw e
             } catch (e: PairingFailure) {
-                error = e.error
+                if (joinSeq == seq) error = e.error
             } finally {
-                busy = false
-                waiting = null
+                if (joinSeq == seq) {
+                    busy = false
+                    waiting = null
+                }
             }
         }
+    }
+    fun cancelJoin() {
+        joinSeq++
+        val old = joinJob
+        joinJob = null
+        waiting = null
+        busy = false
+        lastText = ""
+        old?.cancel()
     }
     fun askCamera() {
         scope.launch {
@@ -460,6 +485,13 @@ fun ParentScanScreen(
             camera = ok
             asked = true
             if (!ok) canRetry = perms.canAskAgain(Permission.CAMERA)
+        }
+    }
+    // Returning from OS Settings grants camera access without a callback: enable the scanner immediately.
+    LaunchedEffect(camera, asked) {
+        while (!camera && asked) {
+            delay(1_500)
+            if (perms.has(Permission.CAMERA)) camera = true
         }
     }
     LaunchedEffect(link) {
@@ -471,7 +503,7 @@ fun ParentScanScreen(
     Screen {
         if (waiting != null) {
             Spacer(Modifier.weight(1f))
-            WaitingForApproval(waiting.orEmpty(), Modifier.fillMaxWidth(), onCancel = { joinJob?.cancel() })
+            WaitingForApproval(waiting.orEmpty(), Modifier.fillMaxWidth(), onCancel = ::cancelJoin)
             Spacer(Modifier.weight(1f))
             return@Screen
         }
@@ -541,31 +573,48 @@ fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (r
     var waiting by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<PairingError?>(null) }
     var joinJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var joinSeq by remember { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
     val flow = remember { controller.parentPairing() }
     fun submit(c: String) {
         joinJob?.cancel()
+        val seq = ++joinSeq
+        busy = true
+        error = null
         joinJob = scope.launch {
-            busy = true
-            error = null
             try {
-                val paired = flow.joinWithCode(c, babyName = "", onWaiting = { waiting = it })
-                controller.refresh()
-                onPaired(paired.roomId)
+                val paired = flow.joinWithCode(c, babyName = "", onWaiting = { if (joinSeq == seq) waiting = it })
+                if (joinSeq == seq) {
+                    controller.refresh()
+                    onPaired(paired.roomId)
+                }
             } catch (e: PairingFailure) {
-                error = e.error
-                code = ""
+                if (joinSeq == seq) {
+                    error = e.error
+                    code = ""
+                }
             } finally {
-                busy = false
-                waiting = null
+                if (joinSeq == seq) {
+                    busy = false
+                    waiting = null
+                }
             }
         }
+    }
+    fun cancelJoin() {
+        joinSeq++
+        val old = joinJob
+        joinJob = null
+        waiting = null
+        busy = false
+        code = ""
+        old?.cancel()
     }
     Screen {
         if (waiting != null) {
             // Focus solely on the 4-digit check number so the 6-digit code and keypad don't distract or invite typing.
             Spacer(Modifier.weight(1f))
-            WaitingForApproval(waiting.orEmpty(), Modifier.fillMaxWidth(), onCancel = { joinJob?.cancel(); code = "" })
+            WaitingForApproval(waiting.orEmpty(), Modifier.fillMaxWidth(), onCancel = ::cancelJoin)
             Spacer(Modifier.weight(1f))
             return@Screen
         }

@@ -201,7 +201,7 @@ jobs:
         if: needs.changes.outputs.android_ar_ruler == 'true'
         uses: android-actions/setup-android@v4
         with:
-          packages: "platform-tools platforms;android-37.0 build-tools;36.0.0"
+          packages: "platform-tools platforms;android-37.2 build-tools;36.0.0"
           log-accepted-android-sdk-licenses: false
 
       - name: Setup Gradle and validate wrapper
@@ -285,7 +285,7 @@ jobs:
         if: needs.changes.outputs.android_sun_tracker == 'true'
         uses: android-actions/setup-android@v4
         with:
-          packages: "platform-tools platforms;android-37.0 build-tools;36.0.0"
+          packages: "platform-tools platforms;android-37.2 build-tools;36.0.0"
           log-accepted-android-sdk-licenses: false
 
       - name: Setup Gradle and validate wrapper
@@ -370,7 +370,7 @@ jobs:
         if: needs.changes.outputs.android_guitar_tuner == 'true'
         uses: android-actions/setup-android@v4
         with:
-          packages: "platform-tools platforms;android-37.0 build-tools;36.0.0"
+          packages: "platform-tools platforms;android-37.2 build-tools;36.0.0"
           log-accepted-android-sdk-licenses: false
 
       - name: Setup Gradle and validate wrapper
@@ -456,7 +456,7 @@ jobs:
         if: needs.changes.outputs.android_speedometer == 'true'
         uses: android-actions/setup-android@v4
         with:
-          packages: "platform-tools platforms;android-37.0 build-tools;36.0.0"
+          packages: "platform-tools platforms;android-37.2 build-tools;36.0.0"
           log-accepted-android-sdk-licenses: false
 
       - name: Setup Gradle and validate wrapper
@@ -542,7 +542,7 @@ jobs:
         if: needs.changes.outputs.android_baby_monitor == 'true'
         uses: android-actions/setup-android@v4
         with:
-          packages: "platform-tools platforms;android-37.0 build-tools;36.0.0"
+          packages: "platform-tools platforms;android-37.2 build-tools;36.0.0"
           log-accepted-android-sdk-licenses: false
 
       - name: Setup Gradle and validate wrapper
@@ -731,10 +731,12 @@ jobs:
           project="$(python3 tools/release/apps.py --ios project)"
           test_tasks=()
           for mod in shared ui; do
-            if find "$project/$mod/src/iosTest" "$project/$mod/src/iosSimulatorArm64Test" \
-              -type f -name '*.kt' 2>/dev/null | grep -q .; then
-              test_tasks+=(":$mod:iosSimulatorArm64Test")
-            fi
+            for dir in "$project/$mod/src/iosTest" "$project/$mod/src/iosSimulatorArm64Test"; do
+              if [[ -d "$dir" && -n "$(find "$dir" -type f -name '*.kt' -print -quit)" ]]; then
+                test_tasks+=(":$mod:iosSimulatorArm64Test")
+                break
+              fi
+            done
           done
           if (( ${#test_tasks[@]} == 0 )); then
             echo "No iOS-specific Kotlin tests in $project (commonTest already ran on JVM); skipping simulator test binary."

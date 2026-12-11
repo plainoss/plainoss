@@ -3,6 +3,7 @@
 **/dist/
 **/.gradle/
 **/.kotlin/
+**/.wrangler/
 .pnpm-store/
 .turbo/
 

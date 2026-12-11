@@ -2,7 +2,7 @@
 
 Speedometer and Plain Tuner use the same reusable Android pipelines ([`android-internal.yml`](../.github/workflows/android-internal.yml) and [`android-production.yml`](../.github/workflows/android-production.yml)) with their own caller workflows, environments and switches; see [Speedometer releases](speedometer-releases.md) and [Plain Tuner release](guitar-tuner-release.md). The release helpers in `tools/release/` default to AR Ruler; `RELEASE_APP=<app>` selects another app (see `tools/release/apps.py`). The iOS apps use a parallel pipeline to TestFlight and the App Store; see [iOS releases](ios-releases.md).
 
-Application: `app.plainoss.arruler`; debug installs use `.debug`. Native project: `apps/ar-ruler-mobile`. Compile SDK is 37 and target SDK is 36 (37 for Baby Monitor); `tools/release/apps.py` defines each app's expected `minSdk` and `targetSdk`. Gradle Play Publisher 4.1.1 is used with the Gradle 9.8.2 / AGP 9.5.0 toolchain.
+Application: `app.plainoss.arruler`; debug installs use `.debug`. Native project: `apps/ar-ruler-mobile`. Compile SDK is 37.2 and target SDK is 36 (37 for Baby Monitor); `tools/release/apps.py` defines each app's expected `minSdk` and `targetSdk`. Gradle Play Publisher 4.1.2 is used with the Gradle 9.9.3 / AGP 9.5.0 toolchain.
 
 ## Configured resources
 

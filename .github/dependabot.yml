@@ -1,10 +1,12 @@
 version: 2
 updates:
-  # Maintain dependencies for root and packages
+  # Maintain npm/pnpm dependencies for the root workspace and web packages
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 1
     groups:
       dependencies:
@@ -16,86 +18,16 @@ updates:
     commit-message:
       prefix: "chore(deps)"
 
-  # Maintain the native Android/Kotlin Multiplatform applications
-  - package-ecosystem: "gradle"
-    directory: "/apps/ar-ruler-mobile"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 1
-    groups:
-      android-dependencies:
-        patterns:
-          - "*"
-    labels:
-      - "dependencies"
-      - "automated"
-    commit-message:
-      prefix: "chore(deps)"
-
-  - package-ecosystem: "gradle"
-    directory: "/apps/sun-tracker-mobile"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 1
-    groups:
-      android-dependencies:
-        patterns:
-          - "*"
-    labels:
-      - "dependencies"
-      - "automated"
-    commit-message:
-      prefix: "chore(deps)"
-
-  - package-ecosystem: "gradle"
-    directory: "/apps/guitar-tuner-mobile"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 1
-    groups:
-      android-dependencies:
-        patterns:
-          - "*"
-    labels:
-      - "dependencies"
-      - "automated"
-    commit-message:
-      prefix: "chore(deps)"
-
-  - package-ecosystem: "gradle"
-    directory: "/apps/speedometer-mobile"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 1
-    groups:
-      android-dependencies:
-        patterns:
-          - "*"
-    labels:
-      - "dependencies"
-      - "automated"
-    commit-message:
-      prefix: "chore(deps)"
-
-  - package-ecosystem: "gradle"
-    directory: "/apps/baby-monitor-mobile"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 1
-    groups:
-      android-dependencies:
-        patterns:
-          - "*"
-    labels:
-      - "dependencies"
-      - "automated"
-    commit-message:
-      prefix: "chore(deps)"
-
+  # Maintain shared Android/Kotlin Multiplatform dependencies via the single version catalog.
+  # All mobile apps import mobile-build-logic/gradle/libs.versions.toml; tracking only this
+  # directory prevents Dependabot from opening duplicate conflicting PRs per app (Gradle
+  # wrappers across apps/*-mobile are bumped together in lockstep when upgrading Gradle).
   - package-ecosystem: "gradle"
     directory: "/mobile-build-logic"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 1
     groups:
       android-dependencies:
@@ -111,7 +43,9 @@ updates:
   - package-ecosystem: "pip"
     directory: "/tools/release"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 1
     groups:
       release-dependencies:
@@ -127,7 +61,9 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "monthly"
+      interval: "quarterly"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 1
     groups:
       actions-dependencies:

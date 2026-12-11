@@ -327,7 +327,7 @@ class PitchTracker(
 
     companion object {
         /** Hops quieter than this (dBFS RMS) carry no pitch. */
-        const val GATE_DB = -55.0
+        const val GATE_DB = -65.0
         /** Minimum MPM clarity for a pitch to count. */
         const val MIN_CLARITY = 0.85
         /** Hop energy ratio over the previous hop that marks an onset. */

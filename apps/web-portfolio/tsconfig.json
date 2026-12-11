@@ -1,0 +1,7 @@
+{
+  "extends": "@plainoss/tsconfig/web.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["src", "test"]
+}

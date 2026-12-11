@@ -1,0 +1,35 @@
+# PlainOSS
+
+> Free, open-source apps. No ads, no accounts, no bloat. MIT licensed.
+
+- Website: https://plainoss.app/
+- GitHub: https://github.com/plainoss/plainoss
+- Sitemap: https://plainoss.app/sitemap.xml
+
+## Apps
+
+- [AR Ruler](https://plainoss.app/ar-ruler): Estimate distance, paths, area, and angles with your camera.
+  - Google Play: https://play.google.com/store/apps/details?id=app.plainoss.arruler
+  - Web app: https://ar-ruler.plainoss.app
+  - Source: https://github.com/plainoss/plainoss/tree/main/apps/ar-ruler-mobile
+  - Privacy: https://github.com/plainoss/plainoss/blob/main/docs/ar-ruler-privacy.md
+
+- [Sun Tracker](https://plainoss.app/sun-tracker): Sun times, shadow lengths, map directions, and AR sky path.
+  - Google Play: https://play.google.com/store/apps/details?id=app.plainoss.suntracker
+  - Source: https://github.com/plainoss/plainoss/tree/main/apps/sun-tracker-mobile
+  - Privacy: https://github.com/plainoss/plainoss/blob/main/docs/sun-tracker-privacy.md
+
+- [Speedometer](https://plainoss.app/speedometer): GPS speed, floating overlay over maps, and windshield HUD. No internet permission.
+  - Google Play: https://play.google.com/store/apps/details?id=app.plainoss.speedometer
+  - Source: https://github.com/plainoss/plainoss/tree/main/apps/speedometer-mobile
+  - Privacy: https://github.com/plainoss/plainoss/blob/main/docs/speedometer-privacy.md
+
+- [Plain Tuner](https://plainoss.app/plain-tuner): Guitar, bass, ukulele, and chromatic pitch tuner. Microphone only, no internet permission.
+  - Google Play: https://play.google.com/store/apps/details?id=app.plainoss.tuner
+  - Source: https://github.com/plainoss/plainoss/tree/main/apps/guitar-tuner-mobile
+  - Privacy: https://github.com/plainoss/plainoss/blob/main/docs/guitar-tuner-privacy.md
+
+- [Baby Monitor](https://plainoss.app/baby-monitor): Turn two phones into a private baby monitor over end-to-end encrypted WebRTC with on-device cry detection.
+  - Google Play: https://play.google.com/store/apps/details?id=app.plainoss.babymonitor
+  - Source: https://github.com/plainoss/plainoss/tree/main/apps/baby-monitor-mobile
+  - Privacy: https://github.com/plainoss/plainoss/blob/main/docs/baby-monitor-privacy.md

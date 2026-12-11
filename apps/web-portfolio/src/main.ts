@@ -458,6 +458,15 @@ function render(
       ? "Page not found — PlainOSS"
       : "PlainOSS — Free, open-source apps";
 
+  const canonical = document.querySelector<HTMLLinkElement>(
+    'link[rel="canonical"]',
+  );
+  if (canonical) {
+    canonical.href = app
+      ? `https://plainoss.app/${app.slug}`
+      : "https://plainoss.app/";
+  }
+
   root.innerHTML =
     renderHeader(currentTheme) +
     (app

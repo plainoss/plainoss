@@ -60,6 +60,18 @@ final class IosPermissions: NSObject, Permissions {
         }
     }
 
+    func canAskAgain(permission: Permission) -> Bool {
+        switch permission {
+        case .microphone:
+            if #available(iOS 17.0, *) { return AVAudioApplication.shared.recordPermission == .undetermined }
+            return AVAudioSession.sharedInstance().recordPermission == .undetermined
+        case .camera:
+            return AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined
+        default:
+            return false
+        }
+    }
+
     func openAppSettings() {
         guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
         UIApplication.shared.open(url)
@@ -68,6 +80,10 @@ final class IosPermissions: NSObject, Permissions {
     func batteryOptimized() -> KotlinBoolean? { nil }
 
     func requestBatteryExemption() {}
+
+    func fullScreenAlertsAllowed() -> KotlinBoolean? { nil }
+
+    func requestFullScreenAlerts() {}
 
     static var microphoneGranted: Bool {
         if #available(iOS 17.0, *) {

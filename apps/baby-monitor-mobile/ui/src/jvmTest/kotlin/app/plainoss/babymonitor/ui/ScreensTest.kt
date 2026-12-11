@@ -203,10 +203,14 @@ class ScreensTest {
         code.forEach { onNodeWithText(it.toString()).performClick() }
         waitForIdle(); p.step(); waitForIdle()
         onNodeWithText("Waiting for approval on the baby phone…").assertIsDisplayed()
+        onNodeWithText("Cancel").assertIsDisplayed()
+        onNodeWithText("1").assertDoesNotExist()
         val request = p.s.nursery.parentRequests.requests.value.single()
         assertEquals(PairingVia.CODE, request.via)
         p.s.nursery.denyParent(request.id)
         p.step()
+        val refreshed = ((flow.state.value as NurseryPairingState.Ready).code as CodeState.Shown).code
+        assertTrue(refreshed != code, "a denied one-time code is automatically replaced ($code vs $refreshed)")
         mainClock.advanceTimeBy(3 * ParentPairingFlow.APPROVAL_POLL_MS + 100); waitForIdle()
         onNodeWithText("The baby phone didn't allow this phone. Try again.").assertIsDisplayed()
         flow.stop()
@@ -412,7 +416,7 @@ class ScreensTest {
         shot(name)
         val root = onRoot().fetchSemanticsNode().boundsInRoot
         val title = onNodeWithText("What the nursery hears").fetchSemanticsNode().boundsInRoot
-        val note = onNodeWithText("Names come from the YAMNet sound model", substring = true).fetchSemanticsNode().boundsInRoot
+        val note = onNodeWithText("Sound names are detected automatically", substring = true).fetchSemanticsNode().boundsInRoot
         assertTrue(title.top >= root.top && note.bottom <= root.bottom, "the whole sheet fits ($title … $note in $root)")
         // Closing it stops the details; the Hears line goes on.
         onNodeWithContentDescription("Done").performClick()
@@ -788,7 +792,7 @@ class ScreensTest {
         waitForIdle()
         onNodeWithText("Paired").assertExists()
         onNode(hasSetTextAction()).performTextInput("Noah")
-        onNodeWithText("Done").performScrollTo().performClick()
+        onNodeWithText("Done").assertIsDisplayed().performClick()
         p.step(); waitForIdle()
         assertTrue(done)
         assertEquals(room, p.s.parent.state.value.homePick)
@@ -1004,6 +1008,55 @@ class ScreensTest {
         assertEquals(AlertMode.ANY_SOUND, assertNotNull(parent.ui.value.alert).mode, "a loud sound alerts, whatever the model says")
         onNodeWithText("Sound in the nursery").assertExists()
         shot("06c-parent-alert-any-sound")
+    }
+
+    /** Paired screens keep their primary button visible on screen even when ReliabilityCard shows. */
+    @Test
+    fun pairedScreensKeepPrimaryActionOnScreen() = runDesktopComposeUiTest(1080, 2340) {
+        val p = Phones()
+        val room = p.pair(p.s.nursery, name = "")
+        p.s.parentPlatform.permissions.batteryOpt = true
+        setContent { Phone { BmTheme(Moonlight) { ParentPairedScreen(p.s.parent, room, onDone = {}) } } }
+        waitForIdle()
+        val root = onRoot().fetchSemanticsNode().boundsInRoot
+        val done = onNodeWithText("Done").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        assertTrue(done.bottom <= root.bottom, "Done fits without scrolling ($done in $root)")
+    }
+
+    /** A second parent phone can be paired right from the listening screen without stopping monitoring. */
+    @Test
+    fun nurseryCanAddAnotherParentWhileListening() = runDesktopComposeUiTest(1080, 2340) {
+        val p = Phones()
+        p.pairAndStart()
+        setContent { Phone { BabyMonitorApp(p.s.nursery, FakeViews) } }
+        waitForIdle()
+        onNodeWithText("Listening").performClick()
+        waitForIdle()
+        onNodeWithText("Add another phone").performClick()
+        p.step(); waitForIdle(); p.step(); waitForIdle()
+        onNodeWithText("Show a code instead").assertIsDisplayed().performClick()
+        p.step(); waitForIdle(); p.step(); waitForIdle()
+        onNodeWithText("Get a new code").assertIsDisplayed()
+        assertNotNull(p.s.nursery.state.value.nursery, "nursery keeps listening while showing the code")
+    }
+
+    /** Settings can rename paired parent phones and baby phones inline. */
+    @Test
+    fun settingsRenamesPairedPhones() = runDesktopComposeUiTest(1080, 2340) {
+        val p = Phones()
+        p.pairAndStart()
+        p.s.nursery.stopSession()
+        p.s.nursery.setMode(app.plainoss.babymonitor.session.PhoneMode.BABY)
+        val parentId = p.s.nursery.store.pairings.nursery!!.parents.single().id
+        setContent { Phone { BmTheme(Moonlight) { SettingsScreen(p.s.nursery, onBack = {}) } } }
+        waitForIdle()
+        onNodeWithText("Rename").performClick()
+        waitForIdle()
+        onNode(hasSetTextAction()).performTextInput("Mom's phone")
+        onNodeWithText("Save").performClick()
+        waitForIdle()
+        assertEquals("Mom's phone", p.s.nursery.store.pairings.nursery!!.parentNames[parentId])
+        onNodeWithText("Mom's phone").assertIsDisplayed()
     }
 }
 

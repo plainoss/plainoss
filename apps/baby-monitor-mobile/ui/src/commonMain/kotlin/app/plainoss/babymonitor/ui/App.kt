@@ -154,23 +154,23 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
                             interrupted = app.interrupted, now = now,
                             onStartAgain = ::startAgain, onDismissInterrupted = controller::dismissInterrupted,
                         )
-                        Route.NurserySetup -> NurserySetupScreen(controller, onDone = { nav.replaceTop(Route.NurseryPair) })
+                        Route.NurserySetup -> NurserySetupScreen(controller, onDone = { nav.replaceTop(Route.NurseryPair) }, onBack = { nav.back() })
                         Route.NurseryPair -> NurseryPairScreen(
                             controller,
-                            onPaired = { name -> nav.replaceAll(listOf(Route.NurseryHome, Route.NurseryPaired(name))) },
+                            onPaired = { name -> nav.replaceAll(listOf(Route.Mode, Route.NurseryHome, Route.NurseryPaired(name))) },
                             onBack = { nav.back() },
                         )
                         is Route.NurseryPaired -> NurseryPairedScreen(controller, views, route.parentName, onStart = { controller.startNursery() })
                         Route.ParentScan -> ParentScanScreen(
                             controller, views,
                             onTypeCode = { nav.go(Route.ParentCode) },
-                            onPaired = { roomId -> nav.replaceAll(listOf(Route.ParentHome, Route.ParentPaired(roomId))) },
+                            onPaired = { roomId -> nav.replaceAll(listOf(Route.Mode, Route.ParentHome, Route.ParentPaired(roomId))) },
                             onBack = { nav.back() },
                         )
                         Route.ParentCode -> ParentCodeScreen(
                             controller,
                             onScan = { nav.back() },
-                            onPaired = { roomId -> nav.replaceAll(listOf(Route.ParentHome, Route.ParentPaired(roomId))) },
+                            onPaired = { roomId -> nav.replaceAll(listOf(Route.Mode, Route.ParentHome, Route.ParentPaired(roomId))) },
                         )
                         is Route.ParentPaired -> ParentPairedScreen(controller, route.roomId, onDone = { nav.replaceAll(modeStack(PhoneMode.PARENT, controller.state.value)) })
                         Route.NurseryHome -> NurseryHomeScreen(
@@ -188,6 +188,7 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
                         Route.Settings -> SettingsScreen(
                             controller, onBack = { nav.back() },
                             onAddBabyPhone = { nav.go(Route.ParentScan) },
+                            onAddParentPhone = { nav.go(Route.NurseryPair) },
                         )
                     }
                 }

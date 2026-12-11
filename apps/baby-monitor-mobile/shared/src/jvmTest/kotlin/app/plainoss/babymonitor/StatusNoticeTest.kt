@@ -33,7 +33,7 @@ class StatusNoticeTest {
     fun quietNightShowsNameQuietSinceAndNurseryBattery() {
         val n = parent(ok.copy(stateSince = 3 * 60_000L, battery = 64))
         assertEquals("Mila · all quiet", n.title)
-        assertEquals("Quiet since t3 · Nursery 64%", n.text)
+        assertEquals("Quiet since t3 · Baby phone 64%", n.text)
         assertEquals(NoticeTone.CALM, n.tone)
         assertEquals(listOf(NoticeAction.STOP), n.actions, "nothing to mute while the sound is off")
         assertEquals(0L, n.chronometerAt)
@@ -47,9 +47,9 @@ class StatusNoticeTest {
 
     @Test
     fun lowOrChargingNurseryBattery() {
-        assertEquals("Nursery 80% · charging", parent(ok.copy(battery = 80, charging = true)).text)
+        assertEquals("Baby phone 80% · charging", parent(ok.copy(battery = 80, charging = true)).text)
         val low = parent(ok.copy(battery = 9, lowBattery = true))
-        assertEquals("Nursery battery low: 9%", low.text)
+        assertEquals("Baby phone battery low: 9%", low.text)
         assertEquals(NoticeTone.ATTENTION, low.tone)
     }
 

@@ -35,11 +35,11 @@
 
     <!-- Pairing on the parent phone. -->
     <string name="scan_title">赤ちゃん側のスマホに向けてください</string>
-    <string name="scan_body">画面に QR コードが表示されています。</string>
+    <string name="scan_body">ベビー用スマホで Baby Monitor を開き、「ベビー用スマホ」を選ぶと QR コードが表示されます。</string>
     <string name="scan_type_code">コードを入力する</string>
     <string name="scan_need_camera">コードをスキャンするにはカメラを許可してください。6桁のコードを入力することもできます。</string>
     <string name="code_title">コードを入力</string>
-    <string name="code_body">赤ちゃん側のスマホの QR コードの下にあります。</string>
+    <string name="code_body">ベビー用スマホで QR コードの下にある「代わりにコードを表示」をタップしてください。</string>
     <string name="code_scan_instead">スキャンする</string>
     <string name="code_delete">削除</string>
     <string name="joining">ペアリング中…</string>
@@ -126,7 +126,7 @@
     <string name="hears_detail_open">詳細</string>
     <string name="hears_detail_waiting">赤ちゃん側のスマホを待っています…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">名前は音声モデル YAMNet のもので、英語です。</string>
+    <string name="hears_detail_note">音の名前は自動で判定され、英語で表示されます。</string>
     <string name="percent">%1$d%</string>
     <string name="tonight">今夜</string>
     <string name="started_monitoring">見守りを開始</string>
@@ -180,7 +180,7 @@
     <string name="set_alerts">アラート</string>
     <string name="set_alert_style">アラート音</string>
     <string name="set_alert_loud">大きなアラーム</string>
-    <string name="set_alert_gentle">やさしいチャイムとバイブ</string>
+    <string name="set_alert_gentle">やさしいチャイム</string>
     <string name="set_test_alarm">アラームをテスト</string>
     <!-- %1$d minutes. -->
     <string name="set_minutes">%1$d分</string>
@@ -189,14 +189,14 @@
     <string name="set_display">表示</string>
     <string name="set_night_mode">夜間カラー</string>
     <string name="set_show_hears">子ども部屋で聞こえる音を表示</string>
-    <string name="set_show_hears_body">モニターに音の種類を表示します。タップすると、赤ちゃん側のスマホに聞こえているおもな音を表示します。表示中だけ送信します。</string>
+    <string name="set_show_hears_body">モニター画面に音のラベルを表示します。タップで詳細。画面を開いている間だけ動作します。</string>
     <string name="set_night_auto">自動</string>
     <string name="set_night_on">常にオン</string>
     <string name="set_night_off">オフ</string>
     <string name="set_unpair_nursery">すべてのスマホのペアリングを解除</string>
     <string name="set_unpair_confirm">ペアリングを解除しますか？見守るには、もう一度コードをスキャンする必要があります。</string>
     <string name="set_about">このアプリについて</string>
-    <string name="set_privacy">プライバシー: アカウント、広告、分析は一切ありません。音声と映像は暗号化されてスマホ間で直接やり取りされます。小さな Cloudflare サービスは、スマホ同士が互いを見つける手助けをするだけです。</string>
+    <string name="set_privacy">プライバシー：アカウント・広告・解析なし。音声と映像は暗号化されて2台のスマホ間で直接送られます。小さな中継サービスは互いを見つけるためだけに使われます。</string>
     <string name="set_safety">医療機器ではありません。呼吸は監視せず、乳幼児突然死症候群（SIDS）を防ぐものではありません。スマホとケーブルは赤ちゃんの手の届かない場所に置いてください。</string>
     <string name="set_reliability">動作チェック</string>
     <string name="set_battery_ok">バッテリーの制限: オフ</string>
@@ -355,4 +355,16 @@
     <string name="baby_missed_title">スマホの接続が切れている間に%1$sが声を出していました</string>
     <string name="sound_missed_title">スマホの接続が切れている間に赤ちゃんの部屋で物音がしていました</string>
     <string name="cry_missed_body">通知が届く前に終わりました。今夜の記録に残っています。</string>
+    <string name="light_brightness">明るさ</string>
+    <string name="pair_new_code">新しいコードを取得</string>
+    <string name="home_nursery_ready">見守りの準備完了</string>
+    <string name="nursery_tap_hint">操作するには画面をタップ</string>
+    <string name="video_zoom_hint">ピンチまたはダブルタップで拡大</string>
+    <string name="alert_going_sub">10分間ミュート</string>
+    <string name="alert_snooze_sub">アラームなし</string>
+    <string name="set_rename">名前を変更</string>
+    <string name="save">保存</string>
+    <string name="set_phone_name_label">スマホの名前</string>
+    <string name="set_night_mode_body">夜間の見守り中に画面を暗い赤黒表示にします。</string>
+    <string name="set_fullscreen_limited">ロック画面のアラームがオフです</string>
 </resources>

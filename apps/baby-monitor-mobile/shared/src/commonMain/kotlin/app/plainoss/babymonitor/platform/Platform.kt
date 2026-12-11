@@ -240,10 +240,16 @@ interface Permissions {
     fun has(permission: Permission): Boolean
     /** Shows the system prompt (or returns the current answer when the OS won't ask again). */
     fun request(permission: Permission, callback: (Boolean) -> Unit)
+    /** Whether the OS will show the permission prompt again after a denial (false when permanently denied). */
+    fun canAskAgain(permission: Permission): Boolean
     /** Opens this app's page in the system settings. */
     fun openAppSettings()
     /** Android: whether the OS may stop the app in the background to save battery (null on iOS). */
     fun batteryOptimized(): Boolean?
     /** Android: asks to be exempt from battery optimisation. */
     fun requestBatteryExemption()
+    /** Android 14+: whether lock-screen full-screen alarm alerts are allowed (null when not applicable). */
+    fun fullScreenAlertsAllowed(): Boolean?
+    /** Android 14+: opens the OS toggle for full-screen alarm notifications. */
+    fun requestFullScreenAlerts()
 }

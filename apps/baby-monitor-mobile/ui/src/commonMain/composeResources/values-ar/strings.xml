@@ -29,11 +29,11 @@
     <string name="pair_retry">إعادة المحاولة</string>
 
     <string name="scan_title">وجّه الكاميرا إلى هاتف غرفة الطفل</string>
-    <string name="scan_body">يظهر على شاشته رمز QR.</string>
+    <string name="scan_body">افتح Baby Monitor على هاتف الطفل واختر «هاتف الطفل» لرؤية رمز QR.</string>
     <string name="scan_type_code">إدخال الرمز يدويًا</string>
     <string name="scan_need_camera">اسمح باستخدام الكاميرا لمسح الرمز، أو أدخل الرمز المكوّن من 6 أرقام بدلًا من ذلك.</string>
     <string name="code_title">أدخل الرمز</string>
-    <string name="code_body">ستجده أسفل رمز QR على هاتف غرفة الطفل.</string>
+    <string name="code_body">على هاتف الطفل، اضغط على «إظهار رمز بدلاً من ذلك» أسفل رمز QR.</string>
     <string name="code_scan_instead">المسح بدلًا من ذلك</string>
     <string name="code_delete">حذف</string>
     <string name="joining">جارٍ الربط…</string>
@@ -111,7 +111,7 @@
     <string name="hears_detail_open">التفاصيل</string>
     <string name="hears_detail_waiting">في انتظار هاتف غرفة الطفل…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">الأسماء من نموذج الصوت YAMNet وهي بالإنجليزية.</string>
+    <string name="hears_detail_note">تُكتشف أسماء الأصوات تلقائياً وتُعرض باللغة الإنجليزية.</string>
     <string name="percent">%1$d%</string>
     <string name="tonight">الليلة</string>
     <string name="started_monitoring">بدأت المراقبة</string>
@@ -157,7 +157,7 @@
     <string name="set_alerts">التنبيهات</string>
     <string name="set_alert_style">صوت التنبيه</string>
     <string name="set_alert_loud">إنذار عالٍ</string>
-    <string name="set_alert_gentle">رنين هادئ مع اهتزاز</string>
+    <string name="set_alert_gentle">نغمة لطيفة</string>
     <string name="set_test_alarm">اختبار الإنذار</string>
     <string name="set_minutes">%1$d د</string>
     <string name="set_video">الفيديو</string>
@@ -165,14 +165,14 @@
     <string name="set_display">الشاشة</string>
     <string name="set_night_mode">ألوان ليلية</string>
     <string name="set_show_hears">عرض ما يُسمع في غرفة الطفل</string>
-    <string name="set_show_hears_body">تسمية للصوت على شاشة المراقبة. اضغط عليها لترى أبرز الأصوات التي يسمعها هاتف غرفة الطفل. يرسلها فقط أثناء عرضها.</string>
+    <string name="set_show_hears_body">تسمية للصوت على شاشة المراقبة. اضغط عليها للتفاصيل. تعمل فقط أثناء فتح الشاشة.</string>
     <string name="set_night_auto">تلقائي</string>
     <string name="set_night_on">دائمًا</string>
     <string name="set_night_off">إيقاف</string>
     <string name="set_unpair_nursery">إلغاء ربط جميع الهواتف</string>
     <string name="set_unpair_confirm">إلغاء الربط؟ ستحتاج إلى مسح رمز من جديد لتتمكن من المراقبة.</string>
     <string name="set_about">حول التطبيق</string>
-    <string name="set_privacy">الخصوصية: بلا حساب ولا إعلانات ولا تحليلات. ينتقل الصوت والفيديو مباشرة بين هواتفك مشفّرين. خدمة صغيرة من Cloudflare تساعد الهواتف فقط على إيجاد بعضها.</string>
+    <string name="set_privacy">الخصوصية: بلا حساب ولا إعلانات ولا تحليلات. ينتقل الصوت والفيديو مباشرة بين هاتفَيك بشكل مشفّر. تساعد خدمة توصيل صغيرة الهاتفَين فقط على العثور على بعضهما.</string>
     <string name="set_safety">ليس جهازًا طبيًا. لا يراقب التنفس ولا يمنع متلازمة موت الرضيع المفاجئ. أبقِ الهاتف وكابله بعيدًا عن متناول طفلك.</string>
     <string name="set_reliability">فحص الموثوقية</string>
     <string name="set_battery_ok">قيود البطارية: متوقفة</string>
@@ -330,4 +330,16 @@
     <string name="baby_missed_title">أصدر %1$s أصواتًا أثناء انقطاع الاتصال بين الهاتفين</string>
     <string name="sound_missed_title">كان هناك صوت في غرفة الطفل أثناء انقطاع الاتصال بين الهاتفين</string>
     <string name="cry_missed_body">انتهى قبل أن يصل التنبيه. إنه في سجل الليلة.</string>
+    <string name="light_brightness">السطوع</string>
+    <string name="pair_new_code">الحصول على رمز جديد</string>
+    <string name="home_nursery_ready">جاهز للاستماع</string>
+    <string name="nursery_tap_hint">اضغط في أي مكان لعرض عناصر التحكم</string>
+    <string name="video_zoom_hint">قرّب بأصابعك أو اضغط مرتين للتكبير</string>
+    <string name="alert_going_sub">كتم 10 د</string>
+    <string name="alert_snooze_sub">بلا إنذارات</string>
+    <string name="set_rename">إعادة تسمية</string>
+    <string name="save">حفظ</string>
+    <string name="set_phone_name_label">اسم الهاتف</string>
+    <string name="set_night_mode_body">شاشة سوداء وحمراء خافتة أثناء المراقبة ليلاً.</string>
+    <string name="set_fullscreen_limited">إنذارات شاشة القفل متوقفة</string>
 </resources>

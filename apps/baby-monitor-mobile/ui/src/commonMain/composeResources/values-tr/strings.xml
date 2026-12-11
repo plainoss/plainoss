@@ -29,11 +29,11 @@
     <string name="pair_retry">Tekrar dene</string>
 
     <string name="scan_title">Bebek odasındaki telefona tutun</string>
-    <string name="scan_body">Ekranında bir QR kod var.</string>
+    <string name="scan_body">Bebek telefonunda Baby Monitor'ı açın ve QR kodunu görmek için “Bebek telefonu”nu seçin.</string>
     <string name="scan_type_code">Kodu elle gir</string>
     <string name="scan_need_camera">Kodu taramak için kameraya izin verin veya 6 haneli kodu elle girin.</string>
     <string name="code_title">Kodu girin</string>
-    <string name="code_body">Bebek odasındaki telefonda QR kodun altında.</string>
+    <string name="code_body">Bebek telefonunda QR kodunun altındaki “Bunun yerine kod göster”e dokunun.</string>
     <string name="code_scan_instead">Tara</string>
     <string name="code_delete">Sil</string>
     <string name="joining">Eşleniyor…</string>
@@ -111,7 +111,7 @@
     <string name="hears_detail_open">Ayrıntılar</string>
     <string name="hears_detail_waiting">Bebek odasındaki telefon bekleniyor…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">Adlar YAMNet ses modelinden gelir ve İngilizcedir.</string>
+    <string name="hears_detail_note">Ses adları otomatik olarak algılanır ve İngilizce gösterilir.</string>
     <string name="percent">%%1$d</string>
     <string name="tonight">Bu gece</string>
     <string name="started_monitoring">İzleme başladı</string>
@@ -157,7 +157,7 @@
     <string name="set_alerts">Uyarılar</string>
     <string name="set_alert_style">Uyarı sesi</string>
     <string name="set_alert_loud">Yüksek sesli alarm</string>
-    <string name="set_alert_gentle">Yumuşak zil sesi ve titreşim</string>
+    <string name="set_alert_gentle">Yumuşak zil</string>
     <string name="set_test_alarm">Alarmı test et</string>
     <string name="set_minutes">%1$d dk</string>
     <string name="set_video">Görüntü</string>
@@ -165,14 +165,14 @@
     <string name="set_display">Ekran</string>
     <string name="set_night_mode">Gece renkleri</string>
     <string name="set_show_hears">Bebek odasında duyulanı göster</string>
-    <string name="set_show_hears_body">Monitörde bir ses etiketi. Bebek odasındaki telefonun duyduğu başlıca sesleri görmek için dokunun. Bunları yalnızca gösterilirken gönderir.</string>
+    <string name="set_show_hears_body">Monitörde ses etiketi. Ayrıntılar için dokunun. Yalnızca monitör açıkken çalışır.</string>
     <string name="set_night_auto">Otomatik</string>
     <string name="set_night_on">Her zaman</string>
     <string name="set_night_off">Kapalı</string>
     <string name="set_unpair_nursery">Tüm telefonların eşlemesini kaldır</string>
     <string name="set_unpair_confirm">Eşleme kaldırılsın mı? İzlemek için yeniden kod taramanız gerekir.</string>
     <string name="set_about">Hakkında</string>
-    <string name="set_privacy">Gizlilik: hesap yok, reklam yok, analiz yok. Ses ve görüntü şifreli olarak doğrudan telefonlarınız arasında iletilir. Küçük bir Cloudflare hizmeti yalnızca telefonların birbirini bulmasına yardım eder.</string>
+    <string name="set_privacy">Gizlilik: hesap, reklam, analiz yok. Ses ve video şifreli olarak doğrudan telefonlarınız arasında gider. Küçük bir aktarım hizmeti yalnızca telefonların birbirini bulmasına yardımcı olur.</string>
     <string name="set_safety">Tıbbi bir cihaz değildir. Nefes almayı izlemez ve ani bebek ölümü sendromunu önlemez. Telefonu ve kablosunu bebeğinizin ulaşamayacağı yerde tutun.</string>
     <string name="set_reliability">Güvenilirlik kontrolü</string>
     <string name="set_battery_ok">Pil kısıtlaması: kapalı</string>
@@ -330,4 +330,16 @@
     <string name="baby_missed_title">%1$s, telefonlar bağlantısızken ses çıkardı</string>
     <string name="sound_missed_title">Telefonlar bağlantısızken bebek odasında ses vardı</string>
     <string name="cry_missed_body">Uyarı ulaşamadan bitti. Bu gecenin kaydında var.</string>
+    <string name="light_brightness">Parlaklık</string>
+    <string name="pair_new_code">Yeni kod al</string>
+    <string name="home_nursery_ready">Dinlemeye hazır</string>
+    <string name="nursery_tap_hint">Kontroller için herhangi bir yere dokunun</string>
+    <string name="video_zoom_hint">Yakınlaştırmak için sıkıştırın veya çift dokunun</string>
+    <string name="alert_going_sub">10 dk sessiz</string>
+    <string name="alert_snooze_sub">Alarm yok</string>
+    <string name="set_rename">Yeniden adlandır</string>
+    <string name="save">Kaydet</string>
+    <string name="set_phone_name_label">Telefon adı</string>
+    <string name="set_night_mode_body">Gece izlerken loş kırmızı-siyah ekran.</string>
+    <string name="set_fullscreen_limited">Kilit ekranı alarmları kapalı</string>
 </resources>

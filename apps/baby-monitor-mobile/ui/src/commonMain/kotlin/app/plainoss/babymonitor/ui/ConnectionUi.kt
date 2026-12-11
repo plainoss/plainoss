@@ -86,7 +86,7 @@ fun ParentTopBar(
     title: String,
     babyPhone: String,
     onSettings: () -> Unit,
-    onStop: () -> Unit,
+    onStop: (() -> Unit)?,
     onMoon: () -> Unit,
     /** Another paired baby phone can be picked instead; null with only one. */
     onSwitch: (() -> Unit)?,
@@ -111,7 +111,7 @@ fun ParentTopBar(
         }
         RoundIcon(BmIcon.MOON, stringResource(Res.string.night_colours), onMoon, tint = if (Bm.c.night) Bm.c.accent else Bm.c.muted)
         RoundIcon(BmIcon.GEAR, stringResource(Res.string.settings), onSettings)
-        StopPill(onStop)
+        onStop?.let { StopPill(it) }
     }
 }
 
@@ -140,7 +140,9 @@ fun ParentStateScreen(
         Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal = 22.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.widthIn(max = 560.dp).fillMaxWidth()) { ParentTopBar(title, babyPhone, onSettings, onStop, onMoon, onSwitch) }
+        // On Stopped, the centred "Stop here too" button is the single clear stop CTA.
+        val topStop = if (conn is ParentConn.Stopped) null else onStop
+        Box(Modifier.widthIn(max = 560.dp).fillMaxWidth()) { ParentTopBar(title, babyPhone, onSettings, topStop, onMoon, onSwitch) }
         // Centred in the space below the bar; scrolls when it doesn't fit (small phones, large text).
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             Column(

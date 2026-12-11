@@ -9,7 +9,9 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +31,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
@@ -51,15 +54,23 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.plainoss.babymonitor.pairing.Pairing
 import app.plainoss.babymonitor.protocol.NurseryProblem
 import app.plainoss.babymonitor.session.AppController
+import app.plainoss.babymonitor.session.CodeState
 import app.plainoss.babymonitor.session.NurseryEngine
+import app.plainoss.babymonitor.session.NurseryPairingState
+import app.plainoss.babymonitor.session.PairingError
 import app.plainoss.babymonitor.ui.res.Res
 import app.plainoss.babymonitor.ui.res.*
+import io.github.alexzhirkevich.qrose.rememberQrCodePainter
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 
@@ -67,6 +78,7 @@ import org.jetbrains.compose.resources.stringResource
  * The nursery phone during a session: almost black, so it doesn't light up the room. A tap wakes the controls
  * for ten seconds; stopping needs a long press so a curious toddler can't end the session.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views: PlatformViews) {
     val ui by engine.ui.collectAsState()
@@ -82,18 +94,31 @@ fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views
     val awake = remember(tick, wokeAt) { device.nowMs() - wokeAt < WAKE_MS }
     var lightSheet by remember { mutableStateOf(false) }
     var cameraCheck by remember { mutableStateOf(false) }
+    var pairSheet by remember { mutableStateOf(false) }
+    var testSent by remember { mutableStateOf(false) }
+    LaunchedEffect(testSent) {
+        if (testSent) {
+            delay(6_000)
+            testSent = false
+        }
+    }
     val requests by controller.parentRequests.requests.collectAsState()
-    // Someone asks to listen: the screen wakes so the prompt can be read and answered.
-    LaunchedEffect(requests.isNotEmpty()) { if (requests.isNotEmpty()) wokeAt = device.nowMs() }
+    // Someone asks to listen: the screen wakes (and closes the QR sheet) so the approval card gets full focus.
+    LaunchedEffect(requests.isNotEmpty()) {
+        if (requests.isNotEmpty()) {
+            pairSheet = false
+            wokeAt = device.nowMs()
+        }
+    }
 
     // The glow sets the screen to its own brightness and keeps it on; otherwise the screen dims when asleep and
-    // stays on only while the camera runs (iOS can't film from the background).
+    // stays on only while the camera runs (iOS can't film from the background) or while pairing another phone.
     val glow = ui.light.level
-    LaunchedEffect(awake, glow, cameraCheck) {
+    LaunchedEffect(awake, glow, cameraCheck, pairSheet) {
         if (cameraCheck) return@LaunchedEffect
-        device.setScreenBrightness(if (glow > 0f) glow else if (awake) null else 0f)
+        device.setScreenBrightness(if (glow > 0f) glow else if (awake || pairSheet) null else 0f)
     }
-    LaunchedEffect(ui.cameraOn, glow, cameraCheck) { device.keepScreenOn(ui.cameraOn || glow > 0f || cameraCheck) }
+    LaunchedEffect(ui.cameraOn, glow, cameraCheck, pairSheet) { device.keepScreenOn(ui.cameraOn || glow > 0f || cameraCheck || pairSheet) }
     DisposableEffect(Unit) {
         onDispose {
             device.setScreenBrightness(null)
@@ -140,7 +165,8 @@ fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views
             Spacer(Modifier.height(16.dp))
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 val nightChip = Color(0xFF1B1B26)
-                NurseryStatus(ui, controller.state.collectAsState().value.pairings.nursery?.parents.orEmpty(), dimmed = !awake && !onGlow, onGlow = onGlow)
+                val nurseryRoom = controller.state.collectAsState().value.pairings.nursery
+                NurseryStatus(ui, nurseryRoom?.parents.orEmpty(), nurseryRoom?.parentNames.orEmpty(), dimmed = !awake && !onGlow, onGlow = onGlow)
                 val chipBg = if (onGlow) Color(0x26000000) else nightChip
                 if (ui.cameraOn) Chip(stringResource(Res.string.nursery_camera_on), dot = Color(0xFFFF5A5A), color = ink, background = chipBg)
                 if (ui.parentTalking) Chip(stringResource(Res.string.nursery_parent_talking), dot = Moonlight.accent, color = ink, background = chipBg)
@@ -158,6 +184,14 @@ fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views
                 Text(stringResource(Res.string.nursery_unpaired), color = Moonlight.alert, textAlign = TextAlign.Center)
             }
             Spacer(Modifier.weight(1f))
+            if (!awake) {
+                Small(
+                    stringResource(Res.string.nursery_tap_hint),
+                    Modifier.alpha(if (onGlow) 0.5f else 0.38f),
+                    color = if (onGlow) GLOW_INK else Moonlight.muted,
+                    align = TextAlign.Center,
+                )
+            }
             AnimatedVisibility(awake, enter = fadeIn(), exit = fadeOut()) {
                 Column(Modifier.widthIn(max = 420.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     if (ui.batteryPercent >= 0) {
@@ -175,12 +209,22 @@ fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views
                                 cameraCheck = true
                             })
                         }
-                        if (ui.listeners.isNotEmpty()) {
-                            var sent by remember { mutableStateOf(false) }
+                        FlowRow(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            if (ui.listeners.isNotEmpty()) {
+                                TextLink(
+                                    stringResource(if (testSent) Res.string.test_alert_sent else Res.string.test_alert),
+                                    { wokeAt = device.nowMs(); engine.testAlert(); testSent = true },
+                                    color = Moonlight.accent,
+                                )
+                            }
                             TextLink(
-                                stringResource(if (sent) Res.string.test_alert_sent else Res.string.test_alert),
-                                { wokeAt = device.nowMs(); engine.testAlert(); sent = true },
-                                color = Moonlight.accent,
+                                stringResource(Res.string.add_parent_phone),
+                                { wokeAt = device.nowMs(); pairSheet = true },
+                                color = Moonlight.muted,
                             )
                         }
                         HoldButton(stringResource(Res.string.nursery_hold_to_stop), onHeld = { controller.stopSession() })
@@ -205,6 +249,9 @@ fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views
         if (lightSheet) BmTheme(Moonlight) {
             LightSheet(ui.light, controller.platform.media.cameras.hasTorch, { wokeAt = device.nowMs(); engine.setLight(it) }, onClose = { lightSheet = false; wokeAt = device.nowMs() })
         }
+        if (pairSheet && requests.isEmpty()) BmTheme(Moonlight) {
+            InSessionPairSheet(controller, onClose = { pairSheet = false; wokeAt = device.nowMs() })
+        }
         if (cameraCheck) BmTheme(Moonlight) {
             CameraCheck(
                 controller, views, ui.frontCamera, onFlip = { engine.setFrontCamera(!ui.frontCamera) },
@@ -222,10 +269,16 @@ fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun NurseryStatus(ui: app.plainoss.babymonitor.session.NurseryUi, paired: List<app.plainoss.babymonitor.protocol.DeviceInfo>, dimmed: Boolean, onGlow: Boolean) {
+private fun NurseryStatus(
+    ui: app.plainoss.babymonitor.session.NurseryUi,
+    paired: List<app.plainoss.babymonitor.protocol.DeviceInfo>,
+    customNames: Map<String, String>,
+    dimmed: Boolean,
+    onGlow: Boolean,
+) {
     val parentPhone = stringResource(Res.string.mode_parent)
     // Numbered among all paired parent phones, so "Parent phone (2)" is the same phone here and in Settings.
-    val labels = parentPhoneLabels(paired)
+    val labels = parentPhoneLabels(paired, customNames)
     val listening = ui.connected && ui.listeners.isNotEmpty()
     val color = if (listening) Moonlight.ok else Moonlight.warn
     val ink = if (onGlow) GLOW_INK else Color(0xFFE4E0F0)
@@ -282,6 +335,80 @@ private fun GlowLight(level: Float) {
             )
         },
     )
+}
+
+/**
+ * Lets a second parent phone pair while the baby phone keeps listening uninterrupted (the active session's socket
+ * delivers incoming approval requests directly to [NurserySessionScreen]).
+ */
+@Composable
+private fun InSessionPairSheet(controller: AppController, onClose: () -> Unit) {
+    val flow = remember { controller.inSessionPairing() }
+    DisposableEffect(flow) {
+        flow.start()
+        onDispose { flow.stop() }
+    }
+    val state by flow.state.collectAsState()
+    BackHandlerCompat(true, onClose)
+    BottomSheet(onClose) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(Res.string.add_parent_phone), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, color = Bm.c.fg)
+            RoundIcon(BmIcon.CLOSE, stringResource(Res.string.done), onClose)
+        }
+        Small(stringResource(Res.string.pair_show_body))
+        when (val s = state) {
+            NurseryPairingState.Preparing, is NurseryPairingState.Paired -> {
+                Row(Modifier.fillMaxWidth().padding(vertical = 24.dp), horizontalArrangement = Arrangement.Center) { Spinner() }
+                Small(stringResource(Res.string.pair_preparing), Modifier.fillMaxWidth(), align = TextAlign.Center)
+            }
+            is NurseryPairingState.Ready -> {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Box(
+                        Modifier
+                            .size(210.dp)
+                            .border(4.dp, Bm.c.surface2, RoundedCornerShape(24.dp))
+                            .padding(4.dp)
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(Color.White)
+                            .padding(14.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Image(
+                            rememberQrCodePainter(s.invite.link()),
+                            contentDescription = stringResource(Res.string.pair_show_title),
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                }
+                when (val code = s.code) {
+                    CodeState.Hidden -> TextLink(stringResource(Res.string.pair_show_code), { flow.showCode() }, Modifier.align(Alignment.CenterHorizontally))
+                    CodeState.Loading -> Small(stringResource(Res.string.pair_preparing), Modifier.fillMaxWidth(), align = TextAlign.Center)
+                    is CodeState.Shown -> {
+                        Small(stringResource(Res.string.pair_or_code), Modifier.fillMaxWidth(), align = TextAlign.Center)
+                        Text(
+                            Pairing.formatCode(code.code),
+                            Modifier.fillMaxWidth().semantics { contentDescription = code.code.toList().joinToString(" ") },
+                            style = MaterialTheme.typography.headlineLarge.copy(letterSpacing = 6.sp, fontWeight = FontWeight.SemiBold),
+                            color = Bm.c.fg,
+                            textAlign = TextAlign.Center,
+                        )
+                        TextLink(stringResource(Res.string.pair_new_code), { flow.showCode(refresh = true) }, Modifier.align(Alignment.CenterHorizontally), Bm.c.muted)
+                    }
+                    CodeState.Failed -> {
+                        Small(stringResource(Res.string.pair_code_failed), Modifier.fillMaxWidth(), align = TextAlign.Center)
+                        TextLink(stringResource(Res.string.pair_retry), { flow.showCode(refresh = true) }, Modifier.align(Alignment.CenterHorizontally))
+                    }
+                }
+            }
+            is NurseryPairingState.Failed -> {
+                Body(
+                    stringResource(if (s.error == PairingError.NETWORK) Res.string.pair_failed_network else Res.string.pair_failed_generic),
+                    color = Bm.c.fg,
+                )
+                PrimaryButton(stringResource(Res.string.pair_retry), { flow.start() })
+            }
+        }
+    }
 }
 
 private const val WAKE_MS = 10_000L

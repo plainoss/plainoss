@@ -156,6 +156,16 @@ class AppController(
             background = _background, mayRun = { _state.value.nursery == null }, elapsed = elapsed,
         ).also { pairing = it }
 
+    /**
+     * Baby phone: opens a pairing invite while a nursery session is already running (reuses the session's room socket
+     * for incoming approval requests instead of opening a second one).
+     */
+    fun inSessionPairing(): NurseryPairingFlow =
+        NurseryPairingFlow(
+            scope, api, store, key, platform.device.deviceName, ws, clock, parentRequests,
+            background = _background, mayRun = { _state.value.nursery != null }, elapsed = elapsed, watchSocket = false,
+        ).also { pairing = it }
+
     init {
         // While the baby phone listens its screen is dark and maybe locked: a notification says someone asks.
         scope.launch {
@@ -173,12 +183,27 @@ class AppController(
         refresh()
     }
 
-    fun denyParent(id: String) = parentRequests.deny(id)
+    fun denyParent(id: String) {
+        val via = parentRequests.requests.value.firstOrNull { it.id == id }?.via
+        parentRequests.deny(id)
+        if (via != null) pairing?.onRequestDenied(via)
+    }
 
     fun parentPairing(): ParentPairingFlow = ParentPairingFlow(api, store, key, platform.device.deviceName, clock)
 
     fun setBabyName(roomId: String, name: String) {
         store.updatePairings { all -> all.updateParent(roomId) { it.copy(babyName = name.trim().take(40)) } }
+        refresh()
+    }
+
+    /** Baby phone: stores a user-chosen label for a paired parent phone (blank restores its device name). */
+    fun setParentName(deviceId: String, name: String) {
+        val clean = name.trim().take(40)
+        store.updatePairings { all ->
+            val room = all.nursery ?: return@updatePairings all
+            val names = if (clean.isEmpty()) room.parentNames - deviceId else room.parentNames + (deviceId to clean)
+            all.copy(nursery = room.copy(parentNames = names))
+        }
         refresh()
     }
 
@@ -202,7 +227,13 @@ class AppController(
     /** Baby phone: unpairs one parent phone; it can't listen any more until it scans a code again. */
     fun unpairParentPhone(deviceId: String) {
         val room = store.pairings.nursery ?: return
-        store.updatePairings { all -> all.copy(nursery = room.copy(devices = room.devices.filter { it.id != deviceId }, parentKeys = room.parentKeys - deviceId)) }
+        store.updatePairings { all ->
+            all.copy(nursery = room.copy(
+                devices = room.devices.filter { it.id != deviceId },
+                parentKeys = room.parentKeys - deviceId,
+                parentNames = room.parentNames - deviceId,
+            ))
+        }
         refresh()
         scope.launch { runCatching { api.removeDevice(room.roomId, key(), room.myDeviceId, deviceId) } }
     }
@@ -224,6 +255,7 @@ class AppController(
         if (running) return
         clearParentStopped()
         pairing?.stop()
+        pairing = null
         setMode(PhoneMode.BABY)
         val engine = NurseryEngine(scope, platform, api, store, key, ws, parentRequests)
         // Also when a parent phone stops it: the session is over, on purpose.

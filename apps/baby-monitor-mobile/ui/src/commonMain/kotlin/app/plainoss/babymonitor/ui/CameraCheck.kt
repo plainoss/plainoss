@@ -36,7 +36,9 @@ import app.plainoss.babymonitor.platform.ask
 import app.plainoss.babymonitor.session.AppController
 import app.plainoss.babymonitor.ui.res.Res
 import app.plainoss.babymonitor.ui.res.*
+import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -56,8 +58,25 @@ fun CameraCheck(
 ) {
     val media = controller.platform.media
     val perms = controller.platform.permissions
+    val scope = rememberCoroutineScope()
     var allowed by remember { mutableStateOf(perms.has(Permission.CAMERA)) }
-    LaunchedEffect(Unit) { if (!allowed) allowed = perms.ask(Permission.CAMERA) }
+    var asked by remember { mutableStateOf(false) }
+    var canRetry by remember { mutableStateOf(true) }
+    LaunchedEffect(Unit) {
+        if (!allowed) {
+            val ok = perms.ask(Permission.CAMERA)
+            allowed = ok
+            asked = true
+            if (!ok) canRetry = perms.canAskAgain(Permission.CAMERA)
+        }
+    }
+    // Returning from OS Settings grants the camera without a callback: pick it up while this screen is open.
+    LaunchedEffect(allowed, asked) {
+        while (!allowed && asked) {
+            delay(1_500)
+            if (perms.has(Permission.CAMERA)) allowed = true
+        }
+    }
     LaunchedEffect(Unit) {
         delay(CHECK_MS)
         onClose()
@@ -71,7 +90,30 @@ fun CameraCheck(
     BackHandlerCompat(true, onClose)
     Box(Modifier.fillMaxSize().background(Color.Black).clickable(remember { MutableInteractionSource() }, null) {}) {
         if (handle != null) views.VideoView(handle, Modifier.fillMaxSize())
-        else Small(stringResource(Res.string.camera_check_no_permission), Modifier.align(Alignment.Center).padding(32.dp), Color.White, TextAlign.Center)
+        else Column(
+            Modifier.align(Alignment.Center).padding(32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Icon(BmIcon.CAMERA, Color(0xFFB9BCD0), 36.dp)
+            Small(stringResource(Res.string.camera_check_no_permission), color = Color.White, align = TextAlign.Center)
+            if (asked) {
+                TextLink(
+                    stringResource(if (canRetry) Res.string.pair_retry else Res.string.perm_open_settings),
+                    {
+                        if (canRetry) {
+                            scope.launch {
+                                val ok = perms.ask(Permission.CAMERA)
+                                allowed = ok
+                                if (!ok) canRetry = perms.canAskAgain(Permission.CAMERA)
+                            }
+                        } else {
+                            perms.openAppSettings()
+                        }
+                    },
+                )
+            }
+        }
         Column(
             Modifier.windowInsetsPadding(WindowInsets.safeDrawing).fillMaxSize().padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,

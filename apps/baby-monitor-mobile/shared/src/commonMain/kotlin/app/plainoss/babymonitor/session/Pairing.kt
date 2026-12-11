@@ -86,6 +86,8 @@ class NurseryPairingFlow(
     private val mayRun: () -> Boolean = { true },
     /** Monotonic, for the socket's heartbeats. */
     private val elapsed: () -> Long = clock,
+    /** Open a room socket to watch for pairing requests (false when NurseryEngine already holds the socket). */
+    private val watchSocket: Boolean = true,
 ) {
     private val _state = MutableStateFlow<NurseryPairingState>(NurseryPairingState.Preparing)
     val state: StateFlow<NurseryPairingState> = _state.asStateFlow()
@@ -104,7 +106,7 @@ class NurseryPairingFlow(
                 val known = room.parents.map { it.id }.toSet()
                 val qr = PairingInvite.create(room.roomId)
                 var expiresAt = open(qr, PairingVia.QR)
-                watchForParent(room.roomId, known)
+                if (watchSocket) watchForParent(room.roomId, known)
                 _state.update { if (it is NurseryPairingState.Paired) it else NurseryPairingState.Ready(qr, expiresAt) }
                 while (true) {
                     // Renew a little before expiry so what is on screen always works.
@@ -124,10 +126,16 @@ class NurseryPairingFlow(
         }
     }
 
-    /** "Show a code instead": a second invite with its own secret, which the server learns behind a 6-digit code. */
-    fun showCode() {
+    /**
+     * "Show a code instead": a second invite with its own secret, which the server learns behind a 6-digit code.
+     * With [refresh], makes a brand-new invite and 6-digit code (e.g. after a consumed code was denied or expired).
+     */
+    fun showCode(refresh: Boolean = false) {
+        if (job?.isActive != true) return
         val ready = _state.value as? NurseryPairingState.Ready ?: return
-        if (ready.code is CodeState.Loading || ready.code is CodeState.Shown) return
+        if (!refresh && (ready.code is CodeState.Loading || ready.code is CodeState.Shown)) return
+        codeJob?.cancel()
+        if (refresh) codeInvite = null
         setReady { it.copy(code = CodeState.Loading) }
         codeJob = scope.launch {
             val code = try {
@@ -142,6 +150,13 @@ class NurseryPairingFlow(
             }
             setReady { it.copy(code = code) }
         }
+    }
+
+    /** A code-based request was denied: the one-time code was consumed on the server, so replace it right away. */
+    fun onRequestDenied(via: PairingVia) {
+        if (via != PairingVia.CODE || job?.isActive != true) return
+        val ready = _state.value as? NurseryPairingState.Ready ?: return
+        if (ready.code is CodeState.Shown) showCode(refresh = true)
     }
 
     private fun setReady(transform: (NurseryPairingState.Ready) -> NurseryPairingState.Ready) =
@@ -240,6 +255,7 @@ class NurseryPairingFlow(
         codeJob = null
         codeInvite = null
         closeSocket()
+        if (_state.value !is NurseryPairingState.Paired) _state.value = NurseryPairingState.Preparing
     }
 
     companion object {

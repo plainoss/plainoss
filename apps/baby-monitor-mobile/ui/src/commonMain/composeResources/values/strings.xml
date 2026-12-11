@@ -34,11 +34,11 @@
 
     <!-- Pairing on the parent phone. -->
     <string name="scan_title">Point at the baby phone</string>
-    <string name="scan_body">Its screen shows a QR code.</string>
+    <string name="scan_body">Open Baby Monitor on the baby phone and choose “Baby phone” to see its QR code.</string>
     <string name="scan_type_code">Type the code instead</string>
     <string name="scan_need_camera">Allow the camera to scan the code, or type the 6-digit code instead.</string>
     <string name="code_title">Enter the code</string>
-    <string name="code_body">It's under the QR code on the baby phone.</string>
+    <string name="code_body">On the baby phone, tap “Show a code instead” under the QR code.</string>
     <string name="code_scan_instead">Scan instead</string>
     <string name="code_delete">Delete</string>
     <string name="joining">Pairing…</string>
@@ -124,7 +124,7 @@
     <string name="hears_detail_open">Details</string>
     <string name="hears_detail_waiting">Waiting for the baby phone…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">Names come from the YAMNet sound model and are in English.</string>
+    <string name="hears_detail_note">Sound names are detected automatically and shown in English.</string>
     <string name="percent">%1$d%</string>
     <string name="tonight">Tonight</string>
     <string name="started_monitoring">Started monitoring</string>
@@ -177,7 +177,7 @@
     <string name="set_alerts">Alerts</string>
     <string name="set_alert_style">Alert sound</string>
     <string name="set_alert_loud">Loud alarm</string>
-    <string name="set_alert_gentle">Gentle chime and vibration</string>
+    <string name="set_alert_gentle">Gentle chime</string>
     <string name="set_test_alarm">Test the alarm</string>
     <string name="set_test_gentle">Test the chime</string>
     <!-- %1$d minutes. -->
@@ -187,14 +187,14 @@
     <string name="set_display">Display</string>
     <string name="set_night_mode">Night colours</string>
     <string name="set_show_hears">Show what the nursery hears</string>
-    <string name="set_show_hears_body">A sound label on the monitor. Tap it for the top sounds the baby phone hears. It sends them only while they're shown.</string>
+    <string name="set_show_hears_body">A sound label on the monitor. Tap it for details. Only runs while the monitor is open.</string>
     <string name="set_night_auto">Automatic</string>
     <string name="set_night_on">Always</string>
     <string name="set_night_off">Off</string>
     <string name="set_unpair_nursery">Unpair all phones</string>
     <string name="set_unpair_confirm">Unpair? You'll need to scan a code again to monitor.</string>
     <string name="set_about">About</string>
-    <string name="set_privacy">Privacy: no account, no ads, no analytics. Sound and video go directly between your phones, encrypted. A small Cloudflare service only helps the phones find each other.</string>
+    <string name="set_privacy">Privacy: no account, no ads, no analytics. Sound and video go directly between your phones, encrypted. A small relay service only helps the phones find each other.</string>
     <string name="set_safety">Not a medical device. It doesn't monitor breathing or prevent SIDS. Keep the phone and its cable out of your baby's reach.</string>
     <string name="set_reliability">Reliability check</string>
     <string name="set_battery_ok">Battery limits: off</string>
@@ -390,5 +390,17 @@
     <string name="baby_missed_title">%1$s made sounds while the phones were disconnected</string>
     <string name="sound_missed_title">There was sound in the nursery while the phones were disconnected</string>
     <string name="cry_missed_body">It was over before the alert could get through. It's in tonight's log.</string>
+    <string name="light_brightness">Brightness</string>
+    <string name="pair_new_code">Get a new code</string>
+    <string name="home_nursery_ready">Ready to listen</string>
+    <string name="nursery_tap_hint">Tap anywhere for controls</string>
+    <string name="video_zoom_hint">Pinch or double-tap to zoom</string>
+    <string name="alert_going_sub">Mute 10 min</string>
+    <string name="alert_snooze_sub">No alarms</string>
+    <string name="set_rename">Rename</string>
+    <string name="save">Save</string>
+    <string name="set_phone_name_label">Phone name</string>
+    <string name="set_night_mode_body">Dim red-black screen while monitoring at night.</string>
+    <string name="set_fullscreen_limited">Lock-screen alarms are off</string>
 </resources>
 

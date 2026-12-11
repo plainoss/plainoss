@@ -57,9 +57,9 @@ open class NoticeStrings {
     open val pausedUntil: String = "Alerts paused until %1\$s"
     open val live: String = "Listening live"
     open val watching: String = "Watching the camera"
-    open val battery: String = "Nursery %1\$d%"
-    open val batteryCharging: String = "Nursery %1\$d% · charging"
-    open val batteryLow: String = "Nursery battery low: %1\$d%"
+    open val battery: String = "Baby phone %1\$d%"
+    open val batteryCharging: String = "Baby phone %1\$d% · charging"
+    open val batteryLow: String = "Baby phone battery low: %1\$d%"
     /** The baby phone reports it can't alert (see [AlertStrings.problemTitle] for the same texts). */
     open val problemMic: String = "The baby phone can't use its microphone"
     open val problemDetection: String = "The baby phone can't detect sounds"

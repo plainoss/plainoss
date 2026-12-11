@@ -35,11 +35,11 @@
 
     <!-- Pairing on the parent phone. -->
     <string name="scan_title">对准宝宝端手机</string>
-    <string name="scan_body">它的屏幕上显示着二维码（QR 码）。</string>
+    <string name="scan_body">在宝宝手机上打开 Baby Monitor 并选择“宝宝手机”即可看到二维码。</string>
     <string name="scan_type_code">改为输入代码</string>
     <string name="scan_need_camera">请允许使用摄像头来扫描代码，或者直接输入 6 位代码。</string>
     <string name="code_title">输入代码</string>
-    <string name="code_body">代码位于宝宝端手机的二维码下方。</string>
+    <string name="code_body">在宝宝手机上，点按二维码下方的“改用代码”。</string>
     <string name="code_scan_instead">改为扫描</string>
     <string name="code_delete">删除</string>
     <string name="joining">正在配对…</string>
@@ -126,7 +126,7 @@
     <string name="hears_detail_open">详情</string>
     <string name="hears_detail_waiting">正在等待宝宝端手机…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">名称来自 YAMNet 声音模型，为英文。</string>
+    <string name="hears_detail_note">声音名称由设备自动识别，并以英文显示。</string>
     <string name="percent">%1$d%</string>
     <string name="tonight">今晚</string>
     <string name="started_monitoring">开始监护</string>
@@ -180,7 +180,7 @@
     <string name="set_alerts">提醒</string>
     <string name="set_alert_style">提醒声音</string>
     <string name="set_alert_loud">响亮警报</string>
-    <string name="set_alert_gentle">轻柔铃声和振动</string>
+    <string name="set_alert_gentle">轻柔提示音</string>
     <string name="set_test_alarm">测试警报</string>
     <!-- %1$d minutes. -->
     <string name="set_minutes">%1$d 分钟</string>
@@ -189,14 +189,14 @@
     <string name="set_display">显示</string>
     <string name="set_night_mode">夜间配色</string>
     <string name="set_show_hears">显示婴儿房听到的声音</string>
-    <string name="set_show_hears_body">在监看页面显示声音类别。点按可查看宝宝端手机听到的主要声音。仅在显示时发送。</string>
+    <string name="set_show_hears_body">在看护界面显示声音标签，点按可查看详情。仅在打开界面时运行。</string>
     <string name="set_night_auto">自动</string>
     <string name="set_night_on">始终开启</string>
     <string name="set_night_off">关闭</string>
     <string name="set_unpair_nursery">取消所有手机的配对</string>
     <string name="set_unpair_confirm">要取消配对吗？之后需要重新扫描代码才能监护。</string>
     <string name="set_about">关于</string>
-    <string name="set_privacy">隐私：无需账号，无广告，无数据分析。声音和视频经加密后直接在你的手机之间传输。一个小型 Cloudflare 服务仅用于帮助手机找到彼此。</string>
+    <string name="set_privacy">隐私保护：无账号、无广告、无数据统计。音视频经加密在两台手机间直连传输，仅由一个小型中继服务帮助彼此建立连接。</string>
     <string name="set_safety">本应用不是医疗设备。它不监测呼吸，也不能预防婴儿猝死综合征（SIDS）。请将手机及充电线放在宝宝够不到的地方。</string>
     <string name="set_reliability">可靠性检查</string>
     <string name="set_battery_ok">电池限制：已关闭</string>
@@ -355,4 +355,16 @@
     <string name="baby_missed_title">手机断开连接期间%1$s发出过声音</string>
     <string name="sound_missed_title">手机断开连接期间宝宝房间有过声音</string>
     <string name="cry_missed_body">提醒送达前就已结束。已记录在今晚的日志中。</string>
+    <string name="light_brightness">亮度</string>
+    <string name="pair_new_code">获取新代码</string>
+    <string name="home_nursery_ready">准备就绪</string>
+    <string name="nursery_tap_hint">轻触屏幕任意位置显示控制</string>
+    <string name="video_zoom_hint">双指缩放或双击放大</string>
+    <string name="alert_going_sub">静音 10 分钟</string>
+    <string name="alert_snooze_sub">暂停警报</string>
+    <string name="set_rename">重命名</string>
+    <string name="save">保存</string>
+    <string name="set_phone_name_label">手机名称</string>
+    <string name="set_night_mode_body">夜间看护时使用柔和的黑红低亮界面。</string>
+    <string name="set_fullscreen_limited">锁屏警报已关闭</string>
 </resources>

@@ -35,11 +35,11 @@
 
     <!-- Pairing on the parent phone. -->
     <string name="scan_title">Hướng vào điện thoại phòng bé</string>
-    <string name="scan_body">Màn hình của nó đang hiện một mã QR.</string>
+    <string name="scan_body">Mở Baby Monitor trên điện thoại của bé và chọn “Điện thoại của bé” để xem mã QR.</string>
     <string name="scan_type_code">Nhập mã thay vì quét</string>
     <string name="scan_need_camera">Hãy cho phép camera để quét mã, hoặc nhập mã 6 chữ số.</string>
     <string name="code_title">Nhập mã</string>
-    <string name="code_body">Mã nằm dưới mã QR trên điện thoại phòng bé.</string>
+    <string name="code_body">Trên điện thoại của bé, chạm “Hiện mã thay thế” bên dưới mã QR.</string>
     <string name="code_scan_instead">Quét mã</string>
     <string name="code_delete">Xóa</string>
     <string name="joining">Đang ghép nối…</string>
@@ -126,7 +126,7 @@
     <string name="hears_detail_open">Chi tiết</string>
     <string name="hears_detail_waiting">Đang chờ điện thoại phòng bé…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">Tên lấy từ mô hình âm thanh YAMNet và bằng tiếng Anh.</string>
+    <string name="hears_detail_note">Tên âm thanh được nhận diện tự động và hiển thị bằng tiếng Anh.</string>
     <string name="percent">%1$d%</string>
     <string name="tonight">Đêm nay</string>
     <string name="started_monitoring">Bắt đầu theo dõi</string>
@@ -180,7 +180,7 @@
     <string name="set_alerts">Cảnh báo</string>
     <string name="set_alert_style">Âm báo</string>
     <string name="set_alert_loud">Chuông báo to</string>
-    <string name="set_alert_gentle">Chuông nhẹ và rung</string>
+    <string name="set_alert_gentle">Chuông nhẹ</string>
     <string name="set_test_alarm">Thử chuông báo</string>
     <!-- %1$d minutes. -->
     <string name="set_minutes">%1$d phút</string>
@@ -189,14 +189,14 @@
     <string name="set_display">Hiển thị</string>
     <string name="set_night_mode">Màu ban đêm</string>
     <string name="set_show_hears">Hiển thị âm thanh trong phòng bé</string>
-    <string name="set_show_hears_body">Nhãn âm thanh trên màn hình theo dõi. Chạm vào để xem các âm thanh chính mà điện thoại phòng bé nghe thấy. Điện thoại chỉ gửi khi chúng đang hiển thị.</string>
+    <string name="set_show_hears_body">Nhãn âm thanh trên màn hình theo dõi. Chạm để xem chi tiết. Chỉ chạy khi màn hình đang mở.</string>
     <string name="set_night_auto">Tự động</string>
     <string name="set_night_on">Luôn bật</string>
     <string name="set_night_off">Tắt</string>
     <string name="set_unpair_nursery">Hủy ghép nối mọi điện thoại</string>
     <string name="set_unpair_confirm">Hủy ghép nối? Bạn sẽ cần quét lại mã để theo dõi.</string>
     <string name="set_about">Giới thiệu</string>
-    <string name="set_privacy">Quyền riêng tư: không tài khoản, không quảng cáo, không phân tích dữ liệu. Âm thanh và video được mã hóa, truyền trực tiếp giữa các điện thoại của bạn. Một dịch vụ Cloudflare nhỏ chỉ giúp các điện thoại tìm thấy nhau.</string>
+    <string name="set_privacy">Quyền riêng tư: không tài khoản, không quảng cáo, không theo dõi. Âm thanh và video đi trực tiếp giữa hai điện thoại và được mã hóa. Một dịch vụ trung chuyển nhỏ chỉ giúp hai máy tìm thấy nhau.</string>
     <string name="set_safety">Đây không phải thiết bị y tế. Ứng dụng không theo dõi nhịp thở và không ngăn ngừa hội chứng đột tử ở trẻ sơ sinh (SIDS). Hãy để điện thoại và dây cáp ngoài tầm với của bé.</string>
     <string name="set_reliability">Kiểm tra độ ổn định</string>
     <string name="set_battery_ok">Giới hạn pin: tắt</string>
@@ -355,4 +355,16 @@
     <string name="baby_missed_title">%1$s đã phát ra tiếng khi hai điện thoại mất kết nối</string>
     <string name="sound_missed_title">Đã có tiếng động trong phòng bé khi hai điện thoại mất kết nối</string>
     <string name="cry_missed_body">Đã kết thúc trước khi cảnh báo kịp đến. Đã ghi trong nhật ký đêm nay.</string>
+    <string name="light_brightness">Độ sáng</string>
+    <string name="pair_new_code">Lấy mã mới</string>
+    <string name="home_nursery_ready">Sẵn sàng lắng nghe</string>
+    <string name="nursery_tap_hint">Chạm vào bất kỳ đâu để hiện điều khiển</string>
+    <string name="video_zoom_hint">Chụm hoặc chạm hai lần để phóng to</string>
+    <string name="alert_going_sub">Tắt tiếng 10 phút</string>
+    <string name="alert_snooze_sub">Không báo động</string>
+    <string name="set_rename">Đổi tên</string>
+    <string name="save">Lưu</string>
+    <string name="set_phone_name_label">Tên điện thoại</string>
+    <string name="set_night_mode_body">Màn hình đỏ-đen dịu mắt khi theo dõi ban đêm.</string>
+    <string name="set_fullscreen_limited">Báo động màn hình khóa đang tắt</string>
 </resources>

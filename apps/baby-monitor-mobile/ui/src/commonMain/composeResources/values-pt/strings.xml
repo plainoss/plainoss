@@ -35,11 +35,11 @@
 
     <!-- Pairing on the parent phone. -->
     <string name="scan_title">Aponte para o celular do bebê</string>
-    <string name="scan_body">A tela dele mostra um QR code.</string>
+    <string name="scan_body">Abra o Baby Monitor no celular do bebê e escolha “Celular do bebê” para ver o código QR.</string>
     <string name="scan_type_code">Digitar o código</string>
     <string name="scan_need_camera">Permita a câmera para escanear o código ou digite o código de 6 dígitos.</string>
     <string name="code_title">Digite o código</string>
-    <string name="code_body">Ele fica embaixo do QR code no celular do bebê.</string>
+    <string name="code_body">No celular do bebê, toque em “Mostrar um código” abaixo do código QR.</string>
     <string name="code_scan_instead">Escanear</string>
     <string name="code_delete">Apagar</string>
     <string name="joining">Pareando…</string>
@@ -126,7 +126,7 @@
     <string name="hears_detail_open">Detalhes</string>
     <string name="hears_detail_waiting">Aguardando o celular do bebê…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">Os nomes vêm do modelo de som YAMNet e estão em inglês.</string>
+    <string name="hears_detail_note">Os nomes dos sons são detectados automaticamente e mostrados em inglês.</string>
     <string name="percent">%1$d%</string>
     <string name="tonight">Esta noite</string>
     <string name="started_monitoring">Começou a monitorar</string>
@@ -180,7 +180,7 @@
     <string name="set_alerts">Alertas</string>
     <string name="set_alert_style">Som do alerta</string>
     <string name="set_alert_loud">Alarme alto</string>
-    <string name="set_alert_gentle">Toque suave e vibração</string>
+    <string name="set_alert_gentle">Toque suave</string>
     <string name="set_test_alarm">Testar o alarme</string>
     <!-- %1$d minutes. -->
     <string name="set_minutes">%1$d min</string>
@@ -189,14 +189,14 @@
     <string name="set_display">Tela</string>
     <string name="set_night_mode">Cores noturnas</string>
     <string name="set_show_hears">Mostrar o que se ouve no quarto</string>
-    <string name="set_show_hears_body">Um rótulo do som no monitor. Toque nele para ver os principais sons que o celular do bebê ouve. Ele só os envia enquanto são exibidos.</string>
+    <string name="set_show_hears_body">Um rótulo de som no monitor. Toque para ver detalhes. Só funciona com o monitor aberto.</string>
     <string name="set_night_auto">Automático</string>
     <string name="set_night_on">Sempre</string>
     <string name="set_night_off">Desativadas</string>
     <string name="set_unpair_nursery">Desparear todos os celulares</string>
     <string name="set_unpair_confirm">Desparear? Você vai precisar escanear um código de novo para monitorar.</string>
     <string name="set_about">Sobre</string>
-    <string name="set_privacy">Privacidade: sem conta, sem anúncios, sem rastreamento. O som e o vídeo vão direto de um celular para o outro, criptografados. Um pequeno serviço da Cloudflare só ajuda os celulares a se encontrarem.</string>
+    <string name="set_privacy">Privacidade: sem conta, sem anúncios, sem rastreamento. Áudio e vídeo vão criptografados diretamente entre seus celulares. Um pequeno serviço de retransmissão apenas ajuda os dois a se encontrarem.</string>
     <string name="set_safety">Não é um dispositivo médico. Não monitora a respiração nem previne a morte súbita do lactente. Mantenha o celular e o cabo fora do alcance do seu bebê.</string>
     <string name="set_reliability">Verificação de confiabilidade</string>
     <string name="set_battery_ok">Restrições de bateria: desativadas</string>
@@ -355,4 +355,16 @@
     <string name="baby_missed_title">%1$s fez barulhinhos enquanto os celulares estavam desconectados</string>
     <string name="sound_missed_title">Houve som no quarto enquanto os celulares estavam desconectados</string>
     <string name="cry_missed_body">Terminou antes que o alerta chegasse. Está no registro desta noite.</string>
+    <string name="light_brightness">Brilho</string>
+    <string name="pair_new_code">Gerar novo código</string>
+    <string name="home_nursery_ready">Pronto para ouvir</string>
+    <string name="nursery_tap_hint">Toque em qualquer lugar para ver os controles</string>
+    <string name="video_zoom_hint">Belisque ou toque duas vezes para dar zoom</string>
+    <string name="alert_going_sub">Mudo 10 min</string>
+    <string name="alert_snooze_sub">Sem alarmes</string>
+    <string name="set_rename">Renomear</string>
+    <string name="save">Salvar</string>
+    <string name="set_phone_name_label">Nome do celular</string>
+    <string name="set_night_mode_body">Tela vermelho-escura suave durante o monitoramento à noite.</string>
+    <string name="set_fullscreen_limited">Alertas na tela de bloqueio desativados</string>
 </resources>

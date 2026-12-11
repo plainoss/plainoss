@@ -35,11 +35,11 @@
 
     <!-- Pairing on the parent phone. -->
     <string name="scan_title">아기 쪽 휴대폰을 비춰 주세요</string>
-    <string name="scan_body">화면에 QR 코드가 표시되어 있습니다.</string>
+    <string name="scan_body">아기 폰에서 Baby Monitor를 열고 ‘아기 폰’을 선택하면 QR 코드가 표시됩니다.</string>
     <string name="scan_type_code">코드 직접 입력</string>
     <string name="scan_need_camera">코드를 스캔하려면 카메라를 허용하거나, 6자리 코드를 직접 입력하세요.</string>
     <string name="code_title">코드 입력</string>
-    <string name="code_body">아기 쪽 휴대폰의 QR 코드 아래에 있습니다.</string>
+    <string name="code_body">아기 폰에서 QR 코드 아래의 ‘대신 코드 표시’를 탭하세요.</string>
     <string name="code_scan_instead">스캔하기</string>
     <string name="code_delete">삭제</string>
     <string name="joining">페어링 중…</string>
@@ -126,7 +126,7 @@
     <string name="hears_detail_open">자세히</string>
     <string name="hears_detail_waiting">아기 쪽 휴대폰을 기다리는 중…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">이름은 YAMNet 소리 모델에서 가져왔으며 영어입니다.</string>
+    <string name="hears_detail_note">소리 이름은 자동으로 감지되며 영어로 표시됩니다.</string>
     <string name="percent">%1$d%</string>
     <string name="tonight">오늘 밤</string>
     <string name="started_monitoring">모니터링 시작</string>
@@ -180,7 +180,7 @@
     <string name="set_alerts">알림</string>
     <string name="set_alert_style">알림 소리</string>
     <string name="set_alert_loud">큰 경보음</string>
-    <string name="set_alert_gentle">부드러운 차임과 진동</string>
+    <string name="set_alert_gentle">부드러운 알림음</string>
     <string name="set_test_alarm">경보음 테스트</string>
     <!-- %1$d minutes. -->
     <string name="set_minutes">%1$d분</string>
@@ -189,14 +189,14 @@
     <string name="set_display">화면</string>
     <string name="set_night_mode">야간 색상</string>
     <string name="set_show_hears">아기방에서 들리는 소리 표시</string>
-    <string name="set_show_hears_body">모니터에 소리 종류를 보여 줍니다. 탭하면 아기 쪽 휴대폰에 들리는 주요 소리를 볼 수 있습니다. 표시 중일 때만 보냅니다.</string>
+    <string name="set_show_hears_body">모니터 화면에 소리 라벨을 표시해요. 탭하면 자세히 볼 수 있으며 화면이 열려 있을 때만 작동해요.</string>
     <string name="set_night_auto">자동</string>
     <string name="set_night_on">항상</string>
     <string name="set_night_off">끄기</string>
     <string name="set_unpair_nursery">모든 휴대폰 페어링 해제</string>
     <string name="set_unpair_confirm">페어링을 해제할까요? 다시 모니터링하려면 코드를 다시 스캔해야 합니다.</string>
     <string name="set_about">정보</string>
-    <string name="set_privacy">개인정보 보호: 계정, 광고, 분석이 없습니다. 소리와 영상은 암호화되어 휴대폰끼리 직접 전달됩니다. 작은 Cloudflare 서비스는 휴대폰들이 서로를 찾도록 돕기만 합니다.</string>
+    <string name="set_privacy">개인정보: 계정, 광고, 분석 없음. 소리와 영상은 암호화되어 두 휴대폰 사이에 직접 전송됩니다. 작은 중계 서비스는 서로를 찾는 데만 쓰입니다.</string>
     <string name="set_safety">의료기기가 아닙니다. 호흡을 감지하거나 영아돌연사증후군(SIDS)을 예방하지 않습니다. 휴대폰과 케이블은 아기 손이 닿지 않는 곳에 두세요.</string>
     <string name="set_reliability">안정성 점검</string>
     <string name="set_battery_ok">배터리 제한: 꺼짐</string>
@@ -355,4 +355,16 @@
     <string name="baby_missed_title">휴대폰 연결이 끊긴 동안 %1$s이(가) 소리를 냈어요</string>
     <string name="sound_missed_title">휴대폰 연결이 끊긴 동안 아기 방에서 소리가 났어요</string>
     <string name="cry_missed_body">알림이 전달되기 전에 끝났어요. 오늘 밤 기록에 있어요.</string>
+    <string name="light_brightness">밝기</string>
+    <string name="pair_new_code">새 코드 받기</string>
+    <string name="home_nursery_ready">들을 준비 완료</string>
+    <string name="nursery_tap_hint">제어하려면 화면을 탭하세요</string>
+    <string name="video_zoom_hint">두 손가락으로 펼치거나 두 번 탭해 확대</string>
+    <string name="alert_going_sub">10분 음소거</string>
+    <string name="alert_snooze_sub">경보 없음</string>
+    <string name="set_rename">이름 변경</string>
+    <string name="save">저장</string>
+    <string name="set_phone_name_label">휴대폰 이름</string>
+    <string name="set_night_mode_body">밤에 모니터링할 때 어두운 붉은색 화면을 사용해요.</string>
+    <string name="set_fullscreen_limited">잠금 화면 경보가 꺼져 있어요</string>
 </resources>

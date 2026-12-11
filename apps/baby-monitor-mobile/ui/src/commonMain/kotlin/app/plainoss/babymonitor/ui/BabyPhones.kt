@@ -139,7 +139,10 @@ fun ParentHomeScreen(
                 .fillMaxSize()
                 .padding(horizontal = 22.dp, vertical = 12.dp),
         ) {
-            ModeHeader(BmIcon.EAR, stringResource(Res.string.mode_parent), onBack, onSettings)
+            ModeHeader(
+                BmIcon.EAR, stringResource(Res.string.mode_parent), onBack, onSettings,
+                extra = { RoundIcon(BmIcon.PLUS, stringResource(Res.string.picker_add), onAdd, background = Bm.c.bg) },
+            )
             // The baby phone in the middle, Start at the bottom; scrolls when it doesn't fit (small phones, large text).
             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                 // The picture gives way (down to 96 dp) before Start would be pushed down; for the few seconds of the
@@ -232,6 +235,7 @@ fun ParentHomeScreen(
                                 Small(stringResource(Res.string.picker_one_at_a_time, names), align = TextAlign.Center)
                             }
                         }
+                        ReliabilityCard(controller)
                         Small(stringResource(Res.string.not_medical), Modifier.fillMaxWidth(), align = TextAlign.Center)
                     }
                 }

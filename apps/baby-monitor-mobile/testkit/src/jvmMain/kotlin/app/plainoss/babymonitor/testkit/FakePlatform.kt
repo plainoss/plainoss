@@ -234,11 +234,16 @@ class FakeNotifier : Notifier {
 
 class FakePermissions : Permissions {
     val granted = mutableSetOf(Permission.MICROPHONE, Permission.CAMERA, Permission.NOTIFICATIONS)
+    var canRetry = true
+    var batteryOpt: Boolean? = false
     override fun has(permission: Permission) = permission in granted
     override fun request(permission: Permission, callback: (Boolean) -> Unit) = callback(permission in granted)
+    override fun canAskAgain(permission: Permission) = canRetry
     override fun openAppSettings() = Unit
-    override fun batteryOptimized(): Boolean? = false
+    override fun batteryOptimized(): Boolean? = batteryOpt
     override fun requestBatteryExemption() = Unit
+    override fun fullScreenAlertsAllowed(): Boolean? = null
+    override fun requestFullScreenAlerts() = Unit
 }
 
 class FakeKeys : DeviceKeyStore {

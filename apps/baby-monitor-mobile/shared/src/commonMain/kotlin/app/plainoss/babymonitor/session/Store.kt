@@ -57,6 +57,8 @@ data class NurseryRoom(
     val invites: List<OpenInvite> = emptyList(),
     val devices: List<DeviceInfo> = emptyList(),
     val createdAt: Long = 0,
+    /** User-chosen labels for paired parent phones, keyed by parent device id. */
+    val parentNames: Map<String, String> = emptyMap(),
 ) {
     val parents: List<DeviceInfo> get() = devices.filter { it.role == Role.PARENT }
 

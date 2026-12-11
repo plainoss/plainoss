@@ -22,6 +22,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import app.plainoss.babymonitor.ui.AndroidPlatformViews
 import app.plainoss.babymonitor.ui.BabyMonitorApp
+import app.plainoss.babymonitor.ui.BmTheme
+import app.plainoss.babymonitor.ui.Moonlight
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -40,7 +42,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             Box {
                 BabyMonitorApp(app.controller, AndroidPlatformViews)
-                StopConfirmation()
+                BmTheme(Moonlight) { StopConfirmation() }
             }
         }
 

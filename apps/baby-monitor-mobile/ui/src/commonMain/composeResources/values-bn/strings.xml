@@ -29,11 +29,11 @@
     <string name="pair_retry">আবার চেষ্টা করুন</string>
 
     <string name="scan_title">শিশুর ফোনের দিকে ধরুন</string>
-    <string name="scan_body">ওটার স্ক্রিনে একটি QR কোড আছে।</string>
+    <string name="scan_body">শিশুর ফোনে Baby Monitor খুলে QR কোড দেখতে “শিশুর ফোন” বেছে নিন।</string>
     <string name="scan_type_code">বরং কোড লিখুন</string>
     <string name="scan_need_camera">কোড স্ক্যান করতে ক্যামেরার অনুমতি দিন, অথবা 6 সংখ্যার কোডটি লিখুন।</string>
     <string name="code_title">কোডটি লিখুন</string>
-    <string name="code_body">শিশুর ফোনে QR কোডের নিচে আছে।</string>
+    <string name="code_body">শিশুর ফোনে QR কোডের নিচে “এর বদলে কোড দেখান” ট্যাপ করুন।</string>
     <string name="code_scan_instead">বরং স্ক্যান করুন</string>
     <string name="code_delete">মুছুন</string>
     <string name="joining">পেয়ার হচ্ছে…</string>
@@ -111,7 +111,7 @@
     <string name="hears_detail_open">বিস্তারিত</string>
     <string name="hears_detail_waiting">শিশুর ফোনের অপেক্ষায়…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">নামগুলো YAMNet সাউন্ড মডেল থেকে আসে এবং ইংরেজিতে।</string>
+    <string name="hears_detail_note">শব্দের নাম স্বয়ংক্রিয়ভাবে শনাক্ত হয় এবং ইংরেজিতে দেখানো হয়।</string>
     <string name="percent">%1$d%</string>
     <string name="tonight">আজ রাত</string>
     <string name="started_monitoring">নজর রাখা শুরু হয়েছে</string>
@@ -157,7 +157,7 @@
     <string name="set_alerts">অ্যালার্ট</string>
     <string name="set_alert_style">অ্যালার্টের শব্দ</string>
     <string name="set_alert_loud">জোরে অ্যালার্ম</string>
-    <string name="set_alert_gentle">মৃদু টুং শব্দ ও ভাইব্রেশন</string>
+    <string name="set_alert_gentle">মৃদু ঘণ্টি</string>
     <string name="set_test_alarm">অ্যালার্ম পরীক্ষা করুন</string>
     <string name="set_minutes">%1$d মিনিট</string>
     <string name="set_video">ভিডিও</string>
@@ -165,14 +165,14 @@
     <string name="set_display">ডিসপ্লে</string>
     <string name="set_night_mode">রাতের রং</string>
     <string name="set_show_hears">শিশুর ঘরে কী শোনা যাচ্ছে দেখান</string>
-    <string name="set_show_hears_body">মনিটরে আওয়াজের লেবেল। শিশুর ফোন যে প্রধান আওয়াজগুলো শুনছে তা দেখতে এতে ট্যাপ করুন। শুধু দেখানোর সময় এগুলো পাঠানো হয়।</string>
+    <string name="set_show_hears_body">মনিটরে একটি শব্দের লেবেল দেখায়। বিস্তারিত দেখতে ট্যাপ করুন। শুধু মনিটর খোলা থাকলেই চলে।</string>
     <string name="set_night_auto">স্বয়ংক্রিয়</string>
     <string name="set_night_on">সবসময়</string>
     <string name="set_night_off">বন্ধ</string>
     <string name="set_unpair_nursery">সব ফোন আনপেয়ার করুন</string>
     <string name="set_unpair_confirm">আনপেয়ার করবেন? নজর রাখতে আবার কোড স্ক্যান করতে হবে।</string>
     <string name="set_about">সম্পর্কে</string>
-    <string name="set_privacy">গোপনীয়তা: কোনো অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই, অ্যানালিটিক্স নেই। শব্দ আর ভিডিও এনক্রিপ্ট হয়ে সরাসরি আপনার ফোনগুলোর মধ্যে যায়। Cloudflare-এর একটি ছোট সার্ভিস শুধু ফোনগুলোকে একে অপরকে খুঁজে পেতে সাহায্য করে।</string>
+    <string name="set_privacy">গোপনীয়তা: কোনো অ্যাকাউন্ট, বিজ্ঞাপন বা অ্যানালিটিক্স নেই। শব্দ ও ভিডিও এনক্রিপ্ট হয়ে সরাসরি আপনার দুটি ফোনের মধ্যে যায়। একটি ছোট রিলে সার্ভিস শুধু ফোন দুটিকে একে অপরকে খুঁজে পেতে সাহায্য করে।</string>
     <string name="set_safety">এটি কোনো চিকিৎসা যন্ত্র নয়। এটি শ্বাস-প্রশ্বাসের ওপর নজর রাখে না এবং আকস্মিক শিশুমৃত্যু (SIDS) প্রতিরোধ করে না। ফোন আর তার শিশুর নাগালের বাইরে রাখুন।</string>
     <string name="set_reliability">নির্ভরযোগ্যতা যাচাই</string>
     <string name="set_battery_ok">ব্যাটারির সীমা: বন্ধ</string>
@@ -330,4 +330,16 @@
     <string name="baby_missed_title">ফোনগুলো বিচ্ছিন্ন থাকার সময় %1$s আওয়াজ করেছিল</string>
     <string name="sound_missed_title">ফোনগুলো বিচ্ছিন্ন থাকার সময় শিশুর ঘরে আওয়াজ হয়েছিল</string>
     <string name="cry_missed_body">সতর্কবার্তা পৌঁছানোর আগেই এটি শেষ হয়ে গিয়েছিল। এটি আজ রাতের লগে আছে।</string>
+    <string name="light_brightness">উজ্জ্বলতা</string>
+    <string name="pair_new_code">নতুন কোড নিন</string>
+    <string name="home_nursery_ready">শোনার জন্য প্রস্তুত</string>
+    <string name="nursery_tap_hint">নিয়ন্ত্রণের জন্য যেকোনো জায়গায় ট্যাপ করুন</string>
+    <string name="video_zoom_hint">জুম করতে পিঞ্চ বা ডবল-ট্যাপ করুন</string>
+    <string name="alert_going_sub">১০ মি. মিউট</string>
+    <string name="alert_snooze_sub">কোনো অ্যালার্ম নয়</string>
+    <string name="set_rename">নাম বদলান</string>
+    <string name="save">সংরক্ষণ</string>
+    <string name="set_phone_name_label">ফোনের নাম</string>
+    <string name="set_night_mode_body">রাতে নজরদারির সময় হালকা লাল-কালো স্ক্রিন।</string>
+    <string name="set_fullscreen_limited">লক-স্ক্রিন অ্যালার্ম বন্ধ আছে</string>
 </resources>

@@ -35,11 +35,11 @@
 
     <!-- Pairing on the parent phone. -->
     <string name="scan_title">對準寶寶端手機</string>
-    <string name="scan_body">它的螢幕上會顯示 QR 碼。</string>
+    <string name="scan_body">在寶寶手機上開啟 Baby Monitor 並選擇「寶寶手機」即可看到 QR 碼。</string>
     <string name="scan_type_code">改為輸入代碼</string>
     <string name="scan_need_camera">請允許使用相機來掃描代碼，或直接輸入 6 位數代碼。</string>
     <string name="code_title">輸入代碼</string>
-    <string name="code_body">代碼在寶寶端手機的 QR 碼下方。</string>
+    <string name="code_body">在寶寶手機上，點按 QR 碼下方的「改用代碼」。</string>
     <string name="code_scan_instead">改為掃描</string>
     <string name="code_delete">刪除</string>
     <string name="joining">正在配對…</string>
@@ -126,7 +126,7 @@
     <string name="hears_detail_open">詳細資料</string>
     <string name="hears_detail_waiting">正在等待寶寶端手機…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">名稱來自 YAMNet 聲音模型，為英文。</string>
+    <string name="hears_detail_note">聲音名稱由裝置自動識別，並以英文顯示。</string>
     <string name="percent">%1$d%</string>
     <string name="tonight">今晚</string>
     <string name="started_monitoring">開始監測</string>
@@ -180,7 +180,7 @@
     <string name="set_alerts">提醒</string>
     <string name="set_alert_style">提醒聲音</string>
     <string name="set_alert_loud">響亮警報</string>
-    <string name="set_alert_gentle">輕柔鈴聲和震動</string>
+    <string name="set_alert_gentle">輕柔提示音</string>
     <string name="set_test_alarm">測試警報</string>
     <!-- %1$d minutes. -->
     <string name="set_minutes">%1$d 分鐘</string>
@@ -189,14 +189,14 @@
     <string name="set_display">顯示</string>
     <string name="set_night_mode">夜間色彩</string>
     <string name="set_show_hears">顯示嬰兒房聽到的聲音</string>
-    <string name="set_show_hears_body">在監看畫面顯示聲音類別。點一下可查看寶寶端手機聽到的主要聲音。只會在顯示時傳送。</string>
+    <string name="set_show_hears_body">在看護介面顯示聲音標籤，點按可查看詳情。僅在開啟介面時運作。</string>
     <string name="set_night_auto">自動</string>
     <string name="set_night_on">一律開啟</string>
     <string name="set_night_off">關閉</string>
     <string name="set_unpair_nursery">解除所有手機的配對</string>
     <string name="set_unpair_confirm">要解除配對嗎？之後需要重新掃描代碼才能監測。</string>
     <string name="set_about">關於</string>
-    <string name="set_privacy">隱私權：不需要帳號，沒有廣告，沒有數據分析。聲音和影像經過加密，直接在你的手機之間傳送。一個小型 Cloudflare 服務只負責幫手機找到彼此。</string>
+    <string name="set_privacy">隱私保護：無帳號、無廣告、無數據統計。音訊與視訊經加密在兩支手機間直連傳輸，僅由一個小型中繼服務協助彼此建立連線。</string>
     <string name="set_safety">本 App 不是醫療器材。它不會監測呼吸，也無法預防嬰兒猝死症（SIDS）。請將手機和充電線放在寶寶碰不到的地方。</string>
     <string name="set_reliability">穩定性檢查</string>
     <string name="set_battery_ok">電池限制：已關閉</string>
@@ -355,4 +355,16 @@
     <string name="baby_missed_title">手機中斷連線期間%1$s發出過聲音</string>
     <string name="sound_missed_title">手機中斷連線期間寶寶房間有過聲音</string>
     <string name="cry_missed_body">提醒送達前就已結束。已記錄在今晚的紀錄中。</string>
+    <string name="light_brightness">亮度</string>
+    <string name="pair_new_code">取得新代碼</string>
+    <string name="home_nursery_ready">準備就緒</string>
+    <string name="nursery_tap_hint">輕觸螢幕任意位置顯示控制</string>
+    <string name="video_zoom_hint">雙指縮放或雙擊放大</string>
+    <string name="alert_going_sub">靜音 10 分鐘</string>
+    <string name="alert_snooze_sub">暫停警報</string>
+    <string name="set_rename">重新命名</string>
+    <string name="save">儲存</string>
+    <string name="set_phone_name_label">手機名稱</string>
+    <string name="set_night_mode_body">夜間看護時使用柔和的黑紅低亮介面。</string>
+    <string name="set_fullscreen_limited">鎖定畫面警報已關閉</string>
 </resources>

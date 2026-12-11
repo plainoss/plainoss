@@ -18,8 +18,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -127,13 +129,14 @@ private fun InterruptedNote(session: RunningSession, now: Long, onStartAgain: ()
     }
 }
 
-/** A start screen's header: back to the mode screen, which phone this is, and the settings. */
+/** A start screen's header: back to the mode screen, which phone this is, optional extra action, and the settings. */
 @Composable
-fun ModeHeader(icon: BmIcon, title: String, onBack: () -> Unit, onSettings: () -> Unit) {
+fun ModeHeader(icon: BmIcon, title: String, onBack: () -> Unit, onSettings: () -> Unit, extra: (@Composable () -> Unit)? = null) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         RoundIcon(BmIcon.BACK, stringResource(Res.string.mode_back), onBack, background = Bm.c.bg)
         Icon(icon, Bm.c.accent, 24.dp)
         Text(title, Modifier.padding(start = 10.dp).weight(1f), style = MaterialTheme.typography.titleMedium, color = Bm.c.fg)
+        extra?.invoke()
         RoundIcon(BmIcon.GEAR, stringResource(Res.string.settings), onSettings, background = Bm.c.bg)
     }
 }
@@ -144,7 +147,7 @@ private data class PermStep(val permission: Permission, val icon: BmIcon, val ti
 
 /** Explains each permission before the system asks; the microphone is required, the rest optional. */
 @Composable
-fun NurserySetupScreen(controller: AppController, onDone: () -> Unit) {
+fun NurserySetupScreen(controller: AppController, onDone: () -> Unit, onBack: () -> Unit = {}) {
     val perms = controller.platform.permissions
     val steps = remember {
         listOf(
@@ -155,7 +158,7 @@ fun NurserySetupScreen(controller: AppController, onDone: () -> Unit) {
     var index by remember { mutableIntStateOf(0) }
     LaunchedEffect(index) { if (index >= steps.size) onDone() }
     val step = steps.getOrNull(index) ?: return
-    PermissionStepScreen(controller, step.permission, step.icon, stringResource(step.title), stringResource(step.body), step.required) { index++ }
+    PermissionStepScreen(controller, step.permission, step.icon, stringResource(step.title), stringResource(step.body), step.required, onBack = onBack) { index++ }
 }
 
 @Composable
@@ -166,29 +169,63 @@ fun PermissionStepScreen(
     title: String,
     body: String,
     required: Boolean,
+    onBack: (() -> Unit)? = null,
     onNext: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     var denied by remember(permission) { mutableStateOf(false) }
+    var canRetry by remember(permission) { mutableStateOf(true) }
     val perms = controller.platform.permissions
+    // Returning from OS Settings grants the permission without a callback: advance automatically.
+    LaunchedEffect(denied, permission) {
+        while (denied) {
+            delay(1_500)
+            if (perms.has(permission)) {
+                onNext()
+                break
+            }
+        }
+    }
+    fun retry() {
+        if (perms.has(permission)) onNext()
+        else scope.launch {
+            if (perms.ask(permission)) onNext()
+            else {
+                denied = true
+                canRetry = perms.canAskAgain(permission)
+            }
+        }
+    }
     Screen {
+        if (onBack != null) {
+            Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                RoundIcon(BmIcon.BACK, stringResource(Res.string.back), onBack, background = Bm.c.bg)
+            }
+        }
         Spacer(Modifier.weight(1f))
         Box(Modifier.size(88.dp).clip(RoundedCornerShape(28.dp)).background(Bm.c.surface), contentAlignment = Alignment.Center) {
             Icon(icon, Bm.c.accent, 40.dp)
         }
         Title(title)
         Body(body)
-        if (denied) Body(stringResource(Res.string.perm_denied), color = Bm.c.warn)
+        if (denied && !canRetry) Body(stringResource(Res.string.perm_denied), color = Bm.c.warn)
         Spacer(Modifier.weight(1f))
         if (denied) {
-            PrimaryButton(stringResource(Res.string.perm_open_settings), { perms.openAppSettings() })
-            SecondaryButton(stringResource(Res.string.pair_retry), {
-                if (perms.has(permission)) onNext() else scope.launch { if (perms.ask(permission)) onNext() }
-            })
+            if (canRetry) {
+                PrimaryButton(stringResource(Res.string.pair_retry), ::retry)
+                SecondaryButton(stringResource(Res.string.perm_open_settings), { perms.openAppSettings() })
+            } else {
+                PrimaryButton(stringResource(Res.string.perm_open_settings), { perms.openAppSettings() })
+                SecondaryButton(stringResource(Res.string.pair_retry), ::retry)
+            }
         } else {
             PrimaryButton(stringResource(Res.string.perm_allow), {
                 scope.launch {
-                    if (perms.ask(permission) || !required) onNext() else denied = true
+                    if (perms.ask(permission) || !required) onNext()
+                    else {
+                        denied = true
+                        canRetry = perms.canAskAgain(permission)
+                    }
                 }
             })
         }
@@ -218,12 +255,18 @@ fun NurseryPairScreen(
     }
     val requests by controller.parentRequests.requests.collectAsState()
     Screen {
+        if (requests.isNotEmpty()) {
+            // Focus entirely on approval so the 4-digit check number never competes with the QR or 6-digit code.
+            Spacer(Modifier.weight(1f))
+            requests.forEach { request ->
+                ParentRequestCard(request, onAllow = { controller.approveParent(request.id) }, onDeny = { controller.denyParent(request.id) })
+            }
+            Spacer(Modifier.weight(1f))
+            TextLink(stringResource(Res.string.back), onBack, Modifier.align(Alignment.CenterHorizontally), Bm.c.muted)
+            return@Screen
+        }
         Title(stringResource(Res.string.pair_show_title))
         Body(stringResource(Res.string.pair_show_body))
-        // A phone asks to listen: it gets in only with Allow.
-        requests.forEach { request ->
-            ParentRequestCard(request, onAllow = { controller.approveParent(request.id) }, onDeny = { controller.denyParent(request.id) })
-        }
         when (val s = state) {
             NurseryPairingState.Preparing, is NurseryPairingState.Paired -> {
                 QrFrame { Spinner(color = Color(0xFF14152E)) }
@@ -255,10 +298,11 @@ fun NurseryPairScreen(
                             color = Bm.c.fg,
                             textAlign = TextAlign.Center,
                         )
+                        TextLink(stringResource(Res.string.pair_new_code), { flow.showCode(refresh = true) }, Modifier.align(Alignment.CenterHorizontally), Bm.c.muted)
                     }
                     CodeState.Failed -> {
                         Small(stringResource(Res.string.pair_code_failed), Modifier.fillMaxWidth(), align = TextAlign.Center)
-                        TextLink(stringResource(Res.string.pair_retry), { flow.showCode() }, Modifier.align(Alignment.CenterHorizontally))
+                        TextLink(stringResource(Res.string.pair_retry), { flow.showCode(refresh = true) }, Modifier.align(Alignment.CenterHorizontally))
                     }
                 }
             }
@@ -298,17 +342,23 @@ private fun QrFrame(content: @Composable () -> Unit) {
 fun NurseryPairedScreen(controller: AppController, views: PlatformViews, parentName: String, onStart: () -> Unit) {
     var check by remember { mutableStateOf(false) }
     if (check) return PreSessionCameraCheck(controller, views) { check = false }
-    Screen {
-        VSpace(16.dp)
-        SuccessBadge()
-        Title(if (friendlyName(parentName) != null) stringResource(Res.string.paired_with, parentName) else stringResource(Res.string.paired_title))
-        Body(stringResource(Res.string.paired_nursery_body))
-        ReliabilityCard(controller)
-        Tips()
-        Spacer(Modifier.weight(1f))
-        SecondaryButton(stringResource(Res.string.camera_check), { check = true })
-        PrimaryButton(stringResource(Res.string.start_listening), onStart)
-        Small(stringResource(Res.string.not_medical), Modifier.fillMaxWidth(), align = TextAlign.Center)
+    Screen(scroll = false) {
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            VSpace(8.dp)
+            SuccessBadge()
+            Title(if (friendlyName(parentName) != null) stringResource(Res.string.paired_with, parentName) else stringResource(Res.string.paired_title))
+            Body(stringResource(Res.string.paired_nursery_body))
+            ReliabilityCard(controller)
+            Tips()
+        }
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            SecondaryButton(stringResource(Res.string.camera_check), { check = true })
+            PrimaryButton(stringResource(Res.string.start_listening), onStart)
+            Small(stringResource(Res.string.not_medical), Modifier.fillMaxWidth(), align = TextAlign.Center)
+        }
     }
 }
 
@@ -349,7 +399,7 @@ private fun SuccessBadge() {
 private fun Tips() {
     Card {
         Text(stringResource(Res.string.setup_tips_title), style = MaterialTheme.typography.titleMedium, color = Bm.c.fg)
-        listOf(Res.string.tip_place, Res.string.tip_power, Res.string.tip_test).forEach {
+        listOf(Res.string.tip_place, Res.string.tip_power).forEach {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Box(Modifier.padding(top = 8.dp).size(6.dp).clip(CircleShape).background(Bm.c.accent))
                 Body(stringResource(it))
@@ -386,39 +436,78 @@ fun ParentScanScreen(
     val scope = rememberCoroutineScope()
     var camera by remember { mutableStateOf(perms.has(Permission.CAMERA)) }
     var asked by remember { mutableStateOf(false) }
+    var canRetry by remember { mutableStateOf(true) }
     var busy by remember { mutableStateOf(false) }
     var waiting by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<PairingError?>(null) }
     var lastText by remember { mutableStateOf("") }
+    var joinJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var joinSeq by remember { mutableStateOf(0) }
     val flow = remember { controller.parentPairing() }
     val link by controller.pairingLink.collectAsState()
-    suspend fun join(text: String) {
+    fun startJoin(text: String) {
+        joinJob?.cancel()
+        val seq = ++joinSeq
         busy = true
+        waiting = null
         error = null
-        try {
-            val paired = flow.joinWithScan(text, babyName = "", onWaiting = { waiting = it })
-            controller.refresh()
-            onPaired(paired.roomId)
-        } catch (e: PairingFailure) {
-            error = e.error
-        } finally {
-            busy = false
-            waiting = null
+        joinJob = scope.launch {
+            try {
+                val paired = flow.joinWithScan(text, babyName = "", onWaiting = { if (joinSeq == seq) waiting = it })
+                if (joinSeq == seq) {
+                    controller.refresh()
+                    onPaired(paired.roomId)
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                if (joinSeq == seq) lastText = ""
+                throw e
+            } catch (e: PairingFailure) {
+                if (joinSeq == seq) error = e.error
+            } finally {
+                if (joinSeq == seq) {
+                    busy = false
+                    waiting = null
+                }
+            }
+        }
+    }
+    fun cancelJoin() {
+        joinSeq++
+        val old = joinJob
+        joinJob = null
+        waiting = null
+        busy = false
+        lastText = ""
+        old?.cancel()
+    }
+    fun askCamera() {
+        scope.launch {
+            val ok = perms.ask(Permission.CAMERA)
+            camera = ok
+            asked = true
+            if (!ok) canRetry = perms.canAskAgain(Permission.CAMERA)
+        }
+    }
+    // Returning from OS Settings grants camera access without a callback: enable the scanner immediately.
+    LaunchedEffect(camera, asked) {
+        while (!camera && asked) {
+            delay(1_500)
+            if (perms.has(Permission.CAMERA)) camera = true
         }
     }
     LaunchedEffect(link) {
         val text = link ?: return@LaunchedEffect
         controller.consumePairingLink()
         // Not in this effect: consuming the link restarts it, and the join waits for the baby phone's approval.
-        scope.launch { join(text) }
-    }
-    LaunchedEffect(Unit) {
-        if (!camera) {
-            camera = perms.ask(Permission.CAMERA)
-            asked = true
-        }
+        startJoin(text)
     }
     Screen {
+        if (waiting != null) {
+            Spacer(Modifier.weight(1f))
+            WaitingForApproval(waiting.orEmpty(), Modifier.fillMaxWidth(), onCancel = ::cancelJoin)
+            Spacer(Modifier.weight(1f))
+            return@Screen
+        }
         Title(stringResource(Res.string.scan_title))
         Body(stringResource(Res.string.scan_body))
         Box(
@@ -430,23 +519,28 @@ fun ParentScanScreen(
                     onResult = { text ->
                         if (busy || text == lastText) return@QrScanner
                         lastText = text
-                        scope.launch { join(text) }
+                        startJoin(text)
                     },
                     modifier = Modifier.fillMaxSize(),
                 )
                 ScanCorners()
-            } else if (waiting != null) {
-                WaitingForApproval(waiting.orEmpty())
             } else if (busy) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Spinner()
                     Small(stringResource(Res.string.joining), color = Bm.c.fg)
                 }
-            } else if (asked) {
-                Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Icon(BmIcon.CAMERA, Bm.c.muted, 36.dp)
+            } else {
+                Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Icon(BmIcon.CAMERA, Bm.c.accent, 36.dp)
                     Small(stringResource(Res.string.scan_need_camera), align = TextAlign.Center, color = Bm.c.fg)
-                    TextLink(stringResource(Res.string.perm_open_settings), { perms.openAppSettings() })
+                    if (!asked) {
+                        PrimaryButton(stringResource(Res.string.perm_allow), ::askCamera)
+                    } else if (canRetry) {
+                        PrimaryButton(stringResource(Res.string.pair_retry), ::askCamera)
+                        TextLink(stringResource(Res.string.perm_open_settings), { perms.openAppSettings() }, color = Bm.c.muted)
+                    } else {
+                        PrimaryButton(stringResource(Res.string.perm_open_settings), { perms.openAppSettings() })
+                    }
                 }
             }
         }
@@ -479,26 +573,53 @@ fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (r
     var busy by remember { mutableStateOf(false) }
     var waiting by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<PairingError?>(null) }
+    var joinJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var joinSeq by remember { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
     val flow = remember { controller.parentPairing() }
     fun submit(c: String) {
+        joinJob?.cancel()
+        val seq = ++joinSeq
         busy = true
+        waiting = null
         error = null
-        scope.launch {
+        joinJob = scope.launch {
             try {
-                val paired = flow.joinWithCode(c, babyName = "", onWaiting = { waiting = it })
-                controller.refresh()
-                onPaired(paired.roomId)
+                val paired = flow.joinWithCode(c, babyName = "", onWaiting = { if (joinSeq == seq) waiting = it })
+                if (joinSeq == seq) {
+                    controller.refresh()
+                    onPaired(paired.roomId)
+                }
             } catch (e: PairingFailure) {
-                error = e.error
-                code = ""
+                if (joinSeq == seq) {
+                    error = e.error
+                    code = ""
+                }
             } finally {
-                busy = false
-                waiting = null
+                if (joinSeq == seq) {
+                    busy = false
+                    waiting = null
+                }
             }
         }
     }
+    fun cancelJoin() {
+        joinSeq++
+        val old = joinJob
+        joinJob = null
+        waiting = null
+        busy = false
+        code = ""
+        old?.cancel()
+    }
     Screen {
+        if (waiting != null) {
+            // Focus solely on the 4-digit check number so the 6-digit code and keypad don't distract or invite typing.
+            Spacer(Modifier.weight(1f))
+            WaitingForApproval(waiting.orEmpty(), Modifier.fillMaxWidth(), onCancel = ::cancelJoin)
+            Spacer(Modifier.weight(1f))
+            return@Screen
+        }
         Title(stringResource(Res.string.code_title))
         Body(stringResource(Res.string.code_body))
         VSpace(4.dp)
@@ -518,8 +639,7 @@ fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (r
                 }
             }
         }
-        if (waiting != null) WaitingForApproval(waiting.orEmpty(), Modifier.fillMaxWidth())
-        else if (busy) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) { Spinner() }
+        if (busy) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) { Spinner() }
         error?.let { Body(pairingErrorText(it), Modifier.fillMaxWidth(), color = Bm.c.alert, align = TextAlign.Center) }
         Spacer(Modifier.weight(1f))
         val keys = listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫")
@@ -547,7 +667,7 @@ fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (r
                                         .semantics { contentDescription = label },
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    if (k == "⌫") Icon(BmIcon.BACK, Bm.c.fg, 22.dp)
+                                    if (k == "⌫") Icon(BmIcon.BACKSPACE, Bm.c.fg, 22.dp)
                                     else Text(k, style = MaterialTheme.typography.headlineSmall, color = Bm.c.fg)
                                 }
                             }
@@ -566,46 +686,44 @@ fun ParentPairedScreen(controller: AppController, roomId: String, onDone: () -> 
     var name by remember { mutableStateOf(controller.store.pairings.parent(roomId)?.babyName ?: "") }
     val scope = rememberCoroutineScope()
     val perms = controller.platform.permissions
-    Screen {
-        VSpace(16.dp)
-        SuccessBadge()
-        Title(stringResource(Res.string.paired_title))
-        Body(stringResource(Res.string.paired_parent_body))
-        OutlinedTextField(
-            value = name,
-            onValueChange = { name = it.take(40) },
-            label = { Text(stringResource(Res.string.baby_name_label)) },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
-            modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.medium,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = Bm.c.accent, unfocusedBorderColor = Bm.c.surface2,
-                focusedLabelColor = Bm.c.accent, cursorColor = Bm.c.accent,
-            ),
-        )
-        ReliabilityCard(controller)
-        Tips()
-        val gentle = controller.store.settings.style == app.plainoss.babymonitor.session.AlertStyle.GENTLE
-        SecondaryButton(stringResource(if (gentle) Res.string.set_test_gentle else Res.string.set_test_alarm), {
-            if (gentle) app.plainoss.babymonitor.session.gentleAlert(controller.platform)
-            else {
-                controller.testAlarm()
-            }
-        })
-        Spacer(Modifier.weight(1f))
-        // On to the start screen with this baby phone, which offers Start once it listens (it rarely does yet: it was
-        // just on its pairing screen).
-        PrimaryButton(stringResource(Res.string.done), {
-            controller.setBabyName(roomId, name)
-            controller.pickBabyPhone(roomId)
-            scope.launch {
-                if (!perms.has(Permission.NOTIFICATIONS)) perms.ask(Permission.NOTIFICATIONS)
-                onDone()
-            }
-        })
-        Small(stringResource(Res.string.not_medical), Modifier.fillMaxWidth(), align = TextAlign.Center)
+    Screen(scroll = false) {
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            VSpace(8.dp)
+            SuccessBadge()
+            Title(stringResource(Res.string.paired_title))
+            Body(stringResource(Res.string.paired_parent_body))
+            OutlinedTextField(
+                value = name,
+                onValueChange = { name = it.take(40) },
+                label = { Text(stringResource(Res.string.baby_name_label)) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.medium,
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = Bm.c.accent, unfocusedBorderColor = Bm.c.surface2,
+                    focusedLabelColor = Bm.c.accent, cursorColor = Bm.c.accent,
+                ),
+            )
+            ReliabilityCard(controller)
+        }
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            // On to the start screen with this baby phone, which offers Start once it listens (it rarely does yet: it was
+            // just on its pairing screen).
+            PrimaryButton(stringResource(Res.string.done), {
+                controller.setBabyName(roomId, name)
+                controller.pickBabyPhone(roomId)
+                scope.launch {
+                    if (!perms.has(Permission.NOTIFICATIONS)) perms.ask(Permission.NOTIFICATIONS)
+                    onDone()
+                }
+            })
+            Small(stringResource(Res.string.not_medical), Modifier.fillMaxWidth(), align = TextAlign.Center)
+        }
     }
 }
 
@@ -620,11 +738,8 @@ fun NurseryHomeScreen(controller: AppController, views: PlatformViews, onBack: (
     val perms = controller.platform.permissions
     Screen {
         Box(Modifier.padding(top = 8.dp)) { ModeHeader(BmIcon.CRIB, stringResource(Res.string.mode_baby), onBack, onSettings) }
-        VSpace(24.dp)
-        Box(Modifier.size(96.dp).clip(RoundedCornerShape(30.dp)).background(Bm.c.surface), contentAlignment = Alignment.Center) {
-            Icon(BmIcon.CRIB, Bm.c.accent, 44.dp)
-        }
-        Title(stringResource(Res.string.home_nursery_title))
+        VSpace(16.dp)
+        Title(stringResource(Res.string.home_nursery_ready))
         Body(stringResource(Res.string.home_nursery_body))
         ReliabilityCard(controller)
         Spacer(Modifier.weight(1f))

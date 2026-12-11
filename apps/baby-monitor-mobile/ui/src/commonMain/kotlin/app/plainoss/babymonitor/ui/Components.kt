@@ -103,8 +103,9 @@ fun Small(text: String, modifier: Modifier = Modifier, color: Color = Bm.c.muted
 }
 
 @Composable
-fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, sub: String? = null) {
     val bg by animateColorAsState(if (enabled) Bm.c.accent else Bm.c.surface2)
+    val ink = if (enabled) Bm.c.accentInk else Bm.c.muted
     Box(
         modifier
             .fillMaxWidth()
@@ -112,15 +113,18 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
             .clip(RoundedCornerShape(50))
             .background(bg)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 20.dp, vertical = 16.dp),
+            .padding(horizontal = if (sub != null) 14.dp else 20.dp, vertical = if (sub != null) 10.dp else 16.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = MaterialTheme.typography.labelLarge.copy(fontSize = 16.sp), color = if (enabled) Bm.c.accentInk else Bm.c.muted)
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(text, style = MaterialTheme.typography.labelLarge.copy(fontSize = 16.sp), color = ink, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+            if (sub != null) Text(sub, style = MaterialTheme.typography.labelSmall, color = ink.copy(alpha = 0.78f), maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+        }
     }
 }
 
 @Composable
-fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, sub: String? = null) {
     Box(
         modifier
             .fillMaxWidth()
@@ -128,10 +132,13 @@ fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modi
             .clip(RoundedCornerShape(50))
             .background(Bm.c.surface)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 20.dp, vertical = 14.dp),
+            .padding(horizontal = if (sub != null) 14.dp else 20.dp, vertical = if (sub != null) 10.dp else 14.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = MaterialTheme.typography.labelLarge, color = Bm.c.fg)
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(text, style = MaterialTheme.typography.labelLarge, color = Bm.c.fg, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+            if (sub != null) Text(sub, style = MaterialTheme.typography.labelSmall, color = Bm.c.muted, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+        }
     }
 }
 
@@ -179,6 +186,7 @@ fun ChoiceCard(icon: BmIcon, title: String, hint: String, onClick: () -> Unit) {
             Text(title, style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp), color = Bm.c.fg)
             Text(hint, style = MaterialTheme.typography.bodyMedium, color = Bm.c.muted)
         }
+        Text("›", style = MaterialTheme.typography.headlineSmall, color = Bm.c.muted)
     }
 }
 
@@ -190,7 +198,7 @@ fun Chip(text: String, modifier: Modifier = Modifier, dot: Color? = null, color:
         horizontalArrangement = Arrangement.spacedBy(7.dp),
     ) {
         if (dot != null) Box(Modifier.size(8.dp).clip(CircleShape).background(dot))
-        Text(text, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), color = color, maxLines = 1)
+        Text(text, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -220,13 +228,14 @@ fun Segmented(options: List<String>, selected: Int, onSelect: (Int) -> Unit, mod
     }
 }
 
-/** An action tile (Watch, Talk, Glow). [onPress] makes it a hold-to-use control. */
+/** An action tile (Watch, Talk, Glow). [onPress] makes it a hold-to-use control; [hint] adds a tiny secondary cue (e.g. "hold", "Soft"). */
 @Composable
 fun ActionTile(
     icon: BmIcon,
     label: String,
     active: Boolean,
     modifier: Modifier = Modifier,
+    hint: String? = null,
     onClick: (() -> Unit)? = null,
     onPress: ((Boolean) -> Unit)? = null,
 ) {
@@ -251,17 +260,20 @@ fun ActionTile(
                             pressed = false
                             onPress(false)
                         }
-                    }.semantics { onClick(label) { onPress(true); onPress(false); true } }
+                    }.semantics { onClick(label) { onPress(!active); true } }
                     onClick != null -> m.clickable(role = Role.Button, onClick = onClick)
                     else -> m
                 }
             }
-            .padding(vertical = 12.dp, horizontal = 4.dp),
+            .padding(vertical = 10.dp, horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
         Box(Modifier.size((24 * scale).dp), contentAlignment = Alignment.Center) { Icon(icon, fg, 24.dp) }
-        Text(label, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, fontSize = 12.5.sp, lineHeight = 14.sp), color = fg, maxLines = 2, textAlign = TextAlign.Center)
+        Text(label, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, fontSize = 12.5.sp, lineHeight = 14.sp), color = fg, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+        if (hint != null) {
+            Text(hint, style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 13.sp), color = fg.copy(alpha = 0.72f), maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+        }
     }
 }
 
@@ -306,7 +318,7 @@ private val Bm_alertFill = Color(0x66FF8F7A)
 fun BreathingDot(color: Color, modifier: Modifier = Modifier) {
     val t = rememberInfiniteTransition()
     val s by t.animateFloat(1f, 1.8f, infiniteRepeatable(tween(2000), RepeatMode.Reverse))
-    val a by t.animateFloat(0.55f, 0.15f, infiniteRepeatable(tween(2000), RepeatMode.Reverse))
+    val a by t.animateFloat(0.85f, 0.35f, infiniteRepeatable(tween(2000), RepeatMode.Reverse))
     Canvas(modifier.size(28.dp)) {
         drawCircle(color.copy(alpha = a), radius = 7.dp.toPx() * s)
     }

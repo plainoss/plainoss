@@ -218,4 +218,40 @@ class PitchTrackerTest {
         val notLearned = clearHops(TrackerOptions())
         assertTrue(learned > notLearned + 10, "learned room: $learned hops, plain: $notLearned")
     }
+
+    @Test
+    fun quietPlucksDownToMinus60DbAreTracked() {
+        val targetRms = 10.0.pow(-60.0 / 20.0)
+        for (options in listOf(TrackerOptions(), TrackerOptions.StringLed)) {
+            for (midi in listOf(40, 45, 55, 64)) {
+                val hz = Pitches.hz(midi)
+                val raw = ToneSynth.pluck(hz, 48000, 2.0, seed = midi)
+                val rms = Signals.rms(raw.copyOf(48000))
+                val scale = (targetRms / rms).toFloat()
+                val quiet = FloatArray(raw.size) { raw[it] * scale }
+                val tracker = PitchTracker(48000, options = options).also {
+                    it.targetsHz = standard.map { m -> Pitches.hz(m) }.toDoubleArray()
+                }
+                val readings = Signals.track(tracker, quiet)
+                val settled = readings.drop((0.35 * 48000 / tracker.hopSize).roundToInt())
+                    .take((1.0 * 48000 / tracker.hopSize).roundToInt())
+                val good = settled.count { it.hz != null && abs(Signals.cents(it.hz!!, hz)) < 2.0 }
+                assertTrue(good >= settled.size * 3 / 4, "options=${options.stringLead} MIDI $midi at -60 dBFS: only $good/${settled.size} accurate hops")
+            }
+        }
+    }
+
+    @Test
+    fun belowGateSignalsAndQuietRoomNoiseProduceNoPitch() {
+        val belowGate = Signals.sine(440.0, 48000, 1.0, amplitude = 10.0.pow(-70.0 / 20.0) * kotlin.math.sqrt(2.0))
+        assertTrue(Signals.track(PitchTracker(48000), belowGate).all { it.hz == null }, "signal below GATE_DB produced a pitch")
+
+        val quietNoise = NoiseScene.Pink.render(48000, 3.0, seed = 99).let { n ->
+            val rms = Signals.rms(n)
+            val scale = (10.0.pow(-60.0 / 20.0) / rms).toFloat()
+            FloatArray(n.size) { n[it] * scale }
+        }
+        val readings = Signals.track(PitchTracker(48000, options = TrackerOptions.StringLed), quietNoise)
+        assertTrue(readings.all { it.hz == null && !it.noisy }, "quiet room noise produced a pitch or noisy flag")
+    }
 }

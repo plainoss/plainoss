@@ -31,7 +31,7 @@ import kotlin.math.sin
 
 /**
  * WebRTC for both roles. One [PeerConnectionFactory] at a time, configured for the phone's role: the nursery
- * captures the room as it is (no hardware echo cancelling or noise suppression, a recognition/unprocessed source)
+ * captures the room as it is (no hardware echo cancelling or noise suppression, VOICE_RECOGNITION source)
  * and plays talk-back on the loudspeaker; the parent uses the voice-call path (hardware AEC for talk-back,
  * the loudspeaker unless a headset is connected).
  *
@@ -46,6 +46,7 @@ class AndroidMedia(private val context: Context) : MediaPlatform {
 
     internal class Engine(
         val role: PeerRole,
+        val audioSource: Int?,
         val factory: PeerConnectionFactory,
         val adm: JavaAudioDeviceModule,
         val camera: CameraSource,
@@ -141,16 +142,20 @@ class AndroidMedia(private val context: Context) : MediaPlatform {
     // ---------- factory (rtc thread) ----------
 
     private fun engineFor(role: PeerRole): Engine {
+        val nursery = role == PeerRole.NURSERY
+        val desiredSource = if (nursery) nurseryMic.audioSource else null
         engine?.let { current ->
-            // Re-pairing in the other role: rebuild once nothing uses the old factory.
-            if (current.role == role || peers.isNotEmpty() || previewSinks.isNotEmpty()) return current
+            // Re-pairing in the other role (or after NurseryMic falls back to a different source):
+            // rebuild once nothing uses the old factory.
+            if ((current.role == role && current.audioSource == desiredSource) || peers.isNotEmpty() || previewSinks.isNotEmpty()) {
+                return current
+            }
             current.camera.release()
             current.factory.dispose()
             current.adm.release()
             engine = null
         }
         initialize(context)
-        val nursery = role == PeerRole.NURSERY
         val attrs = AudioAttributes.Builder()
             .setUsage(if (nursery) AudioAttributes.USAGE_MEDIA else AudioAttributes.USAGE_VOICE_COMMUNICATION)
             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
@@ -165,7 +170,7 @@ class AndroidMedia(private val context: Context) : MediaPlatform {
             }
             .apply {
                 if (nursery) {
-                    setAudioSource(nurseryMic.audioSource)
+                    setAudioSource(desiredSource!!)
                     setSamplesReadyCallback { s -> nurseryMic.onWebRtcSamples(s.audioFormat, s.channelCount, s.sampleRate, s.data) }
                     setAudioRecordStateCallback(object : JavaAudioDeviceModule.AudioRecordStateCallback {
                         override fun onWebRtcAudioRecordStart() = nurseryMic.onWebRtcRecordingStarted()
@@ -185,7 +190,7 @@ class AndroidMedia(private val context: Context) : MediaPlatform {
             .setVideoEncoderFactory(DefaultVideoEncoderFactory(egl, true, true))
             .setVideoDecoderFactory(DefaultVideoDecoderFactory(egl))
             .createPeerConnectionFactory()
-        return Engine(role, factory, adm, CameraSource(context, factory, egl, nurseryCamera)).also { engine = it }
+        return Engine(role, desiredSource, factory, adm, CameraSource(context, factory, egl, nurseryCamera)).also { engine = it }
     }
 
     private fun recordError(message: String) {

@@ -28,6 +28,8 @@ describe("PlainOSS portfolio catalog", () => {
     expect(robotsTxt).not.toContain("Disallow:");
     expect(robotsTxt).toContain("Sitemap: https://plainoss.app/sitemap.xml");
 
+    expect(sitemapXml).toContain("<loc>https://plainoss.app/</loc>");
+
     for (const app of APPS) {
       expect(sitemapXml).toContain(
         `<loc>https://plainoss.app/${app.slug}</loc>`,
@@ -35,6 +37,10 @@ describe("PlainOSS portfolio catalog", () => {
       expect(llmsTxt).toContain(`https://plainoss.app/${app.slug}`);
       expect(llmsTxt).toContain(app.playStoreUrl);
       expect(llmsTxt).toContain(app.githubUrl);
+      expect(llmsTxt).toContain(app.privacyUrl);
+      if (app.webAppUrl) {
+        expect(llmsTxt).toContain(app.webAppUrl);
+      }
     }
   });
 });

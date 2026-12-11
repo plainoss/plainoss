@@ -9,7 +9,6 @@
       name="description"
       content="PlainOSS: free, open-source apps. No ads, no accounts, no bloat."
     />
-    <link rel="canonical" href="https://plainoss.app/" />
     <link
       rel="alternate"
       type="text/plain"
@@ -18,6 +17,7 @@
     />
     <title>PlainOSS — Free, open-source apps</title>
     <script>
+      document.documentElement.classList.add("js");
       try {
         var t = localStorage.getItem("plainoss-theme");
         if (t === "light" || t === "dark") {
@@ -33,7 +33,7 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div id="app">
-      <main id="main">
+      <main id="main" class="shell crawler-fallback" tabindex="-1">
         <h1>PlainOSS</h1>
         <p>
           Free, open-source apps. No ads, no accounts, no bloat. MIT licensed.

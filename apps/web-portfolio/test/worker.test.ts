@@ -16,14 +16,17 @@ describe("plainoss.app worker redirect", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("upgrades http://www.plainoss.app to https://plainoss.app", async () => {
+  it("upgrades http://www.plainoss.app and strips non-standard ports", async () => {
     const fetchMock = vi.fn();
-    const res = await worker.fetch(new Request("http://www.plainoss.app/"), {
-      ASSETS: { fetch: fetchMock },
-    });
+    const res = await worker.fetch(
+      new Request("http://www.plainoss.app:8080/plain-tuner"),
+      { ASSETS: { fetch: fetchMock } },
+    );
 
     expect(res.status).toBe(301);
-    expect(res.headers.get("location")).toBe("https://plainoss.app/");
+    expect(res.headers.get("location")).toBe(
+      "https://plainoss.app/plain-tuner",
+    );
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

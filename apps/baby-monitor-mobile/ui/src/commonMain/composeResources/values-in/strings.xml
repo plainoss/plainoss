@@ -330,4 +330,5 @@
     <string name="baby_missed_title">%1$s bersuara saat ponsel terputus</string>
     <string name="sound_missed_title">Ada suara di kamar bayi saat ponsel terputus</string>
     <string name="cry_missed_body">Sudah selesai sebelum peringatan sampai. Tercatat di log malam ini.</string>
+    <string name="light_brightness">Kecerahan</string>
 </resources>

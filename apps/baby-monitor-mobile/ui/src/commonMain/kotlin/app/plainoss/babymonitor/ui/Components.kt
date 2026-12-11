@@ -190,7 +190,7 @@ fun Chip(text: String, modifier: Modifier = Modifier, dot: Color? = null, color:
         horizontalArrangement = Arrangement.spacedBy(7.dp),
     ) {
         if (dot != null) Box(Modifier.size(8.dp).clip(CircleShape).background(dot))
-        Text(text, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), color = color, maxLines = 1)
+        Text(text, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -251,7 +251,7 @@ fun ActionTile(
                             pressed = false
                             onPress(false)
                         }
-                    }.semantics { onClick(label) { onPress(true); onPress(false); true } }
+                    }.semantics { onClick(label) { onPress(!active); true } }
                     onClick != null -> m.clickable(role = Role.Button, onClick = onClick)
                     else -> m
                 }

@@ -330,4 +330,5 @@
     <string name="baby_missed_title">फ़ोन डिस्कनेक्ट रहने के दौरान %1$s ने आवाज़ें कीं</string>
     <string name="sound_missed_title">फ़ोन डिस्कनेक्ट रहने के दौरान बच्चे के कमरे में आवाज़ हुई</string>
     <string name="cry_missed_body">अलर्ट पहुँचने से पहले ही यह खत्म हो गया। यह आज रात के लॉग में है।</string>
+    <string name="light_brightness">चमक</string>
 </resources>

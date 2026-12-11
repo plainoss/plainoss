@@ -330,4 +330,5 @@
     <string name="baby_missed_title">फोन डिस्कनेक्ट असताना %1$s ने आवाज केले</string>
     <string name="sound_missed_title">फोन डिस्कनेक्ट असताना बाळाच्या खोलीत आवाज झाला</string>
     <string name="cry_missed_body">सूचना पोहोचण्यापूर्वीच ते संपले. ते आजच्या रात्रीच्या नोंदीत आहे.</string>
+    <string name="light_brightness">चमक</string>
 </resources>

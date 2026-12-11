@@ -355,4 +355,5 @@
     <string name="baby_missed_title">휴대폰 연결이 끊긴 동안 %1$s이(가) 소리를 냈어요</string>
     <string name="sound_missed_title">휴대폰 연결이 끊긴 동안 아기 방에서 소리가 났어요</string>
     <string name="cry_missed_body">알림이 전달되기 전에 끝났어요. 오늘 밤 기록에 있어요.</string>
+    <string name="light_brightness">밝기</string>
 </resources>

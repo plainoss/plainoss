@@ -330,4 +330,5 @@
     <string name="baby_missed_title">ফোনগুলো বিচ্ছিন্ন থাকার সময় %1$s আওয়াজ করেছিল</string>
     <string name="sound_missed_title">ফোনগুলো বিচ্ছিন্ন থাকার সময় শিশুর ঘরে আওয়াজ হয়েছিল</string>
     <string name="cry_missed_body">সতর্কবার্তা পৌঁছানোর আগেই এটি শেষ হয়ে গিয়েছিল। এটি আজ রাতের লগে আছে।</string>
+    <string name="light_brightness">উজ্জ্বলতা</string>
 </resources>

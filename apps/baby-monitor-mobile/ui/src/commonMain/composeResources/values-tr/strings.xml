@@ -330,4 +330,5 @@
     <string name="baby_missed_title">%1$s, telefonlar bağlantısızken ses çıkardı</string>
     <string name="sound_missed_title">Telefonlar bağlantısızken bebek odasında ses vardı</string>
     <string name="cry_missed_body">Uyarı ulaşamadan bitti. Bu gecenin kaydında var.</string>
+    <string name="light_brightness">Parlaklık</string>
 </resources>

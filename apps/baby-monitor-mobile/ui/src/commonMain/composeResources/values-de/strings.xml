@@ -355,4 +355,5 @@
     <string name="baby_missed_title">%1$s hat Laute gemacht, während die Handys getrennt waren</string>
     <string name="sound_missed_title">Im Kinderzimmer gab es ein Geräusch, während die Handys getrennt waren</string>
     <string name="cry_missed_body">Es war vorbei, bevor die Meldung durchkam. Es steht im Protokoll der Nacht.</string>
+    <string name="light_brightness">Helligkeit</string>
 </resources>

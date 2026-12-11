@@ -355,4 +355,5 @@
     <string name="baby_missed_title">%1$s fez barulhinhos enquanto os celulares estavam desconectados</string>
     <string name="sound_missed_title">Houve som no quarto enquanto os celulares estavam desconectados</string>
     <string name="cry_missed_body">Terminou antes que o alerta chegasse. Está no registro desta noite.</string>
+    <string name="light_brightness">Brilho</string>
 </resources>

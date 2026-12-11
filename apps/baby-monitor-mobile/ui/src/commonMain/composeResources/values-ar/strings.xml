@@ -330,4 +330,5 @@
     <string name="baby_missed_title">أصدر %1$s أصواتًا أثناء انقطاع الاتصال بين الهاتفين</string>
     <string name="sound_missed_title">كان هناك صوت في غرفة الطفل أثناء انقطاع الاتصال بين الهاتفين</string>
     <string name="cry_missed_body">انتهى قبل أن يصل التنبيه. إنه في سجل الليلة.</string>
+    <string name="light_brightness">السطوع</string>
 </resources>

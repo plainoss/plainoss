@@ -355,4 +355,5 @@
     <string name="baby_missed_title">手机断开连接期间%1$s发出过声音</string>
     <string name="sound_missed_title">手机断开连接期间宝宝房间有过声音</string>
     <string name="cry_missed_body">提醒送达前就已结束。已记录在今晚的日志中。</string>
+    <string name="light_brightness">亮度</string>
 </resources>

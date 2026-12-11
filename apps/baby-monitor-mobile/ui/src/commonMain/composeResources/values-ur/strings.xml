@@ -330,4 +330,5 @@
     <string name="baby_missed_title">فونز کا رابطہ منقطع ہونے کے دوران %1$s نے آوازیں نکالیں</string>
     <string name="sound_missed_title">فونز کا رابطہ منقطع ہونے کے دوران بچے کے کمرے میں آواز ہوئی</string>
     <string name="cry_missed_body">الرٹ پہنچنے سے پہلے ہی یہ ختم ہو گیا۔ یہ آج رات کے لاگ میں ہے۔</string>
+    <string name="light_brightness">چمک</string>
 </resources>

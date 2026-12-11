@@ -355,4 +355,5 @@
     <string name="baby_missed_title">%1$s ha fatto dei versi mentre i telefoni erano scollegati</string>
     <string name="sound_missed_title">C'è stato un suono in cameretta mentre i telefoni erano scollegati</string>
     <string name="cry_missed_body">Era finito prima che l'avviso potesse arrivare. È nel registro di stanotte.</string>
+    <string name="light_brightness">Luminosità</string>
 </resources>

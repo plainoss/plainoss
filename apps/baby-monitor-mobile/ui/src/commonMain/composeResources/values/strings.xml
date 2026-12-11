@@ -390,5 +390,6 @@
     <string name="baby_missed_title">%1$s made sounds while the phones were disconnected</string>
     <string name="sound_missed_title">There was sound in the nursery while the phones were disconnected</string>
     <string name="cry_missed_body">It was over before the alert could get through. It's in tonight's log.</string>
+    <string name="light_brightness">Brightness</string>
 </resources>
 

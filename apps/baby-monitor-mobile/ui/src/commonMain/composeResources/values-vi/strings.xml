@@ -355,4 +355,5 @@
     <string name="baby_missed_title">%1$s đã phát ra tiếng khi hai điện thoại mất kết nối</string>
     <string name="sound_missed_title">Đã có tiếng động trong phòng bé khi hai điện thoại mất kết nối</string>
     <string name="cry_missed_body">Đã kết thúc trước khi cảnh báo kịp đến. Đã ghi trong nhật ký đêm nay.</string>
+    <string name="light_brightness">Độ sáng</string>
 </resources>

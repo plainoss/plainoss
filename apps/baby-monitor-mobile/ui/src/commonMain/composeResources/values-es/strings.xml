@@ -355,4 +355,5 @@
     <string name="baby_missed_title">%1$s hizo ruiditos mientras los teléfonos estaban desconectados</string>
     <string name="sound_missed_title">Hubo sonido en la habitación del bebé mientras los teléfonos estaban desconectados</string>
     <string name="cry_missed_body">Terminó antes de que llegara el aviso. Está en el registro de esta noche.</string>
+    <string name="light_brightness">Brillo</string>
 </resources>

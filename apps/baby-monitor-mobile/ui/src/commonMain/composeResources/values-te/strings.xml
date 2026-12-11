@@ -330,4 +330,5 @@
     <string name="baby_missed_title">ఫోన్‌లు డిస్‌కనెక్ట్ అయి ఉన్నప్పుడు %1$s శబ్దాలు చేశారు</string>
     <string name="sound_missed_title">ఫోన్‌లు డిస్‌కనెక్ట్ అయి ఉన్నప్పుడు బేబీ గదిలో శబ్దం వచ్చింది</string>
     <string name="cry_missed_body">హెచ్చరిక చేరేలోపే అది ముగిసింది. ఇది ఈ రాత్రి లాగ్‌లో ఉంది.</string>
+    <string name="light_brightness">ప్రకాశం</string>
 </resources>

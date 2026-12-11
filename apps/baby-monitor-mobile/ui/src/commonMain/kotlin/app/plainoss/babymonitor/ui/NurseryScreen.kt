@@ -82,6 +82,13 @@ fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views
     val awake = remember(tick, wokeAt) { device.nowMs() - wokeAt < WAKE_MS }
     var lightSheet by remember { mutableStateOf(false) }
     var cameraCheck by remember { mutableStateOf(false) }
+    var testSent by remember { mutableStateOf(false) }
+    LaunchedEffect(testSent) {
+        if (testSent) {
+            delay(6_000)
+            testSent = false
+        }
+    }
     val requests by controller.parentRequests.requests.collectAsState()
     // Someone asks to listen: the screen wakes so the prompt can be read and answered.
     LaunchedEffect(requests.isNotEmpty()) { if (requests.isNotEmpty()) wokeAt = device.nowMs() }
@@ -176,10 +183,9 @@ fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views
                             })
                         }
                         if (ui.listeners.isNotEmpty()) {
-                            var sent by remember { mutableStateOf(false) }
                             TextLink(
-                                stringResource(if (sent) Res.string.test_alert_sent else Res.string.test_alert),
-                                { wokeAt = device.nowMs(); engine.testAlert(); sent = true },
+                                stringResource(if (testSent) Res.string.test_alert_sent else Res.string.test_alert),
+                                { wokeAt = device.nowMs(); engine.testAlert(); testSent = true },
                                 color = Moonlight.accent,
                             )
                         }

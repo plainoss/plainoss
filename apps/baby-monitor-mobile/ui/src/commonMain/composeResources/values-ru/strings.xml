@@ -330,4 +330,5 @@
     <string name="baby_missed_title">%1$s издавал(а) звуки, пока телефоны были без связи</string>
     <string name="sound_missed_title">В детской был звук, пока телефоны были без связи</string>
     <string name="cry_missed_body">Всё закончилось раньше, чем дошло оповещение. Это есть в журнале ночи.</string>
+    <string name="light_brightness">Яркость</string>
 </resources>

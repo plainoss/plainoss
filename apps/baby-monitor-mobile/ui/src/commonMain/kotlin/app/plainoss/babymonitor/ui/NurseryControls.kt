@@ -206,6 +206,7 @@ fun LightSheet(
     status: (@Composable () -> Unit)? = null,
 ) {
     var hint by remember { mutableStateOf(false) }
+    BackHandlerCompat(true, onClose)
     BottomSheet(onClose) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -220,11 +221,12 @@ fun LightSheet(
             var local by remember(light.level) { mutableFloatStateOf(light.level) }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Icon(BmIcon.BULB, Bm.c.muted, 18.dp)
-                Slider(
-                    value = local, onValueChange = { local = it }, onValueChangeFinished = { onChange(light.copy(level = local.coerceAtLeast(0.05f))) },
-                    valueRange = 0.05f..1f, modifier = Modifier.weight(1f).semantics { contentDescription = "brightness" },
-                    colors = SliderDefaults.colors(thumbColor = Bm.c.accent, activeTrackColor = Bm.c.accent, inactiveTrackColor = Bm.c.surface2),
-                )
+                    val brightnessLabel = stringResource(Res.string.light_brightness)
+                    Slider(
+                        value = local, onValueChange = { local = it }, onValueChangeFinished = { onChange(light.copy(level = local.coerceAtLeast(0.05f))) },
+                        valueRange = 0.05f..1f, modifier = Modifier.weight(1f).semantics { contentDescription = brightnessLabel },
+                        colors = SliderDefaults.colors(thumbColor = Bm.c.accent, activeTrackColor = Bm.c.accent, inactiveTrackColor = Bm.c.surface2),
+                    )
                 Icon(BmIcon.SUN, Bm.c.muted, 22.dp)
             }
         }

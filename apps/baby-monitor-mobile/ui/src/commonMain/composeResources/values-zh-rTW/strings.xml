@@ -355,4 +355,5 @@
     <string name="baby_missed_title">手機中斷連線期間%1$s發出過聲音</string>
     <string name="sound_missed_title">手機中斷連線期間寶寶房間有過聲音</string>
     <string name="cry_missed_body">提醒送達前就已結束。已記錄在今晚的紀錄中。</string>
+    <string name="light_brightness">亮度</string>
 </resources>

@@ -5,9 +5,12 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
 import android.media.AudioFormat
-import android.media.AudioManager
 import android.media.AudioRecord
 import android.media.MediaRecorder
+import android.media.audiofx.AcousticEchoCanceler
+import android.media.audiofx.AudioEffect
+import android.media.audiofx.AutomaticGainControl
+import android.media.audiofx.NoiseSuppressor
 import android.util.Log
 import androidx.core.content.ContextCompat
 import java.util.concurrent.Executors
@@ -37,12 +40,18 @@ class NurseryMic(private val context: Context) {
     private var resampler: Resampler? = null
     private var mono = ShortArray(0)
 
-    /** The audio source both paths use, so levels stay comparable when switching. */
-    val audioSource: Int = run {
-        val am = context.getSystemService(AudioManager::class.java)
-        if (am.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED) == "true") MediaRecorder.AudioSource.UNPROCESSED
-        else MediaRecorder.AudioSource.VOICE_RECOGNITION
-    }
+    /**
+     * The audio source both paths use, so levels stay comparable when switching.
+     *
+     * Uses [MediaRecorder.AudioSource.VOICE_RECOGNITION] rather than UNPROCESSED: Android CDD 5.4.2
+     * calibrates UNPROCESSED ~18 dB quieter (−36 dBFS at 94 dB SPL, low hardware ADC gain) for 130 dB
+     * SPL headroom, which leaves nursery audio near-silent and quantizes quiet rooms to zeros in 16-bit
+     * PCM. VOICE_RECOGNITION disables AGC and noise suppression by default per CDD 5.4.1 while keeping
+     * nominal room-level sensitivity (−22.4 dBFS at 90 dB SPL). Updated if [OwnRecorder] has to fall
+     * back to [MediaRecorder.AudioSource.MIC], so WebRTC uses the same working source.
+     */
+    @Volatile var audioSource: Int = AUDIO_SOURCE
+        private set
 
     /** Starts delivering PCM to [onPcm]; false when the microphone can't be used (no permission, busy). */
     fun start(onPcm: (ShortArray, Int) -> Unit): Boolean = synchronized(lock) {
@@ -108,7 +117,7 @@ class NurseryMic(private val context: Context) {
         val shouldRun = listener != null && !webRtcRecording && !handingOver
         if (shouldRun && own == null) {
             restart?.cancel(false)
-            own = OwnRecorder.open(audioSource, ::deliver, ::onOwnFailed)
+            own = OwnRecorder.open(AUDIO_SOURCE, ::deliver, ::onOwnFailed)?.also { audioSource = it.source }
         } else if (!shouldRun && own != null) {
             own?.close()
             own = null
@@ -135,14 +144,23 @@ class NurseryMic(private val context: Context) {
     private fun hasPermission() =
         ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
-    private class OwnRecorder(private val record: AudioRecord, sink: (ShortArray, Int) -> Unit, onFailed: (OwnRecorder) -> Unit) {
+    private class OwnRecorder(
+        val source: Int,
+        private val sampleRate: Int,
+        private val record: AudioRecord,
+        private val effects: List<AudioEffect>,
+        sink: (ShortArray, Int) -> Unit,
+        onFailed: (OwnRecorder) -> Unit,
+    ) {
         @Volatile private var running = true
         private val thread = Thread({
-            val buf = ShortArray(CHUNK)
+            val buf = ShortArray(sampleRate / 50) // 20 ms
+            val ownResampler = if (sampleRate == SAMPLE_RATE) null else Resampler(sampleRate, SAMPLE_RATE)
             while (running) {
                 val n = record.read(buf, 0, buf.size)
-                if (n > 0) sink(buf, n)
-                else if (n < 0) {
+                if (n > 0) {
+                    if (ownResampler == null) sink(buf, n) else ownResampler.process(buf, n, sink)
+                } else if (n < 0) {
                     if (running) {
                         Log.w(TAG, "AudioRecord read failed: $n")
                         onFailed(this)
@@ -156,42 +174,91 @@ class NurseryMic(private val context: Context) {
             running = false
             runCatching { record.stop() }
             if (Thread.currentThread() !== thread) thread.join(500)
+            effects.forEach { runCatching { it.release() } }
             record.release()
         }
 
         companion object {
-            const val CHUNK = SAMPLE_RATE / 50 // 20 ms
-
             @SuppressLint("MissingPermission") // Checked by the caller.
-            fun open(source: Int, sink: (ShortArray, Int) -> Unit, onFailed: (OwnRecorder) -> Unit): OwnRecorder? {
-                val min = AudioRecord.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
-                val size = maxOf(min, SAMPLE_RATE / 2 * 2) // ≥ 500 ms, so a busy phone doesn't drop audio
-                val record = try {
-                    AudioRecord(source, SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, size)
-                } catch (e: Exception) {
-                    Log.w(TAG, "can't create AudioRecord", e)
-                    return null
+            fun open(source: Int, sink: (ShortArray, Int) -> Unit, onFailed: (OwnRecorder) -> Unit): OwnRecorder? =
+                openFirst(candidateConfigs(source)) { config ->
+                    val min = AudioRecord.getMinBufferSize(config.sampleRate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
+                    if (min <= 0) return@openFirst null
+                    val size = maxOf(min, config.sampleRate / 2 * 2) // ≥ 500 ms, so a busy phone doesn't drop audio
+                    val record = try {
+                        AudioRecord(config.source, config.sampleRate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, size)
+                    } catch (e: Exception) {
+                        Log.w(TAG, "can't create AudioRecord for $config", e)
+                        return@openFirst null
+                    }
+                    if (record.state != AudioRecord.STATE_INITIALIZED) {
+                        record.release()
+                        return@openFirst null
+                    }
+                    val effects = disablePreprocessing(record.audioSessionId)
+                    val started = try {
+                        record.startRecording()
+                        record.recordingState == AudioRecord.RECORDSTATE_RECORDING
+                    } catch (e: Exception) {
+                        Log.w(TAG, "can't start AudioRecord for $config", e)
+                        false
+                    }
+                    if (!started) {
+                        Log.w(TAG, "AudioRecord not recording for $config")
+                        runCatching { record.stop() }
+                        effects.forEach { runCatching { it.release() } }
+                        record.release()
+                        return@openFirst null
+                    }
+                    OwnRecorder(config.source, config.sampleRate, record, effects, sink, onFailed).also { it.thread.start() }
+                }?.second
+
+            /**
+             * Disables any platform preprocessing effects attached to [sessionId]. Returned handles
+             * stay alive until [OwnRecorder.close] so default preprocessors aren't re-enabled.
+             */
+            fun disablePreprocessing(sessionId: Int): List<AudioEffect> = buildList {
+                fun disable(available: () -> Boolean, create: () -> AudioEffect?) {
+                    if (runCatching(available).getOrDefault(false).not()) return
+                    val effect = runCatching(create).getOrNull() ?: return
+                    if (runCatching { effect.setEnabled(false) }.getOrNull() == AudioEffect.SUCCESS) add(effect)
+                    else runCatching { effect.release() }
                 }
-                if (record.state != AudioRecord.STATE_INITIALIZED) {
-                    record.release()
-                    return null
-                }
-                try {
-                    record.startRecording()
-                } catch (e: IllegalStateException) {
-                    Log.w(TAG, "can't start AudioRecord", e)
-                    record.release()
-                    return null
-                }
-                return OwnRecorder(record, sink, onFailed).also { it.thread.start() }
+                disable(AutomaticGainControl::isAvailable) { AutomaticGainControl.create(sessionId) }
+                disable(NoiseSuppressor::isAvailable) { NoiseSuppressor.create(sessionId) }
+                disable(AcousticEchoCanceler::isAvailable) { AcousticEchoCanceler.create(sessionId) }
             }
         }
     }
 
+    internal data class CaptureConfig(val source: Int, val sampleRate: Int)
+
     companion object {
         const val SAMPLE_RATE = 16_000
+        const val AUDIO_SOURCE = MediaRecorder.AudioSource.VOICE_RECOGNITION
         private const val TAG = "NurseryMic"
         private const val HANDOVER_TIMEOUT_MS = 4_000L
         private const val RESTART_DELAY_MS = 1_000L
+
+        internal val CANDIDATE_RATES: List<Int> = listOf(SAMPLE_RATE, 48_000, 44_100)
+
+        internal fun candidateSources(preferred: Int = AUDIO_SOURCE): List<Int> =
+            listOf(preferred, MediaRecorder.AudioSource.MIC).distinct()
+
+        internal fun candidateConfigs(preferred: Int = AUDIO_SOURCE): List<CaptureConfig> = buildList {
+            for (source in candidateSources(preferred)) {
+                for (rate in CANDIDATE_RATES) {
+                    add(CaptureConfig(source, rate))
+                }
+            }
+        }
+
+        internal fun <T> openFirst(configs: List<CaptureConfig>, attempt: (CaptureConfig) -> T?): Pair<CaptureConfig, T>? {
+            for (config in configs) {
+                val opened = attempt(config)
+                if (opened != null) return config to opened
+            }
+            return null
+        }
     }
 }

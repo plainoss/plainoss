@@ -139,7 +139,7 @@ export const APPS: PlainOssApp[] = [
     githubUrl: `${REPO}/tree/main/apps/speedometer-mobile`,
     privacyUrl: `${REPO}/blob/main/docs/speedometer-privacy.md`,
     platforms: ["Android", "iOS soon"],
-    permissions: "GPS location only · No internet permission",
+    permissions: "GPS location (optional overlay) · No internet permission",
     highlights: [
       "Four gauge views: giant numerals, analog dial, moving tape, and ambient color.",
       "Floating speed window sits cleanly over Google Maps or other navigation apps.",

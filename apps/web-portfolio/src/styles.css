@@ -132,6 +132,10 @@ a {
   outline-offset: 3px;
 }
 
+main:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .skip-link {
   position: absolute;
   inset-inline-start: 1rem;
@@ -475,7 +479,7 @@ main {
     opacity 140ms ease;
 }
 
-.btn:hover {
+:where(a, button).btn:hover {
   border-color: var(--border-strong);
   background: var(--surface-subtle);
 }
@@ -506,7 +510,7 @@ main {
   padding-inline: 0.625rem;
 }
 
-.btn-ghost:hover {
+:where(a, button).btn-ghost:hover {
   color: var(--ink);
   background: var(--surface-subtle);
   border-color: transparent;
@@ -831,7 +835,7 @@ main {
 
 /* Native Lightbox Dialog */
 .lightbox {
-  padding: 1rem;
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: 1rem;
   background: var(--surface);
@@ -849,6 +853,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  padding: 1rem;
 }
 
 .lightbox-top {

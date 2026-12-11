@@ -41,21 +41,36 @@ function escapeHtml(text: string): string {
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 }
 
-function getThemePref(): ThemePref {
-  const stored = localStorage.getItem(THEME_KEY);
-  return stored === "light" || stored === "dark" ? stored : "auto";
+function readStoredTheme(): ThemePref {
+  try {
+    const stored = localStorage.getItem(THEME_KEY);
+    return stored === "light" || stored === "dark" ? stored : "auto";
+  } catch {
+    return "auto";
+  }
 }
+
+let currentTheme: ThemePref = readStoredTheme();
 
 function applyTheme(pref: ThemePref): void {
+  currentTheme = pref;
   if (pref === "auto") {
     document.documentElement.removeAttribute("data-theme");
-    localStorage.removeItem(THEME_KEY);
   } else {
     document.documentElement.setAttribute("data-theme", pref);
-    localStorage.setItem(THEME_KEY, pref);
+  }
+  try {
+    if (pref === "auto") {
+      localStorage.removeItem(THEME_KEY);
+    } else {
+      localStorage.setItem(THEME_KEY, pref);
+    }
+  } catch {
+    // Ignore storage errors (e.g. private browsing / blocked storage).
   }
 }
 
@@ -71,9 +86,14 @@ function themeLabel(pref: ThemePref): string {
   return "Theme: System";
 }
 
+function normalizePath(pathname: string): string {
+  const trimmed = pathname.replace(/^\/+|\/+$/g, "");
+  return trimmed ? `/${trimmed}` : "/";
+}
+
 function currentSlug(): string | null {
-  const trimmed = window.location.pathname.replace(/^\/+|\/+$/g, "");
-  return trimmed || null;
+  const normalized = normalizePath(window.location.pathname);
+  return normalized === "/" ? null : normalized.slice(1);
 }
 
 function renderHeader(theme: ThemePref): string {
@@ -236,7 +256,7 @@ function renderDetail(app: PlainOssApp): string {
 
   const iosButton = app.appStoreUrl
     ? `<a class="btn btn-primary" href="${app.appStoreUrl}" target="_blank" rel="noopener noreferrer">${ICONS.apple}<span>App Store</span></a>`
-    : `<span class="btn btn-soon" aria-label="iOS App Store coming soon">${ICONS.apple}<span>iOS coming soon</span></span>`;
+    : `<span class="btn btn-soon">${ICONS.apple}<span>iOS coming soon</span></span>`;
 
   const webButton = app.webAppUrl
     ? `<a class="btn" href="${app.webAppUrl}" target="_blank" rel="noopener noreferrer">${ICONS.globe}<span>Web app</span></a>`
@@ -327,17 +347,36 @@ function renderDetail(app: PlainOssApp): string {
     <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
       <div class="lightbox-inner">
         <div class="lightbox-top">
-          <span class="lightbox-title" id="lightbox-title"></span>
+          <span class="lightbox-title" id="lightbox-title" aria-live="polite" aria-atomic="true"></span>
           <button type="button" class="btn" id="lightbox-close">Close</button>
         </div>
         <img class="lightbox-img" id="lightbox-img" alt="" />
         <div class="lightbox-foot">
           <button type="button" class="btn" id="lightbox-prev">Previous</button>
-          <span class="lightbox-count" id="lightbox-count"></span>
+          <span class="lightbox-count" id="lightbox-count" aria-live="polite" aria-atomic="true"></span>
           <button type="button" class="btn" id="lightbox-next">Next</button>
         </div>
       </div>
     </dialog>
+  `;
+}
+
+function renderNotFound(): string {
+  return `
+    <main id="main" tabindex="-1">
+      <div class="shell">
+        <section class="hero" aria-labelledby="not-found-title">
+          <h1 id="not-found-title">Page not found</h1>
+          <p class="hero-lead">That page does not exist. Browse all PlainOSS apps instead.</p>
+          <div>
+            <a class="btn btn-primary" href="/" data-route="/">
+              ${ICONS.arrowLeft}
+              <span>All apps</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
   `;
 }
 
@@ -396,29 +435,42 @@ function wireLightbox(app: PlainOssApp): void {
   });
 }
 
-function render(scrollTop = false): void {
+let lastRenderedPath: string | null = null;
+
+function render(
+  options: { scrollTop?: boolean; focusMain?: boolean } = {},
+): void {
   const root = document.getElementById("app");
   if (!root) return;
 
-  const theme = getThemePref();
-  applyTheme(theme);
+  applyTheme(currentTheme);
+
+  const normalized = normalizePath(window.location.pathname);
+  lastRenderedPath = normalized;
 
   const slug = currentSlug();
   const app = slug ? findAppBySlug(slug) : undefined;
+  const isNotFound = slug !== null && !app;
 
   document.title = app
     ? `${app.name} — PlainOSS`
-    : "PlainOSS — Free, open-source apps";
+    : isNotFound
+      ? "Page not found — PlainOSS"
+      : "PlainOSS — Free, open-source apps";
 
   root.innerHTML =
-    renderHeader(theme) +
-    (app ? renderDetail(app) : renderOverview()) +
+    renderHeader(currentTheme) +
+    (app
+      ? renderDetail(app)
+      : isNotFound
+        ? renderNotFound()
+        : renderOverview()) +
     renderFooter();
 
   const toggle = document.getElementById("theme-toggle");
   if (toggle) {
     toggle.addEventListener("click", () => {
-      const next = nextTheme(getThemePref());
+      const next = nextTheme(currentTheme);
       applyTheme(next);
       toggle.textContent = themeLabel(next);
     });
@@ -447,16 +499,29 @@ function render(scrollTop = false): void {
     wireLightbox(app);
   }
 
-  if (scrollTop) {
+  if (options.scrollTop) {
     window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  if (options.focusMain) {
+    document.getElementById("main")?.focus({ preventScroll: true });
   }
 }
 
 function navigate(path: string): void {
-  if (window.location.pathname === path) return;
-  history.pushState({}, "", path);
-  const run = () => render(true);
+  const target = normalizePath(path);
   if (
+    normalizePath(window.location.pathname) === target &&
+    !window.location.hash
+  ) {
+    return;
+  }
+  history.pushState({}, "", target);
+  const run = () => render({ scrollTop: true, focusMain: true });
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  if (
+    !prefersReducedMotion &&
     "startViewTransition" in document &&
     typeof document.startViewTransition === "function"
   ) {
@@ -466,5 +531,10 @@ function navigate(path: string): void {
   }
 }
 
-window.addEventListener("popstate", () => render(true));
-render(false);
+window.addEventListener("popstate", () => {
+  const normalized = normalizePath(window.location.pathname);
+  if (normalized === lastRenderedPath) return;
+  render({ scrollTop: false, focusMain: true });
+});
+
+render();

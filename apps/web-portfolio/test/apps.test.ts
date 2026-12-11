@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import robotsTxt from "../public/robots.txt?raw";
+import sitemapXml from "../public/sitemap.xml?raw";
+import llmsTxt from "../public/llms.txt?raw";
 import { APPS, findAppBySlug } from "../src/apps";
 
 describe("PlainOSS portfolio catalog", () => {
@@ -16,6 +19,28 @@ describe("PlainOSS portfolio catalog", () => {
       );
       expect(app.screenshots.length).toBeGreaterThanOrEqual(4);
       expect(findAppBySlug(app.slug)).toEqual(app);
+    }
+  });
+
+  it("allows all crawlers and lists every app in sitemap.xml and llms.txt", () => {
+    expect(robotsTxt).toContain("User-agent: *");
+    expect(robotsTxt).toContain("Allow: /");
+    expect(robotsTxt).not.toContain("Disallow:");
+    expect(robotsTxt).toContain("Sitemap: https://plainoss.app/sitemap.xml");
+
+    expect(sitemapXml).toContain("<loc>https://plainoss.app/</loc>");
+
+    for (const app of APPS) {
+      expect(sitemapXml).toContain(
+        `<loc>https://plainoss.app/${app.slug}</loc>`,
+      );
+      expect(llmsTxt).toContain(`https://plainoss.app/${app.slug}`);
+      expect(llmsTxt).toContain(app.playStoreUrl);
+      expect(llmsTxt).toContain(app.githubUrl);
+      expect(llmsTxt).toContain(app.privacyUrl);
+      if (app.webAppUrl) {
+        expect(llmsTxt).toContain(app.webAppUrl);
+      }
     }
   });
 });

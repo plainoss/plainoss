@@ -136,6 +136,10 @@ main:focus:not(:focus-visible) {
   outline: none;
 }
 
+.js .crawler-fallback {
+  display: none;
+}
+
 .skip-link {
   position: absolute;
   inset-inline-start: 1rem;

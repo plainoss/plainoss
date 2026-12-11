@@ -458,6 +458,27 @@ function render(
       ? "Page not found — PlainOSS"
       : "PlainOSS — Free, open-source apps";
 
+  let canonical = document.querySelector<HTMLLinkElement>(
+    'link[rel="canonical"]',
+  );
+  if (isNotFound) {
+    canonical?.remove();
+  } else {
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = app
+      ? `https://plainoss.app/${app.slug}`
+      : "https://plainoss.app/";
+  }
+
+  const robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+  if (robots) {
+    robots.content = isNotFound ? "noindex, follow" : "index, follow";
+  }
+
   root.innerHTML =
     renderHeader(currentTheme) +
     (app

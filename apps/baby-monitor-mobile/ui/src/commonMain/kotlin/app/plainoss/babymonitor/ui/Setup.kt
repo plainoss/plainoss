@@ -449,6 +449,7 @@ fun ParentScanScreen(
         joinJob?.cancel()
         val seq = ++joinSeq
         busy = true
+        waiting = null
         error = null
         joinJob = scope.launch {
             try {
@@ -580,6 +581,7 @@ fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (r
         joinJob?.cancel()
         val seq = ++joinSeq
         busy = true
+        waiting = null
         error = null
         joinJob = scope.launch {
             try {

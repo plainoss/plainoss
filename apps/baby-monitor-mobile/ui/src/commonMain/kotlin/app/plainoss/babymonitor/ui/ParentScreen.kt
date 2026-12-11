@@ -486,7 +486,12 @@ private fun VideoBox(
                 .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xB3000000)))),
         )
         // One-time subtle hint that pinch & double-tap zoom are available (drawn above the bottom scrim).
-        AnimatedVisibility(ui.videoActive && showZoomHint, Modifier.align(Alignment.BottomCenter).padding(bottom = 52.dp), enter = fadeIn(), exit = fadeOut()) {
+        AnimatedVisibility(
+            ui.videoActive && showZoomHint,
+            (if (fullScreen) Modifier.windowInsetsPadding(WindowInsets.safeDrawing) else Modifier).align(Alignment.BottomCenter).padding(bottom = 52.dp),
+            enter = fadeIn(),
+            exit = fadeOut(),
+        ) {
             Chip(stringResource(Res.string.video_zoom_hint), color = Color.White, background = Color(0x99000000))
         }
         val state = if (ui.alert != null) SessionState.ALERT else ui.state

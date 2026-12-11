@@ -2,6 +2,8 @@
 
 package app.plainoss.arruler.platform
 
+import androidx.compose.ui.InternalComposeUiApi
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.unit.Density
 import app.plainoss.arruler.ar.ArFrame
 import app.plainoss.arruler.ar.ArKitSession
@@ -82,8 +84,12 @@ class IosMeasurementStoreTest {
         assertTrue(store.needsHistoryLimitChoice)
     }
 
+    @OptIn(InternalComposeUiApi::class)
     @Test
     fun photosAreSavedRenderedAndDeletedWithTheirRecords() = runBlocking {
+        // Compose Multiplatform 1.13 registers Skiko graphics when a ComposeContainer/scene starts;
+        // register it explicitly in this headless unit test before calling ImageBitmap/Canvas.
+        registerSkikoComposeImplementation()
         val store = store()
         val surface = Surface.makeRasterN32Premul(400, 800)
         surface.canvas.clear(Color.makeRGB(90, 120, 150))

@@ -19,18 +19,18 @@ class RemoteVideoHandle(eglContext: EglBase.Context, private val track: VideoTra
     private var disposed = false
     private val sinks = mutableSetOf<VideoSink>()
 
-    override fun attach(sink: VideoSink) = synchronized(lock) {
+    override fun attach(sink: VideoSink): Unit = synchronized(lock) {
         if (disposed || !sinks.add(sink)) return
         track.addSink(sink)
     }
 
-    override fun detach(sink: VideoSink) = synchronized(lock) {
+    override fun detach(sink: VideoSink): Unit = synchronized(lock) {
         if (!sinks.remove(sink) || disposed) return
         track.removeSink(sink)
     }
 
     /** Called by the peer before it disposes the track. */
-    fun dispose() = synchronized(lock) {
+    fun dispose(): Unit = synchronized(lock) {
         if (disposed) return
         disposed = true
         sinks.forEach { runCatching { track.removeSink(it) } }

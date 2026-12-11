@@ -59,7 +59,7 @@ class NurseryMic(private val context: Context) {
     }
 
     /** A call is about to capture the microphone: release it now so WebRTC gets a clean start. */
-    fun handOverToCall() = synchronized(lock) {
+    fun handOverToCall(): Unit = synchronized(lock) {
         if (webRtcRecording) return
         handingOver = true
         reconcile()

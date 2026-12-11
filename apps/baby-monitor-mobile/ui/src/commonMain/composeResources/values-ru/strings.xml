@@ -111,7 +111,7 @@
     <string name="hears_detail_open">Подробнее</string>
     <string name="hears_detail_waiting">Ждём телефон в детской…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">Названия взяты из звуковой модели YAMNet и даны на английском.</string>
+    <string name="hears_detail_note">Названия звуков определяются автоматически и показываются на английском.</string>
     <string name="percent">%1$d%</string>
     <string name="tonight">Сегодня ночью</string>
     <string name="started_monitoring">Наблюдение начато</string>
@@ -157,7 +157,7 @@
     <string name="set_alerts">Оповещения</string>
     <string name="set_alert_style">Звук оповещения</string>
     <string name="set_alert_loud">Громкий сигнал</string>
-    <string name="set_alert_gentle">Мягкий звон и вибрация</string>
+    <string name="set_alert_gentle">Мягкий сигнал</string>
     <string name="set_test_alarm">Проверить сигнал</string>
     <string name="set_minutes">%1$d мин</string>
     <string name="set_video">Видео</string>
@@ -165,14 +165,14 @@
     <string name="set_display">Экран</string>
     <string name="set_night_mode">Ночные цвета</string>
     <string name="set_show_hears">Показывать, что слышно в детской</string>
-    <string name="set_show_hears_body">Подпись звука на мониторе. Нажмите на неё, чтобы увидеть главные звуки, которые слышит телефон в детской. Он отправляет их, только пока они показаны.</string>
+    <string name="set_show_hears_body">Подпись звука на экране монитора. Нажмите для подробностей. Работает только пока экран открыт.</string>
     <string name="set_night_auto">Автоматически</string>
     <string name="set_night_on">Всегда</string>
     <string name="set_night_off">Выкл.</string>
     <string name="set_unpair_nursery">Отвязать все телефоны</string>
     <string name="set_unpair_confirm">Отвязать? Для наблюдения снова понадобится отсканировать код.</string>
     <string name="set_about">О приложении</string>
-    <string name="set_privacy">Конфиденциальность: без аккаунта, рекламы и аналитики. Звук и видео идут напрямую между вашими телефонами в зашифрованном виде. Небольшой сервис Cloudflare лишь помогает телефонам найти друг друга.</string>
+    <string name="set_privacy">Приватность: без аккаунта, рекламы и аналитики. Звук и видео передаются напрямую между телефонами в зашифрованном виде. Небольшой сервер лишь помогает им найти друг друга.</string>
     <string name="set_safety">Не медицинское устройство. Не следит за дыханием и не предотвращает синдром внезапной детской смерти. Держите телефон и кабель вне досягаемости малыша.</string>
     <string name="set_reliability">Проверка надёжности</string>
     <string name="set_battery_ok">Ограничения батареи: выкл.</string>
@@ -337,4 +337,9 @@
     <string name="video_zoom_hint">Сведите пальцы или нажмите дважды для зума</string>
     <string name="alert_going_sub">Без звука 10 мин</string>
     <string name="alert_snooze_sub">Без сигналов</string>
+    <string name="set_rename">Переименовать</string>
+    <string name="save">Сохранить</string>
+    <string name="set_phone_name_label">Имя телефона</string>
+    <string name="set_night_mode_body">Тёмный красно-чёрный экран во время ночного наблюдения.</string>
+    <string name="set_fullscreen_limited">Сигналы на экране блокировки отключены</string>
 </resources>

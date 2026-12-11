@@ -126,7 +126,7 @@
     <string name="hears_detail_open">Details</string>
     <string name="hears_detail_waiting">Warte auf das Kinderzimmer-Handy…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">Die Namen stammen vom Geräuschmodell YAMNet und sind auf Englisch.</string>
+    <string name="hears_detail_note">Geräuschnamen werden automatisch erkannt und auf Englisch angezeigt.</string>
     <string name="percent">%1$d %</string>
     <string name="tonight">Heute Nacht</string>
     <string name="started_monitoring">Überwachung gestartet</string>
@@ -180,7 +180,7 @@
     <string name="set_alerts">Alarme</string>
     <string name="set_alert_style">Alarmton</string>
     <string name="set_alert_loud">Lauter Alarm</string>
-    <string name="set_alert_gentle">Sanfter Ton und Vibration</string>
+    <string name="set_alert_gentle">Sanfter Ton</string>
     <string name="set_test_alarm">Alarm testen</string>
     <!-- %1$d minutes. -->
     <string name="set_minutes">%1$d min</string>
@@ -189,14 +189,14 @@
     <string name="set_display">Anzeige</string>
     <string name="set_night_mode">Nachtfarben</string>
     <string name="set_show_hears">Zeigen, was im Kinderzimmer zu hören ist</string>
-    <string name="set_show_hears_body">Ein Geräusch-Hinweis auf dem Monitor. Antippen zeigt die häufigsten Geräusche, die das Kinderzimmer-Handy hört. Es sendet sie nur, solange sie angezeigt werden.</string>
+    <string name="set_show_hears_body">Ein Geräuschhinweis auf dem Monitor. Zum Öffnen antippen. Läuft nur bei geöffnetem Monitor.</string>
     <string name="set_night_auto">Automatisch</string>
     <string name="set_night_on">Immer</string>
     <string name="set_night_off">Aus</string>
     <string name="set_unpair_nursery">Alle Handys entkoppeln</string>
     <string name="set_unpair_confirm">Entkoppeln? Zum Überwachen musst du dann wieder einen Code scannen.</string>
     <string name="set_about">Info</string>
-    <string name="set_privacy">Datenschutz: kein Konto, keine Werbung, kein Tracking. Ton und Video gehen verschlüsselt direkt zwischen deinen Handys hin und her. Ein kleiner Cloudflare-Dienst hilft den Handys nur, sich zu finden.</string>
+    <string name="set_privacy">Datenschutz: kein Konto, keine Werbung, kein Tracking. Ton und Video gehen verschlüsselt direkt zwischen deinen Handys. Ein kleiner Vermittlungsdienst hilft ihnen nur, sich zu finden.</string>
     <string name="set_safety">Kein Medizinprodukt. Die App überwacht nicht die Atmung und verhindert keinen plötzlichen Kindstod. Halte das Handy und sein Kabel außer Reichweite deines Babys.</string>
     <string name="set_reliability">Zuverlässigkeit prüfen</string>
     <string name="set_battery_ok">Akku-Einschränkungen: aus</string>
@@ -362,4 +362,9 @@
     <string name="video_zoom_hint">Zum Zoomen aufziehen oder doppelt tippen</string>
     <string name="alert_going_sub">10 Min. stumm</string>
     <string name="alert_snooze_sub">Keine Alarme</string>
+    <string name="set_rename">Umbenennen</string>
+    <string name="save">Speichern</string>
+    <string name="set_phone_name_label">Name des Handys</string>
+    <string name="set_night_mode_body">Gedimmter rot-schwarzer Bildschirm beim nächtlichen Überwachen.</string>
+    <string name="set_fullscreen_limited">Alarme auf dem Sperrbildschirm sind aus</string>
 </resources>

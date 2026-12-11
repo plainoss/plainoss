@@ -97,12 +97,15 @@ fun babyPhoneLabel(pairing: ParentPairing, paired: List<ParentPairing>): String 
 
 /**
  * How each paired parent phone is called on the baby phone (its settings and "Listened to by"), keyed by device id:
- * its own name when it has a useful one, else "Parent phone"; repeats numbered in pairing order ("Parent phone (2)").
+ * a user-chosen label first, else its own name when it has a useful one, else "Parent phone"; repeats numbered in
+ * pairing order ("Parent phone (2)").
  */
 @Composable
-fun parentPhoneLabels(paired: List<DeviceInfo>): Map<String, String> {
+fun parentPhoneLabels(paired: List<DeviceInfo>, customNames: Map<String, String> = emptyMap()): Map<String, String> {
     val fallback = stringResource(Res.string.mode_parent)
-    return paired.map { it.id }.zip(numberRepeats(paired.map { friendlyName(it.name) ?: fallback })).toMap()
+    return paired.map { it.id }.zip(
+        numberRepeats(paired.map { customNames[it.id]?.takeIf { n -> n.isNotBlank() } ?: friendlyName(it.name) ?: fallback }),
+    ).toMap()
 }
 
 /** [names] in the same order, a name that repeats numbered from its second time on: "Baby phone", "Baby phone (2)". */

@@ -81,6 +81,10 @@ final class IosPermissions: NSObject, Permissions {
 
     func requestBatteryExemption() {}
 
+    func fullScreenAlertsAllowed() -> KotlinBoolean? { nil }
+
+    func requestFullScreenAlerts() {}
+
     static var microphoneGranted: Bool {
         if #available(iOS 17.0, *) {
             return AVAudioApplication.shared.recordPermission == .granted

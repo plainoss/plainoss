@@ -86,6 +86,8 @@ class NurseryPairingFlow(
     private val mayRun: () -> Boolean = { true },
     /** Monotonic, for the socket's heartbeats. */
     private val elapsed: () -> Long = clock,
+    /** Open a room socket to watch for pairing requests (false when NurseryEngine already holds the socket). */
+    private val watchSocket: Boolean = true,
 ) {
     private val _state = MutableStateFlow<NurseryPairingState>(NurseryPairingState.Preparing)
     val state: StateFlow<NurseryPairingState> = _state.asStateFlow()
@@ -104,7 +106,7 @@ class NurseryPairingFlow(
                 val known = room.parents.map { it.id }.toSet()
                 val qr = PairingInvite.create(room.roomId)
                 var expiresAt = open(qr, PairingVia.QR)
-                watchForParent(room.roomId, known)
+                if (watchSocket) watchForParent(room.roomId, known)
                 _state.update { if (it is NurseryPairingState.Paired) it else NurseryPairingState.Ready(qr, expiresAt) }
                 while (true) {
                     // Renew a little before expiry so what is on screen always works.

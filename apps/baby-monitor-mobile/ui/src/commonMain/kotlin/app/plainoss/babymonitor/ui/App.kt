@@ -188,6 +188,7 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
                         Route.Settings -> SettingsScreen(
                             controller, onBack = { nav.back() },
                             onAddBabyPhone = { nav.go(Route.ParentScan) },
+                            onAddParentPhone = { nav.go(Route.NurseryPair) },
                         )
                     }
                 }

@@ -248,4 +248,8 @@ interface Permissions {
     fun batteryOptimized(): Boolean?
     /** Android: asks to be exempt from battery optimisation. */
     fun requestBatteryExemption()
+    /** Android 14+: whether lock-screen full-screen alarm alerts are allowed (null when not applicable). */
+    fun fullScreenAlertsAllowed(): Boolean?
+    /** Android 14+: opens the OS toggle for full-screen alarm notifications. */
+    fun requestFullScreenAlerts()
 }

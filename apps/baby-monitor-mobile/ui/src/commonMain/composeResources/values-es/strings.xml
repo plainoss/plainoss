@@ -126,7 +126,7 @@
     <string name="hears_detail_open">Detalles</string>
     <string name="hears_detail_waiting">Esperando al teléfono del bebé…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">Los nombres vienen del modelo de sonido YAMNet y están en inglés.</string>
+    <string name="hears_detail_note">Los nombres de sonidos se detectan automáticamente y se muestran en inglés.</string>
     <string name="percent">%1$d %</string>
     <string name="tonight">Esta noche</string>
     <string name="started_monitoring">Empezó la vigilancia</string>
@@ -180,7 +180,7 @@
     <string name="set_alerts">Alertas</string>
     <string name="set_alert_style">Sonido de alerta</string>
     <string name="set_alert_loud">Alarma fuerte</string>
-    <string name="set_alert_gentle">Tono suave y vibración</string>
+    <string name="set_alert_gentle">Tono suave</string>
     <string name="set_test_alarm">Probar la alarma</string>
     <!-- %1$d minutes. -->
     <string name="set_minutes">%1$d min</string>
@@ -189,14 +189,14 @@
     <string name="set_display">Pantalla</string>
     <string name="set_night_mode">Colores nocturnos</string>
     <string name="set_show_hears">Mostrar lo que se oye en el cuarto</string>
-    <string name="set_show_hears_body">Una etiqueta de sonido en el monitor. Tócala para ver los sonidos principales que oye el teléfono del bebé. Solo los envía mientras se muestran.</string>
+    <string name="set_show_hears_body">Una etiqueta de sonido en el monitor. Tócala para ver detalles. Solo funciona mientras está abierto.</string>
     <string name="set_night_auto">Automático</string>
     <string name="set_night_on">Siempre</string>
     <string name="set_night_off">Desactivados</string>
     <string name="set_unpair_nursery">Desvincular todos los teléfonos</string>
     <string name="set_unpair_confirm">¿Desvincular? Tendrás que volver a escanear un código para vigilar.</string>
     <string name="set_about">Información</string>
-    <string name="set_privacy">Privacidad: sin cuenta, sin anuncios, sin análisis. El sonido y el video van directamente de un teléfono a otro, cifrados. Un pequeño servicio de Cloudflare solo ayuda a que los teléfonos se encuentren.</string>
+    <string name="set_privacy">Privacidad: sin cuenta, sin anuncios, sin analítica. El audio y el video van cifrados directamente entre tus teléfonos. Un pequeño servicio de enlace solo les ayuda a encontrarse.</string>
     <string name="set_safety">No es un dispositivo médico. No controla la respiración ni previene la muerte súbita del lactante. Mantén el teléfono y su cable fuera del alcance de tu bebé.</string>
     <string name="set_reliability">Comprobar fiabilidad</string>
     <string name="set_battery_ok">Restricciones de batería: desactivadas</string>
@@ -362,4 +362,9 @@
     <string name="video_zoom_hint">Pellizca o toca dos veces para hacer zoom</string>
     <string name="alert_going_sub">Silenciar 10 min</string>
     <string name="alert_snooze_sub">Sin alarmas</string>
+    <string name="set_rename">Renombrar</string>
+    <string name="save">Guardar</string>
+    <string name="set_phone_name_label">Nombre del teléfono</string>
+    <string name="set_night_mode_body">Pantalla rojo y negro tenue al vigilar de noche.</string>
+    <string name="set_fullscreen_limited">Las alarmas en la pantalla de bloqueo están desactivadas</string>
 </resources>

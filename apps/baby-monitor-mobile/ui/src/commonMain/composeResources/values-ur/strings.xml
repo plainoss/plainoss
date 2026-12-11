@@ -111,7 +111,7 @@
     <string name="hears_detail_open">تفصیلات</string>
     <string name="hears_detail_waiting">بچے کے کمرے والے فون کا انتظار ہے…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">نام YAMNet آواز ماڈل سے لیے گئے ہیں اور انگریزی میں ہیں۔</string>
+    <string name="hears_detail_note">آوازوں کے نام خودکار طور پر پہچانے جاتے ہیں اور انگریزی میں دکھائے جاتے ہیں۔</string>
     <string name="percent">%1$d%</string>
     <string name="tonight">آج رات</string>
     <string name="started_monitoring">نگرانی شروع ہوئی</string>
@@ -157,7 +157,7 @@
     <string name="set_alerts">الرٹ</string>
     <string name="set_alert_style">الرٹ کی آواز</string>
     <string name="set_alert_loud">تیز الارم</string>
-    <string name="set_alert_gentle">ہلکی گھنٹی اور وائبریشن</string>
+    <string name="set_alert_gentle">ہلکی گھنٹی</string>
     <string name="set_test_alarm">الارم آزمائیں</string>
     <string name="set_minutes">%1$d منٹ</string>
     <string name="set_video">ویڈیو</string>
@@ -165,14 +165,14 @@
     <string name="set_display">ڈسپلے</string>
     <string name="set_night_mode">رات کے رنگ</string>
     <string name="set_show_hears">دکھائیں کہ بچے کے کمرے میں کیا سنائی دے رہا ہے</string>
-    <string name="set_show_hears_body">مانیٹر پر آواز کا لیبل۔ بچے کے کمرے والا فون جو نمایاں آوازیں سن رہا ہے، انہیں دیکھنے کے لیے اسے ٹیپ کریں۔ وہ انہیں صرف تب بھیجتا ہے جب یہ دکھائی جا رہی ہوں۔</string>
+    <string name="set_show_hears_body">مانیٹر پر آواز کا لیبل۔ تفصیل کے لیے ٹیپ کریں۔ صرف مانیٹر کھلا ہونے پر کام کرتا ہے۔</string>
     <string name="set_night_auto">خودکار</string>
     <string name="set_night_on">ہمیشہ</string>
     <string name="set_night_off">بند</string>
     <string name="set_unpair_nursery">تمام فون الگ کریں</string>
     <string name="set_unpair_confirm">الگ کریں؟ نگرانی کے لیے آپ کو دوبارہ کوڈ اسکین کرنا ہو گا۔</string>
     <string name="set_about">ایپ کے بارے میں</string>
-    <string name="set_privacy">پرائیویسی: کوئی اکاؤنٹ نہیں، کوئی اشتہار نہیں، کوئی اینالیٹکس نہیں۔ آواز اور ویڈیو انکرپٹ ہو کر سیدھے آپ کے فونز کے درمیان جاتے ہیں۔ Cloudflare کی ایک چھوٹی سروس صرف فونز کو ایک دوسرے کو ڈھونڈنے میں مدد دیتی ہے۔</string>
+    <string name="set_privacy">رازداری: کوئی اکاؤنٹ، اشتہار یا تجزیہ نہیں۔ آواز اور ویڈیو خفیہ طور پر براہِ راست آپ کے فونز کے درمیان جاتی ہیں۔ ایک چھوٹی ریلے سروس صرف فونز کو ایک دوسرے کو ڈھونڈنے میں مدد دیتی ہے۔</string>
     <string name="set_safety">یہ طبی آلہ نہیں ہے۔ یہ سانس کی نگرانی نہیں کرتا اور شیرخوار بچے کی اچانک موت کے سنڈروم (SIDS) سے نہیں بچاتا۔ فون اور اس کی کیبل بچے کی پہنچ سے دور رکھیں۔</string>
     <string name="set_reliability">بھروسے کی جانچ</string>
     <string name="set_battery_ok">بیٹری کی پابندیاں: بند</string>
@@ -337,4 +337,9 @@
     <string name="video_zoom_hint">زوم کرنے کے لیے چٹکی بھریں یا دو بار ٹیپ کریں</string>
     <string name="alert_going_sub">10 منٹ خاموش</string>
     <string name="alert_snooze_sub">کوئی الارم نہیں</string>
+    <string name="set_rename">نام بدلیں</string>
+    <string name="save">محفوظ کریں</string>
+    <string name="set_phone_name_label">فون کا نام</string>
+    <string name="set_night_mode_body">رات کو نگرانی کے دوران مدھم سرخ اور سیاہ اسکرین۔</string>
+    <string name="set_fullscreen_limited">لاک اسکرین الارم بند ہیں</string>
 </resources>

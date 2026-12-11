@@ -111,7 +111,7 @@
     <string name="hears_detail_open">వివరాలు</string>
     <string name="hears_detail_waiting">బేబీ ఫోన్ కోసం వేచి ఉంది…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">పేర్లు YAMNet సౌండ్ మోడల్ నుండి వస్తాయి, ఇంగ్లీష్‌లో ఉంటాయి.</string>
+    <string name="hears_detail_note">శబ్దాల పేర్లు స్వయంచాలకంగా గుర్తించబడి ఇంగ్లీషులో చూపబడతాయి.</string>
     <string name="percent">%1$d%</string>
     <string name="tonight">ఈ రాత్రి</string>
     <string name="started_monitoring">పర్యవేక్షణ మొదలైంది</string>
@@ -157,7 +157,7 @@
     <string name="set_alerts">అలర్ట్‌లు</string>
     <string name="set_alert_style">అలర్ట్ సౌండ్</string>
     <string name="set_alert_loud">పెద్ద అలారం</string>
-    <string name="set_alert_gentle">మృదువైన గంట, వైబ్రేషన్</string>
+    <string name="set_alert_gentle">మృదువైన గంట</string>
     <string name="set_test_alarm">అలారం టెస్ట్ చేయండి</string>
     <string name="set_minutes">%1$d నిమి.</string>
     <string name="set_video">వీడియో</string>
@@ -165,14 +165,14 @@
     <string name="set_display">డిస్‌ప్లే</string>
     <string name="set_night_mode">రాత్రి రంగులు</string>
     <string name="set_show_hears">బిడ్డ గదిలో ఏం వినిపిస్తోందో చూపించు</string>
-    <string name="set_show_hears_body">మానిటర్‌పై శబ్దం లేబుల్. బేబీ ఫోన్ వింటున్న ముఖ్యమైన శబ్దాల కోసం దాన్ని నొక్కండి. అవి చూపిస్తున్నప్పుడు మాత్రమే అది వాటిని పంపుతుంది.</string>
+    <string name="set_show_hears_body">మానిటర్‌లో శబ్ద లేబుల్. వివరాల కోసం ట్యాప్ చేయండి. మానిటర్ తెరిచి ఉన్నప్పుడు మాత్రమే పనిచేస్తుంది.</string>
     <string name="set_night_auto">ఆటోమేటిక్</string>
     <string name="set_night_on">ఎల్లప్పుడూ</string>
     <string name="set_night_off">ఆఫ్</string>
     <string name="set_unpair_nursery">అన్ని ఫోన్ల జత తీసివేయండి</string>
     <string name="set_unpair_confirm">జత తీసివేయాలా? పర్యవేక్షించడానికి మళ్లీ కోడ్ స్కాన్ చేయాల్సి ఉంటుంది.</string>
     <string name="set_about">పరిచయం</string>
-    <string name="set_privacy">గోప్యత: ఖాతా లేదు, ప్రకటనలు లేవు, అనలిటిక్స్ లేదు. సౌండ్, వీడియో ఎన్‌క్రిప్ట్ అయి మీ ఫోన్ల మధ్య నేరుగా వెళ్తాయి. ఒక చిన్న Cloudflare సర్వీస్ ఫోన్లు ఒకదాన్నొకటి కనుగొనడానికి మాత్రమే సహాయపడుతుంది.</string>
+    <string name="set_privacy">గోప్యత: ఖాతా, ప్రకటనలు, విశ్లేషణలు లేవు. శబ్దం మరియు వీడియో ఎన్‌క్రిప్ట్ అయి నేరుగా మీ ఫోన్ల మధ్య వెళ్తాయి. ఒక చిన్న రిలే సేవ ఫోన్లు ఒకదాన్ని ఒకటి కనుగొనడానికి మాత్రమే సహాయపడుతుంది.</string>
     <string name="set_safety">ఇది వైద్య పరికరం కాదు. ఇది శ్వాసను పర్యవేక్షించదు, ఆకస్మిక శిశు మరణ సిండ్రోమ్‌ను (SIDS) నివారించదు. ఫోన్‌ను, దాని కేబుల్‌ను బిడ్డకు అందకుండా ఉంచండి.</string>
     <string name="set_reliability">విశ్వసనీయత చెక్</string>
     <string name="set_battery_ok">బ్యాటరీ పరిమితులు: ఆఫ్</string>
@@ -337,4 +337,9 @@
     <string name="video_zoom_hint">జూమ్ చేయడానికి పించ్ లేదా డబుల్-ట్యాప్ చేయండి</string>
     <string name="alert_going_sub">10 నిమి. మ్యూట్</string>
     <string name="alert_snooze_sub">అలారాలు లేవు</string>
+    <string name="set_rename">పేరు మార్చు</string>
+    <string name="save">సేవ్ చేయి</string>
+    <string name="set_phone_name_label">ఫోన్ పేరు</string>
+    <string name="set_night_mode_body">రాత్రి పర్యవేక్షణలో మసకబారిన ఎరుపు-నలుపు స్క్రీన్.</string>
+    <string name="set_fullscreen_limited">లాక్-స్క్రీన్ అలారాలు ఆఫ్‌లో ఉన్నాయి</string>
 </resources>

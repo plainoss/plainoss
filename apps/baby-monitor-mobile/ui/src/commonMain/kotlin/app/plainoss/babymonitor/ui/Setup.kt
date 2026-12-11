@@ -129,13 +129,14 @@ private fun InterruptedNote(session: RunningSession, now: Long, onStartAgain: ()
     }
 }
 
-/** A start screen's header: back to the mode screen, which phone this is, and the settings. */
+/** A start screen's header: back to the mode screen, which phone this is, optional extra action, and the settings. */
 @Composable
-fun ModeHeader(icon: BmIcon, title: String, onBack: () -> Unit, onSettings: () -> Unit) {
+fun ModeHeader(icon: BmIcon, title: String, onBack: () -> Unit, onSettings: () -> Unit, extra: (@Composable () -> Unit)? = null) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         RoundIcon(BmIcon.BACK, stringResource(Res.string.mode_back), onBack, background = Bm.c.bg)
         Icon(icon, Bm.c.accent, 24.dp)
         Text(title, Modifier.padding(start = 10.dp).weight(1f), style = MaterialTheme.typography.titleMedium, color = Bm.c.fg)
+        extra?.invoke()
         RoundIcon(BmIcon.GEAR, stringResource(Res.string.settings), onSettings, background = Bm.c.bg)
     }
 }

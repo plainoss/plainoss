@@ -111,7 +111,7 @@
     <string name="hears_detail_open">Detail</string>
     <string name="hears_detail_waiting">Menunggu ponsel bayi…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">Nama berasal dari model suara YAMNet dan dalam bahasa Inggris.</string>
+    <string name="hears_detail_note">Nama suara dideteksi otomatis dan ditampilkan dalam bahasa Inggris.</string>
     <string name="percent">%1$d%</string>
     <string name="tonight">Malam ini</string>
     <string name="started_monitoring">Mulai memantau</string>
@@ -157,7 +157,7 @@
     <string name="set_alerts">Peringatan</string>
     <string name="set_alert_style">Suara peringatan</string>
     <string name="set_alert_loud">Alarm keras</string>
-    <string name="set_alert_gentle">Nada lembut dan getar</string>
+    <string name="set_alert_gentle">Dering lembut</string>
     <string name="set_test_alarm">Uji alarm</string>
     <string name="set_minutes">%1$d mnt</string>
     <string name="set_video">Video</string>
@@ -165,14 +165,14 @@
     <string name="set_display">Tampilan</string>
     <string name="set_night_mode">Warna malam</string>
     <string name="set_show_hears">Tampilkan yang terdengar di kamar bayi</string>
-    <string name="set_show_hears_body">Label suara di layar monitor. Ketuk untuk melihat suara teratas yang didengar ponsel bayi. Ponsel bayi hanya mengirimnya selama ditampilkan.</string>
+    <string name="set_show_hears_body">Label suara di monitor. Ketuk untuk detail. Hanya aktif saat monitor terbuka.</string>
     <string name="set_night_auto">Otomatis</string>
     <string name="set_night_on">Selalu</string>
     <string name="set_night_off">Mati</string>
     <string name="set_unpair_nursery">Putuskan semua ponsel</string>
     <string name="set_unpair_confirm">Putuskan? Anda perlu memindai kode lagi untuk memantau.</string>
     <string name="set_about">Tentang</string>
-    <string name="set_privacy">Privasi: tanpa akun, tanpa iklan, tanpa analitik. Suara dan video langsung dikirim antarponsel Anda, terenkripsi. Layanan kecil Cloudflare hanya membantu ponsel saling menemukan.</string>
+    <string name="set_privacy">Privasi: tanpa akun, iklan, atau analitik. Suara dan video dikirim langsung antar ponsel Anda secara terenkripsi. Layanan relai kecil hanya membantu kedua ponsel saling menemukan.</string>
     <string name="set_safety">Bukan alat medis. Aplikasi ini tidak memantau napas atau mencegah sindrom kematian bayi mendadak (SIDS). Jauhkan ponsel dan kabelnya dari jangkauan bayi Anda.</string>
     <string name="set_reliability">Cek keandalan</string>
     <string name="set_battery_ok">Batasan baterai: mati</string>
@@ -337,4 +337,9 @@
     <string name="video_zoom_hint">Cubit atau ketuk dua kali untuk memperbesar</string>
     <string name="alert_going_sub">Bisukan 10 mnt</string>
     <string name="alert_snooze_sub">Tanpa alarm</string>
+    <string name="set_rename">Ubah nama</string>
+    <string name="save">Simpan</string>
+    <string name="set_phone_name_label">Nama ponsel</string>
+    <string name="set_night_mode_body">Layar merah-hitam redup saat memantau di malam hari.</string>
+    <string name="set_fullscreen_limited">Alarm layar kunci nonaktif</string>
 </resources>

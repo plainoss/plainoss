@@ -126,7 +126,7 @@
     <string name="hears_detail_open">Détails</string>
     <string name="hears_detail_waiting">En attente du téléphone bébé…</string>
     <!-- YAMNet is the name of the sound model; keep it as is. -->
-    <string name="hears_detail_note">Les noms viennent du modèle sonore YAMNet et sont en anglais.</string>
+    <string name="hears_detail_note">Les noms des sons sont détectés automatiquement et affichés en anglais.</string>
     <string name="percent">%1$d %</string>
     <string name="tonight">Cette nuit</string>
     <string name="started_monitoring">Début de la surveillance</string>
@@ -180,7 +180,7 @@
     <string name="set_alerts">Alertes</string>
     <string name="set_alert_style">Son d'alerte</string>
     <string name="set_alert_loud">Alarme forte</string>
-    <string name="set_alert_gentle">Carillon doux et vibration</string>
+    <string name="set_alert_gentle">Carillon doux</string>
     <string name="set_test_alarm">Tester l'alarme</string>
     <!-- %1$d minutes. -->
     <string name="set_minutes">%1$d min</string>
@@ -189,14 +189,14 @@
     <string name="set_display">Affichage</string>
     <string name="set_night_mode">Couleurs de nuit</string>
     <string name="set_show_hears">Afficher ce qu'on entend dans la chambre</string>
-    <string name="set_show_hears_body">Une étiquette de son sur le moniteur. Touchez-la pour voir les principaux sons qu’entend le téléphone bébé. Il ne les envoie que lorsqu’ils sont affichés.</string>
+    <string name="set_show_hears_body">Une étiquette sonore sur le moniteur. Touchez-la pour les détails. Actif uniquement écran ouvert.</string>
     <string name="set_night_auto">Automatique</string>
     <string name="set_night_on">Toujours</string>
     <string name="set_night_off">Désactivées</string>
     <string name="set_unpair_nursery">Dissocier tous les téléphones</string>
     <string name="set_unpair_confirm">Dissocier ? Il faudra scanner un nouveau code pour reprendre la surveillance.</string>
     <string name="set_about">À propos</string>
-    <string name="set_privacy">Confidentialité : aucun compte, aucune publicité, aucune statistique. Le son et la vidéo passent directement d'un téléphone à l'autre, chiffrés. Un petit service Cloudflare aide seulement les téléphones à se trouver.</string>
+    <string name="set_privacy">Confidentialité : aucun compte, aucune pub, aucun suivi. L'audio et la vidéo circulent chiffrés directement entre vos téléphones. Un petit service relais les aide seulement à se trouver.</string>
     <string name="set_safety">Ce n'est pas un dispositif médical. Il ne surveille pas la respiration et ne prévient pas la mort subite du nourrisson. Gardez le téléphone et son câble hors de portée de votre bébé.</string>
     <string name="set_reliability">Vérification de fiabilité</string>
     <string name="set_battery_ok">Restrictions de batterie : désactivées</string>
@@ -362,4 +362,9 @@
     <string name="video_zoom_hint">Pincez ou touchez deux fois pour zoomer</string>
     <string name="alert_going_sub">Muet 10 min</string>
     <string name="alert_snooze_sub">Sans alarme</string>
+    <string name="set_rename">Renommer</string>
+    <string name="save">Enregistrer</string>
+    <string name="set_phone_name_label">Nom du téléphone</string>
+    <string name="set_night_mode_body">Écran rouge et noir tamisé pendant la surveillance de nuit.</string>
+    <string name="set_fullscreen_limited">Les alarmes sur l'écran verrouillé sont désactivées</string>
 </resources>

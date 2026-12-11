@@ -332,4 +332,9 @@
     <string name="cry_missed_body">எச்சரிக்கை சென்றடைவதற்கு முன்பே அது முடிந்துவிட்டது. இது இன்றிரவின் பதிவில் உள்ளது.</string>
     <string name="light_brightness">பிரகாசம்</string>
     <string name="pair_new_code">புதிய குறியீட்டைப் பெறுக</string>
+    <string name="home_nursery_ready">கேட்கத் தயார்</string>
+    <string name="nursery_tap_hint">கட்டுப்பாடுகளுக்கு எங்கும் தட்டவும்</string>
+    <string name="video_zoom_hint">பெரிதாக்க கிள்ளவும் அல்லது இருமுறை தட்டவும்</string>
+    <string name="alert_going_sub">10 நிமி. அமைதி</string>
+    <string name="alert_snooze_sub">அலாரம் இல்லை</string>
 </resources>

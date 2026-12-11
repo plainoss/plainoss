@@ -332,4 +332,9 @@
     <string name="cry_missed_body">Всё закончилось раньше, чем дошло оповещение. Это есть в журнале ночи.</string>
     <string name="light_brightness">Яркость</string>
     <string name="pair_new_code">Получить новый код</string>
+    <string name="home_nursery_ready">Готов слушать</string>
+    <string name="nursery_tap_hint">Нажмите на экран для управления</string>
+    <string name="video_zoom_hint">Сведите пальцы или нажмите дважды для зума</string>
+    <string name="alert_going_sub">Без звука 10 мин</string>
+    <string name="alert_snooze_sub">Без сигналов</string>
 </resources>

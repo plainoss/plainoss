@@ -357,4 +357,9 @@
     <string name="cry_missed_body">通知が届く前に終わりました。今夜の記録に残っています。</string>
     <string name="light_brightness">明るさ</string>
     <string name="pair_new_code">新しいコードを取得</string>
+    <string name="home_nursery_ready">見守りの準備完了</string>
+    <string name="nursery_tap_hint">操作するには画面をタップ</string>
+    <string name="video_zoom_hint">ピンチまたはダブルタップで拡大</string>
+    <string name="alert_going_sub">10分間ミュート</string>
+    <string name="alert_snooze_sub">アラームなし</string>
 </resources>

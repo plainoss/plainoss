@@ -332,4 +332,9 @@
     <string name="cry_missed_body">सूचना पोहोचण्यापूर्वीच ते संपले. ते आजच्या रात्रीच्या नोंदीत आहे.</string>
     <string name="light_brightness">चमक</string>
     <string name="pair_new_code">नवीन कोड मिळवा</string>
+    <string name="home_nursery_ready">ऐकण्यासाठी तयार</string>
+    <string name="nursery_tap_hint">नियंत्रणांसाठी कुठेही टॅप करा</string>
+    <string name="video_zoom_hint">झूम करण्यासाठी पिंच किंवा डबल-टॅप करा</string>
+    <string name="alert_going_sub">10 मि. म्यूट</string>
+    <string name="alert_snooze_sub">अलार्म नाही</string>
 </resources>

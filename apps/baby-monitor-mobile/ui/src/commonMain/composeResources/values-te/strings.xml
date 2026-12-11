@@ -332,4 +332,9 @@
     <string name="cry_missed_body">హెచ్చరిక చేరేలోపే అది ముగిసింది. ఇది ఈ రాత్రి లాగ్‌లో ఉంది.</string>
     <string name="light_brightness">ప్రకాశం</string>
     <string name="pair_new_code">కొత్త కోడ్ పొందండి</string>
+    <string name="home_nursery_ready">వినడానికి సిద్ధంగా ఉంది</string>
+    <string name="nursery_tap_hint">నియంత్రణల కోసం ఎక్కడైనా ట్యాప్ చేయండి</string>
+    <string name="video_zoom_hint">జూమ్ చేయడానికి పించ్ లేదా డబుల్-ట్యాప్ చేయండి</string>
+    <string name="alert_going_sub">10 నిమి. మ్యూట్</string>
+    <string name="alert_snooze_sub">అలారాలు లేవు</string>
 </resources>

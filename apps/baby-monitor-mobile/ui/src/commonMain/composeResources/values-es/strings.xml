@@ -357,4 +357,9 @@
     <string name="cry_missed_body">Terminó antes de que llegara el aviso. Está en el registro de esta noche.</string>
     <string name="light_brightness">Brillo</string>
     <string name="pair_new_code">Obtener un código nuevo</string>
+    <string name="home_nursery_ready">Listo para escuchar</string>
+    <string name="nursery_tap_hint">Toca en cualquier lugar para ver los controles</string>
+    <string name="video_zoom_hint">Pellizca o toca dos veces para hacer zoom</string>
+    <string name="alert_going_sub">Silenciar 10 min</string>
+    <string name="alert_snooze_sub">Sin alarmas</string>
 </resources>

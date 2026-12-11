@@ -357,4 +357,9 @@
     <string name="cry_missed_body">提醒送达前就已结束。已记录在今晚的日志中。</string>
     <string name="light_brightness">亮度</string>
     <string name="pair_new_code">获取新代码</string>
+    <string name="home_nursery_ready">准备就绪</string>
+    <string name="nursery_tap_hint">轻触屏幕任意位置显示控制</string>
+    <string name="video_zoom_hint">双指缩放或双击放大</string>
+    <string name="alert_going_sub">静音 10 分钟</string>
+    <string name="alert_snooze_sub">暂停警报</string>
 </resources>

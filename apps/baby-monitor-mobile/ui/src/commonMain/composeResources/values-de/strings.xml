@@ -357,4 +357,9 @@
     <string name="cry_missed_body">Es war vorbei, bevor die Meldung durchkam. Es steht im Protokoll der Nacht.</string>
     <string name="light_brightness">Helligkeit</string>
     <string name="pair_new_code">Neuen Code holen</string>
+    <string name="home_nursery_ready">Bereit zum Zuhören</string>
+    <string name="nursery_tap_hint">Für Bedienung irgendwo tippen</string>
+    <string name="video_zoom_hint">Zum Zoomen aufziehen oder doppelt tippen</string>
+    <string name="alert_going_sub">10 Min. stumm</string>
+    <string name="alert_snooze_sub">Keine Alarme</string>
 </resources>

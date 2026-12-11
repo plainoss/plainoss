@@ -357,4 +357,9 @@
     <string name="cry_missed_body">Đã kết thúc trước khi cảnh báo kịp đến. Đã ghi trong nhật ký đêm nay.</string>
     <string name="light_brightness">Độ sáng</string>
     <string name="pair_new_code">Lấy mã mới</string>
+    <string name="home_nursery_ready">Sẵn sàng lắng nghe</string>
+    <string name="nursery_tap_hint">Chạm vào bất kỳ đâu để hiện điều khiển</string>
+    <string name="video_zoom_hint">Chụm hoặc chạm hai lần để phóng to</string>
+    <string name="alert_going_sub">Tắt tiếng 10 phút</string>
+    <string name="alert_snooze_sub">Không báo động</string>
 </resources>

@@ -332,4 +332,9 @@
     <string name="cry_missed_body">الرٹ پہنچنے سے پہلے ہی یہ ختم ہو گیا۔ یہ آج رات کے لاگ میں ہے۔</string>
     <string name="light_brightness">چمک</string>
     <string name="pair_new_code">نیا کوڈ حاصل کریں</string>
+    <string name="home_nursery_ready">سننے کے لیے تیار</string>
+    <string name="nursery_tap_hint">کنٹرولز کے لیے کہیں بھی ٹیپ کریں</string>
+    <string name="video_zoom_hint">زوم کرنے کے لیے چٹکی بھریں یا دو بار ٹیپ کریں</string>
+    <string name="alert_going_sub">10 منٹ خاموش</string>
+    <string name="alert_snooze_sub">کوئی الارم نہیں</string>
 </resources>

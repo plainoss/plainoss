@@ -357,4 +357,9 @@
     <string name="cry_missed_body">Era finito prima che l'avviso potesse arrivare. È nel registro di stanotte.</string>
     <string name="light_brightness">Luminosità</string>
     <string name="pair_new_code">Ottieni un nuovo codice</string>
+    <string name="home_nursery_ready">Pronto ad ascoltare</string>
+    <string name="nursery_tap_hint">Tocca ovunque per i controlli</string>
+    <string name="video_zoom_hint">Pizzica o tocca due volte per ingrandire</string>
+    <string name="alert_going_sub">Muto 10 min</string>
+    <string name="alert_snooze_sub">Nessun allarme</string>
 </resources>

@@ -332,4 +332,9 @@
     <string name="cry_missed_body">अलर्ट पहुँचने से पहले ही यह खत्म हो गया। यह आज रात के लॉग में है।</string>
     <string name="light_brightness">चमक</string>
     <string name="pair_new_code">नया कोड प्राप्त करें</string>
+    <string name="home_nursery_ready">सुनने के लिए तैयार</string>
+    <string name="nursery_tap_hint">नियंत्रणों के लिए कहीं भी टैप करें</string>
+    <string name="video_zoom_hint">ज़ूम करने के लिए पिंच या डबल-टैप करें</string>
+    <string name="alert_going_sub">10 मि. म्यूट</string>
+    <string name="alert_snooze_sub">कोई अलार्म नहीं</string>
 </resources>

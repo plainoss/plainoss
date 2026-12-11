@@ -332,4 +332,9 @@
     <string name="cry_missed_body">Uyarı ulaşamadan bitti. Bu gecenin kaydında var.</string>
     <string name="light_brightness">Parlaklık</string>
     <string name="pair_new_code">Yeni kod al</string>
+    <string name="home_nursery_ready">Dinlemeye hazır</string>
+    <string name="nursery_tap_hint">Kontroller için herhangi bir yere dokunun</string>
+    <string name="video_zoom_hint">Yakınlaştırmak için sıkıştırın veya çift dokunun</string>
+    <string name="alert_going_sub">10 dk sessiz</string>
+    <string name="alert_snooze_sub">Alarm yok</string>
 </resources>

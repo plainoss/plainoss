@@ -332,4 +332,9 @@
     <string name="cry_missed_body">Sudah selesai sebelum peringatan sampai. Tercatat di log malam ini.</string>
     <string name="light_brightness">Kecerahan</string>
     <string name="pair_new_code">Dapatkan kode baru</string>
+    <string name="home_nursery_ready">Siap mendengarkan</string>
+    <string name="nursery_tap_hint">Ketuk di mana saja untuk kontrol</string>
+    <string name="video_zoom_hint">Cubit atau ketuk dua kali untuk memperbesar</string>
+    <string name="alert_going_sub">Bisukan 10 mnt</string>
+    <string name="alert_snooze_sub">Tanpa alarm</string>
 </resources>

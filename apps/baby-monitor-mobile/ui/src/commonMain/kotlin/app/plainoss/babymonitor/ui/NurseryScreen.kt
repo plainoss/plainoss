@@ -165,6 +165,14 @@ fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views
                 Text(stringResource(Res.string.nursery_unpaired), color = Moonlight.alert, textAlign = TextAlign.Center)
             }
             Spacer(Modifier.weight(1f))
+            if (!awake) {
+                Small(
+                    stringResource(Res.string.nursery_tap_hint),
+                    Modifier.alpha(if (onGlow) 0.5f else 0.38f),
+                    color = if (onGlow) GLOW_INK else Moonlight.muted,
+                    align = TextAlign.Center,
+                )
+            }
             AnimatedVisibility(awake, enter = fadeIn(), exit = fadeOut()) {
                 Column(Modifier.widthIn(max = 420.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     if (ui.batteryPercent >= 0) {

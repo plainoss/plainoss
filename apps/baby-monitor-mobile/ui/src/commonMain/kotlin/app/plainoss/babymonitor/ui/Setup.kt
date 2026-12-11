@@ -18,8 +18,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -329,17 +331,23 @@ private fun QrFrame(content: @Composable () -> Unit) {
 fun NurseryPairedScreen(controller: AppController, views: PlatformViews, parentName: String, onStart: () -> Unit) {
     var check by remember { mutableStateOf(false) }
     if (check) return PreSessionCameraCheck(controller, views) { check = false }
-    Screen {
-        VSpace(16.dp)
-        SuccessBadge()
-        Title(if (friendlyName(parentName) != null) stringResource(Res.string.paired_with, parentName) else stringResource(Res.string.paired_title))
-        Body(stringResource(Res.string.paired_nursery_body))
-        ReliabilityCard(controller)
-        Tips()
-        Spacer(Modifier.weight(1f))
-        SecondaryButton(stringResource(Res.string.camera_check), { check = true })
-        PrimaryButton(stringResource(Res.string.start_listening), onStart)
-        Small(stringResource(Res.string.not_medical), Modifier.fillMaxWidth(), align = TextAlign.Center)
+    Screen(scroll = false) {
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            VSpace(8.dp)
+            SuccessBadge()
+            Title(if (friendlyName(parentName) != null) stringResource(Res.string.paired_with, parentName) else stringResource(Res.string.paired_title))
+            Body(stringResource(Res.string.paired_nursery_body))
+            ReliabilityCard(controller)
+            Tips()
+        }
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            SecondaryButton(stringResource(Res.string.camera_check), { check = true })
+            PrimaryButton(stringResource(Res.string.start_listening), onStart)
+            Small(stringResource(Res.string.not_medical), Modifier.fillMaxWidth(), align = TextAlign.Center)
+        }
     }
 }
 
@@ -380,7 +388,7 @@ private fun SuccessBadge() {
 private fun Tips() {
     Card {
         Text(stringResource(Res.string.setup_tips_title), style = MaterialTheme.typography.titleMedium, color = Bm.c.fg)
-        listOf(Res.string.tip_place, Res.string.tip_power, Res.string.tip_test).forEach {
+        listOf(Res.string.tip_place, Res.string.tip_power).forEach {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Box(Modifier.padding(top = 8.dp).size(6.dp).clip(CircleShape).background(Bm.c.accent))
                 Body(stringResource(it))
@@ -626,46 +634,44 @@ fun ParentPairedScreen(controller: AppController, roomId: String, onDone: () -> 
     var name by remember { mutableStateOf(controller.store.pairings.parent(roomId)?.babyName ?: "") }
     val scope = rememberCoroutineScope()
     val perms = controller.platform.permissions
-    Screen {
-        VSpace(16.dp)
-        SuccessBadge()
-        Title(stringResource(Res.string.paired_title))
-        Body(stringResource(Res.string.paired_parent_body))
-        OutlinedTextField(
-            value = name,
-            onValueChange = { name = it.take(40) },
-            label = { Text(stringResource(Res.string.baby_name_label)) },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
-            modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.medium,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = Bm.c.accent, unfocusedBorderColor = Bm.c.surface2,
-                focusedLabelColor = Bm.c.accent, cursorColor = Bm.c.accent,
-            ),
-        )
-        ReliabilityCard(controller)
-        Tips()
-        val gentle = controller.store.settings.style == app.plainoss.babymonitor.session.AlertStyle.GENTLE
-        SecondaryButton(stringResource(if (gentle) Res.string.set_test_gentle else Res.string.set_test_alarm), {
-            if (gentle) app.plainoss.babymonitor.session.gentleAlert(controller.platform)
-            else {
-                controller.testAlarm()
-            }
-        })
-        Spacer(Modifier.weight(1f))
-        // On to the start screen with this baby phone, which offers Start once it listens (it rarely does yet: it was
-        // just on its pairing screen).
-        PrimaryButton(stringResource(Res.string.done), {
-            controller.setBabyName(roomId, name)
-            controller.pickBabyPhone(roomId)
-            scope.launch {
-                if (!perms.has(Permission.NOTIFICATIONS)) perms.ask(Permission.NOTIFICATIONS)
-                onDone()
-            }
-        })
-        Small(stringResource(Res.string.not_medical), Modifier.fillMaxWidth(), align = TextAlign.Center)
+    Screen(scroll = false) {
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            VSpace(8.dp)
+            SuccessBadge()
+            Title(stringResource(Res.string.paired_title))
+            Body(stringResource(Res.string.paired_parent_body))
+            OutlinedTextField(
+                value = name,
+                onValueChange = { name = it.take(40) },
+                label = { Text(stringResource(Res.string.baby_name_label)) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.medium,
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = Bm.c.accent, unfocusedBorderColor = Bm.c.surface2,
+                    focusedLabelColor = Bm.c.accent, cursorColor = Bm.c.accent,
+                ),
+            )
+            ReliabilityCard(controller)
+        }
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            // On to the start screen with this baby phone, which offers Start once it listens (it rarely does yet: it was
+            // just on its pairing screen).
+            PrimaryButton(stringResource(Res.string.done), {
+                controller.setBabyName(roomId, name)
+                controller.pickBabyPhone(roomId)
+                scope.launch {
+                    if (!perms.has(Permission.NOTIFICATIONS)) perms.ask(Permission.NOTIFICATIONS)
+                    onDone()
+                }
+            })
+            Small(stringResource(Res.string.not_medical), Modifier.fillMaxWidth(), align = TextAlign.Center)
+        }
     }
 }
 
@@ -680,11 +686,8 @@ fun NurseryHomeScreen(controller: AppController, views: PlatformViews, onBack: (
     val perms = controller.platform.permissions
     Screen {
         Box(Modifier.padding(top = 8.dp)) { ModeHeader(BmIcon.CRIB, stringResource(Res.string.mode_baby), onBack, onSettings) }
-        VSpace(24.dp)
-        Box(Modifier.size(96.dp).clip(RoundedCornerShape(30.dp)).background(Bm.c.surface), contentAlignment = Alignment.Center) {
-            Icon(BmIcon.CRIB, Bm.c.accent, 44.dp)
-        }
-        Title(stringResource(Res.string.home_nursery_title))
+        VSpace(16.dp)
+        Title(stringResource(Res.string.home_nursery_ready))
         Body(stringResource(Res.string.home_nursery_body))
         ReliabilityCard(controller)
         Spacer(Modifier.weight(1f))

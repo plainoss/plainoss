@@ -56,7 +56,7 @@ val Horizon = BmColors(
     accent = Color(0xFFFF7A52),
     accentInk = Color(0xFF1A0800),
     alert = Color(0xFFFF4B3E),
-    ok = Color(0xFFC98A5A),
+    ok = Color(0xFF6B9E68),
     warn = Color(0xFFE0904C),
     night = true,
 )

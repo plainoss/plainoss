@@ -392,5 +392,10 @@
     <string name="cry_missed_body">It was over before the alert could get through. It's in tonight's log.</string>
     <string name="light_brightness">Brightness</string>
     <string name="pair_new_code">Get a new code</string>
+    <string name="home_nursery_ready">Ready to listen</string>
+    <string name="nursery_tap_hint">Tap anywhere for controls</string>
+    <string name="video_zoom_hint">Pinch or double-tap to zoom</string>
+    <string name="alert_going_sub">Mute 10 min</string>
+    <string name="alert_snooze_sub">No alarms</string>
 </resources>
 

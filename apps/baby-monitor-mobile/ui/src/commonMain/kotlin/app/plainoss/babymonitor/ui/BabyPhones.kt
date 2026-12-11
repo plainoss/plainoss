@@ -232,6 +232,7 @@ fun ParentHomeScreen(
                                 Small(stringResource(Res.string.picker_one_at_a_time, names), align = TextAlign.Center)
                             }
                         }
+                        ReliabilityCard(controller)
                         Small(stringResource(Res.string.not_medical), Modifier.fillMaxWidth(), align = TextAlign.Center)
                     }
                 }

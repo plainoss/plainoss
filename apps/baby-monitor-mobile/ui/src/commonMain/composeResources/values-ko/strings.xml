@@ -357,4 +357,9 @@
     <string name="cry_missed_body">알림이 전달되기 전에 끝났어요. 오늘 밤 기록에 있어요.</string>
     <string name="light_brightness">밝기</string>
     <string name="pair_new_code">새 코드 받기</string>
+    <string name="home_nursery_ready">들을 준비 완료</string>
+    <string name="nursery_tap_hint">제어하려면 화면을 탭하세요</string>
+    <string name="video_zoom_hint">두 손가락으로 펼치거나 두 번 탭해 확대</string>
+    <string name="alert_going_sub">10분 음소거</string>
+    <string name="alert_snooze_sub">경보 없음</string>
 </resources>

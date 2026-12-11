@@ -68,7 +68,7 @@ fun ConnIllustration(look: ConnLook, tint: Color, modifier: Modifier = Modifier)
         }
         drawPhone(left, phoneW, phoneH, s, c.surface, babyOutline)
         drawMiniBaby(left + Offset(phoneW / 2, phoneH / 2 - 4 * s), s, asleep, c.accent, c.night)
-        if (asleep) drawSleepZs(left + Offset(phoneW - 6 * s, 18 * s), s, zs, c.muted)
+        if (asleep) drawSleepZs(left + Offset(phoneW - 14 * s, 22 * s), s, zs, c.muted)
 
         val offline = look == ConnLook.OFFLINE
         val parentOutline = if (offline) tint.copy(alpha = 0.5f + 0.5f * pulse) else c.accent

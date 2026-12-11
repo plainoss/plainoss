@@ -792,7 +792,7 @@ class ScreensTest {
         waitForIdle()
         onNodeWithText("Paired").assertExists()
         onNode(hasSetTextAction()).performTextInput("Noah")
-        onNodeWithText("Done").performScrollTo().performClick()
+        onNodeWithText("Done").assertIsDisplayed().performClick()
         p.step(); waitForIdle()
         assertTrue(done)
         assertEquals(room, p.s.parent.state.value.homePick)

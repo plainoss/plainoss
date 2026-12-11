@@ -332,4 +332,9 @@
     <string name="cry_missed_body">সতর্কবার্তা পৌঁছানোর আগেই এটি শেষ হয়ে গিয়েছিল। এটি আজ রাতের লগে আছে।</string>
     <string name="light_brightness">উজ্জ্বলতা</string>
     <string name="pair_new_code">নতুন কোড নিন</string>
+    <string name="home_nursery_ready">শোনার জন্য প্রস্তুত</string>
+    <string name="nursery_tap_hint">নিয়ন্ত্রণের জন্য যেকোনো জায়গায় ট্যাপ করুন</string>
+    <string name="video_zoom_hint">জুম করতে পিঞ্চ বা ডবল-ট্যাপ করুন</string>
+    <string name="alert_going_sub">১০ মি. মিউট</string>
+    <string name="alert_snooze_sub">কোনো অ্যালার্ম নয়</string>
 </resources>

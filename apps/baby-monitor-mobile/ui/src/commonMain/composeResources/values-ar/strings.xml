@@ -332,4 +332,9 @@
     <string name="cry_missed_body">انتهى قبل أن يصل التنبيه. إنه في سجل الليلة.</string>
     <string name="light_brightness">السطوع</string>
     <string name="pair_new_code">الحصول على رمز جديد</string>
+    <string name="home_nursery_ready">جاهز للاستماع</string>
+    <string name="nursery_tap_hint">اضغط في أي مكان لعرض عناصر التحكم</string>
+    <string name="video_zoom_hint">قرّب بأصابعك أو اضغط مرتين للتكبير</string>
+    <string name="alert_going_sub">كتم 10 د</string>
+    <string name="alert_snooze_sub">بلا إنذارات</string>
 </resources>

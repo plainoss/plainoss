@@ -58,49 +58,6 @@ import app.plainoss.babymonitor.ui.res.*
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
-/**
- * "In the nursery now": what the parent has switched on over there, with a one-tap way to turn it off. Nothing is
- * ever left running without the parent seeing it.
- */
-@Composable
-fun NurseryNowStrip(ui: ParentUi, now: Long, engine: ParentEngine, onOpenLight: () -> Unit) {
-    val light = ui.light
-    if (!light.on) return
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(stringResource(Res.string.now_in_nursery), style = MaterialTheme.typography.labelMedium, color = Bm.c.muted)
-        val what = when {
-            light.torch && ui.torchOffAt > now -> stringResource(Res.string.light_torch_left, formatClock(ui.torchOffAt - now))
-            light.torch -> stringResource(Res.string.light_torch)
-            light.level >= 0.5f -> stringResource(Res.string.light_bright)
-            else -> stringResource(Res.string.light_soft)
-        }
-        NowRow(BmIcon.BULB, stringResource(Res.string.light_title) + " · " + what, onOpenLight) {
-            OffButton(stringResource(Res.string.light_turn_off)) { engine.setLight(NightLight.OFF) }
-        }
-    }
-}
-
-@Composable
-private fun NowRow(icon: BmIcon, text: String, onOpen: () -> Unit, actions: @Composable () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(MaterialTheme.shapes.medium).background(Bm.c.surface2).clickable(role = Role.Button, onClick = onOpen).padding(start = 12.dp, end = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Icon(icon, Bm.c.accent, 20.dp)
-        Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Bm.c.fg, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        actions()
-    }
-}
-
-@Composable
-private fun OffButton(text: String, onClick: () -> Unit) {
-    Box(
-        Modifier.heightIn(min = 40.dp).clip(MaterialTheme.shapes.small).border(1.dp, Bm.c.alert.copy(alpha = 0.8f), MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = onClick).padding(horizontal = 12.dp),
-        contentAlignment = Alignment.Center,
-    ) { Text(text, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold), color = Bm.c.fg) }
-}
-
 /** A big selectable button with an optional icon (light level). */
 @Composable
 fun Choice(text: String, selected: Boolean, modifier: Modifier = Modifier, icon: BmIcon? = null, height: Dp = 64.dp, onClick: () -> Unit) {

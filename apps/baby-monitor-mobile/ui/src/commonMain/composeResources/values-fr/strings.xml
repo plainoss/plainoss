@@ -357,4 +357,9 @@
     <string name="cry_missed_body">C'était fini avant que l'alerte puisse passer. C'est dans le journal de la nuit.</string>
     <string name="light_brightness">Luminosité</string>
     <string name="pair_new_code">Obtenir un nouveau code</string>
+    <string name="home_nursery_ready">Prêt à écouter</string>
+    <string name="nursery_tap_hint">Touchez l'écran pour les commandes</string>
+    <string name="video_zoom_hint">Pincez ou touchez deux fois pour zoomer</string>
+    <string name="alert_going_sub">Muet 10 min</string>
+    <string name="alert_snooze_sub">Sans alarme</string>
 </resources>

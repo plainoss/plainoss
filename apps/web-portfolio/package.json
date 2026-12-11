@@ -1,0 +1,22 @@
+{
+  "name": "web-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "sync-media": "python3 scripts/sync-media.py",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@plainoss/tsconfig": "workspace:*",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5",
+    "wrangler": "^4.156.0"
+  }
+}

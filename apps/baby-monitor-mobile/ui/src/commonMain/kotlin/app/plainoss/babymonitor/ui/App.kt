@@ -154,7 +154,7 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
                             interrupted = app.interrupted, now = now,
                             onStartAgain = ::startAgain, onDismissInterrupted = controller::dismissInterrupted,
                         )
-                        Route.NurserySetup -> NurserySetupScreen(controller, onDone = { nav.replaceTop(Route.NurseryPair) })
+                        Route.NurserySetup -> NurserySetupScreen(controller, onDone = { nav.replaceTop(Route.NurseryPair) }, onBack = { nav.back() })
                         Route.NurseryPair -> NurseryPairScreen(
                             controller,
                             onPaired = { name -> nav.replaceAll(listOf(Route.Mode, Route.NurseryHome, Route.NurseryPaired(name))) },

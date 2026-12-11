@@ -29,11 +29,11 @@
     <string name="pair_retry">पुन्हा प्रयत्न करा</string>
 
     <string name="scan_title">बाळाच्या फोनकडे धरा</string>
-    <string name="scan_body">त्याच्या स्क्रीनवर QR कोड दिसतो.</string>
+    <string name="scan_body">बेबी फोनवर Baby Monitor उघडा आणि QR कोड पाहण्यासाठी “बेबी फोन” निवडा.</string>
     <string name="scan_type_code">त्याऐवजी कोड टाइप करा</string>
     <string name="scan_need_camera">कोड स्कॅन करण्यासाठी कॅमेऱ्याला परवानगी द्या, किंवा 6 अंकी कोड टाइप करा.</string>
     <string name="code_title">कोड टाका</string>
-    <string name="code_body">तो बाळाच्या फोनवर QR कोडखाली आहे.</string>
+    <string name="code_body">बेबी फोनवर QR कोडखाली “त्याऐवजी कोड दाखवा” वर टॅप करा.</string>
     <string name="code_scan_instead">त्याऐवजी स्कॅन करा</string>
     <string name="code_delete">हटवा</string>
     <string name="joining">पेअर करत आहे…</string>
@@ -331,4 +331,5 @@
     <string name="sound_missed_title">फोन डिस्कनेक्ट असताना बाळाच्या खोलीत आवाज झाला</string>
     <string name="cry_missed_body">सूचना पोहोचण्यापूर्वीच ते संपले. ते आजच्या रात्रीच्या नोंदीत आहे.</string>
     <string name="light_brightness">चमक</string>
+    <string name="pair_new_code">नवीन कोड मिळवा</string>
 </resources>

@@ -35,11 +35,11 @@
 
     <!-- Pairing on the parent phone. -->
     <string name="scan_title">Inquadra il telefono della cameretta</string>
-    <string name="scan_body">Sul suo schermo c'è un codice QR.</string>
+    <string name="scan_body">Apri Baby Monitor sul telefono del bambino e scegli «Telefono bambino» per vedere il codice QR.</string>
     <string name="scan_type_code">Digita il codice</string>
     <string name="scan_need_camera">Consenti la fotocamera per scansionare il codice, oppure digita il codice di 6 cifre.</string>
     <string name="code_title">Inserisci il codice</string>
-    <string name="code_body">Si trova sotto il codice QR, sul telefono della cameretta.</string>
+    <string name="code_body">Sul telefono del bambino, tocca «Mostra un codice» sotto il codice QR.</string>
     <string name="code_scan_instead">Scansiona</string>
     <string name="code_delete">Elimina</string>
     <string name="joining">Abbinamento…</string>
@@ -356,4 +356,5 @@
     <string name="sound_missed_title">C'è stato un suono in cameretta mentre i telefoni erano scollegati</string>
     <string name="cry_missed_body">Era finito prima che l'avviso potesse arrivare. È nel registro di stanotte.</string>
     <string name="light_brightness">Luminosità</string>
+    <string name="pair_new_code">Ottieni un nuovo codice</string>
 </resources>

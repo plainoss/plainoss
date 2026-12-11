@@ -124,10 +124,15 @@ class NurseryPairingFlow(
         }
     }
 
-    /** "Show a code instead": a second invite with its own secret, which the server learns behind a 6-digit code. */
-    fun showCode() {
+    /**
+     * "Show a code instead": a second invite with its own secret, which the server learns behind a 6-digit code.
+     * With [refresh], makes a brand-new invite and 6-digit code (e.g. after a consumed code was denied or expired).
+     */
+    fun showCode(refresh: Boolean = false) {
         val ready = _state.value as? NurseryPairingState.Ready ?: return
-        if (ready.code is CodeState.Loading || ready.code is CodeState.Shown) return
+        if (!refresh && (ready.code is CodeState.Loading || ready.code is CodeState.Shown)) return
+        codeJob?.cancel()
+        if (refresh) codeInvite = null
         setReady { it.copy(code = CodeState.Loading) }
         codeJob = scope.launch {
             val code = try {
@@ -142,6 +147,13 @@ class NurseryPairingFlow(
             }
             setReady { it.copy(code = code) }
         }
+    }
+
+    /** A code-based request was denied: the one-time code was consumed on the server, so replace it right away. */
+    fun onRequestDenied(via: PairingVia) {
+        if (via != PairingVia.CODE) return
+        val ready = _state.value as? NurseryPairingState.Ready ?: return
+        if (ready.code is CodeState.Shown) showCode(refresh = true)
     }
 
     private fun setReady(transform: (NurseryPairingState.Ready) -> NurseryPairingState.Ready) =

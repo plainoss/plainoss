@@ -29,11 +29,11 @@
     <string name="pair_retry">Coba lagi</string>
 
     <string name="scan_title">Arahkan ke ponsel bayi</string>
-    <string name="scan_body">Layarnya menampilkan kode QR.</string>
+    <string name="scan_body">Buka Baby Monitor di ponsel bayi lalu pilih “Ponsel bayi” untuk melihat kode QR.</string>
     <string name="scan_type_code">Ketik kode saja</string>
     <string name="scan_need_camera">Izinkan kamera untuk memindai kode, atau ketik kode 6 digit.</string>
     <string name="code_title">Masukkan kode</string>
-    <string name="code_body">Kodenya ada di bawah kode QR di ponsel bayi.</string>
+    <string name="code_body">Di ponsel bayi, ketuk “Tampilkan kode saja” di bawah kode QR.</string>
     <string name="code_scan_instead">Pindai saja</string>
     <string name="code_delete">Hapus</string>
     <string name="joining">Menyambungkan…</string>
@@ -331,4 +331,5 @@
     <string name="sound_missed_title">Ada suara di kamar bayi saat ponsel terputus</string>
     <string name="cry_missed_body">Sudah selesai sebelum peringatan sampai. Tercatat di log malam ini.</string>
     <string name="light_brightness">Kecerahan</string>
+    <string name="pair_new_code">Dapatkan kode baru</string>
 </resources>

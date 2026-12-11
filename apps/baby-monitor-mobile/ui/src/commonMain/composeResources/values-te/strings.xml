@@ -29,11 +29,11 @@
     <string name="pair_retry">మళ్లీ ప్రయత్నించండి</string>
 
     <string name="scan_title">బేబీ ఫోన్ వైపు చూపండి</string>
-    <string name="scan_body">దాని స్క్రీన్‌పై QR కోడ్ కనిపిస్తుంది.</string>
+    <string name="scan_body">బేబీ ఫోన్‌లో Baby Monitor తెరిచి QR కోడ్ చూడటానికి “బేబీ ఫోన్” ఎంచుకోండి.</string>
     <string name="scan_type_code">బదులుగా కోడ్ టైప్ చేయండి</string>
     <string name="scan_need_camera">కోడ్‌ను స్కాన్ చేయడానికి కెమెరాను అనుమతించండి, లేదా 6 అంకెల కోడ్‌ను టైప్ చేయండి.</string>
     <string name="code_title">కోడ్‌ను ఎంటర్ చేయండి</string>
-    <string name="code_body">అది బేబీ ఫోన్‌లో QR కోడ్ కింద ఉంది.</string>
+    <string name="code_body">బేబీ ఫోన్‌లో QR కోడ్ కింద “బదులుగా కోడ్ చూపించు”పై ట్యాప్ చేయండి.</string>
     <string name="code_scan_instead">బదులుగా స్కాన్ చేయండి</string>
     <string name="code_delete">తొలగించండి</string>
     <string name="joining">జత చేస్తోంది…</string>
@@ -331,4 +331,5 @@
     <string name="sound_missed_title">ఫోన్‌లు డిస్‌కనెక్ట్ అయి ఉన్నప్పుడు బేబీ గదిలో శబ్దం వచ్చింది</string>
     <string name="cry_missed_body">హెచ్చరిక చేరేలోపే అది ముగిసింది. ఇది ఈ రాత్రి లాగ్‌లో ఉంది.</string>
     <string name="light_brightness">ప్రకాశం</string>
+    <string name="pair_new_code">కొత్త కోడ్ పొందండి</string>
 </resources>

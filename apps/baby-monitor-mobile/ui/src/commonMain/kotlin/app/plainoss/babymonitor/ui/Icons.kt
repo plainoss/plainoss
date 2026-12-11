@@ -30,6 +30,7 @@ enum class BmIcon(val d: String, val filled: Boolean = false) {
     SHRINK("M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"),
     CHECK("M5 12.5l4.5 4.5L19 7.5"),
     BACK("M15 5l-7 7 7 7"),
+    BACKSPACE("M21 5H9l-7 7 7 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1zM18 9l-6 6M12 9l6 6"),
     QR("M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2M14 18h2v2M18 18h2v2"),
     KEYPAD("M5 5h2M11 5h2M17 5h2M5 11h2M11 11h2M17 11h2M5 17h2M11 17h2M17 17h2"),
     PIN("M12 17v5M8 3h8l-1 6 3 4H6l3-4z"),

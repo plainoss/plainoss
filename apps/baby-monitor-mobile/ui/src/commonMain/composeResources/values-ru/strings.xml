@@ -29,11 +29,11 @@
     <string name="pair_retry">Повторить</string>
 
     <string name="scan_title">Наведите на телефон в детской</string>
-    <string name="scan_body">На его экране QR-код.</string>
+    <string name="scan_body">Откройте Baby Monitor на детском телефоне и выберите «Детский телефон», чтобы увидеть QR-код.</string>
     <string name="scan_type_code">Ввести код вручную</string>
     <string name="scan_need_camera">Разрешите доступ к камере, чтобы отсканировать код, или введите 6-значный код вручную.</string>
     <string name="code_title">Введите код</string>
-    <string name="code_body">Он под QR-кодом на телефоне в детской.</string>
+    <string name="code_body">На детском телефоне нажмите «Показать код» под QR-кодом.</string>
     <string name="code_scan_instead">Сканировать</string>
     <string name="code_delete">Удалить</string>
     <string name="joining">Сопряжение…</string>
@@ -331,4 +331,5 @@
     <string name="sound_missed_title">В детской был звук, пока телефоны были без связи</string>
     <string name="cry_missed_body">Всё закончилось раньше, чем дошло оповещение. Это есть в журнале ночи.</string>
     <string name="light_brightness">Яркость</string>
+    <string name="pair_new_code">Получить новый код</string>
 </resources>

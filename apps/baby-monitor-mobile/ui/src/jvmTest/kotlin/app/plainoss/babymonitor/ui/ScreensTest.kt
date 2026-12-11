@@ -203,10 +203,14 @@ class ScreensTest {
         code.forEach { onNodeWithText(it.toString()).performClick() }
         waitForIdle(); p.step(); waitForIdle()
         onNodeWithText("Waiting for approval on the baby phone…").assertIsDisplayed()
+        onNodeWithText("Cancel").assertIsDisplayed()
+        onNodeWithText("1").assertDoesNotExist()
         val request = p.s.nursery.parentRequests.requests.value.single()
         assertEquals(PairingVia.CODE, request.via)
         p.s.nursery.denyParent(request.id)
         p.step()
+        val refreshed = ((flow.state.value as NurseryPairingState.Ready).code as CodeState.Shown).code
+        assertTrue(refreshed != code, "a denied one-time code is automatically replaced ($code vs $refreshed)")
         mainClock.advanceTimeBy(3 * ParentPairingFlow.APPROVAL_POLL_MS + 100); waitForIdle()
         onNodeWithText("The baby phone didn't allow this phone. Try again.").assertIsDisplayed()
         flow.stop()

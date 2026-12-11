@@ -29,11 +29,11 @@
     <string name="pair_retry">إعادة المحاولة</string>
 
     <string name="scan_title">وجّه الكاميرا إلى هاتف غرفة الطفل</string>
-    <string name="scan_body">يظهر على شاشته رمز QR.</string>
+    <string name="scan_body">افتح Baby Monitor على هاتف الطفل واختر «هاتف الطفل» لرؤية رمز QR.</string>
     <string name="scan_type_code">إدخال الرمز يدويًا</string>
     <string name="scan_need_camera">اسمح باستخدام الكاميرا لمسح الرمز، أو أدخل الرمز المكوّن من 6 أرقام بدلًا من ذلك.</string>
     <string name="code_title">أدخل الرمز</string>
-    <string name="code_body">ستجده أسفل رمز QR على هاتف غرفة الطفل.</string>
+    <string name="code_body">على هاتف الطفل، اضغط على «إظهار رمز بدلاً من ذلك» أسفل رمز QR.</string>
     <string name="code_scan_instead">المسح بدلًا من ذلك</string>
     <string name="code_delete">حذف</string>
     <string name="joining">جارٍ الربط…</string>
@@ -331,4 +331,5 @@
     <string name="sound_missed_title">كان هناك صوت في غرفة الطفل أثناء انقطاع الاتصال بين الهاتفين</string>
     <string name="cry_missed_body">انتهى قبل أن يصل التنبيه. إنه في سجل الليلة.</string>
     <string name="light_brightness">السطوع</string>
+    <string name="pair_new_code">الحصول على رمز جديد</string>
 </resources>

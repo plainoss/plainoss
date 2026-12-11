@@ -35,11 +35,11 @@
 
     <!-- Pairing on the parent phone. -->
     <string name="scan_title">아기 쪽 휴대폰을 비춰 주세요</string>
-    <string name="scan_body">화면에 QR 코드가 표시되어 있습니다.</string>
+    <string name="scan_body">아기 폰에서 Baby Monitor를 열고 ‘아기 폰’을 선택하면 QR 코드가 표시됩니다.</string>
     <string name="scan_type_code">코드 직접 입력</string>
     <string name="scan_need_camera">코드를 스캔하려면 카메라를 허용하거나, 6자리 코드를 직접 입력하세요.</string>
     <string name="code_title">코드 입력</string>
-    <string name="code_body">아기 쪽 휴대폰의 QR 코드 아래에 있습니다.</string>
+    <string name="code_body">아기 폰에서 QR 코드 아래의 ‘대신 코드 표시’를 탭하세요.</string>
     <string name="code_scan_instead">스캔하기</string>
     <string name="code_delete">삭제</string>
     <string name="joining">페어링 중…</string>
@@ -356,4 +356,5 @@
     <string name="sound_missed_title">휴대폰 연결이 끊긴 동안 아기 방에서 소리가 났어요</string>
     <string name="cry_missed_body">알림이 전달되기 전에 끝났어요. 오늘 밤 기록에 있어요.</string>
     <string name="light_brightness">밝기</string>
+    <string name="pair_new_code">새 코드 받기</string>
 </resources>

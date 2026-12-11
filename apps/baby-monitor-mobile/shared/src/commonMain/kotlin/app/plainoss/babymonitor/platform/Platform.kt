@@ -240,6 +240,8 @@ interface Permissions {
     fun has(permission: Permission): Boolean
     /** Shows the system prompt (or returns the current answer when the OS won't ask again). */
     fun request(permission: Permission, callback: (Boolean) -> Unit)
+    /** Whether the OS will show the permission prompt again after a denial (false when permanently denied). */
+    fun canAskAgain(permission: Permission): Boolean
     /** Opens this app's page in the system settings. */
     fun openAppSettings()
     /** Android: whether the OS may stop the app in the background to save battery (null on iOS). */

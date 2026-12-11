@@ -144,7 +144,7 @@ private data class PermStep(val permission: Permission, val icon: BmIcon, val ti
 
 /** Explains each permission before the system asks; the microphone is required, the rest optional. */
 @Composable
-fun NurserySetupScreen(controller: AppController, onDone: () -> Unit) {
+fun NurserySetupScreen(controller: AppController, onDone: () -> Unit, onBack: () -> Unit = {}) {
     val perms = controller.platform.permissions
     val steps = remember {
         listOf(
@@ -155,7 +155,7 @@ fun NurserySetupScreen(controller: AppController, onDone: () -> Unit) {
     var index by remember { mutableIntStateOf(0) }
     LaunchedEffect(index) { if (index >= steps.size) onDone() }
     val step = steps.getOrNull(index) ?: return
-    PermissionStepScreen(controller, step.permission, step.icon, stringResource(step.title), stringResource(step.body), step.required) { index++ }
+    PermissionStepScreen(controller, step.permission, step.icon, stringResource(step.title), stringResource(step.body), step.required, onBack = onBack) { index++ }
 }
 
 @Composable
@@ -166,29 +166,53 @@ fun PermissionStepScreen(
     title: String,
     body: String,
     required: Boolean,
+    onBack: (() -> Unit)? = null,
     onNext: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     var denied by remember(permission) { mutableStateOf(false) }
+    var canRetry by remember(permission) { mutableStateOf(true) }
     val perms = controller.platform.permissions
+    fun retry() {
+        if (perms.has(permission)) onNext()
+        else scope.launch {
+            if (perms.ask(permission)) onNext()
+            else {
+                denied = true
+                canRetry = perms.canAskAgain(permission)
+            }
+        }
+    }
     Screen {
+        if (onBack != null) {
+            Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                RoundIcon(BmIcon.BACK, stringResource(Res.string.back), onBack, background = Bm.c.bg)
+            }
+        }
         Spacer(Modifier.weight(1f))
         Box(Modifier.size(88.dp).clip(RoundedCornerShape(28.dp)).background(Bm.c.surface), contentAlignment = Alignment.Center) {
             Icon(icon, Bm.c.accent, 40.dp)
         }
         Title(title)
         Body(body)
-        if (denied) Body(stringResource(Res.string.perm_denied), color = Bm.c.warn)
+        if (denied && !canRetry) Body(stringResource(Res.string.perm_denied), color = Bm.c.warn)
         Spacer(Modifier.weight(1f))
         if (denied) {
-            PrimaryButton(stringResource(Res.string.perm_open_settings), { perms.openAppSettings() })
-            SecondaryButton(stringResource(Res.string.pair_retry), {
-                if (perms.has(permission)) onNext() else scope.launch { if (perms.ask(permission)) onNext() }
-            })
+            if (canRetry) {
+                PrimaryButton(stringResource(Res.string.pair_retry), ::retry)
+                SecondaryButton(stringResource(Res.string.perm_open_settings), { perms.openAppSettings() })
+            } else {
+                PrimaryButton(stringResource(Res.string.perm_open_settings), { perms.openAppSettings() })
+                SecondaryButton(stringResource(Res.string.pair_retry), ::retry)
+            }
         } else {
             PrimaryButton(stringResource(Res.string.perm_allow), {
                 scope.launch {
-                    if (perms.ask(permission) || !required) onNext() else denied = true
+                    if (perms.ask(permission) || !required) onNext()
+                    else {
+                        denied = true
+                        canRetry = perms.canAskAgain(permission)
+                    }
                 }
             })
         }
@@ -218,12 +242,18 @@ fun NurseryPairScreen(
     }
     val requests by controller.parentRequests.requests.collectAsState()
     Screen {
+        if (requests.isNotEmpty()) {
+            // Focus entirely on approval so the 4-digit check number never competes with the QR or 6-digit code.
+            Spacer(Modifier.weight(1f))
+            requests.forEach { request ->
+                ParentRequestCard(request, onAllow = { controller.approveParent(request.id) }, onDeny = { controller.denyParent(request.id) })
+            }
+            Spacer(Modifier.weight(1f))
+            TextLink(stringResource(Res.string.back), onBack, Modifier.align(Alignment.CenterHorizontally), Bm.c.muted)
+            return@Screen
+        }
         Title(stringResource(Res.string.pair_show_title))
         Body(stringResource(Res.string.pair_show_body))
-        // A phone asks to listen: it gets in only with Allow.
-        requests.forEach { request ->
-            ParentRequestCard(request, onAllow = { controller.approveParent(request.id) }, onDeny = { controller.denyParent(request.id) })
-        }
         when (val s = state) {
             NurseryPairingState.Preparing, is NurseryPairingState.Paired -> {
                 QrFrame { Spinner(color = Color(0xFF14152E)) }
@@ -255,10 +285,11 @@ fun NurseryPairScreen(
                             color = Bm.c.fg,
                             textAlign = TextAlign.Center,
                         )
+                        TextLink(stringResource(Res.string.pair_new_code), { flow.showCode(refresh = true) }, Modifier.align(Alignment.CenterHorizontally), Bm.c.muted)
                     }
                     CodeState.Failed -> {
                         Small(stringResource(Res.string.pair_code_failed), Modifier.fillMaxWidth(), align = TextAlign.Center)
-                        TextLink(stringResource(Res.string.pair_retry), { flow.showCode() }, Modifier.align(Alignment.CenterHorizontally))
+                        TextLink(stringResource(Res.string.pair_retry), { flow.showCode(refresh = true) }, Modifier.align(Alignment.CenterHorizontally))
                     }
                 }
             }
@@ -386,39 +417,55 @@ fun ParentScanScreen(
     val scope = rememberCoroutineScope()
     var camera by remember { mutableStateOf(perms.has(Permission.CAMERA)) }
     var asked by remember { mutableStateOf(false) }
+    var canRetry by remember { mutableStateOf(true) }
     var busy by remember { mutableStateOf(false) }
     var waiting by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<PairingError?>(null) }
     var lastText by remember { mutableStateOf("") }
+    var joinJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     val flow = remember { controller.parentPairing() }
     val link by controller.pairingLink.collectAsState()
-    suspend fun join(text: String) {
-        busy = true
-        error = null
-        try {
-            val paired = flow.joinWithScan(text, babyName = "", onWaiting = { waiting = it })
-            controller.refresh()
-            onPaired(paired.roomId)
-        } catch (e: PairingFailure) {
-            error = e.error
-        } finally {
-            busy = false
-            waiting = null
+    fun startJoin(text: String) {
+        joinJob?.cancel()
+        joinJob = scope.launch {
+            busy = true
+            error = null
+            try {
+                val paired = flow.joinWithScan(text, babyName = "", onWaiting = { waiting = it })
+                controller.refresh()
+                onPaired(paired.roomId)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                lastText = ""
+                throw e
+            } catch (e: PairingFailure) {
+                error = e.error
+            } finally {
+                busy = false
+                waiting = null
+            }
+        }
+    }
+    fun askCamera() {
+        scope.launch {
+            val ok = perms.ask(Permission.CAMERA)
+            camera = ok
+            asked = true
+            if (!ok) canRetry = perms.canAskAgain(Permission.CAMERA)
         }
     }
     LaunchedEffect(link) {
         val text = link ?: return@LaunchedEffect
         controller.consumePairingLink()
         // Not in this effect: consuming the link restarts it, and the join waits for the baby phone's approval.
-        scope.launch { join(text) }
-    }
-    LaunchedEffect(Unit) {
-        if (!camera) {
-            camera = perms.ask(Permission.CAMERA)
-            asked = true
-        }
+        startJoin(text)
     }
     Screen {
+        if (waiting != null) {
+            Spacer(Modifier.weight(1f))
+            WaitingForApproval(waiting.orEmpty(), Modifier.fillMaxWidth(), onCancel = { joinJob?.cancel() })
+            Spacer(Modifier.weight(1f))
+            return@Screen
+        }
         Title(stringResource(Res.string.scan_title))
         Body(stringResource(Res.string.scan_body))
         Box(
@@ -430,23 +477,28 @@ fun ParentScanScreen(
                     onResult = { text ->
                         if (busy || text == lastText) return@QrScanner
                         lastText = text
-                        scope.launch { join(text) }
+                        startJoin(text)
                     },
                     modifier = Modifier.fillMaxSize(),
                 )
                 ScanCorners()
-            } else if (waiting != null) {
-                WaitingForApproval(waiting.orEmpty())
             } else if (busy) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Spinner()
                     Small(stringResource(Res.string.joining), color = Bm.c.fg)
                 }
-            } else if (asked) {
-                Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Icon(BmIcon.CAMERA, Bm.c.muted, 36.dp)
+            } else {
+                Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Icon(BmIcon.CAMERA, Bm.c.accent, 36.dp)
                     Small(stringResource(Res.string.scan_need_camera), align = TextAlign.Center, color = Bm.c.fg)
-                    TextLink(stringResource(Res.string.perm_open_settings), { perms.openAppSettings() })
+                    if (!asked) {
+                        PrimaryButton(stringResource(Res.string.perm_allow), ::askCamera)
+                    } else if (canRetry) {
+                        PrimaryButton(stringResource(Res.string.pair_retry), ::askCamera)
+                        TextLink(stringResource(Res.string.perm_open_settings), { perms.openAppSettings() }, color = Bm.c.muted)
+                    } else {
+                        PrimaryButton(stringResource(Res.string.perm_open_settings), { perms.openAppSettings() })
+                    }
                 }
             }
         }
@@ -479,12 +531,14 @@ fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (r
     var busy by remember { mutableStateOf(false) }
     var waiting by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<PairingError?>(null) }
+    var joinJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     val scope = rememberCoroutineScope()
     val flow = remember { controller.parentPairing() }
     fun submit(c: String) {
-        busy = true
-        error = null
-        scope.launch {
+        joinJob?.cancel()
+        joinJob = scope.launch {
+            busy = true
+            error = null
             try {
                 val paired = flow.joinWithCode(c, babyName = "", onWaiting = { waiting = it })
                 controller.refresh()
@@ -499,6 +553,13 @@ fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (r
         }
     }
     Screen {
+        if (waiting != null) {
+            // Focus solely on the 4-digit check number so the 6-digit code and keypad don't distract or invite typing.
+            Spacer(Modifier.weight(1f))
+            WaitingForApproval(waiting.orEmpty(), Modifier.fillMaxWidth(), onCancel = { joinJob?.cancel(); code = "" })
+            Spacer(Modifier.weight(1f))
+            return@Screen
+        }
         Title(stringResource(Res.string.code_title))
         Body(stringResource(Res.string.code_body))
         VSpace(4.dp)
@@ -518,8 +579,7 @@ fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (r
                 }
             }
         }
-        if (waiting != null) WaitingForApproval(waiting.orEmpty(), Modifier.fillMaxWidth())
-        else if (busy) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) { Spinner() }
+        if (busy) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) { Spinner() }
         error?.let { Body(pairingErrorText(it), Modifier.fillMaxWidth(), color = Bm.c.alert, align = TextAlign.Center) }
         Spacer(Modifier.weight(1f))
         val keys = listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫")
@@ -547,7 +607,7 @@ fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (r
                                         .semantics { contentDescription = label },
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    if (k == "⌫") Icon(BmIcon.BACK, Bm.c.fg, 22.dp)
+                                    if (k == "⌫") Icon(BmIcon.BACKSPACE, Bm.c.fg, 22.dp)
                                     else Text(k, style = MaterialTheme.typography.headlineSmall, color = Bm.c.fg)
                                 }
                             }

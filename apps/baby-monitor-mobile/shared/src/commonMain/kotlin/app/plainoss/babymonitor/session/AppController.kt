@@ -173,7 +173,11 @@ class AppController(
         refresh()
     }
 
-    fun denyParent(id: String) = parentRequests.deny(id)
+    fun denyParent(id: String) {
+        val via = parentRequests.requests.value.firstOrNull { it.id == id }?.via
+        parentRequests.deny(id)
+        if (via != null) pairing?.onRequestDenied(via)
+    }
 
     fun parentPairing(): ParentPairingFlow = ParentPairingFlow(api, store, key, platform.device.deviceName, clock)
 

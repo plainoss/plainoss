@@ -29,11 +29,11 @@
     <string name="pair_retry">Tekrar dene</string>
 
     <string name="scan_title">Bebek odasındaki telefona tutun</string>
-    <string name="scan_body">Ekranında bir QR kod var.</string>
+    <string name="scan_body">Bebek telefonunda Baby Monitor'ı açın ve QR kodunu görmek için “Bebek telefonu”nu seçin.</string>
     <string name="scan_type_code">Kodu elle gir</string>
     <string name="scan_need_camera">Kodu taramak için kameraya izin verin veya 6 haneli kodu elle girin.</string>
     <string name="code_title">Kodu girin</string>
-    <string name="code_body">Bebek odasındaki telefonda QR kodun altında.</string>
+    <string name="code_body">Bebek telefonunda QR kodunun altındaki “Bunun yerine kod göster”e dokunun.</string>
     <string name="code_scan_instead">Tara</string>
     <string name="code_delete">Sil</string>
     <string name="joining">Eşleniyor…</string>
@@ -331,4 +331,5 @@
     <string name="sound_missed_title">Telefonlar bağlantısızken bebek odasında ses vardı</string>
     <string name="cry_missed_body">Uyarı ulaşamadan bitti. Bu gecenin kaydında var.</string>
     <string name="light_brightness">Parlaklık</string>
+    <string name="pair_new_code">Yeni kod al</string>
 </resources>

@@ -35,11 +35,11 @@
 
     <!-- Pairing on the parent phone. -->
     <string name="scan_title">對準寶寶端手機</string>
-    <string name="scan_body">它的螢幕上會顯示 QR 碼。</string>
+    <string name="scan_body">在寶寶手機上開啟 Baby Monitor 並選擇「寶寶手機」即可看到 QR 碼。</string>
     <string name="scan_type_code">改為輸入代碼</string>
     <string name="scan_need_camera">請允許使用相機來掃描代碼，或直接輸入 6 位數代碼。</string>
     <string name="code_title">輸入代碼</string>
-    <string name="code_body">代碼在寶寶端手機的 QR 碼下方。</string>
+    <string name="code_body">在寶寶手機上，點按 QR 碼下方的「改用代碼」。</string>
     <string name="code_scan_instead">改為掃描</string>
     <string name="code_delete">刪除</string>
     <string name="joining">正在配對…</string>
@@ -356,4 +356,5 @@
     <string name="sound_missed_title">手機中斷連線期間寶寶房間有過聲音</string>
     <string name="cry_missed_body">提醒送達前就已結束。已記錄在今晚的紀錄中。</string>
     <string name="light_brightness">亮度</string>
+    <string name="pair_new_code">取得新代碼</string>
 </resources>

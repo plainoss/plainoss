@@ -35,11 +35,11 @@
 
     <!-- Pairing on the parent phone. -->
     <string name="scan_title">对准宝宝端手机</string>
-    <string name="scan_body">它的屏幕上显示着二维码（QR 码）。</string>
+    <string name="scan_body">在宝宝手机上打开 Baby Monitor 并选择“宝宝手机”即可看到二维码。</string>
     <string name="scan_type_code">改为输入代码</string>
     <string name="scan_need_camera">请允许使用摄像头来扫描代码，或者直接输入 6 位代码。</string>
     <string name="code_title">输入代码</string>
-    <string name="code_body">代码位于宝宝端手机的二维码下方。</string>
+    <string name="code_body">在宝宝手机上，点按二维码下方的“改用代码”。</string>
     <string name="code_scan_instead">改为扫描</string>
     <string name="code_delete">删除</string>
     <string name="joining">正在配对…</string>
@@ -356,4 +356,5 @@
     <string name="sound_missed_title">手机断开连接期间宝宝房间有过声音</string>
     <string name="cry_missed_body">提醒送达前就已结束。已记录在今晚的日志中。</string>
     <string name="light_brightness">亮度</string>
+    <string name="pair_new_code">获取新代码</string>
 </resources>

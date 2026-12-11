@@ -35,11 +35,11 @@
 
     <!-- Pairing on the parent phone. -->
     <string name="scan_title">Visez le téléphone bébé</string>
-    <string name="scan_body">Un code QR s'affiche sur son écran.</string>
+    <string name="scan_body">Ouvrez Baby Monitor sur le téléphone bébé et choisissez « Téléphone bébé » pour afficher le QR code.</string>
     <string name="scan_type_code">Saisir le code plutôt</string>
     <string name="scan_need_camera">Autorisez la caméra pour scanner le code, ou saisissez plutôt le code à 6 chiffres.</string>
     <string name="code_title">Saisissez le code</string>
-    <string name="code_body">Il se trouve sous le code QR, sur le téléphone bébé.</string>
+    <string name="code_body">Sur le téléphone bébé, touchez « Afficher un code » sous le QR code.</string>
     <string name="code_scan_instead">Scanner plutôt</string>
     <string name="code_delete">Effacer</string>
     <string name="joining">Association…</string>
@@ -356,4 +356,5 @@
     <string name="sound_missed_title">Il y a eu du bruit dans la chambre pendant que les téléphones étaient déconnectés</string>
     <string name="cry_missed_body">C'était fini avant que l'alerte puisse passer. C'est dans le journal de la nuit.</string>
     <string name="light_brightness">Luminosité</string>
+    <string name="pair_new_code">Obtenir un nouveau code</string>
 </resources>

@@ -29,11 +29,11 @@
     <string name="pair_retry">மீண்டும் முயல்க</string>
 
     <string name="scan_title">குழந்தை ஃபோனை நோக்கிக் காட்டுங்கள்</string>
-    <string name="scan_body">அதன் திரையில் QR குறியீடு தெரியும்.</string>
+    <string name="scan_body">குழந்தை ஃபோனில் Baby Monitor-ஐத் திறந்து QR குறியீட்டைப் பார்க்க “குழந்தை ஃபோன்” என்பதைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="scan_type_code">பதிலாகக் குறியீட்டை டைப் செய்</string>
     <string name="scan_need_camera">குறியீட்டை ஸ்கேன் செய்ய கேமராவை அனுமதியுங்கள், அல்லது 6 இலக்கக் குறியீட்டை டைப் செய்யுங்கள்.</string>
     <string name="code_title">குறியீட்டை உள்ளிடுக</string>
-    <string name="code_body">அது குழந்தை ஃபோனில் QR குறியீட்டின் கீழே உள்ளது.</string>
+    <string name="code_body">குழந்தை ஃபோனில் QR குறியீட்டின் கீழ் “பதிலாக குறியீட்டைக் காட்டு” என்பதைத் தட்டவும்.</string>
     <string name="code_scan_instead">பதிலாக ஸ்கேன் செய்</string>
     <string name="code_delete">நீக்கு</string>
     <string name="joining">இணைக்கிறது…</string>
@@ -331,4 +331,5 @@
     <string name="sound_missed_title">ஃபோன்கள் இணைப்பில் இல்லாதபோது குழந்தை அறையில் ஒலி இருந்தது</string>
     <string name="cry_missed_body">எச்சரிக்கை சென்றடைவதற்கு முன்பே அது முடிந்துவிட்டது. இது இன்றிரவின் பதிவில் உள்ளது.</string>
     <string name="light_brightness">பிரகாசம்</string>
+    <string name="pair_new_code">புதிய குறியீட்டைப் பெறுக</string>
 </resources>

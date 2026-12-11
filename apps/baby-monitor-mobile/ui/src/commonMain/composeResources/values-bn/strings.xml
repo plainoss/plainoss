@@ -29,11 +29,11 @@
     <string name="pair_retry">আবার চেষ্টা করুন</string>
 
     <string name="scan_title">শিশুর ফোনের দিকে ধরুন</string>
-    <string name="scan_body">ওটার স্ক্রিনে একটি QR কোড আছে।</string>
+    <string name="scan_body">শিশুর ফোনে Baby Monitor খুলে QR কোড দেখতে “শিশুর ফোন” বেছে নিন।</string>
     <string name="scan_type_code">বরং কোড লিখুন</string>
     <string name="scan_need_camera">কোড স্ক্যান করতে ক্যামেরার অনুমতি দিন, অথবা 6 সংখ্যার কোডটি লিখুন।</string>
     <string name="code_title">কোডটি লিখুন</string>
-    <string name="code_body">শিশুর ফোনে QR কোডের নিচে আছে।</string>
+    <string name="code_body">শিশুর ফোনে QR কোডের নিচে “এর বদলে কোড দেখান” ট্যাপ করুন।</string>
     <string name="code_scan_instead">বরং স্ক্যান করুন</string>
     <string name="code_delete">মুছুন</string>
     <string name="joining">পেয়ার হচ্ছে…</string>
@@ -331,4 +331,5 @@
     <string name="sound_missed_title">ফোনগুলো বিচ্ছিন্ন থাকার সময় শিশুর ঘরে আওয়াজ হয়েছিল</string>
     <string name="cry_missed_body">সতর্কবার্তা পৌঁছানোর আগেই এটি শেষ হয়ে গিয়েছিল। এটি আজ রাতের লগে আছে।</string>
     <string name="light_brightness">উজ্জ্বলতা</string>
+    <string name="pair_new_code">নতুন কোড নিন</string>
 </resources>

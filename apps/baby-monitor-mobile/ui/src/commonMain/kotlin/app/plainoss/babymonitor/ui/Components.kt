@@ -306,7 +306,7 @@ private val Bm_alertFill = Color(0x66FF8F7A)
 fun BreathingDot(color: Color, modifier: Modifier = Modifier) {
     val t = rememberInfiniteTransition()
     val s by t.animateFloat(1f, 1.8f, infiniteRepeatable(tween(2000), RepeatMode.Reverse))
-    val a by t.animateFloat(0.55f, 0.15f, infiniteRepeatable(tween(2000), RepeatMode.Reverse))
+    val a by t.animateFloat(0.85f, 0.35f, infiniteRepeatable(tween(2000), RepeatMode.Reverse))
     Canvas(modifier.size(28.dp)) {
         drawCircle(color.copy(alpha = a), radius = 7.dp.toPx() * s)
     }

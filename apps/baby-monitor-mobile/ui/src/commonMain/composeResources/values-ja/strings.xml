@@ -35,11 +35,11 @@
 
     <!-- Pairing on the parent phone. -->
     <string name="scan_title">赤ちゃん側のスマホに向けてください</string>
-    <string name="scan_body">画面に QR コードが表示されています。</string>
+    <string name="scan_body">ベビー用スマホで Baby Monitor を開き、「ベビー用スマホ」を選ぶと QR コードが表示されます。</string>
     <string name="scan_type_code">コードを入力する</string>
     <string name="scan_need_camera">コードをスキャンするにはカメラを許可してください。6桁のコードを入力することもできます。</string>
     <string name="code_title">コードを入力</string>
-    <string name="code_body">赤ちゃん側のスマホの QR コードの下にあります。</string>
+    <string name="code_body">ベビー用スマホで QR コードの下にある「代わりにコードを表示」をタップしてください。</string>
     <string name="code_scan_instead">スキャンする</string>
     <string name="code_delete">削除</string>
     <string name="joining">ペアリング中…</string>
@@ -356,4 +356,5 @@
     <string name="sound_missed_title">スマホの接続が切れている間に赤ちゃんの部屋で物音がしていました</string>
     <string name="cry_missed_body">通知が届く前に終わりました。今夜の記録に残っています。</string>
     <string name="light_brightness">明るさ</string>
+    <string name="pair_new_code">新しいコードを取得</string>
 </resources>

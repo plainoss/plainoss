@@ -35,11 +35,11 @@
 
     <!-- Pairing on the parent phone. -->
     <string name="scan_title">Hướng vào điện thoại phòng bé</string>
-    <string name="scan_body">Màn hình của nó đang hiện một mã QR.</string>
+    <string name="scan_body">Mở Baby Monitor trên điện thoại của bé và chọn “Điện thoại của bé” để xem mã QR.</string>
     <string name="scan_type_code">Nhập mã thay vì quét</string>
     <string name="scan_need_camera">Hãy cho phép camera để quét mã, hoặc nhập mã 6 chữ số.</string>
     <string name="code_title">Nhập mã</string>
-    <string name="code_body">Mã nằm dưới mã QR trên điện thoại phòng bé.</string>
+    <string name="code_body">Trên điện thoại của bé, chạm “Hiện mã thay thế” bên dưới mã QR.</string>
     <string name="code_scan_instead">Quét mã</string>
     <string name="code_delete">Xóa</string>
     <string name="joining">Đang ghép nối…</string>
@@ -356,4 +356,5 @@
     <string name="sound_missed_title">Đã có tiếng động trong phòng bé khi hai điện thoại mất kết nối</string>
     <string name="cry_missed_body">Đã kết thúc trước khi cảnh báo kịp đến. Đã ghi trong nhật ký đêm nay.</string>
     <string name="light_brightness">Độ sáng</string>
+    <string name="pair_new_code">Lấy mã mới</string>
 </resources>

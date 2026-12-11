@@ -15,6 +15,7 @@ import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 
@@ -82,6 +83,12 @@ class AndroidPermissions(private val context: Context, private val activities: A
             inFlight = null
             item.second(isGranted(item.first))
         }
+    }
+
+    override fun canAskAgain(permission: Permission): Boolean {
+        val name = manifestName(permission) ?: return false
+        val activity = activities.current ?: return false
+        return ActivityCompat.shouldShowRequestPermissionRationale(activity, name)
     }
 
     override fun openAppSettings() {

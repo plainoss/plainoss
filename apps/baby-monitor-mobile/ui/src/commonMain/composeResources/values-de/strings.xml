@@ -35,11 +35,11 @@
 
     <!-- Pairing on the parent phone. -->
     <string name="scan_title">Richte die Kamera aufs Kinderzimmer-Handy</string>
-    <string name="scan_body">Dort wird ein QR-Code angezeigt.</string>
+    <string name="scan_body">Öffne Baby Monitor auf dem Baby-Handy und wähle „Baby-Handy“, um den QR-Code zu sehen.</string>
     <string name="scan_type_code">Code lieber eingeben</string>
     <string name="scan_need_camera">Erlaube die Kamera, um den Code zu scannen, oder gib stattdessen den 6-stelligen Code ein.</string>
     <string name="code_title">Code eingeben</string>
-    <string name="code_body">Er steht unter dem QR-Code auf dem Kinderzimmer-Handy.</string>
+    <string name="code_body">Tippe auf dem Baby-Handy unter dem QR-Code auf „Stattdessen Code anzeigen“.</string>
     <string name="code_scan_instead">Lieber scannen</string>
     <string name="code_delete">Löschen</string>
     <string name="joining">Wird gekoppelt…</string>
@@ -356,4 +356,5 @@
     <string name="sound_missed_title">Im Kinderzimmer gab es ein Geräusch, während die Handys getrennt waren</string>
     <string name="cry_missed_body">Es war vorbei, bevor die Meldung durchkam. Es steht im Protokoll der Nacht.</string>
     <string name="light_brightness">Helligkeit</string>
+    <string name="pair_new_code">Neuen Code holen</string>
 </resources>

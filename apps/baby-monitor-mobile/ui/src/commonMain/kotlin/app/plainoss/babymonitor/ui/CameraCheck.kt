@@ -36,7 +36,9 @@ import app.plainoss.babymonitor.platform.ask
 import app.plainoss.babymonitor.session.AppController
 import app.plainoss.babymonitor.ui.res.Res
 import app.plainoss.babymonitor.ui.res.*
+import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -56,8 +58,15 @@ fun CameraCheck(
 ) {
     val media = controller.platform.media
     val perms = controller.platform.permissions
+    val scope = rememberCoroutineScope()
     var allowed by remember { mutableStateOf(perms.has(Permission.CAMERA)) }
-    LaunchedEffect(Unit) { if (!allowed) allowed = perms.ask(Permission.CAMERA) }
+    var asked by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (!allowed) {
+            allowed = perms.ask(Permission.CAMERA)
+            asked = true
+        }
+    }
     LaunchedEffect(Unit) {
         delay(CHECK_MS)
         onClose()
@@ -71,7 +80,24 @@ fun CameraCheck(
     BackHandlerCompat(true, onClose)
     Box(Modifier.fillMaxSize().background(Color.Black).clickable(remember { MutableInteractionSource() }, null) {}) {
         if (handle != null) views.VideoView(handle, Modifier.fillMaxSize())
-        else Small(stringResource(Res.string.camera_check_no_permission), Modifier.align(Alignment.Center).padding(32.dp), Color.White, TextAlign.Center)
+        else Column(
+            Modifier.align(Alignment.Center).padding(32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Icon(BmIcon.CAMERA, Color(0xFFB9BCD0), 36.dp)
+            Small(stringResource(Res.string.camera_check_no_permission), color = Color.White, align = TextAlign.Center)
+            if (asked) {
+                val retryable = perms.canAskAgain(Permission.CAMERA)
+                TextLink(
+                    stringResource(if (retryable) Res.string.pair_retry else Res.string.perm_open_settings),
+                    {
+                        if (retryable) scope.launch { allowed = perms.ask(Permission.CAMERA) }
+                        else perms.openAppSettings()
+                    },
+                )
+            }
+        }
         Column(
             Modifier.windowInsetsPadding(WindowInsets.safeDrawing).fillMaxSize().padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,

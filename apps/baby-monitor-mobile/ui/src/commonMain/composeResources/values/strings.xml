@@ -34,11 +34,11 @@
 
     <!-- Pairing on the parent phone. -->
     <string name="scan_title">Point at the baby phone</string>
-    <string name="scan_body">Its screen shows a QR code.</string>
+    <string name="scan_body">Open Baby Monitor on the baby phone and choose “Baby phone” to see its QR code.</string>
     <string name="scan_type_code">Type the code instead</string>
     <string name="scan_need_camera">Allow the camera to scan the code, or type the 6-digit code instead.</string>
     <string name="code_title">Enter the code</string>
-    <string name="code_body">It's under the QR code on the baby phone.</string>
+    <string name="code_body">On the baby phone, tap “Show a code instead” under the QR code.</string>
     <string name="code_scan_instead">Scan instead</string>
     <string name="code_delete">Delete</string>
     <string name="joining">Pairing…</string>
@@ -391,5 +391,6 @@
     <string name="sound_missed_title">There was sound in the nursery while the phones were disconnected</string>
     <string name="cry_missed_body">It was over before the alert could get through. It's in tonight's log.</string>
     <string name="light_brightness">Brightness</string>
+    <string name="pair_new_code">Get a new code</string>
 </resources>
 

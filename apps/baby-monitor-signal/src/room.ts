@@ -289,7 +289,7 @@ export class Room extends DurableObject<Env> {
     return this.getMeta("roomId") ?? "";
   }
 
-  /** Records activity, persisted at most hourly. The GC alarm reads it when it fires. */
+  /** Records activity, persisted at most daily. The GC alarm reads it when it fires. */
   private touch(now: number): void {
     if (now - this.lastTouch < TOUCH_INTERVAL_MS) return;
     const stored = Number(this.getMeta("lastActive") ?? 0);
@@ -319,9 +319,8 @@ export class Room extends DurableObject<Env> {
     return due;
   }
 
-  /** Arms the alarm for [nextAlarm] unless it is already due sooner (it re-arms itself when it fires). */
-  private async armAlarm(): Promise<void> {
-    const due = this.nextAlarm();
+  /** Arms the alarm for [due] unless an earlier alarm is already set (when it fires, it re-arms for [nextAlarm]). */
+  private async armAlarm(due = this.nextAlarm()): Promise<void> {
     const current = await this.ctx.storage.getAlarm();
     if (current === null || due < current) await this.ctx.storage.setAlarm(due);
   }
@@ -847,7 +846,20 @@ export class Room extends DurableObject<Env> {
     if (listening && saidBye)
       this.announce(deviceId, OFFLINE, { online: true, listening });
     else this.announce(deviceId, before, { online: true, listening });
-    await this.armAlarm();
+    // Arm a single one-shot liveness check when a parent connects to an existing baby socket so older clients that
+    // don't send `check` still discover a silently-dead baby on startup without keeping a periodic alarm all night.
+    let alarmDue = this.nextAlarm();
+    if (device.role === "parent") {
+      for (const ws of this.ctx.getWebSockets()) {
+        const att = this.socketIdentity(ws);
+        if (!att || att.closing || !isOpen(ws) || att.role !== "baby") continue;
+        alarmDue = Math.min(
+          alarmDue,
+          Math.max(now + 1, this.aliveAt(ws, att) + this.livenessMs + 1),
+        );
+      }
+    }
+    await this.armAlarm(alarmDue);
     return new Response(null, { status: 101, webSocket: client });
   }
 

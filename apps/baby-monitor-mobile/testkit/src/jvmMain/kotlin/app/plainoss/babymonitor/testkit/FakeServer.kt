@@ -85,6 +85,8 @@ class FakeServer(private val clock: () -> Long, @Suppress("UNUSED_PARAMETER") sc
     var devicesRequests = 0
     /** Every WebSocket connection attempt, as "room/device": looks at a room must never add one. */
     val connects = mutableListOf<String>()
+    /** Count of on-demand `check` frames sent by clients. */
+    var checkCount = 0
     /** A compromised server: changes the sealed box of relayed answers (a man in the middle). */
     var tamperAnswers = false
     /** While true, a phone's own close reaches the server only at [deliverClientCloses] (as over a slow network). */
@@ -504,6 +506,7 @@ class FakeServer(private val clock: () -> Long, @Suppress("UNUSED_PARAMETER") sc
         val sender = room.devices[from.deviceId] ?: return
         if (t == "leave") { from.bye = true; return }
         if (t == "check") {
+            checkCount++
             if (lastSweep != now) sweep()
             return
         }

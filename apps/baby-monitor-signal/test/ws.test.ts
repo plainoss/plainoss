@@ -778,11 +778,9 @@ describe("liveness", () => {
     watcher.close();
   });
 
-  it("open sockets do not arm a periodic liveness alarm", async () => {
+  it("open sockets arm at most a one-shot startup check, never a periodic liveness alarm", async () => {
     const { roomId, baby, parents } = await setupRoom(1);
     const sb = (await connect(baby, roomId)).sock;
-    const sp = (await connect(parents[0]!, roomId)).sock;
-    await sb.nextOfType("presence");
     const nextAlarm = () =>
       runInDurableObject(roomStub(roomId), (room: Room) =>
         (room as unknown as { nextAlarm(): number }).nextAlarm(),
@@ -791,21 +789,53 @@ describe("liveness", () => {
       runInDurableObject(roomStub(roomId), (_r: Room, state) =>
         state.storage.getAlarm(),
       );
+    // Baby alone: no liveness alarm armed.
     expect((await nextAlarm()) - Date.now()).toBeGreaterThan(60 * 60_000);
-    // The 10-minute alarm from join() hasn't fired yet, so storedAlarm is ~10 min (never shortened to 45 s).
     expect((await storedAlarm())! - Date.now()).toBeGreaterThan(5 * 60_000);
-    // Once that alarm fires while sockets are open, it sweeps and re-arms for 90 days (not 45 s).
+
+    // Parent connects: arms one one-shot check for the existing baby socket, while nextAlarm stays at 90 days.
+    const sp = (await connect(parents[0]!, roomId)).sock;
+    await sb.nextOfType("presence");
+    expect((await nextAlarm()) - Date.now()).toBeGreaterThan(60 * 60_000);
+    expect((await storedAlarm())! - Date.now()).toBeLessThanOrEqual(45_100);
+
+    // Once that alarm fires while both sockets are alive, it re-arms for 90 days (never periodic).
     expect(await runDurableObjectAlarm(roomStub(roomId))).toBe(true);
     expect((await storedAlarm())! - Date.now()).toBeGreaterThan(60 * 60_000);
     sb.close();
     sp.close();
   });
 
+  it("the one-shot startup alarm sweeps a silently-dead baby when a parent connects without sending check", async () => {
+    const { roomId, baby, parents } = await setupRoom(1);
+    const sb = (await connect(baby, roomId)).sock;
+    await setLiveness(roomId, 300);
+    const sp = (await connect(parents[0]!, roomId)).sock;
+    await sb.nextOfType("presence");
+    for (let i = 0; i < 6; i++) {
+      sp.send("ping");
+      await wait(100);
+    }
+    expect(await runDurableObjectAlarm(roomStub(roomId))).toBe(true);
+    expect(await sp.nextOfType("presence")).toMatchObject({
+      id: baby.id,
+      online: false,
+      listening: false,
+    });
+    expect(await sb.waitClosed()).toBe(4002);
+    const storedAlarm = await runInDurableObject(
+      roomStub(roomId),
+      (_r: Room, state) => state.storage.getAlarm(),
+    );
+    expect(storedAlarm! - Date.now()).toBeGreaterThan(60 * 60_000);
+    sp.close();
+  });
+
   it("an on-demand check sweeps stale sockets, records lastSeen at aliveAt, and is not relayed", async () => {
     const { roomId, baby, parents } = await setupRoom(1);
     const watcher = (await connect(parents[0]!, roomId)).sock;
-    const connectedAt = Date.now();
     const sb = (await connect(baby, roomId)).sock;
+    const connectedAt = Date.now();
     await watcher.nextOfType("presence");
     await setLiveness(roomId, 300);
     for (let i = 0; i < 6; i++) {
@@ -830,15 +860,31 @@ describe("liveness", () => {
       listening: false,
       stopped: false,
     });
-    expect(babyNow.lastSeen as number).toBeLessThan(connectedAt + 300);
+    expect(babyNow.lastSeen as number).toBeLessThanOrEqual(connectedAt);
     watcher.close();
+  });
+
+  it("check leaves live sockets open before livenessMs and rate-limits floods with 4004", async () => {
+    const { roomId, baby, parents } = await setupRoom(1);
+    const watcher = (await connect(parents[0]!, roomId)).sock;
+    const sb = (await connect(baby, roomId)).sock;
+    await watcher.nextOfType("presence");
+    watcher.send({ t: "check" });
+    await watcher.expectNone(isType("presence"), 100);
+    for (let i = 0; i < 450; i++) watcher.send({ t: "check" });
+    expect(await watcher.waitClosed()).toBe(4004);
+    expect(await sb.nextOfType("presence")).toMatchObject({
+      id: parents[0]!.id,
+      online: false,
+    });
+    sb.close();
   });
 
   it("a late webSocketClose on an already-silent socket clamps lastSeen to aliveAt", async () => {
     const { roomId, baby, parents } = await setupRoom(1);
     const watcher = (await connect(parents[0]!, roomId)).sock;
-    const connectedAt = Date.now();
     const sb = (await connect(baby, roomId)).sock;
+    const connectedAt = Date.now();
     await watcher.nextOfType("presence");
     await setLiveness(roomId, 300);
     for (let i = 0; i < 6; i++) {
@@ -857,7 +903,7 @@ describe("liveness", () => {
     const babyNow = ((await json(res)).devices as Msg[]).find(
       (d) => d.id === baby.id,
     )!;
-    expect(babyNow.lastSeen as number).toBeLessThan(connectedAt + 300);
+    expect(babyNow.lastSeen as number).toBeLessThanOrEqual(connectedAt);
     watcher.close();
   });
 });

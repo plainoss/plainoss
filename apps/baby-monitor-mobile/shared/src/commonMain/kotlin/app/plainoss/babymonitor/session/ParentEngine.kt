@@ -160,6 +160,9 @@ class ParentEngine(
     private var alarmSentAt = Long.MIN_VALUE / 2
     /** Monotonic: when the last on-demand liveness check went to the server. */
     private var lastCheckSent = Long.MIN_VALUE / 2
+    /** Tracks [u.signalUp] && [u.nurseryOnline] transitions so reconnects give the handshake time before checking. */
+    private var wasOnline = false
+    private var onlineSinceAt = 0L
     private val howlDetector = HowlDetector()
     private val howlLock = Mutex()
     private val howlGuard = HowlGuard()
@@ -859,9 +862,10 @@ class ParentEngine(
         // Open or close the call as needed.
         u = _ui.value
         // Ask the server to sweep stale sockets only when a status is overdue (zero cost on healthy nights).
-        if (u.signalUp && u.nurseryOnline) {
-            val since = if (heardAt > 0) maxOf(heardAt, screenSinceAt) else startedElapsed
-            val checkAfter = if (screenAsked || heardAt == 0L) PULSE_GAP_MS else CHECK_AFTER_MS
+        updateOnlineSince(mono)
+        if (wasOnline) {
+            val since = maxOf(heardAt, screenSinceAt, onlineSinceAt)
+            val checkAfter = if (screenAsked || heardAt < onlineSinceAt) PULSE_GAP_MS else CHECK_AFTER_MS
             if (mono - since >= checkAfter && mono - lastCheckSent >= CHECK_EVERY_MS) {
                 lastCheckSent = mono
                 this.link?.checkPeer()
@@ -939,8 +943,16 @@ class ParentEngine(
         else -> this
     }
 
+    private fun updateOnlineSince(mono: Long) {
+        val u = _ui.value
+        val onlineNow = u.signalUp && u.nurseryOnline
+        if (onlineNow && !wasOnline) onlineSinceAt = mono
+        wasOnline = onlineNow
+    }
+
     /** The link and the state it puts this phone in, at once, after the server or the network said something new. */
     private fun refreshConn() {
+        updateOnlineSince(elapsed())
         updateLink()
         updateConn()
     }

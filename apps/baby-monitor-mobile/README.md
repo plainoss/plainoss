@@ -120,8 +120,9 @@ How it fits together:
   - Threading: nothing that can block in Core Audio (audio session activation, WebRTC recording start/stop,
     engine start/stop, closing calls) runs on the main thread. It all goes through one serial audio queue
     (`AudioSessionManager.queue`), in call order, and the calls the Kotlin engines make return at once.
-  - Background: the `audio` background mode. The nursery keeps recording; the parent keeps a muted call or, without
-    one, a silent output so the connection-lost alarm can still sound.
+  - Background: the `audio` background mode. The nursery keeps recording; the parent keeps a live call in
+    "Hear everything" and a silent audio output in "Alerts only" (opening WebRTC on demand for alerts) so the
+    connection-lost alarm can still sound.
 - **Server URL**: Info.plist `BMServerURL`, `http://localhost:8787` for Debug (the simulator reaches
   `pnpm --filter baby-monitor-signal dev` on the Mac) and `https://babymonitor.plainoss.app` for Release.
   Plain http is allowed only for local hosts (`NSAllowsLocalNetworking`).

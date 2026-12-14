@@ -519,5 +519,50 @@ class ConnectionStateTest {
         advanceTimeBy(60_000)
         val after = s.server.relayed.count { s.open(it) is Status }
         assertEquals(4, after - before, "60 s of quiet monitoring sends 4 aligned 15 s statuses")
+        assertEquals(0, s.server.checkCount, "healthy quiet monitoring sends no check frames")
+    }
+
+    @Test
+    fun onDemandCheckThrottlesAfterTimeoutAndSweepsSilentNursery() = runTest {
+        val s = Scenario(this)
+        val room = pair(s)
+        val babyRun = launchApp(s, s.nurseryPlatform)
+        babyRun.app.startNursery()
+        s.parent.startParent(room)
+        advanceTimeBy(2_000)
+        assertEquals(ParentConn.Monitoring, s.parent.conn())
+        val parent = s.parent.state.value.parent!!
+        parent.setScreenShown(false)
+        runCurrent()
+        s.kill(babyRun)
+        advanceTimeBy(18_000)
+        assertEquals(0, s.server.checkCount, "no check before CHECK_AFTER_MS")
+        advanceTimeBy(3_000)
+        assertEquals(1, s.server.checkCount, "first check once status is overdue")
+        advanceTimeBy(6_000)
+        assertEquals(1, s.server.checkCount, "throttled by CHECK_EVERY_MS")
+        advanceTimeBy(5_000)
+        assertEquals(2, s.server.checkCount, "second check after CHECK_EVERY_MS")
+        advanceTimeBy(16_000)
+        assertFalse(s.server.isOnline(s.babyId, room), "check swept the silent baby socket after LIVENESS_MS")
+        assertEquals(AlarmKind.CONNECTION_LOST, s.parentPlatform.sound.alarm)
+    }
+
+    @Test
+    fun reconnectingAfterLongOfflineDoesNotEmitSpuriousCheck() = runTest {
+        val s = Scenario(this)
+        monitoring(s)
+        val parent = s.parent.state.value.parent!!
+        parent.setScreenShown(false)
+        runCurrent()
+        // Parent loses internet for 25 s (> CHECK_AFTER_MS) while nursery keeps running; reconnects cleanly.
+        s.server.reachable = false
+        s.server.dropSocket(s.parentId, notifyClient = true)
+        advanceTimeBy(25_000)
+        s.server.reachable = true
+        s.parentPlatform.device.changeNetwork()
+        advanceTimeBy(3_000)
+        assertEquals(ParentConn.Monitoring, s.parent.conn())
+        assertEquals(0, s.server.checkCount, "reconnect handshake must not emit a spurious check")
     }
 }

@@ -21,7 +21,7 @@ export const ROOM_TTL_MS = 90 * DAY;
 /** A room that never had an approved parent is deleted this long after it was made. */
 export const UNPAIRED_ROOM_TTL_MS = DAY;
 /** lastActive is persisted at most this often. */
-export const TOUCH_INTERVAL_MS = HOUR;
+export const TOUCH_INTERVAL_MS = DAY;
 export const MAX_WS_FRAME_BYTES = 64 * 1024;
 export const MAX_BODY_BYTES = 8 * 1024;
 export const MAX_NAME_CHARS = 64;
@@ -90,10 +90,10 @@ export const CLOSE_UNPAIRED = 4003;
 export const CLOSE_RATE_LIMITED = 4004;
 
 /**
- * A socket counts as connected only while it pinged (or connected) within this long. Clients ping every 10 s; a
+ * A socket counts as connected only while it pinged (or connected) within this long. Clients ping every 15 s; a
  * phone that died or lost its network stops pinging long before TCP notices.
  */
-export const LIVENESS_MS = 30_000;
+export const LIVENESS_MS = 45_000;
 /** How often (at most) a message that wakes the room also looks for sockets that went silent. */
 export const SWEEP_INTERVAL_MS = 5_000;
 

@@ -289,7 +289,7 @@ export class Room extends DurableObject<Env> {
     return this.getMeta("roomId") ?? "";
   }
 
-  /** Records activity, persisted at most hourly. The GC alarm reads it when it fires. */
+  /** Records activity, persisted at most daily. The GC alarm reads it when it fires. */
   private touch(now: number): void {
     if (now - this.lastTouch < TOUCH_INTERVAL_MS) return;
     const stored = Number(this.getMeta("lastActive") ?? 0);
@@ -303,7 +303,8 @@ export class Room extends DurableObject<Env> {
 
   /**
    * When the room next needs the alarm: the first waiting parent's expiry, the end of a room that never had a
-   * parent, or 90 days after its last activity.
+   * parent, or 90 days after its last activity. Open sockets do not arm a periodic liveness alarm: sweeps run on
+   * connect, device listing, relayed messages (every 5 s), and on-demand `check` frames.
    */
   private nextAlarm(): number {
     const created = Number(this.getMeta("created") ?? 0);
@@ -315,24 +316,11 @@ export class Room extends DurableObject<Env> {
       .exec<{ t: number | null }>("SELECT MIN(expiresAt) AS t FROM pending")
       .one().t;
     if (pending !== null) due = Math.min(due, pending);
-    // While sockets are open, the alarm also looks for ones that went silent, even if nothing else wakes the room: at
-    // the moment the first of them would count as gone (pings are answered without waking the room, so it can't
-    // know sooner). Sockets the server is already closing don't count: they would wake the room forever.
-    const now = Date.now();
-    for (const ws of this.ctx.getWebSockets()) {
-      const identity = this.socketIdentity(ws);
-      if (!identity || identity.closing || !isOpen(ws)) continue;
-      due = Math.min(
-        due,
-        Math.max(now + 1, this.aliveAt(ws, identity) + this.livenessMs + 1),
-      );
-    }
     return due;
   }
 
-  /** Arms the alarm for [nextAlarm] unless it is already due sooner (it re-arms itself when it fires). */
-  private async armAlarm(): Promise<void> {
-    const due = this.nextAlarm();
+  /** Arms the alarm for [due] unless an earlier alarm is already set (when it fires, it re-arms for [nextAlarm]). */
+  private async armAlarm(due = this.nextAlarm()): Promise<void> {
     const current = await this.ctx.storage.getAlarm();
     if (current === null || due < current) await this.ctx.storage.setAlarm(due);
   }
@@ -858,7 +846,20 @@ export class Room extends DurableObject<Env> {
     if (listening && saidBye)
       this.announce(deviceId, OFFLINE, { online: true, listening });
     else this.announce(deviceId, before, { online: true, listening });
-    await this.armAlarm();
+    // Arm a single one-shot liveness check when a parent connects to an existing baby socket so older clients that
+    // don't send `check` still discover a silently-dead baby on startup without keeping a periodic alarm all night.
+    let alarmDue = this.nextAlarm();
+    if (device.role === "parent") {
+      for (const ws of this.ctx.getWebSockets()) {
+        const att = this.socketIdentity(ws);
+        if (!att || att.closing || !isOpen(ws) || att.role !== "baby") continue;
+        alarmDue = Math.min(
+          alarmDue,
+          Math.max(now + 1, this.aliveAt(ws, att) + this.livenessMs + 1),
+        );
+      }
+    }
+    await this.armAlarm(alarmDue);
     return new Response(null, { status: 101, webSocket: client });
   }
 
@@ -910,6 +911,11 @@ export class Room extends DurableObject<Env> {
           // socket already closed
         }
       }
+      return;
+    }
+    // On-demand liveness sweep requested by a peer whose partner went silent.
+    if (t === "check") {
+      if (this.lastSweep !== now) this.sweep(now);
       return;
     }
 
@@ -967,7 +973,10 @@ export class Room extends DurableObject<Env> {
     const identity = this.socketIdentity(ws);
     // Replaced, removed or found silent: the server already said what changed.
     if (!identity || identity.closing) return;
-    this.ended(ws, identity, Date.now(), Date.now());
+    const now = Date.now();
+    const aliveAt = this.aliveAt(ws, identity);
+    const endedAt = now - aliveAt > this.livenessMs ? aliveAt : now;
+    this.ended(ws, identity, now, endedAt);
   }
 
   /**

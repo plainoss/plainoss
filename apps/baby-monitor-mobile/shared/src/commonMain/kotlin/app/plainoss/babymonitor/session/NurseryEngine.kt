@@ -203,6 +203,14 @@ class NurseryEngine(
             }
         }
         link.start()
+        // While no parent has the monitor screen open, send quiet statuses on the ping tick so both share one radio wakeup.
+        scope.launch {
+            client.pings.collect {
+                if (screenViewers.isEmpty() && elapsed() - lastStatusSent >= ALIGN_MIN_STATUS_MS) {
+                    sendStatus(force = true)
+                }
+            }
+        }
 
         // The classifier first, so it hears the microphone from its first sample.
         detecting = platform.classifier.start { scores -> scope.launch { onScores(scores) } }
@@ -397,13 +405,13 @@ class NurseryEngine(
         val u = _ui.value
         val mono = elapsed()
         val changed = lastStateSent != u.state
-        // Quiet nights send a status every 15 s (the parent treats 40 s of silence as a lost link); while there is noise,
-        // the level goes out twice a second for the parent's meter.
+        // Quiet nights send a status every 15 s aligned with the heartbeat (the parent treats 40 s of silence as a lost link);
+        // noisy 500 ms level updates only go out while a parent has the monitor screen open.
         // While a parent's monitor screen is open it shows a gap within seconds, so quiet statuses come more often.
         val interval = when {
-            u.state != SessionState.QUIET -> NOISY_STATUS_MS
+            screenViewers.isNotEmpty() && u.state != SessionState.QUIET -> NOISY_STATUS_MS
             screenViewers.isNotEmpty() -> SCREEN_STATUS_MS
-            else -> QUIET_STATUS_MS
+            else -> if (link?.client?.isConnected == true) QUIET_STATUS_MS + ALIGN_MIN_STATUS_MS else QUIET_STATUS_MS
         }
         if (!force && !changed && mono - lastStatusSent < interval) return
         lastStatusSent = mono
@@ -673,6 +681,8 @@ class NurseryEngine(
 
     companion object {
         const val QUIET_STATUS_MS = 15_000L
+        /** Minimum age before an aligned ping tick triggers a screen-closed status (avoids duplicates right after a forced send). */
+        const val ALIGN_MIN_STATUS_MS = 2_000L
         /** Quiet statuses while a parent's monitor screen is open: its "Monitoring" turns amber within seconds of a gap. */
         const val SCREEN_STATUS_MS = 2_000L
         const val NOISY_STATUS_MS = 500L

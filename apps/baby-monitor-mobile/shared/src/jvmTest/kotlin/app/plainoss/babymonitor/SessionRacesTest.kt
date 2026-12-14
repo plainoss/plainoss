@@ -36,8 +36,8 @@ import kotlin.test.assertTrue
 
 /**
  * What "listening" and "monitoring" mean, however starts, stops, looks, launches and reconnects interleave: a launch
- * never connects by itself, only a running session counts as listening, a dead phone stops counting within 30 s, and
- * two sockets of one phone never fight. Phones and server (with the Worker's presence rules) in memory.
+ * never connects by itself, only a running session counts as listening, a dead phone stops counting once liveness
+ * expires (45 s), and two sockets of one phone never fight. Phones and server (with the Worker's presence rules) in memory.
  */
 class SessionRacesTest {
 
@@ -255,7 +255,7 @@ class SessionRacesTest {
         assertEquals(ParentConn.Checking, s.parent.conn())
         assertTrue(s.parentPlatform.sound.chimes.isEmpty())
         assertFalse(s.parent.state.value.parent!!.ui.value.everConnected)
-        // The server finds the socket silent (by its alarm, as nothing else happens): it was listening and went away
+        // The parent's `check` sweeps the silent baby socket once LIVENESS_MS expires: it was listening and went away
         // without being stopped, so it can't be reached (not "isn't listening": nobody needs to start it). Nothing
         // was monitored, so no alarm; but this is long after Start, when the parent may have put the phone away:
         // the session that ends says so, with a warning, rather than vanishing.
@@ -322,7 +322,7 @@ class SessionRacesTest {
     // ---------- dead phones ----------
 
     @Test
-    fun aBabyPhoneThatDiesStopsCountingWithin30sEvenIfNothingElseHappens() = runTest {
+    fun aBabyPhoneThatDiesStopsCountingOnceLivenessExpiresEvenIfNothingElseHappens() = runTest {
         val s = Scenario(this)
         val room = pair(s)
         // Paired earlier in the evening: a session that ends now isn't the moment it joined its room.
@@ -370,6 +370,8 @@ class SessionRacesTest {
         assertEquals(AlarmKind.CONNECTION_LOST, s.parentPlatform.sound.alarm)
         // The alarm's vibration is the sound platform's, repeating with it: no one-off buzz from the engine.
         assertTrue(s.parentPlatform.device.vibrations.isEmpty())
+        // Parent's on-demand "check" frame sweeps the dead baby socket once LIVENESS_MS (45 s) passes, with no periodic server alarm.
+        advanceTimeBy(10_000)
         assertTrue(s.server.presenceLog.any { it == "${s.parentId}: ${s.babyId} false false" }, s.server.presenceLog.toString())
     }
 

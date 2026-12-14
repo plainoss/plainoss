@@ -72,21 +72,33 @@ class SignalClientTest {
     }
 
     @Test
-    fun sendsHeartbeatsAndGivesASilentSocketUpAfterTwoMissedPongs() = runTest {
+    fun sendsHeartbeatsAndGivesASilentSocketUpAfterMissedPong() = runTest {
         val script = Script()
         val c = client(script)
         c.start()
         runCurrent()
-        advanceTimeBy(10_500)
-        assertEquals(1, script.sent.count { it == SignalClient.PING }, "pings every 10 s")
+        advanceTimeBy(15_500)
+        assertEquals(1, script.sent.count { it == SignalClient.PING }, "pings every 15 s")
         // The path dies silently (TCP doesn't notice): nothing comes back any more.
         script.answerPings = false
         val diedAt = currentTime
-        advanceTimeBy(19_000)
-        assertEquals(1, script.attempts.size, "not before two pings went unanswered")
+        advanceTimeBy(24_000)
+        assertEquals(1, script.attempts.size, "not before silenceTimeoutMs (25 s) elapses")
         advanceTimeBy(2_000)
-        assertTrue(script.attempts.size >= 2, "reconnected about 20 s after the last answer")
-        assertTrue(currentTime - diedAt <= 21_000)
+        assertTrue(script.attempts.size >= 2, "reconnected about 25 s after the last answer")
+        assertTrue(currentTime - diedAt <= 26_000)
+    }
+
+    @Test
+    fun pingsFlowEmitsOnEachHeartbeatTick() = runTest {
+        val script = Script()
+        val c = client(script)
+        var ticks = 0
+        backgroundScope.launch { c.pings.collect { ticks++ } }
+        c.start()
+        runCurrent()
+        advanceTimeBy(46_000)
+        assertEquals(3, ticks)
     }
 
     @Test
@@ -96,7 +108,7 @@ class SignalClientTest {
         c.start()
         runCurrent()
         // The baby phone is noisy: a status every half second. The server only counts pings as signs of life.
-        repeat(50) {
+        repeat(70) {
             advanceTimeBy(500)
             script.listener!!.onText(Codec.encode(Status(level = 0.5f)))
         }

@@ -158,6 +158,8 @@ class ParentEngine(
     private var alarmOn: AlarmKind? = null
     /** Monotonic: when the last alarm confirmation went to the nursery. */
     private var alarmSentAt = Long.MIN_VALUE / 2
+    /** Monotonic: when the last on-demand liveness check went to the server. */
+    private var lastCheckSent = Long.MIN_VALUE / 2
     private val howlDetector = HowlDetector()
     private val howlLock = Mutex()
     private val howlGuard = HowlGuard()
@@ -343,6 +345,7 @@ class ParentEngine(
         val mono = elapsed()
         babyHeard = true
         heardAt = mono
+        lastCheckSent = Long.MIN_VALUE / 2
         // A status comes from a running session: whatever said it ended (a goodbye that crossed a reconnect) is past.
         nurseryEnded = false
         if (s.state != SessionState.QUIET) lastNoisyAt = heardAt
@@ -855,6 +858,15 @@ class ParentEngine(
 
         // Open or close the call as needed.
         u = _ui.value
+        // Ask the server to sweep stale sockets only when a status is overdue (zero cost on healthy nights).
+        if (u.signalUp && u.nurseryOnline) {
+            val since = if (heardAt > 0) maxOf(heardAt, screenSinceAt) else startedElapsed
+            val checkAfter = if (screenAsked || heardAt == 0L) PULSE_GAP_MS else CHECK_AFTER_MS
+            if (mono - since >= checkAfter && mono - lastCheckSent >= CHECK_EVERY_MS) {
+                lastCheckSent = mono
+                this.link?.checkPeer()
+            }
+        }
         val wanted = callWanted(mono)
         if (wanted && peer == null && u.nurseryOnline && channelUp() && callRetry == 0) openCall()
         if (!wanted && peer != null && mono - wantedUntil > LINGER_MS) closeCall(retry = false)
@@ -1048,6 +1060,10 @@ class ParentEngine(
         const val TEST_ALERT_MAX_MS = 10_000L
         const val ORPHAN_ALERT_MS = 20_000L
         const val STALE_MS = 40_000L
+        /** How long without a sealed status before asking the server to sweep stale sockets. */
+        const val CHECK_AFTER_MS = NurseryEngine.QUIET_STATUS_MS + 5_000L
+        /** Minimum interval between on-demand server liveness checks while a status is overdue. */
+        const val CHECK_EVERY_MS = 10_000L
         /** With the monitor screen open the baby phone reports every 2 s: this long without anything is a drop. */
         const val SCREEN_STALE_MS = 10_000L
         /** With the monitor screen open, this long without anything turns "Monitoring" into "Checking connection…". */

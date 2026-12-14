@@ -370,6 +370,8 @@ class SessionRacesTest {
         assertEquals(AlarmKind.CONNECTION_LOST, s.parentPlatform.sound.alarm)
         // The alarm's vibration is the sound platform's, repeating with it: no one-off buzz from the engine.
         assertTrue(s.parentPlatform.device.vibrations.isEmpty())
+        // Parent's on-demand "check" frame sweeps the dead baby socket once LIVENESS_MS (45 s) passes, with no periodic server alarm.
+        advanceTimeBy(10_000)
         assertTrue(s.server.presenceLog.any { it == "${s.parentId}: ${s.babyId} false false" }, s.server.presenceLog.toString())
     }
 

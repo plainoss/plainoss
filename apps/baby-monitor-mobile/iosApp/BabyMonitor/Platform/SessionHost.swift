@@ -9,9 +9,9 @@ import UIKit
  * app running. The camera can't run in the background: video pauses when the app leaves and resumes when it
  * returns (the parent sees the video stop).
  *
- * Parent: a running call (muted in "alerts only", see ParentEngine.keepCallInBackground) keeps the app alive.
- * When there is no call (the nursery phone is offline), a silent output keeps it running so the connection-lost
- * alarm can still sound.
+ * Parent: in "Hear everything", the live WebRTC audio call keeps the app alive. In "Alerts only" (or when no call is
+ * running), a silent audio output keeps the backgrounded app running so alerts and the connection-lost alarm can
+ * still sound without holding a muted WebRTC call open all night.
  */
 final class IosSessionHost: NSObject, SessionHost {
     private enum Mode { case none, nursery, parent }

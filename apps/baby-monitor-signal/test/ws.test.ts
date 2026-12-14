@@ -778,7 +778,7 @@ describe("liveness", () => {
     watcher.close();
   });
 
-  it("the alarm is due when the first live socket would count as gone, and sockets being closed don't keep it waking", async () => {
+  it("open sockets do not arm a periodic liveness alarm", async () => {
     const { roomId, baby, parents } = await setupRoom(1);
     const sb = (await connect(baby, roomId)).sock;
     const sp = (await connect(parents[0]!, roomId)).sock;
@@ -787,48 +787,77 @@ describe("liveness", () => {
       runInDurableObject(roomStub(roomId), (room: Room) =>
         (room as unknown as { nextAlarm(): number }).nextAlarm(),
       );
-    const soon = (await nextAlarm()) - Date.now();
-    expect(soon).toBeGreaterThan(25_000);
-    expect(soon).toBeLessThanOrEqual(31_000);
-    // The server closed both (say, replaced), but the phones never finished the close: such sockets linger until
-    // the runtime gives up on them. They must not wake the room every 30 s for its whole life.
-    await runInDurableObject(roomStub(roomId), (_r: Room, state) => {
-      for (const ws of state.getWebSockets()) {
-        const att = ws.deserializeAttachment() as Record<string, unknown>;
-        ws.serializeAttachment({ ...att, closing: "replaced" });
-      }
-    });
+    const storedAlarm = () =>
+      runInDurableObject(roomStub(roomId), (_r: Room, state) =>
+        state.storage.getAlarm(),
+      );
     expect((await nextAlarm()) - Date.now()).toBeGreaterThan(60 * 60_000);
+    // The 10-minute alarm from join() hasn't fired yet, so storedAlarm is ~10 min (never shortened to 45 s).
+    expect((await storedAlarm())! - Date.now()).toBeGreaterThan(5 * 60_000);
+    // Once that alarm fires while sockets are open, it sweeps and re-arms for 90 days (not 45 s).
+    expect(await runDurableObjectAlarm(roomStub(roomId))).toBe(true);
+    expect((await storedAlarm())! - Date.now()).toBeGreaterThan(60 * 60_000);
     sb.close();
     sp.close();
   });
 
-  it("the alarm finds silent sockets while nothing else wakes the room, and keeps looking while sockets are open", async () => {
+  it("an on-demand check sweeps stale sockets, records lastSeen at aliveAt, and is not relayed", async () => {
     const { roomId, baby, parents } = await setupRoom(1);
     const watcher = (await connect(parents[0]!, roomId)).sock;
+    const connectedAt = Date.now();
     const sb = (await connect(baby, roomId)).sock;
     await watcher.nextOfType("presence");
-    const alarmAt = await runInDurableObject(
-      roomStub(roomId),
-      (_r: Room, state) => state.storage.getAlarm(),
-    );
-    expect(alarmAt).not.toBeNull();
-    expect(alarmAt! - Date.now()).toBeLessThanOrEqual(30_000);
     await setLiveness(roomId, 300);
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
       watcher.send("ping");
       await wait(100);
     }
-    expect(await runDurableObjectAlarm(roomStub(roomId))).toBe(true);
-    expect(await watcher.nextOfType("presence")).toMatchObject({
+    watcher.send({ t: "check" });
+    expect(await watcher.nextOfType("presence")).toEqual({
+      t: "presence",
       id: baby.id,
       online: false,
+      listening: false,
     });
     expect(await sb.waitClosed()).toBe(4002);
-    const next = await runInDurableObject(roomStub(roomId), (_r: Room, state) =>
-      state.storage.getAlarm(),
-    );
-    expect(next! - Date.now()).toBeLessThanOrEqual(1_000);
+    await sb.expectNone(isType("check"), 50);
+    const res = await listDevices(parents[0]!, roomId);
+    const babyNow = ((await json(res)).devices as Msg[]).find(
+      (d) => d.id === baby.id,
+    )!;
+    expect(babyNow).toMatchObject({
+      online: false,
+      listening: false,
+      stopped: false,
+    });
+    expect(babyNow.lastSeen as number).toBeLessThan(connectedAt + 300);
+    watcher.close();
+  });
+
+  it("a late webSocketClose on an already-silent socket clamps lastSeen to aliveAt", async () => {
+    const { roomId, baby, parents } = await setupRoom(1);
+    const watcher = (await connect(parents[0]!, roomId)).sock;
+    const connectedAt = Date.now();
+    const sb = (await connect(baby, roomId)).sock;
+    await watcher.nextOfType("presence");
+    await setLiveness(roomId, 300);
+    for (let i = 0; i < 6; i++) {
+      watcher.send("ping");
+      await wait(100);
+    }
+    // The baby socket went silent for > livenessMs before its TCP close finally arrives.
+    sb.close();
+    expect(await watcher.nextOfType("presence")).toEqual({
+      t: "presence",
+      id: baby.id,
+      online: false,
+      listening: false,
+    });
+    const res = await listDevices(parents[0]!, roomId);
+    const babyNow = ((await json(res)).devices as Msg[]).find(
+      (d) => d.id === baby.id,
+    )!;
+    expect(babyNow.lastSeen as number).toBeLessThan(connectedAt + 300);
     watcher.close();
   });
 });

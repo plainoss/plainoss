@@ -26,8 +26,12 @@ interface IosViewFactory {
 /** Created once by the iOS app. */
 class IosApp(platform: Platform, private val views: IosViewFactory, serverUrl: String) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-    /** Nothing resumes at launch: iOS never restarts the app by itself, so a launch is always the user's. */
-    val controller = AppController(scope, platform, serverUrl, keepCallInBackground = true, strings = LocalizedAlertStrings())
+    /**
+     * Nothing resumes at launch: iOS never restarts the app by itself, so a launch is always the user's.
+     * In "Alerts only", IosSessionHost's SilentKeepAlive holds the background audio session without streaming a
+     * muted WebRTC call all night.
+     */
+    val controller = AppController(scope, platform, serverUrl, keepCallInBackground = false, strings = LocalizedAlertStrings())
 
     fun viewController(): UIViewController = ComposeUIViewController { BabyMonitorApp(controller, IosPlatformViews(views)) }
 

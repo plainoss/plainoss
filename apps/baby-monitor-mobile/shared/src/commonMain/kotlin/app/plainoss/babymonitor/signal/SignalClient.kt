@@ -6,6 +6,7 @@ import app.plainoss.babymonitor.protocol.Welcome
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -54,12 +55,12 @@ sealed interface ConnState {
 /**
  * How the link keeps itself honest. The server counts a socket as gone [SERVER_LIVENESS_MS] after its last ping;
  * this phone pings every [pingEveryMs] (three pings in that window) and gives a socket up after [silenceTimeoutMs]
- * without hearing anything (two pings unanswered), or [probeTimeoutMs] after a network change if the ping it sends
- * then isn't answered: a brief network change recovers in seconds, well before the parent's 30 s alarm.
+ * without hearing anything (10 s after an unanswered ping), or [probeTimeoutMs] after a network change if the ping
+ * it sends then isn't answered: a brief network change recovers in seconds, well before the parent's 30 s alarm.
  */
 data class SignalTiming(
-    val pingEveryMs: Long = 10_000,
-    val silenceTimeoutMs: Long = 20_000,
+    val pingEveryMs: Long = 15_000,
+    val silenceTimeoutMs: Long = 25_000,
     val probeTimeoutMs: Long = 5_000,
     /** A connection attempt that hasn't been welcomed by then is given up. */
     val connectTimeoutMs: Long = 20_000,
@@ -68,7 +69,7 @@ data class SignalTiming(
 ) {
     companion object {
         /** The server's liveness window (`LIVENESS_MS`): pings must come more often than this. */
-        const val SERVER_LIVENESS_MS = 30_000L
+        const val SERVER_LIVENESS_MS = 45_000L
     }
 }
 
@@ -113,6 +114,10 @@ class SignalClient(
      * other phones' sealed envelopes (unopened).
      */
     val frames: SharedFlow<Frame> = _frames.asSharedFlow()
+
+    private val _pings = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+    /** Emits on each periodic heartbeat tick so quiet nursery statuses share the same radio wakeup. */
+    val pings: SharedFlow<Unit> = _pings.asSharedFlow()
 
     private var job: Job? = null
     private var current: WsConnection? = null
@@ -240,6 +245,7 @@ class SignalClient(
                 // On a timer, whatever else arrives: the server's liveness counts pings only.
                 if (now >= nextPing) {
                     conn.send(PING)
+                    _pings.tryEmit(Unit)
                     nextPing = now + timing.pingEveryMs
                 }
             }

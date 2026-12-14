@@ -152,7 +152,7 @@ On 3 December 2026, an Android emulator parent with this tone talking to an iOS 
 - **Talk-back:** works in both directions with no echo on the parent.
 - **Low battery:** below 15 % unplugged, the parent shows a warning.
 - **Android 14+ restart:** kill the app from Recents while monitoring. The foreground service keeps running, or the "Monitoring stopped — tap to resume" notification appears; opening the app then shows the choice screen with "Monitoring stopped unexpectedly at … · Start again" (nothing starts by itself).
-- **No auto-connect:** with a baby phone listening, force-stop and reopen the parent app: it opens on the choice screen and connects nothing until Start. Reopen the baby phone's app on the choice screen: the parent's list shows it Off, not Listening, within 30 s of the old session's end.
+- **No auto-connect:** with a baby phone listening, force-stop and reopen the parent app: it opens on the choice screen and connects nothing until Start. Reopen the baby phone's app on the choice screen: the parent's list shows it Off, not Listening, within 45 s of the old session's end.
 
 ## iOS (for testing; App Store release is separate)
 
@@ -160,4 +160,4 @@ On 3 December 2026, an Android emulator parent with this tone talking to an iOS 
 - For a device: open the generated Xcode project, set a signing team and run.
 - Release builds use the production server.
 - **Pairing links:** QR links that open the app need Associated Domains (`applinks:babymonitor.plainoss.app`) and an `apple-app-site-association` file. The Worker can serve that file once the Team ID is known.
-- **Background alerts:** these rely on the `audio` background mode, which keeps a muted call open. App Review may ask about it. The alternative is APNs from the Worker.
+- **Background alerts:** these rely on the `audio` background mode (using an inaudible keep-alive loop while quiet in "Alerts only", opening WebRTC on demand for alerts or "Hear everything"). App Review may ask about it. The alternative is APNs from the Worker.

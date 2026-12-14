@@ -96,7 +96,7 @@ describe("room GC alarm", () => {
     expect(await tablesLeft(roomId)).toEqual({ tables: 0, alarm: null });
   });
 
-  it("activity persists lastActive at most hourly and never moves the alarm", async () => {
+  it("activity persists lastActive at most daily and never moves the alarm", async () => {
     const { roomId, baby } = await setupRoom(1);
     const stub = roomStub(roomId);
     const read = () =>
@@ -112,11 +112,24 @@ describe("room GC alarm", () => {
     expect((await invite(baby, roomId, await newPairing())).status).toBe(201);
     expect(await read()).toEqual(first);
 
-    // Two hours later (simulated by ageing the stored value and the in-memory copy).
+    // Two hours later (simulated by ageing the stored value and the in-memory copy): still within a day.
     await runInDurableObject(stub, (i: Room, s) => {
       s.storage.sql.exec(
         "UPDATE meta SET v = ? WHERE k = 'lastActive'",
         String(first.lastActive - 2 * 3_600_000),
+      );
+      (i as unknown as { lastTouch: number }).lastTouch = 0;
+    });
+    expect((await invite(baby, roomId, await newPairing())).status).toBe(201);
+    const twoHoursLater = await read();
+    expect(twoHoursLater.lastActive).toBe(first.lastActive - 2 * 3_600_000);
+    expect(twoHoursLater.alarm).toBe(first.alarm);
+
+    // Two days later (simulated by ageing the stored value and the in-memory copy): persists now.
+    await runInDurableObject(stub, (i: Room, s) => {
+      s.storage.sql.exec(
+        "UPDATE meta SET v = ? WHERE k = 'lastActive'",
+        String(first.lastActive - 2 * DAY),
       );
       (i as unknown as { lastTouch: number }).lastTouch = 0;
     });

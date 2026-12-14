@@ -40,8 +40,8 @@ import kotlinx.serialization.json.jsonPrimitive
  * device replaces the older ones (4001) without a word to the others unless what the room knows changes, but an
  * upgrade signed before the live socket's, or one outside a session that would end a running session that didn't say
  * `leave`, is refused (409 superseded); a socket that stops pinging is found by the sweep (on connects and looks, on
- * messages at most every [SWEEP_INTERVAL_MS], and with [scope] when the first live socket would go stale, like the
- * Worker's alarm), closed with 4002 and announced. Upgrades carry the phone's signed time and a nonce: more than five
+ * messages at most every [SWEEP_INTERVAL_MS], and on demand when a client sends `check`), closed with 4002 and
+ * announced. Upgrades carry the phone's signed time and a nonce: more than five
  * minutes off is refused with the server's time, a nonce seen before is refused. Relaying has the Worker's budget
  * (a socket over it is closed with 4004; alerts, their ends, goodbyes and `leave` are never limited) and frame cap.
  *
@@ -53,7 +53,7 @@ import kotlinx.serialization.json.jsonPrimitive
  * Every frame a phone sends must come from the thread that made this server (the test's): [offThreadSends] lists any
  * that didn't (a WebRTC callback that wasn't moved to the engine's scope).
  */
-class FakeServer(private val clock: () -> Long, scope: CoroutineScope? = null) : WsFactory {
+class FakeServer(private val clock: () -> Long, @Suppress("UNUSED_PARAMETER") scope: CoroutineScope? = null) : WsFactory {
     val baseUrl = "http://fake.test"
 
     private class Device(val id: String, val role: Role, var name: String, val pub: String) {
@@ -105,18 +105,6 @@ class FakeServer(private val clock: () -> Long, scope: CoroutineScope? = null) :
     private val ownerThread = Thread.currentThread()
     /** Frames phones sent from another thread than the test's (they should never). */
     val offThreadSends = java.util.Collections.synchronizedList(mutableListOf<String>())
-
-    init {
-        // The Worker's alarm: while sockets are open, silent ones are found even when nothing else happens, at the
-        // moment the first of them would count as gone.
-        scope?.launch {
-            while (true) {
-                delay(1_000)
-                val due = sockets.filter { it.open && it.closing == null }.minOfOrNull { it.aliveAt + LIVENESS_MS + 1 } ?: continue
-                if (clock() >= due) sweep()
-            }
-        }
-    }
 
     inner class FakeSocket(
         val roomId: String,
@@ -424,7 +412,9 @@ class FakeServer(private val clock: () -> Long, scope: CoroutineScope? = null) :
     private fun serverSeesClose(socket: FakeSocket) {
         if (!socket.open || socket.closing != null) return
         socket.open = false
-        ended(socket, clock())
+        val now = clock()
+        val endedAt = if (now - socket.aliveAt > LIVENESS_MS) socket.aliveAt else now
+        ended(socket, endedAt)
     }
 
     /** [socket] is gone (since [endedAt]): what its device still has is its other live sockets. */
@@ -513,6 +503,10 @@ class FakeServer(private val clock: () -> Long, scope: CoroutineScope? = null) :
         val room = rooms[from.roomId] ?: return
         val sender = room.devices[from.deviceId] ?: return
         if (t == "leave") { from.bye = true; return }
+        if (t == "check") {
+            if (lastSweep != now) sweep()
+            return
+        }
         if (t !in relayedTypes) return
         relayedTypes[t]?.let { if (it != sender.role) return }
         var box = (obj["box"] as? JsonPrimitive)?.takeIf { it.isString }?.content ?: return
@@ -555,7 +549,7 @@ class FakeServer(private val clock: () -> Long, scope: CoroutineScope? = null) :
 
     companion object {
         /** As the Worker: a socket that didn't ping for this long is gone. */
-        const val LIVENESS_MS = 30_000L
+        const val LIVENESS_MS = 45_000L
         /** As the Worker: a message wakes a sweep at most this often. */
         const val SWEEP_INTERVAL_MS = 5_000L
         const val MAX_SKEW_MS = 5 * 60_000L

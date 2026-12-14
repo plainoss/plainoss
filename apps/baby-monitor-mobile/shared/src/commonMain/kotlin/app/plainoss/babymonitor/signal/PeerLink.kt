@@ -117,6 +117,9 @@ class PeerLink(
         seal(peerId, peer, rx, msg)
     }
 
+    /** Asks the server to sweep stale sockets when a peer's status is overdue. */
+    fun checkPeer(): Boolean = client.sendRaw(CHECK)
+
     /** Forgets a peer's channel and keys (it was unpaired; paired again, it has a new key). */
     fun forget(peerId: String) {
         lock.withLock { peers.remove(peerId) }
@@ -251,5 +254,7 @@ class PeerLink(
         private val NO_RX = ByteArray(Box.RX_BYTES)
         /** Tells the server this phone is stopping on purpose (not relayed). */
         const val LEAVE = """{"t":"leave"}"""
+        /** Asks the server to sweep stale sockets on demand (not relayed). */
+        const val CHECK = """{"t":"check"}"""
     }
 }

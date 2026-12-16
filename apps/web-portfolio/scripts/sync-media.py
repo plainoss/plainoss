@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Optimize app icons and Play listing screenshots into public/media as compact WebP files."""
+"""Optimize app icons and raw app screenshots into public/media as compact WebP files."""
 
 from pathlib import Path
 from PIL import Image
@@ -9,51 +9,51 @@ OUT_DIR = Path(__file__).resolve().parents[1] / "public" / "media"
 
 ASSETS = {
     "ar-ruler": {
-        "dir": "apps/ar-ruler-mobile/androidApp/src/main/play/listings/en-US/graphics",
+        "icon": "apps/ar-ruler-mobile/androidApp/src/main/play/listings/en-US/graphics/icon/icon.png",
         "shots": [
-            ("01-camera-distance.png", "1.webp"),
-            ("02-measurement-modes.png", "2.webp"),
-            ("03-local-history.png", "3.webp"),
-            ("04-measurement-units.png", "4.webp"),
+            ("apps/ar-ruler-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/01-distance.png", "1.webp"),
+            ("apps/ar-ruler-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/02-path.png", "2.webp"),
+            ("apps/ar-ruler-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/05-history.png", "3.webp"),
+            ("apps/ar-ruler-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/03-area.png", "4.webp"),
         ],
     },
     "sun-tracker": {
-        "dir": "apps/sun-tracker-mobile/androidApp/src/main/play/listings/en-US/graphics",
+        "icon": "apps/sun-tracker-mobile/androidApp/src/main/play/listings/en-US/graphics/icon/icon.png",
         "shots": [
-            ("01-sky-golden-hour.png", "1.webp"),
-            ("02-map-sun-directions-shadow.png", "2.webp"),
-            ("03-sun-charts.png", "3.webp"),
-            ("04-year-strip.png", "4.webp"),
-            ("05-night-sky.png", "5.webp"),
+            ("apps/sun-tracker-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/01-sky-golden-hour.png", "1.webp"),
+            ("apps/sun-tracker-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/02-map-sun-directions-shadow.png", "2.webp"),
+            ("apps/sun-tracker-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/03-sun-charts.png", "3.webp"),
+            ("apps/sun-tracker-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/04-year-strip.png", "4.webp"),
+            ("apps/sun-tracker-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/05-night-sky.png", "5.webp"),
         ],
     },
     "speedometer": {
-        "dir": "apps/speedometer-mobile/androidApp/src/main/play/listings/en-US/graphics",
+        "icon": "apps/speedometer-mobile/androidApp/src/main/play/listings/en-US/graphics/icon/icon.png",
         "shots": [
-            ("01-live-speed.png", "1.webp"),
-            ("02-float-over-navigation.png", "2.webp"),
-            ("03-hud-mirror.png", "3.webp"),
-            ("04-speed-alert.png", "4.webp"),
-            ("05-trip-summary.png", "5.webp"),
+            ("apps/speedometer-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/01-live-speed.png", "1.webp"),
+            ("apps/speedometer-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/02-float-over-navigation.png", "2.webp"),
+            ("apps/speedometer-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/03-hud-mirror.png", "3.webp"),
+            ("apps/speedometer-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/04-speed-alert.png", "4.webp"),
+            ("apps/speedometer-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/05-trip-summary.png", "5.webp"),
         ],
     },
     "plain-tuner": {
-        "dir": "apps/guitar-tuner-mobile/androidApp/src/main/play/listings/en-US/graphics",
+        "icon": "apps/guitar-tuner-mobile/androidApp/src/main/play/listings/en-US/graphics/icon/icon.png",
         "shots": [
-            ("01-dial.png", "1.webp"),
-            ("02-strobe.png", "2.webp"),
-            ("03-dropd.png", "3.webp"),
-            ("04-field.png", "4.webp"),
-            ("05-trace.png", "5.webp"),
+            ("apps/guitar-tuner-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/01-dial.png", "1.webp"),
+            ("apps/guitar-tuner-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/02-strobe.png", "2.webp"),
+            ("apps/guitar-tuner-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/05-dropd.png", "3.webp"),
+            ("apps/guitar-tuner-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/03-field.png", "4.webp"),
+            ("apps/guitar-tuner-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/04-trace.png", "5.webp"),
         ],
     },
     "baby-monitor": {
-        "dir": "apps/baby-monitor-mobile/androidApp/src/main/play/listings/en-US/graphics",
+        "icon": "apps/baby-monitor-mobile/androidApp/src/main/play/listings/en-US/graphics/icon/icon.png",
         "shots": [
-            ("1.png", "1.webp"),
-            ("2.png", "2.webp"),
-            ("3.png", "3.webp"),
-            ("4.png", "4.webp"),
+            ("apps/baby-monitor-mobile/androidApp/src/test/roborazzi/debug/app.plainoss.babymonitor.ui.BabyMonitorRoborazziTest.captureParentMonitoringMoonlight.png", "1.webp"),
+            ("apps/baby-monitor-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/04-parent-alert-horizon.png", "2.webp"),
+            ("apps/baby-monitor-mobile/androidApp/src/test/roborazzi/debug/app.plainoss.babymonitor.ui.BabyMonitorRoborazziTest.captureParentVideoWatching.png", "3.webp"),
+            ("apps/baby-monitor-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/02-nursery-pair.png", "4.webp"),
         ],
     },
 }
@@ -73,11 +73,10 @@ def save_webp(src: Path, dst: Path, max_width: int, quality: int) -> int:
 def main() -> None:
     total = 0
     for slug, cfg in ASSETS.items():
-        base = REPO_ROOT / cfg["dir"]
-        total += save_webp(base / "icon" / "icon.png", OUT_DIR / slug / "icon.webp", 160, 86)
-        for src_name, dst_name in cfg["shots"]:
+        total += save_webp(REPO_ROOT / cfg["icon"], OUT_DIR / slug / "icon.webp", 160, 86)
+        for src_path, dst_name in cfg["shots"]:
             total += save_webp(
-                base / "phone-screenshots" / src_name,
+                REPO_ROOT / src_path,
                 OUT_DIR / slug / dst_name,
                 600,
                 82,

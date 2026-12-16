@@ -7,10 +7,13 @@ import {
   CheckCircle2,
   RotateCcw,
   Camera,
-  AlertTriangle,
   Ruler,
   X,
   ChevronDown,
+  ExternalLink,
+  Copy,
+  Check,
+  AlertTriangle,
 } from "lucide-react";
 import {
   Point3D,
@@ -19,15 +22,58 @@ import {
   formatDistance,
 } from "@plainoss/core";
 import { WebXREngine } from "./xr/webxr-engine";
-import { Renderer3D, DARK_THEME } from "./canvas/renderer3d";
-import { ToastContainer, ToastMessage } from "./components/Toast";
+import { ToastContainer, ToastAction, ToastMessage } from "./components/Toast";
 import "./index.css";
+
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=app.plainoss.arruler";
+
+function legacyCopyText(text: string): boolean {
+  const previousFocus = document.activeElement as HTMLElement | null;
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.setAttribute("readonly", "");
+  field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+  document.body.append(field);
+  field.select();
+  try {
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    field.remove();
+    previousFocus?.focus?.({ preventScroll: true });
+  }
+}
+
+function formatARError(err: unknown): string {
+  if (err && typeof err === "object" && "name" in err) {
+    const name = String((err as { name?: unknown }).name);
+    if (name === "SecurityError") {
+      return "Camera or WebXR access is blocked by browser security settings.";
+    }
+    if (name === "NotAllowedError") {
+      return "Camera permission was denied. Allow camera access to measure.";
+    }
+    if (name === "NotSupportedError") {
+      return "Immersive AR is unavailable on this device.";
+    }
+  }
+  if (err instanceof Error && err.message) {
+    return err.message;
+  }
+  return "Could not start the AR session.";
+}
 
 export function App() {
   const [unit, setUnit] = useState<DistanceUnit>("m");
   const [isARSupported, setIsARSupported] = useState<boolean | null>(null);
   const [isARActive, setIsARActive] = useState<boolean>(false);
   const [isScanning, setIsScanning] = useState<boolean>(true);
+  const [arError, setArError] = useState<string | null>(null);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">(
+    "idle",
+  );
   const [draggedHandleIndex, setDraggedHandleIndex] = useState<number | null>(
     null,
   );
@@ -37,27 +83,89 @@ export function App() {
   const [points, setPoints] = useState<Point3D[]>([]);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
-  // Canvas References
   const xrCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const xrEngineRef = useRef<WebXREngine | null>(null);
-  const fallbackCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const fallbackRendererRef = useRef<Renderer3D | null>(null);
+  const toastTimersRef = useRef<Map<string, number>>(new Map());
+  const copyTimerRef = useRef<number | null>(null);
 
-  // Toast Helper
+  const dismissToast = useCallback((id: string) => {
+    const timer = toastTimersRef.current.get(id);
+    if (timer !== undefined) {
+      window.clearTimeout(timer);
+      toastTimersRef.current.delete(id);
+    }
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
   const showToast = useCallback(
-    (text: string, type: "info" | "success" | "warning" = "info") => {
-      const id = Date.now().toString() + Math.random().toString(36).slice(2, 5);
-      setToasts((prev) => [...prev, { id, text, type }]);
-      setTimeout(() => {
+    (
+      text: string,
+      type: "info" | "success" | "warning" = "info",
+      options?: { durationMs?: number; action?: ToastAction; id?: string },
+    ) => {
+      const id =
+        options?.id ??
+        Date.now().toString() + Math.random().toString(36).slice(2, 5);
+      const durationMs = options?.durationMs ?? 2500;
+
+      const existingTimer = toastTimersRef.current.get(id);
+      if (existingTimer !== undefined) {
+        window.clearTimeout(existingTimer);
+      }
+
+      setToasts((prev) => [
+        ...prev.filter((t) => t.id !== id),
+        { id, text, type, action: options?.action },
+      ]);
+
+      const timer = window.setTimeout(() => {
+        toastTimersRef.current.delete(id);
         setToasts((prev) => prev.filter((t) => t.id !== id));
-      }, 2500);
+      }, durationMs);
+      toastTimersRef.current.set(id, timer);
+      return id;
     },
     [],
   );
 
-  const dismissToast = useCallback((id: string) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
+  useEffect(() => {
+    const timers = toastTimersRef.current;
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      timers.clear();
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
   }, []);
+
+  // Sync <meta name="theme-color"> with active AR HUD vs system color scheme
+  useEffect(() => {
+    const updateThemeColor = () => {
+      const darkPreferred = window.matchMedia?.(
+        "(prefers-color-scheme: dark)",
+      ).matches;
+      const color = isARActive
+        ? "#090d18"
+        : darkPreferred
+          ? "#0c0e10"
+          : "#f6f6f3";
+      let meta = document.querySelector<HTMLMetaElement>(
+        'meta[name="theme-color"]',
+      );
+      if (!meta) {
+        meta = document.createElement("meta");
+        meta.name = "theme-color";
+        document.head.appendChild(meta);
+      }
+      meta.content = color;
+    };
+
+    updateThemeColor();
+    const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
+    mq?.addEventListener?.("change", updateThemeColor);
+    return () => mq?.removeEventListener?.("change", updateThemeColor);
+  }, [isARActive]);
 
   // Suppress XR tap when interacting with DOM UI controls
   const handleUIControlInteraction = useCallback((e?: React.SyntheticEvent) => {
@@ -71,11 +179,11 @@ export function App() {
 
   // Block beforexrselect on DOM overlay controls
   useEffect(() => {
-    const handleBeforeXRSelect = (e: any) => {
-      const target = e.target as HTMLElement;
+    const handleBeforeXRSelect = (e: Event) => {
+      const target = e.target as HTMLElement | null;
       if (
         target?.closest?.(
-          ".ar-bottom-controls, .ar-top-banner, .toast-container, button",
+          ".ar-top-bar, .ar-bottom-bar, .ar-unit-select, .toast-container, button, select",
         )
       ) {
         e.preventDefault();
@@ -100,9 +208,10 @@ export function App() {
       if (xrEngineRef.current) return xrEngineRef.current;
       const engine = new WebXREngine(canvas, {
         onPointPlaced: (_p, currentPts) => {
+          dismissToast("clear-undo");
           setPoints(currentPts);
           if (currentPts.length === 1) {
-            showToast("Point 1 placed. Aim at Point 2 & tap", "info");
+            showToast("Point 1 set. Tap end point", "info");
           } else if (
             currentPts.length === 2 &&
             currentPts[0] &&
@@ -122,9 +231,10 @@ export function App() {
           setHoveredHandleIndex(hoverIdx);
         },
         onHandleGrabbed: (grabIdx, currentPts) => {
+          dismissToast("clear-undo");
           setDraggedHandleIndex(grabIdx);
           setPoints([...currentPts]);
-          showToast(`Moving Point ${grabIdx + 1}. Aim & tap to lock`, "info");
+          showToast(`Moving point ${grabIdx + 1}. Tap to lock`, "info");
         },
         onHandleMoved: (_idx, currentPts) => {
           setPoints([...currentPts]);
@@ -135,12 +245,14 @@ export function App() {
           if (currentPts.length >= 2 && currentPts[0] && currentPts[1]) {
             const d = distance3D(currentPts[0], currentPts[1]);
             showToast(
-              `Updated Distance: ${formatDistance(d, unitRef.current, 2)}`,
+              `Updated: ${formatDistance(d, unitRef.current, 2)}`,
               "success",
             );
           }
         },
         onSessionStarted: () => {
+          dismissToast("ar-error");
+          setArError(null);
           setIsARActive(true);
           setIsScanning(true);
           setDraggedHandleIndex(null);
@@ -158,38 +270,44 @@ export function App() {
       xrEngineRef.current = engine;
       return engine;
     },
-    [showToast],
+    [dismissToast, showToast],
   );
 
-  // Start AR Session
+  // Start AR session strictly from explicit user action
   const handleStartAR = useCallback(async () => {
+    setArError(null);
     try {
       if (!xrCanvasRef.current) return;
       const engine = initEngine(xrCanvasRef.current);
       const rootOverlay = document.getElementById("root") || document.body;
       await engine.startAR(rootOverlay as HTMLElement);
-    } catch (err: any) {
-      if (err.name !== "SecurityError") {
-        console.warn("AR start error:", err);
-      }
+    } catch (err: unknown) {
+      const msg = formatARError(err);
+      setArError(msg);
+      showToast(msg, "warning", { id: "ar-error", durationMs: 5000 });
     }
-  }, [initEngine]);
+  }, [initEngine, showToast]);
 
-  // Initialize WebXR Engine & check support on mount
+  // Check WebXR support on mount without auto-launching AR
   useEffect(() => {
+    let active = true;
     WebXREngine.isSupported().then((supported) => {
+      if (!active) return;
       setIsARSupported(supported);
       if (supported && xrCanvasRef.current) {
         initEngine(xrCanvasRef.current);
-        handleStartAR();
       }
     });
-  }, [initEngine, handleStartAR]);
+    return () => {
+      active = false;
+    };
+  }, [initEngine]);
 
-  // Clear / Reset points without placing a new point
+  // Clear measurement with 6 s Undo snackbar
   const handleReset = useCallback(
     (e?: React.SyntheticEvent) => {
       handleUIControlInteraction(e);
+      const previousPoints = points.map((p) => ({ ...p }));
       if (xrEngineRef.current) {
         xrEngineRef.current.points = [];
         xrEngineRef.current.draggedPointIndex = null;
@@ -199,21 +317,60 @@ export function App() {
       setPoints([]);
       setDraggedHandleIndex(null);
       setHoveredHandleIndex(null);
-      showToast("Measurement cleared", "info");
+
+      if (previousPoints.length > 0) {
+        showToast("Measurement cleared", "info", {
+          id: "clear-undo",
+          durationMs: 6000,
+          action: {
+            label: "Undo",
+            onClick: () => {
+              handleUIControlInteraction();
+              if (xrEngineRef.current) {
+                xrEngineRef.current.points = previousPoints;
+                xrEngineRef.current.draggedPointIndex = null;
+                xrEngineRef.current.hoveredHandleIndex = null;
+                xrEngineRef.current.suppressTap(450);
+              }
+              setPoints(previousPoints);
+              dismissToast("clear-undo");
+              showToast("Measurement restored", "success", {
+                durationMs: 2500,
+              });
+            },
+          },
+        });
+      }
     },
-    [handleUIControlInteraction, showToast],
+    [dismissToast, handleUIControlInteraction, points, showToast],
   );
 
-  // Fallback 3D Sandbox when WebXR is not available
-  useEffect(() => {
-    if (isARSupported === false && fallbackCanvasRef.current) {
-      const renderer = new Renderer3D(fallbackCanvasRef.current);
-      renderer.theme = DARK_THEME;
-      fallbackRendererRef.current = renderer;
-      renderer.resize();
-      renderer.render(points, null, "distance", unit, "deg");
+  const handleCopyLink = useCallback(async () => {
+    const url = window.location.href;
+    let ok = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        ok = true;
+      } else {
+        ok = legacyCopyText(url);
+      }
+    } catch {
+      ok = legacyCopyText(url);
     }
-  }, [isARSupported, points, unit]);
+
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    setCopyStatus(ok ? "copied" : "failed");
+    if (!ok) {
+      showToast("Copy failed", "warning");
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopyStatus("idle");
+      copyTimerRef.current = null;
+    }, 2500);
+  }, [showToast]);
 
   useEffect(() => {
     if (!isARActive) return;
@@ -228,8 +385,9 @@ export function App() {
           e.target.closest(
             "input, textarea, select, button, [contenteditable]",
           ))
-      )
+      ) {
         return;
+      }
       if (e.key === "Escape") {
         e.preventDefault();
         xrEngineRef.current?.endAR();
@@ -247,91 +405,131 @@ export function App() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isARActive, points.length, handleReset]);
 
-  // Dynamic Instruction Icon & Text
+  // Concise 2–4 word AR status pill copy
   let statusIcon = <Crosshair size={16} aria-hidden="true" />;
-  let statusMessage = "Surface detected — Tap to set Point 1";
-  let isScanningClass = isScanning ? "scanning" : "";
+  let statusMessage = "Tap to start";
+  const isScanningClass = isScanning ? "scanning" : "";
 
   if (isScanning) {
     statusIcon = <Scan size={16} aria-hidden="true" />;
-    statusMessage = "Move phone slowly to detect surface...";
+    statusMessage = "Move phone slowly";
   } else if (draggedHandleIndex !== null) {
     statusIcon = <Move size={16} aria-hidden="true" />;
-    statusMessage = `Moving Point ${draggedHandleIndex + 1} — Aim & tap to lock`;
+    statusMessage = "Aim, tap to lock";
   } else if (hoveredHandleIndex !== null && points.length > 0) {
     statusIcon = <Hand size={16} aria-hidden="true" />;
-    statusMessage = `Tap to grab Point ${hoveredHandleIndex + 1} & edit line`;
+    statusMessage = "Tap to move point";
   } else if (points.length === 0) {
     statusIcon = <Crosshair size={16} aria-hidden="true" />;
-    statusMessage = "Surface detected — Tap to set Point 1";
+    statusMessage = "Tap to start";
   } else if (points.length === 1) {
     statusIcon = <Ruler size={16} aria-hidden="true" />;
-    statusMessage = "Move to endpoint & tap for Point 2";
+    statusMessage = "Tap end point";
   } else if (points.length >= 2) {
     statusIcon = <CheckCircle2 size={16} aria-hidden="true" />;
-    statusMessage = "Measurement locked (Aim at handle to edit)";
+    statusMessage = "Tap handle to edit";
   }
 
   return (
-    <div className="ar-app-root">
+    <div className={`ar-app-root${isARActive ? " ar-app-root--active" : ""}`}>
       {/* 1. Main WebXR Fullscreen Canvas */}
       <canvas
         ref={xrCanvasRef}
         className="canvas-webxr-fullscreen"
-        style={{ display: isARSupported !== false ? "block" : "none" }}
+        style={{ display: isARSupported && isARActive ? "block" : "none" }}
       />
 
-      {/* 2. Fullscreen 1-Tap Trigger (Tap anywhere to start AR) */}
+      {/* 2. Tap-to-Start Launcher (user-initiated WebXR start + error recovery) */}
       {isARSupported && !isARActive && (
-        <button
-          type="button"
-          className="fullscreen-tap-launcher"
-          onClick={handleStartAR}
-          aria-label="Start AR Ruler"
-        >
-          <span className="tap-launcher-content">
-            <span className="pulsing-ar-badge">
-              <Camera size={38} strokeWidth={1.75} />
-            </span>
-            <span className="tap-launcher-title">AR Ruler</span>
-            <span className="tap-launcher-hint">
-              Tap anywhere on screen to begin
-            </span>
-          </span>
-        </button>
+        <main className="tap-launcher-screen">
+          <section className="launcher-card">
+            <div className="launcher-badge" aria-hidden="true">
+              <Camera size={32} strokeWidth={1.75} />
+            </div>
+            <h1>AR Ruler</h1>
+            <p className="card-lead">
+              Point your camera at a surface to measure distances in 3D space.
+            </p>
+            {arError && (
+              <p className="ar-error-banner" role="alert">
+                <AlertTriangle size={16} aria-hidden="true" />
+                <span>{arError}</span>
+              </p>
+            )}
+            <div className="card-actions">
+              <button
+                type="button"
+                className="btn-cta-primary"
+                onClick={handleStartAR}
+              >
+                {arError ? "Try again" : "Start AR"}
+              </button>
+            </div>
+          </section>
+        </main>
       )}
 
-      {/* 3. WebXR Unsupported Screen */}
+      {/* 3. Calm Single-Surface Unsupported Screen */}
       {isARSupported === false && (
-        <div className="unsupported-screen">
-          <div className="unsupported-card">
-            <div className="unsupported-icon">
-              <AlertTriangle size={38} strokeWidth={1.75} />
+        <main className="unsupported-screen">
+          <section className="unsupported-card">
+            <div className="unsupported-icon" aria-hidden="true">
+              <Ruler size={32} strokeWidth={1.75} />
             </div>
-            <h2>WebXR AR Required</h2>
-            <p>
-              AR Ruler requires <strong>WebXR Immersive-AR</strong> with surface
-              hit-testing.
+            <h1>WebXR AR isn’t available here</h1>
+            <p className="card-lead">
+              Open this link in Chrome on an ARCore-compatible Android phone, or
+              install AR Ruler from Google Play.
             </p>
-            <p className="unsupported-hint">
-              Open this URL on an{" "}
-              <strong>ARCore-compatible Android device</strong> (in Chrome),
-              Meta Quest Browser, or WebXR headset.
-            </p>
-            <canvas ref={fallbackCanvasRef} className="fallback-canvas" />
-          </div>
-        </div>
+            <div className="card-actions">
+              <a
+                className="btn-cta-primary"
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Get AR Ruler on Android</span>
+                <ExternalLink size={16} aria-hidden="true" />
+              </a>
+              <button
+                type="button"
+                className="btn-cta-secondary"
+                onClick={handleCopyLink}
+              >
+                {copyStatus === "copied" ? (
+                  <Check size={16} aria-hidden="true" />
+                ) : (
+                  <Copy size={16} aria-hidden="true" />
+                )}
+                <span>
+                  {copyStatus === "copied"
+                    ? "Link copied"
+                    : copyStatus === "failed"
+                      ? "Copy failed"
+                      : "Copy link"}
+                </span>
+              </button>
+            </div>
+            <span className="sr-only" role="status">
+              {copyStatus === "copied"
+                ? "Link copied"
+                : copyStatus === "failed"
+                  ? "Copy failed"
+                  : ""}
+            </span>
+          </section>
+        </main>
       )}
 
       {/* 4. Minimal In-AR Control Overlay */}
       {isARSupported && isARActive && (
         <div className="ar-minimal-overlay">
-          {/* Top Bar: [ Exit (X) ] --- [ Status Pill ] --- [ Clear (Reset) ] */}
           <div
             className="ar-top-bar"
             onPointerDown={handleUIControlInteraction}
           >
             <button
+              type="button"
               className="btn-ar-circle-icon btn-ar-exit"
               onClick={(e) => {
                 handleUIControlInteraction(e);
@@ -341,10 +539,10 @@ export function App() {
               title="Exit AR Mode"
               aria-label="Exit AR Mode"
             >
-              <X size={20} strokeWidth={2.2} />
+              <X size={20} strokeWidth={2.2} aria-hidden="true" />
             </button>
 
-            <div className={`ar-status-pill ${isScanningClass}`}>
+            <div className={`ar-status-pill ${isScanningClass}`} role="status">
               {isScanning ? (
                 <span className="pulsing-scan-dot" aria-hidden="true" />
               ) : (
@@ -354,6 +552,7 @@ export function App() {
             </div>
 
             <button
+              type="button"
               className={`btn-ar-circle-icon btn-ar-clear ${points.length > 0 ? "active" : ""}`}
               onClick={handleReset}
               onPointerDown={handleUIControlInteraction}
@@ -363,11 +562,10 @@ export function App() {
               }
               aria-label="Clear Measurement"
             >
-              <RotateCcw size={18} strokeWidth={2.2} />
+              <RotateCcw size={18} strokeWidth={2.2} aria-hidden="true" />
             </button>
           </div>
 
-          {/* Bottom Bar: Android Material 3 Centered Unit Dropdown Selector */}
           <div
             className="ar-bottom-bar"
             onPointerDown={handleUIControlInteraction}
@@ -397,7 +595,7 @@ export function App() {
                 <option value="yd">Yards (yd)</option>
               </select>
               <div className="ar-unit-select-badge" aria-hidden="true">
-                <span className="unit-label">{unit.toUpperCase()}</span>
+                <span className="unit-label">{unit}</span>
                 <ChevronDown
                   size={14}
                   strokeWidth={2.5}

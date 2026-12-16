@@ -20,21 +20,21 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import app.plainoss.speedometer.resources.Res
-import app.plainoss.speedometer.resources.speak_no_speed
+import app.plainoss.speedometer.R
+import app.plainoss.speedometer.format.SpeedFormat
+import app.plainoss.speedometer.gauge.GaugeModel
 import app.plainoss.speedometer.state.SpeedState
 import app.plainoss.speedometer.ui.float.FixedText
-import app.plainoss.speedometer.ui.format.SpeedFormat
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
+import app.plainoss.speedometer.ui.format.spokenSpeed
 import app.plainoss.speedometer.ui.format.uppercase
-import app.plainoss.speedometer.ui.gauge.GaugeModel
 import app.plainoss.speedometer.ui.gauge.SPEED_TWEEN_MS
 import app.plainoss.speedometer.ui.gauge.SpeedBar
 import app.plainoss.speedometer.ui.gauge.animatedSpeed
 import app.plainoss.speedometer.ui.theme.SpeedTheme
-import org.jetbrains.compose.resources.stringResource
 
 const val PIP_TAG = "pip_content"
 const val PIP_DIGITS_TAG = "pip_digits"
@@ -64,8 +64,8 @@ fun PipContent(state: SpeedState, modifier: Modifier = Modifier) {
         tween(SPEED_TWEEN_MS),
         label = "pip-digits",
     )
-    val spoken = model.speed?.let { format.spokenSpeed(it, model.unit) } ?: stringResource(Res.string.speak_no_speed)
-    val unit = format.speedSymbol(model.unit).uppercase(format.locale)
+    val spoken = model.speed?.let { format.spokenSpeed(it, model.unit) } ?: stringResource(R.string.speak_no_speed)
+    val unit = format.speedSymbol(model.unit).uppercase(Locale.current)
 
     BoxWithConstraints(
         modifier

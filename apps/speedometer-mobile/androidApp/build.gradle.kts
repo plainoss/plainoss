@@ -1,5 +1,6 @@
 plugins {
     id("plainoss.android.app")
+    id("plainoss.android.roborazzi")
 }
 
 android {
@@ -19,9 +20,9 @@ android {
 }
 
 dependencies {
-    implementation(project(":ui"))
-    implementation(project(":kmp-foundation-ui"))
+    implementation(project(":shared"))
     implementation(libs.androidx.activity.compose)
+    implementation(libs.jetbrains.navigationevent.compose)
     implementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
@@ -39,5 +40,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.kotlinx.coroutines.android)
     testImplementation(kotlin("test-junit"))
+    testImplementation(libs.androidx.test.junit)
     testImplementation(libs.kotlinx.coroutines.test)
 }

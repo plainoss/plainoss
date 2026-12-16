@@ -121,7 +121,6 @@ struct DialGaugeView: View {
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
         let formatter = SpeedFormatHelper(locale: locale)
@@ -133,7 +132,6 @@ struct DialGaugeView: View {
         let unitColor: Color = blank || model.dimmed ? colors.dim : colors.muted
         let fraction = model.speedMps.map { model.scale.fraction(mps: $0.doubleValue) } ?? 0.0
         let limitFraction = model.limitMps.map { model.scale.fraction(mps: $0.doubleValue) }
-        let rtl = layoutDirection == .rightToLeft
 
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
@@ -146,8 +144,7 @@ struct DialGaugeView: View {
                     let sweepDeg = Double(GaugeMath.shared.DIAL_SWEEP_DEG)
 
                     func angleFor(_ f: Double) -> Angle {
-                        let effective = rtl ? (1.0 - f) : f
-                        return .degrees(startDeg + sweepDeg * effective)
+                        .degrees(startDeg + sweepDeg * f)
                     }
 
                     // Background track arc
@@ -169,8 +166,8 @@ struct DialGaugeView: View {
                         danger.addArc(
                             center: center,
                             radius: radius,
-                            startAngle: rtl ? a1 : a0,
-                            endAngle: rtl ? a0 : a1,
+                            startAngle: a0,
+                            endAngle: a1,
                             clockwise: false
                         )
                         ctx.stroke(danger, with: .color(colors.red.opacity(0.28)), style: StrokeStyle(lineWidth: max(8, side * 0.032), lineCap: .round))
@@ -184,8 +181,8 @@ struct DialGaugeView: View {
                         active.addArc(
                             center: center,
                             radius: radius,
-                            startAngle: rtl ? a1 : a0,
-                            endAngle: rtl ? a0 : a1,
+                            startAngle: a0,
+                            endAngle: a1,
                             clockwise: false
                         )
                         ctx.stroke(
@@ -233,7 +230,7 @@ struct DialGaugeView: View {
                     }
 
                     // Needle
-                    let needleDeg = startDeg + sweepDeg * (rtl ? (1.0 - fraction) : fraction)
+                    let needleDeg = startDeg + sweepDeg * fraction
                     let needleRad = CGFloat(Angle.degrees(needleDeg).radians)
                     let tip = CGPoint(x: center.x + cos(needleRad) * (radius - side * 0.03), y: center.y + sin(needleRad) * (radius - side * 0.03))
                     let tail = CGPoint(x: center.x + cos(needleRad) * (radius * 0.42), y: center.y + sin(needleRad) * (radius * 0.42))

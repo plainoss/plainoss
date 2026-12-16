@@ -178,6 +178,7 @@ struct SpeedometerRootView: View {
             }
         }
         .environment(\.speedColors, colors)
+        .environment(\.colorScheme, .dark)
         .tint(colors.amber)
         .fullScreenCover(isPresented: $hudOpen) {
             HudView(

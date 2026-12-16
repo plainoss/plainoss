@@ -65,7 +65,13 @@ class AndroidSunPlatform(private val activity: ComponentActivity) : SunPlatform 
     }
 
     @Composable
-    override fun KeepScreenOn() = app.plainoss.foundation.ui.KeepScreenOn()
+    override fun KeepScreenOn() {
+        val view = LocalView.current
+        DisposableEffect(view) {
+            view.keepScreenOn = true
+            onDispose { view.keepScreenOn = false }
+        }
+    }
 
     /** Refreshed via [DisplayManager.DisplayListener] so 180-degree flips also update rotation. */
     @Composable

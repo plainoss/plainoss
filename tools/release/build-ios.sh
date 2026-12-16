@@ -12,6 +12,103 @@
 # unsigned app's identity, version and frameworks. It needs no credentials and writes no release
 # artifact (no release.json or SHA256SUMS), so its output can never be published.
 set -euo pipefail
+
+verify_ios_app() {
+  local app="$1"
+  local bundle_id="$2"
+  local ios_version="$3"
+  local ios_build_number="$4"
+  local embedded_frameworks_raw="$5"
+  local embedded_extensions_raw="$6"
+  local unsigned="$7"
+  local apple_team_id="$8"
+  local work="$9"
+
+  local plist="$app/Info.plist"
+  info() { /usr/libexec/PlistBuddy -c "Print :$1" "$plist" 2>/dev/null || true; }
+  fail() { echo "ipa check failed: $*" >&2; exit 1; }
+  [[ "$(info CFBundleIdentifier)" == "$bundle_id" ]] || fail "bundle ID $(info CFBundleIdentifier), expected $bundle_id"
+  [[ "$(info CFBundleShortVersionString)" == "$ios_version" ]] || fail "version $(info CFBundleShortVersionString), expected $ios_version"
+  [[ "$(info CFBundleVersion)" == "$ios_build_number" ]] || fail "build $(info CFBundleVersion), expected $ios_build_number"
+  [[ "$(info ITSAppUsesNonExemptEncryption)" == false ]] || fail "ITSAppUsesNonExemptEncryption must be false"
+  local executable="$app/$(info CFBundleExecutable)"
+  [[ "$(lipo -archs "$executable")" == arm64 ]] || fail "executable is not arm64-only: $(lipo -archs "$executable")"
+  # The shared Kotlin engine is a static framework linked into the executable; the Swift runtime
+  # ships with iOS 16+. Only frameworks in apps.py embeddedFrameworks and extensions in
+  # embeddedExtensions may be embedded.
+  local allowed_frameworks=()
+  local allowed_extensions=()
+  if [[ -n "$embedded_frameworks_raw" ]]; then
+    read -r -a allowed_frameworks <<< "$embedded_frameworks_raw"
+  fi
+  if [[ -n "$embedded_extensions_raw" ]]; then
+    read -r -a allowed_extensions <<< "$embedded_extensions_raw"
+  fi
+  local embedded
+  embedded="$(cd "$app" && find Frameworks PlugIns Extensions Watch -mindepth 1 -maxdepth 1 2>/dev/null | sort || true)"
+  local expected_items=()
+  if (( ${#allowed_frameworks[@]} )); then
+    local fw
+    for fw in "${allowed_frameworks[@]}"; do
+      [[ -d "$app/Frameworks/$fw" ]] || fail "missing expected embedded framework: Frameworks/$fw"
+      expected_items+=("Frameworks/$fw")
+    done
+  fi
+  if (( ${#allowed_extensions[@]} )); then
+    local ext
+    for ext in "${allowed_extensions[@]}"; do
+      [[ -d "$app/PlugIns/$ext" ]] || fail "missing expected embedded extension: PlugIns/$ext"
+      expected_items+=("PlugIns/$ext")
+    done
+  fi
+  local expected_embedded=""
+  if (( ${#expected_items[@]} )); then
+    expected_embedded="$(printf '%s\n' "${expected_items[@]}" | sort)"
+  fi
+  [[ "$embedded" == "$expected_embedded" ]] || fail "unexpected embedded code: $embedded (expected: ${expected_embedded:-none})"
+
+  shopt -s nullglob
+  local appex_bundles=("$app"/PlugIns/*.appex)
+  shopt -u nullglob
+  local appex
+  for appex in "${appex_bundles[@]}"; do
+    local ext_rel="${appex#"$app"/}"
+    local ext_plist="$appex/Info.plist"
+    [[ -f "$ext_plist" ]] || fail "missing Info.plist in extension: $ext_rel"
+    local ext_exe_name
+    ext_exe_name="$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$ext_plist" 2>/dev/null || true)"
+    [[ -n "$ext_exe_name" && -f "$appex/$ext_exe_name" ]] || fail "missing executable in extension: $ext_rel"
+    [[ "$(lipo -archs "$appex/$ext_exe_name")" == arm64 ]] ||
+      fail "extension executable is not arm64-only: $ext_rel ($(lipo -archs "$appex/$ext_exe_name"))"
+    if [[ -z "$unsigned" ]]; then
+      codesign --verify --deep --strict "$appex" || fail "extension signature does not verify: $ext_rel"
+      local ext_sig
+      ext_sig="$(codesign -dv --verbose=4 "$appex" 2>&1)"
+      grep -qE '^Authority=(Apple|iPhone) Distribution' <<< "$ext_sig" || fail "extension not signed for distribution: $ext_rel"
+      grep -qx "TeamIdentifier=$apple_team_id" <<< "$ext_sig" || fail "extension signed by another team: $ext_rel"
+      codesign -d --entitlements - --xml "$appex" 2> /dev/null > "$work/ext-entitlements.plist"
+      [[ "$(/usr/libexec/PlistBuddy -c 'Print :get-task-allow' "$work/ext-entitlements.plist" 2>/dev/null || echo false)" == false ]] ||
+        fail "get-task-allow is set on extension: $ext_rel"
+    fi
+  done
+
+  if [[ -z "$unsigned" ]]; then
+    codesign --verify --deep --strict "$app" || fail "signature does not verify"
+    local signature
+    signature="$(codesign -dv --verbose=4 "$app" 2>&1)"
+    grep -qE '^Authority=(Apple|iPhone) Distribution' <<< "$signature" || fail "not signed for distribution"
+    grep -qx "TeamIdentifier=$apple_team_id" <<< "$signature" || fail "signed by another team"
+    [[ -f "$app/embedded.mobileprovision" ]] || fail "no provisioning profile"
+    security cms -D -i "$app/embedded.mobileprovision" > "$work/profile.plist" 2>/dev/null
+    ! /usr/libexec/PlistBuddy -c 'Print :ProvisionedDevices' "$work/profile.plist" > /dev/null 2>&1 ||
+      fail "the profile lists devices, so it is not an App Store profile"
+    codesign -d --entitlements - --xml "$app" 2> /dev/null > "$work/entitlements.plist"
+    [[ "$(/usr/libexec/PlistBuddy -c 'Print :get-task-allow' "$work/entitlements.plist" 2>/dev/null || echo false)" == false ]] ||
+      fail "get-task-allow is set, so this is a development build"
+  fi
+}
+
+main() {
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 output="${1:?Usage: bash tools/release/build-ios.sh /absolute/output/directory}"
 unsigned="${BUILD_IOS_UNSIGNED:-}"
@@ -38,6 +135,7 @@ needs_xcodegen="$(field needsXcodegen)"
 pre_build_script="$(field preBuildScript)"
 gradle_flags_raw="$(field gradleFlags)"
 embedded_frameworks_raw="$(field embeddedFrameworks)"
+embedded_extensions_raw="$(field embeddedExtensions)"
 [[ -d "$project" ]] || { echo "Missing $project" >&2; exit 1; }
 ios_dir="$(dirname "$xcode_project")"
 
@@ -58,7 +156,7 @@ output="$(cd "$output" && pwd)"
 work="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/build-ios.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 
-# 1. The app's iOS tests on the simulator (shared engine, and shared Compose UI if :ui exists).
+# 1. The app's iOS tests on the simulator (shared Kotlin engine).
 gradle_args=(--no-daemon --no-configuration-cache)
 if [[ -n "$gradle_flags_raw" ]]; then
   read -r -a extra_gradle_flags <<< "$gradle_flags_raw"
@@ -69,9 +167,6 @@ if [[ -n "$ios_checks_raw" ]]; then
   read -r -a ios_checks <<< "$ios_checks_raw"
 else
   ios_checks=(:shared:iosSimulatorArm64Test)
-  if [[ -d "$project/ui" ]]; then
-    ios_checks+=(:ui:iosSimulatorArm64Test)
-  fi
 fi
 (cd "$project" && ./gradlew "${gradle_args[@]}" "${ios_checks[@]}")
 
@@ -144,40 +239,8 @@ unzip -q "$ipa" -d "$check"
 apps=("$check"/Payload/*.app)
 [[ ${#apps[@]} == 1 && -d "${apps[0]}" ]] || { echo "Expected exactly one app in the ipa" >&2; exit 1; }
 app="${apps[0]}"
-plist="$app/Info.plist"
-info() { /usr/libexec/PlistBuddy -c "Print :$1" "$plist" 2>/dev/null || true; }
-fail() { echo "ipa check failed: $*" >&2; exit 1; }
-[[ "$(info CFBundleIdentifier)" == "$bundle_id" ]] || fail "bundle ID $(info CFBundleIdentifier), expected $bundle_id"
-[[ "$(info CFBundleShortVersionString)" == "$IOS_VERSION" ]] || fail "version $(info CFBundleShortVersionString), expected $IOS_VERSION"
-[[ "$(info CFBundleVersion)" == "$IOS_BUILD_NUMBER" ]] || fail "build $(info CFBundleVersion), expected $IOS_BUILD_NUMBER"
-[[ "$(info ITSAppUsesNonExemptEncryption)" == false ]] || fail "ITSAppUsesNonExemptEncryption must be false"
-executable="$app/$(info CFBundleExecutable)"
-[[ "$(lipo -archs "$executable")" == arm64 ]] || fail "executable is not arm64-only: $(lipo -archs "$executable")"
-# The Kotlin UI is a static framework linked into the executable; the Swift runtime ships with
-# iOS 16+. Only frameworks listed in apps.py embeddedFrameworks may be embedded.
-read -r -a allowed_frameworks <<< "$embedded_frameworks_raw"
-embedded="$(cd "$app" && find Frameworks PlugIns Extensions Watch -mindepth 1 -maxdepth 1 2>/dev/null | sort || true)"
-expected_embedded=""
-if (( ${#allowed_frameworks[@]} )); then
-  for fw in "${allowed_frameworks[@]}"; do
-    [[ -d "$app/Frameworks/$fw" ]] || fail "missing expected embedded framework: Frameworks/$fw"
-  done
-  expected_embedded="$(printf 'Frameworks/%s\n' "${allowed_frameworks[@]}" | sort)"
-fi
-[[ "$embedded" == "$expected_embedded" ]] || fail "unexpected embedded code: $embedded (expected: ${expected_embedded:-none})"
-if [[ -z "$unsigned" ]]; then
-  codesign --verify --deep --strict "$app" || fail "signature does not verify"
-  signature="$(codesign -dv --verbose=4 "$app" 2>&1)"
-  grep -qE '^Authority=(Apple|iPhone) Distribution' <<< "$signature" || fail "not signed for distribution"
-  grep -qx "TeamIdentifier=$APPLE_TEAM_ID" <<< "$signature" || fail "signed by another team"
-  [[ -f "$app/embedded.mobileprovision" ]] || fail "no provisioning profile"
-  security cms -D -i "$app/embedded.mobileprovision" > "$work/profile.plist" 2>/dev/null
-  ! /usr/libexec/PlistBuddy -c 'Print :ProvisionedDevices' "$work/profile.plist" > /dev/null 2>&1 ||
-    fail "the profile lists devices, so it is not an App Store profile"
-  codesign -d --entitlements - --xml "$app" 2> /dev/null > "$work/entitlements.plist"
-  [[ "$(/usr/libexec/PlistBuddy -c 'Print :get-task-allow' "$work/entitlements.plist" 2>/dev/null || echo false)" == false ]] ||
-    fail "get-task-allow is set, so this is a development build"
-fi
+verify_ios_app "$app" "$bundle_id" "$IOS_VERSION" "$IOS_BUILD_NUMBER" \
+  "$embedded_frameworks_raw" "$embedded_extensions_raw" "$unsigned" "${APPLE_TEAM_ID:-}" "$work"
 echo "Verified $bundle_id $IOS_VERSION ($IOS_BUILD_NUMBER)${unsigned:+, unsigned}"
 
 if [[ -n "$unsigned" ]]; then
@@ -209,3 +272,8 @@ PY
 artifacts+=(release.json)
 (cd "$output" && shasum -a 256 "${artifacts[@]}" > SHA256SUMS && shasum -a 256 --check SHA256SUMS)
 cat "$output/release.json"
+}
+
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+  main "$@"
+fi

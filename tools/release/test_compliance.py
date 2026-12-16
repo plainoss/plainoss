@@ -119,6 +119,51 @@ class StoreComplianceTests(unittest.TestCase):
         self.assertEqual(compliance.check_info_plist_and_keepalive(self.app_dir), [])
         self.assertEqual(compliance.check_screenshots(self.app_dir), [])
 
+    def test_privacy_manifest_collected_data_rules(self) -> None:
+        # Offline apps must keep NSPrivacyCollectedDataTypes empty.
+        self.assertEqual(compliance.check_privacy_manifest(self.app_dir, None), [])
+
+        device_id_entry = [
+            {
+                "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeDeviceID",
+                "NSPrivacyCollectedDataTypeLinked": False,
+                "NSPrivacyCollectedDataTypeTracking": False,
+                "NSPrivacyCollectedDataTypePurposes": [
+                    "NSPrivacyCollectedDataTypePurposeAppFunctionality",
+                ],
+            }
+        ]
+        (self.target / "PrivacyInfo.xcprivacy").write_bytes(
+            plistlib.dumps(
+                {
+                    "NSPrivacyAccessedAPITypes": [],
+                    "NSPrivacyCollectedDataTypes": device_id_entry,
+                    "NSPrivacyTracking": False,
+                    "NSPrivacyTrackingDomains": [],
+                }
+            )
+        )
+        # Non-baby-monitor apps reject DeviceID declaration.
+        offline_problems = compliance.check_privacy_manifest(self.app_dir, None)
+        self.assertTrue(any("NSPrivacyCollectedDataTypes must be empty" in p for p in offline_problems))
+
+        # baby-monitor requires DeviceID (App Functionality, Linked=false, Tracking=false).
+        self.assertEqual(compliance.check_privacy_manifest(self.app_dir, None, app_name="baby-monitor"), [])
+
+        # baby-monitor rejects empty or linked/tracking DeviceID declarations.
+        (self.target / "PrivacyInfo.xcprivacy").write_bytes(
+            plistlib.dumps(
+                {
+                    "NSPrivacyAccessedAPITypes": [],
+                    "NSPrivacyCollectedDataTypes": [],
+                    "NSPrivacyTracking": False,
+                    "NSPrivacyTrackingDomains": [],
+                }
+            )
+        )
+        bm_problems = compliance.check_privacy_manifest(self.app_dir, None, app_name="baby-monitor")
+        self.assertTrue(any("NSPrivacyCollectedDataTypeDeviceID" in p for p in bm_problems))
+
 
 if __name__ == "__main__":
     unittest.main()

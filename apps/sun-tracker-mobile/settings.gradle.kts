@@ -22,6 +22,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "sun-tracker-mobile"
 
-include(":shared", ":androidApp", ":kmp-foundation", ":kmp-foundation-ui")
+include(":shared", ":androidApp", ":kmp-foundation")
 project(":kmp-foundation").projectDir = file("../../packages/kmp-foundation")
-project(":kmp-foundation-ui").projectDir = file("../../packages/kmp-foundation/ui")

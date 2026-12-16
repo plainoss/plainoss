@@ -20,6 +20,7 @@ roborazzi {
     // Required for Gradle 9 configuration cache isolation across variant tasks.
     @OptIn(ExperimentalRoborazziApi::class)
     separateOutputDirs.set(true)
+    outputDir.set(layout.projectDirectory.dir("src/test/roborazzi"))
 }
 
 tasks.withType<Test>().configureEach {

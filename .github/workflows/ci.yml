@@ -86,7 +86,7 @@ jobs:
 
           def touches_ios(app):
               app_ios = re.compile(
-                  rf"^apps/{app}-mobile/(iosApp|ui|shared|i18n|gradle|androidApp/src/main/assets)/|"
+                  rf"^apps/{app}-mobile/(iosApp|shared|i18n|gradle|androidApp/src/main/assets)/|"
                   rf"^apps/{app}-mobile/(gradlew|[^/]+\.(kts|properties|toml))$"
               )
               for f in files:
@@ -232,10 +232,9 @@ jobs:
           (
             cd apps/ar-ruler-mobile
             ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
-            ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:lintRelease \
-              :androidApp:assembleDebug :androidApp:bundleRelease \
-              :androidApp:compileDebugAndroidTestKotlin :ui:compileAndroidDeviceTest \
-              -x :androidApp:lintVitalRelease
+            ./gradlew :shared:jvmTest :androidApp:testDebugUnitTest :androidApp:verifyRoborazziDebug \
+              :androidApp:lintRelease :androidApp:assembleDebug :androidApp:bundleRelease \
+              :androidApp:compileDebugAndroidTestKotlin -x :androidApp:lintVitalRelease
           )
           SKIP_GRADLE=1 bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
 
@@ -256,7 +255,6 @@ jobs:
           name: ar-ruler-mobile-verification-reports
           path: |
             apps/ar-ruler-mobile/shared/build/reports/
-            apps/ar-ruler-mobile/ui/build/reports/
             apps/ar-ruler-mobile/androidApp/build/reports/
             release-check/verification.txt
             release-check/release.json
@@ -318,9 +316,9 @@ jobs:
           (
             cd apps/sun-tracker-mobile
             ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
-            ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest \
+            ./gradlew :shared:jvmTest :androidApp:testDebugUnitTest :androidApp:verifyRoborazziDebug \
               :androidApp:lintRelease :androidApp:assembleDebug :androidApp:bundleRelease \
-              :ui:compileAndroidDeviceTest -x :androidApp:lintVitalRelease
+              -x :androidApp:lintVitalRelease
           )
           SKIP_GRADLE=1 bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
 
@@ -341,7 +339,6 @@ jobs:
           name: sun-tracker-mobile-verification-reports
           path: |
             apps/sun-tracker-mobile/shared/build/reports/
-            apps/sun-tracker-mobile/ui/build/reports/
             apps/sun-tracker-mobile/androidApp/build/reports/
             release-check/verification.txt
             release-check/release.json
@@ -488,10 +485,9 @@ jobs:
           (
             cd apps/speedometer-mobile
             ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
-            ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest \
+            ./gradlew :shared:jvmTest :androidApp:testDebugUnitTest :androidApp:verifyRoborazziDebug \
               :androidApp:lintRelease :androidApp:assembleDebug :androidApp:bundleRelease \
-              :androidApp:compileDebugAndroidTestKotlin :ui:compileAndroidDeviceTest \
-              -x :androidApp:lintVitalRelease
+              :androidApp:compileDebugAndroidTestKotlin -x :androidApp:lintVitalRelease
           )
           SKIP_GRADLE=1 bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
 
@@ -512,7 +508,6 @@ jobs:
           name: speedometer-mobile-verification-reports
           path: |
             apps/speedometer-mobile/shared/build/reports/
-            apps/speedometer-mobile/ui/build/reports/
             apps/speedometer-mobile/androidApp/build/reports/
             release-check/verification.txt
             release-check/release.json
@@ -574,7 +569,7 @@ jobs:
           (
             cd apps/baby-monitor-mobile
             ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
-            ./gradlew -Pbm.screens=false :shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest \
+            ./gradlew :shared:jvmTest :androidApp:testDebugUnitTest :androidApp:verifyRoborazziDebug \
               :androidApp:lintRelease :androidApp:assembleDebug :androidApp:bundleRelease \
               :androidApp:compileDebugAndroidTestKotlin -x :androidApp:lintVitalRelease
           )
@@ -597,7 +592,6 @@ jobs:
           name: baby-monitor-mobile-verification-reports
           path: |
             apps/baby-monitor-mobile/shared/build/reports/
-            apps/baby-monitor-mobile/ui/build/reports/
             apps/baby-monitor-mobile/androidApp/build/reports/
             release-check/verification.txt
             release-check/release.json
@@ -730,13 +724,11 @@ jobs:
         run: |
           project="$(python3 tools/release/apps.py --ios project)"
           test_tasks=()
-          for mod in shared ui; do
-            for dir in "$project/$mod/src/iosTest" "$project/$mod/src/iosSimulatorArm64Test"; do
-              if [[ -d "$dir" && -n "$(find "$dir" -type f -name '*.kt' -print -quit)" ]]; then
-                test_tasks+=(":$mod:iosSimulatorArm64Test")
-                break
-              fi
-            done
+          for dir in "$project/shared/src/iosTest" "$project/shared/src/iosSimulatorArm64Test"; do
+            if [[ -d "$dir" && -n "$(find "$dir" -type f -name '*.kt' -print -quit)" ]]; then
+              test_tasks+=(":shared:iosSimulatorArm64Test")
+              break
+            fi
           done
           if (( ${#test_tasks[@]} == 0 )); then
             echo "No iOS-specific Kotlin tests in $project (commonTest already ran on JVM); skipping simulator test binary."
@@ -794,5 +786,4 @@ jobs:
           name: ${{ matrix.app }}-ios-verification-reports
           path: |
             apps/${{ matrix.app }}-mobile/shared/build/reports/
-            apps/${{ matrix.app }}-mobile/ui/build/reports/
           if-no-files-found: ignore

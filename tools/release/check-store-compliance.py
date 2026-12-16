@@ -134,8 +134,9 @@ def parse_png_info(path: Path) -> tuple[int, int, int, bool]:
     return width, height, color_type, False
 
 
-def check_privacy_manifest(app_dir: Path, app_bundle: Path | None) -> list[str]:
+def check_privacy_manifest(app_dir: Path, app_bundle: Path | None, app_name: str | None = None) -> list[str]:
     problems: list[str] = []
+    resolved_name = app_name or app_dir.name.removesuffix("-mobile")
     target_dir = find_ios_target_dir(app_dir)
     if target_dir is None:
         return ["iosApp/<Target>/Info.plist missing"]
@@ -152,7 +153,24 @@ def check_privacy_manifest(app_dir: Path, app_bundle: Path | None) -> list[str]:
         doc = plistlib.loads(priv_path.read_bytes())
         if doc.get("NSPrivacyTracking") is not False:
             problems.append(f"{priv_path.name}: NSPrivacyTracking must be false")
-        if doc.get("NSPrivacyCollectedDataTypes") not in ([], None):
+        collected = doc.get("NSPrivacyCollectedDataTypes")
+        if resolved_name == "baby-monitor":
+            expected_device_id = [
+                {
+                    "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeDeviceID",
+                    "NSPrivacyCollectedDataTypeLinked": False,
+                    "NSPrivacyCollectedDataTypeTracking": False,
+                    "NSPrivacyCollectedDataTypePurposes": [
+                        "NSPrivacyCollectedDataTypePurposeAppFunctionality",
+                    ],
+                }
+            ]
+            if collected != expected_device_id:
+                problems.append(
+                    f"{priv_path.name}: baby-monitor must declare only NSPrivacyCollectedDataTypeDeviceID "
+                    "(Linked=false, Tracking=false, AppFunctionality)"
+                )
+        elif collected not in ([], None):
             problems.append(f"{priv_path.name}: NSPrivacyCollectedDataTypes must be empty")
         api_types = doc.get("NSPrivacyAccessedAPITypes") or []
         cats: set[str] = set()
@@ -273,7 +291,7 @@ def check_info_plist_and_keepalive(app_dir: Path) -> list[str]:
             )
 
     # Reject SilentKeepAlive audio hack
-    for src_root in (app_dir / "iosApp", app_dir / "shared", app_dir / "ui"):
+    for src_root in (app_dir / "iosApp", app_dir / "shared", app_dir / "androidApp"):
         if not src_root.is_dir():
             continue
         for src in src_root.rglob("*"):
@@ -527,7 +545,7 @@ def run_compliance(args: argparse.Namespace) -> dict:
             except Exception as exc:
                 problems.append(str(exc))
 
-        problems.extend(check_privacy_manifest(app_dir, app_bundle))
+        problems.extend(check_privacy_manifest(app_dir, app_bundle, app_name=app_name))
         problems.extend(check_info_plist_and_keepalive(app_dir))
         problems.extend(check_icons(app_dir, app_bundle))
         if not args.skip_screenshots:

@@ -30,7 +30,6 @@ android {
 
 dependencies {
     implementation(project(":shared"))
-    implementation(project(":kmp-foundation-ui"))
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)

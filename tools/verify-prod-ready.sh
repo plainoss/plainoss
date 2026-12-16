@@ -80,9 +80,6 @@ gate_1_i18n_and_listings() {
 
 gate_2_kmp_and_ios_compile() {
   local gradle_tasks=(:shared:jvmTest :shared:iosSimulatorArm64Test)
-  if [[ -d "$project/ui" ]]; then
-    gradle_tasks+=(:ui:iosSimulatorArm64Test)
-  fi
   local flags=()
   local raw_flags=""
   if python3 -c 'import sys; sys.path.insert(0, "'"$root"'/tools/release"); import apps; sys.exit(0 if "'"$app_name"'" in apps.IOS else 1)'; then
@@ -123,13 +120,6 @@ gate_3_android_verify() {
       -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD >/dev/null 2>&1
   fi
   local tasks=(:shared:jvmTest :androidApp:testDebugUnitTest :androidApp:lintRelease :androidApp:bundleRelease)
-  if [[ -d "$project/ui" ]]; then
-    if grep -q 'withHostTestBuilder' "$project/ui/build.gradle.kts" 2>/dev/null; then
-      tasks+=(:ui:testAndroidHostTest)
-    elif grep -q 'jvm()' "$project/ui/build.gradle.kts" 2>/dev/null; then
-      tasks+=(:ui:jvmTest)
-    fi
-  fi
   if grep -q 'plainoss.android.roborazzi' "$project/androidApp/build.gradle.kts" 2>/dev/null; then
     tasks+=(:androidApp:verifyRoborazziDebug)
   fi

@@ -28,7 +28,7 @@ The upload key and passwords are in the git-ignored `.release/baby-monitor/` of 
 cd apps/baby-monitor-mobile
 export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 eval "$(python3 -c 'import json,subprocess;root=subprocess.check_output(["git","rev-parse","--path-format=absolute","--git-common-dir"],text=True).strip()+"/..";d=json.load(open(root+"/.release/baby-monitor/signing.json"));print("\n".join(f"export {k}={v!r}" for k,v in d.items()))')"
-ANDROID_VERSION_CODE=100001 ANDROID_VERSION_NAME=1.0.0 ./gradlew :shared:jvmTest :ui:jvmTest :androidApp:lintRelease :androidApp:bundleRelease
+ANDROID_VERSION_CODE=100001 ANDROID_VERSION_NAME=1.0.0 ./gradlew :shared:jvmTest :androidApp:testDebugUnitTest :androidApp:lintRelease :androidApp:bundleRelease
 ```
 
 The bundle is `androidApp/build/outputs/bundle/release/androidApp-release.aab`. Upload `androidApp/build/outputs/mapping/release/mapping.txt` with it.
@@ -94,11 +94,10 @@ Listings in 23 locales are in `androidApp/src/main/play/listings/`:
 - six phone screenshots, rendered from the real UI;
 - the en-US icon and feature graphic.
 
-To re-render after UI or string changes:
+To verify visual snapshots after UI or string changes:
 
 ```sh
-./gradlew :ui:jvmTest --tests '*StoreShotsTest*' -Pbm.storeShots=true            # all locales
-./gradlew :ui:jvmTest --tests '*StoreShotsTest*' -Pbm.storeShots=true -Pbm.storeLocales=de-DE
+./gradlew :androidApp:verifyRoborazziDebug
 ```
 
 ## Play Console: first release (manual)
@@ -162,4 +161,4 @@ On 3 December 2026, an Android emulator parent with this tone talking to an iOS 
 - **Background alerts (APNs — no silent audio keep-alive):** `UIBackgroundModes` retains `audio` strictly for genuine live nursery capture and live `Hear everything` monitoring. Backgrounded `Alerts only` parent sessions receive zero-PII localized APNs pushes (`loc-key` + `alarm.caf`, `interruption-level: time-sensitive`) plus Durable Object liveness-alarm `connection_lost` pushes. Configure Worker secrets `APNS_PRIVATE_KEY`, `APNS_KEY_ID`, `APNS_TEAM_ID`, and `APNS_BUNDLE_ID`.
 - **Export compliance (BIS 15 CFR § 742.15(b) TSU exemption):** `Info.plist` sets `ITSAppUsesNonExemptEncryption = false`. The sealed messaging encryption (`libsodium` ChaCha20+HMAC / XChaCha20-Poly1305) and WebRTC DTLS-SRTP are publicly available open-source encryption code exempt under BIS 15 CFR § 742.15(b) (TSU).
 - **App Privacy (`PrivacyInfo.xcprivacy`):** Declares `NSPrivacyCollectedDataTypeDeviceID` (`Linked: false`, `Tracking: false`, `AppFunctionality`) for random device identifiers and optional APNs device tokens.
-- **Live Activity extension (Stage 3 integration note):** `BabyMonitorLiveActivity.appex` (`app.plainoss.babymonitor.LiveActivity`) is embedded alongside `WebRTC.framework`. Stage 3 updates `tools/release/apps.py` to allow the Live Activity extension and `tools/release/check-store-compliance.py` for Baby Monitor's `Device ID` privacy rule.
+- **Live Activity extension & signing (`ExportOptions.plist`):** `PlugIns/BabyMonitorLiveActivity.appex` (`app.plainoss.babymonitor.LiveActivity`) is embedded alongside `Frameworks/LiveKitWebRTC.framework`. `iosApp/ExportOptions.plist` uses `signingStyle = automatic` with `method = app-store-connect`, so `xcodebuild -exportArchive -allowProvisioningUpdates` automatically signs and generates App Store provisioning profiles for both the main app and the Live Activity extension without manual `provisioningProfiles` mappings; ensure both `app.plainoss.babymonitor` (with Associated Domains, Push Notifications, and Time Sensitive Notifications) and `app.plainoss.babymonitor.LiveActivity` are registered in the Apple Developer portal. `tools/release/apps.py`, `tools/release/build-ios.sh`, and `tools/release/check-store-compliance.py` verify both embedded binaries and Baby Monitor's `Device ID` privacy manifest.

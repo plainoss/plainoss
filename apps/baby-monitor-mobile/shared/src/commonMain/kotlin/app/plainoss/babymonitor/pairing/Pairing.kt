@@ -110,6 +110,10 @@ object Pairing {
     fun deleteString(roomId: String, signerId: String, ts: Long, nonce: String, targetId: String) =
         "bm-delete-v1|$roomId|$signerId|$ts|$nonce|$targetId"
     fun devicesString(roomId: String, deviceId: String, ts: Long, nonce: String) = "bm-devices-v1|$roomId|$deviceId|$ts|$nonce"
+    fun pushRegisterString(roomId: String, deviceId: String, ts: Long, nonce: String, token: String, sandbox: Boolean, armed: Boolean) =
+        "bm-push-v1|$roomId|$deviceId|$ts|$nonce|$token|${if (sandbox) 1 else 0}|${if (armed) 1 else 0}"
+    fun pushDeleteString(roomId: String, deviceId: String, ts: Long, nonce: String) =
+        "bm-push-delete-v1|$roomId|$deviceId|$ts|$nonce"
     fun wsString(roomId: String, deviceId: String, ts: Long, nonce: String, listening: Boolean) =
         "bm-ws-v2|$roomId|$deviceId|$ts|$nonce|${if (listening) 1 else 0}"
 }

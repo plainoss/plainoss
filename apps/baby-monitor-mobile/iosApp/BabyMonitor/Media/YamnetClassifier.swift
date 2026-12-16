@@ -1,4 +1,4 @@
-import BabyMonitorKit
+import BabyMonitorShared
 import Foundation
 import TensorFlowLiteC
 

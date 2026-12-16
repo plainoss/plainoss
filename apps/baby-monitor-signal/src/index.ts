@@ -1,6 +1,7 @@
 // baby-monitor-signal: pairing broker and signalling relay for the baby
 // monitor app. Contract: docs/baby-monitor-protocol.md.
 
+import { DEFAULT_BUNDLE_ID } from "./apns";
 import { log, pageResponse, readJson, resultResponse } from "./http";
 import { limiterFor } from "./limits";
 import {
@@ -10,6 +11,7 @@ import {
   ROOM_LIMIT,
   VERSION,
   badRequest,
+  boolField,
   claimTokenField,
   codeField,
   deviceField,
@@ -20,6 +22,7 @@ import {
   ok,
   proofField,
   pubField,
+  pushTokenField,
   rateLimited,
   roomIdField,
   secretField,
@@ -37,7 +40,7 @@ export { Codes } from "./codes";
 export { Limiter } from "./limits";
 
 const ROOM_PATH =
-  /^\/v1\/rooms\/([^/]+)\/(join|ws|devices|devices\/([^/]+)|devices\/([^/]+)\/approve)$/;
+  /^\/v1\/rooms\/([^/]+)\/(join|ws|devices|devices\/([^/]+)|devices\/([^/]+)\/approve|devices\/([^/]+)\/push)$/;
 
 export default {
   async fetch(request, env): Promise<Response> {
@@ -60,6 +63,35 @@ async function route(request: Request, env: Env): Promise<Response> {
     return pageResponse(LANDING_HTML);
   if (path === "/privacy" && method === "GET")
     return pageResponse(PRIVACY_HTML);
+  if (path === "/.well-known/apple-app-site-association" && method === "GET") {
+    const teamId = env.APPLE_TEAM_ID?.trim() || env.APNS_TEAM_ID?.trim() || "";
+    const bundleId = env.APNS_BUNDLE_ID?.trim() || DEFAULT_BUNDLE_ID;
+    const appIDs = teamId ? [`${teamId}.${bundleId}`] : [];
+    return new Response(
+      JSON.stringify({
+        applinks: {
+          details: [
+            {
+              appIDs,
+              components: [
+                { "/": "/p", comment: "Baby Monitor pairing links" },
+                { "/": "/p/*", comment: "Baby Monitor pairing links" },
+              ],
+            },
+          ],
+        },
+      }),
+      {
+        status: 200,
+        headers: {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "public, max-age=3600",
+          "strict-transport-security": "max-age=63072000; includeSubDomains",
+          "x-content-type-options": "nosniff",
+        },
+      },
+    );
+  }
 
   if (path === "/v1/health" && method === "GET") {
     return resultResponse(
@@ -100,6 +132,34 @@ async function route(request: Request, env: Env): Promise<Response> {
     if (action === "devices" && method === "GET") {
       return resultResponse(
         await room.listDevices({ roomId, ...signedHeaders(request) }),
+      );
+    }
+    if (m[5] !== undefined && method === "PUT") {
+      const targetId = deviceIdField(safeDecode(m[5]), "deviceId");
+      const body = await jsonObject(request);
+      return resultResponse(
+        await room.registerPushToken({
+          roomId,
+          deviceId: targetId,
+          token: pushTokenField(body.token),
+          sandbox: boolField(body.sandbox, "sandbox"),
+          armed: boolField(body.armed, "armed"),
+          ts: tsField(body.ts),
+          nonce: nonceField(body.nonce),
+          sig: sigField(body.sig),
+        }),
+      );
+    }
+    if (m[5] !== undefined && method === "DELETE") {
+      const targetId = deviceIdField(safeDecode(m[5]), "deviceId");
+      const signed = signedHeaders(request);
+      if (signed.deviceId !== targetId)
+        return resultResponse(fail(403, "forbidden", "device mismatch"));
+      return resultResponse(
+        await room.removePushToken({
+          roomId,
+          ...signed,
+        }),
       );
     }
     if (m[4] !== undefined && method === "POST") {

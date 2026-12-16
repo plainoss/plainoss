@@ -1,5 +1,5 @@
 import AVFoundation
-import BabyMonitorKit
+import BabyMonitorShared
 
 /**
  * The alarm and chimes (parent). One output-only AVAudioEngine, separate from the
@@ -20,7 +20,8 @@ final class SoundPlayer: NSObject, SoundPlatform {
     private var rampTimer: DispatchSourceTimer?
     private var chimes = 0
     private var graphReady = false
-    private var holdsSession = false
+    private var holdsAlarmSession = false
+    private var holdsChimeSession = false
     private var observers: [NSObjectProtocol] = []
 
     init(haptics: Haptics) {
@@ -42,7 +43,7 @@ final class SoundPlayer: NSObject, SoundPlatform {
             self.alarmKind = kind
             self.alarmStartedAt = ProcessInfo.processInfo.systemUptime
             self.alarmNode.stop()
-            guard self.ensureRunning() else { return }
+            guard self.ensureRunning(client: .sound) else { return }
             self.alarmNode.volume = self.currentRampGain()
             self.alarmNode.scheduleBuffer(self.alarmBuffer(kind), at: nil, options: [.loops])
             self.alarmNode.play()
@@ -65,7 +66,7 @@ final class SoundPlayer: NSObject, SoundPlatform {
 
     func chime(kind: AlarmKind) {
         queue.async {
-            guard self.ensureRunning() else { return }
+            guard self.ensureRunning(client: .chime) else { return }
             self.chimes += 1
             self.chimeNode.volume = 1
             self.chimeNode.scheduleBuffer(self.chimeBuffer(kind), at: nil, options: [.interrupts]) { [weak self] in
@@ -95,11 +96,21 @@ final class SoundPlayer: NSObject, SoundPlatform {
         engine.connect(chimeNode, to: engine.mainMixerNode, format: synthFormat)
     }
 
-    private func ensureRunning() -> Bool {
+    private func ensureRunning(client: AudioSessionManager.Client) -> Bool {
         prepareGraph()
-        if !holdsSession {
-            guard AudioSessionManager.shared.acquireNow(.sound) else { return false }
-            holdsSession = true
+        switch client {
+        case .sound:
+            if !holdsAlarmSession {
+                guard AudioSessionManager.shared.acquireNow(.sound) else { return false }
+                holdsAlarmSession = true
+            }
+        case .chime:
+            if !holdsChimeSession {
+                guard AudioSessionManager.shared.acquireNow(.chime) else { return false }
+                holdsChimeSession = true
+            }
+        default:
+            break
         }
         if engine.isRunning { return true }
         do {
@@ -113,19 +124,23 @@ final class SoundPlayer: NSObject, SoundPlatform {
     }
 
     private func stopIfIdle() {
-        guard alarmKind == nil, chimes == 0 else { return }
-        if engine.isRunning { engine.stop() }
-        if holdsSession {
-            holdsSession = false
+        if alarmKind == nil && holdsAlarmSession {
+            holdsAlarmSession = false
             AudioSessionManager.shared.releaseNow(.sound)
         }
+        if chimes == 0 && holdsChimeSession {
+            holdsChimeSession = false
+            AudioSessionManager.shared.releaseNow(.chime)
+        }
+        guard alarmKind == nil, chimes == 0 else { return }
+        if engine.isRunning { engine.stop() }
     }
 
     /** After an interruption or a route change the engine stops; start it again with what was playing. */
     private func restart() {
         guard let kind = alarmKind else { return }
         engine.stop()
-        guard ensureRunning() else { return }
+        guard ensureRunning(client: .sound) else { return }
         alarmNode.stop()
         alarmNode.volume = currentRampGain()
         alarmNode.scheduleBuffer(alarmBuffer(kind), at: nil, options: [.loops])

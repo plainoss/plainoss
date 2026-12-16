@@ -23,6 +23,7 @@ To find each other, the phones use a small service run by PlainOSS on Cloudflare
 
 - **Room:** a random room identifier.
 - **Each paired phone:** a random device identifier, a public key, a device name (for example "Pixel 8"), when it was last connected, and whether its last session was stopped on purpose (so your other phones can say "Not listening · since 22:14", or "Can't reach" when it went away without being stopped).
+- **Push notification token (iOS, optional):** when notifications are enabled on a paired parent phone, its Apple Push Notification service (APNs) device token, sandbox flag, and armed state so the connection service can wake a backgrounded phone if crying starts or the nursery goes offline. Removed when you stop monitoring, unpair, sign out of notifications, Apple returns 410/400, or the room is deleted.
 - **Activity:** when the room was last active.
 - **During pairing:** a pairing token for 10 minutes. A phone that asks to join waits, with its identifier, public key and name, for up to 10 minutes until you allow or deny it on the nursery phone; a denied or expired request is deleted. The QR code's secret never reaches the service. Only if you ask for a 6-digit code does the service hold that code and its own pairing secret, for at most 10 minutes, deleted when the code is used or expires. Pairing by QR code is therefore the more private way: with a code, the service could in principle read your phones' messages, though it never stores them.
 - **Rate limiting:** to stop people guessing pairing codes or flooding the service, it keeps hashed counters per network address (never the address itself) for at most 10 minutes.
@@ -55,7 +56,9 @@ Android cloud backup and device transfer are disabled for this data. On iOS, pai
 
 ## Notifications
 
-The parent phone shows notifications for alerts, a lost connection and a low battery on the nursery phone. The nursery phone shows one when another phone asks to listen. They are generated on the phone; no push notification service is used.
+The parent phone shows notifications for alerts, a lost connection and a low battery on the nursery phone. The nursery phone shows one when another phone asks to listen.
+
+When a paired parent phone on iOS monitors in the background in **Alerts** mode, the connection service uses Apple Push Notification service (APNs) to deliver an alert or connection-lost wake-up (via a Durable Object liveness alarm when the nursery stops responding). APNs payloads carry no personal data, audio, video, or baby name — only localization keys and an alert sound. Stored push tokens are deleted immediately when monitoring stops, a device unpairs, the token becomes invalid (APNs HTTP 410/400), or the room expires after 90 days.
 
 ## Accounts, advertising and analytics
 

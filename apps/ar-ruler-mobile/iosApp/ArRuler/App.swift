@@ -36,43 +36,50 @@ struct ArRulerApp: App {
         )
     }
 
+    private static let isRunningTests =
+        ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+
     var body: some Scene {
         let state = observer.state
 
         WindowGroup {
-            RulerRootView(
-                state: state,
-                cameraView: bridge.cameraView(),
-                toastMessage: toastMessage,
-                loadPhotoData: { id in storage.loadPhotoData(id: id) },
-                onAction: { store.dispatch(action: $0) }
-            )
-            .keepScreenOn(scenePhase != .background)
-            .preferredColorScheme(.dark)
-            .task {
-                // Rebind effect observer with live self access for SwiftUI/UIKit coordination.
-                for await effect in store.effects {
-                    handleEffect(effect)
+            if Self.isRunningTests {
+                RulerColors.ink.ignoresSafeArea()
+            } else {
+                RulerRootView(
+                    state: state,
+                    cameraView: bridge.cameraView(),
+                    toastMessage: toastMessage,
+                    loadPhotoData: { id in storage.loadPhotoData(id: id) },
+                    onAction: { store.dispatch(action: $0) }
+                )
+                .keepScreenOn(scenePhase != .background)
+                .preferredColorScheme(.dark)
+                .task {
+                    // Rebind effect observer with live self access for SwiftUI/UIKit coordination.
+                    for await effect in store.effects {
+                        handleEffect(effect)
+                    }
                 }
-            }
-            .onAppear {
-                refreshCameraAndSync(state: state)
-                if !state.cameraGranted && !state.permissionAsked {
-                    store.dispatch(action: RulerUiActionRequestCameraPermission())
+                .onAppear {
+                    refreshCameraAndSync(state: state)
+                    if !state.cameraGranted && !state.permissionAsked {
+                        store.dispatch(action: RulerUiActionRequestCameraPermission())
+                    }
                 }
-            }
-            .onChange(of: scenePhase) { _, phase in
-                if phase == .background {
-                    session.pause()
-                } else if phase == .active {
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .background {
+                        session.pause()
+                    } else if phase == .active {
+                        refreshCameraAndSync(state: observer.state)
+                    }
+                }
+                .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
                     refreshCameraAndSync(state: observer.state)
                 }
-            }
-            .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
-                refreshCameraAndSync(state: observer.state)
-            }
-            .onChange(of: state.mode) { _, newMode in
-                session.mode = newMode
+                .onChange(of: state.mode) { _, newMode in
+                    session.mode = newMode
+                }
             }
         }
     }

@@ -14,7 +14,7 @@ APPS = {
         "project": "apps/baby-monitor-mobile",
         "workflow": "publish-baby-monitor-internal.yml",
         "artifact": "baby-monitor-release",
-        "gradleChecks": ":shared:jvmTest :androidApp:testDebugUnitTest",
+        "gradleChecks": ":shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest",
         "requiresArCore": False,
         "permissions": None,
         "consoleApp": "4974782095272702285",

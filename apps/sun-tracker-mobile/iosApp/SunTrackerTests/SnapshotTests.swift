@@ -1,6 +1,7 @@
 import PlainOssSnapshotTesting
 import SunTrackerShared
 import SwiftUI
+import UIKit
 import XCTest
 @testable import SunTracker
 
@@ -91,59 +92,22 @@ final class SnapshotTests: XCTestCase {
     }
 
     @MainActor
-    func test01StandardSnapshotMatrixAndAccessibility() throws {
-        // 2026-06-21 15:30 UTC (17:30 Munich CEST, sunny afternoon)
-        let dayMillis: Int64 = 1_782_055_800_000
-        let ui = makeUiState(epochMillis: dayMillis)
-        let controller = makePreviewController(epochMillis: dayMillis)
-        defer { controller.close() }
-
-        let arLocale = Locale(identifier: "ar")
-
-        for device in SnapshotDevice.allCases {
-            var captured: [String: Data] = [:]
-            for preset in SnapshotPreset.standardMatrix {
-                let locale = (preset.name == "rtl") ? arLocale : Locale(identifier: "en")
-                let url = try SnapshotHarness.capture(
-                    name: "sky",
-                    device: device,
-                    preset: preset,
-                    testCase: self
-                ) {
-                    SunRootView(
-                        ui: ui,
-                        controller: controller,
-                        selectedTab: .constant(.sky),
-                        onOpenSearch: {},
-                        onRequestLocation: {},
-                        onOpenSettings: {}
-                    )
-                    .environment(\.locale, locale)
-                }
-                captured[preset.name] = try Data(contentsOf: url)
-            }
-            if let light = captured["light"], let rt = captured["reduce-transparency"] {
-                XCTAssertNotEqual(light, rt, "Reduce Transparency snapshot must differ from Light on \(device.rawValue)")
-            }
+    private func captureWithoutAnimations<Content: View>(
+        name: String,
+        device: SnapshotDevice,
+        preset: SnapshotPreset,
+        @ViewBuilder content: () -> Content
+    ) throws {
+        let wasAnimationsEnabled = UIView.areAnimationsEnabled
+        UIView.setAnimationsEnabled(false)
+        defer { UIView.setAnimationsEnabled(wasAnimationsEnabled) }
+        try SnapshotHarness.capture(name: name, device: device, preset: preset, testCase: self) {
+            content().transaction { $0.animation = nil }
         }
     }
 
-    func test02LocalizationAndFormatLabels() {
-        XCTAssertNotNil(Format.shared.labels, "Format.shared.labels must be populated at startup")
-        XCTAssertEqual(GeneratedStringArrays.skyCompassNames.count, 16)
-        XCTAssertEqual(GeneratedStringArrays.mapWindNames.count, 8)
-
-        let formattedDuration = Format.shared.duration(millis: 3_900_000)
-        XCTAssertFalse(formattedDuration.contains("%"))
-        XCTAssertFalse(formattedDuration.isEmpty)
-
-        let skyText = SunStrings.skyDescription(altitude: 42.0, azimuth: 180.0, phase: .daylight)
-        XCTAssertFalse(skyText.contains("%"))
-        XCTAssertTrue(skyText.contains("42"))
-    }
-
     @MainActor
-    func test03AppStoreSkyArAndChartsScreenshots() throws {
+    func test01AppStoreSkyArAndChartsScreenshots() throws {
         // 2026-06-21 15:30 UTC (17:30 Munich CEST, golden afternoon)
         let dayMillis: Int64 = 1_782_055_800_000
         // 2026-11-28 20:30 UTC (21:30 Munich CET, clear starry night)
@@ -194,7 +158,7 @@ final class SnapshotTests: XCTestCase {
                 )
             }
 
-            try SnapshotHarness.capture(name: "04-ar-sun-path", device: device, preset: .dark, testCase: self) {
+            try captureWithoutAnimations(name: "04-ar-sun-path", device: device, preset: .dark) {
                 SunRootView(
                     ui: dayUi,
                     controller: dayController,
@@ -229,7 +193,7 @@ final class SnapshotTests: XCTestCase {
     }
 
     @MainActor
-    func test04AppStoreMapScreenshots() throws {
+    func test02AppStoreMapScreenshots() throws {
         // 2026-06-21 15:30 UTC (17:30 Munich CEST, golden afternoon)
         let dayMillis: Int64 = 1_782_055_800_000
         let dayUi = makeUiState(epochMillis: dayMillis, mapStyle: .streets)
@@ -237,7 +201,7 @@ final class SnapshotTests: XCTestCase {
         defer { dayController.close() }
 
         for device in SnapshotDevice.allCases {
-            try SnapshotHarness.capture(name: "03-map-sun-path", device: device, preset: .light, testCase: self) {
+            try captureWithoutAnimations(name: "03-map-sun-path", device: device, preset: .light) {
                 SunRootView(
                     ui: dayUi,
                     controller: dayController,
@@ -248,5 +212,57 @@ final class SnapshotTests: XCTestCase {
                 )
             }
         }
+    }
+
+    @MainActor
+    func test03StandardSnapshotMatrixAndAccessibility() throws {
+        // 2026-06-21 15:30 UTC (17:30 Munich CEST, sunny afternoon)
+        let dayMillis: Int64 = 1_782_055_800_000
+        let ui = makeUiState(epochMillis: dayMillis)
+        let controller = makePreviewController(epochMillis: dayMillis)
+        defer { controller.close() }
+
+        let arLocale = Locale(identifier: "ar")
+
+        for device in SnapshotDevice.allCases {
+            var captured: [String: Data] = [:]
+            for preset in SnapshotPreset.standardMatrix {
+                let locale = (preset.name == "rtl") ? arLocale : Locale(identifier: "en")
+                let url = try SnapshotHarness.capture(
+                    name: "sky",
+                    device: device,
+                    preset: preset,
+                    testCase: self
+                ) {
+                    SunRootView(
+                        ui: ui,
+                        controller: controller,
+                        selectedTab: .constant(.sky),
+                        onOpenSearch: {},
+                        onRequestLocation: {},
+                        onOpenSettings: {}
+                    )
+                    .environment(\.locale, locale)
+                }
+                captured[preset.name] = try Data(contentsOf: url)
+            }
+            if let light = captured["light"], let rt = captured["reduce-transparency"] {
+                XCTAssertNotEqual(light, rt, "Reduce Transparency snapshot must differ from Light on \(device.rawValue)")
+            }
+        }
+    }
+
+    func test04LocalizationAndFormatLabels() {
+        XCTAssertNotNil(Format.shared.labels, "Format.shared.labels must be populated at startup")
+        XCTAssertEqual(GeneratedStringArrays.skyCompassNames.count, 16)
+        XCTAssertEqual(GeneratedStringArrays.mapWindNames.count, 8)
+
+        let formattedDuration = Format.shared.duration(millis: 3_900_000)
+        XCTAssertFalse(formattedDuration.contains("%"))
+        XCTAssertFalse(formattedDuration.isEmpty)
+
+        let skyText = SunStrings.skyDescription(altitude: 42.0, azimuth: 180.0, phase: .daylight)
+        XCTAssertFalse(skyText.contains("%"))
+        XCTAssertTrue(skyText.contains("42"))
     }
 }

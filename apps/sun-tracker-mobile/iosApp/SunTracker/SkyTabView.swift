@@ -12,7 +12,8 @@ struct SkyTabView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var glideTask: Task<Void, Never>?
     @State private var laterEvent: HorizonEvent?
-    @State private var summaryHeight: CGFloat = 92
+    @State private var summaryHeight: CGFloat = 116
+    @State private var dockHeight: CGFloat = 132
 
     var body: some View {
         let state = ui.sun
@@ -81,8 +82,9 @@ struct SkyTabView: View {
         inkColor: Color,
         nextEvent: HorizonEvent?
     ) -> some View {
-        let dockReserve: CGFloat = 132
-        let pageHeight = max(360, geo.size.height - dockReserve - summaryHeight)
+        // ScrollView extends into the top safe area via `.ignoresSafeArea(edges: .top)`,
+        // so include `geo.safeAreaInsets.top` to stop the details peek cleanly above the dock.
+        let pageHeight = max(320, geo.size.height + geo.safeAreaInsets.top - dockHeight - summaryHeight)
 
         ZStack(alignment: .bottom) {
             ScrollView {
@@ -123,7 +125,7 @@ struct SkyTabView: View {
                         onSummaryHeight: { summaryHeight = $0 }
                     )
                     .offset(y: -28)
-                    .padding(.bottom, dockReserve - 20)
+                    .padding(.bottom, max(0, dockHeight - 20))
                 }
             }
             .scrollIndicators(.hidden)
@@ -135,6 +137,13 @@ struct SkyTabView: View {
                 onScrub: { controller.dispatch(action: SunUiActionScrubTo(epochMillis: $0)) },
                 onSelectDate: { controller.dispatch(action: SunUiActionSelectDate(date: $0)) },
                 onNow: { controller.dispatch(action: SunUiActionBackToNow()) }
+            )
+            .background(
+                GeometryReader { dockGeo in
+                    Color.clear
+                        .onAppear { dockHeight = dockGeo.size.height }
+                        .onChange(of: dockGeo.size.height) { _, h in dockHeight = h }
+                }
             )
         }
         .background(SunThemeColors.ink)
@@ -694,9 +703,10 @@ private struct SkyDetailsCardView: View {
             }
             .background(
                 GeometryReader { g in
+                    // Include card top padding (12pt), VStack spacing (14pt), and Divider (1pt) so Day length stays cleanly below the dock.
                     Color.clear
-                        .onAppear { onSummaryHeight(g.size.height) }
-                        .onChange(of: g.size.height) { _, h in onSummaryHeight(h) }
+                        .onAppear { onSummaryHeight(g.size.height + 27) }
+                        .onChange(of: g.size.height) { _, h in onSummaryHeight(h + 27) }
                 }
             )
 

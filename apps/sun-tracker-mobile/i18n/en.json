@@ -4,36 +4,25 @@
     "app_name": {
       "kind": "string",
       "common": "Sun Tracker",
-      "platforms": [
-        "android"
-      ],
+      "platforms": ["android"],
       "androidFile": "strings_app.xml"
     },
     "format_hours": {
       "kind": "string",
       "common": "%1$d h",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_common.xml"
     },
     "format_minutes": {
       "kind": "string",
       "common": "%1$d min",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_common.xml"
     },
     "format_seconds": {
       "kind": "string",
       "common": "%1$d s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_common.xml"
     },
     "format_compass_points": {
@@ -56,415 +45,277 @@
         "NW",
         "NNW"
       ],
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_common.xml"
     },
     "map_style_streets": {
       "kind": "string",
       "common": "Streets",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_style_dark": {
       "kind": "string",
       "common": "Dark",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_style_satellite": {
       "kind": "string",
       "common": "Satellite",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_style_title": {
       "kind": "string",
       "common": "Map style",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_style_button_description": {
       "kind": "string",
       "common": "Map style: %1$s. Change map style.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_description": {
       "kind": "string",
       "common": "Map. Drag the pin, or long-press a spot, to move it.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_move_pin": {
       "kind": "string",
       "common": "Move pin",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_stop_moving_pin": {
       "kind": "string",
       "common": "Stop moving the pin",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_offline": {
       "kind": "string",
       "common": "Map offline — sun overlays still work",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_retry": {
       "kind": "string",
       "common": "Retry",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_sun_below_horizon": {
       "kind": "string",
       "common": "Sun is below the horizon",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_north_up": {
       "kind": "string",
       "common": "Turn map north up",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_show_pin": {
       "kind": "string",
       "common": "Show pin",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_use_my_location": {
       "kind": "string",
       "common": "Use my location",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_pin_pan_hint": {
       "kind": "string",
       "common": "Pan the map to place the pin",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_pin_confirm_question": {
       "kind": "string",
       "common": "Move the pin here?",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_pin_cancel": {
       "kind": "string",
       "common": "Cancel",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_pin_set_here": {
       "kind": "string",
       "common": "Set location here",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_sun_position": {
       "kind": "string",
       "common": "Altitude %1$s · Azimuth %2$s %3$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_shadow_short": {
       "kind": "string",
       "common": "Shadow %1$s toward %2$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_show_shadow_details": {
       "kind": "string",
       "common": "Show shadow details",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_hide_shadow_details": {
       "kind": "string",
       "common": "Hide shadow details",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_shadow_title": {
       "kind": "string",
       "common": "Shadow",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_no_shadow": {
       "kind": "string",
       "common": "No shadow",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_shadow_toward": {
       "kind": "string",
       "common": "Toward %1$s %2$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_shadow_ratio": {
       "kind": "string",
       "common": "Height : shadow  1 : %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_pole_height": {
       "kind": "string",
       "common": "Pole height",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_pole_height_in_metres": {
       "kind": "string",
       "common": "Pole height in meters",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_pole_height_in_feet": {
       "kind": "string",
       "common": "Pole height in feet",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_unit_metres": {
       "kind": "string",
       "common": "meters",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_unit_feet": {
       "kind": "string",
       "common": "feet",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_height_metres": {
       "kind": "string",
       "common": "%1$s meters",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_height_feet": {
       "kind": "string",
       "common": "%1$s feet",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_pole_preset_person": {
       "kind": "string",
       "common": "Person %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_pole_height_empty": {
       "kind": "string",
       "common": "Enter a height",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_pole_height_not_a_number": {
       "kind": "string",
       "common": "Enter a number",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_pole_height_out_of_range": {
       "kind": "string",
       "common": "Use %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_overlay_summary": {
       "kind": "string",
       "common": "Sunrise bearing %1$s at %2$s, sunset bearing %3$s at %4$s, shadow %5$s toward %6$s.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_overlay_summary_night": {
       "kind": "string",
       "common": "Sunrise bearing %1$s at %2$s, sunset bearing %3$s at %4$s, sun is below the horizon.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_overlay_summary_sunrise_only": {
       "kind": "string",
       "common": "Sunrise bearing %1$s at %2$s, shadow %3$s toward %4$s.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_overlay_summary_sunrise_only_night": {
       "kind": "string",
       "common": "Sunrise bearing %1$s at %2$s, sun is below the horizon.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_overlay_summary_sunset_only": {
       "kind": "string",
       "common": "Sunset bearing %1$s at %2$s, shadow %3$s toward %4$s.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_overlay_summary_sunset_only_night": {
       "kind": "string",
       "common": "Sunset bearing %1$s at %2$s, sun is below the horizon.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_overlay_summary_no_events": {
       "kind": "string",
       "common": "Shadow %1$s toward %2$s.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_overlay_summary_no_events_night": {
       "kind": "string",
       "common": "Sun is below the horizon.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_wind_names": {
@@ -479,648 +330,433 @@
         "west",
         "north-west"
       ],
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_search_hint": {
       "kind": "string",
       "common": "Search a place or coordinates",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_search_hint_coordinates": {
       "kind": "string",
       "common": "Coordinates, e.g. 48.14, 11.58",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_clear_search": {
       "kind": "string",
       "common": "Clear search",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_search_unavailable": {
       "kind": "string",
       "common": "Address search isn't available on this device. Enter coordinates instead.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_results": {
       "kind": "string",
       "common": "Results",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_favorites": {
       "kind": "string",
       "common": "Favorites",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_recent": {
       "kind": "string",
       "common": "Recent",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_search_failed": {
       "kind": "string",
       "common": "Search didn't work this time. Check your connection and try again.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_try_again": {
       "kind": "string",
       "common": "Try again",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_saved_empty": {
       "kind": "string",
       "common": "Places you pick show up here. Star one to keep it at the top.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_use_my_location": {
       "kind": "string",
       "common": "Use my location",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_locating": {
       "kind": "string",
       "common": "Finding where you are…",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_location_permission_missing": {
       "kind": "string",
       "common": "Allow location access to use where you are.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_location_disabled": {
       "kind": "string",
       "common": "Location is turned off in system settings.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_location_unavailable": {
       "kind": "string",
       "common": "Couldn't find your location. Try again outdoors.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_location_idle": {
       "kind": "string",
       "common": "Sun times for where you are now",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_no_results_coordinates": {
       "kind": "string",
       "common": "Couldn't use these coordinates. Try latitude, longitude like 48.14, 11.58.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_no_results_no_search": {
       "kind": "string",
       "common": "Address search isn't available on this device. Enter coordinates like 48.14, 11.58.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_no_results": {
       "kind": "string",
       "common": "No places found for “%1$s”. Check the spelling, or enter coordinates like 48.14, 11.58.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_sun_up_all_day": {
       "kind": "string",
       "common": "Sun up all day",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_sun_down_all_day": {
       "kind": "string",
       "common": "Sun down all day",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_sun_times": {
       "kind": "string",
       "common": "↑ %1$s  ↓ %2$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_sun_times_spoken": {
       "kind": "string",
       "common": "sunrise %1$s sunset %2$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_show_sun_for": {
       "kind": "string",
       "common": "Show sun for %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_add_favorite": {
       "kind": "string",
       "common": "Add %1$s to favorites",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_remove_favorite": {
       "kind": "string",
       "common": "Remove %1$s from favorites",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_remove_recent": {
       "kind": "string",
       "common": "Remove %1$s from recents",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_current_location": {
       "kind": "string",
       "common": "Current location",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_dropped_pin": {
       "kind": "string",
       "common": "Dropped pin",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "place_unnamed": {
       "kind": "string",
       "common": "Unnamed place",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_unavailable": {
       "kind": "string",
-      "platforms": [
-        "android"
-      ],
+      "platforms": ["android"],
       "androidFile": "strings_map.xml",
       "android": "The map needs Google Play services, which this phone doesn't have. Sun times, directions and shadows still work."
     },
     "phase_night": {
       "kind": "string",
       "common": "Night",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "phase_astronomical_twilight": {
       "kind": "string",
       "common": "Astronomical twilight",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "phase_nautical_twilight": {
       "kind": "string",
       "common": "Nautical twilight",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "phase_blue_hour": {
       "kind": "string",
       "common": "Blue hour",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "phase_golden_hour": {
       "kind": "string",
       "common": "Golden hour",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "phase_daylight": {
       "kind": "string",
       "common": "Daylight",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "phase_night_in_sentence": {
       "kind": "string",
       "common": "night",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "phase_astronomical_twilight_in_sentence": {
       "kind": "string",
       "common": "astronomical twilight",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "phase_nautical_twilight_in_sentence": {
       "kind": "string",
       "common": "nautical twilight",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "phase_blue_hour_in_sentence": {
       "kind": "string",
       "common": "blue hour",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "phase_golden_hour_in_sentence": {
       "kind": "string",
       "common": "golden hour",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "phase_daylight_in_sentence": {
       "kind": "string",
       "common": "daylight",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "event_astronomical_dawn": {
       "kind": "string",
       "common": "Astronomical dawn",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "event_nautical_dawn": {
       "kind": "string",
       "common": "Nautical dawn",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "event_civil_dawn": {
       "kind": "string",
       "common": "Civil dawn",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "event_blue_hour_morning_end": {
       "kind": "string",
       "common": "Blue hour ends",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "event_sunrise": {
       "kind": "string",
       "common": "Sunrise",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "event_golden_hour_morning_end": {
       "kind": "string",
       "common": "Golden hour ends",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "event_golden_hour_evening_start": {
       "kind": "string",
       "common": "Golden hour begins",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "event_sunset": {
       "kind": "string",
       "common": "Sunset",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "event_blue_hour_evening_start": {
       "kind": "string",
       "common": "Blue hour begins",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "event_civil_dusk": {
       "kind": "string",
       "common": "Civil dusk",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "event_nautical_dusk": {
       "kind": "string",
       "common": "Nautical dusk",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "event_astronomical_dusk": {
       "kind": "string",
       "common": "Astronomical dusk",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "event_solar_noon": {
       "kind": "string",
       "common": "Solar noon",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_favorite_add": {
       "kind": "string",
       "common": "Add %1$s to favorites",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_favorite_remove": {
       "kind": "string",
       "common": "Remove %1$s from favorites",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_locating": {
       "kind": "string",
       "common": "Finding your location…",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_fallback_title": {
       "kind": "string",
       "common": "See the sun where you are",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_fallback_body": {
       "kind": "string",
       "common": "Showing %1$s until you share your location or pick a place.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_use_my_location": {
       "kind": "string",
       "common": "Use my location",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_search": {
       "kind": "string",
       "common": "Search",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_altitude_above": {
       "kind": "string",
       "common": "%1$s high",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_altitude_below": {
       "kind": "string",
       "common": "%1$s below",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_shadow": {
       "kind": "string",
       "common": "Shadow %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_action_show_sunrise": {
       "kind": "string",
       "common": "Show sunrise",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_action_show_solar_noon": {
       "kind": "string",
       "common": "Show solar noon",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_action_show_sunset": {
       "kind": "string",
       "common": "Show sunset",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_description_above": {
       "kind": "string",
       "common": "Sun at %1$s° altitude, %2$s, %3$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_description_below": {
       "kind": "string",
       "common": "Sun %1$s° below the horizon, %2$s, %3$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_compass_names": {
@@ -1143,1135 +779,761 @@
         "northwest",
         "north-northwest"
       ],
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_peek_none": {
       "kind": "string",
       "common": "none",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_peek_day": {
       "kind": "string",
       "common": "Day",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_next_event": {
       "kind": "string",
       "common": "Next: %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_detail_day_length": {
       "kind": "string",
       "common": "Day length",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_detail_day_length_change": {
       "kind": "string",
       "common": "%1$s vs. yesterday",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_detail_noon_altitude": {
       "kind": "string",
       "common": "Sun at %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_detail_none_today": {
       "kind": "string",
       "common": "None today",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_countdown_sunrise_soon": {
       "kind": "string",
       "common": "Sunrise in under a minute",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_countdown_sunset_soon": {
       "kind": "string",
       "common": "Sunset in under a minute",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_countdown_sunrise_in": {
       "kind": "string",
       "common": "Sunrise in %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_countdown_sunset_in": {
       "kind": "string",
       "common": "Sunset in %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_countdown_sunrise_on": {
       "kind": "string",
       "common": "Sunrise on %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_countdown_sunset_on": {
       "kind": "string",
       "common": "Sunset on %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_day_length_midnight_sun": {
       "kind": "string",
       "common": "24 h, midnight sun",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_day_length_polar_night": {
       "kind": "string",
       "common": "None, polar night",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_polar_midnight_sun": {
       "kind": "string",
       "common": "Sun doesn't set today",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_polar_polar_night": {
       "kind": "string",
       "common": "Sun doesn't rise today",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "sky_sun_events_title": {
       "kind": "string",
       "common": "Sun events",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_event_show_on_dial": {
       "kind": "string",
       "common": "Show %1$s on the dial",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_event_missing": {
       "kind": "string",
       "common": "Doesn't happen today at this latitude",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_event_detail_noon": {
       "kind": "string",
       "common": "Highest at %1$s, %2$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_event_detail_horizon": {
       "kind": "string",
       "common": "On the horizon, %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_event_detail_horizon_unknown": {
       "kind": "string",
       "common": "Sun on the horizon",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_event_detail_altitude": {
       "kind": "string",
       "common": "Sun at %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_event_detail_blue_hour": {
       "kind": "string",
       "common": "Sun at %1$s · blue hour %2$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_event_detail_golden_hour": {
       "kind": "string",
       "common": "Sun at %1$s · golden hour %2$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_relative_soon": {
       "kind": "string",
       "common": "in less than a minute",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_relative_in": {
       "kind": "string",
       "common": "in %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_year_title": {
       "kind": "string",
       "common": "Sunlight in %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_year_subtitle": {
       "kind": "string",
       "common": "Shortest %1$s · %2$s, longest %3$s · %4$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_year_computing": {
       "kind": "string",
       "common": "Working out the whole year…",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_year_calculating": {
       "kind": "string",
       "common": "Calculating the year…",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_year_description": {
       "kind": "string",
       "common": "Sun graph for %1$s, local time of day against the months. Shortest day %2$s with %3$s of daylight, longest %4$s with %5$s. Selected %6$s. Tap or drag to pick a date.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_legend_night": {
       "kind": "string",
       "common": "Night",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_legend_astronomical": {
       "kind": "string",
       "common": "Astronomical",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_legend_nautical": {
       "kind": "string",
       "common": "Nautical",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_legend_civil": {
       "kind": "string",
       "common": "Civil",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_legend_daylight": {
       "kind": "string",
       "common": "Daylight",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_season_march_equinox": {
       "kind": "string",
       "common": "March equinox",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_season_june_solstice": {
       "kind": "string",
       "common": "June solstice",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_season_september_equinox": {
       "kind": "string",
       "common": "September equinox",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_season_december_solstice": {
       "kind": "string",
       "common": "December solstice",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "chart_season_chip": {
       "kind": "string",
       "common": "%1$s · %2$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
     "tab_sky": {
       "kind": "string",
       "common": "Sky",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "tab_map": {
       "kind": "string",
       "common": "Map",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "tab_ar": {
       "kind": "string",
       "common": "AR",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "app_location_disabled": {
       "kind": "string",
       "common": "Location is turned off. Turn it on in system settings or search for a place.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "app_location_unavailable": {
       "kind": "string",
       "common": "Couldn't get a location fix. Try again outdoors or search for a place.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "app_cancel": {
       "kind": "string",
       "common": "Cancel",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "app_location_chip": {
       "kind": "string",
       "common": "Location %1$s, %2$s. Change location.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "about_version": {
       "kind": "string",
       "common": "%1$s %2$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "about_summary": {
       "kind": "string",
       "android": "Free and open source by PlainOSS. No ads, no tracking: sun calculations run on your phone.",
       "ios": "Free and open source by PlainOSS. No ads, no tracking: sun calculations run on your device.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "about_credits": {
       "kind": "string",
       "common": "Sun positions: NOAA solar algorithm. Time zones: IANA tz database and timezone-boundary-builder (ODbL, © OpenStreetMap contributors).",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "about_privacy_policy": {
       "kind": "string",
       "common": "Privacy policy",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "about_source_code": {
       "kind": "string",
       "common": "Source code",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "about_report_issue": {
       "kind": "string",
       "common": "Report an issue",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "date_previous_day": {
       "kind": "string",
       "common": "Previous day",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "date_next_day": {
       "kind": "string",
       "common": "Next day",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "date_previous_month": {
       "kind": "string",
       "common": "Previous month",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "date_next_month": {
       "kind": "string",
       "common": "Next month",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "date_previous_year": {
       "kind": "string",
       "common": "Previous year",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "date_next_year": {
       "kind": "string",
       "common": "Next year",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "date_button_hide_year": {
       "kind": "string",
       "common": "Date %1$s. Hide the year strip.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "date_button_show_year": {
       "kind": "string",
       "common": "Date %1$s. Show the year to choose a day.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "date_button_choose": {
       "kind": "string",
       "common": "Date %1$s. Choose a date.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "date_show_day": {
       "kind": "string",
       "common": "Show day",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "date_exact": {
       "kind": "string",
       "common": "Exact date",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "date_done": {
       "kind": "string",
       "common": "Done",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "date_now": {
       "kind": "string",
       "common": "Now",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "date_back_to_now": {
       "kind": "string",
       "common": "Back to now",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "date_year_strip": {
       "kind": "string",
       "common": "Year %1$s. Drag to choose a day.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ribbon_description": {
       "kind": "string",
       "common": "Time %1$s, %2$s. Drag to change the time.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ribbon_back_hour": {
       "kind": "string",
       "common": "Back one hour",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ribbon_forward_hour": {
       "kind": "string",
       "common": "Forward one hour",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ribbon_back_ten_minutes": {
       "kind": "string",
       "common": "Back ten minutes",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ribbon_forward_ten_minutes": {
       "kind": "string",
       "common": "Forward ten minutes",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_hud_description": {
       "kind": "string",
       "common": "%1$s, %2$s. Sun altitude %3$s, azimuth %4$s.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_hud_altitude": {
       "kind": "string",
       "common": "Alt",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_hud_azimuth": {
       "kind": "string",
       "common": "Az",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_no_compass": {
       "kind": "string",
       "android": "This phone has no compass, so the view can't follow where you point.",
       "ios": "This device has no compass, so the view can't follow where you point.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_compass_hint": {
       "kind": "string",
       "android": "Compass may be off. Wave the phone in a figure 8, or align with the sun.",
       "ios": "Compass may be off. Wave this device in a figure 8, or align with the sun.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_hide_compass_hint": {
       "kind": "string",
       "common": "Hide compass hint",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_find_sun": {
       "kind": "string",
       "common": "Find sun",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_align": {
       "kind": "string",
       "common": "Align",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_aligned": {
       "kind": "string",
       "common": "Aligned",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_align_instructions": {
       "kind": "string",
       "common": "Point the crosshair at the real sun, then tap Set. Don't look straight at the sun.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_align_needs_sun": {
       "kind": "string",
       "common": "Aligning needs the real sun in the sky. Try again in daylight.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_align_correction": {
       "kind": "string",
       "common": "Current correction %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_align_reset": {
       "kind": "string",
       "common": "Reset",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_align_set": {
       "kind": "string",
       "common": "Set",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_now": {
       "kind": "string",
       "common": "Now",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_path_sunrise": {
       "kind": "string",
       "common": "Sunrise %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_path_sunset": {
       "kind": "string",
       "common": "Sunset %1$s",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_turn_up": {
       "kind": "string",
       "common": "Turn up",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_turn_right": {
       "kind": "string",
       "common": "Turn right",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_turn_down": {
       "kind": "string",
       "common": "Turn down",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_turn_left": {
       "kind": "string",
       "common": "Turn left",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_sun_unposed": {
       "kind": "string",
       "common": "Sun at %1$s altitude, bearing %2$s %3$s.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_sun_below_horizon": {
       "kind": "string",
       "common": "%1$s The sun is below the horizon.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_sun_ahead_level": {
       "kind": "string",
       "common": "Sun is straight ahead and level with your view.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_sun_ahead_up": {
       "kind": "string",
       "common": "Sun is straight ahead and %1$s° up.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_sun_ahead_down": {
       "kind": "string",
       "common": "Sun is straight ahead and %1$s° down.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_sun_behind_level": {
       "kind": "string",
       "common": "Sun is behind you and level with your view.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_sun_behind_up": {
       "kind": "string",
       "common": "Sun is behind you and %1$s° up.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_sun_behind_down": {
       "kind": "string",
       "common": "Sun is behind you and %1$s° down.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_sun_right_level": {
       "kind": "string",
       "common": "Sun is %1$s° to your right and level with your view.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_sun_right_up": {
       "kind": "string",
       "common": "Sun is %1$s° to your right and %2$s° up.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_sun_right_down": {
       "kind": "string",
       "common": "Sun is %1$s° to your right and %2$s° down.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_sun_left_level": {
       "kind": "string",
       "common": "Sun is %1$s° to your left and level with your view.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_sun_left_up": {
       "kind": "string",
       "common": "Sun is %1$s° to your left and %2$s° up.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_sun_left_down": {
       "kind": "string",
       "common": "Sun is %1$s° to your left and %2$s° down.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_camera_title": {
       "kind": "string",
       "common": "See the sun's path in your sky",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_camera_body": {
       "kind": "string",
       "android": "Point your phone at the sky to see where the sun will be. The camera image never leaves your phone.",
       "ios": "Point your device at the sky to see where the sun will be. The camera image never leaves this device.",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_camera_continue": {
       "kind": "string",
       "common": "Continue",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_camera_use_drawn_sky": {
       "kind": "string",
       "common": "Use a drawn sky instead",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_camera_off": {
       "kind": "string",
       "common": "Camera off · drawn sky",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_camera_blocked": {
       "kind": "string",
       "common": "Camera access is off · drawn sky",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_camera_none": {
       "kind": "string",
       "common": "No camera found · drawn sky",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_camera_failed": {
       "kind": "string",
       "common": "Camera unavailable · drawn sky",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_camera_use": {
       "kind": "string",
       "common": "Use camera",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "ar_camera_open_settings": {
       "kind": "string",
       "common": "Open settings",
-      "platforms": [
-        "android",
-        "ios"
-      ],
+      "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "CFBundleDisplayName": {
       "kind": "string",
       "ios": "Sun Tracker",
-      "platforms": [
-        "ios"
-      ],
+      "platforms": ["ios"],
       "table": "InfoPlist"
     },
     "NSCameraUsageDescription": {
       "kind": "string",
       "ios": "The AR view draws the sun's path over the camera image. Nothing is recorded or saved.",
-      "platforms": [
-        "ios"
-      ],
+      "platforms": ["ios"],
       "table": "InfoPlist"
     },
     "NSLocationWhenInUseUsageDescription": {
       "kind": "string",
       "ios": "Your location is used to compute where the sun is for the place you are. It stays on this device.",
-      "platforms": [
-        "ios"
-      ],
+      "platforms": ["ios"],
       "table": "InfoPlist"
     },
     "NSMotionUsageDescription": {
       "kind": "string",
       "ios": "The AR view uses the motion sensors to know where this device is pointing.",
-      "platforms": [
-        "ios"
-      ],
+      "platforms": ["ios"],
       "table": "InfoPlist"
     }
   }

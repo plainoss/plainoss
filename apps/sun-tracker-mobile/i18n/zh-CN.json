@@ -68,16 +68,7 @@
     "map_overlay_summary_sunset_only_night": "日落方位 %1$s，时间 %2$s；太阳在地平线以下。",
     "map_overlay_summary_no_events": "影长 %1$s，朝%2$s。",
     "map_overlay_summary_no_events_night": "太阳在地平线以下。",
-    "map_wind_names": [
-      "北",
-      "东北",
-      "东",
-      "东南",
-      "南",
-      "西南",
-      "西",
-      "西北"
-    ],
+    "map_wind_names": ["北", "东北", "东", "东南", "南", "西南", "西", "西北"],
     "place_search_hint": "搜索地点或坐标",
     "place_search_hint_coordinates": "坐标，例如 48.14, 11.58",
     "place_clear_search": "清除搜索",

@@ -68,16 +68,7 @@
     "map_overlay_summary_sunset_only_night": "일몰은 %2$s, 방위 %1$s. 해가 지평선 아래에 있습니다.",
     "map_overlay_summary_no_events": "그림자는 %2$s쪽으로 %1$s입니다.",
     "map_overlay_summary_no_events_night": "해가 지평선 아래에 있습니다.",
-    "map_wind_names": [
-      "북",
-      "북동",
-      "동",
-      "남동",
-      "남",
-      "남서",
-      "서",
-      "북서"
-    ],
+    "map_wind_names": ["북", "북동", "동", "남동", "남", "남서", "서", "북서"],
     "place_search_hint": "장소 또는 좌표 검색",
     "place_search_hint_coordinates": "좌표(예: 48.14, 11.58)",
     "place_clear_search": "검색어 지우기",

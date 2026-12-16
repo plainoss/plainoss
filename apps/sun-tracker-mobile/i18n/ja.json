@@ -68,16 +68,7 @@
     "map_overlay_summary_sunset_only_night": "日の入りは%2$s、方位%1$s。太陽は地平線の下です。",
     "map_overlay_summary_no_events": "影は%2$s向き、長さ%1$s。",
     "map_overlay_summary_no_events_night": "太陽は地平線の下です。",
-    "map_wind_names": [
-      "北",
-      "北東",
-      "東",
-      "南東",
-      "南",
-      "南西",
-      "西",
-      "北西"
-    ],
+    "map_wind_names": ["北", "北東", "東", "南東", "南", "南西", "西", "北西"],
     "place_search_hint": "場所または座標を検索",
     "place_search_hint_coordinates": "座標（例: 48.14, 11.58）",
     "place_clear_search": "検索をクリア",

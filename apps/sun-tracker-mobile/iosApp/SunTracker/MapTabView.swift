@@ -1458,6 +1458,7 @@ struct ShadowPanelView: View {
     let onPoleHeightChange: (Double) -> Void
     let onUnitChange: (LengthUnit) -> Void
 
+    @Environment(\.colorScheme) private var colorScheme
     @State private var heightText: String
     @State private var heightError: String?
     @FocusState private var fieldFocused: Bool
@@ -1477,6 +1478,9 @@ struct ShadowPanelView: View {
     var body: some View {
         let shadow = state.shadow
         let isMetric = state.unit == .meters
+        let primaryText = colorScheme == .dark ? SunThemeColors.panelContent : SunThemeColors.dayInk
+        let mutedText = primaryText.opacity(0.72)
+        let subtleFill = colorScheme == .dark ? Color.white.opacity(0.08) : Color.black.opacity(0.06)
 
         VStack(alignment: .leading, spacing: 12) {
             HStack {
@@ -1508,7 +1512,7 @@ struct ShadowPanelView: View {
                     .frame(width: 108, height: 64)
                     .background(
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(Color.primary.opacity(0.06))
+                            .fill(subtleFill)
                     )
 
                 VStack(alignment: .leading, spacing: 2) {
@@ -1521,15 +1525,15 @@ struct ShadowPanelView: View {
                             Format.shared.compass(azimuth: shadow.azimuth)
                         ))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(mutedText)
                         let ratio = shadow.length / max(state.poleHeightMeters, 0.01)
                         Text(SunStrings.formatted("map_shadow_ratio", Format.shared.fixed(value: ratio, decimals: 2)))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(mutedText)
                     } else {
                         Text(SunStrings.localized("map_sun_below_horizon"))
                             .font(.subheadline.weight(.medium))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(mutedText)
                     }
                 }
             }
@@ -1550,7 +1554,7 @@ struct ShadowPanelView: View {
                 .padding(.vertical, 6)
                 .background(
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .fill(Color.primary.opacity(0.08))
+                        .fill(subtleFill)
                 )
                 .onChange(of: heightText) { _, newValue in
                     let parsed = PoleHeight.shared.parse(text: newValue, unit: state.unit)
@@ -1575,7 +1579,7 @@ struct ShadowPanelView: View {
 
                 Text(SunStrings.localized(isMetric ? "map_unit_metres" : "map_unit_feet"))
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(mutedText)
             }
 
             if let heightError {
@@ -1619,7 +1623,7 @@ struct ShadowPanelView: View {
                                 .padding(.vertical, 6)
                                 .background(
                                     Capsule().fill(
-                                        selected ? SunThemeColors.amber.opacity(0.28) : Color.primary.opacity(0.08)
+                                        selected ? SunThemeColors.amber.opacity(0.28) : subtleFill
                                     )
                                 )
                         }
@@ -1628,8 +1632,12 @@ struct ShadowPanelView: View {
                 }
             }
         }
+        .foregroundStyle(primaryText)
         .padding(14)
-        .plainGlassSurface(cornerRadius: 22)
+        .plainGlassSurface(
+            cornerRadius: 22,
+            fallbackFill: colorScheme == .dark ? SunThemeColors.inkSurface : Color(.secondarySystemBackground)
+        )
         .onChange(of: state.poleHeightMeters) { _, newMeters in
             if !fieldFocused {
                 heightText = PoleHeight.shared.format(meters: newMeters, unit: state.unit)

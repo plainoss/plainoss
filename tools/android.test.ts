@@ -155,6 +155,16 @@ test("--app selects the Gradle project and is not passed to Gradle", () => {
     ),
   );
   assert.ok(
+    !wrapperArguments("p", "check", [], "guitar-tuner").some((arg) =>
+      arg.startsWith(":ui:"),
+    ),
+  );
+  assert.ok(
+    wrapperArguments("p", "check", [], "guitar-tuner").includes(
+      ":androidApp:testDebugUnitTest",
+    ),
+  );
+  assert.ok(
     wrapperArguments("p", "check", [], "sun-tracker").includes(
       ":ui:testAndroidHostTest",
     ),

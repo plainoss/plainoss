@@ -20,21 +20,21 @@ ASSETS = {
     "sun-tracker": {
         "icon": "apps/sun-tracker-mobile/androidApp/src/main/play/listings/en-US/graphics/icon/icon.png",
         "shots": [
-            ("apps/sun-tracker-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/01-sky-golden-hour.png", "1.webp"),
-            ("apps/sun-tracker-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/02-map-sun-directions-shadow.png", "2.webp"),
-            ("apps/sun-tracker-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/03-sun-charts.png", "3.webp"),
-            ("apps/sun-tracker-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/04-year-strip.png", "4.webp"),
-            ("apps/sun-tracker-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/05-night-sky.png", "5.webp"),
+            ("apps/sun-tracker-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/01-sky-day.png", "1.webp"),
+            ("apps/sun-tracker-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/03-map-sun-path.png", "2.webp"),
+            ("apps/sun-tracker-mobile/androidApp/src/test/roborazzi/debug/app.plainoss.suntracker.ui.SunTrackerRoborazziTest.captureChartsDark.png", "3.webp"),
+            ("apps/sun-tracker-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/04-ar-sun-path.png", "4.webp"),
+            ("apps/sun-tracker-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/02-sky-night.png", "5.webp"),
         ],
     },
     "speedometer": {
         "icon": "apps/speedometer-mobile/androidApp/src/main/play/listings/en-US/graphics/icon/icon.png",
         "shots": [
-            ("apps/speedometer-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/01-live-speed.png", "1.webp"),
-            ("apps/speedometer-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/02-float-over-navigation.png", "2.webp"),
-            ("apps/speedometer-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/03-hud-mirror.png", "3.webp"),
-            ("apps/speedometer-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/04-speed-alert.png", "4.webp"),
-            ("apps/speedometer-mobile/androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/05-trip-summary.png", "5.webp"),
+            ("apps/speedometer-mobile/androidApp/src/test/roborazzi/debug/app.plainoss.speedometer.ui.SpeedometerRoborazziTest.captureNumeralLive.png", "1.webp"),
+            ("apps/speedometer-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/01-dial.png", "2.webp"),
+            ("apps/speedometer-mobile/iosApp/appstore/en-US/screenshots/iphone-6.9/03-tape.png", "3.webp"),
+            ("apps/speedometer-mobile/androidApp/src/test/roborazzi/debug/app.plainoss.speedometer.ui.SpeedometerRoborazziTest.captureHudMirrored.png", "4.webp"),
+            ("apps/speedometer-mobile/androidApp/src/test/roborazzi/debug/app.plainoss.speedometer.ui.SpeedometerRoborazziTest.captureTripDetail.png", "5.webp"),
         ],
     },
     "plain-tuner": {

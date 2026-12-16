@@ -88,6 +88,9 @@ class FakeActions(initial: SpeedUi) : SpeedUiActions {
     override fun setAutoPause(on: Boolean) = speed("autoPause:$on") { SpeedActions.setAutoPause(it, on) }
     override fun resetMax() = speed("resetMax", SpeedActions::resetMax)
     override fun setSpeedOnly(on: Boolean) = app("speedOnly:$on") { it.copy(speedOnly = on) }
+    override fun startTrip() = speed("startTrip") { SpeedActions.startTrip(it, it.nowMs) }
+    override fun resumeTrip() = speed("resumeTrip") { SpeedActions.resumeTrip(it, it.nowMs) }
+    override fun endTrip() = speed("endTrip") { SpeedActions.endTrip(it, it.nowMs, 0L).state }
     override fun toggleTrip() = speed("toggleTrip") { SpeedActions.startTrip(it, it.nowMs) }
     override fun updateSettings(transform: (AppSettings) -> AppSettings) = app("updateSettings", transform)
     override fun saveFinishedTrip() { calls += "saveFinishedTrip" }

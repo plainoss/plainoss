@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">বসানো পিন</string>
     <string name="place_unnamed">নামহীন জায়গা</string>
     <string name="map_unavailable">ম্যাপের জন্য Google Play পরিষেবা দরকার, যা এই ফোনে নেই। সূর্যের সময়, দিক ও ছায়া তবুও কাজ করবে।</string>
+    <string name="place_undo">আনডু</string>
+    <string name="place_removed_recent">%1$s সরানো হয়েছে</string>
 </resources>

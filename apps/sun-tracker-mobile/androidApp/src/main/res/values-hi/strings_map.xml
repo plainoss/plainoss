@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">लगाया गया पिन</string>
     <string name="place_unnamed">बिना नाम की जगह</string>
     <string name="map_unavailable">मैप के लिए Google Play सेवाएं ज़रूरी हैं, जो इस फ़ोन में नहीं हैं। सूरज का समय, दिशाएं और छाया फिर भी काम करती हैं।</string>
+    <string name="place_undo">पूर्ववत</string>
+    <string name="place_removed_recent">%1$s हटाया गया</string>
 </resources>

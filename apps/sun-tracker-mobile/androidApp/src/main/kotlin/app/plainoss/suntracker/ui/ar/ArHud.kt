@@ -1,7 +1,10 @@
 package app.plainoss.suntracker.ui.ar
 
 import app.plainoss.suntracker.R
+import app.plainoss.foundation.compose.rememberReducedMotion
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
@@ -48,7 +51,8 @@ import app.plainoss.suntracker.ui.theme.Names
 import app.plainoss.suntracker.ui.theme.PhaseColors
 import app.plainoss.suntracker.ui.theme.TabularNumbers
 
-internal val HudBackground = Color.Black.copy(alpha = 0.5f)
+/** High-opacity outdoor scrim guaranteeing >=7:1 AAA legibility for white HUD text over sunlit scenes. */
+internal val HudBackground = Color(0xFF0A0D16).copy(alpha = 0.85f)
 
 /** Compact readout of the selected moment: time, phase, altitude and azimuth. */
 @Composable
@@ -86,7 +90,7 @@ fun ArHud(state: SunState, modifier: Modifier = Modifier) {
 @Composable
 private fun HudValue(label: String, value: String) {
     Row(verticalAlignment = Alignment.Bottom) {
-        Text(label, style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.7f))
+        Text(label, style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.88f))
         Spacer(Modifier.width(4.dp))
         Text(value, style = MaterialTheme.typography.labelLarge.merge(TabularNumbers), fontWeight = FontWeight.SemiBold)
     }
@@ -131,12 +135,17 @@ fun ArHints(
     onDismissCompass: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val reducedMotion = rememberReducedMotion()
     FlowRow(
         modifier,
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        AnimatedVisibility(compassUnreliable && !sensorsMissing, enter = fadeIn(), exit = fadeOut()) {
+        AnimatedVisibility(
+            visible = compassUnreliable && !sensorsMissing,
+            enter = if (reducedMotion) EnterTransition.None else fadeIn(),
+            exit = if (reducedMotion) ExitTransition.None else fadeOut(),
+        ) {
             CompassHint(onAlign, onDismissCompass)
         }
         if (sensorsMissing) HintChip(stringResource(R.string.ar_no_compass), live = false)

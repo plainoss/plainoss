@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">Ghim đã thả</string>
     <string name="place_unnamed">Địa điểm chưa đặt tên</string>
     <string name="map_unavailable">Bản đồ cần Dịch vụ Google Play, nhưng điện thoại này không có. Giờ mặt trời, hướng và bóng vẫn hoạt động.</string>
+    <string name="place_undo">Hoàn tác</string>
+    <string name="place_removed_recent">Đã xóa %1$s</string>
 </resources>

@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">మ్యాప్‌లో పెట్టిన పిన్</string>
     <string name="place_unnamed">పేరులేని స్థలం</string>
     <string name="map_unavailable">మ్యాప్‌కు Google Play సేవలు అవసరం, అవి ఈ ఫోన్‌లో లేవు. సూర్య సమయాలు, దిశలు, నీడలు అయినా పని చేస్తాయి.</string>
+    <string name="place_undo">అన్‌డూ</string>
+    <string name="place_removed_recent">%1$s తీసివేయబడింది</string>
 </resources>

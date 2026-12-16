@@ -3,10 +3,12 @@ package app.plainoss.suntracker.ui.charts
 import app.plainoss.suntracker.i18n.dayMonthLabel
 import kotlin.time.Clock
 import app.plainoss.suntracker.R
+import app.plainoss.foundation.compose.rememberReducedMotion
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +19,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -38,6 +41,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -70,11 +74,11 @@ private val LegendEntries = listOf(
 )
 
 /** Plot area of the year graph: one column per day, local clock time running down from midnight. */
-private class YearFrame(size: Size, density: Density) {
-    val left = with(density) { 30.dp.toPx() }
+private class YearFrame(size: Size, density: Density, fontScale: Float) {
+    val left = with(density) { (20.dp + 10.dp * fontScale).toPx() }
     val right = size.width
     val top = 0f
-    val bottom = size.height - with(density) { 18.dp.toPx() }
+    val bottom = size.height - with(density) { (18.dp * fontScale).toPx() }
     val width get() = right - left
 
     fun x(dayIndex: Int, days: Int) = left + width * dayIndex / days
@@ -88,6 +92,9 @@ private class YearFrame(size: Size, density: Density) {
 @Composable
 internal fun YearCard(graph: YearGraph?, sun: SunState, onSelectDate: (LocalDate) -> Unit, modifier: Modifier = Modifier) {
     val year = sun.date.year
+    val reducedMotion = rememberReducedMotion()
+    val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    val chartHeight = (204.dp + 36.dp * fontScale).coerceAtLeast(240.dp)
     val subtitle = graph?.let {
         stringResource(
             R.string.chart_year_subtitle,
@@ -100,9 +107,9 @@ internal fun YearCard(graph: YearGraph?, sun: SunState, onSelectDate: (LocalDate
     ChartCard(modifier) {
         CardTitle(stringResource(R.string.chart_year_title, year), subtitle)
         Spacer(Modifier.height(16.dp))
-        Crossfade(graph, animationSpec = tween(400), label = "yearGraph") { g ->
-            val chartModifier = Modifier.fillMaxWidth().height(240.dp)
-            if (g == null) YearPlaceholder(chartModifier) else YearChart(g, sun, onSelectDate, chartModifier)
+        Crossfade(graph, animationSpec = tween(if (reducedMotion) 0 else 400), label = "yearGraph") { g ->
+            val chartModifier = Modifier.fillMaxWidth().heightIn(min = 240.dp).height(chartHeight)
+            if (g == null) YearPlaceholder(chartModifier) else YearChart(g, sun, fontScale, onSelectDate, chartModifier)
         }
         Spacer(Modifier.height(12.dp))
         Legend()
@@ -112,7 +119,7 @@ internal fun YearCard(graph: YearGraph?, sun: SunState, onSelectDate: (LocalDate
 }
 
 @Composable
-private fun YearChart(graph: YearGraph, sun: SunState, onSelectDate: (LocalDate) -> Unit, modifier: Modifier) {
+private fun YearChart(graph: YearGraph, sun: SunState, fontScale: Float, onSelectDate: (LocalDate) -> Unit, modifier: Modifier) {
     val measurer = rememberTextMeasurer()
     val labelColor = MaterialTheme.colorScheme.onSurfaceVariant
     val selectedColor = MaterialTheme.colorScheme.primary
@@ -131,7 +138,7 @@ private fun YearChart(graph: YearGraph, sun: SunState, onSelectDate: (LocalDate)
     val monthLetters = remember { (1..12).map { monthInitial(it) } }
 
     fun pick(x: Float, width: Float, density: Density) {
-        val frame = YearFrame(Size(width, 1f), density)
+        val frame = YearFrame(Size(width, 1f), density, fontScale)
         val date = graph.days[graph.dayIndexAt(x - frame.left, frame.width)].date
         if (date != currentDate) currentOnSelect(date)
     }
@@ -153,7 +160,7 @@ private fun YearChart(graph: YearGraph, sun: SunState, onSelectDate: (LocalDate)
         // Static bands, built once per size into one path per level.
         Spacer(
             Modifier.fillMaxSize().drawWithCache {
-                val frame = YearFrame(size, this)
+                val frame = YearFrame(size, this, fontScale)
                 val n = graph.days.size
                 val column = frame.width / n + 0.6f
                 val paths = YearBands.levels.indices.map { level ->
@@ -191,7 +198,7 @@ private fun YearChart(graph: YearGraph, sun: SunState, onSelectDate: (LocalDate)
         )
         // Today and the selected date.
         Canvas(Modifier.fillMaxSize()) {
-            val frame = YearFrame(size, this)
+            val frame = YearFrame(size, this, fontScale)
             val n = graph.days.size
             val column = frame.width / n
             if (today.year == graph.year) {
@@ -227,10 +234,12 @@ private fun YearPlaceholder(modifier: Modifier) {
 
 @Composable
 private fun Legend() {
+    val swatchShape = RoundedCornerShape(3.dp)
+    val swatchBorder = MaterialTheme.colorScheme.outline.copy(alpha = 0.65f)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         LegendEntries.forEach { (label, color) ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(10.dp).background(color, RoundedCornerShape(3.dp)))
+                Box(Modifier.size(10.dp).background(color, swatchShape).border(1.dp, swatchBorder, swatchShape))
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -241,7 +250,7 @@ private fun Legend() {
 @Composable
 private fun SeasonChips(year: Int, sun: SunState, onSelectDate: (LocalDate) -> Unit) {
     val seasons = remember(year, sun.zoneId) { Seasons.forYear(year).mapValues { SunCalendar.localDate(it.value, sun.zoneId) } }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         seasons.forEach { (season, date) ->
             FilterChip(
                 selected = sun.date == date,

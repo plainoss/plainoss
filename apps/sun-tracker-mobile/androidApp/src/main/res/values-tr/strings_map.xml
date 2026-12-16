@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">Bırakılan raptiye</string>
     <string name="place_unnamed">Adsız yer</string>
     <string name="map_unavailable">Harita için bu telefonda bulunmayan Google Play Hizmetleri gerekiyor. Güneş saatleri, yönler ve gölgeler yine de çalışır.</string>
+    <string name="place_undo">Geri al</string>
+    <string name="place_removed_recent">%1$s kaldırıldı</string>
 </resources>

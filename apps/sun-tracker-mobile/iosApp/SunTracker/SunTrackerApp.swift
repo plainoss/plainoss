@@ -125,6 +125,8 @@ struct SunRootView: View {
             locationStatusOverlay
         }
         .keepScreenOn(selectedTab == .ar)
+        .observeReduceMotion()
+        .adaptiveWindowWidthClass()
     }
 
     @ViewBuilder

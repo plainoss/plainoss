@@ -68,8 +68,8 @@ fun ArControls(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) { buttons() }
         }
-        Surface(color = Color.Black.copy(alpha = 0.6f), contentColor = Color.White) {
-            Column(Modifier.padding(top = 8.dp)) {
+        Surface(color = HudBackground, contentColor = Color.White) {
+            Column(Modifier.padding(top = 4.dp)) {
                 TimeRibbon(ui.sun, actions::scrubTo, Modifier.fillMaxWidth())
                 Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     DateBar(
@@ -103,7 +103,7 @@ private fun ArChip(label: String, icon: ImageVector, selected: Boolean, onClick:
         label = { Text(label) },
         leadingIcon = { Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp)) },
         colors = FilterChipDefaults.filterChipColors(
-            containerColor = Color.Black.copy(alpha = 0.5f),
+            containerColor = HudBackground,
             labelColor = Color.White,
             iconColor = Color.White,
             selectedContainerColor = Color.White,

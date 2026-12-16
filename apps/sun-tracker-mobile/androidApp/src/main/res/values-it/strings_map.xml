@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">Segnaposto</string>
     <string name="place_unnamed">Luogo senza nome</string>
     <string name="map_unavailable">La mappa richiede i servizi Google Play, non presenti su questo telefono. Orari del sole, direzioni e ombre funzionano comunque.</string>
+    <string name="place_undo">Indietro</string>
+    <string name="place_removed_recent">%1$s rimosso</string>
 </resources>

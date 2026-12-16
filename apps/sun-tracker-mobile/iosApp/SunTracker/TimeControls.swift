@@ -8,6 +8,7 @@ struct LocationChipView: View {
     let place: Place
     var foreground: Color = .primary
     var tint: Color? = nil
+    var useDarkScrim: Bool = false
     var onTap: () -> Void
 
     var body: some View {
@@ -22,21 +23,40 @@ struct LocationChipView: View {
                     if !place.detail.isEmpty {
                         Text(place.detail)
                             .font(.caption2)
-                            .opacity(0.75)
+                            .opacity(useDarkScrim ? 0.88 : 0.75)
                             .lineLimit(1)
                     }
                 }
                 Image(systemName: "chevron.down")
                     .font(.system(size: 12, weight: .semibold))
-                    .opacity(0.75)
+                    .opacity(useDarkScrim ? 0.88 : 0.75)
             }
             .foregroundStyle(foreground)
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
-            .plainGlassPill(interactive: true, tint: tint)
+            .frame(minHeight: 44)
+            .modifier(LocationChipSurfaceModifier(useDarkScrim: useDarkScrim, tint: tint))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(SunStrings.formatted("app_location_chip", place.name, place.detail))
+    }
+}
+
+private struct LocationChipSurfaceModifier: ViewModifier {
+    let useDarkScrim: Bool
+    let tint: Color?
+
+    func body(content: Content) -> some View {
+        if useDarkScrim {
+            content
+                .background(
+                    Capsule(style: .continuous)
+                        .fill(SunThemeColors.ink.opacity(0.86))
+                        .overlay(Capsule(style: .continuous).strokeBorder(Color.white.opacity(0.18), lineWidth: 0.75))
+                )
+        } else {
+            content.plainGlassPill(interactive: true, tint: tint)
+        }
     }
 }
 
@@ -48,6 +68,8 @@ struct TimeRibbonView: View {
     var contentColor: Color = .white
     let onScrub: (Int64) -> Void
 
+    @Environment(\.plainReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .caption2) private var labelAreaHeight: CGFloat = 20
     @State private var dragBaseMillis: Int64?
     @State private var lastStepMillis: Int64?
     @State private var flingTask: Task<Void, Never>?
@@ -56,6 +78,7 @@ struct TimeRibbonView: View {
     private let visibleHours: Double = 10.0
     private let snapMinutes: Int64 = 5
     private let hourMillis: Int64 = 3_600_000
+    private let stepMillis: Int64 = 10 * 60_000
 
     private var millisPerPt: Double {
         visibleHours * Double(hourMillis) / Double(max(widthPt, 1))
@@ -80,152 +103,210 @@ struct TimeRibbonView: View {
 
     var body: some View {
         let targets = snapTargets
-        Canvas { context, size in
-            guard size.width > 1 && size.height > 1 else { return }
-            let bandTop: CGFloat = 6
-            let bandHeight: CGFloat = 26
-            let radius = bandHeight / 2
-            let center = size.width / 2
-            let mpp = visibleHours * Double(hourMillis) / Double(max(size.width, 1))
-            let startMillis = state.epochMillis - Int64(Double(center) * mpp)
-
-            func xOf(_ t: Int64) -> CGFloat {
-                center + CGFloat(Double(t - state.epochMillis) / mpp)
+        HStack(alignment: .top, spacing: 2) {
+            Button {
+                seek(to: state.epochMillis - stepMillis, targets: targets)
+            } label: {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(contentColor)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel(SunStrings.localized("ribbon_back_ten_minutes"))
 
-            let bandRect = CGRect(x: 0, y: bandTop, width: size.width, height: bandHeight)
-            let bandPath = Path(roundedRect: bandRect, cornerRadius: radius)
-            do {
-                var ctx = context
-                ctx.clip(to: bandPath)
-                let step: CGFloat = 3
-                var x: CGFloat = 0
-                while x < size.width {
-                    let t = startMillis + Int64(Double(x) * mpp)
-                    let alt = SolarCalculator.shared.position(epochMillis: t, latitude: state.latitude, longitude: state.longitude).geometricAltitude
-                    let phase = SunPhase.companion.of(altitude: alt)
-                    ctx.fill(
-                        Path(CGRect(x: x, y: bandTop, width: step + 0.6, height: bandHeight)),
-                        with: .color(PhasePalette.of(phase))
-                    )
-                    x += step
+            Canvas { context, size in
+                guard size.width > 1 && size.height > 1 else { return }
+                let bandTop: CGFloat = 6
+                let bandHeight: CGFloat = 26
+                let radius = bandHeight / 2
+                let center = size.width / 2
+                let mpp = visibleHours * Double(hourMillis) / Double(max(size.width, 1))
+                let startMillis = state.epochMillis - Int64(Double(center) * mpp)
+
+                func xOf(_ t: Int64) -> CGFloat {
+                    center + CGFloat(Double(t - state.epochMillis) / mpp)
                 }
-            }
 
-            // Hour ticks and midnight date labels
-            let offsetMin = Int64(SunCalendar.shared.offsetMinutes(epochMillis: startMillis, zoneId: state.zoneId))
-            let localStart = startMillis + offsetMin * 60_000
-            let modVal = ((localStart % hourMillis) + hourMillis) % hourMillis
-            var tick = startMillis - modVal + hourMillis
-            let endMillis = startMillis + Int64(Double(size.width) * mpp)
-            while tick < endMillis {
-                let local = SunCalendar.shared.localDateTime(epochMillis: tick, zoneId: state.zoneId)
-                let x = xOf(tick)
-                let major = local.hour % 3 == 0
-                var tickPath = Path()
-                tickPath.move(to: CGPoint(x: x, y: bandTop + bandHeight + 3))
-                tickPath.addLine(to: CGPoint(x: x, y: bandTop + bandHeight + (major ? 9 : 6)))
-                context.stroke(tickPath, with: .color(contentColor.opacity(major ? 0.55 : 0.25)), lineWidth: 1)
-
-                if major {
-                    let labelText: String
-                    if local.hour == 0 {
-                        labelText = DateFormatter.shared.weekdayDayLabel(date: local.date)
-                    } else {
-                        labelText = String(format: "%02d", local.hour)
+                let bandRect = CGRect(x: 0, y: bandTop, width: size.width, height: bandHeight)
+                let bandPath = Path(roundedRect: bandRect, cornerRadius: radius)
+                do {
+                    var ctx = context
+                    ctx.clip(to: bandPath)
+                    let step: CGFloat = 3
+                    var x: CGFloat = 0
+                    while x < size.width {
+                        let t = startMillis + Int64(Double(x) * mpp)
+                        let alt = SolarCalculator.shared.position(epochMillis: t, latitude: state.latitude, longitude: state.longitude).geometricAltitude
+                        let phase = SunPhase.companion.of(altitude: alt)
+                        ctx.fill(
+                            Path(CGRect(x: x, y: bandTop, width: step + 0.6, height: bandHeight)),
+                            with: .color(PhasePalette.of(phase))
+                        )
+                        x += step
                     }
-                    let text = Text(labelText)
-                        .font(.system(size: 11, weight: local.hour == 0 ? .semibold : .regular).monospacedDigit())
-                        .foregroundColor(local.hour == 0 ? contentColor : contentColor.opacity(0.75))
-                    context.draw(text, at: CGPoint(x: x, y: bandTop + bandHeight + 17), anchor: .center)
                 }
-                tick += hourMillis
-            }
 
-            // Snap markers
-            for t in targets {
-                let x = xOf(t)
-                if x >= 0 && x <= size.width {
-                    context.fill(
-                        Path(ellipseIn: CGRect(x: x - 2.5, y: bandTop + bandHeight / 2 - 2.5, width: 5, height: 5)),
-                        with: .color(Color.white.opacity(0.9))
-                    )
-                }
-            }
+                // Hour ticks and midnight date labels
+                let offsetMin = Int64(SunCalendar.shared.offsetMinutes(epochMillis: startMillis, zoneId: state.zoneId))
+                let localStart = startMillis + offsetMin * 60_000
+                let modVal = ((localStart % hourMillis) + hourMillis) % hourMillis
+                var tick = startMillis - modVal + hourMillis
+                let endMillis = startMillis + Int64(Double(size.width) * mpp)
+                while tick < endMillis {
+                    let local = SunCalendar.shared.localDateTime(epochMillis: tick, zoneId: state.zoneId)
+                    let x = xOf(tick)
+                    let major = local.hour % 3 == 0
+                    var tickPath = Path()
+                    tickPath.move(to: CGPoint(x: x, y: bandTop + bandHeight + 3))
+                    tickPath.addLine(to: CGPoint(x: x, y: bandTop + bandHeight + (major ? 9 : 6)))
+                    context.stroke(tickPath, with: .color(contentColor.opacity(major ? 0.55 : 0.25)), lineWidth: 1)
 
-            // Fixed center indicator and sun knob
-            let knobY = bandTop + bandHeight / 2
-            var centerLine = Path()
-            centerLine.move(to: CGPoint(x: center, y: 0))
-            centerLine.addLine(to: CGPoint(x: center, y: bandTop + bandHeight + 10))
-            context.stroke(centerLine, with: .color(contentColor), style: StrokeStyle(lineWidth: 2, lineCap: .round))
-
-            context.fill(
-                Path(ellipseIn: CGRect(x: center - 9, y: knobY - 8, width: 18, height: 18)),
-                with: .color(.black.opacity(0.25))
-            )
-            let knobRect = CGRect(x: center - 8, y: knobY - 8, width: 16, height: 16)
-            context.fill(Path(ellipseIn: knobRect), with: .color(PhasePalette.sun))
-            context.stroke(Path(ellipseIn: knobRect), with: .color(.white), lineWidth: 2)
-        }
-        .frame(height: 60)
-        .background(
-            GeometryReader { geo in
-                Color.clear
-                    .onAppear { widthPt = geo.size.width }
-                    .onChange(of: geo.size.width) { _, w in widthPt = w }
-            }
-        )
-        .contentShape(Rectangle())
-        .gesture(
-            DragGesture(minimumDistance: 2)
-                .onChanged { value in
-                    flingTask?.cancel()
-                    flingTask = nil
-                    if dragBaseMillis == nil {
-                        dragBaseMillis = state.epochMillis
-                        lastStepMillis = state.epochMillis
-                    }
-                    guard let base = dragBaseMillis else { return }
-                    let next = base - Int64((Double(value.translation.width) * millisPerPt).rounded())
-                    if let prev = lastStepMillis {
-                        if targets.contains(where: { ($0 - prev) * ($0 - next) < 0 }) {
-                            UISelectionFeedbackGenerator().selectionChanged()
+                    if major {
+                        let labelText: String
+                        if local.hour == 0 {
+                            labelText = DateFormatter.shared.weekdayDayLabel(date: local.date)
+                        } else {
+                            labelText = String(format: "%02d", local.hour)
                         }
+                        let text = Text(labelText)
+                            .font(.caption2.weight(local.hour == 0 ? .semibold : .regular).monospacedDigit())
+                            .foregroundColor(local.hour == 0 ? contentColor : contentColor.opacity(0.75))
+                        context.draw(text, at: CGPoint(x: x, y: bandTop + bandHeight + 17), anchor: .center)
                     }
-                    lastStepMillis = next
-                    onScrub(next)
+                    tick += hourMillis
                 }
-                .onEnded { value in
-                    let base = dragBaseMillis ?? state.epochMillis
-                    let current = base - Int64((Double(value.translation.width) * millisPerPt).rounded())
-                    dragBaseMillis = nil
-                    lastStepMillis = nil
-                    startFling(from: current, velocityWidth: value.velocity.width, targets: targets)
+
+                // Snap markers
+                for t in targets {
+                    let x = xOf(t)
+                    if x >= 0 && x <= size.width {
+                        context.fill(
+                            Path(ellipseIn: CGRect(x: x - 2.5, y: bandTop + bandHeight / 2 - 2.5, width: 5, height: 5)),
+                            with: .color(Color.white.opacity(0.9))
+                        )
+                    }
                 }
-        )
-        .accessibilityElement()
-        .accessibilityLabel(SunStrings.formatted("ribbon_description", state.timeText(), SunStrings.phaseName(state.phase)))
-        .accessibilityValue(state.timeText())
-        .accessibilityAdjustableAction { direction in
-            switch direction {
-            case .increment:
-                onScrub(state.epochMillis + 10 * 60_000)
-            case .decrement:
-                onScrub(state.epochMillis - 10 * 60_000)
-            @unknown default:
-                break
+
+                // Fixed center indicator and sun knob
+                let knobY = bandTop + bandHeight / 2
+                var centerLine = Path()
+                centerLine.move(to: CGPoint(x: center, y: 0))
+                centerLine.addLine(to: CGPoint(x: center, y: bandTop + bandHeight + 10))
+                context.stroke(centerLine, with: .color(contentColor), style: StrokeStyle(lineWidth: 2, lineCap: .round))
+
+                context.fill(
+                    Path(ellipseIn: CGRect(x: center - 9, y: knobY - 8, width: 18, height: 18)),
+                    with: .color(.black.opacity(0.25))
+                )
+                let knobRect = CGRect(x: center - 8, y: knobY - 8, width: 16, height: 16)
+                context.fill(Path(ellipseIn: knobRect), with: .color(PhasePalette.sun))
+                context.stroke(Path(ellipseIn: knobRect), with: .color(.white), lineWidth: 2)
             }
+            .frame(height: max(60, 40 + labelAreaHeight))
+            .background(
+                GeometryReader { geo in
+                    Color.clear
+                        .onAppear { widthPt = geo.size.width }
+                        .onChange(of: geo.size.width) { _, w in widthPt = w }
+                }
+            )
+            .contentShape(Rectangle())
+            .gesture(
+                SpatialTapGesture()
+                    .onEnded { value in
+                        let deltaPt = Double(value.location.x - widthPt / 2)
+                        let target = state.epochMillis + Int64((deltaPt * millisPerPt).rounded())
+                        seek(to: target, targets: targets)
+                    }
+            )
+            .gesture(
+                DragGesture(minimumDistance: 4)
+                    .onChanged { value in
+                        flingTask?.cancel()
+                        flingTask = nil
+                        if dragBaseMillis == nil {
+                            dragBaseMillis = state.epochMillis
+                            lastStepMillis = state.epochMillis
+                        }
+                        guard let base = dragBaseMillis else { return }
+                        let next = base - Int64((Double(value.translation.width) * millisPerPt).rounded())
+                        if let prev = lastStepMillis {
+                            if targets.contains(where: { ($0 - prev) * ($0 - next) < 0 }) {
+                                UISelectionFeedbackGenerator().selectionChanged()
+                            }
+                        }
+                        lastStepMillis = next
+                        onScrub(next)
+                    }
+                    .onEnded { value in
+                        let base = dragBaseMillis ?? state.epochMillis
+                        let current = base - Int64((Double(value.translation.width) * millisPerPt).rounded())
+                        dragBaseMillis = nil
+                        lastStepMillis = nil
+                        startFling(from: current, velocityWidth: value.velocity.width, targets: targets)
+                    }
+            )
+            .accessibilityElement()
+            .accessibilityLabel(SunStrings.formatted("ribbon_description", state.timeText(), SunStrings.phaseName(state.phase)))
+            .accessibilityValue(state.timeText())
+            .accessibilityAdjustableAction { direction in
+                switch direction {
+                case .increment:
+                    onScrub(state.epochMillis + stepMillis)
+                case .decrement:
+                    onScrub(state.epochMillis - stepMillis)
+                @unknown default:
+                    break
+                }
+            }
+            .accessibilityAction(named: SunStrings.localized("ribbon_back_hour")) {
+                onScrub(state.epochMillis - hourMillis)
+            }
+            .accessibilityAction(named: SunStrings.localized("ribbon_forward_hour")) {
+                onScrub(state.epochMillis + hourMillis)
+            }
+
+            Button {
+                seek(to: state.epochMillis + stepMillis, targets: targets)
+            } label: {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(contentColor)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(SunStrings.localized("ribbon_forward_ten_minutes"))
         }
-        .accessibilityAction(named: SunStrings.localized("ribbon_back_hour")) {
-            onScrub(state.epochMillis - hourMillis)
-        }
-        .accessibilityAction(named: SunStrings.localized("ribbon_forward_hour")) {
-            onScrub(state.epochMillis + hourMillis)
+        .environment(\.layoutDirection, .leftToRight)
+    }
+
+    private func seek(to targetMillis: Int64, targets: [Int64]) {
+        flingTask?.cancel()
+        flingTask = nil
+        dragBaseMillis = nil
+        lastStepMillis = nil
+        if let snap = targets.min(by: { abs($0 - targetMillis) < abs($1 - targetMillis) }),
+           abs(snap - targetMillis) <= snapMinutes * 60_000 {
+            onScrub(snap)
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+        } else {
+            onScrub(targetMillis)
+            UISelectionFeedbackGenerator().selectionChanged()
         }
     }
 
     private func startFling(from startMillis: Int64, velocityWidth: CGFloat, targets: [Int64]) {
+        if reduceMotion {
+            if let snap = targets.min(by: { abs($0 - startMillis) < abs($1 - startMillis) }),
+               abs(snap - startMillis) <= snapMinutes * 60_000 {
+                onScrub(snap)
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
+            }
+            return
+        }
         let mpp = millisPerPt
         flingTask = Task { @MainActor in
             var current = startMillis
@@ -262,6 +343,8 @@ struct DateBarView: View {
     let onSelectDate: (LocalDate) -> Void
     let onNow: () -> Void
 
+    @Environment(\.plainReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var colorScheme
     @State private var stripOpen = false
     @State private var stripYear: Int32
     @State private var scrubbingYear = false
@@ -298,7 +381,8 @@ struct DateBarView: View {
                                 onSelectDate(shiftDate(date, years: -1))
                             } label: {
                                 Image(systemName: "chevron.left")
-                                    .frame(width: 36, height: 36)
+                                    .frame(width: 44, height: 44)
+                                    .contentShape(Rectangle())
                             }
                             .accessibilityLabel(SunStrings.localized("date_previous_year"))
 
@@ -310,7 +394,8 @@ struct DateBarView: View {
                                 onSelectDate(shiftDate(date, years: 1))
                             } label: {
                                 Image(systemName: "chevron.right")
-                                    .frame(width: 36, height: 36)
+                                    .frame(width: 44, height: 44)
+                                    .contentShape(Rectangle())
                             }
                             .accessibilityLabel(SunStrings.localized("date_next_year"))
                         }
@@ -325,8 +410,12 @@ struct DateBarView: View {
                         .font(.subheadline.weight(.medium))
 
                         Button(SunStrings.localized("date_done")) {
-                            withAnimation(.easeInOut(duration: 0.2)) {
+                            if reduceMotion {
                                 stripOpen = false
+                            } else {
+                                withAnimation(.easeInOut(duration: 0.2)) {
+                                    stripOpen = false
+                                }
                             }
                         }
                         .font(.subheadline.weight(.semibold))
@@ -346,11 +435,11 @@ struct DateBarView: View {
                         if scrubbingYear {
                             ScrubBubbleView(date: date, place: place)
                                 .padding(.top, 6)
-                                .transition(.opacity)
+                                .transition(reduceMotion ? .identity : .opacity)
                         }
                     }
                 }
-                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .transition(reduceMotion ? .identity : .move(edge: .bottom).combined(with: .opacity))
             }
 
             HStack {
@@ -359,14 +448,19 @@ struct DateBarView: View {
                         onSelectDate(shiftDate(date, days: -1))
                     } label: {
                         Image(systemName: "chevron.left")
-                            .frame(width: 40, height: 40)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
                     }
                     .accessibilityLabel(SunStrings.localized("date_previous_day"))
 
                     Button {
                         if place != nil {
-                            withAnimation(.easeInOut(duration: 0.22)) {
+                            if reduceMotion {
                                 stripOpen.toggle()
+                            } else {
+                                withAnimation(.easeInOut(duration: 0.22)) {
+                                    stripOpen.toggle()
+                                }
                             }
                         } else {
                             exactDate = foundationDate(from: date)
@@ -393,7 +487,8 @@ struct DateBarView: View {
                         onSelectDate(shiftDate(date, days: 1))
                     } label: {
                         Image(systemName: "chevron.right")
-                            .frame(width: 40, height: 40)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
                     }
                     .accessibilityLabel(SunStrings.localized("date_next_day"))
                 }
@@ -403,6 +498,9 @@ struct DateBarView: View {
                 Spacer()
 
                 if showNow {
+                    let isLight = colorScheme == .light
+                    let nowBg = isLight ? SunThemeColors.amberDeep : PhasePalette.sun
+                    let nowFg = isLight ? Color.white : SunThemeColors.amberTextOnSun
                     Button(action: onNow) {
                         HStack(spacing: 5) {
                             Image(systemName: "arrow.counterclockwise")
@@ -410,14 +508,14 @@ struct DateBarView: View {
                             Text(SunStrings.localized("date_now"))
                                 .font(.subheadline.weight(.semibold))
                         }
-                        .foregroundStyle(SunThemeColors.amberTextOnSun)
+                        .foregroundStyle(nowFg)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 8)
-                        .background(Capsule(style: .continuous).fill(PhasePalette.sun))
+                        .background(Capsule(style: .continuous).fill(nowBg))
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(SunStrings.localized("date_back_to_now"))
-                    .transition(.scale(scale: 0.85).combined(with: .opacity))
+                    .transition(reduceMotion ? .identity : .scale(scale: 0.85).combined(with: .opacity))
                 }
             }
         }
@@ -527,6 +625,7 @@ struct YearStripView: View {
     let onSelect: (LocalDate) -> Void
     let onScrubbingChange: (Bool) -> Void
 
+    @ScaledMetric(relativeTo: .caption2) private var labelBand: CGFloat = 16
     @State private var graph: YearGraph?
 
     private let levelColors: [Color] = [
@@ -547,7 +646,6 @@ struct YearStripView: View {
         GeometryReader { geo in
             Canvas { context, size in
                 let top: CGFloat = 4
-                let labelBand: CGFloat = 16
                 let bottom = size.height - labelBand
                 let bandHeight = bottom - top
                 let colWidth = size.width / CGFloat(max(daysCount, 1))
@@ -643,7 +741,7 @@ struct YearStripView: View {
                     }
             )
         }
-        .frame(height: 96)
+        .frame(height: max(96, 80 + labelBand))
         .task(id: "\(place.key)-\(place.zoneId)-\(year)") {
             let lat = place.point.latitude
             let lon = place.point.longitude

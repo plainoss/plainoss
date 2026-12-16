@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">नकाशावरील पिन</string>
     <string name="place_unnamed">नाव नसलेले ठिकाण</string>
     <string name="map_unavailable">नकाशासाठी Google Play सेवा आवश्यक आहेत, ज्या या फोनवर नाहीत. सूर्याच्या वेळा, दिशा आणि सावल्या तरीही काम करतात.</string>
+    <string name="place_undo">पूर्ववत करा</string>
+    <string name="place_removed_recent">%1$s काढले</string>
 </resources>

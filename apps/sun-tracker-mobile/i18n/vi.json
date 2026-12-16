@@ -301,6 +301,8 @@
     },
     "NSMotionUsageDescription": {
       "ios": "Chế độ AR sử dụng cảm biến chuyển động để biết điện thoại đang hướng về đâu."
-    }
+    },
+    "place_undo": "Hoàn tác",
+    "place_removed_recent": "Đã xóa %1$s"
   }
 }

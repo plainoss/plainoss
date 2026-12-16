@@ -2,7 +2,10 @@ package app.plainoss.suntracker.ui.map
 
 import androidx.activity.compose.BackHandler
 import app.plainoss.suntracker.R
+import app.plainoss.foundation.compose.rememberReducedMotion
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
@@ -127,57 +130,76 @@ fun MapScreen(
 
     LaunchedEffect(controller.isReady, sun.place.key) { recenter() }
     BackHandler(enabled = moving || pending != null) { cancelPinMove() }
+    val reducedMotion = rememberReducedMotion()
+    val visibleRect = Rect(0f, topPaddingPx, size.width.toFloat(), (size.height - cardHeightPx).toFloat())
 
     Box(
         modifier
             .fillMaxSize()
             .onSizeChanged { size = it }
-            // Drag the pin itself to move it; the long-press confirm bar stays for precise picks.
-            .pinDrag(
-                controller = controller,
-                pin = { sun.place.point },
-                enabled = !moving && pending == null && !resolving && dragPoint == null,
-                onDrag = { dragPoint = it },
-                onDrop = ::confirmPinMove,
-            )
             .testTag("map_screen"),
     ) {
-        val onLongPress = { point: GeoPoint ->
-            moving = false
-            pending = point
-        }
-        val mapDescription = stringResource(R.string.map_description)
-        val mapModifier = Modifier
-            .fillMaxSize()
-            .semantics { contentDescription = mapDescription }
-        if (map != null) {
-            map.MapView(controller, mapStyle, onLongPress, mapModifier)
-            // Keeps Google's logo above the bottom card.
-            LaunchedEffect(controller.isReady, topPaddingPx, cardHeightPx) {
-                controller.setPadding(topPaddingPx.toInt(), cardHeightPx)
+        // Attach pinDrag strictly to the map + overlay container so HUD siblings never get intercepted.
+        Box(
+            Modifier
+                .fillMaxSize()
+                .pinDrag(
+                    controller = controller,
+                    pin = { sun.place.point },
+                    enabled = !moving && pending == null && !resolving && dragPoint == null,
+                    visibleBounds = { visibleRect },
+                    onDrag = { dragPoint = it },
+                    onDrop = ::confirmPinMove,
+                ),
+        ) {
+            val onLongPress = { point: GeoPoint ->
+                moving = false
+                pending = point
             }
-        } else {
-            MapUnavailable(Modifier.fillMaxSize().padding(bottom = with(density) { cardHeightPx.toDp() }))
+            val mapDescription = stringResource(R.string.map_description)
+            val mapModifier = Modifier
+                .fillMaxSize()
+                .semantics { contentDescription = mapDescription }
+            if (map != null) {
+                map.MapView(controller, mapStyle, onLongPress, mapModifier)
+                // Keeps Google's logo above the bottom card.
+                LaunchedEffect(controller.isReady, topPaddingPx, cardHeightPx) {
+                    controller.setPadding(topPaddingPx.toInt(), cardHeightPx)
+                }
+            } else {
+                MapUnavailable(Modifier.fillMaxSize().padding(bottom = with(density) { cardHeightPx.toDp() }))
+            }
+            SunOverlay(
+                controller = controller,
+                sun = sun,
+                day = day,
+                mapStyle = mapStyle,
+                followCamera = moving,
+                pending = pending,
+                dragPoint = dragPoint,
+                showHandle = !moving && pending == null,
+                visible = visibleRect,
+                modifier = Modifier.fillMaxSize(),
+            )
         }
-        SunOverlay(
-            controller = controller,
-            sun = sun,
-            day = day,
-            mapStyle = mapStyle,
-            followCamera = moving,
-            pending = pending,
-            dragPoint = dragPoint,
-            showHandle = !moving && pending == null,
-            visible = Rect(0f, topPaddingPx, size.width.toFloat(), (size.height - cardHeightPx).toFloat()),
-            modifier = Modifier.fillMaxSize(),
-        )
 
         Column(Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
-            TopBar(ui, moving, canMovePin = mapsAvailable, onOpenSearch, onToggleMove = {
-                pending = null
-                moving = !moving
-            })
-            Notes(offline = controller.offline, sunDown = sun.shadow == null, onRetry = controller::retryStyle)
+            TopBar(
+                ui = ui,
+                moving = moving,
+                canMovePin = mapsAvailable,
+                onOpenSearch = onOpenSearch,
+                onToggleMove = {
+                    pending = null
+                    moving = !moving
+                },
+                styleButton = {
+                    if (mapsAvailable) {
+                        MapStylePicker(mapStyle, MapStyles.available, actions::setMapStyle)
+                    }
+                },
+            )
+            Notes(offline = controller.offline, sunDown = sun.shadow == null, reducedMotion = reducedMotion, onRetry = controller::retryStyle)
         }
 
         MapButtons(
@@ -187,9 +209,7 @@ fun MapScreen(
             onMyLocation = onRequestLocationPermission,
             locating = ui.locating == LocatingStatus.Locating,
             showMapButtons = mapsAvailable,
-            styleButton = {
-                MapStylePicker(mapStyle, MapStyles.available, actions::setMapStyle)
-            },
+            reducedMotion = reducedMotion,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(end = 16.dp, bottom = with(density) { cardHeightPx.toDp() } + 16.dp),
@@ -216,17 +236,23 @@ fun MapScreen(
 }
 
 @Composable
-private fun TopBar(ui: SunUiState, moving: Boolean, canMovePin: Boolean, onOpenSearch: () -> Unit, onToggleMove: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+private fun TopBar(
+    ui: SunUiState,
+    moving: Boolean,
+    canMovePin: Boolean,
+    onOpenSearch: () -> Unit,
+    onToggleMove: () -> Unit,
+    styleButton: @Composable () -> Unit,
+) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         LocationChip(
             place = ui.sun.place,
             onClick = onOpenSearch,
             modifier = Modifier.weight(1f),
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.95f),
         )
-        // Moving the pin needs a map to pan; without one, search and "my location" remain.
+        // Moving the pin and changing map style need a live map; without one, search remains.
         if (!canMovePin) return@Row
-        Spacer(Modifier.width(8.dp))
         FilledTonalIconToggleButton(
             checked = moving,
             onCheckedChange = { onToggleMove() },
@@ -234,23 +260,26 @@ private fun TopBar(ui: SunUiState, moving: Boolean, canMovePin: Boolean, onOpenS
         ) {
             Icon(AppIcons.Pin, contentDescription = stringResource(if (moving) R.string.map_stop_moving_pin else R.string.map_move_pin))
         }
+        styleButton()
     }
 }
 
 @Composable
-private fun Notes(offline: Boolean, sunDown: Boolean, onRetry: () -> Unit) {
+private fun Notes(offline: Boolean, sunDown: Boolean, reducedMotion: Boolean, onRetry: () -> Unit) {
+    val enter = if (reducedMotion) EnterTransition.None else fadeIn()
+    val exit = if (reducedMotion) ExitTransition.None else fadeOut()
     Column(
         Modifier.padding(top = 8.dp).fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        AnimatedVisibility(offline, enter = fadeIn(), exit = fadeOut()) {
+        AnimatedVisibility(offline, enter = enter, exit = exit) {
             Pill {
                 Text(stringResource(R.string.map_offline), style = MaterialTheme.typography.labelMedium)
                 TextButton(onClick = onRetry) { Text(stringResource(R.string.map_retry)) }
             }
         }
-        AnimatedVisibility(sunDown, enter = fadeIn(), exit = fadeOut()) {
+        AnimatedVisibility(sunDown, enter = enter, exit = exit) {
             Pill { Text(stringResource(R.string.map_sun_below_horizon), style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(vertical = 8.dp)) }
         }
     }
@@ -274,12 +303,14 @@ private fun MapButtons(
     onMyLocation: () -> Unit,
     locating: Boolean,
     showMapButtons: Boolean,
-    styleButton: @Composable () -> Unit,
+    reducedMotion: Boolean,
     modifier: Modifier = Modifier,
 ) {
+    val enter = if (reducedMotion) EnterTransition.None else fadeIn()
+    val exit = if (reducedMotion) ExitTransition.None else fadeOut()
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.End) {
         val rotated by remember { derivedStateOf { bearing().let { abs(it) > 0.5 && abs(it - 360) > 0.5 } } }
-        AnimatedVisibility(rotated, enter = fadeIn(), exit = fadeOut()) {
+        AnimatedVisibility(rotated, enter = enter, exit = exit) {
             SmallFloatingActionButton(onClick = onNorth, modifier = Modifier.size(48.dp)) {
                 Icon(
                     AppIcons.Compass,
@@ -289,7 +320,6 @@ private fun MapButtons(
             }
         }
         if (showMapButtons) {
-            styleButton()
             SmallFloatingActionButton(onClick = onRecenter, modifier = Modifier.size(48.dp).testTag("map_show_pin")) {
                 Icon(AppIcons.FocusPin, contentDescription = stringResource(R.string.map_show_pin))
             }

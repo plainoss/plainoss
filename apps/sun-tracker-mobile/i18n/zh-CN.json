@@ -292,6 +292,8 @@
     },
     "NSMotionUsageDescription": {
       "ios": "AR 视图使用运动传感器来确定手机所指的方向。"
-    }
+    },
+    "place_undo": "撤销",
+    "place_removed_recent": "已移除 %1$s"
   }
 }

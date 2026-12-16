@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">Marcador colocado</string>
     <string name="place_unnamed">Lugar sin nombre</string>
     <string name="map_unavailable">El mapa necesita los servicios de Google Play, que este teléfono no tiene. Los horarios del sol, las direcciones y las sombras siguen funcionando.</string>
+    <string name="place_undo">Deshacer</string>
+    <string name="place_removed_recent">Se quitó %1$s</string>
 </resources>

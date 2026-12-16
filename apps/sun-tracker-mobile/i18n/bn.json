@@ -301,6 +301,8 @@
     },
     "NSMotionUsageDescription": {
       "ios": "ফোনটি কোন দিকে তাক করা আছে তা জানতে AR ভিউ মোশন সেন্সর ব্যবহার করে।"
-    }
+    },
+    "place_undo": "আনডু",
+    "place_removed_recent": "%1$s সরানো হয়েছে"
   }
 }

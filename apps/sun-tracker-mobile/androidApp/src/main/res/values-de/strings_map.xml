@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">Markierter Ort</string>
     <string name="place_unnamed">Unbenannter Ort</string>
     <string name="map_unavailable">Die Karte braucht Google Play-Dienste, die auf diesem Smartphone fehlen. Sonnenzeiten, Richtungen und Schatten funktionieren trotzdem.</string>
+    <string name="place_undo">Rückgängig</string>
+    <string name="place_removed_recent">%1$s entfernt</string>
 </resources>

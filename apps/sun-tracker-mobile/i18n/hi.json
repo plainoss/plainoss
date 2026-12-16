@@ -301,6 +301,8 @@
     },
     "NSMotionUsageDescription": {
       "ios": "फ़ोन किस दिशा में है यह जानने के लिए AR दृश्य मोशन सेंसर का उपयोग करता है।"
-    }
+    },
+    "place_undo": "पूर्ववत",
+    "place_removed_recent": "%1$s हटाया गया"
   }
 }

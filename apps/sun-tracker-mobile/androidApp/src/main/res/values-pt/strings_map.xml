@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">Local marcado</string>
     <string name="place_unnamed">Local sem nome</string>
     <string name="map_unavailable">O mapa precisa dos serviços do Google Play, que este celular não tem. Os horários do sol, as direções e as sombras continuam funcionando.</string>
+    <string name="place_undo">Desfazer</string>
+    <string name="place_removed_recent">%1$s removido</string>
 </resources>

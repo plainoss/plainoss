@@ -409,7 +409,8 @@ struct ArTabView: View {
 
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
-    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.windowWidthClass) private var widthClass
+    @Environment(\.plainReduceMotion) private var reduceMotion
 
     var body: some View {
         let state = ui.sun
@@ -427,7 +428,8 @@ struct ArTabView: View {
 
         GeometryReader { geo in
             let isLandscape = geo.size.width > geo.size.height
-            let useSplit = isLandscape && (sizeClass == .regular || geo.size.width >= 660)
+            let useSplit = isLandscape && widthClass != .compact
+            let fov = verticalFov(for: geo.size)
 
             ZStack {
                 if showCamera {
@@ -446,43 +448,34 @@ struct ArTabView: View {
                     PaintedSkyBackdropView(
                         pose: effectivePose,
                         sunAltitude: state.sun.altitude,
-                        verticalFovDegrees: verticalFov(for: geo.size)
+                        verticalFovDegrees: fov
                     )
                     .ignoresSafeArea()
                 }
 
-                if effectiveAccess == .needsExplanation && poseOverride == nil {
-                    ArCameraExplanationView(
-                        onContinue: requestCameraPermission,
-                        onUseDrawnSky: { cameraAccess = .drawnSkyOnly }
-                    )
-                } else {
-                    let fov = verticalFov(for: geo.size)
-
-                    if let effectivePose {
-                        ArOverlayCanvasView(
-                            state: state,
-                            pose: effectivePose,
-                            verticalFovDegrees: fov,
-                            findPulse: findPulse
-                        )
-                        .ignoresSafeArea()
-                    }
-
-                    if alignOpen {
-                        ArAlignCrosshairView(sunUp: state.sun.isUp)
-                            .allowsHitTesting(false)
-                    }
-
-                    chromeOverlay(
-                        geo: geo,
+                if let effectivePose {
+                    ArOverlayCanvasView(
                         state: state,
                         pose: effectivePose,
-                        verticalFov: fov,
-                        access: effectiveAccess,
-                        useSplit: useSplit
+                        verticalFovDegrees: fov,
+                        findPulse: findPulse
                     )
+                    .ignoresSafeArea()
                 }
+
+                if alignOpen {
+                    ArAlignCrosshairView(sunUp: state.sun.isUp)
+                        .allowsHitTesting(false)
+                }
+
+                chromeOverlay(
+                    geo: geo,
+                    state: state,
+                    pose: effectivePose,
+                    verticalFov: fov,
+                    access: effectiveAccess,
+                    useSplit: useSplit
+                )
             }
         }
         .onAppear {
@@ -525,9 +518,9 @@ struct ArTabView: View {
     ) -> some View {
         let onDarkInk = Color.white
 
-        VStack(spacing: 10) {
+        VStack(spacing: 8) {
             HStack(alignment: .center, spacing: 8) {
-                LocationChipView(place: state.place, foreground: onDarkInk, onTap: onOpenSearch)
+                LocationChipView(place: state.place, foreground: onDarkInk, useDarkScrim: true, onTap: onOpenSearch)
 
                 Spacer(minLength: 6)
 
@@ -541,9 +534,10 @@ struct ArTabView: View {
                 ArDrawnSkyNoticeView(
                     access: access,
                     onEnableCamera: {
-                        if access == .drawnSkyOnly {
-                            cameraAccess = currentCameraAccess() == .granted ? .granted : .needsExplanation
-                            if cameraAccess == .needsExplanation {
+                        if access == .needsExplanation || access == .drawnSkyOnly {
+                            if currentCameraAccess() == .granted {
+                                cameraAccess = .granted
+                            } else {
                                 requestCameraPermission()
                             }
                         } else if access == .blocked {
@@ -640,30 +634,39 @@ struct ArTabView: View {
             } label: {
                 Label(SunStrings.localized("ar_find_sun"), systemImage: "sun.max.fill")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .plainGlassPill(interactive: true, tint: SunThemeColors.amber.opacity(0.28))
+                    .foregroundStyle(SunThemeColors.amberTextOnSun)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .frame(minHeight: 44)
+                    .background(Capsule(style: .continuous).fill(PhasePalette.sun))
             }
             .buttonStyle(.plain)
 
             Button {
-                withAnimation(.easeInOut(duration: 0.2)) {
+                if reduceMotion {
                     alignOpen.toggle()
                     alignFeedback = nil
+                } else {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        alignOpen.toggle()
+                        alignFeedback = nil
+                    }
                 }
             } label: {
+                let isAligned = abs(motion.headingOffset) > 0.5
                 Label(
-                    SunStrings.localized(abs(motion.headingOffset) > 0.5 ? "ar_aligned" : "ar_align"),
+                    SunStrings.localized(isAligned ? "ar_aligned" : "ar_align"),
                     systemImage: "scope"
                 )
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.white)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .plainGlassPill(
-                    interactive: true,
-                    tint: alignOpen ? SunThemeColors.amber.opacity(0.32) : nil
+                .foregroundStyle(alignOpen ? SunThemeColors.amberTextOnSun : .white)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                .frame(minHeight: 44)
+                .background(
+                    Capsule(style: .continuous)
+                        .fill(alignOpen ? PhasePalette.sun : SunThemeColors.ink.opacity(0.86))
+                        .overlay(Capsule(style: .continuous).strokeBorder(Color.white.opacity(alignOpen ? 0 : 0.18), lineWidth: 0.75))
                 )
             }
             .buttonStyle(.plain)
@@ -671,7 +674,7 @@ struct ArTabView: View {
     }
 
     private func timeAndDateBar(state: SunState, contentColor: Color) -> some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 6) {
             TimeRibbonView(
                 state: state,
                 contentColor: contentColor,
@@ -691,8 +694,8 @@ struct ArTabView: View {
             )
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 10)
-        .plainGlassSurface(cornerRadius: 22)
+        .padding(.vertical, 8)
+        .arHudScrim(cornerRadius: 22)
     }
 
     private func verticalFov(for size: CGSize) -> Double {
@@ -954,7 +957,35 @@ private struct ArOverlayCanvasView: View {
     }
 }
 
-// MARK: - AR Subviews (HUD, Notices, Guidance, Alignment, Permission)
+// MARK: - AR Subviews (HUD, Notices, Guidance, Alignment, Scrim)
+
+private struct ArHudScrimModifier: ViewModifier {
+    let cornerRadius: CGFloat?
+
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
+    func body(content: Content) -> some View {
+        let fill = SunThemeColors.ink.opacity(reduceTransparency ? 0.96 : 0.86)
+        let border = Color.white.opacity(0.18)
+        if let cornerRadius {
+            let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+            content.background(shape.fill(fill).overlay(shape.strokeBorder(border, lineWidth: 0.75)))
+        } else {
+            let shape = Capsule(style: .continuous)
+            content.background(shape.fill(fill).overlay(shape.strokeBorder(border, lineWidth: 0.75)))
+        }
+    }
+}
+
+private extension View {
+    func arHudPillScrim() -> some View {
+        modifier(ArHudScrimModifier(cornerRadius: nil))
+    }
+
+    func arHudScrim(cornerRadius: CGFloat = 18) -> some View {
+        modifier(ArHudScrimModifier(cornerRadius: cornerRadius))
+    }
+}
 
 private struct ArHudPillView: View {
     let pose: CameraPose
@@ -973,15 +1004,15 @@ private struct ArHudPillView: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(SunStrings.localized("ar_hud_altitude"))
                     .font(.caption2)
-                    .opacity(0.75)
+                    .opacity(0.88)
                 Text(altText)
                     .font(.caption.weight(.semibold).monospacedDigit())
             }
-            Divider().frame(height: 22).background(Color.white.opacity(0.25))
+            Divider().frame(height: 22).background(Color.white.opacity(0.28))
             VStack(alignment: .leading, spacing: 1) {
                 Text(SunStrings.localized("ar_hud_azimuth"))
                     .font(.caption2)
-                    .opacity(0.75)
+                    .opacity(0.88)
                 Text("\(azText) \(dirText)")
                     .font(.caption.weight(.semibold).monospacedDigit())
             }
@@ -989,7 +1020,8 @@ private struct ArHudPillView: View {
         .foregroundStyle(.white)
         .padding(.horizontal, 12)
         .padding(.vertical, 7)
-        .plainGlassPill()
+        .frame(minHeight: 44)
+        .arHudPillScrim()
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(SunStrings.formatted("ar_hud_description", cameraDir, cameraPitch, altText, "\(azText) \(dirText)"))
     }
@@ -1020,7 +1052,7 @@ private struct ArDirectionHintView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
-                .plainGlassPill()
+                .arHudPillScrim()
         }
     }
 }
@@ -1037,25 +1069,28 @@ private struct ArDrawnSkyNoticeView: View {
         case .unavailable: key = "ar_camera_failed"
         default: key = "ar_camera_off"
         }
+        let canRequest = access == .needsExplanation || access == .drawnSkyOnly || access == .blocked
 
         return HStack(spacing: 8) {
             Image(systemName: "sparkles")
                 .font(.caption.weight(.semibold))
             Text(SunStrings.localized(key))
                 .font(.caption.weight(.medium))
-            if access == .drawnSkyOnly || access == .blocked {
+            if canRequest {
                 Button(
                     SunStrings.localized(access == .blocked ? "ar_camera_open_settings" : "ar_camera_use"),
                     action: onEnableCamera
                 )
                 .font(.caption.weight(.bold))
                 .foregroundStyle(SunThemeColors.amber)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
             }
         }
         .foregroundStyle(.white)
-        .padding(.horizontal, 12)
-        .padding(.vertical, 6)
-        .plainGlassPill(interactive: true)
+        .padding(.horizontal, 14)
+        .frame(minHeight: 44)
+        .arHudPillScrim()
     }
 }
 
@@ -1075,14 +1110,17 @@ private struct ArBannerNoticeView: View {
                 Button(action: onDismiss) {
                     Image(systemName: "xmark")
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.white.opacity(0.8))
+                        .foregroundStyle(.white.opacity(0.88))
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .accessibilityLabel(SunStrings.localized("ar_hide_compass_hint"))
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .plainGlassSurface(cornerRadius: 16)
+        .padding(.leading, 12)
+        .padding(.trailing, onDismiss == nil ? 12 : 2)
+        .padding(.vertical, onDismiss == nil ? 8 : 0)
+        .arHudScrim(cornerRadius: 16)
     }
 }
 
@@ -1124,7 +1162,7 @@ private struct ArAlignPanelView: View {
                     EventRowsKt.signedDegrees(value: headingOffset, decimals: 0)
                 ))
                 .font(.caption2.monospacedDigit())
-                .foregroundStyle(.white.opacity(0.8))
+                .foregroundStyle(.white.opacity(0.88))
             }
 
             if let feedback {
@@ -1136,58 +1174,21 @@ private struct ArAlignPanelView: View {
             HStack(spacing: 12) {
                 Button(SunStrings.localized("ar_align_reset"), action: onReset)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .foregroundStyle(.white.opacity(0.9))
+                    .frame(minHeight: 44)
                 Spacer()
                 Button(SunStrings.localized("date_done"), action: onClose)
                     .font(.caption.weight(.medium))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .foregroundStyle(.white.opacity(0.9))
+                    .frame(minHeight: 44)
                 Button(SunStrings.localized("ar_align_set"), action: onSet)
                     .font(.caption.weight(.bold))
                     .foregroundStyle(SunThemeColors.amber)
+                    .frame(minHeight: 44)
                     .disabled(!sunUp)
             }
         }
         .padding(14)
-        .plainGlassSurface(cornerRadius: 18)
-    }
-}
-
-private struct ArCameraExplanationView: View {
-    let onContinue: () -> Void
-    let onUseDrawnSky: () -> Void
-
-    var body: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "camera.viewfinder")
-                .font(.system(size: 44, weight: .light))
-                .foregroundStyle(SunThemeColors.amber)
-
-            Text(SunStrings.localized("ar_camera_title"))
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(.white)
-                .multilineTextAlignment(.center)
-
-            Text(SunStrings.localized("ar_camera_body"))
-                .font(.subheadline)
-                .foregroundStyle(.white.opacity(0.8))
-                .multilineTextAlignment(.center)
-
-            Button(action: onContinue) {
-                Text(SunStrings.localized("ar_camera_continue"))
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(SunThemeColors.ink)
-                    .frame(maxWidth: 260)
-                    .padding(.vertical, 12)
-                    .background(Capsule().fill(SunThemeColors.amber))
-            }
-            .buttonStyle(.plain)
-
-            Button(SunStrings.localized("ar_camera_use_drawn_sky"), action: onUseDrawnSky)
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.white.opacity(0.85))
-        }
-        .padding(24)
-        .plainGlassSurface(cornerRadius: 28)
-        .padding(24)
+        .arHudScrim(cornerRadius: 18)
     }
 }

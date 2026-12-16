@@ -301,6 +301,8 @@
     },
     "NSMotionUsageDescription": {
       "ios": "AR görünümü, telefonun nereye doğrultulduğunu bilmek için hareket sensörlerini kullanır."
-    }
+    },
+    "place_undo": "Geri al",
+    "place_removed_recent": "%1$s kaldırıldı"
   }
 }

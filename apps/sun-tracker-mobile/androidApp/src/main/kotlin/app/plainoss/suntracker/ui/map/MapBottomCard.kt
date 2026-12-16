@@ -1,8 +1,19 @@
 package app.plainoss.suntracker.ui.map
 
 import app.plainoss.suntracker.R
+import app.plainoss.foundation.WindowWidthClass
+import app.plainoss.foundation.compose.rememberReducedMotion
+import app.plainoss.foundation.compose.rememberWindowWidthClass
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,6 +25,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -59,8 +71,11 @@ fun MapBottomCard(
     modifier: Modifier = Modifier,
 ) {
     val maxHeight = with(LocalDensity.current) { (LocalWindowInfo.current.containerSize.height * 0.62f).toDp() }
+    val reducedMotion = rememberReducedMotion()
+    val widthClass = rememberWindowWidthClass()
+    val widthModifier = if (widthClass != WindowWidthClass.Compact) Modifier.widthIn(max = 600.dp) else Modifier.fillMaxWidth()
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.then(widthModifier),
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.94f),
         shadowElevation = 8.dp,
@@ -71,7 +86,7 @@ fun MapBottomCard(
                 .verticalScroll(rememberScrollState())
                 .padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
         ) {
-            Header(sun, expanded, onToggle)
+            Header(sun, expanded, reducedMotion, onToggle)
             TimeRibbon(sun, actions::scrubTo, Modifier.padding(end = 8.dp), contentColor = MaterialTheme.colorScheme.onSurface)
             DateBar(
                 sun.date,
@@ -81,7 +96,11 @@ fun MapBottomCard(
                 place = sun.place,
                 selectedMinute = minuteOfDay(sun),
             )
-            AnimatedVisibility(expanded) {
+            AnimatedVisibility(
+                visible = expanded,
+                enter = if (reducedMotion) EnterTransition.None else fadeIn() + expandVertically(),
+                exit = if (reducedMotion) ExitTransition.None else fadeOut() + shrinkVertically(),
+            ) {
                 Column(Modifier.padding(end = 8.dp)) {
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
                     ShadowPanel(sun, onPoleHeight = actions::setPoleHeight, onUnit = actions::setUnit)
@@ -92,7 +111,7 @@ fun MapBottomCard(
 }
 
 @Composable
-private fun Header(sun: SunState, expanded: Boolean, onToggle: () -> Unit) {
+private fun Header(sun: SunState, expanded: Boolean, reducedMotion: Boolean, onToggle: () -> Unit) {
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
@@ -121,7 +140,11 @@ private fun Header(sun: SunState, expanded: Boolean, onToggle: () -> Unit) {
                 )
             }
         }
-        val turn by animateFloatAsState(if (expanded) 0f else 180f, label = "chevron")
+        val turn by animateFloatAsState(
+            targetValue = if (expanded) 0f else 180f,
+            animationSpec = if (reducedMotion) snap() else spring(),
+            label = "chevron",
+        )
         IconButton(onClick = onToggle) {
             Icon(
                 AppIcons.ChevronDown,

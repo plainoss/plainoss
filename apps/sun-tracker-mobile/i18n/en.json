@@ -1535,6 +1535,18 @@
       "ios": "The AR view uses the motion sensors to know where this device is pointing.",
       "platforms": ["ios"],
       "table": "InfoPlist"
+    },
+    "place_undo": {
+      "kind": "string",
+      "common": "Undo",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_map.xml"
+    },
+    "place_removed_recent": {
+      "kind": "string",
+      "common": "Removed %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_map.xml"
     }
   }
 }

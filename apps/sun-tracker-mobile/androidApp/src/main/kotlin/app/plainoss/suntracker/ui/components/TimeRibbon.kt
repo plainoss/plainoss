@@ -2,6 +2,7 @@ package app.plainoss.suntracker.ui.components
 
 import app.plainoss.suntracker.i18n.weekdayDayLabel
 import app.plainoss.suntracker.R
+import app.plainoss.foundation.compose.rememberReducedMotion
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationState
 import androidx.compose.animation.core.animateDecay
@@ -9,17 +10,24 @@ import androidx.compose.animation.core.exponentialDecay
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -29,8 +37,12 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
@@ -41,6 +53,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.plainoss.suntracker.core.SolarCalculator
@@ -75,6 +88,9 @@ fun TimeRibbon(
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
     val measurer = rememberTextMeasurer()
+    val reducedMotion = rememberReducedMotion()
+    val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    val ribbonHeight = (42.dp + 22.dp * fontScale).coerceAtLeast(64.dp)
     val currentState by rememberUpdatedState(state)
     val currentOnScrub by rememberUpdatedState(onScrub)
     var widthPx by remember { mutableFloatStateOf(1f) }
@@ -112,19 +128,23 @@ fun TimeRibbon(
     fun settle(velocity: Float) {
         gesture.fling = scope.launch {
             try {
-                var last = 0f
-                AnimationState(0f, velocity).animateDecay(exponentialDecay(frictionMultiplier = 1.6f)) {
-                    move(value - last)
-                    last = value
+                if (!reducedMotion) {
+                    var last = 0f
+                    AnimationState(0f, velocity).animateDecay(exponentialDecay(frictionMultiplier = 1.6f)) {
+                        move(value - last)
+                        last = value
+                    }
                 }
                 val now = gesture.millis ?: return@launch
                 val target = currentSnapTargets.minByOrNull { abs(it - now) }
                 if (target != null && abs(target - now) <= SNAP_MINUTES * 60_000L) {
-                    // Animate a 0..1 fraction: epoch millis do not fit a Float without losing a minute.
-                    Animatable(0f).animateTo(1f, tween(220)) {
-                        val at = now + ((target - now) * value).roundToLong()
-                        gesture.millis = at
-                        currentOnScrub(at)
+                    if (!reducedMotion) {
+                        // Animate a 0..1 fraction: epoch millis do not fit a Float without losing a minute.
+                        Animatable(0f).animateTo(1f, tween(220)) {
+                            val at = now + ((target - now) * value).roundToLong()
+                            gesture.millis = at
+                            currentOnScrub(at)
+                        }
                     }
                     currentOnScrub(target)
                     haptics.performHapticFeedback(HapticFeedbackType.Confirm)
@@ -139,6 +159,20 @@ fun TimeRibbon(
         }
     }
 
+    fun seekTo(targetMillis: Long) {
+        gesture.fling?.cancel()
+        gesture.fling = null
+        gesture.millis = null
+        val snap = currentSnapTargets.minByOrNull { abs(it - targetMillis) }
+        if (snap != null && abs(snap - targetMillis) <= SNAP_MINUTES * 60_000L) {
+            currentOnScrub(snap)
+            haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+        } else {
+            currentOnScrub(targetMillis)
+            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+        }
+    }
+
     val draggableState = rememberDraggableState { move(it) }
     val time = state.timeText()
     val description = stringResource(R.string.ribbon_description, time, Names.phase(state.phase))
@@ -147,28 +181,42 @@ fun TimeRibbon(
     val backTenMinutes = stringResource(R.string.ribbon_back_ten_minutes)
     val forwardTenMinutes = stringResource(R.string.ribbon_forward_ten_minutes)
 
-    Canvas(
-        modifier
-            .fillMaxWidth()
-            .height(64.dp)
-            .onSizeChanged { widthPx = it.width.toFloat().coerceAtLeast(1f) }
-            .draggable(
-                draggableState,
-                Orientation.Horizontal,
-                onDragStarted = { start() },
-                onDragStopped = { settle(it) },
-            )
-            .semantics {
-                contentDescription = description
-                stateDescription = time
-                customActions = listOf(
-                    CustomAccessibilityAction(backHour) { onScrub(state.epochMillis - HOUR); true },
-                    CustomAccessibilityAction(forwardHour) { onScrub(state.epochMillis + HOUR); true },
-                    CustomAccessibilityAction(backTenMinutes) { onScrub(state.epochMillis - 10 * 60_000L); true },
-                    CustomAccessibilityAction(forwardTenMinutes) { onScrub(state.epochMillis + 10 * 60_000L); true },
-                )
-            },
-    ) {
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+            IconButton(
+                onClick = { seekTo(currentState.epochMillis - 10 * 60_000L) },
+                modifier = Modifier.size(48.dp).testTag("ribbon_step_back"),
+            ) {
+                Icon(AppIcons.ChevronLeft, contentDescription = backTenMinutes, tint = contentColor)
+            }
+            Canvas(
+                Modifier
+                    .weight(1f)
+                    .height(ribbonHeight)
+                    .onSizeChanged { widthPx = it.width.toFloat().coerceAtLeast(1f) }
+                    .pointerInput(Unit) {
+                        detectTapGestures { offset ->
+                            val deltaPx = offset.x - widthPx / 2f
+                            seekTo(currentState.epochMillis + (deltaPx * currentMillisPerPx).roundToLong())
+                        }
+                    }
+                    .draggable(
+                        draggableState,
+                        Orientation.Horizontal,
+                        onDragStarted = { start() },
+                        onDragStopped = { settle(it) },
+                    )
+                    .semantics {
+                        contentDescription = description
+                        stateDescription = time
+                        customActions = listOf(
+                            CustomAccessibilityAction(backHour) { onScrub(state.epochMillis - HOUR); true },
+                            CustomAccessibilityAction(forwardHour) { onScrub(state.epochMillis + HOUR); true },
+                            CustomAccessibilityAction(backTenMinutes) { onScrub(state.epochMillis - 10 * 60_000L); true },
+                            CustomAccessibilityAction(forwardTenMinutes) { onScrub(state.epochMillis + 10 * 60_000L); true },
+                        )
+                    },
+            ) {
         val bandTop = 6.dp.toPx()
         val bandHeight = 26.dp.toPx()
         val radius = bandHeight / 2
@@ -232,6 +280,14 @@ fun TimeRibbon(
         drawCircle(Color.Black.copy(alpha = 0.25f), 9.dp.toPx(), Offset(center, knobY + 1.dp.toPx()))
         drawCircle(PhaseColors.Sun, 8.dp.toPx(), Offset(center, knobY))
         drawCircle(Color.White, 8.dp.toPx(), Offset(center, knobY), style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
+            }
+            IconButton(
+                onClick = { seekTo(currentState.epochMillis + 10 * 60_000L) },
+                modifier = Modifier.size(48.dp).testTag("ribbon_step_forward"),
+            ) {
+                Icon(AppIcons.ChevronRight, contentDescription = forwardTenMinutes, tint = contentColor)
+            }
+        }
     }
 }
 

@@ -759,13 +759,19 @@ struct SunMapContainerView: UIViewRepresentable {
             lastAppliedStyle = style
             switch MapStyles.shared.resolve(style: style) {
             case .streets:
-                map.preferredConfiguration = MKStandardMapConfiguration(elevationStyle: .flat)
+                let config = MKStandardMapConfiguration(elevationStyle: .flat)
+                config.pointOfInterestFilter = .excludingAll
+                map.preferredConfiguration = config
                 map.overrideUserInterfaceStyle = .light
             case .dark:
-                map.preferredConfiguration = MKStandardMapConfiguration(elevationStyle: .flat)
+                let config = MKStandardMapConfiguration(elevationStyle: .flat)
+                config.pointOfInterestFilter = .excludingAll
+                map.preferredConfiguration = config
                 map.overrideUserInterfaceStyle = .dark
             case .satellite:
-                map.preferredConfiguration = MKHybridMapConfiguration(elevationStyle: .flat)
+                let config = MKHybridMapConfiguration(elevationStyle: .flat)
+                config.pointOfInterestFilter = .excludingAll
+                map.preferredConfiguration = config
                 map.overrideUserInterfaceStyle = .unspecified
             }
         }
@@ -1006,7 +1012,8 @@ struct MapTabView: View {
     @State private var bottomCardHeight: CGFloat = 240
     @State private var showLocationDeniedAlert = false
 
-    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.windowWidthClass) private var widthClass
+    @Environment(\.plainReduceMotion) private var reduceMotion
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -1022,7 +1029,7 @@ struct MapTabView: View {
             let safeLeft = geo.safeAreaInsets.leading
             let safeRight = geo.safeAreaInsets.trailing
             let isLandscape = geo.size.width > geo.size.height
-            let useSidePanel = isLandscape && (sizeClass == .regular || geo.size.width >= 660)
+            let useSidePanel = isLandscape && widthClass != .compact
 
             let topPad = safeTop + 68
             let bottomPad = useSidePanel ? (safeBottom + 24) : (bottomCardHeight + safeBottom + 28)
@@ -1164,8 +1171,12 @@ struct MapTabView: View {
 
             Button {
                 pendingPin = nil
-                withAnimation(.easeInOut(duration: 0.2)) {
+                if reduceMotion {
                     movingPin.toggle()
+                } else {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        movingPin.toggle()
+                    }
                 }
             } label: {
                 Label(
@@ -1173,8 +1184,8 @@ struct MapTabView: View {
                     systemImage: movingPin ? "xmark" : "mappin.and.ellipse"
                 )
                 .labelStyle(.iconOnly)
-                .font(.system(size: 15, weight: .semibold))
-                .frame(width: 40, height: 40)
+                .font(.system(size: 16, weight: .semibold))
+                .frame(width: 44, height: 44)
                 .plainGlassPill(
                     interactive: true,
                     tint: movingPin ? SunThemeColors.amber.opacity(0.35) : nil
@@ -1197,8 +1208,8 @@ struct MapTabView: View {
                 }
             } label: {
                 Image(systemName: "map")
-                    .font(.system(size: 15, weight: .semibold))
-                    .frame(width: 40, height: 40)
+                    .font(.system(size: 16, weight: .semibold))
+                    .frame(width: 44, height: 44)
                     .plainGlassPill(interactive: true)
             }
             .accessibilityLabel(SunStrings.formatted("map_style_button_description", SunStrings.mapStyleName(activeStyle)))
@@ -1223,15 +1234,15 @@ struct MapTabView: View {
     }
 
     private func mapActionButtons(state: SunState) -> some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 10) {
             if abs(bearing) >= 2.0 {
                 Button {
                     mapHandle.resetNorth()
                 } label: {
                     Image(systemName: "location.north.fill")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.system(size: 16, weight: .semibold))
                         .rotationEffect(.degrees(-bearing))
-                        .frame(width: 40, height: 40)
+                        .frame(width: 44, height: 44)
                         .plainGlassPill(interactive: true)
                 }
                 .buttonStyle(.plain)
@@ -1241,11 +1252,11 @@ struct MapTabView: View {
             Button {
                 let z = DayOverlay.companion.fitLength(state: state)
                 let zoom = MapGeometry.shared.zoomForLength(meters: z, targetDp: 150, latitude: state.latitude)
-                mapHandle.focus(point: state.place.point, zoom: zoom, animated: true)
+                mapHandle.focus(point: state.place.point, zoom: zoom, animated: !reduceMotion)
             } label: {
                 Image(systemName: "scope")
-                    .font(.system(size: 15, weight: .semibold))
-                    .frame(width: 40, height: 40)
+                    .font(.system(size: 16, weight: .semibold))
+                    .frame(width: 44, height: 44)
                     .plainGlassPill(interactive: true)
             }
             .buttonStyle(.plain)
@@ -1260,8 +1271,8 @@ struct MapTabView: View {
                 }
             } label: {
                 Image(systemName: "location.fill")
-                    .font(.system(size: 15, weight: .semibold))
-                    .frame(width: 40, height: 40)
+                    .font(.system(size: 16, weight: .semibold))
+                    .frame(width: 44, height: 44)
                     .plainGlassPill(interactive: true)
             }
             .buttonStyle(.plain)
@@ -1308,8 +1319,12 @@ struct MapTabView: View {
                 state: state,
                 shadowOpen: shadowOpen,
                 onToggleShadow: {
-                    withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) {
+                    if reduceMotion {
                         shadowOpen.toggle()
+                    } else {
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) {
+                            shadowOpen.toggle()
+                        }
                     }
                 },
                 onScrub: { controller.dispatch(action: SunUiActionScrubTo(epochMillis: $0)) },
@@ -1604,31 +1619,31 @@ struct ShadowPanelView: View {
             )
             .tint(SunThemeColors.amber)
 
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(PoleHeight.shared.presets(unit: state.unit), id: \.meters) { preset in
-                        let selected = PoleHeight.shared.isSame(a: preset.meters, b: state.poleHeightMeters)
-                        Button {
-                            fieldFocused = false
-                            onPoleHeightChange(preset.meters)
-                            heightText = PoleHeight.shared.format(meters: preset.meters, unit: state.unit)
-                            heightError = nil
-                        } label: {
-                            let labelText: String = preset.person
-                                ? SunStrings.formatted("map_pole_preset_person", preset.label)
-                                : preset.label
-                            Text(labelText)
-                                .font(.caption.weight(selected ? .semibold : .regular).monospacedDigit())
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 6)
-                                .background(
-                                    Capsule().fill(
-                                        selected ? SunThemeColors.amber.opacity(0.28) : subtleFill
-                                    )
+            FlowLayout(spacing: 8) {
+                ForEach(PoleHeight.shared.presets(unit: state.unit), id: \.meters) { preset in
+                    let selected = PoleHeight.shared.isSame(a: preset.meters, b: state.poleHeightMeters)
+                    Button {
+                        fieldFocused = false
+                        onPoleHeightChange(preset.meters)
+                        heightText = PoleHeight.shared.format(meters: preset.meters, unit: state.unit)
+                        heightError = nil
+                    } label: {
+                        let labelText: String = preset.person
+                            ? SunStrings.formatted("map_pole_preset_person", preset.label)
+                            : preset.label
+                        Text(labelText)
+                            .font(.caption.weight(selected ? .semibold : .regular).monospacedDigit())
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
+                            .background(
+                                Capsule().fill(
+                                    selected ? SunThemeColors.amber.opacity(0.28) : subtleFill
                                 )
-                        }
-                        .buttonStyle(.plain)
+                            )
+                            .frame(minHeight: 36)
+                            .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
                 }
             }
         }

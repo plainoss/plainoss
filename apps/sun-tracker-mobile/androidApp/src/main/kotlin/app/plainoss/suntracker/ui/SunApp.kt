@@ -2,11 +2,8 @@ package app.plainoss.suntracker.ui
 
 import androidx.activity.compose.BackHandler
 import app.plainoss.suntracker.R
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
+import app.plainoss.foundation.WindowWidthClass
+import app.plainoss.foundation.compose.rememberWindowWidthClass
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -105,20 +102,15 @@ fun SunApp(
         }
     }
 
-    // Until saved settings load (a few milliseconds), show only the background so the fallback
-    // place does not flash before the user's own place.
-    if (!ui.ready) {
-        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
-        return
-    }
-
-    // Landscape phones are short: tabs move to a side rail so screens keep their height.
+    // Render immediately with edge-to-edge status bar contrast; fallback banner waits for ui.ready.
     val landscape = isLandscape()
+    val widthClass = rememberWindowWidthClass()
+    val useRail = landscape || widthClass != WindowWidthClass.Compact
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
-            if (!landscape) {
+            if (!useRail) {
                 NavigationBar {
                     Tab.entries.forEach { t ->
                         NavigationBarItem(
@@ -134,7 +126,7 @@ fun SunApp(
         },
     ) { insets ->
         Row(Modifier.fillMaxSize().padding(bottom = insets.calculateBottomPadding())) {
-            if (landscape) {
+            if (useRail) {
                 NavigationRail {
                     Spacer(Modifier.weight(1f))
                     Tab.entries.forEach { t ->
@@ -151,12 +143,10 @@ fun SunApp(
             }
             // Screens draw edge to edge under the status bar and handle the top inset themselves.
             Box(Modifier.weight(1f).fillMaxSize()) {
-                AnimatedContent(tab, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "tab") { current ->
-                    when (current) {
-                        Tab.Sky -> SkyScreen(ui, actions, onOpenSearch = openSearch, onRequestLocationPermission = onRequestLocationPermission)
-                        Tab.Map -> MapScreen(ui, actions, onOpenSearch = openSearch, onRequestLocationPermission = onRequestLocationPermission)
-                        Tab.Ar -> ArScreen(ui, actions)
-                    }
+                when (tab) {
+                    Tab.Sky -> SkyScreen(ui, actions, onOpenSearch = openSearch, onRequestLocationPermission = onRequestLocationPermission)
+                    Tab.Map -> MapScreen(ui, actions, onOpenSearch = openSearch, onRequestLocationPermission = onRequestLocationPermission)
+                    Tab.Ar -> ArScreen(ui, actions)
                 }
             }
         }

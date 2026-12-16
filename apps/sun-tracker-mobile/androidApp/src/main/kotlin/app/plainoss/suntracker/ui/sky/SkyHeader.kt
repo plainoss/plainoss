@@ -3,15 +3,14 @@ package app.plainoss.suntracker.ui.sky
 import app.plainoss.suntracker.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -19,8 +18,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -29,7 +26,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -77,50 +73,27 @@ internal fun LocatingHint(chrome: SkyChrome, modifier: Modifier = Modifier) {
     }
 }
 
-/** Invites the user to swap the fallback place for their own location. */
+/** Compact single-pill prompt below the hero to swap the fallback place for the device location. */
 @Composable
-internal fun FallbackPlaceCard(
-    place: Place,
+internal fun FallbackLocationPill(
     locating: Boolean,
-    chrome: SkyChrome,
     onUseLocation: () -> Unit,
-    onSearch: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Surface(
-        modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        shape = RoundedCornerShape(24.dp),
-        color = chrome.container,
-        contentColor = chrome.content,
+    Row(
+        modifier.padding(horizontal = 24.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.Start,
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(R.string.sky_fallback_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-            Text(
-                stringResource(R.string.sky_fallback_body, place.name),
-                style = MaterialTheme.typography.bodyMedium,
-                color = chrome.content.copy(alpha = 0.8f),
-            )
-            FlowRow(
-                Modifier.padding(top = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Button(
-                    onClick = onUseLocation,
-                    enabled = !locating,
-                    colors = ButtonDefaults.buttonColors(containerColor = PhaseColors.Sun, contentColor = Color(0xFF2A1A00)),
-                    modifier = Modifier.testTag(SkyTags.USE_LOCATION),
-                ) {
-                    Icon(AppIcons.MyLocation, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.sky_use_my_location))
-                }
-                OutlinedButton(onClick = onSearch, colors = ButtonDefaults.outlinedButtonColors(contentColor = chrome.content)) {
-                    Icon(AppIcons.Search, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.sky_search))
-                }
-            }
+        Button(
+            onClick = onUseLocation,
+            enabled = !locating,
+            colors = ButtonDefaults.buttonColors(containerColor = PhaseColors.Sun, contentColor = Color(0xFF2A1A00)),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+            modifier = Modifier.heightIn(min = 48.dp).testTag(SkyTags.USE_LOCATION),
+        ) {
+            Icon(AppIcons.MyLocation, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.sky_use_my_location))
         }
     }
 }

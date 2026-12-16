@@ -99,6 +99,9 @@ fun SearchModel.noResultsMessage(query: String, canSearchAddresses: Boolean): In
         NoResultsKind.Generic -> R.string.place_no_results
     }
 
+/** Isolates directional runs (such as "8 h 45 min" or "215° SW") so RTL paragraphs do not scramble number+unit order. */
+internal fun bidiIsolate(text: String): String = "\u2068$text\u2069"
+
 @Composable
 fun countdownText(event: HorizonEvent, fromMillis: Long, zoneId: String): String =
     when (val c = countdownFor(event, fromMillis, zoneId)) {
@@ -107,7 +110,7 @@ fun countdownText(event: HorizonEvent, fromMillis: Long, zoneId: String): String
         )
         is HorizonCountdown.InDuration -> stringResource(
             if (c.isSunrise) R.string.sky_countdown_sunrise_in else R.string.sky_countdown_sunset_in,
-            Format.duration(c.deltaMillis),
+            bidiIsolate(Format.duration(c.deltaMillis)),
         )
         is HorizonCountdown.OnDate -> stringResource(
             if (c.isSunrise) R.string.sky_countdown_sunrise_on else R.string.sky_countdown_sunset_on,
@@ -119,7 +122,7 @@ fun countdownText(event: HorizonEvent, fromMillis: Long, zoneId: String): String
 fun dayLengthText(day: SunDay): String = when (day.polar) {
     PolarCondition.MidnightSun -> stringResource(R.string.sky_day_length_midnight_sun)
     PolarCondition.PolarNight -> stringResource(R.string.sky_day_length_polar_night)
-    PolarCondition.None -> Format.duration(day.dayLengthMillis)
+    PolarCondition.None -> bidiIsolate(Format.duration(day.dayLengthMillis))
 }
 
 @Composable
@@ -153,8 +156,8 @@ fun EventDetail.text(): String = when (this) {
     is EventDetail.Altitude -> {
         val degrees = signedDegrees(altitude, 0)
         when (phase) {
-            SunPhase.BlueHour -> stringResource(R.string.chart_event_detail_blue_hour, degrees, Format.duration(phaseMillis))
-            SunPhase.GoldenHour -> stringResource(R.string.chart_event_detail_golden_hour, degrees, Format.duration(phaseMillis))
+            SunPhase.BlueHour -> stringResource(R.string.chart_event_detail_blue_hour, degrees, bidiIsolate(Format.duration(phaseMillis)))
+            SunPhase.GoldenHour -> stringResource(R.string.chart_event_detail_golden_hour, degrees, bidiIsolate(Format.duration(phaseMillis)))
             else -> stringResource(R.string.chart_event_detail_altitude, degrees)
         }
     }
@@ -165,7 +168,7 @@ fun relativeLabel(deltaMillis: Long): String =
     if (deltaMillis < 60_000L) {
         stringResource(R.string.chart_relative_soon)
     } else {
-        stringResource(R.string.chart_relative_in, Format.duration(deltaMillis))
+        stringResource(R.string.chart_relative_in, bidiIsolate(Format.duration(deltaMillis)))
     }
 
 @Composable

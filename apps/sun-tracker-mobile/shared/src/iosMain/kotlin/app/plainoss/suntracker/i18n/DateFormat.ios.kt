@@ -9,6 +9,7 @@ import platform.Foundation.NSLocale
 import platform.Foundation.NSLock
 import platform.Foundation.NSTimeZone
 import platform.Foundation.currentLocale
+import platform.Foundation.languageCode
 import platform.Foundation.localeIdentifier
 import platform.Foundation.timeZoneForSecondsFromGMT
 
@@ -17,6 +18,16 @@ private val gregorianCalendar = NSCalendar(calendarIdentifier = NSCalendarIdenti
 private val formatterLock = NSLock()
 private val skeletonFormatters = mutableMapOf<Pair<String, String>, NSDateFormatter>()
 private val monthInitialsCache = mutableMapOf<String, List<String>>()
+private val englishDayDotRegex = Regex("""\bd\.""")
+
+internal fun sanitizedPatternFor(locale: NSLocale, skeleton: String): String? {
+    val pattern = NSDateFormatter.dateFormatFromTemplate(skeleton, options = 0uL, locale = locale) ?: return null
+    return if (locale.languageCode == "en") {
+        pattern.replace(englishDayDotRegex, "d")
+    } else {
+        pattern
+    }
+}
 
 private fun formatterFor(locale: NSLocale, skeleton: String): NSDateFormatter {
     val key = locale.localeIdentifier to skeleton
@@ -25,13 +36,17 @@ private fun formatterFor(locale: NSLocale, skeleton: String): NSDateFormatter {
             this.locale = locale
             timeZone = utc
             calendar = gregorianCalendar
-            setLocalizedDateFormatFromTemplate(skeleton)
+            val pattern = sanitizedPatternFor(locale, skeleton)
+            if (pattern != null) {
+                dateFormat = pattern
+            } else {
+                setLocalizedDateFormatFromTemplate(skeleton)
+            }
         }
     }
 }
 
-actual fun formatDate(date: LocalDate, skeleton: String): String {
-    val locale = NSLocale.currentLocale
+internal fun formatDate(date: LocalDate, skeleton: String, locale: NSLocale): String {
     val components = NSDateComponents().apply {
         year = date.year.toLong()
         month = date.month.ordinal.toLong() + 1
@@ -45,6 +60,9 @@ actual fun formatDate(date: LocalDate, skeleton: String): String {
         formatterLock.unlock()
     }
 }
+
+actual fun formatDate(date: LocalDate, skeleton: String): String =
+    formatDate(date, skeleton, NSLocale.currentLocale)
 
 actual fun monthInitial(month: Int): String {
     require(month in 1..12) { "Month out of range: $month" }

@@ -292,6 +292,8 @@
     },
     "NSMotionUsageDescription": {
       "ios": "AR ビューは、スマートフォンが向いている方向を把握するためにモーションセンサーを使用します。"
-    }
+    },
+    "place_undo": "元に戻す",
+    "place_removed_recent": "%1$sを削除しました"
   }
 }

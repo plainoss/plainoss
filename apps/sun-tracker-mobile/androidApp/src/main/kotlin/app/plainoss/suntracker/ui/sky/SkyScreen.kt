@@ -51,6 +51,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import app.plainoss.foundation.WindowWidthClass
+import app.plainoss.foundation.compose.rememberWindowWidthClass
 import app.plainoss.suntracker.state.SunUiState
 import app.plainoss.suntracker.state.LocatingStatus
 import app.plainoss.suntracker.SunUiActions
@@ -58,6 +60,7 @@ import app.plainoss.suntracker.platform.LocalSunPlatform
 import app.plainoss.suntracker.sky.SkyPalette
 import app.plainoss.suntracker.ui.components.isLandscape
 import app.plainoss.suntracker.ui.i18n.skyDescription
+import app.plainoss.suntracker.ui.theme.LocalSunExtras
 import kotlin.math.roundToLong
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -112,14 +115,14 @@ fun SkyScreen(
     val sun = state.sun
     val skyDay = remember(state.place, state.date) { SkyDay.compute(state.place, state.date) }
     val palette = SkyPalette.forAltitude(sun.altitude)
-    val sky = animateSky(palette)
-    val ink by animateColorAsState(if (palette.isDark) NightInk else DayInk, tween(400), label = "ink")
+    val platform = LocalSunPlatform.current
+    val reducedMotion = platform.reducedMotion()
+    val sky = animateSky(palette, reducedMotion)
+    val ink by animateColorAsState(if (palette.isDark) NightInk else DayInk, tween(if (reducedMotion) 0 else 400), label = "ink")
     val chrome = SkyChrome(
         content = ink,
         container = if (palette.isDark) Color(0xFF0B0F1E).copy(alpha = 0.45f) else Color.White.copy(alpha = 0.6f),
     )
-    val platform = LocalSunPlatform.current
-    val reducedMotion = platform.reducedMotion()
     val glide = rememberTimeGlide(state.epochMillis, actions::scrubTo, reducedMotion)
     val scroll = rememberScrollState()
 
@@ -145,6 +148,10 @@ fun SkyScreen(
     }
     val segments = remember(skyDay, frame) { frame?.let { arcSegments(skyDay.track, it) }.orEmpty() }
     val landscape = isLandscape()
+    val widthClass = rememberWindowWidthClass()
+    val splitSky = landscape || widthClass == WindowWidthClass.Expanded
+    val darkTheme = LocalSunExtras.current.isDark
+    val panelSurface = skyPanelSurfaceColor()
     var dockHeight by remember { mutableIntStateOf(0) }
     var summaryHeight by remember { mutableIntStateOf(0) }
     val dockDp = with(density) { dockHeight.toDp() }
@@ -174,16 +181,15 @@ fun SkyScreen(
 
     BoxWithConstraints(modifier.fillMaxSize().semantics { isTraversalGroup = true }) {
         val statusBarPx = WindowInsets.statusBars.getTop(density)
-        if (!landscape) {
+        if (!splitSky) {
             // The sky fills the screen above the dock, leaving the details card's summary in view;
             // scrolling reveals the rest of the card.
             val summaryDp = with(density) { summaryHeight.toDp() }
             val pageHeight = (maxHeight - dockDp - summaryDp).coerceAtLeast(MinSkyPage)
             val cardTopPx = with(density) { pageHeight.toPx() }
-            // The dark card under the status bar needs light icons; read lazily so scrolling
-            // recomposes only when the answer changes.
+            // The scrolled card under the status bar sets icon contrast from the active theme polarity.
             val cardUnderStatusBar by remember(cardTopPx, statusBarPx) { derivedStateOf { scroll.value > cardTopPx - statusBarPx } }
-            platform.StatusBarIcons(darkBehind = palette.isDark || cardUnderStatusBar)
+            platform.StatusBarIcons(darkBehind = if (cardUnderStatusBar) darkTheme else palette.isDark)
             Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
                 Box(Modifier.fillMaxWidth().height(pageHeight + CardCorner).semantics { traversalIndex = 1f }) {
                     Sky(Modifier.fillMaxSize())
@@ -195,8 +201,10 @@ fun SkyScreen(
                     ) {
                         SkyTopBar(state.place, ui.isFavorite, chrome, onOpenSearch, onToggleFavorite = { actions.toggleFavorite(state.place) })
                         if (locating) LocatingHint(chrome)
-                        if (ui.isFallbackPlace) FallbackPlaceCard(state.place, locating, chrome, onRequestLocationPermission, onOpenSearch)
                         SkyHero(state, chrome, heroBottom)
+                        if (ui.ready && ui.isFallbackPlace) {
+                            FallbackLocationPill(locating, onRequestLocationPermission)
+                        }
                         Spacer(Modifier.weight(1f).fillMaxWidth().then(arcArea))
                         // The card's rounded top overlaps the sky by this much.
                         Spacer(Modifier.height(CardCorner))
@@ -207,18 +215,18 @@ fun SkyScreen(
                 Spacer(Modifier.height((dockDp - CardCorner).coerceAtLeast(0.dp)))
             }
             // Once the page scrolls, text would slide under the status bar icons: back them with
-            // the sky's top colour, or the card's ink once the card reaches the top.
+            // the sky's top colour, or the card's surface once the card reaches the top.
             val scrolled by remember { derivedStateOf { scroll.value > 0 } }
             if (scrolled) {
                 Box(
                     Modifier
                         .fillMaxWidth()
                         .windowInsetsTopHeight(WindowInsets.statusBars)
-                        .drawBehind { drawRect(if (cardUnderStatusBar) PanelInk else sky.zenith) },
+                        .drawBehind { drawRect(if (cardUnderStatusBar) panelSurface else sky.zenith) },
                 )
             }
         } else {
-            // Landscape: the sky and its arc keep the left side; the right column scrolls.
+            // Landscape / expanded: the sky and its arc keep the left side; the right column scrolls.
             platform.StatusBarIcons(darkBehind = palette.isDark)
             Sky(Modifier.fillMaxSize().semantics { traversalIndex = 1f })
             Column(
@@ -241,11 +249,10 @@ fun SkyScreen(
                     .verticalScroll(scroll)
                     .semantics { isTraversalGroup = true; traversalIndex = 0.5f },
             ) {
-                if (ui.isFallbackPlace) {
-                    FallbackPlaceCard(state.place, locating, chrome, onRequestLocationPermission, onOpenSearch)
-                } else {
-                    // Not measured here: the hero scrolls in this column, the scrim covers the left sky.
-                    SkyHero(state, chrome)
+                // Not measured here: the hero scrolls in this column, the scrim covers the left sky.
+                SkyHero(state, chrome)
+                if (ui.ready && ui.isFallbackPlace) {
+                    FallbackLocationPill(locating, onRequestLocationPermission)
                 }
                 card(Modifier.semantics { traversalIndex = 2f })
                 Spacer(Modifier.height(dockDp))
@@ -255,8 +262,8 @@ fun SkyScreen(
             state = state,
             actions = actions,
             modifier = Modifier
-                .align(if (landscape) Alignment.BottomEnd else Alignment.BottomCenter)
-                .fillMaxWidth(if (landscape) 1f - LANDSCAPE_SKY_SHARE else 1f)
+                .align(if (splitSky) Alignment.BottomEnd else Alignment.BottomCenter)
+                .fillMaxWidth(if (splitSky) 1f - LANDSCAPE_SKY_SHARE else 1f)
                 .onSizeChanged { dockHeight = it.height }
                 .semantics { traversalIndex = 3f },
         )

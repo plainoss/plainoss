@@ -40,4 +40,6 @@
     <string name="custom_lower">తీగ %1$d తగ్గించండి</string>
     <string name="custom_raise">తీగ %1$d పెంచండి</string>
     <string name="custom_play">తీగ %1$d వాయించండి</string>
+    <string name="undo">అన్‌డూ</string>
+    <string name="deleted_tuning">%1$s తొలగించబడింది</string>
 </resources>

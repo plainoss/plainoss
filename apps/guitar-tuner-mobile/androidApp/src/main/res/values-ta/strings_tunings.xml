@@ -40,4 +40,6 @@
     <string name="custom_lower">கம்பி %1$d-ஐத் தாழ்த்து</string>
     <string name="custom_raise">கம்பி %1$d-ஐ உயர்த்து</string>
     <string name="custom_play">கம்பி %1$d-ஐ வாசி</string>
+    <string name="undo">செயல்தவிர்</string>
+    <string name="deleted_tuning">%1$s நீக்கப்பட்டது</string>
 </resources>

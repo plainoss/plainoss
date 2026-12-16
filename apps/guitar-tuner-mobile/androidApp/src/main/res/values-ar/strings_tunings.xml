@@ -40,4 +40,6 @@
     <string name="custom_lower">خفض الوتر %1$d</string>
     <string name="custom_raise">رفع الوتر %1$d</string>
     <string name="custom_play">عزف الوتر %1$d</string>
+    <string name="undo">تراجع</string>
+    <string name="deleted_tuning">تم حذف %1$s</string>
 </resources>

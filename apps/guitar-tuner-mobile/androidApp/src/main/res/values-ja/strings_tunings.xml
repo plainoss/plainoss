@@ -40,4 +40,6 @@
     <string name="custom_lower">%1$d 弦を下げる</string>
     <string name="custom_raise">%1$d 弦を上げる</string>
     <string name="custom_play">%1$d 弦を鳴らす</string>
+    <string name="undo">元に戻す</string>
+    <string name="deleted_tuning">%1$s を削除しました</string>
 </resources>

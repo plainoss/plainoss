@@ -40,4 +40,6 @@
     <string name="custom_lower">Lower string %1$d</string>
     <string name="custom_raise">Raise string %1$d</string>
     <string name="custom_play">Play string %1$d</string>
+    <string name="undo">Undo</string>
+    <string name="deleted_tuning">Deleted %1$s</string>
 </resources>

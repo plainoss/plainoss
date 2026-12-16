@@ -10,18 +10,15 @@
     <string name="ref_use_mic">Usa il microfono</string>
     <string name="ref_hint">Tieni premuta una corda nell’accordatore per sentirne la nota.</string>
     <string name="set_a4">Diapason</string>
-    <string name="set_a4_desc">Accordati con un pianoforte o la band. 440 Hz è lo standard; 432 e 442 sono comuni.</string>
     <string name="set_a4_value">A4 = %1$d Hz</string>
     <string name="set_a4_lower">Abbassa il diapason</string>
     <string name="set_a4_raise">Alza il diapason</string>
     <string name="set_display">Visualizzazione</string>
-    <string name="set_display_desc">Quadrante per accordare ogni giorno, Strobo per regolazioni fini, Campo per leggere da lontano, Traccia per vedere l’intonazione nel tempo.</string>
     <string name="style_dial">Quadrante</string>
     <string name="style_strobe">Strobo</string>
     <string name="style_field">Campo</string>
     <string name="style_trace">Traccia</string>
     <string name="set_precision">Precisione</string>
-    <string name="set_precision_desc">Quanto vicino basta per essere accordata. ±3 cent va bene per quasi tutti; ±1 per le regolazioni.</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">Passa alla corda successiva quando è accordata</string>
     <string name="set_advance_desc">In modalità Per corda.</string>

@@ -14,6 +14,7 @@ import app.plainoss.tuner.music.NoteNaming
 import app.plainoss.tuner.music.Tunings
 import app.plainoss.tuner.state.DetectMode
 import app.plainoss.tuner.state.DisplayStyle
+import app.plainoss.tuner.state.MicAccess
 import app.plainoss.tuner.state.PitchState
 import app.plainoss.tuner.state.ThemeChoice
 import app.plainoss.tuner.state.TunerReading
@@ -132,7 +133,13 @@ class DisplayRoborazziTest {
         composeRule.setContent {
             TunerTheme(ThemeChoice.Dark) {
                 Column(Modifier.fillMaxSize().background(LocalTunerColors.current.background)) {
-                    TunerScreen(state = state, micGranted = true, onAction = {}, onRequestMic = {})
+                    TunerScreen(
+                        state = state,
+                        mic = MicAccess.Granted,
+                        onAction = {},
+                        onRequestMic = {},
+                        onOpenSystemSettings = {},
+                    )
                 }
             }
         }
@@ -152,7 +159,13 @@ class DisplayRoborazziTest {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 TunerTheme(ThemeChoice.Light) {
                     Column(Modifier.fillMaxSize().background(LocalTunerColors.current.background)) {
-                        TunerScreen(state = state, micGranted = true, onAction = {}, onRequestMic = {})
+                        TunerScreen(
+                            state = state,
+                            mic = MicAccess.Granted,
+                            onAction = {},
+                            onRequestMic = {},
+                            onOpenSystemSettings = {},
+                        )
                     }
                 }
             }
@@ -173,11 +186,25 @@ class DisplayRoborazziTest {
     }
 
     @Test
-    fun captureWelcomeScreenDark() {
+    fun captureTunerScreenMicPromptAndA4Dark() {
+        val bass5 = Tunings.find("bass5") ?: Tunings.default
+        val state = TunerUiState(
+            tuning = bass5,
+            reading = TunerReading(false, -120f, 0, bass5.notes[0], 0.0, null, null, PitchState.Idle),
+            done = listOf(true, false, true, false, false),
+            settings = TunerSettings(a4 = 432, tuningId = bass5.id, theme = ThemeChoice.Dark, mode = DetectMode.Pick, style = DisplayStyle.Dial),
+            loaded = true,
+        )
         composeRule.setContent {
             TunerTheme(ThemeChoice.Dark) {
                 Column(Modifier.fillMaxSize().background(LocalTunerColors.current.background)) {
-                    WelcomeScreen(onStart = {})
+                    TunerScreen(
+                        state = state,
+                        mic = MicAccess.CanAsk,
+                        onAction = {},
+                        onRequestMic = {},
+                        onOpenSystemSettings = {},
+                    )
                 }
             }
         }

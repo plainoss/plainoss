@@ -40,4 +40,6 @@
     <string name="custom_lower">Понизить струну %1$d</string>
     <string name="custom_raise">Повысить струну %1$d</string>
     <string name="custom_play">Сыграть струну %1$d</string>
+    <string name="undo">Отменить</string>
+    <string name="deleted_tuning">Удалено: %1$s</string>
 </resources>

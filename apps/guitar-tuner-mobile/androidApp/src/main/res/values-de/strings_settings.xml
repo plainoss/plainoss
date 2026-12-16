@@ -10,18 +10,15 @@
     <string name="ref_use_mic">Stattdessen das Mikrofon nutzen</string>
     <string name="ref_hint">Halte im Stimmgerät eine Saite gedrückt, um ihren Ton zu hören.</string>
     <string name="set_a4">Kammerton</string>
-    <string name="set_a4_desc">Passe dich an Klavier oder Band an. 440 Hz ist Standard, 432 und 442 sind üblich.</string>
     <string name="set_a4_value">A4 = %1$d Hz</string>
     <string name="set_a4_lower">Kammerton senken</string>
     <string name="set_a4_raise">Kammerton erhöhen</string>
     <string name="set_display">Anzeige</string>
-    <string name="set_display_desc">Zeiger für das tägliche Stimmen, Strobe für feine Einstellarbeiten, Fläche zum Ablesen aus der Ferne, Verlauf zeigt die Tonhöhe über die Zeit.</string>
     <string name="style_dial">Zeiger</string>
     <string name="style_strobe">Strobe</string>
     <string name="style_field">Fläche</string>
     <string name="style_trace">Verlauf</string>
     <string name="set_precision">Genauigkeit</string>
-    <string name="set_precision_desc">Ab wann eine Saite als gestimmt gilt. ±3 Cent passt für die meisten, ±1 für Einstellarbeiten.</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">Bei gestimmter Saite zur nächsten wechseln</string>
     <string name="set_advance_desc">Im Modus „Saite wählen“.</string>

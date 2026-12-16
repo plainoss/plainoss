@@ -40,4 +40,6 @@
     <string name="custom_lower">Turunkan senar %1$d</string>
     <string name="custom_raise">Naikkan senar %1$d</string>
     <string name="custom_play">Mainkan senar %1$d</string>
+    <string name="undo">Urungkan</string>
+    <string name="deleted_tuning">%1$s dihapus</string>
 </resources>

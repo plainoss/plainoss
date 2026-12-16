@@ -77,7 +77,8 @@ private struct ThreePlusThreeHeadstock: View {
                     )
                     bodyPath.addLine(to: CGPoint(x: mid + half * 0.85, y: nutY))
                     bodyPath.closeSubpath()
-                    context.fill(bodyPath, with: .color(colors.surface))
+                    context.fill(bodyPath, with: .color(colors.isDark ? colors.surface : colors.surface2))
+                    context.stroke(bodyPath, with: .color(colors.track), lineWidth: 1.5)
 
                     let nutL = mid - half * 0.7
                     let nutR = mid + half * 0.7
@@ -176,7 +177,10 @@ private struct PegButton: View {
                 .background(Circle().fill(colors.surface2))
                 .overlay(
                     Circle()
-                        .strokeBorder(isActive ? colors.onSurface : .clear, lineWidth: 2.5)
+                        .strokeBorder(
+                            isActive ? colors.onSurface : (colors.isDark ? .clear : colors.track.opacity(0.6)),
+                            lineWidth: isActive ? 2.5 : 1
+                        )
                 )
             VStack(spacing: 0) {
                 Text(letter)
@@ -219,46 +223,61 @@ private struct PegRowHeadstock: View {
     var body: some View {
         let count = Int(tuning.strings)
         let order = leftHanded ? Array((0..<count).reversed()) : Array(0..<count)
+        let pegWidth: CGFloat = count <= 5 ? 54 : 48
 
-        HStack(spacing: 6) {
-            ForEach(order, id: \.self) { i in
-                let idx = Int32(i)
-                let midi = tuning.notes[i].int32Value
-                let number = tuning.stringNumber(index: idx)
-                let letter = naming.letter(pitchClass: NoteName.companion.of(midi: midi).pitchClass)
-                let noteName = naming.name(midi: midi)
-                let isDone = i < done.count && done[i].boolValue
-                let isActive = active == idx
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(order, id: \.self) { i in
+                    let idx = Int32(i)
+                    let midi = tuning.notes[i].int32Value
+                    let number = tuning.stringNumber(index: idx)
+                    let letter = naming.letter(pitchClass: NoteName.companion.of(midi: midi).pitchClass)
+                    let noteName = naming.name(midi: midi)
+                    let isDone = i < done.count && done[i].boolValue
+                    let isActive = active == idx
 
-                VStack(spacing: 2) {
-                    Text(letter)
-                        .font(.system(size: 16, weight: .black))
-                        .foregroundStyle(isDone ? colors.tuned : colors.onSurface)
-                    Text("\(number)")
-                        .font(.system(size: 10))
-                        .foregroundStyle(colors.muted)
+                    VStack(spacing: 2) {
+                        Text(letter)
+                            .font(.system(size: 16, weight: .black))
+                            .foregroundStyle(isDone ? colors.tuned : colors.onSurface)
+                        Text("\(number)")
+                            .font(.system(size: 10))
+                            .foregroundStyle(colors.muted)
+                    }
+                    .frame(width: pegWidth, height: 56)
+                    .background(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .fill(colors.surface)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    .fill(isDone ? colors.tuned.opacity(0.2) : .clear)
+                            )
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .strokeBorder(
+                                isActive ? colors.onSurface : (colors.isDark ? .clear : colors.track.opacity(0.6)),
+                                lineWidth: isActive ? 2 : 1
+                            )
+                    )
+                    .overlay(alignment: .topTrailing) {
+                        if isDone {
+                            Image(systemName: "checkmark")
+                                .font(.system(size: 10, weight: .bold))
+                                .foregroundStyle(colors.tuned)
+                                .padding(5)
+                        }
+                    }
+                    .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .onTapGesture { onSelect(idx) }
+                    .onLongPressGesture { onPlay(idx) }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(TunerStrings.stringA11y(number: number, noteName: noteName, done: isDone))
+                    .accessibilityAddTraits(isActive ? [.isButton, .isSelected] : [.isButton])
                 }
-                .frame(maxWidth: 54, minHeight: 56)
-                .background(
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(colors.surface)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                .fill(isDone ? colors.tuned.opacity(0.2) : .clear)
-                        )
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .strokeBorder(isActive ? colors.onSurface : .clear, lineWidth: 2)
-                )
-                .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .onTapGesture { onSelect(idx) }
-                .onLongPressGesture { onPlay(idx) }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(TunerStrings.stringA11y(number: number, noteName: noteName, done: isDone))
-                .accessibilityAddTraits(isActive ? [.isButton, .isSelected] : [.isButton])
             }
+            .frame(maxWidth: .infinity)
         }
-        .frame(maxWidth: 420)
+        .frame(maxWidth: 460)
     }
 }

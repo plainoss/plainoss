@@ -10,18 +10,15 @@
     <string name="ref_use_mic">Use the microphone instead</string>
     <string name="ref_hint">Long-press a string on the tuner to hear its note.</string>
     <string name="set_a4">Reference pitch</string>
-    <string name="set_a4_desc">Match a piano or band. 440 Hz is standard; 432 and 442 are common.</string>
     <string name="set_a4_value">A4 = %1$d Hz</string>
     <string name="set_a4_lower">Lower reference pitch</string>
     <string name="set_a4_raise">Raise reference pitch</string>
     <string name="set_display">Display</string>
-    <string name="set_display_desc">Dial for everyday tuning, Strobe for fine setup work, Field to read from a distance, Trace to see pitch over time.</string>
     <string name="style_dial">Dial</string>
     <string name="style_strobe">Strobe</string>
     <string name="style_field">Field</string>
     <string name="style_trace">Trace</string>
     <string name="set_precision">Precision</string>
-    <string name="set_precision_desc">How close counts as in tune. ±3 cents suits most players; ±1 for setup work.</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">Move to the next string when in tune</string>
     <string name="set_advance_desc">In Pick string mode.</string>

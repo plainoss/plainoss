@@ -1,922 +1,12 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "app_title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain Tuner"
-          }
-        }
-      }
-    },
-    "welcome_body": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Play a string. See which way to turn."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اعزف على وتر، وسترى في أي اتجاه تُدير المفتاح."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "একটি তার বাজান। দেখুন কোন দিকে ঘোরাতে হবে।"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schlag eine Saite an. Sieh, wohin du drehen musst."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toca una cuerda. Mira hacia dónde girar."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jouez une corde. Voyez dans quel sens tourner."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "एक तार बजाएँ। देखें किस तरफ़ घुमाना है।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Petik senar. Lihat ke arah mana harus diputar."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suona una corda. Guarda da che parte girare."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "弦を鳴らせば、ペグを回す向きがわかります。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "줄을 튕기면 어느 쪽으로 돌릴지 보여 줍니다."
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "एक तार छेडा. कोणत्या दिशेने पिळायचे ते पाहा."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toque uma corda. Veja para que lado girar."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сыграйте струну — и увидите, куда крутить колок."
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ஒரு கம்பியை மீட்டுங்கள். எந்தப் பக்கம் திருப்ப வேண்டும் என்று பாருங்கள்."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ఒక తీగను మీటండి. ఏ వైపు తిప్పాలో చూడండి."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir tel çalın. Hangi yöne çevireceğinizi görün."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ایک تار چھیڑیں۔ دیکھیں کس طرف گھمانا ہے۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gảy một dây. Xem cần vặn về phía nào."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拨一根弦，看该往哪边拧。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "撥一根弦，看看要往哪邊轉。"
-          }
-        }
-      }
-    },
-    "welcome_point_offline": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Works offline, no account"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يعمل دون اتصال وبلا حساب"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "অফলাইনে চলে, অ্যাকাউন্ট লাগে না"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Funktioniert offline, ohne Konto"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Funciona sin conexión y sin cuenta"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fonctionne hors ligne, sans compte"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ऑफ़लाइन चलता है, अकाउंट की ज़रूरत नहीं"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bisa offline, tanpa akun"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Funziona offline, senza account"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "オフラインで使え、アカウント不要"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "오프라인 작동, 계정 불필요"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ऑफलाइन चालते, खाते नको"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Funciona offline, sem conta"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Работает офлайн, без аккаунта"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ஆஃப்லைனில் இயங்கும், கணக்கு தேவையில்லை"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ఆఫ్‌లైన్‌లో పనిచేస్తుంది, ఖాతా అవసరం లేదు"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Çevrimdışı çalışır, hesap gerekmez"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "آف لائن کام کرتا ہے، اکاؤنٹ کی ضرورت نہیں"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dùng ngoại tuyến, không cần tài khoản"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "离线可用，无需账号"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "可離線使用，不需帳號"
-          }
-        }
-      }
-    },
-    "welcome_point_ads": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No ads, ever"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بلا إعلانات أبدًا"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "কখনো কোনো বিজ্ঞাপন নেই"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Niemals Werbung"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin anuncios, nunca"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jamais de pub"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कभी कोई विज्ञापन नहीं"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tanpa iklan, selamanya"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mai pubblicità"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "広告は一切なし"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "광고 없음, 앞으로도"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कधीही जाहिराती नाहीत"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem anúncios, nunca"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Никакой рекламы, никогда"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ஒருபோதும் விளம்பரங்கள் இல்லை"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ఎప్పటికీ ప్రకటనలు లేవు"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Asla reklam yok"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "کبھی کوئی اشتہار نہیں"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Không bao giờ có quảng cáo"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "永无广告"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "永遠沒有廣告"
-          }
-        }
-      }
-    },
-    "welcome_point_private": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sound is analysed on your device and never stored or sent"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يُحلَّل الصوت على جهازك ولا يُحفظ أو يُرسَل أبدًا"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "শব্দ আপনার ডিভাইসেই বিশ্লেষণ হয়, কখনো সেভ বা কোথাও পাঠানো হয় না"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der Ton wird auf deinem Gerät analysiert und nie gespeichert oder gesendet"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El sonido se analiza en tu dispositivo y nunca se guarda ni se envía"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le son est analysé sur votre appareil, jamais enregistré ni envoyé"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आवाज़ का विश्लेषण आपके डिवाइस पर होता है, वह कभी सेव या कहीं भेजी नहीं जाती"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suara dianalisis di perangkat Anda dan tidak pernah disimpan atau dikirim"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il suono viene analizzato sul dispositivo e mai salvato o inviato"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "音はデバイス上で解析され、保存も送信もされません"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "소리는 기기에서 분석되며 저장되거나 전송되지 않습니다"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आवाजाचे विश्लेषण तुमच्या डिव्हाइसवरच होते; तो कधीही साठवला किंवा पाठवला जात नाही"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O som é analisado no seu dispositivo e nunca é guardado nem enviado"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Звук анализируется на устройстве, не сохраняется и не отправляется"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ஒலி உங்கள் சாதனத்திலேயே பகுப்பாய்வு செய்யப்படுகிறது; சேமிக்கப்படுவதோ அனுப்பப்படுவதோ இல்லை"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ధ్వని మీ పరికరంలోనే విశ్లేషించబడుతుంది; ఎప్పుడూ నిల్వ చేయబడదు, పంపబడదు"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ses aygıtınızda analiz edilir; asla saklanmaz veya gönderilmez"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "آواز کا تجزیہ آپ کے ڈیوائس پر ہوتا ہے، اسے نہ کبھی محفوظ کیا جاتا ہے نہ بھیجا جاتا ہے"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Âm thanh được phân tích ngay trên thiết bị, không bao giờ được lưu hay gửi đi"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "声音只在设备上分析，从不保存或发送"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "聲音只在裝置上分析，絕不儲存或傳送"
-          }
-        }
-      }
-    },
-    "welcome_start": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start tuning"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ابدأ الدوزنة"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "টিউনিং শুরু করুন"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jetzt stimmen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Empezar a afinar"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Commencer l’accordage"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ट्यूनिंग शुरू करें"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mulai menyetem"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inizia ad accordare"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "チューニングを始める"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "튜닝 시작"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ट्यूनिंग सुरू करा"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Começar a afinar"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Начать настройку"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ட்யூன் செய்யத் தொடங்கு"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ట్యూనింగ్ ప్రారంభించండి"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Akort etmeye başla"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ٹیوننگ شروع کریں"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bắt đầu lên dây"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开始调音"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開始調音"
-          }
-        }
-      }
-    },
-    "welcome_mic_note": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Next, your device asks for microphone access."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بعد ذلك، سيطلب جهازك إذن الوصول إلى الميكروفون."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "এরপর আপনার ডিভাইস মাইক্রোফোনের অনুমতি চাইবে।"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Als Nächstes fragt dein Gerät nach dem Zugriff aufs Mikrofon."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A continuación, tu dispositivo pedirá acceso al micrófono."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Votre appareil va ensuite demander l’accès au micro."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इसके बाद आपका डिवाइस माइक्रोफ़ोन की अनुमति माँगेगा।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Selanjutnya, perangkat Anda akan meminta akses mikrofon."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ora il dispositivo ti chiederà l’accesso al microfono."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "次に、マイクへのアクセス許可を求められます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "다음으로 기기에서 마이크 접근 권한을 요청합니다."
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पुढे, तुमचे डिव्हाइस मायक्रोफोनची परवानगी मागेल."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Em seguida, o dispositivo vai pedir acesso ao microfone."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сейчас устройство запросит доступ к микрофону."
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "அடுத்து, உங்கள் சாதனம் மைக்ரோஃபோன் அனுமதியைக் கேட்கும்."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "తర్వాత, మీ పరికరం మైక్రోఫోన్ యాక్సెస్ అడుగుతుంది."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Şimdi aygıtınız mikrofon izni isteyecek."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اس کے بعد آپ کا ڈیوائس مائیکروفون تک رسائی مانگے گا۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tiếp theo, thiết bị sẽ hỏi quyền truy cập micrô."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "接下来，设备会请求麦克风权限。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "接下來，裝置會要求麥克風存取權。"
-          }
-        }
-      }
-    },
     "mic_title": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The tuner needs to hear your guitar"
+            "value": "The tuner needs to hear your instrument"
           }
         },
         "ar": {
@@ -1037,136 +127,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "調音器需要聽到你的吉他"
-          }
-        }
-      }
-    },
-    "mic_body": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Microphone sound is analysed live on this device. Nothing is recorded or sent anywhere."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يُحلَّل صوت الميكروفون مباشرةً على هذا الجهاز. لا يُسجَّل شيء ولا يُرسَل إلى أي مكان."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "মাইক্রোফোনের শব্দ এই ডিভাইসেই সরাসরি বিশ্লেষণ হয়। কিছুই রেকর্ড হয় না বা কোথাও পাঠানো হয় না।"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der Mikrofonton wird live auf diesem Gerät analysiert. Nichts wird aufgenommen oder irgendwohin gesendet."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El sonido del micrófono se analiza en tiempo real en este dispositivo. No se graba ni se envía nada."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le son du micro est analysé en direct sur cet appareil. Rien n’est enregistré ni envoyé."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "माइक्रोफ़ोन की आवाज़ का विश्लेषण इसी डिवाइस पर लाइव होता है। कुछ भी रिकॉर्ड नहीं होता, न कहीं भेजा जाता है।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suara mikrofon dianalisis langsung di perangkat ini. Tidak ada yang direkam atau dikirim ke mana pun."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il suono del microfono viene analizzato in tempo reale su questo dispositivo. Nulla viene registrato o inviato."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "マイクの音はこのデバイス上でリアルタイムに解析されます。録音も送信も一切ありません。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "마이크 소리는 이 기기에서 실시간으로 분석됩니다. 아무것도 녹음되거나 전송되지 않습니다."
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मायक्रोफोनच्या आवाजाचे विश्लेषण याच डिव्हाइसवर थेट होते. काहीही रेकॉर्ड केले जात नाही किंवा कुठेही पाठवले जात नाही."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O som do microfone é analisado em tempo real neste dispositivo. Nada é gravado nem enviado."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Звук с микрофона анализируется в реальном времени на этом устройстве. Ничего не записывается и никуда не отправляется."
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "மைக்ரோஃபோன் ஒலி இந்த சாதனத்திலேயே நேரலையாகப் பகுப்பாய்வு செய்யப்படுகிறது. எதுவும் பதிவு செய்யப்படுவதோ எங்கும் அனுப்பப்படுவதோ இல்லை."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "మైక్రోఫోన్ ధ్వని ఈ పరికరంలోనే లైవ్‌గా విశ్లేషించబడుతుంది. ఏదీ రికార్డ్ చేయబడదు, ఎక్కడికీ పంపబడదు."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mikrofon sesi bu aygıtta anlık olarak analiz edilir. Hiçbir şey kaydedilmez veya bir yere gönderilmez."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مائیکروفون کی آواز کا تجزیہ اسی ڈیوائس پر براہِ راست ہوتا ہے۔ کچھ بھی ریکارڈ نہیں ہوتا اور نہ کہیں بھیجا جاتا ہے۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Âm thanh từ micrô được phân tích trực tiếp trên thiết bị này. Không có gì được ghi âm hay gửi đi đâu cả."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "麦克风的声音在设备上实时分析，不会录音，也不会发送到任何地方。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "麥克風的聲音會在這台裝置上即時分析，不會錄音，也不會傳送到任何地方。"
           }
         }
       }
@@ -1557,136 +517,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "這個應用程式的麥克風存取權已關閉，請到系統設定中開啟。"
-          }
-        }
-      }
-    },
-    "mic_by_ear": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tune by ear instead"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الدوزنة بالأذن بدلًا من ذلك"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "কানে শুনে টিউন করুন"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stattdessen nach Gehör stimmen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afinar de oído"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accorder plutôt à l’oreille"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कान से ट्यून करें"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Setem dengan telinga saja"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accorda a orecchio"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "耳でチューニングする"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "귀로 튜닝하기"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "त्याऐवजी कानाने ट्यून करा"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afinar de ouvido"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Настроить на слух"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "காதால் கேட்டு ட்யூன் செய்"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "బదులుగా చెవితో ట్యూన్ చేయండి"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kulakla akort et"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اس کے بجائے کان سے ٹیون کریں"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lên dây bằng tai"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "改用听音调音"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "改用聽音調音"
           }
         }
       }
@@ -3121,136 +1951,6 @@
         }
       }
     },
-    "set_a4_desc": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Match a piano or band. 440 Hz is standard; 432 and 442 are common."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "طابِق البيانو أو الفرقة. التردد المعياري 440 Hz، و432 و442 شائعان أيضًا."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "পিয়ানো বা ব্যান্ডের সাথে মেলান। 440 Hz মানক; 432 ও 442-ও প্রচলিত।"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Passe dich an Klavier oder Band an. 440 Hz ist Standard, 432 und 442 sind üblich."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Iguálala con un piano o tu banda. 440 Hz es lo estándar; 432 y 442 también son comunes."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calez-vous sur un piano ou un groupe. 440 Hz est la norme ; 432 et 442 sont courants."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पियानो या बैंड से मिलाएँ। 440 Hz मानक है; 432 और 442 भी आम हैं।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Samakan dengan piano atau band. 440 Hz adalah standar; 432 dan 442 juga umum."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accordati con un pianoforte o la band. 440 Hz è lo standard; 432 e 442 sono comuni."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ピアノやバンドに合わせます。標準は 440 Hz、432 や 442 もよく使われます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "피아노나 밴드에 맞추세요. 440 Hz가 표준이며 432, 442도 많이 씁니다."
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पियानो किंवा बँडशी जुळवा. 440 Hz मानक आहे; 432 आणि 442 देखील प्रचलित आहेत."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajuste a um piano ou à banda. 440 Hz é o padrão; 432 e 442 são comuns."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Подстройтесь под пианино или группу. Стандарт — 440 Hz; часто используют 432 и 442."
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "பியானோ அல்லது இசைக்குழுவுடன் பொருத்துங்கள். 440 Hz நிலையானது; 432, 442 ஆகியவையும் பொதுவானவை."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "పియానో లేదా బ్యాండ్‌తో సరిపోల్చండి. 440 Hz ప్రామాణికం; 432, 442 కూడా సాధారణం."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Piyanoya veya gruba uyun. 440 Hz standarttır; 432 ve 442 de yaygındır."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "پیانو یا بینڈ سے ملائیں۔ 440 Hz معیاری ہے؛ 432 اور 442 بھی عام ہیں۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Khớp với piano hoặc ban nhạc. 440 Hz là chuẩn; 432 và 442 cũng phổ biến."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "与钢琴或乐队保持一致。440 Hz 为标准，432 和 442 也很常用。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "配合鋼琴或樂團。440 Hz 是標準，432 和 442 也很常見。"
-          }
-        }
-      }
-    },
     "set_a4_value": {
       "localizations": {
         "en": {
@@ -3767,136 +2467,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "顯示方式"
-          }
-        }
-      }
-    },
-    "set_display_desc": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dial for everyday tuning, Strobe for fine setup work, Field to read from a distance, Trace to see pitch over time."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المؤشر للدوزنة اليومية، والستروب للضبط الدقيق، والشاشة الكاملة للقراءة من بعيد، والمسار لرؤية الطبقة عبر الزمن."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "রোজকার টিউনিংয়ে ডায়াল, সূক্ষ্ম সেটআপে স্ট্রোব, দূর থেকে পড়তে ফিল্ড, সময়ের সাথে পিচ দেখতে ট্রেস।"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeiger für das tägliche Stimmen, Strobe für feine Einstellarbeiten, Fläche zum Ablesen aus der Ferne, Verlauf zeigt die Tonhöhe über die Zeit."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dial para afinar a diario, Estrobo para ajustes finos, Campo para leer de lejos y Trazo para ver la afinación en el tiempo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cadran pour l’accordage courant, Strobe pour les réglages fins, Plein écran pour lire de loin, Courbe pour suivre la hauteur dans le temps."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "रोज़ की ट्यूनिंग के लिए डायल, बारीक सेटअप के लिए स्ट्रोब, दूर से पढ़ने के लिए फ़ील्ड, समय के साथ पिच देखने के लिए ट्रेस।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dial untuk menyetem sehari-hari, Strobo untuk penyetelan halus, Layar penuh untuk dibaca dari jauh, Grafik untuk melihat pitch dari waktu ke waktu."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quadrante per accordare ogni giorno, Strobo per regolazioni fini, Campo per leggere da lontano, Traccia per vedere l’intonazione nel tempo."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "普段のチューニングにはメーター、精密な調整にはストロボ、離れて見るならフィールド、ピッチの変化を追うならトレース。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "평소 튜닝엔 다이얼, 정밀한 셋업엔 스트로브, 멀리서 볼 땐 필드, 시간에 따른 음정 변화는 트레이스."
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "रोजच्या ट्यूनिंगसाठी डायल, बारीक सेटअपसाठी स्ट्रोब, दुरून वाचण्यासाठी फील्ड, वेळेनुसार पिच पाहण्यासाठी ट्रेस."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostrador para o dia a dia, Strobe para ajustes finos, Campo para ler à distância, Traço para ver a afinação ao longo do tempo."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Шкала для обычной настройки, Строб для точной регулировки, Поле для чтения издалека, График для высоты звука во времени."
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "தினசரி ட்யூனிங்கிற்கு டயல், நுணுக்கமான அமைப்புக்கு ஸ்ட்ரோப், தொலைவிலிருந்து படிக்க ஃபீல்ட், காலப்போக்கில் பிட்சைப் பார்க்க ட்ரேஸ்."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "రోజువారీ ట్యూనింగ్‌కు డయల్, సూక్ష్మ సెటప్‌కు స్ట్రోబ్, దూరం నుండి చదవడానికి ఫీల్డ్, కాలక్రమేణా పిచ్ చూడటానికి ట్రేస్."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günlük akort için Kadran, ince ayar için Strobe, uzaktan okumak için Alan, perdeyi zaman içinde görmek için İz."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "روزمرہ ٹیوننگ کے لیے ڈائل، باریک سیٹ اپ کے لیے اسٹروب، دور سے پڑھنے کے لیے فیلڈ، وقت کے ساتھ پچ دیکھنے کے لیے ٹریس۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đồng hồ để lên dây hằng ngày, Strobe để căn chỉnh tinh, Toàn màn để đọc từ xa, Biểu đồ để xem cao độ theo thời gian."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "表盘适合日常调音，频闪适合精细调校，全屏适合远距离查看，轨迹可查看音高随时间的变化。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "錶盤適合日常調音，頻閃適合精細調整，全螢幕適合遠距離觀看，軌跡可查看音高隨時間的變化。"
           }
         }
       }
@@ -4547,136 +3117,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "精準度"
-          }
-        }
-      }
-    },
-    "set_precision_desc": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "How close counts as in tune. ±3 cents suits most players; ±1 for setup work."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مدى القرب الذي يُعد مضبوطًا. تناسب ±3 سنت معظم العازفين، و±1 لأعمال الضبط الدقيق."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "কতটা কাছে হলে টিউন ধরা হবে। বেশিরভাগের জন্য ±3 সেন্ট; সেটআপের জন্য ±1।"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ab wann eine Saite als gestimmt gilt. ±3 Cent passt für die meisten, ±1 für Einstellarbeiten."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cuánto margen cuenta como afinado. ±3 cents sirve para casi todos; ±1 para ajustes finos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L’écart toléré pour être juste. ±3 cents conviennent à la plupart ; ±1 pour les réglages."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कितना पास होने पर ट्यून माना जाए। ज़्यादातर के लिए ±3 सेंट ठीक है; सेटअप के लिए ±1।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seberapa dekat sudah dianggap pas. ±3 sen cocok untuk kebanyakan pemain; ±1 untuk penyetelan."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quanto vicino basta per essere accordata. ±3 cent va bene per quasi tutti; ±1 per le regolazioni."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "どこまで近ければ合っているとみなすか。多くの人は ±3 セント、調整作業には ±1。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "어느 정도 가까우면 맞은 것으로 볼지 정합니다. 대부분 ±3센트, 셋업 작업엔 ±1."
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "किती जवळ असल्यास ट्यूनमध्ये मानावे. बहुतेक वादकांसाठी ±3 सेंट्स; सेटअपसाठी ±1."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quão perto conta como afinado. ±3 cents serve para a maioria; ±1 para ajustes finos."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Какое отклонение считать настроенным. ±3 цента подходит большинству; ±1 для точной регулировки."
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "எவ்வளவு நெருக்கமாக இருந்தால் ட்யூனில் உள்ளதாகக் கருதப்படும். பெரும்பாலானோருக்கு ±3 சென்ட்; நுணுக்க அமைப்புக்கு ±1."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ఎంత దగ్గరగా ఉంటే ట్యూన్‌లో ఉన్నట్టు. చాలామందికి ±3 సెంట్లు సరిపోతాయి; సెటప్ పనికి ±1."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ne kadar yakını akortlu sayılsın. ±3 cent çoğu müzisyene uyar; ince ayar için ±1."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "کتنا قریب ہو تو ٹیون مانا جائے۔ زیادہ تر کے لیے ±3 سینٹ؛ سیٹ اپ کے لیے ±1۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lệch bao nhiêu thì tính là đúng. ±3 cent hợp với đa số người chơi; ±1 để căn chỉnh tinh."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "偏差多小算调准。±3 音分适合大多数人；精细调校用 ±1。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "誤差多小算是調準。±3 音分適合大多數人；精細調整用 ±1。"
           }
         }
       }
@@ -9658,7 +8098,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Too noisy to hear a clear note. Hold the device closer to the guitar."
+            "value": "Too noisy to hear a clear note. Hold this device closer to the instrument."
           }
         },
         "ar": {
@@ -17075,6 +15515,266 @@
           "stringUnit": {
             "state": "translated",
             "value": "彈奏第 %1$lld 弦"
+          }
+        }
+      }
+    },
+    "undo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تراجع"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আনডু"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rückgängig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deshacer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Défaire"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूर्ववत"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urungkan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indietro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元に戻す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실행 취소"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूर्ववत करा"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desfazer"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "செயல்தவிர்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అన్‌డూ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri al"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "واپس لیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoàn tác"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撤销"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復原"
+          }
+        }
+      }
+    },
+    "deleted_tuning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleted %1$@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم حذف %1$@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ মুছে ফেলা হয়েছে"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ gelöscht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se eliminó %1$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ supprimé"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ हटाया गया"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ dihapus"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ eliminato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ を削除しました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 삭제됨"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ हटवले"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ excluído"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалено: %1$@"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ நீக்கப்பட்டது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ తొలగించబడింది"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ silindi"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ حذف ہو گیا"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã xóa %1$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除 %1$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已刪除 %1$@"
           }
         }
       }

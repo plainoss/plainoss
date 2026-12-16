@@ -21,7 +21,7 @@
     </plurals>
     <string name="hint_all_done">All strings in tune</string>
     <string name="hint_not_a_string">Hearing %1$s, not near any string of this tuning. Tap the string you are tuning.</string>
-    <string name="hint_too_noisy">Too noisy to hear a clear note. Hold the phone closer to the guitar.</string>
+    <string name="hint_too_noisy">Too noisy to hear a clear note. Hold this device closer to the instrument.</string>
     <string name="hint_other_string">That sounds like string %1$d (%2$s)</string>
     <string name="strobe_left">Stripes drift left · tune up</string>
     <string name="strobe_right">Stripes drift right · tune down</string>

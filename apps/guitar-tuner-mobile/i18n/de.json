@@ -2,28 +2,10 @@
   "locale": "de",
   "entries": {
     "app_name": "Plain Tuner",
-    "app_title": "Plain Tuner",
-    "welcome_body": "Schlag eine Saite an. Sieh, wohin du drehen musst.",
-    "welcome_point_offline": "Funktioniert offline, ohne Konto",
-    "welcome_point_ads": "Niemals Werbung",
-    "welcome_point_private": {
-      "android": "Der Ton wird auf deinem Handy analysiert und nie gespeichert oder gesendet",
-      "ios": "Der Ton wird auf deinem Gerät analysiert und nie gespeichert oder gesendet"
-    },
-    "welcome_start": "Jetzt stimmen",
-    "welcome_mic_note": {
-      "android": "Als Nächstes fragt dein Handy nach dem Zugriff aufs Mikrofon.",
-      "ios": "Als Nächstes fragt dein Gerät nach dem Zugriff aufs Mikrofon."
-    },
     "mic_title": "Das Stimmgerät muss deine Gitarre hören",
-    "mic_body": {
-      "android": "Der Mikrofonton wird live auf diesem Handy analysiert. Nichts wird aufgenommen oder irgendwohin gesendet.",
-      "ios": "Der Mikrofonton wird live auf diesem Gerät analysiert. Nichts wird aufgenommen oder irgendwohin gesendet."
-    },
     "mic_allow": "Mikrofon erlauben",
     "mic_open_settings": "Einstellungen öffnen",
     "mic_blocked_note": "Der Mikrofonzugriff ist für diese App deaktiviert. Aktiviere ihn in den Systemeinstellungen.",
-    "mic_by_ear": "Stattdessen nach Gehör stimmen",
     "mic_unavailable": "Das Mikrofon ist belegt oder nicht verfügbar. Schließe andere Apps, die es nutzen, und versuche es erneut.",
     "retry": "Erneut versuchen",
     "settings": "Einstellungen",
@@ -35,18 +17,15 @@
     "ref_use_mic": "Stattdessen das Mikrofon nutzen",
     "ref_hint": "Halte im Stimmgerät eine Saite gedrückt, um ihren Ton zu hören.",
     "set_a4": "Kammerton",
-    "set_a4_desc": "Passe dich an Klavier oder Band an. 440 Hz ist Standard, 432 und 442 sind üblich.",
     "set_a4_value": "A4 = %1$d Hz",
     "set_a4_lower": "Kammerton senken",
     "set_a4_raise": "Kammerton erhöhen",
     "set_display": "Anzeige",
-    "set_display_desc": "Zeiger für das tägliche Stimmen, Strobe für feine Einstellarbeiten, Fläche zum Ablesen aus der Ferne, Verlauf zeigt die Tonhöhe über die Zeit.",
     "style_dial": "Zeiger",
     "style_strobe": "Strobe",
     "style_field": "Fläche",
     "style_trace": "Verlauf",
     "set_precision": "Genauigkeit",
-    "set_precision_desc": "Ab wann eine Saite als gestimmt gilt. ±3 Cent passt für die meisten, ±1 für Einstellarbeiten.",
     "precision_value": "±%1$d¢",
     "set_advance": "Bei gestimmter Saite zur nächsten wechseln",
     "set_advance_desc": "Im Modus „Saite wählen“.",
@@ -86,10 +65,7 @@
       "other": "Zu hoch · %1$d Halbtöne lockern"
     },
     "hint_all_done": "Alle Saiten gestimmt",
-    "hint_too_noisy": {
-      "android": "Zu laut für einen klaren Ton. Halte das Handy näher an die Gitarre.",
-      "ios": "Zu laut für einen klaren Ton. Halte das Gerät näher an die Gitarre."
-    },
+    "hint_too_noisy": "Zu laut für einen klaren Ton. Halte das Gerät näher an die Gitarre.",
     "hint_not_a_string": "Höre %1$s, keine Saite dieser Stimmung liegt nah. Tippe auf die Saite, die du stimmst.",
     "hint_other_string": "Das klingt nach Saite %1$d (%2$s)",
     "strobe_left": "Streifen wandern nach links · höher stimmen",
@@ -153,6 +129,8 @@
     },
     "NSMicrophoneUsageDescription": {
       "ios": "Plain Tuner hört deinem Instrument zu, um die Tonhöhe zu messen. Der Ton wird direkt auf diesem Gerät analysiert und nie aufgenommen oder gesendet."
-    }
+    },
+    "undo": "Rückgängig",
+    "deleted_tuning": "%1$s gelöscht"
   }
 }

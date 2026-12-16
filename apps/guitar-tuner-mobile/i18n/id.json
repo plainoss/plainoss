@@ -2,28 +2,10 @@
   "locale": "id",
   "entries": {
     "app_name": "Plain Tuner",
-    "app_title": "Plain Tuner",
-    "welcome_body": "Petik senar. Lihat ke arah mana harus diputar.",
-    "welcome_point_offline": "Bisa offline, tanpa akun",
-    "welcome_point_ads": "Tanpa iklan, selamanya",
-    "welcome_point_private": {
-      "android": "Suara dianalisis di ponsel Anda dan tidak pernah disimpan atau dikirim",
-      "ios": "Suara dianalisis di perangkat Anda dan tidak pernah disimpan atau dikirim"
-    },
-    "welcome_start": "Mulai menyetem",
-    "welcome_mic_note": {
-      "android": "Selanjutnya, ponsel Anda akan meminta akses mikrofon.",
-      "ios": "Selanjutnya, perangkat Anda akan meminta akses mikrofon."
-    },
     "mic_title": "Tuner perlu mendengar gitar Anda",
-    "mic_body": {
-      "android": "Suara mikrofon dianalisis langsung di ponsel ini. Tidak ada yang direkam atau dikirim ke mana pun.",
-      "ios": "Suara mikrofon dianalisis langsung di perangkat ini. Tidak ada yang direkam atau dikirim ke mana pun."
-    },
     "mic_allow": "Izinkan mikrofon",
     "mic_open_settings": "Buka setelan",
     "mic_blocked_note": "Akses mikrofon dinonaktifkan untuk aplikasi ini. Aktifkan di setelan sistem.",
-    "mic_by_ear": "Setem dengan telinga saja",
     "mic_unavailable": "Mikrofon sedang dipakai atau tidak tersedia. Tutup aplikasi lain yang memakainya, lalu coba lagi.",
     "retry": "Coba lagi",
     "settings": "Setelan",
@@ -35,18 +17,15 @@
     "ref_use_mic": "Gunakan mikrofon saja",
     "ref_hint": "Tekan lama senar di tuner untuk mendengar nadanya.",
     "set_a4": "Pitch referensi",
-    "set_a4_desc": "Samakan dengan piano atau band. 440 Hz adalah standar; 432 dan 442 juga umum.",
     "set_a4_value": "A4 = %1$d Hz",
     "set_a4_lower": "Turunkan pitch referensi",
     "set_a4_raise": "Naikkan pitch referensi",
     "set_display": "Tampilan",
-    "set_display_desc": "Dial untuk menyetem sehari-hari, Strobo untuk penyetelan halus, Layar penuh untuk dibaca dari jauh, Grafik untuk melihat pitch dari waktu ke waktu.",
     "style_dial": "Dial",
     "style_strobe": "Strobo",
     "style_field": "Layar penuh",
     "style_trace": "Grafik",
     "set_precision": "Presisi",
-    "set_precision_desc": "Seberapa dekat sudah dianggap pas. ±3 sen cocok untuk kebanyakan pemain; ±1 untuk penyetelan.",
     "precision_value": "±%1$d¢",
     "set_advance": "Pindah ke senar berikutnya saat sudah pas",
     "set_advance_desc": "Dalam mode Pilih senar.",
@@ -84,10 +63,7 @@
       "other": "Terlalu tinggi · kendurkan %1$d semitone"
     },
     "hint_all_done": "Semua senar sudah pas",
-    "hint_too_noisy": {
-      "android": "Terlalu bising untuk mendengar nada yang jelas. Dekatkan ponsel ke gitar.",
-      "ios": "Terlalu bising untuk mendengar nada yang jelas. Dekatkan perangkat ke gitar."
-    },
+    "hint_too_noisy": "Terlalu bising untuk mendengar nada yang jelas. Dekatkan perangkat ke gitar.",
     "hint_not_a_string": "Terdengar %1$s, jauh dari semua senar tuning ini. Ketuk senar yang sedang Anda setel.",
     "hint_other_string": "Sepertinya senar %1$d (%2$s)",
     "strobe_left": "Garis bergeser ke kiri · kencangkan",
@@ -150,6 +126,8 @@
     },
     "NSMicrophoneUsageDescription": {
       "ios": "Plain Tuner mendengarkan instrumen Anda untuk mengukur tinggi nadanya. Audio dianalisis di perangkat ini dan tidak pernah direkam atau dikirim ke mana pun."
-    }
+    },
+    "undo": "Urungkan",
+    "deleted_tuning": "%1$s dihapus"
   }
 }

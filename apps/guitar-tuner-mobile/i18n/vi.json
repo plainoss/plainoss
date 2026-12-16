@@ -2,28 +2,10 @@
   "locale": "vi",
   "entries": {
     "app_name": "Plain Tuner",
-    "app_title": "Plain Tuner",
-    "welcome_body": "Gảy một dây. Xem cần vặn về phía nào.",
-    "welcome_point_offline": "Dùng ngoại tuyến, không cần tài khoản",
-    "welcome_point_ads": "Không bao giờ có quảng cáo",
-    "welcome_point_private": {
-      "android": "Âm thanh được phân tích ngay trên điện thoại, không bao giờ được lưu hay gửi đi",
-      "ios": "Âm thanh được phân tích ngay trên thiết bị, không bao giờ được lưu hay gửi đi"
-    },
-    "welcome_start": "Bắt đầu lên dây",
-    "welcome_mic_note": {
-      "android": "Tiếp theo, điện thoại sẽ hỏi quyền truy cập micrô.",
-      "ios": "Tiếp theo, thiết bị sẽ hỏi quyền truy cập micrô."
-    },
     "mic_title": "Ứng dụng cần nghe được tiếng đàn của bạn",
-    "mic_body": {
-      "android": "Âm thanh từ micrô được phân tích trực tiếp trên điện thoại này. Không có gì được ghi âm hay gửi đi đâu cả.",
-      "ios": "Âm thanh từ micrô được phân tích trực tiếp trên thiết bị này. Không có gì được ghi âm hay gửi đi đâu cả."
-    },
     "mic_allow": "Cho phép micrô",
     "mic_open_settings": "Mở cài đặt",
     "mic_blocked_note": "Quyền truy cập micrô đang tắt cho ứng dụng này. Hãy bật trong cài đặt hệ thống.",
-    "mic_by_ear": "Lên dây bằng tai",
     "mic_unavailable": "Micrô đang bận hoặc không khả dụng. Hãy đóng các ứng dụng khác đang dùng micrô và thử lại.",
     "retry": "Thử lại",
     "settings": "Cài đặt",
@@ -35,18 +17,15 @@
     "ref_use_mic": "Dùng micrô",
     "ref_hint": "Nhấn giữ một dây trên màn hình lên dây để nghe nốt của dây đó.",
     "set_a4": "Cao độ chuẩn",
-    "set_a4_desc": "Khớp với piano hoặc ban nhạc. 440 Hz là chuẩn; 432 và 442 cũng phổ biến.",
     "set_a4_value": "A4 = %1$d Hz",
     "set_a4_lower": "Giảm cao độ chuẩn",
     "set_a4_raise": "Tăng cao độ chuẩn",
     "set_display": "Hiển thị",
-    "set_display_desc": "Đồng hồ để lên dây hằng ngày, Strobe để căn chỉnh tinh, Toàn màn để đọc từ xa, Biểu đồ để xem cao độ theo thời gian.",
     "style_dial": "Đồng hồ",
     "style_strobe": "Strobe",
     "style_field": "Toàn màn",
     "style_trace": "Biểu đồ",
     "set_precision": "Độ chính xác",
-    "set_precision_desc": "Lệch bao nhiêu thì tính là đúng. ±3 cent hợp với đa số người chơi; ±1 để căn chỉnh tinh.",
     "precision_value": "±%1$d¢",
     "set_advance": "Chuyển sang dây tiếp theo khi đã chuẩn",
     "set_advance_desc": "Ở chế độ Chọn dây.",
@@ -84,10 +63,7 @@
       "other": "Quá cao · nới %1$d nửa cung"
     },
     "hint_all_done": "Tất cả dây đã chuẩn",
-    "hint_too_noisy": {
-      "android": "Quá ồn để nghe rõ nốt. Hãy đưa điện thoại lại gần đàn hơn.",
-      "ios": "Quá ồn để nghe rõ nốt. Hãy đưa thiết bị lại gần đàn hơn."
-    },
+    "hint_too_noisy": "Quá ồn để nghe rõ nốt. Hãy đưa thiết bị lại gần đàn hơn.",
     "hint_not_a_string": "Đang nghe %1$s, không gần dây nào của cách lên dây này. Chạm vào dây bạn đang chỉnh.",
     "hint_other_string": "Nghe như dây %1$d (%2$s)",
     "strobe_left": "Sọc trôi sang trái · vặn căng",
@@ -150,6 +126,8 @@
     },
     "NSMicrophoneUsageDescription": {
       "ios": "Plain Tuner lắng nghe nhạc cụ của bạn để đo cao độ. Âm thanh được phân tích trên thiết bị và không bao giờ được ghi âm hay gửi đi đâu."
-    }
+    },
+    "undo": "Hoàn tác",
+    "deleted_tuning": "Đã xóa %1$s"
   }
 }

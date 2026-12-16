@@ -1,3 +1,4 @@
+import PlainOssUI
 import PlainTunerShared
 import SwiftUI
 
@@ -91,7 +92,12 @@ struct DialCanvas: View {
     let model: DisplayModel
 
     @Environment(\.tunerColors) private var colors
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
+    @Environment(\.plainReduceMotion) private var plainReduceMotion
+
+    private var reduceMotion: Bool {
+        accessibilityReduceMotion || plainReduceMotion
+    }
 
     private var stateColor: Color {
         colors.of(model.reading.state)
@@ -109,11 +115,12 @@ struct DialCanvas: View {
                 color: stateColor,
                 size: model.compact ? 64 : 96
             )
+            .environment(\.layoutDirection, .leftToRight)
 
             Canvas { context, size in
                 let cx = size.width / 2
                 let cy = size.height - 14
-                let r = min(size.width / 2 - 8, size.height - 24)
+                let r = min(size.width / 2 - 28, size.height - 38)
                 guard r > 24 else { return }
 
                 func polar(_ cents: Float, _ radius: CGFloat) -> CGPoint {
@@ -127,15 +134,15 @@ struct DialCanvas: View {
                 var arcPath = Path()
                 arcPath.addArc(
                     center: CGPoint(x: cx, y: cy),
-                    radius: r + 6,
+                    radius: r + 5,
                     startAngle: .degrees(-90 - tolDeg),
                     endAngle: .degrees(-90 + tolDeg),
                     clockwise: false
                 )
                 context.stroke(
                     arcPath,
-                    with: .color(colors.tuned.opacity(0.35)),
-                    style: StrokeStyle(lineWidth: 7, lineCap: .round)
+                    with: .color(colors.tuned.opacity(0.38)),
+                    style: StrokeStyle(lineWidth: 6, lineCap: .round)
                 )
 
                 var ticks: [Int] = Array(stride(from: -50, through: -15, by: 5))
@@ -143,7 +150,7 @@ struct DialCanvas: View {
                 ticks += Array(stride(from: 15, through: 50, by: 5))
                 for t in ticks {
                     let major = abs(t) == 0 || abs(t) == 10 || abs(t) == 50
-                    let inner: CGFloat = r - (major ? 20 : (t % 5 == 0 ? 12 : 7))
+                    let inner: CGFloat = r - (major ? 18 : (t % 5 == 0 ? 11 : 6))
                     var tickPath = Path()
                     tickPath.move(to: polar(Float(t), r))
                     tickPath.addLine(to: polar(Float(t), inner))
@@ -156,26 +163,28 @@ struct DialCanvas: View {
 
                 let markers: [(Float, String)] = [(-50, "−50"), (-10, "−10"), (10, "+10"), (50, "+50")]
                 for (cents, label) in markers {
-                    let pt = polar(cents, r - 34)
+                    let pt = polar(cents, r + 18)
                     context.draw(
-                        Text(label).font(.system(size: 10, design: .monospaced)).foregroundColor(colors.muted),
+                        Text(label).font(.system(size: 11, design: .monospaced)).foregroundColor(colors.muted),
                         at: pt,
                         anchor: .center
                     )
                 }
+                let endRad = CGFloat(70.0 * .pi / 180.0)
+                let endRadius = r + 2
                 context.draw(
                     Text("♭").font(.system(size: 16, design: .monospaced)).foregroundColor(colors.muted),
-                    at: CGPoint(x: cx - (r + 2), y: cy),
+                    at: CGPoint(x: cx - endRadius * sin(endRad), y: cy - endRadius * cos(endRad)),
                     anchor: .center
                 )
                 context.draw(
                     Text("♯").font(.system(size: 16, design: .monospaced)).foregroundColor(colors.muted),
-                    at: CGPoint(x: cx + (r + 2), y: cy),
+                    at: CGPoint(x: cx + endRadius * sin(endRad), y: cy - endRadius * cos(endRad)),
                     anchor: .center
                 )
 
                 let angleRad = CGFloat(targetAngle) * .pi / 180
-                let tip = CGPoint(x: cx + (r - 6) * sin(angleRad), y: cy - (r - 6) * cos(angleRad))
+                let tip = CGPoint(x: cx + (r - 4) * sin(angleRad), y: cy - (r - 4) * cos(angleRad))
                 var needlePath = Path()
                 needlePath.move(to: CGPoint(x: cx, y: cy))
                 needlePath.addLine(to: tip)
@@ -188,12 +197,14 @@ struct DialCanvas: View {
                 context.fill(Path(ellipseIn: pivotRect), with: .color(stateColor))
             }
             .frame(maxWidth: 360)
-            .frame(height: model.compact ? 130 : 170)
+            .frame(height: model.compact ? 130 : 176)
             .padding(.horizontal, 12)
+            .environment(\.layoutDirection, .leftToRight)
             .animation(reduceMotion ? nil : .spring(response: 0.28, dampingFraction: 0.72), value: targetAngle)
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: model.reading.state)
 
             ReadoutRow(model: model, color: stateColor)
+                .environment(\.layoutDirection, .leftToRight)
             HintSlotView(text: model.hint, color: stateColor)
                 .padding(.top, 6)
         }
@@ -207,9 +218,14 @@ struct StrobeCanvas: View {
     let model: DisplayModel
 
     @Environment(\.tunerColors) private var colors
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
+    @Environment(\.plainReduceMotion) private var plainReduceMotion
     @State private var anchorDate: Date = .now
     @State private var accumulatedPhase: Double = 0
+
+    private var reduceMotion: Bool {
+        accessibilityReduceMotion || plainReduceMotion
+    }
 
     private var stateColor: Color {
         colors.of(model.reading.state)
@@ -223,6 +239,7 @@ struct StrobeCanvas: View {
                 color: stateColor,
                 size: model.compact ? 56 : 76
             )
+            .environment(\.layoutDirection, .leftToRight)
 
             TimelineView(.animation(paused: !model.reading.hasSignal || reduceMotion)) { timeline in
                 let elapsed = (model.reading.hasSignal && !reduceMotion) ? timeline.date.timeIntervalSince(anchorDate) : 0
@@ -262,6 +279,7 @@ struct StrobeCanvas: View {
                 .padding(.horizontal, 20)
                 .padding(.vertical, model.compact ? 8 : 14)
             }
+            .environment(\.layoutDirection, .leftToRight)
             .onChange(of: model.reading.hasSignal) { _, hasSignal in
                 if hasSignal {
                     anchorDate = .now
@@ -271,6 +289,7 @@ struct StrobeCanvas: View {
             }
 
             ReadoutRow(model: model, color: stateColor)
+                .environment(\.layoutDirection, .leftToRight)
             HintSlotView(text: model.strobeHint, color: stateColor)
                 .padding(.top, 6)
         }
@@ -284,7 +303,12 @@ struct FieldCanvas: View {
     let model: DisplayModel
 
     @Environment(\.tunerColors) private var colors
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
+    @Environment(\.plainReduceMotion) private var plainReduceMotion
+
+    private var reduceMotion: Bool {
+        accessibilityReduceMotion || plainReduceMotion
+    }
 
     private var bgColor: Color {
         let r = model.reading
@@ -297,6 +321,7 @@ struct FieldCanvas: View {
     var body: some View {
         let r = model.reading
         let fg = colors.onSurface
+        let stateColor = colors.of(r.state)
         let levelOffset = CGFloat(TunerDisplayMath.shared.fieldLevelOffset(reading: r))
 
         ZStack {
@@ -312,30 +337,32 @@ struct FieldCanvas: View {
                     var seg = Path()
                     seg.move(to: CGPoint(x: x, y: midY))
                     seg.addLine(to: CGPoint(x: x + dash * 0.6, y: midY))
-                    context.stroke(seg, with: .color(fg.opacity(0.3)), lineWidth: 2)
+                    context.stroke(seg, with: .color(fg.opacity(0.4)), lineWidth: 2)
                     x += dash
                 }
 
-                let ly = midY + levelOffset
+                let ly = min(max(midY + levelOffset, 12), size.height - 12)
                 var levelPath = Path()
-                levelPath.move(to: CGPoint(x: 0, y: ly))
-                levelPath.addLine(to: CGPoint(x: size.width, y: ly))
+                levelPath.move(to: CGPoint(x: 8, y: ly))
+                levelPath.addLine(to: CGPoint(x: size.width - 8, y: ly))
                 context.stroke(
                     levelPath,
-                    with: .color(fg.opacity(r.hasSignal ? 0.95 : 0.25)),
-                    style: StrokeStyle(lineWidth: 4, lineCap: .round)
+                    with: .color(fg.opacity(r.hasSignal ? 0.95 : 0.3)),
+                    style: StrokeStyle(lineWidth: 5, lineCap: .round)
                 )
             }
+            .environment(\.layoutDirection, .leftToRight)
             .animation(reduceMotion ? nil : .spring(response: 0.24, dampingFraction: 0.8), value: levelOffset)
 
             VStack(spacing: 4) {
                 NoteReadoutView(
                     reading: r,
                     naming: model.naming,
-                    color: fg,
-                    size: model.compact ? 80 : 128
+                    color: stateColor,
+                    size: model.compact ? 72 : 112
                 )
-                HintSlotView(text: model.hint, color: fg, fontSize: 22, lineHeight: 28)
+                .environment(\.layoutDirection, .leftToRight)
+                HintSlotView(text: model.hint, color: fg, fontSize: model.compact ? 18 : 21, lineHeight: 26)
                 let details: String = {
                     guard r.hasSignal else { return " " }
                     let c = TunerDisplayMath.shared.centsText(reading: r, fine: false)
@@ -346,10 +373,23 @@ struct FieldCanvas: View {
                 }()
                 Text(details)
                     .font(.system(size: 13, design: .monospaced))
-                    .foregroundStyle(fg.opacity(0.75))
+                    .foregroundStyle(fg.opacity(0.85))
                     .lineLimit(1)
                     .padding(.top, 6)
+                    .environment(\.layoutDirection, .leftToRight)
             }
+            .padding(.horizontal, 20)
+            .padding(.vertical, model.compact ? 12 : 18)
+            .frame(minWidth: 200, maxWidth: 280)
+            .background(
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .fill(colors.background.opacity(0.92))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .strokeBorder(stateColor.opacity(r.hasSignal ? 0.6 : 0.25), lineWidth: 1.5)
+            )
+            .padding(.horizontal, 48)
         }
         .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
         .accessibilityElement(children: .ignore)
@@ -389,6 +429,7 @@ struct TraceCanvas: View {
                 }
             }
             .frame(maxWidth: 420)
+            .environment(\.layoutDirection, .leftToRight)
 
             Canvas { context, size in
                 let fullRect = CGRect(origin: .zero, size: size)
@@ -460,6 +501,7 @@ struct TraceCanvas: View {
             .frame(maxWidth: 420)
             .frame(height: model.compact ? 150 : 260)
             .padding(.vertical, 6)
+            .environment(\.layoutDirection, .leftToRight)
 
             HintSlotView(text: model.hint, color: stateColor)
         }
@@ -475,21 +517,56 @@ struct ListeningDotView: View {
     let hasSignal: Bool
 
     @Environment(\.tunerColors) private var colors
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
+    @Environment(\.plainReduceMotion) private var plainReduceMotion
+
+    private var reduceMotion: Bool {
+        accessibilityReduceMotion || plainReduceMotion
+    }
 
     var body: some View {
         let level = CGFloat(TunerDisplayMath.shared.listeningDotLevel(levelDb: levelDb))
-        let scale = 0.55 + 0.45 * level
+        let scale = reduceMotion ? 0.85 : (0.55 + 0.45 * level)
         let label = TunerStrings.localized(hasSignal ? "hearing_sound" : "listening")
         ZStack {
             Circle()
-                .fill(colors.tuned.opacity(0.18))
+                .fill(colors.tuned.opacity(0.2))
             Circle()
-                .fill(colors.tuned.opacity(0.45 + 0.55 * Double(level)))
+                .fill(colors.tuned.opacity(reduceMotion ? 1.0 : (0.5 + 0.5 * Double(level))))
                 .scaleEffect(scale)
                 .animation(reduceMotion ? nil : .easeOut(duration: 0.09), value: scale)
         }
-        .frame(width: 14, height: 14)
+        .frame(width: 10, height: 10)
+        .accessibilityLabel(label)
+    }
+}
+
+struct ListeningStatusPillView: View {
+    let levelDb: Float
+    let hasSignal: Bool
+
+    @Environment(\.tunerColors) private var colors
+
+    var body: some View {
+        let label = TunerStrings.localized(hasSignal ? "hearing_sound" : "listening")
+        HStack(spacing: 6) {
+            ListeningDotView(levelDb: levelDb, hasSignal: hasSignal)
+            Text(TunerStrings.localized("listening"))
+                .font(.system(size: 12, weight: .medium))
+                .foregroundStyle(colors.onSurface)
+                .lineLimit(1)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5)
+        .background(
+            Capsule(style: .continuous)
+                .fill(colors.surface)
+                .overlay(
+                    Capsule(style: .continuous)
+                        .strokeBorder(colors.isDark ? .clear : colors.track.opacity(0.4), lineWidth: 1)
+                )
+        )
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
     }
 }

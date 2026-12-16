@@ -2,28 +2,10 @@
   "locale": "it",
   "entries": {
     "app_name": "Plain Tuner",
-    "app_title": "Plain Tuner",
-    "welcome_body": "Suona una corda. Guarda da che parte girare.",
-    "welcome_point_offline": "Funziona offline, senza account",
-    "welcome_point_ads": "Mai pubblicità",
-    "welcome_point_private": {
-      "android": "Il suono viene analizzato sul telefono e mai salvato o inviato",
-      "ios": "Il suono viene analizzato sul dispositivo e mai salvato o inviato"
-    },
-    "welcome_start": "Inizia ad accordare",
-    "welcome_mic_note": {
-      "android": "Ora il telefono ti chiederà l’accesso al microfono.",
-      "ios": "Ora il dispositivo ti chiederà l’accesso al microfono."
-    },
     "mic_title": "L’accordatore deve sentire la tua chitarra",
-    "mic_body": {
-      "android": "Il suono del microfono viene analizzato in tempo reale su questo telefono. Nulla viene registrato o inviato.",
-      "ios": "Il suono del microfono viene analizzato in tempo reale su questo dispositivo. Nulla viene registrato o inviato."
-    },
     "mic_allow": "Consenti microfono",
     "mic_open_settings": "Apri impostazioni",
     "mic_blocked_note": "L’accesso al microfono è disattivato per questa app. Attivalo nelle impostazioni di sistema.",
-    "mic_by_ear": "Accorda a orecchio",
     "mic_unavailable": "Il microfono è occupato o non disponibile. Chiudi le altre app che lo usano e riprova.",
     "retry": "Riprova",
     "settings": "Impostazioni",
@@ -35,18 +17,15 @@
     "ref_use_mic": "Usa il microfono",
     "ref_hint": "Tieni premuta una corda nell’accordatore per sentirne la nota.",
     "set_a4": "Diapason",
-    "set_a4_desc": "Accordati con un pianoforte o la band. 440 Hz è lo standard; 432 e 442 sono comuni.",
     "set_a4_value": "A4 = %1$d Hz",
     "set_a4_lower": "Abbassa il diapason",
     "set_a4_raise": "Alza il diapason",
     "set_display": "Visualizzazione",
-    "set_display_desc": "Quadrante per accordare ogni giorno, Strobo per regolazioni fini, Campo per leggere da lontano, Traccia per vedere l’intonazione nel tempo.",
     "style_dial": "Quadrante",
     "style_strobe": "Strobo",
     "style_field": "Campo",
     "style_trace": "Traccia",
     "set_precision": "Precisione",
-    "set_precision_desc": "Quanto vicino basta per essere accordata. ±3 cent va bene per quasi tutti; ±1 per le regolazioni.",
     "precision_value": "±%1$d¢",
     "set_advance": "Passa alla corda successiva quando è accordata",
     "set_advance_desc": "In modalità Per corda.",
@@ -88,10 +67,7 @@
       "other": "Troppo alta · allenta di %1$d semitoni"
     },
     "hint_all_done": "Tutte le corde accordate",
-    "hint_too_noisy": {
-      "android": "Troppo rumore per sentire una nota chiara. Avvicina il telefono alla chitarra.",
-      "ios": "Troppo rumore per sentire una nota chiara. Avvicina il dispositivo alla chitarra."
-    },
+    "hint_too_noisy": "Troppo rumore per sentire una nota chiara. Avvicina il dispositivo alla chitarra.",
     "hint_not_a_string": "Sento %1$s, lontano da ogni corda di questa accordatura. Tocca la corda che stai accordando.",
     "hint_other_string": "Sembra la corda %1$d (%2$s)",
     "strobe_left": "Le strisce scorrono a sinistra · alza",
@@ -156,6 +132,8 @@
     },
     "NSMicrophoneUsageDescription": {
       "ios": "Plain Tuner ascolta il tuo strumento per misurarne l’intonazione. L’audio viene analizzato sul dispositivo e non viene mai registrato o inviato."
-    }
+    },
+    "undo": "Indietro",
+    "deleted_tuning": "%1$s eliminato"
   }
 }

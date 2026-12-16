@@ -40,4 +40,6 @@
     <string name="custom_lower">তার %1$d নামান</string>
     <string name="custom_raise">তার %1$d চড়ান</string>
     <string name="custom_play">তার %1$d বাজান</string>
+    <string name="undo">আনডু</string>
+    <string name="deleted_tuning">%1$s মুছে ফেলা হয়েছে</string>
 </resources>

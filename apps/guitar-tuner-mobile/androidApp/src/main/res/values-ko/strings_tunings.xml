@@ -40,4 +40,6 @@
     <string name="custom_lower">%1$d번 줄 낮추기</string>
     <string name="custom_raise">%1$d번 줄 높이기</string>
     <string name="custom_play">%1$d번 줄 소리 듣기</string>
+    <string name="undo">실행 취소</string>
+    <string name="deleted_tuning">%1$s 삭제됨</string>
 </resources>

@@ -10,18 +10,15 @@
     <string name="ref_use_mic">Utiliser plutôt le micro</string>
     <string name="ref_hint">Appuyez longuement sur une corde de l’accordeur pour entendre sa note.</string>
     <string name="set_a4">Diapason</string>
-    <string name="set_a4_desc">Calez-vous sur un piano ou un groupe. 440 Hz est la norme ; 432 et 442 sont courants.</string>
     <string name="set_a4_value">A4 = %1$d Hz</string>
     <string name="set_a4_lower">Baisser le diapason</string>
     <string name="set_a4_raise">Monter le diapason</string>
     <string name="set_display">Affichage</string>
-    <string name="set_display_desc">Cadran pour l’accordage courant, Strobe pour les réglages fins, Plein écran pour lire de loin, Courbe pour suivre la hauteur dans le temps.</string>
     <string name="style_dial">Cadran</string>
     <string name="style_strobe">Strobe</string>
     <string name="style_field">Plein écran</string>
     <string name="style_trace">Courbe</string>
     <string name="set_precision">Précision</string>
-    <string name="set_precision_desc">L’écart toléré pour être juste. ±3 cents conviennent à la plupart ; ±1 pour les réglages.</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">Passer à la corde suivante une fois juste</string>
     <string name="set_advance_desc">En mode Par corde.</string>

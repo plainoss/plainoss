@@ -2,28 +2,10 @@
   "locale": "ko",
   "entries": {
     "app_name": "Plain Tuner",
-    "app_title": "Plain Tuner",
-    "welcome_body": "줄을 튕기면 어느 쪽으로 돌릴지 보여 줍니다.",
-    "welcome_point_offline": "오프라인 작동, 계정 불필요",
-    "welcome_point_ads": "광고 없음, 앞으로도",
-    "welcome_point_private": {
-      "android": "소리는 휴대폰에서 분석되며 저장되거나 전송되지 않습니다",
-      "ios": "소리는 기기에서 분석되며 저장되거나 전송되지 않습니다"
-    },
-    "welcome_start": "튜닝 시작",
-    "welcome_mic_note": {
-      "android": "다음으로 휴대폰에서 마이크 접근 권한을 요청합니다.",
-      "ios": "다음으로 기기에서 마이크 접근 권한을 요청합니다."
-    },
     "mic_title": "튜너가 기타 소리를 들어야 합니다",
-    "mic_body": {
-      "android": "마이크 소리는 이 휴대폰에서 실시간으로 분석됩니다. 아무것도 녹음되거나 전송되지 않습니다.",
-      "ios": "마이크 소리는 이 기기에서 실시간으로 분석됩니다. 아무것도 녹음되거나 전송되지 않습니다."
-    },
     "mic_allow": "마이크 허용",
     "mic_open_settings": "설정 열기",
     "mic_blocked_note": "이 앱의 마이크 접근이 꺼져 있습니다. 시스템 설정에서 켜 주세요.",
-    "mic_by_ear": "귀로 튜닝하기",
     "mic_unavailable": "마이크가 사용 중이거나 사용할 수 없습니다. 마이크를 쓰는 다른 앱을 닫고 다시 시도하세요.",
     "retry": "다시 시도",
     "settings": "설정",
@@ -35,18 +17,15 @@
     "ref_use_mic": "마이크 사용",
     "ref_hint": "튜너에서 줄을 길게 누르면 음을 들을 수 있습니다.",
     "set_a4": "기준 피치",
-    "set_a4_desc": "피아노나 밴드에 맞추세요. 440 Hz가 표준이며 432, 442도 많이 씁니다.",
     "set_a4_value": "A4 = %1$d Hz",
     "set_a4_lower": "기준 피치 낮추기",
     "set_a4_raise": "기준 피치 높이기",
     "set_display": "표시 방식",
-    "set_display_desc": "평소 튜닝엔 다이얼, 정밀한 셋업엔 스트로브, 멀리서 볼 땐 필드, 시간에 따른 음정 변화는 트레이스.",
     "style_dial": "다이얼",
     "style_strobe": "스트로브",
     "style_field": "필드",
     "style_trace": "트레이스",
     "set_precision": "정밀도",
-    "set_precision_desc": "어느 정도 가까우면 맞은 것으로 볼지 정합니다. 대부분 ±3센트, 셋업 작업엔 ±1.",
     "precision_value": "±%1$d¢",
     "set_advance": "맞으면 다음 줄로 이동",
     "set_advance_desc": "줄 선택 모드에서 적용됩니다.",
@@ -84,10 +63,7 @@
       "other": "너무 높음 · %1$d반음 풀어 주세요"
     },
     "hint_all_done": "모든 줄 튜닝 완료",
-    "hint_too_noisy": {
-      "android": "주변이 시끄러워 음을 정확히 들을 수 없습니다. 휴대폰을 기타에 더 가까이 대세요.",
-      "ios": "주변이 시끄러워 음을 정확히 들을 수 없습니다. 기기를 기타에 더 가까이 대세요."
-    },
+    "hint_too_noisy": "주변이 시끄러워 음을 정확히 들을 수 없습니다. 기기를 기타에 더 가까이 대세요.",
     "hint_not_a_string": "%1$s 감지: 이 튜닝의 어느 줄과도 멀리 떨어져 있습니다. 튜닝 중인 줄을 탭하세요.",
     "hint_other_string": "%1$d번 줄(%2$s)인 것 같습니다",
     "strobe_left": "줄무늬가 왼쪽으로 흐름 · 올리세요",
@@ -150,6 +126,8 @@
     },
     "NSMicrophoneUsageDescription": {
       "ios": "Plain Tuner는 악기의 음높이를 측정하기 위해 소리를 듣습니다. 오디오는 기기에서 분석되며 녹음되거나 전송되지 않습니다."
-    }
+    },
+    "undo": "실행 취소",
+    "deleted_tuning": "%1$s 삭제됨"
   }
 }

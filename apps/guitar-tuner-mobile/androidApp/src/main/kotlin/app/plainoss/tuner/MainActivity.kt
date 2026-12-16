@@ -81,10 +81,6 @@ class MainActivity : ComponentActivity() {
 
             // Permission can change in system settings while the app is in the background.
             LaunchedEffect(foreground) { if (foreground) refreshMic() }
-            // Returning users with an expired one-time grant are asked once per launch.
-            LaunchedEffect(state.loaded, settings.onboarded, mic) {
-                if (state.loaded && settings.onboarded && mic == MicAccess.CanAsk && !autoAsked) askMic()
-            }
             val dark = when (settings.theme) {
                 ThemeChoice.System -> isSystemInDarkTheme()
                 ThemeChoice.Light -> false

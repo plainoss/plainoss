@@ -83,8 +83,14 @@ private fun pluralString(@PluralsRes id: Int, count: Int): String =
 
 /** Screen-reader summary of the reading. */
 @Composable
-internal fun readingDescription(a11y: ReadingA11y): String = when (a11y) {
+internal fun readingDescription(a11y: ReadingA11y, hint: TunerHint): String = when (a11y) {
     ReadingA11y.NoSignal -> stringResource(R.string.a11y_no_signal)
+    ReadingA11y.TooNoisy -> stringResource(R.string.hint_too_noisy)
+    is ReadingA11y.Unmatched -> stringResource(R.string.hint_not_a_string, a11y.noteName)
+    is ReadingA11y.OtherString ->
+        if (hint is TunerHint.OtherString) stringResource(R.string.hint_other_string, hint.stringNumber, hint.noteName)
+        else a11y.noteName
+    is ReadingA11y.TooHigh -> "${a11y.noteName}, ${pluralString(R.plurals.hint_too_high, a11y.semitones)}"
     is ReadingA11y.InTune -> stringResource(R.string.a11y_in_tune, a11y.noteName)
     is ReadingA11y.Flat -> stringResource(R.string.a11y_flat, a11y.noteName, a11y.roundedCents)
     is ReadingA11y.Sharp -> stringResource(R.string.a11y_sharp, a11y.noteName, a11y.roundedCents)

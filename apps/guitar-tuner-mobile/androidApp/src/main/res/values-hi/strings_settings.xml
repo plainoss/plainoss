@@ -10,18 +10,15 @@
     <string name="ref_use_mic">माइक्रोफ़ोन इस्तेमाल करें</string>
     <string name="ref_hint">ट्यूनर पर किसी तार को देर तक दबाकर उसका सुर सुनें।</string>
     <string name="set_a4">रेफ़रेंस पिच</string>
-    <string name="set_a4_desc">पियानो या बैंड से मिलाएँ। 440 Hz मानक है; 432 और 442 भी आम हैं।</string>
     <string name="set_a4_value">A4 = %1$d Hz</string>
     <string name="set_a4_lower">रेफ़रेंस पिच घटाएँ</string>
     <string name="set_a4_raise">रेफ़रेंस पिच बढ़ाएँ</string>
     <string name="set_display">डिस्प्ले</string>
-    <string name="set_display_desc">रोज़ की ट्यूनिंग के लिए डायल, बारीक सेटअप के लिए स्ट्रोब, दूर से पढ़ने के लिए फ़ील्ड, समय के साथ पिच देखने के लिए ट्रेस।</string>
     <string name="style_dial">डायल</string>
     <string name="style_strobe">स्ट्रोब</string>
     <string name="style_field">फ़ील्ड</string>
     <string name="style_trace">ट्रेस</string>
     <string name="set_precision">सटीकता</string>
-    <string name="set_precision_desc">कितना पास होने पर ट्यून माना जाए। ज़्यादातर के लिए ±3 सेंट ठीक है; सेटअप के लिए ±1।</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">ट्यून होने पर अगले तार पर जाएँ</string>
     <string name="set_advance_desc">“तार चुनें” मोड में।</string>

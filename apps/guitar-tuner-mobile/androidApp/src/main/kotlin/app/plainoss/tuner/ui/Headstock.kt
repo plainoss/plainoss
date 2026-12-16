@@ -5,6 +5,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -16,7 +17,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -98,7 +101,8 @@ private fun ThreePlusThree(
                 lineTo(mid + half * 0.85f, nutY)
                 close()
             }
-            drawPath(body, c.surface)
+            drawPath(body, if (c.isDark) c.surface else c.surface2)
+            drawPath(body, c.track, style = Stroke(1.5.dp.toPx()))
             val nutL = mid - half * 0.7f
             val nutR = mid + half * 0.7f
             drawLine(Color(0xFFC9C2B0), Offset(nutL - 4.dp.toPx(), nutY), Offset(nutR + 4.dp.toPx(), nutY), 5.dp.toPx(), cap = StrokeCap.Round)
@@ -153,7 +157,13 @@ private fun Peg(
             Modifier.fillMaxSize()
                 .clip(CircleShape)
                 .background(fill)
-                .then(if (isActive) Modifier.border(2.5.dp, c.onSurface, CircleShape) else Modifier)
+                .then(
+                    when {
+                        isActive -> Modifier.border(2.5.dp, c.onSurface, CircleShape)
+                        !c.isDark -> Modifier.border(1.dp, c.track.copy(alpha = 0.6f), CircleShape)
+                        else -> Modifier
+                    },
+                )
                 .combinedClickable(role = Role.Button, onLongClick = { onPlay(index) }, onClick = { onSelect(index) })
                 .semantics {
                     contentDescription = description
@@ -198,32 +208,60 @@ private fun PegRow(
     modifier: Modifier,
 ) {
     val c = LocalTunerColors.current
-    Row(modifier.fillMaxWidth().widthIn(max = 420.dp), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) {
-        val order = if (leftHanded) tuning.notes.indices.reversed() else tuning.notes.indices
-        order.forEach { i ->
-            val midi = tuning.notes[i]
-            val isDone = done.getOrElse(i) { false }
-            val isActive = i == active
-            val number = tuning.stringNumber(i)
-            val description = if (isDone) stringResource(R.string.a11y_string_done, number, naming.name(midi))
-            else stringResource(R.string.a11y_string, number, naming.name(midi))
-            Column(
-                Modifier.weight(1f)
-                    .widthIn(max = 54.dp)
-                    .heightIn(min = 56.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(if (isDone) c.tuned.copy(alpha = 0.2f).compositeOverSurface(c.surface) else c.surface)
-                    .then(if (isActive) Modifier.border(2.dp, c.onSurface, RoundedCornerShape(14.dp)) else Modifier)
-                    .combinedClickable(role = Role.Button, onLongClick = { onPlay(i) }, onClick = { onSelect(i) })
-                    .semantics {
-                        contentDescription = description
-                        selected = isActive
-                    },
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Text(naming.letter(NoteName.of(midi).pitchClass), color = if (isDone) c.tuned else c.onSurface, fontWeight = FontWeight.Black, fontSize = 16.sp)
-                Text("$number", color = c.muted, fontSize = 10.sp)
+    val pegWidth = if (tuning.strings <= 5) 54.dp else 48.dp
+    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Row(
+            Modifier.horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        ) {
+            val order = if (leftHanded) tuning.notes.indices.reversed() else tuning.notes.indices
+            order.forEach { i ->
+                val midi = tuning.notes[i]
+                val isDone = done.getOrElse(i) { false }
+                val isActive = i == active
+                val number = tuning.stringNumber(i)
+                val description = if (isDone) stringResource(R.string.a11y_string_done, number, naming.name(midi))
+                else stringResource(R.string.a11y_string, number, naming.name(midi))
+                Box(
+                    Modifier.width(pegWidth)
+                        .heightIn(min = 56.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(if (isDone) c.tuned.copy(alpha = 0.2f).compositeOverSurface(c.surface) else c.surface)
+                        .then(
+                            when {
+                                isActive -> Modifier.border(2.dp, c.onSurface, RoundedCornerShape(14.dp))
+                                !c.isDark -> Modifier.border(1.dp, c.track.copy(alpha = 0.6f), RoundedCornerShape(14.dp))
+                                else -> Modifier
+                            },
+                        )
+                        .combinedClickable(role = Role.Button, onLongClick = { onPlay(i) }, onClick = { onSelect(i) })
+                        .semantics {
+                            contentDescription = description
+                            selected = isActive
+                        },
+                ) {
+                    Column(
+                        Modifier.align(Alignment.Center),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Text(naming.letter(NoteName.of(midi).pitchClass), color = if (isDone) c.tuned else c.onSurface, fontWeight = FontWeight.Black, fontSize = 16.sp)
+                        Text("$number", color = c.muted, fontSize = 10.sp)
+                    }
+                    if (isDone) {
+                        Canvas(Modifier.align(Alignment.TopEnd).size(18.dp)) {
+                            val pad = 5.dp.toPx()
+                            val w = size.width - 2 * pad
+                            val h = size.height - 2 * pad
+                            val p = Path().apply {
+                                moveTo(pad, pad + h * 0.55f)
+                                lineTo(pad + w * 0.38f, pad + h * 0.9f)
+                                lineTo(pad + w, pad + h * 0.15f)
+                            }
+                            drawPath(p, c.tuned, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round))
+                        }
+                    }
+                }
             }
         }
     }

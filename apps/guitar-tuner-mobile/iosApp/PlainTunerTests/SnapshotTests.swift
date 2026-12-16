@@ -81,7 +81,6 @@ final class SnapshotTests: XCTestCase {
                     TunerRootView(
                         state: state,
                         mic: .granted,
-                        micRefused: false,
                         navPath: .constant([]),
                         onAction: { _ in },
                         onRequestMic: {},
@@ -183,7 +182,6 @@ final class SnapshotTests: XCTestCase {
                     TunerRootView(
                         state: st,
                         mic: .granted,
-                        micRefused: false,
                         navPath: .constant([]),
                         onAction: { _ in },
                         onRequestMic: {},
@@ -211,5 +209,93 @@ final class SnapshotTests: XCTestCase {
         let done6 = TunerStrings.doneTitle(stringsCount: 6)
         XCTAssertFalse(done6.contains("%"))
         XCTAssertTrue(done6.contains("6"))
+    }
+
+    func testUnmatchedA11yNeverAnnouncesCentsSharp() {
+        let reading = TunerReading(
+            hasSignal: true,
+            levelDb: -22,
+            targetIndex: nil,
+            noteMidi: KotlinInt(int: 54),
+            cents: 0.0,
+            hz: KotlinDouble(double: 185.0),
+            heardMidi: KotlinInt(int: 54),
+            state: .idle,
+            unmatched: true,
+            otherString: nil,
+            noisy: false
+        )
+        let a11y = TunerDisplayMath.shared.resolveReadingA11y(reading: reading, naming: .english)
+        let hint = TunerDisplayMath.shared.resolveHint(
+            reading: reading,
+            tuning: Tunings.shared.default,
+            mode: .auto,
+            selected: 0,
+            lockedCurrent: false,
+            allDone: false,
+            naming: .english
+        )
+        let desc = TunerStrings.readingA11yText(a11y, hint: hint)
+        XCTAssertFalse(desc.contains("cents sharp"))
+        XCTAssertTrue(desc.contains("F♯3") || desc.contains("F#3"))
+    }
+
+    @MainActor
+    func testZeroGateMicPromptAndA4BadgeSnapshots() throws {
+        let bass5 = Tunings.shared.find(id: "bass5", custom: []) ?? Tunings.shared.default
+        let settings = TunerSettings(
+            a4: 432,
+            tuningId: bass5.id,
+            mode: .pick,
+            style: .dial,
+            toleranceCents: 3,
+            autoAdvance: true,
+            haptics: true,
+            lockSound: false,
+            keepScreenOn: true,
+            tone: .pluck,
+            theme: .dark,
+            naming: .english,
+            leftHanded: false,
+            onboarded: false,
+            recentTunings: []
+        )
+        let state = TunerUiState(
+            tuning: bass5,
+            reading: TunerReading(
+                hasSignal: false,
+                levelDb: -120,
+                targetIndex: KotlinInt(int: 0),
+                noteMidi: bass5.notes[0],
+                cents: 0.0,
+                hz: nil,
+                heardMidi: nil,
+                state: .idle,
+                unmatched: false,
+                otherString: nil,
+                noisy: false
+            ),
+            done: [true, false, true, false, false].map { KotlinBoolean(bool: $0) },
+            selected: 0,
+            lockCount: 2,
+            history: KotlinFloatArray(size: 0),
+            settings: settings,
+            customTunings: [],
+            loaded: true,
+            problem: .none,
+            screen: .tuner
+        )
+        for device in SnapshotDevice.allCases {
+            try SnapshotHarness.capture(name: "07-zero-gate-a4", device: device, preset: .dark, testCase: self) {
+                TunerRootView(
+                    state: state,
+                    mic: .canAsk,
+                    navPath: .constant([]),
+                    onAction: { _ in },
+                    onRequestMic: {},
+                    onOpenSettings: {}
+                )
+            }
+        }
     }
 }

@@ -121,7 +121,18 @@ class TunerStoreTest {
             ),
         )
         advanceUntilIdle()
-        assertEquals(sanitized.trim(), store.state.value.customTunings.single().name)
+        val savedCustom = store.state.value.customTunings.single()
+        assertEquals(sanitized.trim(), savedCustom.name)
+
+        store.dispatch(TunerUiAction.DeleteCustomTuning(savedCustom.id))
+        advanceUntilIdle()
+        assertTrue(store.state.value.customTunings.isEmpty())
+        assertEquals(Tunings.default.id, store.state.value.settings.tuningId)
+
+        store.dispatch(TunerUiAction.RestoreCustomTuning(savedCustom, select = true))
+        advanceUntilIdle()
+        assertEquals(listOf(savedCustom), store.state.value.customTunings)
+        assertEquals(savedCustom.id, store.state.value.settings.tuningId)
 
         collectJob.cancel()
         store.close()
@@ -163,6 +174,38 @@ class TunerStoreTest {
             TunerDisplayMath.resolveReadingA11y(signalReading.copy(cents = 1.0, state = PitchState.InTune), NoteNaming.English),
         )
         assertEquals(ReadingA11y.NoSignal, TunerDisplayMath.resolveReadingA11y(idleReading, NoteNaming.English))
+        assertEquals(
+            ReadingA11y.TooNoisy,
+            TunerDisplayMath.resolveReadingA11y(idleReading.copy(noisy = true), NoteNaming.English),
+        )
+        assertEquals(
+            ReadingA11y.Unmatched("F♯3"),
+            TunerDisplayMath.resolveReadingA11y(
+                TunerReading(hasSignal = true, noteMidi = 54, heardMidi = 54, cents = 0.0, state = PitchState.Idle, unmatched = true),
+                NoteNaming.English,
+            ),
+        )
+        assertEquals(
+            ReadingA11y.Unmatched("G3"),
+            TunerDisplayMath.resolveReadingA11y(
+                signalReading.copy(cents = 0.0, state = PitchState.Idle),
+                NoteNaming.English,
+            ),
+        )
+        assertEquals(
+            ReadingA11y.TooHigh("G3", 2),
+            TunerDisplayMath.resolveReadingA11y(
+                signalReading.copy(cents = 200.0, state = PitchState.Sharp),
+                NoteNaming.English,
+            ),
+        )
+        assertEquals(
+            ReadingA11y.OtherString("A2"),
+            TunerDisplayMath.resolveReadingA11y(
+                signalReading.copy(heardMidi = 45, otherString = 1, state = PitchState.Sharp),
+                NoteNaming.English,
+            ),
+        )
 
         val hint = TunerDisplayMath.resolveHint(
             reading = signalReading.copy(cents = 120.0, state = PitchState.Sharp),

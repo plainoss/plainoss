@@ -1,6 +1,8 @@
 package app.plainoss.tuner.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -14,14 +16,19 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -42,6 +49,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -64,15 +72,20 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.plainoss.foundation.WindowWidthClass
+import app.plainoss.foundation.compose.rememberReducedMotion
+import app.plainoss.foundation.compose.rememberWindowWidthClass
 import app.plainoss.tuner.R
 import app.plainoss.tuner.music.Instrument
 import app.plainoss.tuner.music.NoteName
 import app.plainoss.tuner.music.NoteNaming
+import app.plainoss.tuner.music.Pitches
 import app.plainoss.tuner.music.Tuning
 import app.plainoss.tuner.music.Tunings
 import app.plainoss.tuner.state.DetectMode
 import app.plainoss.tuner.state.DisplayStyle
 import app.plainoss.tuner.state.InputProblem
+import app.plainoss.tuner.state.MicAccess
 import app.plainoss.tuner.state.TunerDisplayMath
 import app.plainoss.tuner.state.TunerRoute
 import app.plainoss.tuner.state.TunerSettings
@@ -81,24 +94,40 @@ import app.plainoss.tuner.state.TunerUiState
 import app.plainoss.tuner.ui.display.DialDisplay
 import app.plainoss.tuner.ui.display.DisplayModel
 import app.plainoss.tuner.ui.display.FieldDisplay
-import app.plainoss.tuner.ui.display.ListeningDot
+import app.plainoss.tuner.ui.display.ListeningStatusPill
 import app.plainoss.tuner.ui.display.StrobeDisplay
 import app.plainoss.tuner.ui.display.TraceDisplay
 import app.plainoss.tuner.ui.theme.LocalTunerColors
 import kotlinx.coroutines.delay
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun TunerScreen(
     state: TunerUiState,
-    micGranted: Boolean,
+    mic: MicAccess,
     onAction: (TunerUiAction) -> Unit,
     onRequestMic: () -> Unit,
+    onOpenSystemSettings: () -> Unit,
 ) {
     val c = LocalTunerColors.current
+    val reducedMotion = rememberReducedMotion()
+    val widthClass = rememberWindowWidthClass()
     val settings = state.settings
     val custom = state.customTunings
     val problem = state.problem
+    val micGranted = mic == MicAccess.Granted
+    val nonDefaultA4 = settings.a4 != Pitches.DEFAULT_A4.toInt()
+    val showListeningPill = micGranted && problem == InputProblem.None
     var sheetOpen by remember { mutableStateOf(false) }
+    var undoDeleted by remember { mutableStateOf<Pair<Tuning, Boolean>?>(null) }
+    var undoToken by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(undoToken) {
+        if (undoDeleted != null) {
+            delay(UNDO_TIMEOUT_MS)
+            undoDeleted = null
+        }
+    }
 
     // The "all in tune" banner shows once per tune-up, hides itself, and needs no tap: the
     // player's hands are on the guitar. It returns only after a fresh start (nothing checked).
@@ -119,8 +148,8 @@ internal fun TunerScreen(
     // A short green flash on every lock, visible from a mic stand where haptics cannot be felt.
     val flash = remember { Animatable(0f) }
     var lastLock by rememberSaveable { mutableStateOf(state.lockCount) }
-    LaunchedEffect(state.lockCount) {
-        if (state.lockCount > lastLock) {
+    LaunchedEffect(state.lockCount, reducedMotion) {
+        if (state.lockCount > lastLock && !reducedMotion) {
             flash.snapTo(1f)
             flash.animateTo(0f, tween(450))
         }
@@ -145,7 +174,7 @@ internal fun TunerScreen(
         reading = r,
         hint = hintText(hint),
         strobeHint = strobeHintText(strobeHint),
-        description = readingDescription(a11y),
+        description = readingDescription(a11y, hint),
         toleranceCents = settings.toleranceCents,
         naming = settings.naming,
         history = state.history,
@@ -155,10 +184,21 @@ internal fun TunerScreen(
         Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f)) { TuningChip(state.tuning, settings, onClick = { sheetOpen = true }) }
-            if (micGranted && problem == InputProblem.None) {
-                ListeningDot(r.levelDb, r.hasSignal, Modifier.padding(end = 8.dp))
+        Row(
+            Modifier.fillMaxWidth().padding(top = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Box(Modifier.weight(1f)) {
+                TuningChip(state.tuning, settings, onClick = { sheetOpen = true })
+            }
+            if (widthClass != WindowWidthClass.Compact) {
+                if (showListeningPill) {
+                    ListeningStatusPill(r.levelDb, r.hasSignal)
+                }
+                if (nonDefaultA4) {
+                    A4Badge(settings.a4) { onAction(TunerUiAction.NavigateTo(TunerRoute.Settings)) }
+                }
             }
             IconButton(
                 onClick = { onAction(TunerUiAction.NavigateTo(TunerRoute.Reference)) },
@@ -166,7 +206,6 @@ internal fun TunerScreen(
             ) {
                 Icon(TunerIcons.Speaker, stringResource(R.string.ref_title), tint = c.onSurface, modifier = Modifier.size(20.dp))
             }
-            Spacer(Modifier.size(6.dp))
             IconButton(
                 onClick = { onAction(TunerUiAction.NavigateTo(TunerRoute.Settings)) },
                 colors = IconButtonDefaults.iconButtonColors(containerColor = c.surface),
@@ -174,13 +213,29 @@ internal fun TunerScreen(
                 Icon(TunerIcons.Settings, stringResource(R.string.settings), tint = c.onSurface, modifier = Modifier.size(20.dp))
             }
         }
+        if (widthClass == WindowWidthClass.Compact && (showListeningPill || nonDefaultA4)) {
+            FlowRow(
+                Modifier.fillMaxWidth().padding(top = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (showListeningPill) {
+                    ListeningStatusPill(r.levelDb, r.hasSignal)
+                }
+                if (nonDefaultA4) {
+                    A4Badge(settings.a4) { onAction(TunerUiAction.NavigateTo(TunerRoute.Settings)) }
+                }
+            }
+        }
         if (problem == InputProblem.MicUnavailable) {
             ProblemBanner(onRetry = { onAction(TunerUiAction.StartListening) })
         } else if (!micGranted) {
+            val blocked = mic == MicAccess.Blocked
             ProblemBanner(
-                text = stringResource(R.string.mic_title),
-                action = stringResource(R.string.mic_allow),
-                onRetry = onRequestMic,
+                text = stringResource(if (blocked) R.string.mic_blocked_note else R.string.mic_title),
+                action = stringResource(if (blocked) R.string.mic_open_settings else R.string.mic_allow),
+                onRetry = if (blocked) onOpenSystemSettings else onRequestMic,
             )
         }
         BoxWithConstraints(
@@ -189,21 +244,17 @@ internal fun TunerScreen(
                     drawRoundRect(c.tuned.copy(alpha = 0.22f * flash.value), cornerRadius = CornerRadius(28.dp.toPx()))
                 }
             },
+            contentAlignment = Alignment.Center,
         ) {
-            // Landscape phones: display on the left, mode switch and strings on the right.
-            val landscape = maxWidth > maxHeight && maxWidth > 560.dp
+            val split = widthClass == WindowWidthClass.Expanded || (maxWidth > maxHeight && maxWidth > 560.dp)
             val compact = maxHeight < 460.dp
             val m = model.copy(compact = compact)
-            // Gauges, note names, cents and the headstock picture an instrument, so they keep
-            // left-to-right layout in Arabic and Urdu; the hint text itself follows its script direction.
             val display: @Composable (Modifier) -> Unit = { mod ->
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                    when (settings.style) {
-                        DisplayStyle.Dial -> DialDisplay(m, mod)
-                        DisplayStyle.Strobe -> StrobeDisplay(m, mod)
-                        DisplayStyle.Field -> FieldDisplay(m, mod.padding(vertical = 10.dp))
-                        DisplayStyle.Trace -> TraceDisplay(m, mod)
-                    }
+                when (settings.style) {
+                    DisplayStyle.Dial -> DialDisplay(m, mod)
+                    DisplayStyle.Strobe -> StrobeDisplay(m, mod)
+                    DisplayStyle.Field -> FieldDisplay(m, mod.padding(vertical = 10.dp))
+                    DisplayStyle.Trace -> TraceDisplay(m, mod)
                 }
             }
             val controls: @Composable () -> Unit = {
@@ -222,13 +273,20 @@ internal fun TunerScreen(
                     )
                 }
             }
-            if (landscape) {
-                Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
+            if (split) {
+                Row(
+                    Modifier.fillMaxSize().widthIn(max = 1040.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
                     display(Modifier.weight(1.1f).fillMaxHeight())
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) { controls() }
                 }
             } else {
-                Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(
+                    Modifier.fillMaxSize().widthIn(max = if (widthClass == WindowWidthClass.Medium) 600.dp else 520.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
                     display(Modifier.weight(1f).fillMaxWidth())
                     controls()
                 }
@@ -242,11 +300,23 @@ internal fun TunerScreen(
             custom = custom,
             naming = settings.naming,
             recent = settings.recentTunings.mapNotNull { Tunings.find(it, custom) },
+            undoTuning = undoDeleted?.first,
+            onUndo = {
+                val deleted = undoDeleted
+                undoDeleted = null
+                if (deleted != null) {
+                    onAction(TunerUiAction.RestoreCustomTuning(deleted.first, select = deleted.second))
+                }
+            },
             onPick = {
                 onAction(TunerUiAction.SelectTuning(it.id))
                 sheetOpen = false
             },
-            onDelete = { onAction(TunerUiAction.DeleteCustomTuning(it.id)) },
+            onDelete = { t ->
+                undoDeleted = t to (t.id == state.tuning.id)
+                undoToken++
+                onAction(TunerUiAction.DeleteCustomTuning(t.id))
+            },
             onNew = {
                 sheetOpen = false
                 onAction(TunerUiAction.NavigateTo(TunerRoute.CustomTuning))
@@ -256,23 +326,71 @@ internal fun TunerScreen(
     }
     // Below the top bar, over the display, so it never hides the pegs.
     Box(Modifier.fillMaxSize().safeDrawingPadding().padding(top = 52.dp), contentAlignment = Alignment.TopCenter) {
-        AnimatedVisibility(showDone, enter = fadeIn() + slideInVertically { -it / 2 }, exit = fadeOut()) {
+        AnimatedVisibility(
+            showDone,
+            enter = if (reducedMotion) EnterTransition.None else fadeIn() + slideInVertically { -it / 2 },
+            exit = if (reducedMotion) ExitTransition.None else fadeOut(),
+        ) {
             DoneBanner(state.tuning, settings.a4, onAgain = {
                 showDone = false
                 onAction(TunerUiAction.TuneAgain)
             })
         }
     }
+    if (!sheetOpen && undoDeleted != null) {
+        Box(
+            Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 16.dp, vertical = 16.dp),
+            contentAlignment = Alignment.BottomCenter,
+        ) {
+            UndoBanner(
+                tuning = undoDeleted!!.first,
+                onUndo = {
+                    val deleted = undoDeleted
+                    undoDeleted = null
+                    if (deleted != null) {
+                        onAction(TunerUiAction.RestoreCustomTuning(deleted.first, select = deleted.second))
+                    }
+                },
+            )
+        }
+    }
 }
 
 private const val DONE_BANNER_MS = 3500L
+private const val UNDO_TIMEOUT_MS = 6000L
+
+@Composable
+private fun A4Badge(a4: Int, onClick: () -> Unit) {
+    val c = LocalTunerColors.current
+    Box(
+        Modifier.defaultMinSize(minHeight = 48.dp)
+            .clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            stringResource(R.string.set_a4_value, a4),
+            fontFamily = FontFamily.Monospace,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = c.flat,
+            maxLines = 1,
+            modifier = Modifier
+                .clip(RoundedCornerShape(50))
+                .background(c.surface)
+                .border(1.dp, c.flat.copy(alpha = 0.6f), RoundedCornerShape(50))
+                .padding(horizontal = 10.dp, vertical = 5.dp),
+        )
+    }
+}
 
 @Composable
 private fun TuningChip(tuning: Tuning, settings: TunerSettings, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val c = LocalTunerColors.current
     Row(
-        modifier.clip(RoundedCornerShape(50))
+        modifier.defaultMinSize(minHeight = 44.dp)
+            .clip(RoundedCornerShape(50))
             .background(c.surface)
+            .then(if (!c.isDark) Modifier.border(1.dp, c.track.copy(alpha = 0.4f), RoundedCornerShape(50)) else Modifier)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -319,13 +437,16 @@ private fun ProblemBanner(
     Row(
         Modifier.padding(top = 10.dp)
             .fillMaxWidth()
+            .widthIn(max = 640.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(c.surface)
-            .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+            .then(if (!c.isDark) Modifier.border(1.dp, c.track.copy(alpha = 0.45f), RoundedCornerShape(14.dp)) else Modifier)
+            .padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(text, color = c.onSurface, fontSize = 13.sp, modifier = Modifier.weight(1f))
-        TextButton(onClick = onRetry) { Text(action) }
+        TextButton(onClick = onRetry, modifier = Modifier.heightIn(min = 48.dp)) { Text(action) }
     }
 }
 
@@ -336,6 +457,8 @@ private fun TuningsSheet(
     custom: List<Tuning>,
     recent: List<Tuning>,
     naming: NoteNaming,
+    undoTuning: Tuning?,
+    onUndo: () -> Unit,
     onPick: (Tuning) -> Unit,
     onDelete: (Tuning) -> Unit,
     onNew: () -> Unit,
@@ -344,50 +467,85 @@ private fun TuningsSheet(
     val c = LocalTunerColors.current
     var instrument by remember { mutableStateOf(current.instrument) }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = c.surface) {
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.tuning_title), fontWeight = FontWeight.Bold, fontSize = 20.sp, color = c.onSurface, modifier = Modifier.weight(1f))
-            }
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
-                Instrument.entries.forEachIndexed { i, ins ->
-                    SegmentedButton(
-                        selected = instrument == ins,
-                        onClick = { instrument = ins },
-                        shape = SegmentedButtonDefaults.itemShape(i, Instrument.entries.size),
-                        icon = {},
-                    ) { Text(instrumentName(ins), fontSize = 13.sp) }
+        Box(Modifier.fillMaxWidth()) {
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = if (undoTuning != null) 88.dp else 24.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.tuning_title), fontWeight = FontWeight.Bold, fontSize = 20.sp, color = c.onSurface, modifier = Modifier.weight(1f))
                 }
-            }
-            if (recent.isNotEmpty()) {
-                Text(stringResource(R.string.recent_tunings).uppercase(), fontSize = 11.sp, letterSpacing = 1.sp, color = c.muted, modifier = Modifier.padding(start = 4.dp, bottom = 6.dp))
-                Row(Modifier.horizontalScroll(rememberScrollState()).padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    recent.forEach { t ->
-                        Column(
-                            Modifier.clip(RoundedCornerShape(14.dp))
-                                .background(c.surface2)
-                                .clickable(role = Role.Button) { onPick(t) }
-                                .padding(horizontal = 14.dp, vertical = 9.dp),
-                        ) {
-                            Text(tuningName(t), color = c.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                            Text(t.notes.joinToString(" ") { naming.letter(NoteName.of(it).pitchClass) }, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = c.muted)
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+                    Instrument.entries.forEachIndexed { i, ins ->
+                        SegmentedButton(
+                            selected = instrument == ins,
+                            onClick = { instrument = ins },
+                            shape = SegmentedButtonDefaults.itemShape(i, Instrument.entries.size),
+                            icon = {},
+                        ) { Text(instrumentName(ins), fontSize = 13.sp) }
+                    }
+                }
+                if (recent.isNotEmpty()) {
+                    Text(stringResource(R.string.recent_tunings), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = c.muted, modifier = Modifier.padding(start = 4.dp, bottom = 6.dp))
+                    Row(Modifier.horizontalScroll(rememberScrollState()).padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        recent.forEach { t ->
+                            Column(
+                                Modifier.clip(RoundedCornerShape(14.dp))
+                                    .background(c.surface2)
+                                    .clickable(role = Role.Button) { onPick(t) }
+                                    .padding(horizontal = 14.dp, vertical = 9.dp),
+                            ) {
+                                Text(tuningName(t), color = c.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                                Text(t.notes.joinToString(" ") { naming.letter(NoteName.of(it).pitchClass) }, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = c.muted)
+                            }
                         }
                     }
                 }
+                Tunings.presets(instrument).forEach { t -> TuningRow(t, t == current, naming, onPick, onDelete = null) }
+                val mine = custom.filter { it.instrument == instrument }
+                if (mine.isNotEmpty()) {
+                    Text(stringResource(R.string.your_tunings), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = c.muted, modifier = Modifier.padding(start = 12.dp, top = 14.dp, bottom = 4.dp))
+                    mine.forEach { t -> TuningRow(t, t.id == current.id, naming, onPick, onDelete) }
+                }
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = onNew).padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Icon(TunerIcons.Add, null, tint = c.tuned)
+                    Text(stringResource(R.string.new_custom), color = c.tuned, fontWeight = FontWeight.SemiBold)
+                }
             }
-            Tunings.presets(instrument).forEach { t -> TuningRow(t, t == current, naming, onPick, onDelete = null) }
-            val mine = custom.filter { it.instrument == instrument }
-            if (mine.isNotEmpty()) {
-                Text(stringResource(R.string.your_tunings).uppercase(), fontSize = 11.sp, letterSpacing = 1.sp, color = c.muted, modifier = Modifier.padding(start = 12.dp, top = 14.dp, bottom = 4.dp))
-                mine.forEach { t -> TuningRow(t, t.id == current.id, naming, onPick, onDelete) }
+            if (undoTuning != null) {
+                Box(Modifier.align(Alignment.BottomCenter).padding(horizontal = 16.dp, vertical = 16.dp)) {
+                    UndoBanner(tuning = undoTuning, onUndo = onUndo)
+                }
             }
-            Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = onNew).padding(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Icon(TunerIcons.Add, null, tint = c.tuned)
-                Text(stringResource(R.string.new_custom), color = c.tuned, fontWeight = FontWeight.SemiBold)
-            }
+        }
+    }
+}
+
+@Composable
+private fun UndoBanner(tuning: Tuning, onUndo: () -> Unit) {
+    val c = LocalTunerColors.current
+    Row(
+        Modifier.widthIn(max = 480.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(c.surface2)
+            .border(1.dp, c.track.copy(alpha = 0.5f), RoundedCornerShape(14.dp))
+            .padding(start = 14.dp, end = 6.dp, top = 4.dp, bottom = 4.dp)
+            .semantics { liveRegion = LiveRegionMode.Polite },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            stringResource(R.string.deleted_tuning, tuningName(tuning)),
+            color = c.onSurface,
+            fontSize = 13.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        TextButton(onClick = onUndo, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.undo), fontWeight = FontWeight.SemiBold)
         }
     }
 }

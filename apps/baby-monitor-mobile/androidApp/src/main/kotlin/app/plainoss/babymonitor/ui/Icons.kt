@@ -12,12 +12,15 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
 /** The app's line icons, drawn from 24×24 SVG paths so no icon library is needed. */
-enum class BmIcon(val d: String, val filled: Boolean = false) {
+enum class BmIcon(val d: String, val filled: Boolean = false, val autoMirror: Boolean = false) {
     CRIB("M3 5v15M21 5v15M3 16h18M3 9h18M7 9v7M11 9v7M15 9v7M19 9v7"),
     EAR("M6 8.5a6 6 0 1 1 12 0c0 3.5-3 4.5-3 7.5a3 3 0 0 1-5.5 1.6M9 9a3 3 0 0 1 6 0c0 1.5-1.2 2-1.7 3"),
     MIC("M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3"),
@@ -30,8 +33,8 @@ enum class BmIcon(val d: String, val filled: Boolean = false) {
     EXPAND("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"),
     SHRINK("M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"),
     CHECK("M5 12.5l4.5 4.5L19 7.5"),
-    BACK("M15 5l-7 7 7 7"),
-    BACKSPACE("M21 5H9l-7 7 7 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1zM18 9l-6 6M12 9l6 6"),
+    BACK("M15 5l-7 7 7 7", autoMirror = true),
+    BACKSPACE("M21 5H9l-7 7 7 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1zM18 9l-6 6M12 9l6 6", autoMirror = true),
     QR("M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2M14 18h2v2M18 18h2v2"),
     KEYPAD("M5 5h2M11 5h2M17 5h2M5 11h2M11 11h2M17 11h2M5 17h2M11 17h2M17 17h2"),
     PIN("M12 17v5M8 3h8l-1 6 3 4H6l3-4z"),
@@ -45,20 +48,28 @@ enum class BmIcon(val d: String, val filled: Boolean = false) {
     SUN("M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"),
     FLIP("M4 9a8 8 0 0 1 14.3-3.6L20 7M20 3v4h-4M20 15a8 8 0 0 1-14.3 3.6L4 17M4 21v-4h4"),
     TORCH("M8 3h8v4l-2 3v11h-4V10L8 7zM12 13v2"),
-    SPEAKER("M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"),
+    SPEAKER("M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14", autoMirror = true),
     /** A sound wave: what the nursery hears. */
     WAVE("M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"),
-    SPEAKER_OFF("M11 5 6 9H3v6h3l5 4zM16 9l6 6M22 9l-6 6"),
+    SPEAKER_OFF("M11 5 6 9H3v6h3l5 4zM16 9l6 6M22 9l-6 6", autoMirror = true),
+    BOLT("M13 2L4 14h7l-1 8 9-12h-7z", filled = true),
 }
 
 @Composable
 fun Icon(icon: BmIcon, color: Color, size: Dp = 24.dp, modifier: Modifier = Modifier) {
     val path: Path = remember(icon) { PathParser().parsePathString(icon.d).toPath() }
+    val mirror = icon.autoMirror && LocalLayoutDirection.current == LayoutDirection.Rtl
     Canvas(modifier.size(size)) {
         val s = this.size.minDimension / 24f
-        scale(s, pivot = androidx.compose.ui.geometry.Offset.Zero) {
-            if (icon.filled) drawPath(path, color, style = Fill)
-            else drawPath(path, color, style = Stroke(width = 1.8f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+        translate(left = if (mirror) this.size.width else 0f, top = 0f) {
+            scale(
+                scaleX = if (mirror) -s else s,
+                scaleY = s,
+                pivot = androidx.compose.ui.geometry.Offset.Zero,
+            ) {
+                if (icon.filled) drawPath(path, color, style = Fill)
+                else drawPath(path, color, style = Stroke(width = 1.8f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+            }
         }
     }
 }

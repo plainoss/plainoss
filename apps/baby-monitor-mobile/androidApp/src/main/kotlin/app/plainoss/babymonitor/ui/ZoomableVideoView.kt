@@ -35,6 +35,7 @@ class ZoomableVideoView(context: Context, eglContext: EglBase.Context, mirror: B
     @Volatile private var frameW = 0
     @Volatile private var frameH = 0
     private var zoom = 1f
+    var onZoomChange: ((Float) -> Unit)? = null
 
     init {
         setBackgroundColor(Color.BLACK)
@@ -125,6 +126,11 @@ class ZoomableVideoView(context: Context, eglContext: EglBase.Context, mirror: B
         return true
     }
 
+    /** Zooms around the view's center to [target] (used by the 1× / Reset view pill). */
+    fun setZoomCenter(target: Float) {
+        setZoom(target, width / 2f, height / 2f)
+    }
+
     /** Zooms around ([fx], [fy]) in this view's coordinates, keeping that point under the fingers. */
     private fun setZoom(target: Float, fx: Float, fy: Float) {
         val z = target.coerceIn(1f, MAX_ZOOM)
@@ -138,6 +144,7 @@ class ZoomableVideoView(context: Context, eglContext: EglBase.Context, mirror: B
         texture.scaleX = z
         texture.scaleY = z
         clampPan()
+        onZoomChange?.invoke(zoom)
     }
 
     /** No black gaps from panning past the picture's edges. */

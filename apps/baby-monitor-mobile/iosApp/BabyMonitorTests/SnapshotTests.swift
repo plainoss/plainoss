@@ -1,5 +1,6 @@
 import BabyMonitorShared
 import PlainOssSnapshotTesting
+import PlainOssUI
 import SwiftUI
 import XCTest
 @testable import BabyMonitor
@@ -35,6 +36,8 @@ final class SnapshotTests: XCTestCase {
                     onDismissInterrupted: {}
                 )
                 .environment(\.bmColors, .moonlight)
+                .environment(\.plainReduceMotionOverride, true)
+                .observeReduceMotion()
             }
             XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
         }
@@ -43,7 +46,161 @@ final class SnapshotTests: XCTestCase {
     func testAppStoreScreenshots() throws {
         let host = makeHost()
         defer { host.dispose() }
-        let app = host.controller.state.value as! AppState
+        let app = host.controller.state.value
+        let nowMs: Int64 = 1_796_247_600_000
+
+        let quietUi = ParentUi(
+            conn: ParentConnMonitoring.shared,
+            link: LinkStatusOk.shared,
+            signalUp: true,
+            networkUp: true,
+            everConnected: true,
+            nurseryOnline: true,
+            lastHeardAt: nowMs - 1_000,
+            state: .quiet,
+            stateSince: nowMs - 5_000,
+            level: 0.08,
+            battery: 88,
+            charging: true,
+            cameraOn: false,
+            light: NightLight.companion.OFF,
+            nurseryFront: false,
+            canFlip: true,
+            hasTorch: true,
+            alert: nil,
+            snoozedUntil: 0,
+            call: .off,
+            hearing: false,
+            alertSound: false,
+            relayed: false,
+            roundTripMs: nil,
+            watching: false,
+            videoSound: false,
+            videoActive: false,
+            videoPinned: false,
+            videoEndsAt: 0,
+            videoRequestedAt: 0,
+            talking: false,
+            listenVolume: 0.72,
+            torchOffAt: 0,
+            nurseryProblem: nil,
+            sending: 0,
+            mutedUntil: 0,
+            goingMute: false,
+            mode: .alertsOnly,
+            alertMode: .crying,
+            startedAt: nowMs - 300_000,
+            events: [NightEventStarted(at: nowMs - 300_000)],
+            lowBattery: false,
+            unpaired: false,
+            securityProblem: false,
+            videoHandle: nil,
+            loweredVolume: nil,
+            hears: .quiet,
+            top: nil
+        )
+
+        let alertUi = ParentUi(
+            conn: ParentConnMonitoring.shared,
+            link: LinkStatusOk.shared,
+            signalUp: true,
+            networkUp: true,
+            everConnected: true,
+            nurseryOnline: true,
+            lastHeardAt: nowMs - 500,
+            state: .alert,
+            stateSince: nowMs - 2_000,
+            level: 0.92,
+            battery: 86,
+            charging: true,
+            cameraOn: false,
+            light: NightLight.companion.OFF,
+            nurseryFront: false,
+            canFlip: true,
+            hasTorch: true,
+            alert: AlertUi(startedAt: nowMs - 2_000, test: false, mode: .crying, acknowledged: false),
+            snoozedUntil: 0,
+            call: .live,
+            hearing: true,
+            alertSound: true,
+            relayed: false,
+            roundTripMs: nil,
+            watching: false,
+            videoSound: false,
+            videoActive: false,
+            videoPinned: false,
+            videoEndsAt: 0,
+            videoRequestedAt: 0,
+            talking: false,
+            listenVolume: 0.72,
+            torchOffAt: 0,
+            nurseryProblem: nil,
+            sending: 0,
+            mutedUntil: 0,
+            goingMute: false,
+            mode: .alertsOnly,
+            alertMode: .crying,
+            startedAt: nowMs - 300_000,
+            events: [NightEventStarted(at: nowMs - 300_000)],
+            lowBattery: false,
+            unpaired: false,
+            securityProblem: false,
+            videoHandle: nil,
+            loweredVolume: nil,
+            hears: .crying,
+            top: nil
+        )
+
+        let videoUi = ParentUi(
+            conn: ParentConnMonitoring.shared,
+            link: LinkStatusOk.shared,
+            signalUp: true,
+            networkUp: true,
+            everConnected: true,
+            nurseryOnline: true,
+            lastHeardAt: nowMs - 500,
+            state: .quiet,
+            stateSince: nowMs - 30_000,
+            level: 0.05,
+            battery: 88,
+            charging: true,
+            cameraOn: true,
+            light: NightLight.companion.OFF,
+            nurseryFront: false,
+            canFlip: true,
+            hasTorch: true,
+            alert: nil,
+            snoozedUntil: 0,
+            call: .live,
+            hearing: false,
+            alertSound: false,
+            relayed: false,
+            roundTripMs: nil,
+            watching: true,
+            videoSound: false,
+            videoActive: true,
+            videoPinned: false,
+            videoEndsAt: nowMs + 600_000,
+            videoRequestedAt: nowMs - 2_000,
+            talking: false,
+            listenVolume: 0.72,
+            torchOffAt: 0,
+            nurseryProblem: nil,
+            sending: 0,
+            mutedUntil: 0,
+            goingMute: false,
+            mode: .alertsOnly,
+            alertMode: .crying,
+            startedAt: nowMs - 300_000,
+            events: [NightEventAction(at: nowMs - 60_000, name: "video")],
+            lowBattery: false,
+            unpaired: false,
+            securityProblem: false,
+            videoHandle: nil,
+            loweredVolume: nil,
+            hears: .quiet,
+            top: nil
+        )
 
         let scenes: [(String, BmColors, AnyView)] = [
             (
@@ -52,7 +209,7 @@ final class SnapshotTests: XCTestCase {
                 AnyView(
                     ModeView(
                         interrupted: nil,
-                        nowMs: 1_796_247_600_000,
+                        nowMs: nowMs,
                         onBaby: {},
                         onParent: {},
                         onStartAgain: {},
@@ -76,39 +233,23 @@ final class SnapshotTests: XCTestCase {
                 "03-parent-quiet",
                 .moonlight,
                 AnyView(
-                    MonitoringPreviewCard(
-                        babyName: "Mila",
-                        phoneName: "Old iPhone",
-                        state: .quiet,
-                        level: 0.08,
-                        headline: L10n.string("state_quiet"),
-                        battery: 88,
-                        charging: true,
-                        alerting: false
-                    )
+                    makeParentPreview(ui: quietUi, nowMs: nowMs, video: { EmptyView() })
                 )
             ),
             (
                 "04-parent-alert-horizon",
                 .horizon,
                 AnyView(
-                    MonitoringPreviewCard(
-                        babyName: "Mila",
-                        phoneName: "Old iPhone",
-                        state: .alert,
-                        level: 0.92,
-                        headline: L10n.format("alert_crying", "Mila"),
-                        battery: 86,
-                        charging: true,
-                        alerting: true
-                    )
+                    makeParentPreview(ui: alertUi, nowMs: nowMs, video: { EmptyView() })
                 )
             ),
             (
                 "05-parent-video",
                 .moonlight,
                 AnyView(
-                    VideoPreviewCard(babyName: "Mila")
+                    makeParentPreview(ui: videoUi, nowMs: nowMs) {
+                        NightVisionCotBackdrop()
+                    }
                 )
             ),
             (
@@ -133,10 +274,48 @@ final class SnapshotTests: XCTestCase {
                     preset: .dark,
                     testCase: self
                 ) {
-                    view.environment(\.bmColors, palette)
+                    view
+                        .environment(\.bmColors, palette)
+                        .environment(\.plainReduceMotionOverride, true)
+                        .observeReduceMotion()
                 }
                 XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
             }
+        }
+    }
+
+    private func makeParentPreview<VideoContent: View>(
+        ui: ParentUi,
+        nowMs: Int64,
+        @ViewBuilder video: @escaping () -> VideoContent
+    ) -> some View {
+        ParentSessionBody(
+            ui: ui,
+            babyName: "Mila",
+            phoneName: "Old iPhone",
+            nowMs: nowMs,
+            showHears: true,
+            animateHero: false,
+            onToggleNight: {},
+            onSettings: {},
+            onStop: {},
+            onStopImmediate: {},
+            onPairAgain: {},
+            onSnooze: { _ in },
+            onAcknowledgeAlert: {},
+            onSetMode: { _ in },
+            onSetListenVolume: { _ in },
+            onSetSoundMuted: { _ in },
+            onSetWatching: { _, _ in },
+            onSetVideoSound: { _ in },
+            onFlipCamera: {},
+            onSetTalking: { _ in },
+            onOpenLight: {},
+            onOpenTonight: {},
+            onOpenHears: {},
+            onOpenFullscreen: {}
+        ) { _, _, _ in
+            video()
         }
     }
 
@@ -149,6 +328,8 @@ final class SnapshotTests: XCTestCase {
         XCTAssertNotEqual(L10n.string("perm_notifications_body"), "perm_notifications_body")
         XCTAssertNotEqual(L10n.string("nursery_keep_awake_title"), "nursery_keep_awake_title")
         XCTAssertNotEqual(L10n.string("nursery_keep_awake_body"), "nursery_keep_awake_body")
+        XCTAssertEqual(L10n.string("interrupted_dismiss"), "Dismiss")
+        XCTAssertEqual(L10n.string("video_live"), "Live")
 
         let notifier = LocalNotifier()
         notifier.showAlert(title: "Test", body: "Body", kind: .warning)
@@ -158,110 +339,42 @@ final class SnapshotTests: XCTestCase {
     }
 }
 
-private struct MonitoringPreviewCard: View {
-    @Environment(\.bmColors) private var c
-    let babyName: String
-    let phoneName: String
-    let state: SessionState
-    let level: Float
-    let headline: String
-    let battery: Int32
-    let charging: Bool
-    let alerting: Bool
-
+private struct NightVisionCotBackdrop: View {
     var body: some View {
-        BmScreen(topGlow: alerting ? c.alert : nil) {
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(babyName).font(.headline.weight(.bold))
-                    Text(phoneName).font(.caption).foregroundStyle(c.muted)
-                }
-                Spacer()
-                BmRoundIconButton(systemName: c.night ? "moon.fill" : "moon", label: L10n.string("night_colours"), active: c.night) {}
-                BmRoundIconButton(systemName: "gearshape.fill", label: L10n.string("settings")) {}
+        Canvas { ctx, size in
+            let w = size.width
+            let h = size.height
+            func c(_ v: Double) -> Color {
+                Color(red: 0.62 * v, green: 0.80 * v, blue: 0.66 * v)
             }
-
-            Spacer()
-
-            VStack(spacing: 12) {
-                BabyIllustration(state: state, level: level, animate: false)
-                    .frame(width: 210, height: 210)
-                Text(headline).font(.largeTitle.weight(.bold))
-                HStack(spacing: 6) {
-                    BreathingDot(color: c.ok, size: 8)
-                    Text(L10n.string("conn_live")).font(.subheadline.weight(.semibold))
-                }
-                Text(L10n.format(charging ? "nursery_battery_charging" : "nursery_battery_short", battery))
-                    .font(.caption.weight(.medium))
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .plainGlassPill(fallbackFill: c.surface)
+            ctx.fill(
+                Path(CGRect(origin: .zero, size: size)),
+                with: .radialGradient(
+                    Gradient(colors: [c(0.42), c(0.08)]),
+                    center: CGPoint(x: w * 0.5, y: h * 0.62),
+                    startRadius: 0,
+                    endRadius: max(w, h) * 0.7
+                )
+            )
+            ctx.fill(
+                Path(roundedRect: CGRect(x: w * 0.12, y: h * 0.48, width: w * 0.76, height: h * 0.42), cornerRadius: 24),
+                with: .color(c(0.30))
+            )
+            ctx.fill(
+                Path(ellipseIn: CGRect(x: w * 0.36, y: h * 0.53, width: w * 0.42, height: h * 0.27)),
+                with: .color(c(0.58))
+            )
+            let headR = h * 0.095
+            ctx.fill(
+                Path(ellipseIn: CGRect(x: w * 0.29 - headR, y: h * 0.63 - headR, width: headR * 2, height: headR * 2)),
+                with: .color(c(0.72))
+            )
+            let bars = 11
+            for i in 0...bars {
+                let x = w * 0.06 + Double(i) * (w * 0.88 / Double(bars))
+                ctx.fill(Path(CGRect(x: x - 3, y: h * 0.18, width: 6, height: h)), with: .color(c(0.20)))
             }
-            .frame(maxWidth: .infinity)
-
-            Spacer()
-
-            if alerting {
-                HStack(spacing: 10) {
-                    BmActionTile(systemName: "bell.slash.fill", title: L10n.string("alert_snooze"), subtitle: L10n.string("alert_snooze_sub")) {}
-                    BmActionTile(systemName: "figure.walk", title: L10n.string("alert_going"), subtitle: L10n.string("alert_going_sub"), active: true, tint: c.alert) {}
-                }
-            } else {
-                HStack(spacing: 10) {
-                    BmActionTile(systemName: "video", title: L10n.string("act_watch")) {}
-                    BmHoldTile(systemName: "mic.fill", title: L10n.string("act_talk"), subtitle: L10n.string("light_hold"), holding: false) { _ in }
-                    BmActionTile(systemName: "lightbulb.fill", title: L10n.string("act_glow")) {}
-                }
-            }
-        }
-    }
-}
-
-private struct VideoPreviewCard: View {
-    @Environment(\.bmColors) private var c
-    let babyName: String
-
-    var body: some View {
-        BmScreen {
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(babyName).font(.headline.weight(.bold))
-                    Text("Old iPhone").font(.caption).foregroundStyle(c.muted)
-                }
-                Spacer()
-                BmRoundIconButton(systemName: "gearshape.fill", label: L10n.string("settings")) {}
-            }
-
-            ZStack(alignment: .topLeading) {
-                LinearGradient(colors: [Color(hex: 0x0C1A12), Color(hex: 0x060D09)], startPoint: .top, endPoint: .bottom)
-                VStack {
-                    Spacer()
-                    BabyIllustration(state: .quiet, level: 0.05, animate: false)
-                        .frame(width: 170, height: 170)
-                        .frame(maxWidth: .infinity)
-                    Spacer()
-                }
-                HStack(spacing: 6) {
-                    Circle().fill(Color.red).frame(width: 8, height: 8)
-                    Text(L10n.string("video_live")).font(.caption.bold())
-                }
-                .foregroundStyle(.white)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
-                .plainGlassPill(fallbackFill: Color.black.opacity(0.6))
-                .padding(12)
-            }
-            .frame(maxWidth: .infinity)
-            .frame(height: 300)
-            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-
-            Spacer()
-
-            HStack(spacing: 10) {
-                BmActionTile(systemName: "video.fill", title: L10n.string("act_watch"), active: true) {}
-                BmHoldTile(systemName: "mic.fill", title: L10n.string("act_talk"), subtitle: L10n.string("light_hold"), holding: false) { _ in }
-                BmActionTile(systemName: "lightbulb.fill", title: L10n.string("act_glow")) {}
-            }
+            ctx.fill(Path(CGRect(x: w * 0.04, y: h * 0.18, width: w * 0.92, height: 8)), with: .color(c(0.20)))
         }
     }
 }

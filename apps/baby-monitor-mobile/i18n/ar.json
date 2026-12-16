@@ -265,7 +265,7 @@
     "interrupted_baby": "توقف الاستماع فجأة عند %1$s",
     "interrupted_body": "أُغلق التطبيق أو أُعيد تشغيل الهاتف. لا تجري أي مراقبة الآن.",
     "interrupted_start": "ابدأ من جديد",
-    "interrupted_dismiss": "حسنًا",
+    "interrupted_dismiss": "تجاهل",
     "picker_title": "أي هاتف لغرفة الطفل؟",
     "picker_add": "إضافة هاتف لغرفة الطفل",
     "home_start": "ابدأ",
@@ -376,6 +376,18 @@
     "nursery_keep_awake_body": {
       "kind": "string",
       "common": "يخفت الشاشة دون قفلها حتى يتمكن الوالد من تشغيل المشاهدة عن بُعد."
-    }
+    },
+    "interrupted_parent_on": "توقفت المراقبة فجأة · %1$s",
+    "interrupted_baby_on": "توقف الاستماع فجأة · %1$s",
+    "st_stopped_body_on": "أوقفه أحدهم على هاتف غرفة الطفل · %1$s. لا إنذار.",
+    "video_timeout": "تعذّر بدء الفيديو. تحقّق من اتصال الهاتفين.",
+    "video_zoom_reset": "إعادة ضبط العرض",
+    "video_zoom_1x": "1×",
+    "turn_on": "تشغيل",
+    "code_pair_cta": "ربط",
+    "dur_sec": "%1$d ث",
+    "dur_min": "%1$d د",
+    "dur_hr": "%1$d س",
+    "dur_hr_min": "%1$d س %2$d د"
   }
 }

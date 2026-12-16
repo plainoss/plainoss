@@ -37,7 +37,7 @@ struct BmColors: Equatable {
         surface: Color(hex: 0x110B09),
         surface2: Color(hex: 0x1E130F),
         fg: Color(hex: 0xFFB59A),
-        muted: Color(hex: 0xA0624F),
+        muted: Color(hex: 0xC4826C),
         accent: Color(hex: 0xFF7A52),
         accentInk: Color(hex: 0x1A0800),
         alert: Color(hex: 0xFF4B3E),

@@ -2,6 +2,9 @@ package app.plainoss.babymonitor.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -23,8 +26,8 @@ import app.plainoss.babymonitor.platform.ask
 import app.plainoss.babymonitor.session.AppController
 import app.plainoss.babymonitor.session.AppRoute
 import app.plainoss.babymonitor.session.PhoneMode
-import app.plainoss.babymonitor.session.isNightHour
 import app.plainoss.babymonitor.session.modeStack
+import app.plainoss.foundation.compose.rememberReducedMotion
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -84,15 +87,7 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
             now = controller.platform.device.nowMs()
         }
     }
-    val nightSetting = app.settings.nightMode
-    val clock = controller.platform.device.nowMs()
-    val night = when {
-        // The moon button on the monitor wins until the next morning.
-        app.parent != null && clock < app.settings.nightOverrideUntil -> app.settings.nightOverride
-        nightSetting == "on" -> app.parent != null
-        nightSetting == "off" -> false
-        else -> app.parent != null && isNightHour(now)
-    }
+    val night = isNightTheme(app, now)
 
     val scope = rememberCoroutineScope()
 
@@ -117,6 +112,7 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
         }
     }
 
+    val reduced = rememberReducedMotion()
     BmTheme(if (night) Horizon else Moonlight) {
         BackHandler(enabled = !running && nav.stack.size > 1) { nav.back() }
         Box(Modifier.fillMaxSize().background(Bm.c.bg)) {
@@ -125,20 +121,31 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
             when {
                 nursery != null -> NurserySessionScreen(controller, nursery, views)
                 parent != null -> ParentSessionScreen(controller, parent, views)
-                else -> AnimatedContent(nav.top, transitionSpec = { fadeIn() togetherWith fadeOut() }) { route ->
+                else -> AnimatedContent(
+                    nav.top,
+                    transitionSpec = {
+                        if (reduced) EnterTransition.None togetherWith ExitTransition.None
+                        else fadeIn(tween(180)) togetherWith fadeOut(tween(140))
+                    },
+                ) { route ->
                     when (route) {
                         AppRoute.Mode -> ModeScreen(
                             onBaby = { chooseMode(PhoneMode.BABY) }, onParent = { chooseMode(PhoneMode.PARENT) },
                             interrupted = app.interrupted, now = now,
                             onStartAgain = ::startAgain, onDismissInterrupted = controller::dismissInterrupted,
                         )
-                        AppRoute.NurserySetup -> NurserySetupScreen(controller, onDone = { nav.replaceTop(AppRoute.NurseryPair) }, onBack = { nav.back() })
-                        AppRoute.NurseryPair -> NurseryPairScreen(
+                        AppRoute.NurserySetup, AppRoute.NurseryPair -> NurseryPairScreen(
                             controller,
                             onPaired = { name -> nav.replaceAll(listOf(AppRoute.Mode, AppRoute.NurseryHome, AppRoute.NurseryPaired(name))) },
                             onBack = { nav.back() },
                         )
-                        is AppRoute.NurseryPaired -> NurseryPairedScreen(controller, views, route.parentName, onStart = { controller.startNursery() })
+                        is AppRoute.NurseryPaired -> NurseryPairedScreen(controller, views, route.parentName, onStart = {
+                            scope.launch {
+                                val perms = controller.platform.permissions
+                                if (!perms.has(Permission.MICROPHONE)) perms.ask(Permission.MICROPHONE)
+                                controller.startNursery()
+                            }
+                        })
                         AppRoute.ParentScan -> ParentScanScreen(
                             controller, views,
                             onTypeCode = { nav.go(AppRoute.ParentCode) },

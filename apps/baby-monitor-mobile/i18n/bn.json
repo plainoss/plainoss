@@ -265,7 +265,7 @@
     "interrupted_baby": "%1$s-এ শোনা হঠাৎ বন্ধ হয়ে গেছে",
     "interrupted_body": "অ্যাপটি বন্ধ হয়ে গেছে বা ফোন রিস্টার্ট হয়েছে। এখন কিছুই নজরে রাখা হচ্ছে না।",
     "interrupted_start": "আবার শুরু করুন",
-    "interrupted_dismiss": "ঠিক আছে",
+    "interrupted_dismiss": "বাদ দিন",
     "picker_title": "কোন শিশুর ফোন?",
     "picker_add": "শিশুর ফোন যোগ করুন",
     "home_start": "শুরু করুন",
@@ -376,6 +376,18 @@
     "nursery_keep_awake_body": {
       "kind": "string",
       "common": "ফোন লক না করেই স্ক্রিন আবছা রাখে, যাতে অভিভাবক Watch চালু করতে পারেন।"
-    }
+    },
+    "interrupted_parent_on": "নজর রাখা হঠাৎ বন্ধ হয়েছে · %1$s",
+    "interrupted_baby_on": "শোনা হঠাৎ বন্ধ হয়েছে · %1$s",
+    "st_stopped_body_on": "কেউ শিশুর ফোনে এটি থামিয়েছেন · %1$s। কোনো অ্যালার্ম নেই।",
+    "video_timeout": "ভিডিও চালু করা যায়নি। দুটি ফোনের সংযোগ পরীক্ষা করুন।",
+    "video_zoom_reset": "দৃশ্য রিসেট করুন",
+    "video_zoom_1x": "1×",
+    "turn_on": "চালু করুন",
+    "code_pair_cta": "পেয়ার করুন",
+    "dur_sec": "%1$d সে.",
+    "dur_min": "%1$d মিনিট",
+    "dur_hr": "%1$d ঘণ্টা",
+    "dur_hr_min": "%1$d ঘণ্টা %2$d মিনিট"
   }
 }

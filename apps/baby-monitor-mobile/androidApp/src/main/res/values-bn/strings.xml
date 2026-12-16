@@ -263,7 +263,7 @@
     <string name="interrupted_baby">%1$s-এ শোনা হঠাৎ বন্ধ হয়ে গেছে</string>
     <string name="interrupted_body">অ্যাপটি বন্ধ হয়ে গেছে বা ফোন রিস্টার্ট হয়েছে। এখন কিছুই নজরে রাখা হচ্ছে না।</string>
     <string name="interrupted_start">আবার শুরু করুন</string>
-    <string name="interrupted_dismiss">ঠিক আছে</string>
+    <string name="interrupted_dismiss">বাদ দিন</string>
     <string name="picker_title">কোন শিশুর ফোন?</string>
     <string name="picker_add">শিশুর ফোন যোগ করুন</string>
     <string name="home_start">শুরু করুন</string>
@@ -338,4 +338,16 @@
     <string name="set_phone_name_label">ফোনের নাম</string>
     <string name="set_night_mode_body">রাতে নজরদারির সময় হালকা লাল-কালো স্ক্রিন।</string>
     <string name="set_fullscreen_limited">লক-স্ক্রিন অ্যালার্ম বন্ধ আছে</string>
+    <string name="interrupted_parent_on">নজর রাখা হঠাৎ বন্ধ হয়েছে · %1$s</string>
+    <string name="interrupted_baby_on">শোনা হঠাৎ বন্ধ হয়েছে · %1$s</string>
+    <string name="st_stopped_body_on">কেউ শিশুর ফোনে এটি থামিয়েছেন · %1$s। কোনো অ্যালার্ম নেই।</string>
+    <string name="video_timeout">ভিডিও চালু করা যায়নি। দুটি ফোনের সংযোগ পরীক্ষা করুন।</string>
+    <string name="video_zoom_reset">দৃশ্য রিসেট করুন</string>
+    <string name="video_zoom_1x">1×</string>
+    <string name="turn_on">চালু করুন</string>
+    <string name="code_pair_cta">পেয়ার করুন</string>
+    <string name="dur_sec">%1$d সে.</string>
+    <string name="dur_min">%1$d মিনিট</string>
+    <string name="dur_hr">%1$d ঘণ্টা</string>
+    <string name="dur_hr_min">%1$d ঘণ্টা %2$d মিনিট</string>
 </resources>

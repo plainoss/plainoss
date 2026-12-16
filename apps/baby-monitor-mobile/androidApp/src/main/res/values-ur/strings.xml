@@ -263,7 +263,7 @@
     <string name="interrupted_baby">سننا %1$s پر اچانک رک گیا</string>
     <string name="interrupted_body">ایپ بند ہو گئی یا فون ری اسٹارٹ ہوا۔ ابھی کسی چیز کی نگرانی نہیں ہو رہی۔</string>
     <string name="interrupted_start">دوبارہ شروع کریں</string>
-    <string name="interrupted_dismiss">ٹھیک ہے</string>
+    <string name="interrupted_dismiss">مسترد کریں</string>
     <string name="picker_title">بچے کے کمرے والا کون سا فون؟</string>
     <string name="picker_add">بچے کے کمرے والا فون شامل کریں</string>
     <string name="home_start">شروع کریں</string>
@@ -338,4 +338,16 @@
     <string name="set_phone_name_label">فون کا نام</string>
     <string name="set_night_mode_body">رات کو نگرانی کے دوران مدھم سرخ اور سیاہ اسکرین۔</string>
     <string name="set_fullscreen_limited">لاک اسکرین الارم بند ہیں</string>
+    <string name="interrupted_parent_on">نگرانی اچانک رک گئی · %1$s</string>
+    <string name="interrupted_baby_on">سننا اچانک رک گیا · %1$s</string>
+    <string name="st_stopped_body_on">کسی نے اسے بچے کے فون پر روک دیا · %1$s۔ کوئی الارم نہیں۔</string>
+    <string name="video_timeout">ویڈیو شروع نہیں ہو سکی۔ دونوں فونز کا کنکشن چیک کریں۔</string>
+    <string name="video_zoom_reset">منظر ری سیٹ کریں</string>
+    <string name="video_zoom_1x">1×</string>
+    <string name="turn_on">آن کریں</string>
+    <string name="code_pair_cta">جوڑیں</string>
+    <string name="dur_sec">%1$d سیکنڈ</string>
+    <string name="dur_min">%1$d منٹ</string>
+    <string name="dur_hr">%1$d گھنٹہ</string>
+    <string name="dur_hr_min">%1$d گھنٹہ %2$d منٹ</string>
 </resources>

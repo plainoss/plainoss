@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -37,9 +38,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,6 +56,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
@@ -63,9 +68,14 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.plainoss.babymonitor.R
+import app.plainoss.foundation.WindowWidthClass
+import app.plainoss.foundation.compose.rememberReducedMotion
+import app.plainoss.foundation.compose.rememberWindowWidthClass
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** A full-height screen with safe-area padding and the theme background. Scrolls when content is taller. */
+/** A full-height screen with safe-area padding and the theme background. Adapts width to [WindowWidthClass]. */
 @Composable
 fun Screen(
     modifier: Modifier = Modifier,
@@ -73,14 +83,25 @@ fun Screen(
     padding: Dp = 22.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val widthClass = rememberWindowWidthClass()
+    val maxW = when (widthClass) {
+        WindowWidthClass.Compact -> 560.dp
+        WindowWidthClass.Medium -> 640.dp
+        WindowWidthClass.Expanded -> 720.dp
+    }
+    val horizPad = when (widthClass) {
+        WindowWidthClass.Compact -> padding
+        WindowWidthClass.Medium -> maxOf(padding, 32.dp)
+        WindowWidthClass.Expanded -> maxOf(padding, 40.dp)
+    }
     Box(Modifier.fillMaxSize().background(Bm.c.bg), contentAlignment = Alignment.TopCenter) {
         Column(
             modifier
                 .windowInsetsPadding(WindowInsets.safeDrawing)
-                .widthIn(max = 560.dp)
+                .widthIn(max = maxW)
                 .fillMaxSize()
                 .let { if (scroll) it.verticalScroll(rememberScrollState()) else it }
-                .padding(horizontal = padding, vertical = 12.dp),
+                .padding(horizontal = horizPad, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             content = content,
         )
@@ -104,7 +125,8 @@ fun Small(text: String, modifier: Modifier = Modifier, color: Color = Bm.c.muted
 
 @Composable
 fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, sub: String? = null) {
-    val bg by animateColorAsState(if (enabled) Bm.c.accent else Bm.c.surface2)
+    val reduced = rememberReducedMotion()
+    val bg by animateColorAsState(if (enabled) Bm.c.accent else Bm.c.surface2, tween(if (reduced) 0 else 180))
     val ink = if (enabled) Bm.c.accentInk else Bm.c.muted
     Box(
         modifier
@@ -144,12 +166,16 @@ fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modi
 
 @Composable
 fun TextLink(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, color: Color = Bm.c.accent) {
-    Text(
-        text,
-        modifier.clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button, onClick = onClick).padding(horizontal = 10.dp, vertical = 10.dp),
-        style = MaterialTheme.typography.labelLarge,
-        color = color,
-    )
+    Box(
+        modifier
+            .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, style = MaterialTheme.typography.labelLarge, color = color)
+    }
 }
 
 @Composable
@@ -191,7 +217,15 @@ fun ChoiceCard(icon: BmIcon, title: String, hint: String, onClick: () -> Unit) {
 }
 
 @Composable
-fun Chip(text: String, modifier: Modifier = Modifier, dot: Color? = null, color: Color = Bm.c.muted, background: Color = Bm.c.surface) {
+fun Chip(
+    text: String,
+    modifier: Modifier = Modifier,
+    dot: Color? = null,
+    color: Color = Bm.c.muted,
+    background: Color = Bm.c.surface,
+    icon: BmIcon? = null,
+    iconTint: Color = color,
+) {
     Row(
         modifier.clip(RoundedCornerShape(50)).background(background).padding(horizontal = 12.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -199,23 +233,25 @@ fun Chip(text: String, modifier: Modifier = Modifier, dot: Color? = null, color:
     ) {
         if (dot != null) Box(Modifier.size(8.dp).clip(CircleShape).background(dot))
         Text(text, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (icon != null) Icon(icon, iconTint, 14.dp)
     }
 }
 
 /** Two or three options in a pill. */
 @Composable
 fun Segmented(options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+    val reduced = rememberReducedMotion()
     Row(
         modifier.fillMaxWidth().clip(RoundedCornerShape(50)).background(Bm.c.surface).padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         options.forEachIndexed { i, label ->
             val on = i == selected
-            val bg by animateColorAsState(if (on) Bm.c.surface2 else Color.Transparent)
+            val bg by animateColorAsState(if (on) Bm.c.surface2 else Color.Transparent, tween(if (reduced) 0 else 180))
             Box(
                 Modifier
                     .weight(1f)
-                    .heightIn(min = 44.dp)
+                    .heightIn(min = 48.dp)
                     .clip(RoundedCornerShape(50))
                     .background(bg)
                     .clickable(role = Role.Tab) { onSelect(i) }
@@ -228,7 +264,10 @@ fun Segmented(options: List<String>, selected: Int, onSelect: (Int) -> Unit, mod
     }
 }
 
-/** An action tile (Watch, Talk, Glow). [onPress] makes it a hold-to-use control; [hint] adds a tiny secondary cue (e.g. "hold", "Soft"). */
+/**
+ * An action tile (Watch, Talk, Glow). [onPress] supports both press-and-hold and a quick tap-to-toggle fallback
+ * (WCAG 2.5.7). [hint] adds a secondary cue (e.g. "hold", "Soft").
+ */
 @Composable
 fun ActionTile(
     icon: BmIcon,
@@ -239,10 +278,11 @@ fun ActionTile(
     onClick: (() -> Unit)? = null,
     onPress: ((Boolean) -> Unit)? = null,
 ) {
-    val bg by animateColorAsState(if (active) Bm.c.accent else Bm.c.surface)
-    val fg by animateColorAsState(if (active) Bm.c.accentInk else Bm.c.fg)
+    val reduced = rememberReducedMotion()
+    val bg by animateColorAsState(if (active) Bm.c.accent else Bm.c.surface, tween(if (reduced) 0 else 180))
+    val fg by animateColorAsState(if (active) Bm.c.accentInk else Bm.c.fg, tween(if (reduced) 0 else 180))
     var pressed by remember { mutableStateOf(false) }
-    val scale by animateFloatAsState(if (pressed) 0.94f else 1f)
+    val scale by animateFloatAsState(if (pressed && !reduced) 0.94f else 1f, tween(if (reduced) 0 else 120))
     Column(
         modifier
             .heightIn(min = 76.dp)
@@ -251,14 +291,25 @@ fun ActionTile(
             .semantics(mergeDescendants = true) { role = Role.Button }
             .let { m ->
                 when {
-                    onPress != null -> m.pointerInput(Unit) {
+                    onPress != null -> m.pointerInput(active) {
                         awaitEachGesture {
                             awaitFirstDown(requireUnconsumed = false)
+                            if (active) {
+                                val up = waitForUpOrCancellation()
+                                if (up != null) onPress(false)
+                                return@awaitEachGesture
+                            }
+                            val downAt = System.nanoTime()
                             pressed = true
                             onPress(true)
-                            waitForUpOrCancellation()
+                            val up = waitForUpOrCancellation()
                             pressed = false
-                            onPress(false)
+                            if (up == null) {
+                                onPress(false)
+                            } else {
+                                val heldMs = (System.nanoTime() - downAt) / 1_000_000L
+                                if (heldMs >= 350L) onPress(false)
+                            }
                         }
                     }.semantics { onClick(label) { onPress(!active); true } }
                     onClick != null -> m.clickable(role = Role.Button, onClick = onClick)
@@ -277,11 +328,32 @@ fun ActionTile(
     }
 }
 
-/** A button that only acts after being held for [holdMs], with a fill showing progress. Prevents accidental stops. */
+/**
+ * A button that acts after being held for [holdMs], with a tap-to-confirm fallback (WCAG 2.5.7) so users who cannot
+ * sustain a long press can still stop monitoring in two discrete taps while stray toddler taps stay guarded.
+ */
 @Composable
 fun HoldButton(text: String, onHeld: () -> Unit, modifier: Modifier = Modifier, holdMs: Int = 1500) {
+    val reduced = rememberReducedMotion()
     val progress = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
+    var confirmTap by remember { mutableStateOf(false) }
+    LaunchedEffect(confirmTap) {
+        if (confirmTap) {
+            delay(6_000)
+            confirmTap = false
+        }
+    }
+    if (confirmTap) {
+        Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Small(stringResource(R.string.stop_confirm_title), color = Bm.c.fg, align = TextAlign.Center)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                SecondaryButton(stringResource(R.string.cancel), { confirmTap = false }, Modifier.weight(1f))
+                PrimaryButton(stringResource(R.string.stop), { confirmTap = false; onHeld() }, Modifier.weight(1f))
+            }
+        }
+        return
+    }
     Box(
         modifier
             .fillMaxWidth()
@@ -291,16 +363,19 @@ fun HoldButton(text: String, onHeld: () -> Unit, modifier: Modifier = Modifier, 
             .drawBehind {
                 drawRect(Bm_alertFill, size = size.copy(width = size.width * progress.value))
             }
-            .pointerInput(Unit) {
+            .pointerInput(reduced) {
                 awaitEachGesture {
                     awaitFirstDown()
+                    var completed = false
                     val job = scope.launch {
                         progress.animateTo(1f, tween(holdMs, easing = LinearEasing))
+                        completed = true
                         onHeld()
                     }
-                    waitForUpOrCancellation()
+                    val up = waitForUpOrCancellation()
                     job.cancel()
-                    scope.launch { progress.animateTo(0f, tween(200)) }
+                    if (!completed && up != null) confirmTap = true
+                    scope.launch { progress.animateTo(0f, tween(if (reduced) 0 else 200)) }
                 }
             }
             .semantics { role = Role.Button; contentDescription = text; onClick(text) { onHeld(); true } }
@@ -313,9 +388,16 @@ fun HoldButton(text: String, onHeld: () -> Unit, modifier: Modifier = Modifier, 
 
 private val Bm_alertFill = Color(0x66FF8F7A)
 
-/** A slow breathing dot, for the nursery night screen. */
+/** A slow breathing dot, for the nursery night screen; steady when reduced motion is enabled. */
 @Composable
 fun BreathingDot(color: Color, modifier: Modifier = Modifier) {
+    val reduced = rememberReducedMotion()
+    if (reduced) {
+        Canvas(modifier.size(28.dp)) {
+            drawCircle(color.copy(alpha = 0.85f), radius = 7.dp.toPx())
+        }
+        return
+    }
     val t = rememberInfiniteTransition()
     val s by t.animateFloat(1f, 1.8f, infiniteRepeatable(tween(2000), RepeatMode.Reverse))
     val a by t.animateFloat(0.85f, 0.35f, infiniteRepeatable(tween(2000), RepeatMode.Reverse))
@@ -327,7 +409,8 @@ fun BreathingDot(color: Color, modifier: Modifier = Modifier) {
 /** A thin level meter. */
 @Composable
 fun LevelBar(level: Float, modifier: Modifier = Modifier, color: Color = Bm.c.accent) {
-    val shown by animateFloatAsState(level, tween(120))
+    val reduced = rememberReducedMotion()
+    val shown by animateFloatAsState(level, tween(if (reduced) 0 else 120))
     Box(modifier.height(4.dp).clip(RoundedCornerShape(2.dp)).background(Bm.c.surface2)) {
         Box(Modifier.fillMaxWidth(shown.coerceIn(0f, 1f)).height(4.dp).background(color))
     }
@@ -335,13 +418,60 @@ fun LevelBar(level: Float, modifier: Modifier = Modifier, color: Color = Bm.c.ac
 
 @Composable
 fun Spinner(modifier: Modifier = Modifier, color: Color = Bm.c.accent) {
+    val reduced = rememberReducedMotion()
+    val track = Bm.c.surface2
+    if (reduced) {
+        Canvas(modifier.size(40.dp)) {
+            val w = 4.dp.toPx()
+            drawCircle(track, style = Stroke(w))
+            drawArc(color, -90f, 120f, false, style = Stroke(w))
+        }
+        return
+    }
     val t = rememberInfiniteTransition()
     val angle by t.animateFloat(0f, 360f, infiniteRepeatable(tween(1000, easing = LinearEasing)))
-    val track = Bm.c.surface2
     Canvas(modifier.size(40.dp)) {
         val w = 4.dp.toPx()
         drawCircle(track, style = Stroke(w))
         drawArc(color, angle, 90f, false, style = Stroke(w))
+    }
+}
+
+/** Theme-aware confirmation before stopping active monitoring. */
+@Composable
+fun StopConfirmDialog(isParent: Boolean, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = Bm.c.surface,
+        titleContentColor = Bm.c.fg,
+        textContentColor = Bm.c.muted,
+        title = { Text(stringResource(R.string.stop_confirm_title)) },
+        text = { Text(stringResource(if (isParent) R.string.stop_confirm_text_parent else R.string.stop_confirm_text)) },
+        confirmButton = {
+            TextButton(onClick = onConfirm) {
+                Text(stringResource(R.string.stop_confirm_yes), color = Bm.c.alert)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.stop_confirm_no), color = Bm.c.accent)
+            }
+        },
+    )
+}
+
+/** Localized duration string ("5 s", "12 min", "2 h 14 min"). */
+@Composable
+fun formatDurationLocalized(ms: Long): String {
+    val s = (ms / 1000).coerceAtLeast(0)
+    return when {
+        s < 60 -> stringResource(R.string.dur_sec, s.toInt())
+        s < 3600 -> stringResource(R.string.dur_min, (s / 60).toInt())
+        else -> {
+            val h = (s / 3600).toInt()
+            val m = ((s % 3600) / 60).toInt()
+            if (m == 0) stringResource(R.string.dur_hr, h) else stringResource(R.string.dur_hr_min, h, m)
+        }
     }
 }
 

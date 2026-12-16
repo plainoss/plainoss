@@ -11,6 +11,9 @@ struct TrackVideoView: UIViewRepresentable {
     let handle: Any?
     var allowsZoom: Bool = true
     var fillMode: UIView.ContentMode = .scaleAspectFit
+    var onZoomChange: ((CGFloat) -> Void)? = nil
+    var resetZoomToken: Int = 0
+    var targetZoom: CGFloat = 1
 
     func makeCoordinator() -> Coordinator {
         Coordinator()
@@ -20,17 +23,24 @@ struct TrackVideoView: UIViewRepresentable {
         let view = ZoomableVideoContainer()
         view.coordinator = context.coordinator
         view.allowsZoom = allowsZoom
+        view.onZoomChange = onZoomChange
         view.videoView.videoContentMode = fillMode
         view.videoView.delegate = context.coordinator
         context.coordinator.container = view
+        context.coordinator.lastResetToken = resetZoomToken
         return view
     }
 
     func updateUIView(_ uiView: ZoomableVideoContainer, context: Context) {
         uiView.allowsZoom = allowsZoom
+        uiView.onZoomChange = onZoomChange
         if uiView.videoView.videoContentMode != fillMode {
             uiView.videoView.videoContentMode = fillMode
             uiView.resetZoom()
+        }
+        if context.coordinator.lastResetToken != resetZoomToken {
+            context.coordinator.lastResetToken = resetZoomToken
+            uiView.setZoomAnimated(targetZoom)
         }
         let nextTrack = handle as? LKRTCVideoTrack
         context.coordinator.bind(track: nextTrack, to: uiView.videoView)
@@ -42,6 +52,7 @@ struct TrackVideoView: UIViewRepresentable {
 
     final class Coordinator: NSObject, LKRTCVideoViewDelegate {
         weak var container: ZoomableVideoContainer?
+        var lastResetToken = 0
         private weak var boundTrack: LKRTCVideoTrack?
         private weak var boundRenderer: LKRTCVideoRenderer?
 
@@ -80,8 +91,13 @@ final class ZoomableVideoContainer: UIView, UIGestureRecognizerDelegate {
         }
     }
 
+    var onZoomChange: ((CGFloat) -> Void)?
     private var videoSize: CGSize = .zero
-    private var zoom: CGFloat = 1
+    private var zoom: CGFloat = 1 {
+        didSet {
+            if oldValue != zoom { onZoomChange?(zoom) }
+        }
+    }
     private var startZoom: CGFloat = 1
     private var offset: CGPoint = .zero
     private var startOffset: CGPoint = .zero
@@ -127,6 +143,20 @@ final class ZoomableVideoContainer: UIView, UIGestureRecognizerDelegate {
         applyTransform()
     }
 
+    func setZoomAnimated(_ target: CGFloat) {
+        let clamped = min(max(target, 1), 4)
+        let apply = {
+            self.zoom = clamped
+            if clamped <= 1.01 { self.offset = .zero }
+            self.applyTransform()
+        }
+        if UIAccessibility.isReduceMotionEnabled {
+            apply()
+        } else {
+            UIView.animate(withDuration: 0.25, animations: apply)
+        }
+    }
+
     @objc private func onPinch(_ g: UIPinchGestureRecognizer) {
         switch g.state {
         case .began:
@@ -156,7 +186,8 @@ final class ZoomableVideoContainer: UIView, UIGestureRecognizerDelegate {
     }
 
     @objc private func onDoubleTap() {
-        UIView.animate(withDuration: 0.25) { self.resetZoom() }
+        let target: CGFloat = zoom > 1.05 ? 1 : 2.5
+        setZoomAnimated(target)
     }
 
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {

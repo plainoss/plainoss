@@ -1,16 +1,20 @@
 package app.plainoss.babymonitor.ui
 
 import app.plainoss.babymonitor.session.formatClock
-import app.plainoss.babymonitor.session.formatDuration
 import app.plainoss.babymonitor.session.formatTimeOfDay
 import app.plainoss.babymonitor.session.friendlyName
 import app.plainoss.babymonitor.session.nextNightSwitch
 import app.plainoss.babymonitor.session.numberRepeats
+import app.plainoss.foundation.WindowWidthClass
+import app.plainoss.foundation.compose.rememberReducedMotion
+import app.plainoss.foundation.compose.rememberWindowWidthClass
 
 import androidx.activity.compose.BackHandler
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.animation.animateColorAsState
@@ -30,7 +34,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -53,6 +57,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -130,6 +135,7 @@ fun ParentSessionScreen(controller: AppController, engine: ParentEngine, views: 
     }
     var full by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
+    var confirmStop by remember { mutableStateOf(false) }
     var talkHint by remember { mutableStateOf(false) }
     var lightSheet by remember { mutableStateOf(false) }
     var tonightSheet by remember { mutableStateOf(false) }
@@ -216,93 +222,122 @@ fun ParentSessionScreen(controller: AppController, engine: ParentEngine, views: 
     // the monitor fades in once sound arrives. A short gap stays on the monitor, with an amber "Checking connection…".
     val minimal = !conn.monitoring
 
+    val reduced = rememberReducedMotion()
+    val widthClass = rememberWindowWidthClass()
+    val maxW = when (widthClass) {
+        WindowWidthClass.Compact -> 560.dp
+        WindowWidthClass.Medium -> 640.dp
+        WindowWidthClass.Expanded -> 720.dp
+    }
+
     Box(Modifier.fillMaxSize().background(Bm.c.bg)) {
         AnimatedContent(
             minimal,
             transitionSpec = {
-                (fadeIn(tween(700)) + scaleIn(tween(700), initialScale = 0.96f)) togetherWith fadeOut(tween(350))
+                if (reduced) EnterTransition.None togetherWith ExitTransition.None
+                else (fadeIn(tween(700)) + scaleIn(tween(700), initialScale = 0.96f)) togetherWith fadeOut(tween(350))
             },
             label = "connection",
         ) { isMinimal ->
         if (isMinimal) {
             ParentStateScreen(
                 conn, ui, now, title, babyPhone,
-                onSettings = { showSettings = true }, onStop = controller::stopSession, onMoon = toggleNight,
+                onSettings = { showSettings = true },
+                onStop = {
+                    if (conn is ParentConn.Stopped) controller.stopSession()
+                    else confirmStop = true
+                },
+                onMoon = toggleNight,
                 onPauseAlarm = { engine.snooze(5) }, onPairAgain = { controller.forgetBabyPhone(engine.roomId) }, onSwitch = onSwitch,
             )
             return@AnimatedContent
         }
-        Column(
+        BoxWithConstraints(
             Modifier
                 .windowInsetsPadding(WindowInsets.safeDrawing)
                 .align(Alignment.TopCenter)
-                .widthIn(max = 560.dp)
-                .fillMaxSize()
-                .padding(horizontal = 18.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+                .widthIn(max = maxW)
+                .fillMaxSize(),
         ) {
-            ParentTopBar(title, babyPhone, onSettings = { showSettings = true }, onStop = controller::stopSession, onMoon = toggleNight, onSwitch = onSwitch)
-            Banners(ui)
-            // The one flexible area: the screen never scrolls, the baby (or the video) takes the room that's left.
-            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                if (ui.watching) {
-                    VideoBox(views, ui, now, fullScreen = false, onFull = { full = true }, engine = engine, onHears = { hearsSheet = true }, showZoomHint = showZoomHint)
-                } else {
-                    Hero(ui, now, showHears = showHears, onHears = { hearsSheet = true })
+            val heroHeight = (maxHeight - 385.dp).coerceAtLeast(if (ui.watching) 240.dp else 210.dp)
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .heightIn(min = maxHeight)
+                    .padding(horizontal = 18.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                ParentTopBar(title, babyPhone, onSettings = { showSettings = true }, onStop = { confirmStop = true }, onMoon = toggleNight, onSwitch = onSwitch)
+                Banners(ui)
+                Box(Modifier.fillMaxWidth().height(heroHeight), contentAlignment = Alignment.Center) {
+                    if (ui.watching) {
+                        VideoBox(views, ui, now, fullScreen = false, onFull = { full = true }, engine = engine, onHears = { hearsSheet = true }, showZoomHint = showZoomHint)
+                    } else {
+                        Hero(ui, now, showHears = showHears, onHears = { hearsSheet = true })
+                    }
+                    // Short-lived hints float over the bottom of this area, so nothing below moves when they come and go.
+                    val hint: Pair<String, Color>? = when {
+                        // Talk needs the audio call; in "alerts only" it starts when Talk is pressed, so say when the nursery hears it.
+                        ui.talking -> stringResource(if (ui.call == CallState.LIVE) R.string.talk_live else R.string.talk_connecting) to
+                            (if (ui.call == CallState.LIVE) Bm.c.ok else Bm.c.warn)
+                        talkHint -> stringResource(R.string.mic_needed_to_talk) to Bm.c.warn
+                        else -> null
+                    }
+                    if (hint != null) {
+                        val hintMod = if (talkHint && !ui.talking) {
+                            Modifier.align(Alignment.BottomCenter).clip(RoundedCornerShape(50)).clickable(role = Role.Button) {
+                                talkHint = false
+                                perms.openAppSettings()
+                            }
+                        } else Modifier.align(Alignment.BottomCenter)
+                        Chip(hint.first, hintMod, dot = hint.second, color = hint.second)
+                    }
                 }
-                // Short-lived hints float over the bottom of this area, so nothing below moves when they come and go.
-                val hint: Pair<String, Color>? = when {
-                    // Talk needs the audio call; in "alerts only" it starts when Talk is pressed, so say when the nursery hears it.
-                    ui.talking -> stringResource(if (ui.call == CallState.LIVE) R.string.talk_live else R.string.talk_connecting) to
-                        (if (ui.call == CallState.LIVE) Bm.c.ok else Bm.c.warn)
-                    talkHint -> stringResource(R.string.mic_needed_to_talk) to Bm.c.warn
-                    else -> null
+                Segmented(
+                    listOf(stringResource(R.string.mode_alerts, stringResource(alertModeName(ui.alertMode))), stringResource(R.string.mode_live)),
+                    if (ui.mode == ListenMode.LIVE) 1 else 0,
+                    { engine.setMode(if (it == 1) ListenMode.LIVE else ListenMode.ALERTS_ONLY) },
+                )
+                // Always shown (switching modes mustn't move the screen): how loud the nursery plays here, and a mute.
+                // The slider shows how loud it really plays: the howl guard's cut moves it down, and back up as it ends.
+                VolumeRow(ui.loweredVolume ?: ui.listenVolume, muted = ui.soundMuted(now), engine::setListenVolume, engine::setSoundMuted)
+                if (ui.loweredVolume != null && !ui.soundMuted(now)) SoundLoweredLine(engine::restoreSound)
+                else if (ui.alertSound && !ui.soundMuted(now)) AlertSoundLine(engine::stopAlertSound)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ActionTile(BmIcon.CAMERA, stringResource(R.string.act_watch), ui.watching, Modifier.weight(1f), onClick = { engine.setWatching(!ui.watching) })
+                    ActionTile(BmIcon.MIC, stringResource(R.string.act_talk), ui.talking, Modifier.weight(1f), hint = stringResource(R.string.light_hold), onPress = { on -> talk(on) })
+                    val lightHint = if (!ui.light.on) null else when {
+                        ui.light.torch && ui.torchOffAt > now -> formatClock(ui.torchOffAt - now)
+                        ui.light.torch -> stringResource(R.string.light_torch)
+                        ui.light.level >= 0.5f -> stringResource(R.string.light_bright)
+                        else -> stringResource(R.string.light_soft)
+                    }
+                    ActionTile(BmIcon.BULB, stringResource(R.string.act_glow), ui.light.on, Modifier.weight(1f), hint = lightHint, onClick = { lightSheet = true })
                 }
-                if (hint != null) {
-                    val hintMod = if (talkHint && !ui.talking) {
-                        Modifier.align(Alignment.BottomCenter).clip(RoundedCornerShape(50)).clickable(role = Role.Button) {
-                            talkHint = false
-                            perms.openAppSettings()
-                        }
-                    } else Modifier.align(Alignment.BottomCenter)
-                    Chip(hint.first, hintMod, dot = hint.second, color = hint.second)
-                }
+                TonightButton(ui, onOpen = { tonightSheet = true })
             }
-            Segmented(
-                listOf(stringResource(R.string.mode_alerts, stringResource(alertModeName(ui.alertMode))), stringResource(R.string.mode_live)),
-                if (ui.mode == ListenMode.LIVE) 1 else 0,
-                { engine.setMode(if (it == 1) ListenMode.LIVE else ListenMode.ALERTS_ONLY) },
-            )
-            // Always shown (switching modes mustn't move the screen): how loud the nursery plays here, and a mute.
-            // The slider shows how loud it really plays: the howl guard's cut moves it down, and back up as it ends.
-            VolumeRow(ui.loweredVolume ?: ui.listenVolume, muted = ui.soundMuted(now), engine::setListenVolume, engine::setSoundMuted)
-            if (ui.loweredVolume != null && !ui.soundMuted(now)) SoundLoweredLine(engine::restoreSound)
-            else if (ui.alertSound && !ui.soundMuted(now)) AlertSoundLine(engine::stopAlertSound)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ActionTile(BmIcon.CAMERA, stringResource(R.string.act_watch), ui.watching, Modifier.weight(1f), onClick = { engine.setWatching(!ui.watching) })
-                ActionTile(BmIcon.MIC, stringResource(R.string.act_talk), ui.talking, Modifier.weight(1f), hint = stringResource(R.string.light_hold), onPress = { on -> talk(on) })
-                val lightHint = if (!ui.light.on) null else when {
-                    ui.light.torch && ui.torchOffAt > now -> formatClock(ui.torchOffAt - now)
-                    ui.light.torch -> stringResource(R.string.light_torch)
-                    ui.light.level >= 0.5f -> stringResource(R.string.light_bright)
-                    else -> stringResource(R.string.light_soft)
-                }
-                ActionTile(BmIcon.BULB, stringResource(R.string.act_glow), ui.light.on, Modifier.weight(1f), hint = lightHint, onClick = { lightSheet = true })
-            }
-            TonightButton(ui, onOpen = { tonightSheet = true })
         }
         }
 
         // Overlays, most urgent last so it sits on top.
         if (full && ui.watching) BackHandler(true) { full = false }
-        AnimatedVisibility(full && ui.watching, enter = fadeIn(), exit = fadeOut()) {
+        AnimatedVisibility(
+            full && ui.watching,
+            enter = if (reduced) EnterTransition.None else fadeIn(),
+            exit = if (reduced) ExitTransition.None else fadeOut(),
+        ) {
             Box(Modifier.fillMaxSize().background(Color.Black)) {
                 VideoBox(views, ui, now, fullScreen = true, onFull = { full = false }, engine = engine, onHears = { hearsSheet = true }, showZoomHint = showZoomHint)
             }
         }
         val alert = ui.alert
-        AnimatedVisibility(alert != null && !alert.acknowledged, enter = fadeIn() + slideInVertically { it / 8 }, exit = fadeOut() + slideOutVertically { it / 8 }) {
-            if (alert != null) AlertOverlay(baby, ui, now, views, engine, ::talk, onStop = controller::stopSession)
+        AnimatedVisibility(
+            alert != null && !alert.acknowledged,
+            enter = if (reduced) EnterTransition.None else fadeIn() + slideInVertically { it / 8 },
+            exit = if (reduced) ExitTransition.None else fadeOut() + slideOutVertically { it / 8 },
+        ) {
+            if (alert != null) AlertOverlay(baby, ui, now, views, engine, ::talk, onStop = { confirmStop = true })
         }
         if (tonightSheet) TonightSheet(ui, onClose = { tonightSheet = false })
         if (showDetail) HearsSheet(ui, onClose = { hearsSheet = false })
@@ -316,13 +351,20 @@ fun ParentSessionScreen(controller: AppController, engine: ParentEngine, views: 
             BackHandler(true) { switching = false }
         }
         if (lightSheet) LightSheet(ui.light, ui.hasTorch, engine::setLight, onClose = { lightSheet = false }, status = { ParentLightStatus(ui, now) })
+        if (confirmStop) {
+            StopConfirmDialog(
+                isParent = true,
+                onConfirm = { confirmStop = false; controller.stopSession() },
+                onDismiss = { confirmStop = false },
+            )
+        }
     }
 }
 
 @Composable
 fun RoundIcon(icon: BmIcon, label: String, onClick: () -> Unit, tint: Color = Bm.c.muted, background: Color = Bm.c.surface) {
     Box(
-        Modifier.size(44.dp).clip(CircleShape).background(background).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label },
+        Modifier.size(48.dp).clip(CircleShape).background(background).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) { Icon(icon, tint, 20.dp) }
 }
@@ -385,6 +427,7 @@ private fun Hero(ui: ParentUi, now: Long, showHears: Boolean, onHears: () -> Uni
                 if (live) BabyIllustration(state, ui.level, Modifier.size(babySize)) else BabyOutline(Modifier.size(babySize))
             }
         }
+        val reduced = rememberReducedMotion()
         val color by animateColorAsState(
             when {
                 !live -> Bm.c.muted
@@ -392,6 +435,7 @@ private fun Hero(ui: ParentUi, now: Long, showHears: Boolean, onHears: () -> Uni
                 state == SessionState.STIRRING -> Bm.c.accent
                 else -> Bm.c.fg
             },
+            tween(if (reduced) 0 else 250),
         )
         Text(
             if (live) stateText(state, ui.alertingFor) else stringResource(R.string.hero_not_hearing),
@@ -399,7 +443,7 @@ private fun Hero(ui: ParentUi, now: Long, showHears: Boolean, onHears: () -> Uni
         )
         val sub = when {
             !live -> ui.lastHeardAt.takeIf { it > 0 }?.let { stringResource(R.string.last_heard_at, formatTimeOfDay(it)) } ?: ""
-            state == SessionState.QUIET -> stringResource(R.string.for_duration, formatDuration(now - ui.stateSince))
+            state == SessionState.QUIET -> stringResource(R.string.for_duration, formatDurationLocalized(now - ui.stateSince))
             ui.hearing && ui.soundMuted(now) -> stringResource(R.string.hero_sound_off)
             ui.hearing -> stringResource(R.string.hearing_now)
             else -> stringResource(R.string.sound_off_until_needed)
@@ -409,9 +453,11 @@ private fun Hero(ui: ParentUi, now: Long, showHears: Boolean, onHears: () -> Uni
         if (showHears) HearsLine(if (live) ui.hears else null, onHears)
         if (ui.battery >= 0 && live && batteryFits) {
             Chip(
-                stringResource(R.string.nursery_battery_short, ui.battery) + if (ui.charging) " · ⚡" else "",
+                stringResource(R.string.nursery_battery_short, ui.battery),
                 dot = if (ui.lowBattery) Bm.c.alert else null,
                 color = if (ui.lowBattery) Bm.c.alert else Bm.c.muted,
+                icon = if (ui.charging) BmIcon.BOLT else null,
+                iconTint = if (ui.lowBattery) Bm.c.alert else Bm.c.accent,
             )
         }
     }
@@ -425,24 +471,41 @@ private fun VideoBox(
     onHears: (() -> Unit)? = null,
     showZoomHint: Boolean = false,
 ) {
+    val reduced = rememberReducedMotion()
+    var zoom by remember { mutableFloatStateOf(1f) }
+    var resetZoomToken by remember { mutableIntStateOf(0) }
+    var targetZoom by remember { mutableStateOf<Float?>(null) }
     val shape = if (fullScreen) RoundedCornerShape(0.dp) else MaterialTheme.shapes.large
+    val scrimBg = Color(0xB8000000)
+    val strongScrimBg = Color(0xCC000000)
     Box(
         Modifier
-            .fillMaxWidth()
-            .let { if (fullScreen) it.fillMaxSize() else it.aspectRatio(4f / 3f, matchHeightConstraintsFirst = false) }
+            .fillMaxSize()
             .clip(shape)
             .background(Color.Black),
     ) {
         if (ui.videoActive && ui.videoHandle != null) {
-            views.VideoView(ui.videoHandle, Modifier.fillMaxSize())
+            views.VideoView(
+                ui.videoHandle,
+                Modifier.fillMaxSize(),
+                onZoomChange = { zoom = it },
+                resetZoomToken = resetZoomToken,
+                targetZoom = targetZoom,
+            )
             // Horizon keeps even the video red-shifted at night.
             if (Bm.c.night) Box(Modifier.fillMaxSize().background(Color(0x66FF3A00)))
         } else {
-            val slow = ui.videoRequestedAt > 0 && now - ui.videoRequestedAt > 8_000 && ui.call == CallState.LIVE
+            val waitMs = if (ui.videoRequestedAt > 0) now - ui.videoRequestedAt else 0L
+            val noCamera = waitMs > 8_000 && ui.call == CallState.LIVE
+            val timedOut = waitMs > 12_000 && ui.call != CallState.LIVE
             Column(Modifier.align(Alignment.Center).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (slow) {
+                if (noCamera || timedOut) {
                     Icon(BmIcon.CAMERA, Color(0xFFB9BCD0), 32.dp)
-                    Small(stringResource(R.string.video_no_camera), color = Color.White, align = TextAlign.Center)
+                    Small(stringResource(if (noCamera) R.string.video_no_camera else R.string.video_timeout), color = Color.White, align = TextAlign.Center)
+                    TextLink(stringResource(R.string.pair_retry), {
+                        engine.setWatching(false)
+                        engine.setWatching(true, pinned = ui.videoPinned)
+                    })
                 } else {
                     Spinner()
                     Small(stringResource(R.string.video_starting), color = Color.White)
@@ -452,7 +515,7 @@ private fun VideoBox(
         val insets = if (fullScreen) Modifier.windowInsetsPadding(WindowInsets.safeDrawing) else Modifier
         Column(insets.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Chip(stringResource(R.string.video_live), dot = Color(0xFFFF4D4D), color = Color.White, background = Color(0x73000000))
+                Chip(stringResource(R.string.video_live), dot = Color(0xFFFF4D4D), color = Color.White, background = scrimBg)
                 Spacer(Modifier.weight(1f))
                 // Watching keeps the listening mode; the speaker shows whether the nursery is heard and toggles it here.
                 val audible = ui.hearing && !ui.soundMuted(now)
@@ -460,37 +523,43 @@ private fun VideoBox(
                     if (audible) BmIcon.SPEAKER else BmIcon.SPEAKER_OFF,
                     stringResource(if (audible) R.string.sound_mute else R.string.sound_unmute),
                     { engine.setVideoSound(!audible) },
-                    if (audible) Color.White else Color(0xB3FFFFFF), Color(0x73000000),
+                    if (audible) Color.White else Color(0xCCFFFFFF), scrimBg,
                 )
-                if (ui.canFlip) RoundIcon(BmIcon.FLIP, stringResource(R.string.video_flip), engine::flipCamera, Color.White, Color(0x73000000))
+                if (ui.canFlip) RoundIcon(BmIcon.FLIP, stringResource(R.string.video_flip), engine::flipCamera, Color.White, scrimBg)
                 if (onFull != null) {
-                    RoundIcon(if (fullScreen) BmIcon.SHRINK else BmIcon.EXPAND, stringResource(if (fullScreen) R.string.video_exit_full else R.string.video_full), onFull, Color.White, Color(0x73000000))
+                    RoundIcon(if (fullScreen) BmIcon.SHRINK else BmIcon.EXPAND, stringResource(if (fullScreen) R.string.video_exit_full else R.string.video_full), onFull, Color.White, scrimBg)
                 }
-                RoundIcon(BmIcon.CLOSE, stringResource(R.string.video_close), { engine.setWatching(false) }, Color.White, Color(0x73000000))
+                RoundIcon(BmIcon.CLOSE, stringResource(R.string.video_close), { engine.setWatching(false) }, Color.White, scrimBg)
             }
             if (!ui.videoPinned && ui.videoEndsAt > 0) {
                 val left = ((ui.videoEndsAt - now + 59_999) / 60_000).toInt().coerceAtLeast(1)
-                Box(Modifier.clip(RoundedCornerShape(50)).clickable(role = Role.Button) { engine.setWatching(true, pinned = true) }) {
-                    Chip(stringResource(R.string.video_auto_off, left) + " · " + stringResource(R.string.video_pin), color = Color.White, background = Color(0x73000000))
+                Box(
+                    Modifier
+                        .defaultMinSize(minHeight = 48.dp)
+                        .clip(RoundedCornerShape(50))
+                        .clickable(role = Role.Button) { engine.setWatching(true, pinned = true) },
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    Chip(stringResource(R.string.video_auto_off, left) + " · " + stringResource(R.string.video_pin), color = Color.White, background = scrimBg)
                 }
             }
         }
-        // Subtle bottom scrim so the state and "Hears" labels remain readable over bright cot/wall video.
+        // Dark bottom scrim so the state and "Hears" labels remain readable over bright cot/wall video.
         Box(
             Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .height(88.dp)
-                .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xB3000000)))),
+                .height(96.dp)
+                .background(Brush.verticalGradient(listOf(Color.Transparent, strongScrimBg))),
         )
         // One-time subtle hint that pinch & double-tap zoom are available (drawn above the bottom scrim).
         AnimatedVisibility(
             ui.videoActive && showZoomHint,
-            (if (fullScreen) Modifier.windowInsetsPadding(WindowInsets.safeDrawing) else Modifier).align(Alignment.BottomCenter).padding(bottom = 52.dp),
-            enter = fadeIn(),
-            exit = fadeOut(),
+            (if (fullScreen) Modifier.windowInsetsPadding(WindowInsets.safeDrawing) else Modifier).align(Alignment.BottomCenter).padding(bottom = 56.dp),
+            enter = if (reduced) EnterTransition.None else fadeIn(),
+            exit = if (reduced) ExitTransition.None else fadeOut(),
         ) {
-            Chip(stringResource(R.string.video_zoom_hint), color = Color.White, background = Color(0x99000000))
+            Chip(stringResource(R.string.video_zoom_hint), color = Color.White, background = strongScrimBg)
         }
         val state = if (ui.alert != null) SessionState.ALERT else ui.state
         Column((if (fullScreen) Modifier.windowInsetsPadding(WindowInsets.safeDrawing) else Modifier).align(Alignment.BottomStart).padding(14.dp)) {
@@ -502,7 +571,28 @@ private fun VideoBox(
                 } else Modifier
                 Text(
                     stringResource(R.string.hears_now, heardText(it)) + if (onHears != null) "  ›" else "",
-                    tap, style = MaterialTheme.typography.bodySmall, color = Color(0xFFDADCEA),
+                    tap, style = MaterialTheme.typography.bodySmall, color = Color(0xFFE6E8F2),
+                )
+            }
+        }
+        if (ui.videoActive && ui.videoHandle != null) {
+            val zoomed = zoom > 1.05f
+            Box(
+                (if (fullScreen) Modifier.windowInsetsPadding(WindowInsets.safeDrawing) else Modifier)
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 4.dp)
+                    .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                    .clip(RoundedCornerShape(50))
+                    .clickable(role = Role.Button) {
+                        targetZoom = if (zoomed) 1f else 2f
+                        resetZoomToken++
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                Chip(
+                    stringResource(if (zoomed) R.string.video_zoom_reset else R.string.video_zoom_1x),
+                    color = Color.White,
+                    background = strongScrimBg,
                 )
             }
         }
@@ -574,12 +664,20 @@ private val HEARS_LINE = 24.dp
 /** "Hears: talking ›": what the nursery hears now, a calm line that cross-fades when it changes; a tap opens its details. */
 @Composable
 private fun HearsLine(heard: Heard?, onClick: () -> Unit) {
+    val reduced = rememberReducedMotion()
     val tap = if (heard == null) Modifier else Modifier
         .clip(RoundedCornerShape(50))
         .clickable(role = Role.Button, onClickLabel = stringResource(R.string.hears_detail_open), onClick = onClick)
         .padding(horizontal = 10.dp)
     Box(Modifier.height(HEARS_LINE).then(tap), contentAlignment = Alignment.Center) {
-        AnimatedContent(heard, transitionSpec = { fadeIn(tween(400)) togetherWith fadeOut(tween(400)) }, label = "hears") { h ->
+        AnimatedContent(
+            heard,
+            transitionSpec = {
+                if (reduced) EnterTransition.None togetherWith ExitTransition.None
+                else fadeIn(tween(400)) togetherWith fadeOut(tween(400))
+            },
+            label = "hears",
+        ) { h ->
             if (h == null) return@AnimatedContent
             val color = when (h) {
                 Heard.CRYING -> Bm.c.alert
@@ -627,7 +725,7 @@ private fun TonightButton(ui: ParentUi, onOpen: () -> Unit) {
         Text(
             last?.let { formatTimeOfDay(it.at) + "  " + eventText(it) } ?: stringResource(R.string.started_monitoring),
             Modifier.weight(1f),
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
             color = Bm.c.muted,
             maxLines = 1,
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -666,8 +764,8 @@ private fun eventText(e: NightEvent): String = when (e) {
             AlertMode.BABY_SOUNDS -> if (e.missed) R.string.ev_baby_missed else R.string.ev_baby
             AlertMode.ANY_SOUND -> if (e.missed) R.string.ev_sound_missed else R.string.ev_sound
         },
-    ) + " · " + formatDuration(e.endedAt - e.at)
-    is NightEvent.LinkLost -> stringResource(R.string.ev_lost) + " · " + formatDuration(e.endedAt - e.at)
+    ) + " · " + formatDurationLocalized(e.endedAt - e.at)
+    is NightEvent.LinkLost -> stringResource(R.string.ev_lost) + " · " + formatDurationLocalized(e.endedAt - e.at)
     is NightEvent.Action -> stringResource(
         when (e.name) {
             "video" -> R.string.ev_video
@@ -679,7 +777,7 @@ private fun eventText(e: NightEvent): String = when (e) {
 @Composable
 private fun EventRow(time: String, text: String) {
     Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        Text(time, style = MaterialTheme.typography.bodyMedium, color = Bm.c.muted)
+        Text(time, style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"), color = Bm.c.muted)
         Text(text, style = MaterialTheme.typography.bodyMedium, color = Bm.c.fg)
     }
 }
@@ -688,45 +786,79 @@ private fun EventRow(time: String, text: String) {
 private fun AlertOverlay(baby: String, ui: ParentUi, now: Long, views: PlatformViews, engine: ParentEngine, talk: (Boolean) -> Unit, onStop: () -> Unit) {
     val alert = ui.alert ?: return
     val c = Bm.c
+    val widthClass = rememberWindowWidthClass()
+    val maxW = when (widthClass) {
+        WindowWidthClass.Compact -> 560.dp
+        WindowWidthClass.Medium -> 640.dp
+        WindowWidthClass.Expanded -> 720.dp
+    }
     Box(
         Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(c.alert.copy(alpha = 0.55f).compositeOver(c.bg), c.bg, c.bg)))
+            .background(Brush.verticalGradient(listOf(c.alert.copy(alpha = 0.38f).compositeOver(c.bg), c.bg, c.bg)))
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {},
     ) {
-        Column(
-            Modifier.windowInsetsPadding(WindowInsets.safeDrawing).align(Alignment.TopCenter).widthIn(max = 560.dp).fillMaxSize().padding(22.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+        BoxWithConstraints(
+            Modifier.windowInsetsPadding(WindowInsets.safeDrawing).align(Alignment.TopCenter).widthIn(max = maxW).fillMaxSize(),
         ) {
-            if (ui.watching) {
-                VideoBox(views, ui, now, fullScreen = false, onFull = null, engine = engine)
-            } else {
-                Spacer(Modifier.height(8.dp))
-                BabyIllustration(SessionState.ALERT, ui.level, Modifier.size(220.dp))
+            val compactHeight = maxHeight < 560.dp
+            val videoHeight = (maxHeight * 0.44f).coerceAtLeast(210.dp)
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .heightIn(min = maxHeight)
+                    .padding(22.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Column(
+                    Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    if (ui.watching) {
+                        Box(Modifier.fillMaxWidth().height(videoHeight)) {
+                            VideoBox(views, ui, now, fullScreen = false, onFull = null, engine = engine)
+                        }
+                    } else {
+                        Spacer(Modifier.height(if (compactHeight) 2.dp else 8.dp))
+                        BabyIllustration(SessionState.ALERT, ui.level, Modifier.size(if (compactHeight) 150.dp else 220.dp))
+                    }
+                    val title = if (alert.test) stringResource(R.string.alert_test) else when (alert.mode) {
+                        AlertMode.CRYING -> stringResource(R.string.alert_crying, baby)
+                        AlertMode.BABY_SOUNDS -> stringResource(R.string.alert_baby, baby)
+                        AlertMode.ANY_SOUND -> stringResource(R.string.alert_sound)
+                    }
+                    Text(title, style = MaterialTheme.typography.headlineLarge, color = c.fg, textAlign = TextAlign.Center)
+                    Text(
+                        stringResource(R.string.alert_for, formatClock(now - alert.startedAt)),
+                        style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
+                        color = c.muted,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+                Column(
+                    Modifier.fillMaxWidth().padding(top = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ActionTile(BmIcon.CAMERA, stringResource(R.string.act_watch), ui.watching, Modifier.weight(1f), onClick = { engine.setWatching(!ui.watching) })
+                        ActionTile(BmIcon.MIC, stringResource(R.string.act_talk), ui.talking, Modifier.weight(1f), hint = stringResource(R.string.light_hold), onPress = talk)
+                        ActionTile(
+                            BmIcon.BULB, stringResource(R.string.act_glow), ui.light.on, Modifier.weight(1f),
+                            hint = stringResource(if (ui.light.on) R.string.light_off else R.string.light_soft),
+                            onClick = { engine.setLight(if (ui.light.on) NightLight.OFF else NightLight(NightLight.SOFT)) },
+                        )
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        SecondaryButton(stringResource(R.string.alert_snooze), { engine.snooze(5) }, Modifier.weight(1f), sub = stringResource(R.string.alert_snooze_sub))
+                        PrimaryButton(stringResource(R.string.alert_going), { engine.acknowledgeAlert() }, Modifier.weight(1f), sub = stringResource(R.string.alert_going_sub))
+                    }
+                    StopMonitoringLink(onStop)
+                }
             }
-            val title = if (alert.test) stringResource(R.string.alert_test) else when (alert.mode) {
-                AlertMode.CRYING -> stringResource(R.string.alert_crying, baby)
-                AlertMode.BABY_SOUNDS -> stringResource(R.string.alert_baby, baby)
-                AlertMode.ANY_SOUND -> stringResource(R.string.alert_sound)
-            }
-            Text(title, style = MaterialTheme.typography.headlineLarge, color = c.fg, textAlign = TextAlign.Center)
-            Text(stringResource(R.string.alert_for, formatClock(now - alert.startedAt)), style = MaterialTheme.typography.bodyMedium, color = c.muted, textAlign = TextAlign.Center)
-            Spacer(Modifier.weight(1f))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ActionTile(BmIcon.CAMERA, stringResource(R.string.act_watch), ui.watching, Modifier.weight(1f), onClick = { engine.setWatching(!ui.watching) })
-                ActionTile(BmIcon.MIC, stringResource(R.string.act_talk), ui.talking, Modifier.weight(1f), hint = stringResource(R.string.light_hold), onPress = talk)
-                ActionTile(
-                    BmIcon.BULB, stringResource(R.string.act_glow), ui.light.on, Modifier.weight(1f),
-                    hint = stringResource(if (ui.light.on) R.string.light_off else R.string.light_soft),
-                    onClick = { engine.setLight(if (ui.light.on) NightLight.OFF else NightLight(NightLight.SOFT)) },
-                )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                SecondaryButton(stringResource(R.string.alert_snooze), { engine.snooze(5) }, Modifier.weight(1f), sub = stringResource(R.string.alert_snooze_sub))
-                PrimaryButton(stringResource(R.string.alert_going), { engine.acknowledgeAlert() }, Modifier.weight(1f), sub = stringResource(R.string.alert_going_sub))
-            }
-            StopMonitoringLink(onStop)
         }
     }
 }

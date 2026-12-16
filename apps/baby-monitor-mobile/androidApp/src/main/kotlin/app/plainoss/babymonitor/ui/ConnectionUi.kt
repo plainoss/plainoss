@@ -2,6 +2,10 @@ package app.plainoss.babymonitor.ui
 
 import app.plainoss.babymonitor.session.formatSince
 import app.plainoss.babymonitor.session.formatTimeOfDay
+import app.plainoss.babymonitor.session.isSameDay
+import app.plainoss.foundation.WindowWidthClass
+import app.plainoss.foundation.compose.rememberReducedMotion
+import app.plainoss.foundation.compose.rememberWindowWidthClass
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.RepeatMode
@@ -36,8 +40,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -190,7 +198,10 @@ private fun StateCopy(conn: ParentConn, ui: ParentUi, now: Long, tint: Color) {
         }
         is ParentConn.Stopped -> {
             title = stringResource(R.string.st_stopped_title)
-            body = stringResource(R.string.st_stopped_body, formatSince(conn.at, now)) + " " + stringResource(R.string.st_chime_when_on)
+            val sameDay = isSameDay(conn.at, now)
+            val whenText = if (sameDay) formatTimeOfDay(conn.at) else formatSince(conn.at, now)
+            val bodyRes = if (sameDay) R.string.st_stopped_body else R.string.st_stopped_body_on
+            body = stringResource(bodyRes, whenText) + " " + stringResource(R.string.st_chime_when_on)
         }
         is ParentConn.ThisPhoneOffline -> {
             title = stringResource(R.string.conn_offline_title)
@@ -218,7 +229,7 @@ private fun StateCopy(conn: ParentConn, ui: ParentUi, now: Long, tint: Color) {
         is ParentConn.Lost -> {
             title = stringResource(R.string.lost_title)
             body = listOfNotNull(
-                stringResource(R.string.st_lost_body, formatTimeOfDay(conn.since)),
+                stringResource(R.string.st_lost_body, formatSince(conn.since, now)),
                 ui.snoozedUntil.takeIf { it > now }?.let { stringResource(R.string.alarm_again_at, formatTimeOfDay(it)) },
             ).joinToString(" ")
         }
@@ -235,7 +246,15 @@ private fun StateCopy(conn: ParentConn, ui: ParentUi, now: Long, tint: Color) {
             title, Modifier.fillMaxWidth().semantics { heading() },
             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold), color = Bm.c.fg, textAlign = TextAlign.Center,
         )
-        if (body.isNotEmpty()) Text(body, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge, color = Bm.c.muted, textAlign = TextAlign.Center)
+        if (body.isNotEmpty()) {
+            Text(
+                body,
+                Modifier.fillMaxWidth(),
+                style = MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = "tnum"),
+                color = Bm.c.muted,
+                textAlign = TextAlign.Center,
+            )
+        }
     }
 }
 
@@ -256,7 +275,7 @@ fun LiveLine(conn: ParentConn, detail: String, modifier: Modifier = Modifier, te
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = if (live) Bm.c.fg else Bm.c.warn,
             )
         }
-        if (detail.isNotEmpty()) Text(" · $detail", style = MaterialTheme.typography.bodyMedium, color = textColor, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        if (detail.isNotEmpty()) Text(" · $detail", style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"), color = textColor, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -280,12 +299,12 @@ fun StopPill(onClick: () -> Unit) {
     val c = Bm.c
     Row(
         Modifier
-            .height(44.dp)
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(50))
             .background(c.alert.copy(alpha = 0.2f))
             .border(1.dp, c.alert.copy(alpha = 0.6f), RoundedCornerShape(50))
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 14.dp),
+            .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -294,23 +313,31 @@ fun StopPill(onClick: () -> Unit) {
     }
 }
 
-/** A sheet from the bottom over a dimmed screen; tapping outside closes it. */
+/** A modal sheet from the bottom with swipe-down dismiss, tap-outside dismiss, and focus containment. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BottomSheet(onDismiss: () -> Unit, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
-    Box(
-        Modifier.fillMaxSize().background(Color(0x99000000)).clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onDismiss),
-        contentAlignment = Alignment.BottomCenter,
+    val widthClass = rememberWindowWidthClass()
+    val maxW = when (widthClass) {
+        WindowWidthClass.Compact -> 560.dp
+        WindowWidthClass.Medium -> 640.dp
+        WindowWidthClass.Expanded -> 720.dp
+    }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        sheetMaxWidth = maxW,
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        containerColor = Bm.c.surface,
+        contentColor = Bm.c.fg,
+        scrimColor = Color(0x99000000),
+        dragHandle = { BottomSheetDefaults.DragHandle(color = Bm.c.muted.copy(alpha = 0.4f)) },
     ) {
         Column(
             Modifier
-                .widthIn(max = 560.dp)
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-                .background(Bm.c.surface)
-                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
-                // A sheet sits at the bottom: only the bottom and side insets apply, never the status bar's.
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))
-                .padding(22.dp),
+                .padding(start = 22.dp, end = 22.dp, bottom = 22.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             content = content,
         )

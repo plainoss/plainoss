@@ -5,6 +5,8 @@ import app.plainoss.babymonitor.session.friendlyName
 import androidx.activity.compose.BackHandler
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -73,6 +75,7 @@ import app.plainoss.babymonitor.session.NurseryEngine
 import app.plainoss.babymonitor.session.NurseryPairingState
 import app.plainoss.babymonitor.session.PairingError
 import app.plainoss.babymonitor.R
+import app.plainoss.foundation.compose.rememberReducedMotion
 import io.github.alexzhirkevich.qrose.rememberQrCodePainter
 import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
@@ -129,7 +132,8 @@ fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views
         }
     }
 
-    val bg by animateColorAsState(if (awake) Color(0xFF0B0B12) else Color.Black, tween(600))
+    val reduced = rememberReducedMotion()
+    val bg by animateColorAsState(if (awake) Color(0xFF0B0B12) else Color.Black, tween(if (reduced) 0 else 600))
     Box(
         Modifier
             .fillMaxSize()
@@ -195,12 +199,20 @@ fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views
                     align = TextAlign.Center,
                 )
             }
-            AnimatedVisibility(awake, enter = fadeIn(), exit = fadeOut()) {
+            AnimatedVisibility(
+                awake,
+                enter = if (reduced) EnterTransition.None else fadeIn(),
+                exit = if (reduced) ExitTransition.None else fadeOut(),
+            ) {
                 Column(Modifier.widthIn(max = 420.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     if (ui.batteryPercent >= 0) {
                         val text = if (ui.charging) stringResource(R.string.nursery_battery_charging, ui.batteryPercent)
                         else stringResource(R.string.nursery_battery, ui.batteryPercent) + " · " + stringResource(R.string.nursery_plug_in)
-                        Text(text, style = MaterialTheme.typography.bodySmall, color = if (glow > 0f) GLOW_INK else if (ui.charging) Moonlight.muted else Moonlight.warn)
+                        Text(
+                            text,
+                            style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
+                            color = if (glow > 0f) GLOW_INK else if (ui.charging) Moonlight.muted else Moonlight.warn,
+                        )
                     }
                     BmTheme(Moonlight) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -324,8 +336,13 @@ private fun NurseryStatus(
  */
 @Composable
 private fun GlowLight(level: Float) {
-    val t = rememberInfiniteTransition()
-    val a by t.animateFloat(0.9f, 1f, infiniteRepeatable(tween(6000), RepeatMode.Reverse))
+    val reduced = rememberReducedMotion()
+    val a = if (reduced) {
+        0.95f
+    } else {
+        val t = rememberInfiniteTransition()
+        t.animateFloat(0.9f, 1f, infiniteRepeatable(tween(6000), RepeatMode.Reverse)).value
+    }
     Box(
         Modifier.fillMaxSize().alpha(a).drawBehind {
             drawRect(Color(0xFFFF9A4A).copy(alpha = 0.55f + 0.35f * level))
@@ -391,7 +408,7 @@ private fun InSessionPairSheet(controller: AppController, onClose: () -> Unit) {
                         Text(
                             Pairing.formatCode(code.code),
                             Modifier.fillMaxWidth().semantics { contentDescription = code.code.toList().joinToString(" ") },
-                            style = MaterialTheme.typography.headlineLarge.copy(letterSpacing = 6.sp, fontWeight = FontWeight.SemiBold),
+                            style = MaterialTheme.typography.headlineLarge.copy(letterSpacing = 6.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
                             color = Bm.c.fg,
                             textAlign = TextAlign.Center,
                         )

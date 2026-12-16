@@ -32,6 +32,7 @@ import app.plainoss.babymonitor.session.AlertStyle
 import app.plainoss.babymonitor.session.gentleAlert
 import app.plainoss.babymonitor.session.AppController
 import app.plainoss.babymonitor.session.ParentEngine
+import app.plainoss.babymonitor.session.Settings
 import app.plainoss.babymonitor.R
 import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
@@ -75,7 +76,7 @@ fun SettingsScreen(
         if (isParent) {
             Section(stringResource(R.string.set_video)) {
                 Small(stringResource(R.string.set_video_auto_off))
-                val opts = listOf(5, 10, 20)
+                val opts = Settings.VIDEO_AUTO_STOP_OPTIONS
                 Segmented(
                     opts.map { stringResource(R.string.set_minutes, it) },
                     opts.indexOf(s.videoAutoStopMinutes).coerceAtLeast(0),
@@ -199,7 +200,7 @@ private fun PairedPhoneRow(
     var draft by remember(currentName) { mutableStateOf(currentName) }
     val focus = LocalFocusManager.current
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Body(label, Modifier.weight(1f), color = Bm.c.fg)
             if (!confirm && !renaming) {
                 TextLink(stringResource(R.string.set_rename), { draft = currentName; renaming = true }, color = Bm.c.muted)

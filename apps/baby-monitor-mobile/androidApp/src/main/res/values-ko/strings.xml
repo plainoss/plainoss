@@ -125,7 +125,7 @@
     <string name="security_problem">아기 쪽 휴대폰의 신원을 확인할 수 없어 연결하지 않았습니다. 페어링을 해제하고 다시 페어링하세요.</string>
     <string name="unpaired_body">아기 쪽 휴대폰의 페어링이 해제되었습니다. 계속 모니터링하려면 다시 페어링하세요.</string>
     <string name="pair_again">다시 페어링</string>
-    <string name="video_live">LIVE</string>
+    <string name="video_live">실시간</string>
     <string name="video_starting">카메라를 켜는 중…</string>
     <string name="video_no_camera">아기 쪽 휴대폰에 카메라 권한이 없습니다.</string>
     <string name="video_full">전체 화면</string>
@@ -263,7 +263,7 @@
     <string name="interrupted_baby">듣기가 %1$s에 예기치 않게 중단됨</string>
     <string name="interrupted_body">앱이 종료되었거나 휴대폰이 다시 시작되었습니다. 지금은 아무것도 모니터링하지 않습니다.</string>
     <string name="interrupted_start">다시 시작</string>
-    <string name="interrupted_dismiss">확인</string>
+    <string name="interrupted_dismiss">닫기</string>
     <string name="picker_title">어떤 아기 쪽 휴대폰인가요?</string>
     <string name="picker_add">아기 쪽 휴대폰 추가</string>
     <string name="home_start">시작</string>
@@ -338,4 +338,16 @@
     <string name="set_phone_name_label">휴대폰 이름</string>
     <string name="set_night_mode_body">밤에 모니터링할 때 어두운 붉은색 화면을 사용해요.</string>
     <string name="set_fullscreen_limited">잠금 화면 경보가 꺼져 있어요</string>
+    <string name="interrupted_parent_on">모니터링이 예기치 않게 중단됨 · %1$s</string>
+    <string name="interrupted_baby_on">듣기가 예기치 않게 중단됨 · %1$s</string>
+    <string name="st_stopped_body_on">누군가 아기 쪽 휴대폰에서 멈췄어요 · %1$s. 알람은 울리지 않아요.</string>
+    <string name="video_timeout">영상을 시작할 수 없습니다. 두 휴대폰의 연결을 확인하세요.</string>
+    <string name="video_zoom_reset">화면 초기화</string>
+    <string name="video_zoom_1x">1×</string>
+    <string name="turn_on">켜기</string>
+    <string name="code_pair_cta">연결</string>
+    <string name="dur_sec">%1$d초</string>
+    <string name="dur_min">%1$d분</string>
+    <string name="dur_hr">%1$d시간</string>
+    <string name="dur_hr_min">%1$d시간 %2$d분</string>
 </resources>

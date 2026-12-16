@@ -77,6 +77,8 @@ import app.plainoss.babymonitor.session.ParentPairing
 import app.plainoss.babymonitor.protocol.SessionState
 import app.plainoss.babymonitor.session.preselectBabyPhone
 import app.plainoss.babymonitor.R
+import app.plainoss.foundation.WindowWidthClass
+import app.plainoss.foundation.compose.rememberWindowWidthClass
 import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
 import kotlin.math.abs
@@ -133,12 +135,18 @@ fun ParentHomeScreen(
         onDispose { controller.awaitBabyPhone(null) }
     }
 
+    val widthClass = rememberWindowWidthClass()
+    val maxW = when (widthClass) {
+        WindowWidthClass.Compact -> 560.dp
+        WindowWidthClass.Medium -> 640.dp
+        WindowWidthClass.Expanded -> 720.dp
+    }
     Box(Modifier.fillMaxSize().background(Bm.c.bg)) {
         Column(
             Modifier
                 .windowInsetsPadding(WindowInsets.safeDrawing)
                 .align(Alignment.TopCenter)
-                .widthIn(max = 560.dp)
+                .widthIn(max = maxW)
                 .fillMaxSize()
                 .padding(horizontal = 22.dp, vertical = 12.dp),
         ) {
@@ -266,7 +274,7 @@ private fun PhoneChip(name: String, onClick: (() -> Unit)?) {
     Row(
         Modifier
             .widthIn(max = 360.dp)
-            .heightIn(min = 44.dp)
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(50))
             .background(c.surface)
             .border(1.dp, c.surface2, RoundedCornerShape(50))
@@ -292,7 +300,7 @@ private fun StatusLine(status: BabyPhoneStatus, online: Boolean, now: Long) {
     ) {
         StatusDot(statusDot(status, online))
         Text(
-            statusText(status, online, now), style = MaterialTheme.typography.bodyLarge,
+            statusText(status, online, now), style = MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = "tnum"),
             color = if (online && status == BabyPhoneStatus.Listening) Bm.c.fg else Bm.c.muted, textAlign = TextAlign.Center,
         )
     }
@@ -472,7 +480,7 @@ private fun BabyPhoneItem(row: BabyPhoneRow, label: String, online: Boolean, now
                 label, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = if (row.listening) c.fg else c.muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
-            Text(listOfNotNull(baby, status).joinToString(" · "), style = MaterialTheme.typography.bodyMedium, color = c.muted, maxLines = 2)
+            Text(listOfNotNull(baby, status).joinToString(" · "), style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"), color = c.muted, maxLines = 2)
         }
         StatusDot(if (row.conn != null) connDot(row.conn) else statusDot(row.status, online))
     }

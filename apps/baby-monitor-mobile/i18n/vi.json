@@ -127,7 +127,7 @@
     "security_problem": "Không xác minh được danh tính của điện thoại phòng bé, nên điện thoại này đã không kết nối. Hãy hủy ghép nối rồi ghép nối lại.",
     "unpaired_body": "Điện thoại phòng bé đã bị hủy ghép nối. Hãy ghép nối lại để tiếp tục theo dõi.",
     "pair_again": "Ghép nối lại",
-    "video_live": "TRỰC TIẾP",
+    "video_live": "Trực tiếp",
     "video_starting": "Đang bật camera…",
     "video_no_camera": "Điện thoại phòng bé không có quyền dùng camera.",
     "video_full": "Toàn màn hình",
@@ -265,7 +265,7 @@
     "interrupted_baby": "Việc nghe đã dừng bất ngờ lúc %1$s",
     "interrupted_body": "Ứng dụng đã bị đóng hoặc điện thoại đã khởi động lại. Hiện không có gì được theo dõi.",
     "interrupted_start": "Bắt đầu lại",
-    "interrupted_dismiss": "OK",
+    "interrupted_dismiss": "Bỏ qua",
     "picker_title": "Điện thoại phòng bé nào?",
     "picker_add": "Thêm điện thoại phòng bé",
     "home_start": "Bắt đầu",
@@ -376,6 +376,18 @@
     "nursery_keep_awake_body": {
       "kind": "string",
       "common": "Làm tối màn hình mà không khóa máy để phụ huynh có thể bật Xem."
-    }
+    },
+    "interrupted_parent_on": "Việc theo dõi đã dừng bất ngờ · %1$s",
+    "interrupted_baby_on": "Việc nghe đã dừng bất ngờ · %1$s",
+    "st_stopped_body_on": "Có người đã dừng nó trên điện thoại phòng bé · %1$s. Không có chuông báo.",
+    "video_timeout": "Không thể bật video. Hãy kiểm tra kết nối của cả hai điện thoại.",
+    "video_zoom_reset": "Đặt lại chế độ xem",
+    "video_zoom_1x": "1×",
+    "turn_on": "Bật",
+    "code_pair_cta": "Ghép đôi",
+    "dur_sec": "%1$d giây",
+    "dur_min": "%1$d phút",
+    "dur_hr": "%1$d giờ",
+    "dur_hr_min": "%1$d giờ %2$d phút"
   }
 }

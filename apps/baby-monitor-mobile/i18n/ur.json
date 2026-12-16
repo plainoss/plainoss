@@ -265,7 +265,7 @@
     "interrupted_baby": "سننا %1$s پر اچانک رک گیا",
     "interrupted_body": "ایپ بند ہو گئی یا فون ری اسٹارٹ ہوا۔ ابھی کسی چیز کی نگرانی نہیں ہو رہی۔",
     "interrupted_start": "دوبارہ شروع کریں",
-    "interrupted_dismiss": "ٹھیک ہے",
+    "interrupted_dismiss": "مسترد کریں",
     "picker_title": "بچے کے کمرے والا کون سا فون؟",
     "picker_add": "بچے کے کمرے والا فون شامل کریں",
     "home_start": "شروع کریں",
@@ -376,6 +376,18 @@
     "nursery_keep_awake_body": {
       "kind": "string",
       "common": "لاک کیے بغیر اسکرین مدھم رکھتا ہے تاکہ والدین دیکھنے کا آپشن آن کر سکیں۔"
-    }
+    },
+    "interrupted_parent_on": "نگرانی اچانک رک گئی · %1$s",
+    "interrupted_baby_on": "سننا اچانک رک گیا · %1$s",
+    "st_stopped_body_on": "کسی نے اسے بچے کے فون پر روک دیا · %1$s۔ کوئی الارم نہیں۔",
+    "video_timeout": "ویڈیو شروع نہیں ہو سکی۔ دونوں فونز کا کنکشن چیک کریں۔",
+    "video_zoom_reset": "منظر ری سیٹ کریں",
+    "video_zoom_1x": "1×",
+    "turn_on": "آن کریں",
+    "code_pair_cta": "جوڑیں",
+    "dur_sec": "%1$d سیکنڈ",
+    "dur_min": "%1$d منٹ",
+    "dur_hr": "%1$d گھنٹہ",
+    "dur_hr_min": "%1$d گھنٹہ %2$d منٹ"
   }
 }

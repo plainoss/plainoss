@@ -1,4 +1,5 @@
 import BabyMonitorShared
+import PlainOssUI
 import SwiftUI
 
 private struct BabyPalette {
@@ -16,18 +17,18 @@ private struct BabyPalette {
     let glint: Color
 
     init(night: Bool) {
-        skin = Color(hex: night ? 0x8A4230 : 0xF6D2B4)
-        skinShade = Color(hex: night ? 0x6E3324 : 0xE9BB98)
-        cheek = Color(hex: night ? 0xA8473A : 0xF4A3A0)
+        skin = Color(hex: night ? 0xE08C6E : 0xF6D2B4)
+        skinShade = Color(hex: night ? 0xBC6A4F : 0xE9BB98)
+        cheek = Color(hex: night ? 0xFF7E6B : 0xF4A3A0)
         ink = Color(hex: night ? 0x1A0705 : 0x3A2A33)
-        blanket = Color(hex: night ? 0x5C2216 : 0x8D8BD8)
-        blanketLight = Color(hex: night ? 0x702C1E : 0xA9A7EA)
-        hat = Color(hex: night ? 0x4A1A12 : 0x7FC8C0)
-        hatBand = Color(hex: night ? 0x702C1E : 0xA9E0DA)
-        pacifier = Color(hex: night ? 0xB0503A : 0xF4B968)
-        tear = Color(hex: night ? 0xB0503A : 0x8FD0FF)
-        mouth = Color(hex: night ? 0x2A0D08 : 0x7A2E3A)
-        glint = night ? Color(hex: 0xFFB59A, alpha: 0.35) : Color.white.opacity(0.9)
+        blanket = Color(hex: night ? 0x9C4634 : 0x8D8BD8)
+        blanketLight = Color(hex: night ? 0xC7644B : 0xA9A7EA)
+        hat = Color(hex: night ? 0x963D2A : 0x7FC8C0)
+        hatBand = Color(hex: night ? 0xD97254 : 0xA9E0DA)
+        pacifier = Color(hex: night ? 0xFF9866 : 0xF4B968)
+        tear = Color(hex: night ? 0xFFB59A : 0x8FD0FF)
+        mouth = Color(hex: night ? 0x2B0A06 : 0x7A2E3A)
+        glint = night ? Color(hex: 0xFFD5C2, alpha: 0.53) : Color.white.opacity(0.9)
     }
 }
 
@@ -36,14 +37,15 @@ private struct BabyPalette {
  */
 struct BabyIllustration: View {
     @Environment(\.bmColors) private var c
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.plainReduceMotion) private var plainReduceMotion
 
     let state: SessionState
     let level: Float
     var animate: Bool = true
 
     var body: some View {
-        let shouldAnimate = animate && !reduceMotion
+        let shouldAnimate = animate && !systemReduceMotion && !plainReduceMotion
         TimelineView(.animation(paused: !shouldAnimate)) { context in
             let now = shouldAnimate ? context.date.timeIntervalSinceReferenceDate : 0
             Canvas { ctx, size in
@@ -206,13 +208,14 @@ enum ConnLook {
 
 struct ConnIllustration: View {
     @Environment(\.bmColors) private var c
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.plainReduceMotion) private var plainReduceMotion
 
     let look: ConnLook
     let tint: Color
 
     var body: some View {
-        let animate = !reduceMotion
+        let animate = !systemReduceMotion && !plainReduceMotion
         TimelineView(.animation(paused: !animate)) { context in
             let now = animate ? context.date.timeIntervalSinceReferenceDate : 0
             Canvas { ctx, size in

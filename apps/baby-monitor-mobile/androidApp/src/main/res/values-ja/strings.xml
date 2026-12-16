@@ -263,7 +263,7 @@
     <string name="interrupted_baby">聞き取りが %1$s に予期せず止まりました</string>
     <string name="interrupted_body">アプリが終了したか、スマホが再起動しました。今は何も見守っていません。</string>
     <string name="interrupted_start">もう一度始める</string>
-    <string name="interrupted_dismiss">OK</string>
+    <string name="interrupted_dismiss">閉じる</string>
     <string name="picker_title">どの赤ちゃん側のスマホ？</string>
     <string name="picker_add">赤ちゃん側のスマホを追加</string>
     <string name="home_start">開始</string>
@@ -338,4 +338,16 @@
     <string name="set_phone_name_label">スマホの名前</string>
     <string name="set_night_mode_body">夜間の見守り中に画面を暗い赤黒表示にします。</string>
     <string name="set_fullscreen_limited">ロック画面のアラームがオフです</string>
+    <string name="interrupted_parent_on">見守りが予期せず止まりました · %1$s</string>
+    <string name="interrupted_baby_on">聴取が予期せず止まりました · %1$s</string>
+    <string name="st_stopped_body_on">赤ちゃん側のスマホで停止されました · %1$s。アラームは鳴りません。</string>
+    <string name="video_timeout">映像を開始できませんでした。両方のスマホの接続を確認してください。</string>
+    <string name="video_zoom_reset">表示をリセット</string>
+    <string name="video_zoom_1x">1×</string>
+    <string name="turn_on">オンにする</string>
+    <string name="code_pair_cta">ペアリング</string>
+    <string name="dur_sec">%1$d秒</string>
+    <string name="dur_min">%1$d分</string>
+    <string name="dur_hr">%1$d時間</string>
+    <string name="dur_hr_min">%1$d時間%2$d分</string>
 </resources>

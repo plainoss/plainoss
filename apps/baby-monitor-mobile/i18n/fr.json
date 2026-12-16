@@ -127,7 +127,7 @@
     "security_problem": "L'identité du téléphone bébé n'a pas pu être vérifiée, ce téléphone ne s'est donc pas connecté. Dissociez puis associez à nouveau les téléphones.",
     "unpaired_body": "Le téléphone bébé a été dissocié. Associez-le à nouveau pour continuer la surveillance.",
     "pair_again": "Associer à nouveau",
-    "video_live": "DIRECT",
+    "video_live": "En direct",
     "video_starting": "Allumage de la caméra…",
     "video_no_camera": "Le téléphone bébé n'a pas accès à la caméra.",
     "video_full": "Plein écran",
@@ -265,7 +265,7 @@
     "interrupted_baby": "Écoute arrêtée de façon inattendue à %1$s",
     "interrupted_body": "L'app a été fermée ou le téléphone a redémarré. Plus rien n'est surveillé.",
     "interrupted_start": "Relancer",
-    "interrupted_dismiss": "OK",
+    "interrupted_dismiss": "Ignorer",
     "picker_title": "Quel téléphone bébé ?",
     "picker_add": "Ajouter un téléphone bébé",
     "home_start": "Démarrer",
@@ -376,6 +376,18 @@
     "nursery_keep_awake_body": {
       "kind": "string",
       "common": "Assombrit l'écran sans verrouiller l'appareil pour qu'un parent puisse activer la vidéo."
-    }
+    },
+    "interrupted_parent_on": "Surveillance arrêtée de façon inattendue · %1$s",
+    "interrupted_baby_on": "Écoute arrêtée de façon inattendue · %1$s",
+    "st_stopped_body_on": "Quelqu'un l'a arrêté sur le téléphone bébé · %1$s. Pas d'alarme.",
+    "video_timeout": "Impossible de démarrer la vidéo. Vérifiez la connexion des deux téléphones.",
+    "video_zoom_reset": "Réinitialiser la vue",
+    "video_zoom_1x": "1×",
+    "turn_on": "Allumer",
+    "code_pair_cta": "Associer",
+    "dur_sec": "%1$d s",
+    "dur_min": "%1$d min",
+    "dur_hr": "%1$d h",
+    "dur_hr_min": "%1$d h %2$d min"
   }
 }

@@ -46,31 +46,31 @@
     "stop_confirm_title": {
       "kind": "string",
       "common": "Stop monitoring?",
-      "platforms": ["android"],
+      "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
     "stop_confirm_text": {
       "kind": "string",
       "common": "The parent phones will no longer hear the nursery.",
-      "platforms": ["android"],
+      "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
     "stop_confirm_text_parent": {
       "kind": "string",
       "common": "This phone stops listening. The baby phone keeps listening unless you stop it too.",
-      "platforms": ["android"],
+      "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
     "stop_confirm_yes": {
       "kind": "string",
       "common": "Stop",
-      "platforms": ["android"],
+      "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
     "stop_confirm_no": {
       "kind": "string",
       "common": "Keep listening",
-      "platforms": ["android"],
+      "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
     "role_title": {
@@ -747,7 +747,7 @@
     },
     "video_live": {
       "kind": "string",
-      "common": "LIVE",
+      "common": "Live",
       "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
@@ -1575,7 +1575,7 @@
     },
     "interrupted_dismiss": {
       "kind": "string",
-      "common": "OK",
+      "common": "Dismiss",
       "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
@@ -2084,6 +2084,78 @@
       "kind": "string",
       "common": "Dims the screen without locking so a parent can turn on Watch.",
       "platforms": ["ios"]
+    },
+    "interrupted_parent_on": {
+      "kind": "string",
+      "common": "Monitoring stopped unexpectedly · %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "interrupted_baby_on": {
+      "kind": "string",
+      "common": "Listening stopped unexpectedly · %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "st_stopped_body_on": {
+      "kind": "string",
+      "common": "Someone stopped it on the baby phone · %1$s. No alarm.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "video_timeout": {
+      "kind": "string",
+      "common": "Couldn't start video. Check both phones' connection.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "video_zoom_reset": {
+      "kind": "string",
+      "common": "Reset view",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "video_zoom_1x": {
+      "kind": "string",
+      "common": "1×",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "turn_on": {
+      "kind": "string",
+      "common": "Turn on",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "code_pair_cta": {
+      "kind": "string",
+      "common": "Pair",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "dur_sec": {
+      "kind": "string",
+      "common": "%1$d s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "dur_min": {
+      "kind": "string",
+      "common": "%1$d min",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "dur_hr": {
+      "kind": "string",
+      "common": "%1$d h",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "dur_hr_min": {
+      "kind": "string",
+      "common": "%1$d h %2$d min",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
     }
   }
 }

@@ -121,16 +121,16 @@ fun CameraCheck(
         ) {
             Text(
                 stringResource(R.string.camera_check_hint),
-                Modifier.widthIn(max = 520.dp).clip(RoundedCornerShape(16.dp)).background(Color(0x99000000)).padding(horizontal = 16.dp, vertical = 12.dp),
+                Modifier.widthIn(max = 520.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xB8000000)).padding(horizontal = 16.dp, vertical = 12.dp),
                 style = MaterialTheme.typography.bodyLarge, color = Color.White, textAlign = TextAlign.Center,
             )
             Spacer(Modifier.weight(1f))
             Row(Modifier.widthIn(max = 520.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (media.cameras.canFlip) {
-                    RoundIcon(BmIcon.FLIP, stringResource(R.string.video_flip), onFlip, Color.White, Color(0x99000000))
+                    RoundIcon(BmIcon.FLIP, stringResource(R.string.video_flip), onFlip, Color.White, Color(0xB8000000))
                 }
                 if (onTorch != null && media.cameras.hasTorch) {
-                    RoundIcon(BmIcon.TORCH, stringResource(R.string.light_torch), onTorch, if (torch) Color(0xFFFFC46B) else Color.White, Color(0x99000000))
+                    RoundIcon(BmIcon.TORCH, stringResource(R.string.light_torch), onTorch, if (torch) Color(0xFFFFC46B) else Color.White, Color(0xB8000000))
                 }
                 PrimaryButton(stringResource(R.string.done), onClose, Modifier.weight(1f))
             }

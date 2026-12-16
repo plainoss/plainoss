@@ -127,7 +127,7 @@
     "security_problem": "Die Identität des Kinderzimmer-Handys konnte nicht bestätigt werden, deshalb hat sich dieses Handy nicht verbunden. Entkopple die Handys und kopple sie neu.",
     "unpaired_body": "Das Kinderzimmer-Handy wurde entkoppelt. Kopple es neu, um weiter zu überwachen.",
     "pair_again": "Neu koppeln",
-    "video_live": "LIVE",
+    "video_live": "Live",
     "video_starting": "Kamera wird eingeschaltet…",
     "video_no_camera": "Das Kinderzimmer-Handy hat keinen Kamerazugriff.",
     "video_full": "Vollbild",
@@ -265,7 +265,7 @@
     "interrupted_baby": "Zuhören um %1$s unerwartet beendet",
     "interrupted_body": "Die App wurde geschlossen oder das Handy neu gestartet. Gerade wird nichts überwacht.",
     "interrupted_start": "Neu starten",
-    "interrupted_dismiss": "OK",
+    "interrupted_dismiss": "Schließen",
     "picker_title": "Welches Kinderzimmer-Handy?",
     "picker_add": "Kinderzimmer-Handy hinzufügen",
     "home_start": "Starten",
@@ -376,6 +376,18 @@
     "nursery_keep_awake_body": {
       "kind": "string",
       "common": "Dimmt den Bildschirm ohne zu sperren, damit Eltern die Videoansicht einschalten können."
-    }
+    },
+    "interrupted_parent_on": "Überwachung unerwartet beendet · %1$s",
+    "interrupted_baby_on": "Zuhören unerwartet beendet · %1$s",
+    "st_stopped_body_on": "Jemand hat es auf dem Kinderzimmer-Handy beendet · %1$s. Kein Alarm.",
+    "video_timeout": "Video konnte nicht gestartet werden. Verbindung beider Handys prüfen.",
+    "video_zoom_reset": "Ansicht zurücksetzen",
+    "video_zoom_1x": "1×",
+    "turn_on": "Einschalten",
+    "code_pair_cta": "Koppeln",
+    "dur_sec": "%1$d s",
+    "dur_min": "%1$d min",
+    "dur_hr": "%1$d h",
+    "dur_hr_min": "%1$d h %2$d min"
   }
 }

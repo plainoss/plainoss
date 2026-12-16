@@ -127,7 +127,7 @@
     "security_problem": "Bebek odasındaki telefonun kimliği doğrulanamadı, bu yüzden bu telefon bağlanmadı. Eşlemeyi kaldırıp yeniden eşleyin.",
     "unpaired_body": "Bebek odasındaki telefonun eşlemesi kaldırıldı. İzlemeye devam etmek için yeniden eşleyin.",
     "pair_again": "Yeniden eşle",
-    "video_live": "CANLI",
+    "video_live": "Canlı",
     "video_starting": "Kamera açılıyor…",
     "video_no_camera": "Bebek odasındaki telefonun kamera erişimi yok.",
     "video_full": "Tam ekran",
@@ -265,7 +265,7 @@
     "interrupted_baby": "Dinleme %1$s saatinde beklenmedik şekilde durdu",
     "interrupted_body": "Uygulama kapandı ya da telefon yeniden başladı. Şu anda hiçbir şey izlenmiyor.",
     "interrupted_start": "Yeniden başlat",
-    "interrupted_dismiss": "Tamam",
+    "interrupted_dismiss": "Kapat",
     "picker_title": "Hangi bebek odası telefonu?",
     "picker_add": "Bebek odası telefonu ekle",
     "home_start": "Başlat",
@@ -376,6 +376,18 @@
     "nursery_keep_awake_body": {
       "kind": "string",
       "common": "Kilitlemeden ekranı karartır; böylece ebeveyn İzle'yi açabilir."
-    }
+    },
+    "interrupted_parent_on": "İzleme beklenmedik şekilde durdu · %1$s",
+    "interrupted_baby_on": "Dinleme beklenmedik şekilde durdu · %1$s",
+    "st_stopped_body_on": "Biri onu bebek odası telefonunda durdurdu · %1$s. Alarm yok.",
+    "video_timeout": "Video başlatılamadı. İki telefonun bağlantısını kontrol edin.",
+    "video_zoom_reset": "Görünümü sıfırla",
+    "video_zoom_1x": "1×",
+    "turn_on": "Aç",
+    "code_pair_cta": "Eşleştir",
+    "dur_sec": "%1$d sn",
+    "dur_min": "%1$d dk",
+    "dur_hr": "%1$d sa",
+    "dur_hr_min": "%1$d sa %2$d dk"
   }
 }

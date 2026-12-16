@@ -125,7 +125,7 @@
     <string name="security_problem">Non è stato possibile verificare l\'identità del telefono della cameretta, quindi questo telefono non si è collegato. Scollega e abbina di nuovo i telefoni.</string>
     <string name="unpaired_body">Il telefono della cameretta è stato scollegato. Abbinalo di nuovo per continuare il monitoraggio.</string>
     <string name="pair_again">Abbina di nuovo</string>
-    <string name="video_live">LIVE</string>
+    <string name="video_live">In diretta</string>
     <string name="video_starting">Accensione della fotocamera…</string>
     <string name="video_no_camera">Il telefono della cameretta non ha accesso alla fotocamera.</string>
     <string name="video_full">Schermo intero</string>
@@ -263,7 +263,7 @@
     <string name="interrupted_baby">Ascolto interrotto inaspettatamente alle %1$s</string>
     <string name="interrupted_body">L\'app è stata chiusa o il telefono si è riavviato. Ora non si sta monitorando nulla.</string>
     <string name="interrupted_start">Ricomincia</string>
-    <string name="interrupted_dismiss">OK</string>
+    <string name="interrupted_dismiss">Ignora</string>
     <string name="picker_title">Quale telefono della cameretta?</string>
     <string name="picker_add">Aggiungi un telefono della cameretta</string>
     <string name="home_start">Avvia</string>
@@ -338,4 +338,16 @@
     <string name="set_phone_name_label">Nome del telefono</string>
     <string name="set_night_mode_body">Schermo rosso-nero attenuato durante il monitoraggio notturno.</string>
     <string name="set_fullscreen_limited">Gli allarmi sulla schermata di blocco sono disattivati</string>
+    <string name="interrupted_parent_on">Monitoraggio interrotto inaspettatamente · %1$s</string>
+    <string name="interrupted_baby_on">Ascolto interrotto inaspettatamente · %1$s</string>
+    <string name="st_stopped_body_on">Qualcuno l\'ha fermato sul telefono della cameretta · %1$s. Nessun allarme.</string>
+    <string name="video_timeout">Impossibile avviare il video. Controlla la connessione di entrambi i telefoni.</string>
+    <string name="video_zoom_reset">Ripristina vista</string>
+    <string name="video_zoom_1x">1×</string>
+    <string name="turn_on">Accendi</string>
+    <string name="code_pair_cta">Abbina</string>
+    <string name="dur_sec">%1$d s</string>
+    <string name="dur_min">%1$d min</string>
+    <string name="dur_hr">%1$d h</string>
+    <string name="dur_hr_min">%1$d h %2$d min</string>
 </resources>

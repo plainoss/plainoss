@@ -30,6 +30,7 @@ import app.plainoss.babymonitor.noise.YamnetLabels
 import app.plainoss.babymonitor.protocol.HeardSound
 import app.plainoss.babymonitor.session.ParentUi
 import app.plainoss.babymonitor.R
+import app.plainoss.foundation.compose.rememberReducedMotion
 import androidx.compose.ui.res.stringResource
 import kotlin.math.roundToInt
 
@@ -74,7 +75,11 @@ private fun SoundRow(sound: HeardSound) {
                 YamnetLabels.name(sound.i) ?: "#${sound.i}", Modifier.weight(1f),
                 style = MaterialTheme.typography.bodyMedium, color = Bm.c.fg, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
-            Text(percent(sound.s), style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold), color = Bm.c.fg)
+            Text(
+                percent(sound.s),
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
+                color = Bm.c.fg,
+            )
         }
         ScoreBar(sound.s, color)
     }
@@ -82,7 +87,8 @@ private fun SoundRow(sound: HeardSound) {
 
 @Composable
 private fun ScoreBar(score: Float, color: Color) {
-    val fill by animateFloatAsState(score.coerceIn(0f, 1f), tween(500), label = "score")
+    val reduced = rememberReducedMotion()
+    val fill by animateFloatAsState(score.coerceIn(0f, 1f), tween(if (reduced) 0 else 500), label = "score")
     val track = Bm.c.surface2
     Canvas(Modifier.fillMaxWidth().height(6.dp)) {
         val r = CornerRadius(size.height / 2)
@@ -91,5 +97,6 @@ private fun ScoreBar(score: Float, color: Color) {
     }
 }
 
-/** A score as a percentage: "72%". */
-private fun percent(score: Float): String = "${(score.coerceIn(0f, 1f) * 100).roundToInt()}%"
+/** A score as a localized percentage: "72%". */
+@Composable
+private fun percent(score: Float): String = stringResource(R.string.percent, (score.coerceIn(0f, 1f) * 100).roundToInt())

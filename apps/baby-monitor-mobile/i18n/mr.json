@@ -265,7 +265,7 @@
     "interrupted_baby": "ऐकणे %1$s वाजता अचानक थांबले",
     "interrupted_body": "अ‍ॅप बंद झाले किंवा फोन रीस्टार्ट झाला. आत्ता कशावरही देखरेख होत नाही.",
     "interrupted_start": "पुन्हा सुरू करा",
-    "interrupted_dismiss": "ठीक आहे",
+    "interrupted_dismiss": "दुर्लक्ष करा",
     "picker_title": "कोणता बाळाचा फोन?",
     "picker_add": "बाळाचा फोन जोडा",
     "home_start": "सुरू करा",
@@ -376,6 +376,18 @@
     "nursery_keep_awake_body": {
       "kind": "string",
       "common": "लॉक न करता स्क्रीन मंद ठेवते, जेणेकरून पालक Watch सुरू करू शकतील."
-    }
+    },
+    "interrupted_parent_on": "देखरेख अचानक थांबली · %1$s",
+    "interrupted_baby_on": "ऐकणे अचानक थांबले · %1$s",
+    "st_stopped_body_on": "कोणीतरी बाळाच्या फोनवर ते थांबवले · %1$s. अलार्म नाही.",
+    "video_timeout": "व्हिडिओ सुरू होऊ शकला नाही. दोन्ही फोनचे कनेक्शन तपासा.",
+    "video_zoom_reset": "दृश्य रीसेट करा",
+    "video_zoom_1x": "1×",
+    "turn_on": "चालू करा",
+    "code_pair_cta": "जोडा",
+    "dur_sec": "%1$d से.",
+    "dur_min": "%1$d मि.",
+    "dur_hr": "%1$d ता.",
+    "dur_hr_min": "%1$d ता. %2$d मि."
   }
 }

@@ -265,7 +265,7 @@
     "interrupted_baby": "聆聽在 %1$s 意外停止",
     "interrupted_body": "App 已被關閉或手機已重新啟動。目前沒有在監測。",
     "interrupted_start": "重新開始",
-    "interrupted_dismiss": "好",
+    "interrupted_dismiss": "關閉",
     "picker_title": "選擇哪支寶寶端手機？",
     "picker_add": "新增寶寶端手機",
     "home_start": "開始",
@@ -376,6 +376,18 @@
     "nursery_keep_awake_body": {
       "kind": "string",
       "common": "調暗螢幕而不鎖定，方便家長隨時開啟觀看畫面。"
-    }
+    },
+    "interrupted_parent_on": "監測意外停止 · %1$s",
+    "interrupted_baby_on": "聆聽意外停止 · %1$s",
+    "st_stopped_body_on": "有人在寶寶端手機上停止了它 · %1$s。不會響警報。",
+    "video_timeout": "無法開啟視訊。請檢查兩支手機的網路連線。",
+    "video_zoom_reset": "重設檢視",
+    "video_zoom_1x": "1×",
+    "turn_on": "開啟",
+    "code_pair_cta": "配對",
+    "dur_sec": "%1$d 秒",
+    "dur_min": "%1$d 分鐘",
+    "dur_hr": "%1$d 小時",
+    "dur_hr_min": "%1$d 小時 %2$d 分鐘"
   }
 }

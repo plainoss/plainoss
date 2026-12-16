@@ -125,7 +125,7 @@
     <string name="security_problem">Не удалось подтвердить подлинность телефона в детской, поэтому этот телефон не подключился. Отвяжите и свяжите телефоны снова.</string>
     <string name="unpaired_body">Телефон в детской отвязан. Свяжите телефоны снова, чтобы продолжить наблюдение.</string>
     <string name="pair_again">Связать снова</string>
-    <string name="video_live">LIVE</string>
+    <string name="video_live">В эфире</string>
     <string name="video_starting">Включаем камеру…</string>
     <string name="video_no_camera">У телефона в детской нет доступа к камере.</string>
     <string name="video_full">Во весь экран</string>
@@ -263,7 +263,7 @@
     <string name="interrupted_baby">Прослушивание неожиданно прервалось в %1$s</string>
     <string name="interrupted_body">Приложение закрылось или телефон перезагрузился. Сейчас наблюдение не ведётся.</string>
     <string name="interrupted_start">Начать снова</string>
-    <string name="interrupted_dismiss">Понятно</string>
+    <string name="interrupted_dismiss">Закрыть</string>
     <string name="picker_title">Какой телефон в детской?</string>
     <string name="picker_add">Добавить телефон в детской</string>
     <string name="home_start">Начать</string>
@@ -338,4 +338,16 @@
     <string name="set_phone_name_label">Имя телефона</string>
     <string name="set_night_mode_body">Тёмный красно-чёрный экран во время ночного наблюдения.</string>
     <string name="set_fullscreen_limited">Сигналы на экране блокировки отключены</string>
+    <string name="interrupted_parent_on">Наблюдение неожиданно прервалось · %1$s</string>
+    <string name="interrupted_baby_on">Прослушивание неожиданно прервалось · %1$s</string>
+    <string name="st_stopped_body_on">Кто-то остановил его на телефоне в детской · %1$s. Сигнала не будет.</string>
+    <string name="video_timeout">Не удалось включить видео. Проверьте подключение обоих телефонов.</string>
+    <string name="video_zoom_reset">Сбросить вид</string>
+    <string name="video_zoom_1x">1×</string>
+    <string name="turn_on">Включить</string>
+    <string name="code_pair_cta">Связать</string>
+    <string name="dur_sec">%1$d с</string>
+    <string name="dur_min">%1$d мин</string>
+    <string name="dur_hr">%1$d ч</string>
+    <string name="dur_hr_min">%1$d ч %2$d мин</string>
 </resources>

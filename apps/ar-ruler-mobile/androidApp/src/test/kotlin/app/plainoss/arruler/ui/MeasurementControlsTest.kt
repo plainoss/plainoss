@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -59,7 +60,7 @@ class MeasurementControlsTest {
             }
         }
         compose.onNodeWithText("Save").assertIsEnabled().performClick()
-        compose.onNodeWithText("Path").assertDoesNotExist()
+        compose.onNodeWithText("Path").assertIsDisplayed()
         compose.onNodeWithContentDescription("Copy measurement").assertDoesNotExist()
         compose.onNodeWithText("Distance · Details ▾").performClick()
         compose.onNodeWithContentDescription("Copy measurement").assertIsEnabled().performClick()
@@ -70,7 +71,8 @@ class MeasurementControlsTest {
             assertEquals(MeasurementMode.PATH, selectedMode)
         }
         compose.onNodeWithText("Distance · Hide details ▴").performClick()
-        compose.onNodeWithText("Path").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Copy measurement").assertDoesNotExist()
+        compose.onNodeWithText("Path").assertIsDisplayed()
     }
 
     @Test
@@ -100,7 +102,8 @@ class MeasurementControlsTest {
             }
         }
         compose.onNodeWithContentDescription("Move point 2").performClick()
-        compose.onNodeWithText("Path").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Copy measurement").assertDoesNotExist()
+        compose.onNodeWithText("Path").assertIsDisplayed()
         compose.onNodeWithText("Save").assertIsNotEnabled()
         compose.onNodeWithText("Cancel").performClick()
         compose.onNodeWithText("Save").assertIsEnabled()

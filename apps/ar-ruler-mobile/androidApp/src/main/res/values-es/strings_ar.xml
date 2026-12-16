@@ -11,12 +11,12 @@
     <string name="ar_status_aim_textured">Apunta a una superficie con textura y muévete despacio.</string>
     <string name="ar_status_point_selected">Punto %1$s seleccionado · apunta y toca Mover</string>
     <string name="ar_status_surface_found">Superficie detectada · toca + para colocar un punto</string>
-    <string name="ar_error_unsupported">Este dispositivo no es compatible con ARCore. Aún puedes explorar las mediciones de ejemplo.</string>
+    <string name="ar_error_unsupported">Este dispositivo no es compatible con ARCore.</string>
     <string name="ar_error_check_failed">No se pudo comprobar la compatibilidad con RA. Revisa tu conexión y vuelve a intentarlo.</string>
     <string name="ar_error_install_declined">Se necesitan los Servicios de Google Play para RA. Toca Reintentar para instalarlo.</string>
     <string name="ar_error_install_update">Instala o actualiza los Servicios de Google Play para RA y vuelve a intentarlo.</string>
     <string name="ar_error_app_too_old">Esta app necesita una actualización para funcionar con los Servicios de Google Play para RA.</string>
-    <string name="ar_error_camera_unavailable">La cámara no está disponible. Cierra otras apps de cámara y toca Reintentar.</string>
+    <string name="ar_error_camera_unavailable">Cierra otras apps de cámara y toca Intentar de nuevo.</string>
     <string name="ar_error_camera_disabled">El acceso a la cámara está desactivado. Permítelo en la configuración de Android y vuelve a intentarlo.</string>
     <string name="ar_error_start_failed">No se pudo iniciar la RA. Toca Reintentar para volver a intentarlo.</string>
     <string name="ar_error_display_failed">No se pudo inicializar la imagen de la cámara. Toca Reintentar para volver a intentarlo.</string>

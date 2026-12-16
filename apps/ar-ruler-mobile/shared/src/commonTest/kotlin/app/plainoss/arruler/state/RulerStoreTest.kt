@@ -217,4 +217,34 @@ class RulerStoreTest {
 
         store.close()
     }
+
+    @Test
+    fun deleteRecordSupportsUndoBeforeCommit() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val initial = listOf(record("a"), record("b"))
+        val storage = InMemoryRulerStorage(initial)
+        val store = RulerStore(
+            storage = storage,
+            ioDispatcher = dispatcher,
+            scope = CoroutineScope(coroutineContext + SupervisorJob()),
+        )
+
+        store.dispatch(RulerUiAction.DeleteRecord("a"))
+        assertEquals(listOf("b"), store.state.value.history.map { it.id })
+        assertEquals("a", store.state.value.pendingDelete?.id)
+        // Not yet persisted while Undo window is open.
+        assertEquals(listOf("a", "b"), storage.loadHistory().map { it.id })
+
+        store.dispatch(RulerUiAction.UndoDeleteRecord)
+        assertEquals(listOf("a", "b"), store.state.value.history.map { it.id })
+        assertNull(store.state.value.pendingDelete)
+
+        store.dispatch(RulerUiAction.DeleteRecord("b"))
+        advanceUntilIdle()
+        assertEquals(listOf("a"), store.state.value.history.map { it.id })
+        assertNull(store.state.value.pendingDelete)
+        assertEquals(listOf("a"), storage.loadHistory().map { it.id })
+
+        store.close()
+    }
 }

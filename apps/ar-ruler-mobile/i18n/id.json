@@ -22,10 +22,10 @@
     "ar_status_point_selected": "Titik %1$s dipilih · bidik dan ketuk Pindahkan",
     "ar_status_surface_found": "Permukaan ditemukan · ketuk + untuk meletakkan titik",
     "ar_error_unsupported": {
-      "android": "Perangkat ini tidak mendukung ARCore. Anda tetap bisa menjelajahi contoh pengukuran."
+      "android": "Perangkat ini tidak mendukung ARCore."
     },
     "ar_error_unsupported_arkit": {
-      "ios": "Perangkat ini tidak mendukung pelacakan dunia ARKit, jadi tidak dapat mengukur dengan kamera."
+      "ios": "Perangkat ini tidak mendukung pelacakan dunia ARKit."
     },
     "ar_error_check_failed": {
       "android": "Tidak dapat memeriksa dukungan AR. Periksa koneksi Anda, lalu coba lagi."
@@ -39,7 +39,7 @@
     "ar_error_app_too_old": {
       "android": "Aplikasi ini perlu diperbarui agar dapat bekerja dengan Google Play Services for AR."
     },
-    "ar_error_camera_unavailable": "Kamera tidak tersedia. Tutup aplikasi kamera lain, lalu ketuk Coba lagi.",
+    "ar_error_camera_unavailable": "Tutup aplikasi kamera lain, lalu ketuk Coba lagi.",
     "ar_error_camera_disabled": {
       "android": "Akses kamera dinonaktifkan. Izinkan akses kamera di setelan Android, lalu coba lagi.",
       "ios": "Akses kamera dinonaktifkan. Izinkan akses kamera di Pengaturan iOS, lalu coba lagi."
@@ -79,7 +79,7 @@
     "ar_camera_description": "Kamera AR langsung",
     "common_cancel": "Batal",
     "common_copy": "Salin",
-    "common_ok": "OK",
+    "common_ok": "Tutup",
     "mode_distance": "Jarak",
     "mode_path": "Jalur",
     "mode_area": "Luas",
@@ -132,7 +132,7 @@
       "other": "%1$s titik"
     },
     "measure_copy_description": "Salin pengukuran",
-    "measure_area_closed_detail": "Area tertutup · tekan + untuk memulai yang baru",
+    "measure_area_closed_detail": "Area tertutup · ketuk + untuk memulai yang baru",
     "measure_with_next_point": "Dengan titik berikutnya  %1$s",
     "measure_perimeter": "Keliling  %1$s",
     "measure_perimeter_placed": "Keliling sejauh ini  %1$s",
@@ -160,16 +160,16 @@
     "measure_notice_overlap": "Titik-titik ini bertumpuk · pindahkan salah satunya",
     "measure_notice_edge_on": "Bergeserlah ke samping untuk melihat garis ukur",
     "measure_guide_move_point": "Pindahkan titik %1$s: bidik, lalu ketuk Pindahkan",
-    "measure_guide_area_closed": "Area tertutup · Simpan atau tekan + untuk memulai yang baru",
+    "measure_guide_area_closed": "Area tertutup · simpan atau ketuk + untuk memulai yang baru",
     "measure_guide_find_surface": "Gerakkan perlahan di atas permukaan bertekstur",
-    "measure_guide_distances_done": "Simpan semua jarak, atau tekan + untuk memulai yang baru",
+    "measure_guide_distances_done": "Simpan semua jarak, atau ketuk + untuk memulai yang lain",
     "measure_guide_distance_end": "Letakkan ujung jarak %1$s",
     "measure_guide_ready": "Pengukuran siap. Simpan atau mulai yang baru.",
-    "measure_guide_start": "Bidik titik awal Anda, lalu tekan +",
+    "measure_guide_start": "Bidik titik awal Anda, lalu ketuk +",
     "measure_guide_angle_vertex": "Letakkan titik sudutnya",
     "measure_guide_angle_arm": "Letakkan ujung kaki sudut kedua",
     "measure_guide_area_corner": "Letakkan sudut berikutnya pada permukaan datar yang sama",
-    "measure_guide_next": "Bidik titik berikutnya, lalu tekan +",
+    "measure_guide_next": "Bidik titik berikutnya, lalu ketuk +",
     "measure_default_name": "Pengukuran AR",
     "measure_saved": "%1$s disimpan",
     "measure_save_failed": "Tidak dapat menyimpan pengukuran dan foto. Tahan perangkat dengan stabil, lalu coba lagi.",
@@ -241,8 +241,8 @@
     "settings_angle_units": "Satuan sudut",
     "settings_guidance_title": "Sedikit panduan",
     "settings_guidance_body": {
-      "android": "Gerakkan ponsel perlahan di atas lantai, meja, atau dinding yang terang dan bertekstur. Saat target berubah hijau, bidik titik awal Anda lalu tekan +. Pindah ke titik berikutnya dan ulangi.\n\nJarak menggunakan pasangan titik: setelah menyelesaikan satu jarak, tekan + dua kali untuk menambahkan jarak lain tanpa menghapus yang pertama. Simpan menyimpan semua jarak yang sudah selesai bersama dalam satu foto. Selesaikan pasangan yang sedang dibuat atau Urungkan titik awalnya sebelum menyimpan. Jalur menambahkan segmen yang saling terhubung, masing-masing diberi label panjangnya; panel hasil menampilkan totalnya. Untuk Luas, letakkan minimal tiga sudut secara berurutan pada satu permukaan datar, lalu ketuk titik pertama atau Tutup area. Bentuk yang terisi tetap transparan sehingga permukaannya tetap terlihat. Tekan + setelah menutup area untuk memulai area baru. Sudut menggunakan tiga titik, dengan titik kedua sebagai titik sudutnya.\n\nKetuk titik yang sudah diletakkan atau nomornya di Pindahkan titik untuk memilihnya. Bidik posisi barunya dan ketuk Pindahkan. Ketuk Batal atau ketuk lagi titik yang dipilih untuk membatalkan. Urungkan membuka kembali area yang sudah tertutup sebelum menghapus sudut. Jika tidak, Urungkan menghapus titik terakhir. Hapus memulai dari awal. Simpan menyimpan pengukuran ke riwayat. Satuan hanya mengubah tampilan tanpa mengubah titik Anda.\n\nAR memberikan perkiraan. Permukaan yang memantulkan cahaya atau polos dan pelacakan yang hilang dapat mengurangi akurasi.\n\nSemua pengukuran tetap berada di perangkat Anda. Tanpa akun, iklan, atau analitik. Secara default, riwayat menyimpan 20 simpanan terbaru; pilih batas yang lebih besar di setelan. Menyimpan pengukuran kamera juga menyimpan foto beserta hasil ukurnya di perangkat ini. Bagikan foto di riwayat atau tampilan foto yang diperbesar mengirim gambar tersimpan beserta hasil ukurnya melalui fitur berbagi Android. Bagikan teks mengirim hasilnya saja. Hapus catatan atau hapus riwayat untuk menghapus fotonya.",
-      "ios": "Gerakkan perangkat perlahan di atas lantai, meja, atau dinding yang terang dan bertekstur. Saat target berubah hijau, bidik titik awal Anda lalu tekan +. Pindah ke titik berikutnya dan ulangi.\n\nJarak menggunakan pasangan titik: setelah menyelesaikan satu jarak, tekan + dua kali untuk menambahkan jarak lain tanpa menghapus yang pertama. Simpan menyimpan semua jarak yang sudah selesai bersama dalam satu foto. Selesaikan pasangan yang sedang dibuat atau Urungkan titik awalnya sebelum menyimpan. Jalur menambahkan segmen yang saling terhubung, masing-masing diberi label panjangnya; panel hasil menampilkan totalnya. Untuk Luas, letakkan minimal tiga sudut secara berurutan pada satu permukaan datar, lalu ketuk titik pertama atau Tutup area. Bentuk yang terisi tetap transparan sehingga permukaannya tetap terlihat. Tekan + setelah menutup area untuk memulai area baru. Sudut menggunakan tiga titik, dengan titik kedua sebagai titik sudutnya.\n\nKetuk titik yang sudah diletakkan atau nomornya di Pindahkan titik untuk memilihnya. Bidik posisi barunya dan ketuk Pindahkan. Ketuk Batal atau ketuk lagi titik yang dipilih untuk membatalkan. Urungkan membuka kembali area yang sudah tertutup sebelum menghapus sudut. Jika tidak, Urungkan menghapus titik terakhir. Hapus memulai dari awal. Simpan menyimpan pengukuran ke riwayat. Satuan hanya mengubah tampilan tanpa mengubah titik Anda.\n\nAR memberikan perkiraan. Permukaan yang memantulkan cahaya atau polos dan pelacakan yang hilang dapat mengurangi akurasi.\n\nSemua pengukuran tetap berada di perangkat Anda. Tanpa akun, iklan, atau analitik. Secara default, riwayat menyimpan 20 simpanan terbaru; pilih batas yang lebih besar di setelan. Menyimpan pengukuran kamera juga menyimpan foto beserta hasil ukurnya di perangkat ini. Bagikan foto di riwayat atau tampilan foto yang diperbesar mengirim gambar tersimpan beserta hasil ukurnya melalui lembar berbagi iOS. Bagikan teks mengirim hasilnya saja. Hapus catatan atau hapus riwayat untuk menghapus fotonya."
+      "android": "• Arahkan ke permukaan bertekstur yang terang hingga target hijau, lalu ketuk +.\n• Mode: Jarak (pasangan), Jalur (segmen), Area (3+ sudut, ketuk 1 atau Tutup area), Sudut (titik ke-2 adalah puncak).\n• Edit: Ketuk titik atau chip Pindah titik untuk memindahkan; Urungkan membatalkan langkah terakhir.\n• Privasi: Pengukuran dan foto tetap di perangkat ini. Bagikan foto lewat menu berbagi Android.",
+      "ios": "• Arahkan ke permukaan bertekstur yang terang hingga target hijau, lalu ketuk +.\n• Mode: Jarak (pasangan), Jalur (segmen), Area (3+ sudut, ketuk 1 atau Tutup area), Sudut (titik ke-2 adalah puncak).\n• Edit: Ketuk titik atau chip Pindah titik untuk memindahkan; Urungkan membatalkan langkah terakhir.\n• Privasi: Pengukuran dan foto tetap di perangkat ini. Bagikan foto lewat Share sheet iOS."
     },
     "CFBundleDisplayName": {
       "ios": "AR Ruler"
@@ -252,6 +252,8 @@
     },
     "NSPhotoLibraryAddUsageDescription": {
       "ios": "Menyimpan foto pengukuran ke perpustakaan foto saat Anda memilih Simpan Gambar."
-    }
+    },
+    "common_close": "Tutup",
+    "history_deleted_message": "%1$s dihapus"
   }
 }

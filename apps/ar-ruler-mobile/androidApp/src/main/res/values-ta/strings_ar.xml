@@ -11,12 +11,12 @@
     <string name="ar_status_aim_textured">அமைப்புள்ள மேற்பரப்பை நோக்கிக் காட்டி, மெதுவாக நகர்த்தவும்.</string>
     <string name="ar_status_point_selected">புள்ளி %1$s தேர்ந்தெடுக்கப்பட்டது · நோக்கிக் காட்டி, “நகர்த்து” என்பதைத் தட்டவும்</string>
     <string name="ar_status_surface_found">மேற்பரப்பு கண்டறியப்பட்டது · புள்ளியை வைக்க + தட்டவும்</string>
-    <string name="ar_error_unsupported">இந்தச் சாதனம் ARCore-ஐ ஆதரிக்கவில்லை. இருந்தாலும் மாதிரி அளவீடுகளைப் பார்க்கலாம்.</string>
+    <string name="ar_error_unsupported">இந்தச் சாதனம் ARCore-ஐ ஆதரிக்கவில்லை.</string>
     <string name="ar_error_check_failed">AR ஆதரவைச் சரிபார்க்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
     <string name="ar_error_install_declined">Google Play Services for AR தேவை. அதை நிறுவ, “மீண்டும் முயல்க” என்பதைத் தட்டவும்.</string>
     <string name="ar_error_install_update">Google Play Services for AR-ஐ நிறுவவும் அல்லது புதுப்பிக்கவும், பிறகு மீண்டும் முயலவும்.</string>
     <string name="ar_error_app_too_old">Google Play Services for AR உடன் செயல்பட, இந்த ஆப்ஸைப் புதுப்பிக்க வேண்டும்.</string>
-    <string name="ar_error_camera_unavailable">கேமரா கிடைக்கவில்லை. மற்ற கேமரா ஆப்ஸை மூடிவிட்டு, “மீண்டும் முயல்க” என்பதைத் தட்டவும்.</string>
+    <string name="ar_error_camera_unavailable">மற்ற கேமரா ஆப்ஸை மூடிவிட்டு, “மீண்டும் முயல்க” என்பதைத் தட்டவும்.</string>
     <string name="ar_error_camera_disabled">கேமரா அணுகல் முடக்கப்பட்டுள்ளது. Android அமைப்புகளில் கேமரா அணுகலை அனுமதித்து, பிறகு மீண்டும் முயலவும்.</string>
     <string name="ar_error_start_failed">AR-ஐத் தொடங்க முடியவில்லை. “மீண்டும் முயல்க” என்பதைத் தட்டவும்.</string>
     <string name="ar_error_display_failed">கேமரா காட்சியைத் தொடங்க முடியவில்லை. “மீண்டும் முயல்க” என்பதைத் தட்டவும்.</string>

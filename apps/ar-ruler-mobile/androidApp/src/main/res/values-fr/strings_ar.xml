@@ -11,12 +11,12 @@
     <string name="ar_status_aim_textured">Visez une surface texturée et déplacez-vous lentement.</string>
     <string name="ar_status_point_selected">Point %1$s sélectionné · visez et touchez Placer</string>
     <string name="ar_status_surface_found">Surface détectée · touchez + pour placer un point</string>
-    <string name="ar_error_unsupported">Cet appareil n\'est pas compatible avec ARCore. Vous pouvez tout de même explorer les exemples de mesures.</string>
+    <string name="ar_error_unsupported">Cet appareil n\'est pas compatible avec ARCore.</string>
     <string name="ar_error_check_failed">Impossible de vérifier la compatibilité AR. Vérifiez votre connexion et réessayez.</string>
     <string name="ar_error_install_declined">Google Play Services for AR est nécessaire. Touchez Réessayer pour l\'installer.</string>
     <string name="ar_error_install_update">Installez ou mettez à jour Google Play Services for AR, puis réessayez.</string>
     <string name="ar_error_app_too_old">Cette application doit être mise à jour pour fonctionner avec Google Play Services for AR.</string>
-    <string name="ar_error_camera_unavailable">La caméra est indisponible. Fermez les autres applications de caméra et touchez Réessayer.</string>
+    <string name="ar_error_camera_unavailable">Fermez les autres applications de caméra et touchez Réessayer.</string>
     <string name="ar_error_camera_disabled">L\'accès à la caméra est désactivé. Autorisez-le dans les paramètres Android, puis réessayez.</string>
     <string name="ar_error_start_failed">Impossible de démarrer l\'AR. Touchez Réessayer pour recommencer.</string>
     <string name="ar_error_display_failed">Impossible d\'initialiser l\'affichage de la caméra. Touchez Réessayer pour recommencer.</string>

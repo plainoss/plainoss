@@ -10,11 +10,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -30,7 +31,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -163,19 +163,29 @@ fun DrawScope.drawMeasurement(
                     else null,
             )
         }
+        val projectedPositions = points.map { it?.let(::position) }
+        val validPositions = projectedPositions.filterNotNull()
+        val badgeOffsetPx = 22.dp.toPx()
+        val minY = if (viewingArea.isValid) top + 4.dp.toPx() else 4.dp.toPx()
+        val maxY = if (viewingArea.isValid) bottom - 4.dp.toPx() else size.height - 4.dp.toPx()
         points.forEachIndexed { index, point ->
-            if (point != null) {
-                val p = position(point)
+            val p = projectedPositions[index]
+            if (point != null && p != null) {
                 drawCircle(Ink, 8.dp.toPx(), p)
                 drawCircle(color, 5.dp.toPx(), p)
                 if (index == 0 && canCloseArea)
                     drawCircle(color, 18.dp.toPx(), p, style = Stroke(2.dp.toPx()))
                 if (frame.selectedPointIndex == index)
                     drawCircle(color, 14.dp.toPx(), p, style = Stroke(2.dp.toPx()))
-                drawLabel(
-                    textMeasurer.measureLabel(this, "${index + 1}", 12.sp, 4.dp, labelWeight),
-                    p.x,
-                    p.y - 14.dp.toPx(),
+                val badgeCenter = pointBadgeCenter(p, validPositions, badgeOffsetPx)
+                drawScrimmedLabel(
+                    label = textMeasurer.measureLabel(this, "${index + 1}", 12.sp, labelWeight),
+                    centerX = badgeCenter.x,
+                    centerY = badgeCenter.y,
+                    padX = 6.dp.toPx(),
+                    padY = 2.dp.toPx(),
+                    minY = 4.dp.toPx(),
+                    maxY = size.height - 4.dp.toPx(),
                 )
             }
         }
@@ -183,28 +193,48 @@ fun DrawScope.drawMeasurement(
             cameraProjection.segments.forEach { segment ->
                 val text = segmentTexts[segment.startIndex] ?: return@forEach
                 val mid = (position(segment.start) + position(segment.end)) / 2f
-                val label = textMeasurer.measureLabel(this, text, 16.sp, 6.dp, labelWeight)
-                val halfWidth = label.size.width.toFloat().coerceAtMost(size.width) / 2f
+                val label = textMeasurer.measureLabel(this, text, 15.sp, labelWeight)
                 // Position the label on the visible portion, but retain the complete world
                 // length of each segment, including a live/moving-point preview.
-                drawLabel(
-                    label,
-                    mid.x.coerceIn(halfWidth, size.width - halfWidth),
-                    (mid.y - 16.dp.toPx())
-                        .coerceAtLeast(top + 22.dp.toPx())
-                        .coerceAtMost(bottom - 8.dp.toPx()),
+                drawScrimmedLabel(
+                    label = label,
+                    centerX = mid.x,
+                    centerY = mid.y - 20.dp.toPx(),
+                    padX = 10.dp.toPx(),
+                    padY = 3.dp.toPx(),
+                    minY = minY,
+                    maxY = maxY,
                 )
             }
         }
     }
 }
 
-/** Lays out one line of label text: white by default, over a soft black shadow of [shadowRadius]. */
+private fun pointBadgeCenter(point: Offset, allPoints: List<Offset>, radiusPx: Float): Offset {
+    if (allPoints.size < 2) return Offset(point.x, point.y - radiusPx)
+    if (allPoints.size == 2 && kotlin.math.abs(allPoints[0].y - allPoints[1].y) < radiusPx) {
+        return Offset(point.x, point.y - radiusPx)
+    }
+    var sumX = 0f
+    var sumY = 0f
+    allPoints.forEach {
+        sumX += it.x
+        sumY += it.y
+    }
+    val cx = sumX / allPoints.size
+    val cy = sumY / allPoints.size
+    val dx = point.x - cx
+    val dy = point.y - cy
+    val dist = kotlin.math.hypot(dx, dy)
+    if (dist < 1f) return Offset(point.x, point.y - radiusPx)
+    return Offset(point.x + dx / dist * radiusPx, point.y + dy / dist * radiusPx)
+}
+
+/** Lays out one line of label text with tabular figures for crisp legibility over dark HUD scrims. */
 private fun TextMeasurer.measureLabel(
     density: DrawScope,
     text: String,
     fontSize: TextUnit,
-    shadowRadius: Dp,
     weight: FontWeight = FontWeight.Normal,
     color: Color = Color.White,
 ): TextLayoutResult = with(density) {
@@ -214,7 +244,7 @@ private fun TextMeasurer.measureLabel(
             color = color,
             fontSize = fontSize,
             fontWeight = weight,
-            shadow = Shadow(Color.Black, Offset(0f, 1f), shadowRadius.toPx()),
+            fontFeatureSettings = "tnum",
         ),
         softWrap = false,
         maxLines = 1,
@@ -222,9 +252,32 @@ private fun TextMeasurer.measureLabel(
     )
 }
 
-/** Draws [label] centred on [x] with its baseline at [baseline]. */
-private fun DrawScope.drawLabel(label: TextLayoutResult, x: Float, baseline: Float) {
-    drawText(label, topLeft = Offset(x - label.size.width / 2f, baseline - label.firstBaseline))
+/** Draws [label] centered at ([centerX], [centerY]) inside a high-contrast dark pill scrim. */
+private fun DrawScope.drawScrimmedLabel(
+    label: TextLayoutResult,
+    centerX: Float,
+    centerY: Float,
+    padX: Float,
+    padY: Float,
+    minY: Float,
+    maxY: Float,
+) {
+    val pillW = (label.size.width + padX * 2f).coerceAtMost(size.width)
+    val pillH = label.size.height + padY * 2f
+    val halfW = pillW / 2f
+    val halfH = pillH / 2f
+    val cx = if (size.width >= pillW) centerX.coerceIn(halfW + 2.dp.toPx(), size.width - halfW - 2.dp.toPx()) else size.width / 2f
+    val cy = if (maxY - minY >= pillH) centerY.coerceIn(minY + halfH, maxY - halfH) else centerY
+    drawRoundRect(
+        color = Ink.copy(alpha = 0.88f),
+        topLeft = Offset(cx - halfW, cy - halfH),
+        size = Size(pillW, pillH),
+        cornerRadius = CornerRadius(halfH, halfH),
+    )
+    drawText(
+        label,
+        topLeft = Offset(cx - label.size.width / 2f, cy - label.size.height / 2f),
+    )
 }
 
 @Composable
@@ -333,12 +386,17 @@ internal fun PracticeCanvas(
             snapshot.segments.forEachIndexed { segmentIndex, _ ->
                 val segment = snapshot.segments[segmentIndex]
                 val mid = (points[segment.startIndex] + points[segment.endIndex]) / 2f
-                drawLabel(
-                    textMeasurer.measureLabel(this, segmentLabels[segmentIndex], 16.sp, 6.dp),
-                    mid.x,
-                    mid.y - 20.dp.toPx(),
+                drawScrimmedLabel(
+                    label = textMeasurer.measureLabel(this, segmentLabels[segmentIndex], 15.sp, FontWeight.Medium),
+                    centerX = mid.x,
+                    centerY = mid.y - 22.dp.toPx(),
+                    padX = 10.dp.toPx(),
+                    padY = 3.dp.toPx(),
+                    minY = 4.dp.toPx(),
+                    maxY = size.height - 4.dp.toPx(),
                 )
             }
+            val badgeOffsetPx = 22.dp.toPx()
             points.forEachIndexed { i, p ->
                 drawCircle(Ink, 8.dp.toPx(), p)
                 drawCircle(Lime, 5.dp.toPx(), p)
@@ -346,14 +404,27 @@ internal fun PracticeCanvas(
                     drawCircle(Lime, 18.dp.toPx(), p, style = Stroke(2.dp.toPx()))
                 if (i == selectedPoint)
                     drawCircle(Lime, 14.dp.toPx(), p, style = Stroke(3.dp.toPx()))
-                drawLabel(textMeasurer.measureLabel(this, "${i + 1}", 12.sp, 6.dp), p.x, p.y - 14.dp.toPx())
+                val badgeCenter = pointBadgeCenter(p, points, badgeOffsetPx)
+                drawScrimmedLabel(
+                    label = textMeasurer.measureLabel(this, "${i + 1}", 12.sp, FontWeight.Medium),
+                    centerX = badgeCenter.x,
+                    centerY = badgeCenter.y,
+                    padX = 6.dp.toPx(),
+                    padY = 2.dp.toPx(),
+                    minY = 4.dp.toPx(),
+                    maxY = size.height - 4.dp.toPx(),
+                )
             }
             val t = project(target)
             drawCircle(Lime.copy(alpha = .7f), 13.dp.toPx(), t, style = Stroke(1.dp.toPx()))
-            drawLabel(
-                textMeasurer.measureLabel(this, gridLabel, 12.sp, 6.dp, color = Muted),
-                size.width / 2,
-                size.height * .24f,
+            drawScrimmedLabel(
+                label = textMeasurer.measureLabel(this, gridLabel, 12.sp, color = Muted),
+                centerX = size.width / 2,
+                centerY = size.height * .24f,
+                padX = 10.dp.toPx(),
+                padY = 3.dp.toPx(),
+                minY = 4.dp.toPx(),
+                maxY = size.height - 4.dp.toPx(),
             )
         }
     }

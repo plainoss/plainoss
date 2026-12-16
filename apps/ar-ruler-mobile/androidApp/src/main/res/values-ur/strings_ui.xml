@@ -3,7 +3,8 @@
 <resources>
     <string name="common_cancel">منسوخ کریں</string>
     <string name="common_copy">کاپی کریں</string>
-    <string name="common_ok">ٹھیک ہے</string>
+    <string name="common_ok">بند کریں</string>
+    <string name="common_close">بند کریں</string>
     <string name="mode_distance">فاصلہ</string>
     <string name="mode_path">راستہ</string>
     <string name="mode_area">رقبہ</string>
@@ -55,7 +56,7 @@
         <item quantity="other">%1$s پوائنٹس</item>
     </plurals>
     <string name="measure_copy_description">پیمائش کاپی کریں</string>
-    <string name="measure_area_closed_detail">رقبہ بند · نیا شروع کرنے کے لیے + دبائیں</string>
+    <string name="measure_area_closed_detail">رقبہ بند · نیا شروع کرنے کے لیے + پر ٹیپ کریں</string>
     <string name="measure_with_next_point">اگلے پوائنٹ کے ساتھ  %1$s</string>
     <string name="measure_perimeter">محیط  %1$s</string>
     <string name="measure_perimeter_placed">لگائے گئے کونوں کا محیط  %1$s</string>
@@ -84,16 +85,16 @@
     <string name="measure_notice_overlap">یہ پوائنٹس ایک دوسرے پر ہیں · ایک پوائنٹ منتقل کریں</string>
     <string name="measure_notice_edge_on">پیمائش کی لکیر دیکھنے کے لیے ایک طرف ہٹیں</string>
     <string name="measure_guide_move_point">پوائنٹ %1$s منتقل کریں: رخ کریں، پھر “منتقل” پر ٹیپ کریں</string>
-    <string name="measure_guide_area_closed">رقبہ بند · اسے محفوظ کریں یا نیا شروع کرنے کے لیے + دبائیں</string>
+    <string name="measure_guide_area_closed">رقبہ بند · اسے محفوظ کریں یا نیا شروع کرنے کے لیے + پر ٹیپ کریں</string>
     <string name="measure_guide_find_surface">واضح ساخت والی سطح پر فون آہستہ آہستہ گھمائیں</string>
-    <string name="measure_guide_distances_done">تمام فاصلے محفوظ کریں، یا نیا شروع کرنے کے لیے + دبائیں</string>
+    <string name="measure_guide_distances_done">تمام فاصلے محفوظ کریں، یا ایک اور شروع کرنے کے لیے + پر ٹیپ کریں</string>
     <string name="measure_guide_distance_end">فاصلہ %1$s کا آخری سرا لگائیں</string>
     <string name="measure_guide_ready">پیمائش تیار ہے۔ اسے محفوظ کریں یا نئی پیمائش شروع کریں۔</string>
-    <string name="measure_guide_start">اپنے ابتدائی پوائنٹ کی طرف رخ کریں، پھر + دبائیں</string>
+    <string name="measure_guide_start">اپنے ابتدائی پوائنٹ کی طرف رخ کریں، پھر + پر ٹیپ کریں</string>
     <string name="measure_guide_angle_vertex">اپنے زاویے کا راس لگائیں</string>
     <string name="measure_guide_angle_arm">دوسرے بازو کا آخری سرا لگائیں</string>
     <string name="measure_guide_area_corner">اگلا کونا اسی ہموار سطح پر لگائیں</string>
-    <string name="measure_guide_next">اگلے پوائنٹ کی طرف رخ کریں، پھر + دبائیں</string>
+    <string name="measure_guide_next">اگلے پوائنٹ کی طرف رخ کریں، پھر + پر ٹیپ کریں</string>
     <string name="measure_default_name">AR پیمائش</string>
     <string name="measure_saved">محفوظ ہو گیا: %1$s</string>
     <string name="measure_save_failed">پیمائش اور تصویر محفوظ نہیں ہو سکیں۔ فون کو ساکن رکھیں اور دوبارہ کوشش کریں۔</string>
@@ -118,6 +119,7 @@
         <item quantity="other">%1$s · %2$s پوائنٹس</item>
     </plurals>
     <string name="history_delete_description">%1$s حذف کریں</string>
+    <string name="history_deleted_message">%1$s حذف ہو گیا</string>
     <string name="history_photo_description">%1$s: %2$s</string>
     <string name="history_photo_unavailable">تصویر دستیاب نہیں</string>
     <string name="history_no_photo">کوئی تصویر محفوظ نہیں</string>
@@ -148,15 +150,15 @@
     <string name="settings_app_privacy">AR Ruler کی رازداری کی پالیسی</string>
     <string name="settings_history_limit">ہسٹری کی حد</string>
     <plurals name="settings_history_limit_choose">
-        <item quantity="one">آپ کی %1$s پیمائشیں محفوظ ہیں۔ دوبارہ محفوظ کرنے سے پہلے حد منتخب کریں۔</item>
+        <item quantity="one">آپ کی %1$s پیمائش محفوظ ہے۔ دوبارہ محفوظ کرنے سے پہلے حد منتخب کریں۔</item>
         <item quantity="other">آپ کی %1$s پیمائشیں محفوظ ہیں۔ دوبارہ محفوظ کرنے سے پہلے حد منتخب کریں۔</item>
     </plurals>
     <plurals name="settings_history_limit_body">
-        <item quantity="one">تازہ ترین %1$s پیمائشیں اور ان کی تصاویر رکھی جاتی ہیں۔ حد پوری ہونے پر پرانی پیمائشیں ہٹا دی جاتی ہیں۔</item>
+        <item quantity="one">تازہ ترین %1$s پیمائش اور اس کی تصویر رکھی جاتی ہے۔ حد پوری ہونے پر پرانی پیمائشیں ہٹا دی جاتی ہیں۔</item>
         <item quantity="other">تازہ ترین %1$s پیمائشیں اور ان کی تصاویر رکھی جاتی ہیں۔ حد پوری ہونے پر پرانی پیمائشیں ہٹا دی جاتی ہیں۔</item>
     </plurals>
     <plurals name="settings_limit_confirm_title">
-        <item quantity="one">صرف تازہ ترین %1$s پیمائشیں رکھیں؟</item>
+        <item quantity="one">صرف تازہ ترین %1$s پیمائش رکھیں؟</item>
         <item quantity="other">صرف تازہ ترین %1$s پیمائشیں رکھیں؟</item>
     </plurals>
     <plurals name="settings_limit_confirm_body">
@@ -166,5 +168,5 @@
     <string name="settings_limit_confirm_action">پرانے ریکارڈز حذف کریں</string>
     <string name="settings_angle_units">زاویے کی اکائیاں</string>
     <string name="settings_guidance_title">تھوڑی سی رہنمائی</string>
-    <string name="settings_guidance_body">اپنا فون اچھی روشنی والے، واضح ساخت کے فرش، میز یا دیوار پر آہستہ آہستہ گھمائیں۔ جب ہدف سبز ہو جائے تو اپنے ابتدائی پوائنٹ کی طرف رخ کریں اور + دبائیں۔ اگلے پوائنٹ پر جائیں اور یہی دہرائیں۔\n\n“فاصلہ” پوائنٹس کے جوڑے استعمال کرتا ہے: ایک فاصلہ مکمل کرنے کے بعد، پہلا صاف کیے بغیر دوسرا شامل کرنے کے لیے دو بار + دبائیں۔ “محفوظ کریں” تمام مکمل فاصلوں کو ایک ہی تصویر میں اکٹھا رکھتا ہے۔ محفوظ کرنے سے پہلے موجودہ جوڑا مکمل کریں یا اس کا ابتدائی پوائنٹ “واپس لیں” سے ہٹا دیں۔ “راستہ” جڑے ہوئے حصے شامل کرتا ہے، اور ہر حصے پر اس کی لمبائی لکھی ہوتی ہے؛ نتیجے کے پینل میں کل دکھایا جاتا ہے۔ “رقبہ” کے لیے کسی ایک ہموار سطح پر ترتیب سے کم از کم تین کونے لگائیں، پھر پہلے پوائنٹ یا “رقبہ بند کریں” پر ٹیپ کریں۔ بھری ہوئی شکل نیم شفاف رہتی ہے تاکہ آپ سطح دیکھ سکیں۔ بند کرنے کے بعد نیا رقبہ شروع کرنے کے لیے + دبائیں۔ “زاویہ” تین پوائنٹس استعمال کرتا ہے، اور دوسرا پوائنٹ راس ہوتا ہے۔\n\nکسی لگائے گئے پوائنٹ کو منتخب کرنے کے لیے اس پر یا “پوائنٹ منتقل کریں” میں اس کے نمبر پر ٹیپ کریں۔ اس کی نئی جگہ کی طرف رخ کریں اور “منتقل” پر ٹیپ کریں۔ منسوخ کرنے کے لیے “منسوخ کریں” یا دوبارہ منتخب پوائنٹ پر ٹیپ کریں۔ “واپس لیں” کونے ہٹانے سے پہلے بند رقبے کو دوبارہ کھولتا ہے، ورنہ یہ آخری پوائنٹ ہٹا دیتا ہے۔ “صاف کریں” سے سب کچھ دوبارہ شروع ہوتا ہے۔ “محفوظ کریں” پیمائش کو ہسٹری میں رکھتا ہے۔ اکائیاں بدلنے سے صرف ڈسپلے بدلتا ہے، آپ کے پوائنٹس نہیں۔\n\nAR صرف اندازہ فراہم کرتا ہے۔ چمکدار یا سادہ سطحیں اور ٹریکنگ کا ختم ہو جانا درستگی کم کر سکتے ہیں۔\n\nتمام پیمائشیں آپ کے آلے پر رہتی ہیں۔ نہ اکاؤنٹ، نہ اشتہارات، نہ اینالیٹکس۔ ہسٹری ڈیفالٹ طور پر تازہ ترین 20 ریکارڈز رکھتی ہے؛ ترتیبات میں بڑی حد منتخب کریں۔ کیمرے کی پیمائش محفوظ کرنے پر اس آلے پر پیمائش کے نشانات والی ایک تصویر بھی محفوظ ہوتی ہے۔ ہسٹری یا بڑی تصویر میں “تصویر شیئر کریں” محفوظ تصویر کو اس کے نشانات سمیت Android کے شیئرنگ ٹولز سے بھیجتا ہے۔ “متن شیئر کریں” اس کے بجائے نتیجہ بھیجتا ہے۔ کسی ریکارڈ کی تصویر ہٹانے کے لیے ریکارڈ حذف کریں یا ہسٹری صاف کریں۔</string>
+    <string name="settings_guidance_body">• اچھی روشنی والی بناوٹ دار سطح پر ہدف سبز ہونے تک رخ رکھیں، پھر + پر ٹیپ کریں۔\n• موڈز: فاصلہ (جوڑے)، راستہ (حصے)، رقبہ (3+ کونے، 1 یا رقبہ بند کریں پر ٹیپ کریں)، زاویہ (دوسرا پوائنٹ راس ہے)۔\n• ترمیم: جگہ بدلنے کے لیے پوائنٹ یا پوائنٹ منتقل کریں چپ پر ٹیپ کریں؛ انڈو آخری قدم واپس کرتا ہے۔\n• رازداری: پیمائشیں اور تصاویر اسی آلے پر رہتی ہیں۔ Android شیئر ٹولز کے ذریعے تصاویر شیئر کریں۔</string>
 </resources>

@@ -4,14 +4,19 @@ package app.plainoss.arruler.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -26,14 +31,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -48,6 +54,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -58,8 +65,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -67,8 +74,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import app.plainoss.arruler.R
 import app.plainoss.arruler.core.AngleUnit
 import app.plainoss.arruler.core.MeasurementMode
@@ -82,6 +87,9 @@ import app.plainoss.arruler.state.RulerSheet
 import app.plainoss.arruler.state.RulerUiAction
 import app.plainoss.arruler.state.RulerUiEffect
 import app.plainoss.arruler.state.RulerUiState
+import app.plainoss.foundation.WindowWidthClass
+import app.plainoss.foundation.compose.rememberReducedMotion
+import app.plainoss.foundation.compose.rememberWindowWidthClass
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 
@@ -95,6 +103,9 @@ fun RulerApp(
     val controller = platform.ar
     val sharing = platform.sharing
     val practice = state.isPractice
+    val arAvailable = practice || (state.cameraGranted && state.cameraError == null)
+    val reducedMotion = rememberReducedMotion()
+    val widthClass = rememberWindowWidthClass()
 
     MaterialTheme(colorScheme = RulerColors) {
         val context = LocalContext.current
@@ -106,17 +117,33 @@ fun RulerApp(
         var cameraBottom by remember { mutableFloatStateOf(Float.MAX_VALUE) }
 
         val shareChooserTitle = stringResource(R.string.share_text_chooser)
+        val undoLabel = stringResource(R.string.measure_undo)
+        val deletedMessage = state.pendingDelete?.let {
+            stringResource(R.string.history_deleted_message, it.formatted)
+        }
         val permission = platform.rememberCameraPermissionRequest { granted ->
             onAction(RulerUiAction.OnPermissionResult(granted = granted, asked = true))
         }
 
-        LaunchedEffect(Unit) {
-            if (!state.cameraGranted && !state.permissionAsked) {
-                onAction(RulerUiAction.RequestCameraPermission)
-            }
+        LaunchedEffect(arAvailable) {
+            if (!arAvailable) cameraBottom = Float.MAX_VALUE
         }
         LaunchedEffect(state.mode) {
             controller.mode = state.mode
+        }
+        LaunchedEffect(state.pendingDelete?.id, deletedMessage) {
+            if (deletedMessage == null) {
+                snackbar.currentSnackbarData?.dismiss()
+            } else {
+                val result = snackbar.showSnackbar(
+                    message = deletedMessage,
+                    actionLabel = undoLabel,
+                    duration = SnackbarDuration.Indefinite,
+                )
+                if (result == SnackbarResult.ActionPerformed) {
+                    onAction(RulerUiAction.UndoDeleteRecord)
+                }
+            }
         }
         LaunchedEffect(effects) {
             effects.collect { effect ->
@@ -126,7 +153,8 @@ fun RulerApp(
                     is RulerUiEffect.ShareText -> sharing.shareText(effect.text, shareChooserTitle)
                     is RulerUiEffect.Haptic -> {
                         val feedback = when (effect.kind) {
-                            RulerHaptic.POINT_PLACED, RulerHaptic.SAVED -> HapticFeedbackType.LongPress
+                            RulerHaptic.POINT_PLACED -> HapticFeedbackType.ContextClick
+                            RulerHaptic.SAVED -> HapticFeedbackType.Confirm
                             RulerHaptic.SELECTION_CHANGED -> HapticFeedbackType.TextHandleMove
                         }
                         haptics.performHapticFeedback(feedback)
@@ -165,9 +193,8 @@ fun RulerApp(
             }
         val measurementNotice = state.deriveNotice(overlayProjection, cameraProjection)?.resolve()
 
-        BackHandler(state.saving) { /* Keep the captured measurement unchanged until saving finishes. */ }
         BackHandler(
-            !state.saving && state.activeSheet == null && (state.detailsExpanded || snapshot.points.isNotEmpty())
+            state.activeSheet == null && (state.detailsExpanded || snapshot.points.isNotEmpty())
         ) {
             when {
                 selectedPoint != null -> onAction(RulerUiAction.CancelPointMove)
@@ -180,11 +207,12 @@ fun RulerApp(
             Modifier.fillMaxSize().background(Ink).onSizeChanged { viewportSize = it }
         ) {
             val landscape = maxWidth > maxHeight
+            val wideWindow = widthClass != WindowWidthClass.Compact
             val insets = WindowInsets.safeDrawing.asPaddingValues()
             val detailsMaxHeight =
-                (maxHeight - (if (landscape) 220.dp else 300.dp) -
+                (maxHeight - (if (landscape) 240.dp else 320.dp) -
                     insets.calculateTopPadding() - insets.calculateBottomPadding())
-                    .coerceIn(48.dp, 240.dp)
+                    .coerceIn(96.dp, 300.dp)
             val guidance =
                 if (practice) {
                     if (snapshot.points.isEmpty()) stringResource(R.string.dev_practice_place) else null
@@ -313,13 +341,35 @@ fun RulerApp(
                             )
                         }
                     }
-                    TextButton(onClick = { onAction(RulerUiAction.OpenSheet(RulerSheet.UNITS)) }) {
-                        Text("${state.unit.symbol}  ▾", color = Lime, fontWeight = FontWeight.SemiBold)
+                    val unitDescription = stringResource(R.string.unit_sheet_title)
+                    Box(
+                        Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                            .semantics { contentDescription = unitDescription }
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null,
+                                role = Role.Button,
+                                onClick = { onAction(RulerUiAction.OpenSheet(RulerSheet.UNITS)) },
+                            ),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Surface(
+                            color = Panel.copy(alpha = .94f),
+                            shape = CircleShape,
+                        ) {
+                            Text(
+                                "${state.unit.symbol}  ▾",
+                                color = Lime,
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 13.sp,
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                            )
+                        }
                     }
                 }
 
                 Box(Modifier.weight(1f).fillMaxWidth()) {
-                    if (!practice && (!state.cameraGranted || state.cameraError != null)) {
+                    if (!arAvailable) {
                         Surface(
                             modifier =
                                 Modifier.align(Alignment.Center)
@@ -379,37 +429,84 @@ fun RulerApp(
                         }
                     }
                 }
-                if (landscape) {
-                    Row(
-                        Modifier.onGloballyPositioned { cameraBottom = it.boundsInRoot().top }
-                            .padding(horizontal = 20.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        MetricCard(
-                            snapshot = snapshot,
-                            preview = preview,
-                            unit = state.unit,
-                            angleUnit = state.angleUnit,
-                            hasPreview = hasPreview,
-                            tracking = canMeasure,
-                            editing = selectedPoint != null,
-                            copy = { onAction(RulerUiAction.CopyText(snapshot.formatted(state.unit, state.angleUnit))) },
-                            save = { onAction(RulerUiAction.RequestSave) },
-                            closeArea = { onAction(RulerUiAction.CloseArea) },
-                            modifier = Modifier.weight(1f),
-                            notice = measurementNotice,
-                            selectedPoint = selectedPoint,
-                            practice = practice,
-                            selectPoint = { onAction(RulerUiAction.SelectPoint(it)) },
-                            cancelMove = { onAction(RulerUiAction.CancelPointMove) },
-                            expanded = state.detailsExpanded,
-                            toggleExpanded = { onAction(RulerUiAction.ToggleDetails) },
-                            onModeChange = { onAction(RulerUiAction.SelectMode(it)) },
-                            guidance = guidance,
-                            detailsMaxHeight = detailsMaxHeight,
-                        )
-                        Spacer(Modifier.width(12.dp))
-                        Column(Modifier.widthIn(max = 310.dp)) {
+                if (arAvailable) {
+                    if (landscape && wideWindow) {
+                        Row(
+                            Modifier.onGloballyPositioned { cameraBottom = it.boundsInRoot().top }
+                                .padding(horizontal = 20.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            MetricCard(
+                                snapshot = snapshot,
+                                preview = preview,
+                                unit = state.unit,
+                                angleUnit = state.angleUnit,
+                                hasPreview = hasPreview,
+                                tracking = canMeasure,
+                                editing = selectedPoint != null,
+                                saving = state.saving,
+                                reducedMotion = reducedMotion,
+                                copy = { onAction(RulerUiAction.CopyText(snapshot.formatted(state.unit, state.angleUnit))) },
+                                save = { onAction(RulerUiAction.RequestSave) },
+                                closeArea = { onAction(RulerUiAction.CloseArea) },
+                                modifier = Modifier.weight(1f),
+                                notice = measurementNotice,
+                                selectedPoint = selectedPoint,
+                                practice = practice,
+                                selectPoint = { onAction(RulerUiAction.SelectPoint(it)) },
+                                cancelMove = { onAction(RulerUiAction.CancelPointMove) },
+                                expanded = state.detailsExpanded,
+                                toggleExpanded = { onAction(RulerUiAction.ToggleDetails) },
+                                onModeChange = { onAction(RulerUiAction.SelectMode(it)) },
+                                guidance = guidance,
+                                detailsMaxHeight = detailsMaxHeight,
+                            )
+                            Spacer(Modifier.width(12.dp))
+                            Column(Modifier.widthIn(max = 310.dp)) {
+                                CaptureRow(
+                                    snapshot = snapshot,
+                                    canAdd = state.canAdd,
+                                    practice = practice,
+                                    add = { onAction(RulerUiAction.AddPoint) },
+                                    undo = { onAction(RulerUiAction.Undo) },
+                                    clear = { onAction(RulerUiAction.Clear) },
+                                    editing = selectedPoint != null,
+                                )
+                            }
+                        }
+                    } else {
+                        Column(
+                            Modifier.fillMaxWidth()
+                                .widthIn(max = if (wideWindow) 640.dp else 600.dp)
+                                .align(Alignment.CenterHorizontally)
+                                .onGloballyPositioned { cameraBottom = it.boundsInRoot().top }
+                                .padding(horizontal = 20.dp)
+                        ) {
+                            MetricCard(
+                                snapshot = snapshot,
+                                preview = preview,
+                                unit = state.unit,
+                                angleUnit = state.angleUnit,
+                                hasPreview = hasPreview,
+                                tracking = canMeasure,
+                                editing = selectedPoint != null,
+                                saving = state.saving,
+                                reducedMotion = reducedMotion,
+                                copy = { onAction(RulerUiAction.CopyText(snapshot.formatted(state.unit, state.angleUnit))) },
+                                save = { onAction(RulerUiAction.RequestSave) },
+                                closeArea = { onAction(RulerUiAction.CloseArea) },
+                                notice = measurementNotice,
+                                selectedPoint = selectedPoint,
+                                practice = practice,
+                                selectPoint = { onAction(RulerUiAction.SelectPoint(it)) },
+                                cancelMove = { onAction(RulerUiAction.CancelPointMove) },
+                                expanded = state.detailsExpanded,
+                                toggleExpanded = { onAction(RulerUiAction.ToggleDetails) },
+                                onModeChange = { onAction(RulerUiAction.SelectMode(it)) },
+                                guidance = guidance,
+                                detailsMaxHeight = detailsMaxHeight,
+                            )
+                            Spacer(Modifier.height(8.dp))
                             CaptureRow(
                                 snapshot = snapshot,
                                 canAdd = state.canAdd,
@@ -421,58 +518,25 @@ fun RulerApp(
                             )
                         }
                     }
-                } else {
-                    Column(
-                        Modifier.fillMaxWidth()
-                            .widthIn(max = 600.dp)
-                            .align(Alignment.CenterHorizontally)
-                            .onGloballyPositioned { cameraBottom = it.boundsInRoot().top }
-                            .padding(horizontal = 20.dp)
-                    ) {
-                        MetricCard(
-                            snapshot = snapshot,
-                            preview = preview,
-                            unit = state.unit,
-                            angleUnit = state.angleUnit,
-                            hasPreview = hasPreview,
-                            tracking = canMeasure,
-                            editing = selectedPoint != null,
-                            copy = { onAction(RulerUiAction.CopyText(snapshot.formatted(state.unit, state.angleUnit))) },
-                            save = { onAction(RulerUiAction.RequestSave) },
-                            closeArea = { onAction(RulerUiAction.CloseArea) },
-                            notice = measurementNotice,
-                            selectedPoint = selectedPoint,
-                            practice = practice,
-                            selectPoint = { onAction(RulerUiAction.SelectPoint(it)) },
-                            cancelMove = { onAction(RulerUiAction.CancelPointMove) },
-                            expanded = state.detailsExpanded,
-                            toggleExpanded = { onAction(RulerUiAction.ToggleDetails) },
-                            onModeChange = { onAction(RulerUiAction.SelectMode(it)) },
-                            guidance = guidance,
-                            detailsMaxHeight = detailsMaxHeight,
-                        )
-                        Spacer(Modifier.height(8.dp))
-                        CaptureRow(
-                            snapshot = snapshot,
-                            canAdd = state.canAdd,
-                            practice = practice,
-                            add = { onAction(RulerUiAction.AddPoint) },
-                            undo = { onAction(RulerUiAction.Undo) },
-                            clear = { onAction(RulerUiAction.Clear) },
-                            editing = selectedPoint != null,
-                        )
-                    }
                 }
             }
-            if (!practice && state.cameraGranted && state.cameraError == null) {
+            val reticleClearancePx = with(LocalDensity.current) { 26.dp.toPx() }
+            val reticleVisible =
+                !practice &&
+                    state.cameraGranted &&
+                    state.cameraError == null &&
+                    (viewportSize.height == 0 || cameraBottom > viewportSize.height / 2f + reticleClearancePx)
+            if (reticleVisible) {
                 Reticle(canMeasure && target != null, Modifier.align(Alignment.Center))
             }
-            SnackbarHost(
-                snackbar,
-                Modifier.align(Alignment.TopCenter)
-                    .statusBarsPadding()
-                    .padding(top = 120.dp, start = 20.dp, end = 20.dp),
-            )
+            if (state.activeSheet == null) {
+                SnackbarHost(
+                    snackbar,
+                    Modifier.align(Alignment.TopCenter)
+                        .statusBarsPadding()
+                        .padding(top = 120.dp, start = 20.dp, end = 20.dp),
+                )
+            }
         }
 
         val activeSheet = state.activeSheet
@@ -480,109 +544,52 @@ fun RulerApp(
             ModalBottomSheet(
                 onDismissRequest = { onAction(RulerUiAction.OpenSheet(null)) },
                 sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-                containerColor = Panel,
+                containerColor = Ink,
                 contentColor = MaterialTheme.colorScheme.onSurface,
             ) {
-                when (activeSheet) {
-                    RulerSheet.HISTORY ->
-                        HistorySheet(
-                            records = state.history,
-                            limit = if (state.needsHistoryLimitChoice) null else state.historyLimit,
-                            onRename = { id, name -> onAction(RulerUiAction.RenameRecord(id, name)) },
-                            copy = { onAction(RulerUiAction.CopyText(it)) },
-                            share = { onAction(RulerUiAction.ShareText(it)) },
-                            onDelete = { onAction(RulerUiAction.DeleteRecord(it)) },
-                            onClear = { onAction(RulerUiAction.RequestClearHistory) },
-                            sharePhoto = { onAction(RulerUiAction.SharePhoto(it)) },
-                        )
-                    RulerSheet.UNITS ->
-                        MeasurementUnitsSheet(state.unit) { selected ->
-                            onAction(RulerUiAction.SelectUnit(selected))
-                        }
-                    RulerSheet.SETTINGS ->
-                        SettingsSheetContent(
-                            state = state,
-                            developerTools = platform.developerTools,
-                            usesGoogleArServices = platform.usesGoogleArServices,
-                            onOpenUri = uriHandler::openUri,
-                            onAction = onAction,
-                        )
-                }
-            }
-        }
-        state.pendingLimit?.let { limit ->
-            AlertDialog(
-                onDismissRequest = { onAction(RulerUiAction.DismissHistoryLimit) },
-                title = { Text(pluralStringResource(R.plurals.settings_limit_confirm_title, limit, limit.toString())) },
-                text = {
-                    val deleted = state.history.size - limit
-                    Text(pluralStringResource(R.plurals.settings_limit_confirm_body, deleted, deleted.toString()))
-                },
-                confirmButton = {
-                    TextButton(
-                        enabled = !state.saving,
-                        onClick = { onAction(RulerUiAction.ConfirmHistoryLimit) },
-                    ) { Text(stringResource(R.string.settings_limit_confirm_action)) }
-                },
-                dismissButton = {
-                    TextButton(onClick = { onAction(RulerUiAction.DismissHistoryLimit) }) {
-                        Text(stringResource(R.string.common_cancel))
+                Box(Modifier.fillMaxWidth()) {
+                    when (activeSheet) {
+                        RulerSheet.HISTORY ->
+                            HistorySheet(
+                                records = state.history,
+                                limit = if (state.needsHistoryLimitChoice) null else state.historyLimit,
+                                confirmingClear = state.showClearHistoryConfirm,
+                                photoShareError = state.photoShareError,
+                                onRename = { id, name -> onAction(RulerUiAction.RenameRecord(id, name)) },
+                                copy = { onAction(RulerUiAction.CopyText(it)) },
+                                share = { onAction(RulerUiAction.ShareText(it)) },
+                                onDelete = { onAction(RulerUiAction.DeleteRecord(it)) },
+                                onClear = { onAction(RulerUiAction.RequestClearHistory) },
+                                onConfirmClear = { onAction(RulerUiAction.ConfirmClearHistory) },
+                                onDismissClear = { onAction(RulerUiAction.DismissClearHistory) },
+                                onDismissPhotoShareError = { onAction(RulerUiAction.DismissPhotoShareError) },
+                                sharePhoto = { onAction(RulerUiAction.SharePhoto(it)) },
+                            )
+                        RulerSheet.UNITS ->
+                            MeasurementUnitsSheet(state.unit) { selected ->
+                                onAction(RulerUiAction.SelectUnit(selected))
+                            }
+                        RulerSheet.SETTINGS ->
+                            SettingsSheetContent(
+                                state = state,
+                                developerTools = platform.developerTools,
+                                usesGoogleArServices = platform.usesGoogleArServices,
+                                onOpenUri = uriHandler::openUri,
+                                onAction = onAction,
+                            )
                     }
-                },
-            )
-        }
-        if (state.showClearHistoryConfirm) {
-            AlertDialog(
-                onDismissRequest = { onAction(RulerUiAction.DismissClearHistory) },
-                title = { Text(stringResource(R.string.history_clear_title)) },
-                text = {
-                    Text(pluralStringResource(R.plurals.history_clear_body, state.history.size, state.history.size.toString()))
-                },
-                confirmButton = {
-                    TextButton(onClick = { onAction(RulerUiAction.ConfirmClearHistory) }) {
-                        Text(stringResource(R.string.history_clear))
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { onAction(RulerUiAction.DismissClearHistory) }) {
-                        Text(stringResource(R.string.common_cancel))
-                    }
-                },
-            )
-        }
-        if (state.photoShareError) {
-            AlertDialog(
-                onDismissRequest = { onAction(RulerUiAction.DismissPhotoShareError) },
-                title = { Text(stringResource(R.string.share_photo_error_title)) },
-                text = { Text(stringResource(R.string.share_photo_error_body)) },
-                confirmButton = {
-                    TextButton(onClick = { onAction(RulerUiAction.DismissPhotoShareError) }) {
-                        Text(stringResource(R.string.common_ok))
-                    }
-                },
-            )
-        }
-        if (state.saving) {
-            Dialog(
-                onDismissRequest = {},
-                properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
-            ) {
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = Panel,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                ) {
-                    Row(Modifier.padding(24.dp), verticalAlignment = Alignment.CenterVertically) {
-                        CircularProgressIndicator(Modifier.size(24.dp))
-                        Spacer(Modifier.width(16.dp))
-                        Text(stringResource(R.string.measure_saving))
-                    }
+                    SnackbarHost(
+                        snackbar,
+                        Modifier.align(Alignment.BottomCenter)
+                            .padding(horizontal = 20.dp, vertical = 16.dp),
+                    )
                 }
             }
         }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun SettingsSheetContent(
     state: RulerUiState,
@@ -591,102 +598,129 @@ internal fun SettingsSheetContent(
     onOpenUri: (String) -> Unit,
     onAction: (RulerUiAction) -> Unit,
 ) {
-    Column(
-        Modifier.padding(horizontal = 24.dp)
-            .verticalScroll(rememberScrollState())
-    ) {
-        SheetTitle(stringResource(R.string.settings_title), stringResource(R.string.settings_subtitle))
-        if (usesGoogleArServices) {
-            Text(
-                stringResource(R.string.settings_arcore_notice),
-                color = Muted,
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            TextButton(onClick = { onOpenUri("https://policies.google.com/privacy") }) {
-                Text(stringResource(R.string.settings_google_privacy))
+    val widthClass = rememberWindowWidthClass()
+    val maxContentWidth = if (widthClass == WindowWidthClass.Compact) 600.dp else 640.dp
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        Column(
+            Modifier.fillMaxWidth()
+                .widthIn(max = maxContentWidth)
+                .padding(horizontal = 24.dp)
+                .verticalScroll(rememberScrollState()),
+        ) {
+            SheetTitle(stringResource(R.string.settings_title), stringResource(R.string.settings_subtitle))
+            if (usesGoogleArServices) {
+                Text(
+                    stringResource(R.string.settings_arcore_notice),
+                    color = Muted,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                TextButton(onClick = { onOpenUri("https://policies.google.com/privacy") }) {
+                    Text(stringResource(R.string.settings_google_privacy))
+                }
             }
-        }
-        TextButton(onClick = {
-            onOpenUri("https://github.com/plainoss/plainoss/blob/main/docs/ar-ruler-privacy.md")
-        }) { Text(stringResource(R.string.settings_app_privacy)) }
-        if (developerTools) HorizontalDivider(Modifier.padding(vertical = 16.dp))
-        if (developerTools) {
-            Row(
-                Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        stringResource(R.string.dev_practice_canvas_title),
-                        style = MaterialTheme.typography.titleMedium,
+            TextButton(onClick = {
+                onOpenUri("https://github.com/plainoss/plainoss/blob/main/docs/ar-ruler-privacy.md")
+            }) { Text(stringResource(R.string.settings_app_privacy)) }
+            if (developerTools) HorizontalDivider(Modifier.padding(vertical = 16.dp))
+            if (developerTools) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.dev_practice_canvas_title),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        Text(
+                            stringResource(R.string.dev_debug_only),
+                            color = Muted,
+                            fontSize = 13.sp,
+                        )
+                    }
+                    val practiceDescription = stringResource(R.string.dev_practice_canvas)
+                    Switch(
+                        state.isPractice,
+                        modifier = Modifier.semantics { contentDescription = practiceDescription },
+                        onCheckedChange = { onAction(RulerUiAction.SetPracticeEnabled(it)) },
                     )
+                }
+            }
+            if (state.isPractice) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(stringResource(R.string.dev_snap_grid), Modifier.weight(1f))
+                    val snapDescription = stringResource(R.string.dev_snap_grid_description)
+                    Switch(
+                        state.snapToGrid,
+                        onCheckedChange = { onAction(RulerUiAction.SetSnapToGrid(it)) },
+                        modifier = Modifier.semantics { contentDescription = snapDescription },
+                    )
+                }
+            }
+            HorizontalDivider(Modifier.padding(vertical = 16.dp))
+            HistoryLimitSettings(
+                limit = state.historyLimit,
+                count = state.history.size,
+                needsChoice = state.needsHistoryLimitChoice,
+                pendingLimit = state.pendingLimit,
+                saving = state.saving,
+                onSelect = { selected -> onAction(RulerUiAction.SelectHistoryLimit(selected)) },
+                onConfirmTrim = { onAction(RulerUiAction.ConfirmHistoryLimit) },
+                onDismissTrim = { onAction(RulerUiAction.DismissHistoryLimit) },
+            )
+            HorizontalDivider(Modifier.padding(vertical = 16.dp))
+            Text(stringResource(R.string.settings_angle_units), style = MaterialTheme.typography.titleMedium)
+            FlowRow(
+                Modifier.padding(top = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                FilterChip(
+                    selected = state.angleUnit == AngleUnit.DEGREES,
+                    onClick = { onAction(RulerUiAction.SelectAngleUnit(AngleUnit.DEGREES)) },
+                    label = { Text(stringResource(R.string.unit_degrees)) },
+                )
+                FilterChip(
+                    selected = state.angleUnit == AngleUnit.RADIANS,
+                    onClick = { onAction(RulerUiAction.SelectAngleUnit(AngleUnit.RADIANS)) },
+                    label = { Text(stringResource(R.string.unit_radians)) },
+                )
+            }
+            if (developerTools) {
+                Spacer(Modifier.height(16.dp))
+                Text(stringResource(R.string.dev_samples_title), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.dev_samples_body),
+                    color = Muted,
+                    fontSize = 13.sp,
+                )
+                MeasurementPresets.all.forEach { preset ->
+                    TextButton(onClick = { onAction(RulerUiAction.LoadPreset(preset)) }) {
+                        Text(preset.label)
+                    }
+                }
+            }
+            HorizontalDivider(Modifier.padding(vertical = 16.dp))
+            Text(stringResource(R.string.settings_guidance_title), style = MaterialTheme.typography.titleMedium)
+            val guidanceLines = stringResource(R.string.settings_guidance_body)
+                .split('\n')
+                .map { it.trim() }
+                .filter { it.isNotEmpty() }
+            Column(
+                Modifier.padding(top = 10.dp, bottom = 32.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                guidanceLines.forEach { tip ->
                     Text(
-                        stringResource(R.string.dev_debug_only),
+                        tip,
                         color = Muted,
-                        fontSize = 13.sp,
+                        style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 20.sp),
                     )
                 }
-                val practiceDescription = stringResource(R.string.dev_practice_canvas)
-                Switch(
-                    state.isPractice,
-                    modifier = Modifier.semantics { contentDescription = practiceDescription },
-                    onCheckedChange = { onAction(RulerUiAction.SetPracticeEnabled(it)) },
-                )
             }
         }
-        if (state.isPractice) {
-            Row(
-                Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(stringResource(R.string.dev_snap_grid), Modifier.weight(1f))
-                val snapDescription = stringResource(R.string.dev_snap_grid_description)
-                Switch(
-                    state.snapToGrid,
-                    onCheckedChange = { onAction(RulerUiAction.SetSnapToGrid(it)) },
-                    modifier = Modifier.semantics { contentDescription = snapDescription },
-                )
-            }
-        }
-        HorizontalDivider(Modifier.padding(vertical = 16.dp))
-        HistoryLimitSettings(state.historyLimit, state.history.size, state.needsHistoryLimitChoice) { selected ->
-            onAction(RulerUiAction.SelectHistoryLimit(selected))
-        }
-        HorizontalDivider(Modifier.padding(vertical = 16.dp))
-        Text(stringResource(R.string.settings_angle_units), style = MaterialTheme.typography.titleMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            androidx.compose.material3.FilterChip(
-                selected = state.angleUnit == AngleUnit.DEGREES,
-                onClick = { onAction(RulerUiAction.SelectAngleUnit(AngleUnit.DEGREES)) },
-                label = { Text(stringResource(R.string.unit_degrees)) },
-            )
-            androidx.compose.material3.FilterChip(
-                selected = state.angleUnit == AngleUnit.RADIANS,
-                onClick = { onAction(RulerUiAction.SelectAngleUnit(AngleUnit.RADIANS)) },
-                label = { Text(stringResource(R.string.unit_radians)) },
-            )
-        }
-        if (developerTools) {
-            Spacer(Modifier.height(16.dp))
-            Text(stringResource(R.string.dev_samples_title), style = MaterialTheme.typography.titleMedium)
-            Text(
-                stringResource(R.string.dev_samples_body),
-                color = Muted,
-                fontSize = 13.sp,
-            )
-            MeasurementPresets.all.forEach { preset ->
-                TextButton(onClick = { onAction(RulerUiAction.LoadPreset(preset)) }) {
-                    Text(preset.label)
-                }
-            }
-        }
-        HorizontalDivider(Modifier.padding(vertical = 16.dp))
-        Text(stringResource(R.string.settings_guidance_title), style = MaterialTheme.typography.titleMedium)
-        Text(
-            stringResource(R.string.settings_guidance_body),
-            color = Muted,
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(top = 10.dp, bottom = 32.dp),
-        )
     }
 }

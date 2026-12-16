@@ -11,12 +11,12 @@
     <string name="ar_status_aim_textured">Hướng vào bề mặt có họa tiết và di chuyển từ từ.</string>
     <string name="ar_status_point_selected">Đã chọn điểm %1$s · hướng vào rồi chạm Dời</string>
     <string name="ar_status_surface_found">Đã tìm thấy bề mặt · chạm + để đặt điểm</string>
-    <string name="ar_error_unsupported">Thiết bị này không hỗ trợ ARCore. Bạn vẫn có thể xem các phép đo mẫu.</string>
+    <string name="ar_error_unsupported">Thiết bị này không hỗ trợ ARCore.</string>
     <string name="ar_error_check_failed">Không kiểm tra được hỗ trợ AR. Hãy kiểm tra kết nối rồi thử lại.</string>
     <string name="ar_error_install_declined">Cần có Google Play Services for AR. Chạm Thử lại để cài đặt.</string>
     <string name="ar_error_install_update">Hãy cài đặt hoặc cập nhật Google Play Services for AR, rồi thử lại.</string>
     <string name="ar_error_app_too_old">Ứng dụng này cần được cập nhật để hoạt động với Google Play Services for AR.</string>
-    <string name="ar_error_camera_unavailable">Không dùng được camera. Hãy đóng các ứng dụng camera khác và chạm Thử lại.</string>
+    <string name="ar_error_camera_unavailable">Hãy đóng các ứng dụng camera khác và chạm Thử lại.</string>
     <string name="ar_error_camera_disabled">Quyền truy cập camera đang tắt. Hãy cho phép truy cập camera trong cài đặt Android, rồi thử lại.</string>
     <string name="ar_error_start_failed">Không khởi động được AR. Chạm Thử lại để thử lần nữa.</string>
     <string name="ar_error_display_failed">Không khởi tạo được màn hình camera. Chạm Thử lại để thử lần nữa.</string>

@@ -22,10 +22,10 @@
     "ar_status_point_selected": "Point %1$s sélectionné · visez et touchez Placer",
     "ar_status_surface_found": "Surface détectée · touchez + pour placer un point",
     "ar_error_unsupported": {
-      "android": "Cet appareil n'est pas compatible avec ARCore. Vous pouvez tout de même explorer les exemples de mesures."
+      "android": "Cet appareil n'est pas compatible avec ARCore."
     },
     "ar_error_unsupported_arkit": {
-      "ios": "Cet appareil ne prend pas en charge le suivi spatial ARKit et ne peut donc pas mesurer avec la caméra."
+      "ios": "Cet appareil ne prend pas en charge le suivi du monde ARKit."
     },
     "ar_error_check_failed": {
       "android": "Impossible de vérifier la compatibilité AR. Vérifiez votre connexion et réessayez."
@@ -39,7 +39,7 @@
     "ar_error_app_too_old": {
       "android": "Cette application doit être mise à jour pour fonctionner avec Google Play Services for AR."
     },
-    "ar_error_camera_unavailable": "La caméra est indisponible. Fermez les autres applications de caméra et touchez Réessayer.",
+    "ar_error_camera_unavailable": "Fermez les autres applications de caméra et touchez Réessayer.",
     "ar_error_camera_disabled": {
       "android": "L'accès à la caméra est désactivé. Autorisez-le dans les paramètres Android, puis réessayez.",
       "ios": "L'accès à la caméra est désactivé. Autorisez-le dans les réglages iOS, puis réessayez."
@@ -79,7 +79,7 @@
     "ar_camera_description": "Caméra AR en direct",
     "common_cancel": "Annuler",
     "common_copy": "Copier",
-    "common_ok": "OK",
+    "common_ok": "Fermer",
     "mode_distance": "Distance",
     "mode_path": "Parcours",
     "mode_area": "Aire",
@@ -136,7 +136,7 @@
       "other": "%1$s points"
     },
     "measure_copy_description": "Copier la mesure",
-    "measure_area_closed_detail": "Aire fermée · appuyez sur + pour en commencer une autre",
+    "measure_area_closed_detail": "Aire fermée · touchez + pour en commencer une autre",
     "measure_with_next_point": "Avec le point suivant  %1$s",
     "measure_perimeter": "Périmètre  %1$s",
     "measure_perimeter_placed": "Périmètre partiel  %1$s",
@@ -166,16 +166,16 @@
     "measure_notice_overlap": "Ces points se chevauchent · déplacez-en un",
     "measure_notice_edge_on": "Décalez-vous sur le côté pour voir la ligne de mesure",
     "measure_guide_move_point": "Déplacer le point %1$s : visez, puis touchez Placer",
-    "measure_guide_area_closed": "Aire fermée · enregistrez-la ou appuyez sur + pour en commencer une autre",
+    "measure_guide_area_closed": "Aire fermée · enregistrez-la ou touchez + pour en commencer une autre",
     "measure_guide_find_surface": "Déplacez lentement le téléphone au-dessus d'une surface texturée",
-    "measure_guide_distances_done": "Enregistrez toutes les distances ou appuyez sur + pour en commencer une autre",
+    "measure_guide_distances_done": "Enregistrez toutes les distances ou touchez + pour en commencer une autre",
     "measure_guide_distance_end": "Placez l'extrémité de la distance %1$s",
     "measure_guide_ready": "Mesure prête. Enregistrez-la ou commencez-en une nouvelle.",
-    "measure_guide_start": "Visez votre point de départ, puis appuyez sur +",
+    "measure_guide_start": "Visez votre point de départ, puis touchez +",
     "measure_guide_angle_vertex": "Placez le sommet de votre angle",
     "measure_guide_angle_arm": "Placez l'extrémité du second côté",
     "measure_guide_area_corner": "Placez le coin suivant sur la même surface plane",
-    "measure_guide_next": "Visez le point suivant, puis appuyez sur +",
+    "measure_guide_next": "Visez le point suivant, puis touchez +",
     "measure_default_name": "Mesure AR",
     "measure_saved": "Enregistré : %1$s",
     "measure_save_failed": "Impossible d'enregistrer la mesure et la photo. Tenez le téléphone immobile et réessayez.",
@@ -236,17 +236,17 @@
     "settings_app_privacy": "Politique de confidentialité d'AR Ruler",
     "settings_history_limit": "Limite de l'historique",
     "settings_history_limit_choose": {
-      "one": "Vous avez %1$s mesures enregistrées. Choisissez une limite avant d'enregistrer à nouveau.",
+      "one": "Vous avez %1$s mesure enregistrée. Choisissez une limite avant d'enregistrer à nouveau.",
       "many": "Vous avez %1$s de mesures enregistrées. Choisissez une limite avant d'enregistrer à nouveau.",
       "other": "Vous avez %1$s mesures enregistrées. Choisissez une limite avant d'enregistrer à nouveau."
     },
     "settings_history_limit_body": {
-      "one": "Conserver les %1$s dernières mesures et leurs photos. Les plus anciennes sont supprimées une fois la limite atteinte.",
+      "one": "Conserver la dernière mesure (%1$s) et sa photo. Les plus anciennes sont supprimées une fois la limite atteinte.",
       "many": "Conserver les %1$s dernières mesures et leurs photos. Les plus anciennes sont supprimées une fois la limite atteinte.",
       "other": "Conserver les %1$s dernières mesures et leurs photos. Les plus anciennes sont supprimées une fois la limite atteinte."
     },
     "settings_limit_confirm_title": {
-      "one": "Conserver les %1$s dernières mesures ?",
+      "one": "Conserver la dernière mesure (%1$s) ?",
       "many": "Conserver les %1$s dernières mesures ?",
       "other": "Conserver les %1$s dernières mesures ?"
     },
@@ -259,8 +259,8 @@
     "settings_angle_units": "Unités d'angle",
     "settings_guidance_title": "Quelques conseils",
     "settings_guidance_body": {
-      "android": "Déplacez lentement votre téléphone au-dessus d'un sol, d'une table ou d'un mur bien éclairé et texturé. Quand la cible devient verte, visez votre point de départ et appuyez sur +. Visez ensuite le point suivant et recommencez.\n\nDistance utilise des paires de points : une fois une distance terminée, appuyez deux fois sur + pour en ajouter une autre sans effacer la première. Enregistrer conserve toutes les distances terminées ensemble sur une seule photo. Avant d'enregistrer, terminez la paire en cours ou retirez son point de départ avec Défaire. Parcours ajoute des segments reliés, chacun indiquant sa longueur ; le panneau de résultat affiche le total. Pour Aire, placez au moins trois coins dans l'ordre sur une même surface plane, puis touchez le premier point ou Fermer l'aire. La forme remplie reste translucide pour que vous voyiez la surface. Appuyez sur + après la fermeture pour commencer une nouvelle aire. Angle utilise trois points, le deuxième formant le sommet.\n\nTouchez un point placé ou son numéro dans Déplacer un point pour le sélectionner. Visez sa nouvelle position et touchez Placer. Touchez Annuler ou de nouveau le point sélectionné pour annuler. Défaire rouvre une aire fermée avant de retirer des coins. Sinon, il retire le dernier point. Effacer permet de recommencer. Enregistrer conserve une mesure dans l'historique. Les unités modifient l'affichage sans changer vos points.\n\nL'AR fournit une estimation. Les surfaces réfléchissantes ou unies et la perte du suivi peuvent réduire la précision.\n\nToutes les mesures restent sur votre appareil. Aucun compte, aucune publicité, aucun outil d'analyse. Par défaut, l'historique conserve les 20 derniers enregistrements ; vous pouvez choisir une limite plus élevée dans les paramètres. Enregistrer une mesure avec la caméra enregistre aussi sur cet appareil une photo avec la mesure superposée. Partager la photo, dans l'historique ou dans la vue agrandie, envoie l'image enregistrée avec sa superposition grâce aux outils de partage d'Android. Partager le texte envoie plutôt le résultat. Supprimez une entrée ou effacez l'historique pour retirer sa photo.",
-      "ios": "Déplacez lentement votre appareil au-dessus d'un sol, d'une table ou d'un mur bien éclairé et texturé. Quand la cible devient verte, visez votre point de départ et appuyez sur +. Visez ensuite le point suivant et recommencez.\n\nDistance utilise des paires de points : une fois une distance terminée, appuyez deux fois sur + pour en ajouter une autre sans effacer la première. Enregistrer conserve toutes les distances terminées ensemble sur une seule photo. Avant d'enregistrer, terminez la paire en cours ou retirez son point de départ avec Défaire. Parcours ajoute des segments reliés, chacun indiquant sa longueur ; le panneau de résultat affiche le total. Pour Aire, placez au moins trois coins dans l'ordre sur une même surface plane, puis touchez le premier point ou Fermer l'aire. La forme remplie reste translucide pour que vous voyiez la surface. Appuyez sur + après la fermeture pour commencer une nouvelle aire. Angle utilise trois points, le deuxième formant le sommet.\n\nTouchez un point placé ou son numéro dans Déplacer un point pour le sélectionner. Visez sa nouvelle position et touchez Placer. Touchez Annuler ou de nouveau le point sélectionné pour annuler. Défaire rouvre une aire fermée avant de retirer des coins. Sinon, il retire le dernier point. Effacer permet de recommencer. Enregistrer conserve une mesure dans l'historique. Les unités modifient l'affichage sans changer vos points.\n\nL'AR fournit une estimation. Les surfaces réfléchissantes ou unies et la perte du suivi peuvent réduire la précision.\n\nToutes les mesures restent sur votre appareil. Aucun compte, aucune publicité, aucun outil d'analyse. Par défaut, l'historique conserve les 20 derniers enregistrements ; vous pouvez choisir une limite plus élevée dans les paramètres. Enregistrer une mesure avec la caméra enregistre aussi sur cet appareil une photo avec la mesure superposée. Partager la photo, dans l'historique ou dans la vue agrandie, envoie l'image enregistrée avec sa superposition grâce aux feuille de partage d'iOS. Partager le texte envoie plutôt le résultat. Supprimez une entrée ou effacez l'historique pour retirer sa photo."
+      "android": "• Visez une surface bien éclairée et texturée jusqu’à ce que la cible devienne verte, puis touchez +.\n• Modes : Distance (paires), Tracé (segments), Aire (3+ coins, touchez 1 ou Fermer l’aire), Angle (le 2e point est le sommet).\n• Modifier : Touchez un point ou une pastille Déplacer le point ; Annuler revient d’un pas en arrière.\n• Confidentialité : Mesures et photos restent sur cet appareil. Partagez via le partage Android.",
+      "ios": "• Visez une surface bien éclairée et texturée jusqu’à ce que la cible devienne verte, puis touchez +.\n• Modes : Distance (paires), Tracé (segments), Aire (3+ coins, touchez 1 ou Fermer l’aire), Angle (le 2e point est le sommet).\n• Modifier : Touchez un point ou une pastille Déplacer le point ; Annuler revient d’un pas en arrière.\n• Confidentialité : Mesures et photos restent sur cet appareil. Partagez via la feuille de partage iOS."
     },
     "CFBundleDisplayName": {
       "ios": "AR Ruler"
@@ -270,6 +270,8 @@
     },
     "NSPhotoLibraryAddUsageDescription": {
       "ios": "Enregistre les photos de mesure dans votre photothèque lorsque vous choisissez Enregistrer l'image."
-    }
+    },
+    "common_close": "Fermer",
+    "history_deleted_message": "%1$s supprimé"
   }
 }

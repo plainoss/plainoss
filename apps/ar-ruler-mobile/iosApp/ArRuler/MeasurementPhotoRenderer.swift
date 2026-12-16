@@ -168,9 +168,11 @@ enum MeasurementPhotoRenderer {
         }
 
         // Point markers + point index labels (no angle arcs)
-        for (index, maybePoint) in projection.points.enumerated() {
-            guard let point = maybePoint as? ViewportPoint else { continue }
-            let p = pos(point)
+        let projectedPositions = projection.points.map { ($0 as? ViewportPoint).map(pos) }
+        let validPositions = projectedPositions.compactMap { $0 }
+        let badgeRadius = 22.0 * photoDensity
+        for (index, maybePos) in projectedPositions.enumerated() {
+            guard let p = maybePos else { continue }
             let outerR = 8.0 * photoDensity
             let innerR = 5.0 * photoDensity
             cg.setFillColor(RulerColors.uiInk.cgColor)
@@ -178,13 +180,18 @@ enum MeasurementPhotoRenderer {
             cg.setFillColor(accent.cgColor)
             cg.fillEllipse(in: CGRect(x: p.x - innerR, y: p.y - innerR, width: innerR * 2, height: innerR * 2))
 
+            let badge = pointBadgeCenter(for: p, in: validPositions, radius: badgeRadius)
             drawCenteredLabel(
                 "\(index + 1)",
-                centerX: p.x,
-                baselineY: p.y - 14.0 * photoDensity,
+                cg: cg,
+                centerX: badge.x,
+                centerY: badge.y,
                 fontSize: 12.0 * photoDensity,
-                shadowRadius: 4.0 * photoDensity,
-                maxWidth: size.width
+                padX: 6.0 * photoDensity,
+                padY: 2.0 * photoDensity,
+                maxWidth: size.width,
+                minY: 4.0 * photoDensity,
+                maxY: size.height - 4.0 * photoDensity
             )
         }
 
@@ -197,14 +204,17 @@ enum MeasurementPhotoRenderer {
                 let a = pos(segment.start)
                 let b = pos(segment.end)
                 let mid = CGPoint(x: (a.x + b.x) / 2.0, y: (a.y + b.y) / 2.0)
-                let clampedY = min(bottomMargin, max(topMargin, mid.y - 16.0 * photoDensity))
                 drawCenteredLabel(
                     text,
+                    cg: cg,
                     centerX: mid.x,
-                    baselineY: clampedY,
-                    fontSize: 16.0 * photoDensity,
-                    shadowRadius: 6.0 * photoDensity,
-                    maxWidth: size.width
+                    centerY: mid.y - 20.0 * photoDensity,
+                    fontSize: 15.0 * photoDensity,
+                    padX: 10.0 * photoDensity,
+                    padY: 3.0 * photoDensity,
+                    maxWidth: size.width,
+                    minY: topMargin,
+                    maxY: bottomMargin
                 )
             }
         }
@@ -212,30 +222,57 @@ enum MeasurementPhotoRenderer {
         cg.restoreGState()
     }
 
+    private static func pointBadgeCenter(for point: CGPoint, in allPoints: [CGPoint], radius: CGFloat) -> CGPoint {
+        guard allPoints.count >= 2 else {
+            return CGPoint(x: point.x, y: point.y - radius)
+        }
+        if allPoints.count == 2 && abs(allPoints[0].y - allPoints[1].y) < radius {
+            return CGPoint(x: point.x, y: point.y - radius)
+        }
+        let cx = allPoints.reduce(0) { $0 + $1.x } / CGFloat(allPoints.count)
+        let cy = allPoints.reduce(0) { $0 + $1.y } / CGFloat(allPoints.count)
+        let dx = point.x - cx
+        let dy = point.y - cy
+        let dist = hypot(dx, dy)
+        guard dist >= 1 else {
+            return CGPoint(x: point.x, y: point.y - radius)
+        }
+        return CGPoint(x: point.x + dx / dist * radius, y: point.y + dy / dist * radius)
+    }
+
     private static func drawCenteredLabel(
         _ text: String,
+        cg: CGContext,
         centerX: CGFloat,
-        baselineY: CGFloat,
+        centerY: CGFloat,
         fontSize: CGFloat,
-        shadowRadius: CGFloat,
-        maxWidth: CGFloat
+        padX: CGFloat,
+        padY: CGFloat,
+        maxWidth: CGFloat,
+        minY: CGFloat,
+        maxY: CGFloat
     ) {
-        let shadow = NSShadow()
-        shadow.shadowColor = UIColor.black
-        shadow.shadowOffset = CGSize(width: 0, height: 1)
-        shadow.shadowBlurRadius = shadowRadius
-
-        let font = UIFont.systemFont(ofSize: fontSize, weight: .regular)
+        let font = UIFont.monospacedDigitSystemFont(ofSize: fontSize, weight: .medium)
         let attributes: [NSAttributedString.Key: Any] = [
             .font: font,
             .foregroundColor: UIColor.white,
-            .shadow: shadow,
         ]
         let attr = NSAttributedString(string: text, attributes: attributes)
         let measured = attr.size()
-        let halfW = min(measured.width, maxWidth) / 2.0
-        let clampedCenterX = min(maxWidth - halfW, max(halfW, centerX))
-        let topLeft = CGPoint(x: clampedCenterX - measured.width / 2.0, y: baselineY - font.ascender)
+        let pillW = min(maxWidth, measured.width + padX * 2)
+        let pillH = measured.height + padY * 2
+        let halfW = pillW / 2.0
+        let halfH = pillH / 2.0
+        let clampedX = maxWidth >= pillW ? min(maxWidth - halfW, max(halfW, centerX)) : maxWidth / 2.0
+        let clampedY = (maxY - minY >= pillH) ? min(maxY - halfH, max(minY + halfH, centerY)) : centerY
+        let pillRect = CGRect(x: clampedX - halfW, y: clampedY - halfH, width: pillW, height: pillH)
+        let pillPath = UIBezierPath(roundedRect: pillRect, cornerRadius: halfH)
+        cg.saveGState()
+        cg.setFillColor(RulerColors.uiInk.withAlphaComponent(0.88).cgColor)
+        cg.addPath(pillPath.cgPath)
+        cg.fillPath()
+        cg.restoreGState()
+        let topLeft = CGPoint(x: clampedX - measured.width / 2.0, y: clampedY - measured.height / 2.0)
         attr.draw(at: topLeft)
     }
 }

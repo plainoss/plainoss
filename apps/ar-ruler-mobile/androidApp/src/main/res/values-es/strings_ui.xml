@@ -3,7 +3,8 @@
 <resources>
     <string name="common_cancel">Cancelar</string>
     <string name="common_copy">Copiar</string>
-    <string name="common_ok">Aceptar</string>
+    <string name="common_ok">Cerrar</string>
+    <string name="common_close">Cerrar</string>
     <string name="mode_distance">Distancia</string>
     <string name="mode_path">Recorrido</string>
     <string name="mode_area">Área</string>
@@ -28,7 +29,7 @@
     <string name="camera_unavailable_title">La RA con cámara no está disponible</string>
     <string name="camera_permission_title">Mide con tu cámara</string>
     <string name="camera_permission_body">Permite el acceso a la cámara para colocar puntos sobre superficies reales. Las imágenes de la cámara se quedan en este dispositivo.</string>
-    <string name="camera_retry">Reintentar</string>
+    <string name="camera_retry">Intentar de nuevo</string>
     <string name="camera_allow">Permitir cámara</string>
     <string name="camera_open_settings">Abrir configuración de la app</string>
     <string name="measure_details_expanded">Desplegado</string>
@@ -57,7 +58,7 @@
         <item quantity="other">%1$s puntos</item>
     </plurals>
     <string name="measure_copy_description">Copiar medición</string>
-    <string name="measure_area_closed_detail">Área cerrada · pulsa + para empezar otra</string>
+    <string name="measure_area_closed_detail">Área cerrada · toca + para empezar otra</string>
     <string name="measure_with_next_point">Con el siguiente punto  %1$s</string>
     <string name="measure_perimeter">Perímetro  %1$s</string>
     <string name="measure_perimeter_placed">Perímetro parcial  %1$s</string>
@@ -87,16 +88,16 @@
     <string name="measure_notice_overlap">Estos puntos se superponen · mueve uno</string>
     <string name="measure_notice_edge_on">Muévete hacia un lado para ver la línea de medición</string>
     <string name="measure_guide_move_point">Mover punto %1$s: apunta y toca Mover</string>
-    <string name="measure_guide_area_closed">Área cerrada · guárdala o pulsa + para empezar otra</string>
+    <string name="measure_guide_area_closed">Área cerrada · guárdala o toca + para empezar otra</string>
     <string name="measure_guide_find_surface">Mueve el teléfono despacio sobre una superficie con textura</string>
-    <string name="measure_guide_distances_done">Guarda todas las distancias o pulsa + para empezar otra</string>
+    <string name="measure_guide_distances_done">Guarda todas las distancias o toca + para empezar otra</string>
     <string name="measure_guide_distance_end">Coloca el final de la distancia %1$s</string>
     <string name="measure_guide_ready">Medición lista. Guárdala o empieza una nueva.</string>
-    <string name="measure_guide_start">Apunta a tu punto de partida y pulsa +</string>
+    <string name="measure_guide_start">Apunta a tu punto de partida y toca +</string>
     <string name="measure_guide_angle_vertex">Coloca el vértice de tu ángulo</string>
     <string name="measure_guide_angle_arm">Coloca el extremo del segundo lado</string>
     <string name="measure_guide_area_corner">Coloca la siguiente esquina sobre la misma superficie plana</string>
-    <string name="measure_guide_next">Apunta al siguiente punto y pulsa +</string>
+    <string name="measure_guide_next">Apunta al siguiente punto y toca +</string>
     <string name="measure_default_name">Medición de RA</string>
     <string name="measure_saved">Guardado: %1$s</string>
     <string name="measure_save_failed">No se pudieron guardar la medición y la foto. Mantén el teléfono quieto e inténtalo de nuevo.</string>
@@ -122,6 +123,7 @@
         <item quantity="other">%1$s · %2$s puntos</item>
     </plurals>
     <string name="history_delete_description">Eliminar %1$s</string>
+    <string name="history_deleted_message">Se eliminó %1$s</string>
     <string name="history_photo_description">%1$s: %2$s</string>
     <string name="history_photo_unavailable">Foto no disponible</string>
     <string name="history_no_photo">No se guardó ninguna foto</string>
@@ -153,17 +155,17 @@
     <string name="settings_app_privacy">Política de privacidad de AR Ruler</string>
     <string name="settings_history_limit">Límite del historial</string>
     <plurals name="settings_history_limit_choose">
-        <item quantity="one">Tienes %1$s mediciones guardadas. Elige un límite antes de volver a guardar.</item>
+        <item quantity="one">Tienes %1$s medición guardada. Elige un límite antes de volver a guardar.</item>
         <item quantity="many">Tienes %1$s de mediciones guardadas. Elige un límite antes de volver a guardar.</item>
         <item quantity="other">Tienes %1$s mediciones guardadas. Elige un límite antes de volver a guardar.</item>
     </plurals>
     <plurals name="settings_history_limit_body">
-        <item quantity="one">Conserva las %1$s mediciones más recientes y sus fotos. Las más antiguas se eliminan cuando se llena.</item>
+        <item quantity="one">Conserva la %1$s medición más reciente y su foto. Las más antiguas se eliminan cuando se llena.</item>
         <item quantity="many">Conserva los %1$s de mediciones más recientes y sus fotos. Las más antiguas se eliminan cuando se llena.</item>
         <item quantity="other">Conserva las %1$s mediciones más recientes y sus fotos. Las más antiguas se eliminan cuando se llena.</item>
     </plurals>
     <plurals name="settings_limit_confirm_title">
-        <item quantity="one">¿Conservar las %1$s mediciones más recientes?</item>
+        <item quantity="one">¿Conservar solo la %1$s medición más reciente?</item>
         <item quantity="many">¿Conservar los %1$s de mediciones más recientes?</item>
         <item quantity="other">¿Conservar las %1$s mediciones más recientes?</item>
     </plurals>
@@ -175,5 +177,5 @@
     <string name="settings_limit_confirm_action">Eliminar registros antiguos</string>
     <string name="settings_angle_units">Unidades de ángulo</string>
     <string name="settings_guidance_title">Unos consejos</string>
-    <string name="settings_guidance_body">Mueve el teléfono despacio sobre un suelo, una mesa o una pared con buena luz y con textura. Cuando el objetivo se ponga verde, apunta a tu punto de partida y pulsa +. Ve al siguiente punto y repite.\n\nDistancia usa pares de puntos: después de completar una distancia, pulsa + dos veces para añadir otra sin borrar la primera. Guardar conserva todas las distancias completadas juntas en una sola foto. Antes de guardar, termina el par actual o quita su punto de partida con Deshacer. Recorrido añade segmentos conectados, cada uno con su longitud; el panel de resultados muestra el total. En Área, coloca al menos tres esquinas en orden sobre una misma superficie plana y toca el primer punto o Cerrar área. La forma rellena sigue siendo translúcida para que veas la superficie. Pulsa + después de cerrarla para empezar una nueva área. Ángulo usa tres puntos, y el segundo es el vértice.\n\nToca un punto colocado o su número en Mover punto para seleccionarlo. Apunta a su nueva posición y toca Mover. Toca Cancelar o vuelve a tocar el punto seleccionado para cancelar. Deshacer reabre un área cerrada antes de quitar esquinas. Si no, quita el último punto. Borrar empieza de nuevo. Guardar conserva una medición en el historial. Las unidades cambian lo que se muestra sin cambiar tus puntos.\n\nLa RA ofrece una estimación. Las superficies reflectantes o sin textura y la pérdida del seguimiento pueden reducir la precisión.\n\nTodas las mediciones se quedan en tu dispositivo. Sin cuenta, anuncios ni analíticas. De forma predeterminada, el historial conserva las 20 últimas mediciones guardadas; elige un límite mayor en los ajustes. Al guardar una medición con la cámara, también se guarda en este dispositivo una foto con la medición superpuesta. Compartir foto, en el historial o en el visor ampliado, envía la imagen guardada con su superposición mediante las opciones para compartir de Android. Compartir texto envía el resultado en su lugar. Elimina un registro o borra el historial para quitar su foto.</string>
+    <string name="settings_guidance_body">• Apunta a una superficie bien iluminada y con textura hasta que el objetivo esté verde, luego toca +.\n• Modos: Distancia (pares), Ruta (segmentos), Área (3+ esquinas, toca 1 o Cerrar área), Ángulo (el 2.º punto es el vértice).\n• Editar: Toca un punto o un chip de Mover punto para reubicarlo; Deshacer revierte el último paso.\n• Privacidad: Mediciones y fotos permanecen en este dispositivo. Comparte fotos con las opciones de Android.</string>
 </resources>

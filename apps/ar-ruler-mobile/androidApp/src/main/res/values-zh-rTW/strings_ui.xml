@@ -3,7 +3,8 @@
 <resources>
     <string name="common_cancel">取消</string>
     <string name="common_copy">複製</string>
-    <string name="common_ok">確定</string>
+    <string name="common_ok">關閉</string>
+    <string name="common_close">關閉</string>
     <string name="mode_distance">距離</string>
     <string name="mode_path">路徑</string>
     <string name="mode_area">面積</string>
@@ -53,7 +54,7 @@
         <item quantity="other">%1$s 個點</item>
     </plurals>
     <string name="measure_copy_description">複製測量結果</string>
-    <string name="measure_area_closed_detail">區域已封閉 · 按 + 即可開始新的區域</string>
+    <string name="measure_area_closed_detail">區域已封閉 · 輕觸 + 即可開始新的區域</string>
     <string name="measure_with_next_point">加上下一個點  %1$s</string>
     <string name="measure_perimeter">周長  %1$s</string>
     <string name="measure_perimeter_placed">已放置部分的周長  %1$s</string>
@@ -81,16 +82,16 @@
     <string name="measure_notice_overlap">這些點重疊了 · 請移動其中一個點</string>
     <string name="measure_notice_edge_on">往側邊移動即可看到測量線</string>
     <string name="measure_guide_move_point">移動第 %1$s 個點：對準後輕觸「移動」</string>
-    <string name="measure_guide_area_closed">區域已封閉 · 可以儲存，或按 + 開始新的區域</string>
+    <string name="measure_guide_area_closed">區域已封閉 · 儲存或輕觸 + 開始新的區域</string>
     <string name="measure_guide_find_surface">在有紋理的表面上緩慢移動手機</string>
-    <string name="measure_guide_distances_done">儲存所有距離，或按 + 再量一段</string>
+    <string name="measure_guide_distances_done">儲存所有距離，或輕觸 + 開始下一組測量</string>
     <string name="measure_guide_distance_end">放置第 %1$s 段距離的終點</string>
     <string name="measure_guide_ready">測量完成。可以儲存，或開始新的測量。</string>
-    <string name="measure_guide_start">對準起點，然後按 +</string>
+    <string name="measure_guide_start">對準起點，然後輕觸 +</string>
     <string name="measure_guide_angle_vertex">放置角的頂點</string>
     <string name="measure_guide_angle_arm">放置第二條邊的終點</string>
     <string name="measure_guide_area_corner">在同一個平面上放置下一個角點</string>
-    <string name="measure_guide_next">對準下一個點，然後按 +</string>
+    <string name="measure_guide_next">對準下一個點，然後輕觸 +</string>
     <string name="measure_default_name">AR 測量</string>
     <string name="measure_saved">已儲存 %1$s</string>
     <string name="measure_save_failed">無法儲存測量結果和照片。請拿穩手機後再試一次。</string>
@@ -114,6 +115,7 @@
         <item quantity="other">%1$s · %2$s 個點</item>
     </plurals>
     <string name="history_delete_description">刪除 %1$s</string>
+    <string name="history_deleted_message">已刪除 %1$s</string>
     <string name="history_photo_description">%1$s：%2$s</string>
     <string name="history_photo_unavailable">無法顯示照片</string>
     <string name="history_no_photo">未儲存照片</string>
@@ -157,5 +159,5 @@
     <string name="settings_limit_confirm_action">刪除較早的紀錄</string>
     <string name="settings_angle_units">角度單位</string>
     <string name="settings_guidance_title">使用小提示</string>
-    <string name="settings_guidance_body">在光線充足、有紋理的地板、桌面或牆面上緩慢移動手機。準星變成綠色後，對準起點並按 +。移到下一個點，重複相同步驟。\n\n「距離」以兩個點為一組：完成一段距離後，按兩次 + 即可再新增一段，不會清除第一段。「儲存」會將所有已完成的距離一起儲存在一張照片中。儲存前，請完成目前這一組，或用「復原」移除它的起點。「路徑」會新增相連的線段，每段都標有長度；結果面板會顯示總長。測量「面積」時，請在同一個平面上依序放置至少三個角點，然後輕觸第一個點或「封閉區域」。填滿的形狀會保持半透明，方便你看清表面。封閉後按 + 即可開始新的區域。「角度」使用三個點，第二個點即為頂點。\n\n輕觸已放置的點，或輕觸「移動點」中對應的編號，即可選取該點。對準新位置後輕觸「移動」。輕觸「取消」或再次輕觸所選的點即可取消。對於已封閉的區域，「復原」會先取消封閉，再移除角點；否則會移除最後一個點。「清除」可重新開始。「儲存」會將測量結果存入歷史紀錄。變更單位只會改變顯示方式，不會改變你的點。\n\nAR 只能提供估計值。反光或缺乏紋理的表面，以及追蹤中斷，都可能降低精確度。\n\n所有測量結果都會留在你的裝置上。沒有帳號、廣告或分析功能。歷史紀錄預設保留最近 20 筆；你可以在設定中選擇更高的上限。儲存相機測量時，也會在這部裝置上儲存一張附有測量標示的照片。在歷史紀錄或放大檢視中輕觸「分享照片」，會透過 Android 的分享功能傳送附有標示的已儲存照片。「分享文字」則只會傳送測量結果。刪除紀錄或清除歷史紀錄即可移除其照片。</string>
+    <string name="settings_guidance_body">• 對準光線充足且具紋理的表面，待準星轉綠後輕觸 +。\n• 模式：距離（成對點）、路徑（連續線段）、面積（3 個以上角點，輕觸 1 或「封閉區域」）、角度（第 2 個點為頂點）。\n• 編輯：輕觸已放置的點或「移動點」標籤即可調整位置；「復原」可退回上一步。\n• 隱私：測量結果與照片僅保留在此裝置。可透過 Android 分享功能分享照片。</string>
 </resources>

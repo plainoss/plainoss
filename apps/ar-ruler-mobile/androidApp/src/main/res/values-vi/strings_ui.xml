@@ -3,7 +3,8 @@
 <resources>
     <string name="common_cancel">Hủy</string>
     <string name="common_copy">Sao chép</string>
-    <string name="common_ok">OK</string>
+    <string name="common_ok">Đóng</string>
+    <string name="common_close">Đóng</string>
     <string name="mode_distance">Khoảng cách</string>
     <string name="mode_path">Đường đi</string>
     <string name="mode_area">Diện tích</string>
@@ -53,7 +54,7 @@
         <item quantity="other">%1$s điểm</item>
     </plurals>
     <string name="measure_copy_description">Sao chép phép đo</string>
-    <string name="measure_area_closed_detail">Đã khép vùng · nhấn + để bắt đầu vùng mới</string>
+    <string name="measure_area_closed_detail">Đã khép vùng · chạm + để bắt đầu vùng mới</string>
     <string name="measure_with_next_point">Với điểm tiếp theo  %1$s</string>
     <string name="measure_perimeter">Chu vi  %1$s</string>
     <string name="measure_perimeter_placed">Chu vi hiện tại  %1$s</string>
@@ -81,16 +82,16 @@
     <string name="measure_notice_overlap">Các điểm này trùng nhau · hãy dời một điểm</string>
     <string name="measure_notice_edge_on">Di chuyển sang ngang để thấy đường đo</string>
     <string name="measure_guide_move_point">Dời điểm %1$s: hướng vào, rồi chạm Dời</string>
-    <string name="measure_guide_area_closed">Đã khép vùng · Lưu lại hoặc nhấn + để bắt đầu vùng mới</string>
+    <string name="measure_guide_area_closed">Đã khép vùng · lưu lại hoặc chạm + để bắt đầu vùng mới</string>
     <string name="measure_guide_find_surface">Di chuyển chậm qua một bề mặt có họa tiết</string>
-    <string name="measure_guide_distances_done">Lưu tất cả khoảng cách, hoặc nhấn + để đo tiếp</string>
+    <string name="measure_guide_distances_done">Lưu tất cả khoảng cách hoặc chạm + để bắt đầu đo mới</string>
     <string name="measure_guide_distance_end">Đặt điểm cuối của khoảng cách %1$s</string>
     <string name="measure_guide_ready">Phép đo đã sẵn sàng. Hãy lưu lại hoặc bắt đầu phép đo mới.</string>
-    <string name="measure_guide_start">Hướng vào điểm bắt đầu, rồi nhấn +</string>
+    <string name="measure_guide_start">Hướng vào điểm bắt đầu, rồi chạm +</string>
     <string name="measure_guide_angle_vertex">Đặt đỉnh của góc</string>
     <string name="measure_guide_angle_arm">Đặt điểm cuối của cạnh thứ hai</string>
     <string name="measure_guide_area_corner">Đặt góc tiếp theo trên cùng bề mặt phẳng</string>
-    <string name="measure_guide_next">Hướng vào điểm tiếp theo, rồi nhấn +</string>
+    <string name="measure_guide_next">Hướng vào điểm tiếp theo, rồi chạm +</string>
     <string name="measure_default_name">Phép đo AR</string>
     <string name="measure_saved">Đã lưu %1$s</string>
     <string name="measure_save_failed">Không lưu được phép đo và ảnh. Hãy giữ yên máy và thử lại.</string>
@@ -114,6 +115,7 @@
         <item quantity="other">%1$s · %2$s điểm</item>
     </plurals>
     <string name="history_delete_description">Xóa %1$s</string>
+    <string name="history_deleted_message">Đã xóa %1$s</string>
     <string name="history_photo_description">%1$s: %2$s</string>
     <string name="history_photo_unavailable">Ảnh không khả dụng</string>
     <string name="history_no_photo">Chưa lưu ảnh</string>
@@ -157,5 +159,5 @@
     <string name="settings_limit_confirm_action">Xóa bản ghi cũ hơn</string>
     <string name="settings_angle_units">Đơn vị góc</string>
     <string name="settings_guidance_title">Đôi lời hướng dẫn</string>
-    <string name="settings_guidance_body">Di chuyển điện thoại chậm qua sàn nhà, mặt bàn hoặc tường có họa tiết và đủ ánh sáng. Khi tâm ngắm chuyển sang màu xanh lá, hãy hướng vào điểm bắt đầu và nhấn +. Di chuyển đến điểm tiếp theo và lặp lại.\n\nKhoảng cách dùng từng cặp điểm: sau khi đo xong một khoảng cách, nhấn + hai lần để thêm khoảng cách khác mà không xóa khoảng cách đầu. Lưu sẽ giữ tất cả khoảng cách đã hoàn tất chung trong một ảnh. Trước khi lưu, hãy hoàn tất cặp hiện tại hoặc Hoàn tác điểm bắt đầu của cặp đó. Đường đi thêm các đoạn nối liền, mỗi đoạn có ghi độ dài; bảng kết quả hiển thị tổng. Với Diện tích, hãy đặt ít nhất ba góc theo thứ tự trên cùng một bề mặt phẳng, rồi chạm vào điểm đầu tiên hoặc Khép vùng. Hình được tô vẫn bán trong suốt để bạn nhìn thấy bề mặt. Sau khi khép vùng, nhấn + để bắt đầu vùng mới. Góc dùng ba điểm, điểm thứ hai là đỉnh góc.\n\nChạm vào một điểm đã đặt hoặc số của điểm đó trong Dời điểm để chọn. Hướng vào vị trí mới và chạm Dời. Chạm Hủy hoặc chạm lại điểm đã chọn để hủy. Hoàn tác sẽ mở lại vùng đã khép trước khi xóa các góc; nếu không, nó xóa điểm cuối cùng. Xóa sẽ bắt đầu lại từ đầu. Lưu sẽ giữ phép đo trong lịch sử. Đổi đơn vị chỉ thay đổi cách hiển thị, không thay đổi các điểm của bạn.\n\nAR chỉ cho kết quả ước lượng. Bề mặt phản chiếu hoặc đồng màu, không họa tiết và việc mất theo dõi có thể làm giảm độ chính xác.\n\nMọi phép đo đều ở trên thiết bị của bạn. Không tài khoản, không quảng cáo, không phân tích. Theo mặc định, lịch sử giữ 20 bản lưu gần nhất; bạn có thể chọn giới hạn lớn hơn trong cài đặt. Khi lưu phép đo bằng camera, một ảnh có lớp số đo cũng được lưu trên thiết bị này. Chia sẻ ảnh trong lịch sử hoặc trong chế độ xem phóng to sẽ gửi ảnh đã lưu kèm lớp số đo qua công cụ chia sẻ của Android. Chia sẻ văn bản thì chỉ gửi kết quả. Xóa một bản ghi hoặc xóa lịch sử để xóa ảnh của bản ghi đó.</string>
+    <string name="settings_guidance_body">• Hướng vào bề mặt đủ sáng, có họa tiết cho đến khi tâm ngắm xanh rồi chạm +.\n• Chế độ: Khoảng cách (từng cặp), Đường dẫn (các đoạn), Diện tích (3+ góc, chạm 1 hoặc Khép vùng), Góc (điểm thứ 2 là đỉnh).\n• Sửa: Chạm điểm hoặc thẻ Di chuyển điểm để dời vị trí; Hoàn tác quay lại bước trước.\n• Quyền riêng tư: Dữ liệu và ảnh chỉ lưu trên thiết bị này. Chia sẻ ảnh qua menu chia sẻ của Android.</string>
 </resources>

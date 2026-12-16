@@ -11,12 +11,12 @@
     <string name="ar_status_aim_textured">واضح ساخت والی سطح کی طرف رخ کریں اور آہستہ حرکت کریں۔</string>
     <string name="ar_status_point_selected">پوائنٹ %1$s منتخب · رخ کریں اور “منتقل” پر ٹیپ کریں</string>
     <string name="ar_status_surface_found">سطح مل گئی · پوائنٹ لگانے کے لیے + پر ٹیپ کریں</string>
-    <string name="ar_error_unsupported">یہ آلہ ARCore کو سپورٹ نہیں کرتا۔ آپ پھر بھی نمونہ پیمائشیں دیکھ سکتے ہیں۔</string>
+    <string name="ar_error_unsupported">یہ آلہ ARCore کو سپورٹ نہیں کرتا۔</string>
     <string name="ar_error_check_failed">AR سپورٹ چیک نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
     <string name="ar_error_install_declined">Google Play Services for AR درکار ہے۔ اسے انسٹال کرنے کے لیے “دوبارہ کوشش کریں” پر ٹیپ کریں۔</string>
     <string name="ar_error_install_update">Google Play Services for AR انسٹال یا اپ ڈیٹ کریں، پھر دوبارہ کوشش کریں۔</string>
     <string name="ar_error_app_too_old">Google Play Services for AR کے ساتھ کام کرنے کے لیے اس ایپ کو اپ ڈیٹ کی ضرورت ہے۔</string>
-    <string name="ar_error_camera_unavailable">کیمرا دستیاب نہیں۔ کیمرا استعمال کرنے والی دوسری ایپس بند کریں اور “دوبارہ کوشش کریں” پر ٹیپ کریں۔</string>
+    <string name="ar_error_camera_unavailable">کیمرا استعمال کرنے والی دوسری ایپس بند کریں اور “دوبارہ کوشش کریں” پر ٹیپ کریں۔</string>
     <string name="ar_error_camera_disabled">کیمرے تک رسائی بند ہے۔ Android کی ترتیبات میں کیمرے تک رسائی کی اجازت دیں، پھر دوبارہ کوشش کریں۔</string>
     <string name="ar_error_start_failed">AR شروع نہیں ہو سکا۔ “دوبارہ کوشش کریں” پر ٹیپ کریں۔</string>
     <string name="ar_error_display_failed">کیمرا ڈسپلے شروع نہیں ہو سکا۔ “دوبارہ کوشش کریں” پر ٹیپ کریں۔</string>

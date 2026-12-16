@@ -22,10 +22,10 @@
     "ar_status_point_selected": "Punkt %1$s ausgewählt · zielen und auf Setzen tippen",
     "ar_status_surface_found": "Oberfläche erkannt · tippe auf +, um einen Punkt zu setzen",
     "ar_error_unsupported": {
-      "android": "Dieses Gerät unterstützt ARCore nicht. Du kannst dir trotzdem die Beispielmessungen ansehen."
+      "android": "Dieses Gerät unterstützt ARCore nicht."
     },
     "ar_error_unsupported_arkit": {
-      "ios": "Dieses Gerät unterstützt kein ARKit-World-Tracking und kann daher nicht mit der Kamera messen."
+      "ios": "Dieses Gerät unterstützt kein ARKit-World-Tracking."
     },
     "ar_error_check_failed": {
       "android": "AR-Unterstützung konnte nicht geprüft werden. Prüfe deine Verbindung und versuche es erneut."
@@ -39,7 +39,7 @@
     "ar_error_app_too_old": {
       "android": "Diese App muss aktualisiert werden, um mit Google Play Services for AR zu funktionieren."
     },
-    "ar_error_camera_unavailable": "Die Kamera ist nicht verfügbar. Schließe andere Kamera-Apps und tippe auf Wiederholen.",
+    "ar_error_camera_unavailable": "Schließe andere Kamera-Apps und tippe auf Erneut versuchen.",
     "ar_error_camera_disabled": {
       "android": "Der Kamerazugriff ist deaktiviert. Erlaube ihn in den Android-Einstellungen und versuche es dann erneut.",
       "ios": "Der Kamerazugriff ist deaktiviert. Erlaube ihn in den iOS-Einstellungen und versuche es dann erneut."
@@ -79,7 +79,7 @@
     "ar_camera_description": "Live-AR-Kamera",
     "common_cancel": "Abbrechen",
     "common_copy": "Kopieren",
-    "common_ok": "OK",
+    "common_ok": "Schließen",
     "mode_distance": "Abstand",
     "mode_path": "Strecke",
     "mode_area": "Fläche",
@@ -104,7 +104,7 @@
     "camera_unavailable_title": "Kamera-AR ist nicht verfügbar",
     "camera_permission_title": "Mit der Kamera messen",
     "camera_permission_body": "Erlaube den Kamerazugriff, um Punkte auf echte Oberflächen zu setzen. Die Kamerabilder bleiben auf diesem Gerät.",
-    "camera_retry": "Wiederholen",
+    "camera_retry": "Erneut versuchen",
     "camera_allow": "Kamera erlauben",
     "camera_open_settings": {
       "android": "App-Einstellungen öffnen",
@@ -134,7 +134,7 @@
       "other": "%1$s Punkte"
     },
     "measure_copy_description": "Messung kopieren",
-    "measure_area_closed_detail": "Fläche geschlossen · drücke +, um eine neue zu beginnen",
+    "measure_area_closed_detail": "Fläche geschlossen · tippe auf +, um eine neue zu beginnen",
     "measure_with_next_point": "Mit nächstem Punkt  %1$s",
     "measure_perimeter": "Umfang  %1$s",
     "measure_perimeter_placed": "Bisheriger Umfang  %1$s",
@@ -163,16 +163,16 @@
     "measure_notice_overlap": "Diese Punkte überlappen · verschiebe einen Punkt",
     "measure_notice_edge_on": "Geh zur Seite, um die Messlinie zu sehen",
     "measure_guide_move_point": "Punkt %1$s verschieben: zielen, dann auf Setzen tippen",
-    "measure_guide_area_closed": "Fläche geschlossen · speichere sie oder drücke +, um eine neue zu beginnen",
+    "measure_guide_area_closed": "Fläche geschlossen · speichere sie oder tippe auf +, um eine neue zu beginnen",
     "measure_guide_find_surface": "Bewege das Handy langsam über eine strukturierte Oberfläche",
-    "measure_guide_distances_done": "Speichere alle Abstände oder drücke +, um einen weiteren zu beginnen",
+    "measure_guide_distances_done": "Speichere alle Abstände oder tippe auf +, um einen weiteren zu beginnen",
     "measure_guide_distance_end": "Setze das Ende von Abstand %1$s",
     "measure_guide_ready": "Messung fertig. Speichere sie oder beginne eine neue.",
-    "measure_guide_start": "Ziele auf deinen Startpunkt und drücke +",
+    "measure_guide_start": "Ziele auf deinen Startpunkt und tippe auf +",
     "measure_guide_angle_vertex": "Setze den Scheitelpunkt deines Winkels",
     "measure_guide_angle_arm": "Setze das Ende des zweiten Schenkels",
     "measure_guide_area_corner": "Setze die nächste Ecke auf dieselbe ebene Oberfläche",
-    "measure_guide_next": "Ziele auf den nächsten Punkt und drücke +",
+    "measure_guide_next": "Ziele auf den nächsten Punkt und tippe auf +",
     "measure_default_name": "AR-Messung",
     "measure_saved": "%1$s gespeichert",
     "measure_save_failed": "Messung und Foto konnten nicht gespeichert werden. Halte das Handy ruhig und versuche es erneut.",
@@ -231,15 +231,15 @@
     "settings_app_privacy": "Datenschutzerklärung von AR Ruler",
     "settings_history_limit": "Verlaufslimit",
     "settings_history_limit_choose": {
-      "one": "Du hast %1$s gespeicherte Messungen. Wähle ein Limit, bevor du erneut speicherst.",
+      "one": "Du hast %1$s gespeicherte Messung. Wähle ein Limit, bevor du erneut speicherst.",
       "other": "Du hast %1$s gespeicherte Messungen. Wähle ein Limit, bevor du erneut speicherst."
     },
     "settings_history_limit_body": {
-      "one": "Die neuesten %1$s Messungen samt Fotos behalten. Ältere werden entfernt, wenn das Limit erreicht ist.",
+      "one": "Die neueste %1$s Messung samt Foto behalten. Ältere werden entfernt, wenn das Limit erreicht ist.",
       "other": "Die neuesten %1$s Messungen samt Fotos behalten. Ältere werden entfernt, wenn das Limit erreicht ist."
     },
     "settings_limit_confirm_title": {
-      "one": "Nur die neuesten %1$s Messungen behalten?",
+      "one": "Nur die neueste %1$s Messung behalten?",
       "other": "Nur die neuesten %1$s Messungen behalten?"
     },
     "settings_limit_confirm_body": {
@@ -250,8 +250,8 @@
     "settings_angle_units": "Winkeleinheiten",
     "settings_guidance_title": "Ein paar Tipps",
     "settings_guidance_body": {
-      "android": "Bewege dein Handy langsam über einen gut beleuchteten, strukturierten Boden, Tisch oder über eine Wand. Wenn das Ziel grün wird, ziele auf deinen Startpunkt und drücke +. Ziele dann auf den nächsten Punkt und wiederhole das.\n\nAbstand arbeitet mit Punktpaaren: Wenn ein Abstand fertig ist, drücke zweimal +, um einen weiteren hinzuzufügen, ohne den ersten zu löschen. Speichern hält alle fertigen Abstände gemeinsam in einem Foto fest. Schließe vor dem Speichern das aktuelle Paar ab oder entferne seinen Startpunkt mit Rückgängig. Strecke fügt verbundene Abschnitte hinzu, jeder mit seiner Länge beschriftet; das Ergebnisfeld zeigt die Gesamtlänge. Für Fläche setzt du mindestens drei Ecken der Reihe nach auf eine ebene Oberfläche und tippst dann auf den ersten Punkt oder auf Fläche schließen. Die gefüllte Form bleibt durchscheinend, damit du die Oberfläche siehst. Drücke nach dem Schließen +, um eine neue Fläche zu beginnen. Winkel verwendet drei Punkte, der zweite ist der Scheitelpunkt.\n\nTippe auf einen gesetzten Punkt oder auf seine Nummer bei Punkt verschieben, um ihn auszuwählen. Ziele auf seine neue Position und tippe auf Setzen. Tippe auf Abbrechen oder erneut auf den ausgewählten Punkt, um abzubrechen. Rückgängig öffnet zuerst eine geschlossene Fläche wieder, bevor es Ecken entfernt. Sonst entfernt es den letzten Punkt. Löschen fängt von vorn an. Speichern legt eine Messung im Verlauf ab. Einheiten ändern nur die Anzeige, nicht deine Punkte.\n\nAR liefert einen Schätzwert. Spiegelnde oder einfarbige Oberflächen und verlorenes Tracking können die Genauigkeit verringern.\n\nAlle Messungen bleiben auf deinem Gerät. Kein Konto, keine Werbung, keine Analysedienste. Der Verlauf behält standardmäßig die letzten 20 Speicherungen; in den Einstellungen kannst du ein höheres Limit wählen. Beim Speichern einer Kameramessung wird auf diesem Gerät auch ein Foto mit eingeblendeter Messung gespeichert. Foto teilen im Verlauf oder in der vergrößerten Ansicht sendet das gespeicherte Bild samt Einblendung über die Teilen-Funktion von Android. Text teilen sendet stattdessen das Ergebnis. Lösche einen Eintrag oder leere den Verlauf, um sein Foto zu entfernen.",
-      "ios": "Bewege dein Gerät langsam über einen gut beleuchteten, strukturierten Boden, Tisch oder über eine Wand. Wenn das Ziel grün wird, ziele auf deinen Startpunkt und drücke +. Ziele dann auf den nächsten Punkt und wiederhole das.\n\nAbstand arbeitet mit Punktpaaren: Wenn ein Abstand fertig ist, drücke zweimal +, um einen weiteren hinzuzufügen, ohne den ersten zu löschen. Speichern hält alle fertigen Abstände gemeinsam in einem Foto fest. Schließe vor dem Speichern das aktuelle Paar ab oder entferne seinen Startpunkt mit Rückgängig. Strecke fügt verbundene Abschnitte hinzu, jeder mit seiner Länge beschriftet; das Ergebnisfeld zeigt die Gesamtlänge. Für Fläche setzt du mindestens drei Ecken der Reihe nach auf eine ebene Oberfläche und tippst dann auf den ersten Punkt oder auf Fläche schließen. Die gefüllte Form bleibt durchscheinend, damit du die Oberfläche siehst. Drücke nach dem Schließen +, um eine neue Fläche zu beginnen. Winkel verwendet drei Punkte, der zweite ist der Scheitelpunkt.\n\nTippe auf einen gesetzten Punkt oder auf seine Nummer bei Punkt verschieben, um ihn auszuwählen. Ziele auf seine neue Position und tippe auf Setzen. Tippe auf Abbrechen oder erneut auf den ausgewählten Punkt, um abzubrechen. Rückgängig öffnet zuerst eine geschlossene Fläche wieder, bevor es Ecken entfernt. Sonst entfernt es den letzten Punkt. Löschen fängt von vorn an. Speichern legt eine Messung im Verlauf ab. Einheiten ändern nur die Anzeige, nicht deine Punkte.\n\nAR liefert einen Schätzwert. Spiegelnde oder einfarbige Oberflächen und verlorenes Tracking können die Genauigkeit verringern.\n\nAlle Messungen bleiben auf deinem Gerät. Kein Konto, keine Werbung, keine Analysedienste. Der Verlauf behält standardmäßig die letzten 20 Speicherungen; in den Einstellungen kannst du ein höheres Limit wählen. Beim Speichern einer Kameramessung wird auf diesem Gerät auch ein Foto mit eingeblendeter Messung gespeichert. Foto teilen im Verlauf oder in der vergrößerten Ansicht sendet das gespeicherte Bild samt Einblendung über die Teilen-Menü von iOS. Text teilen sendet stattdessen das Ergebnis. Lösche einen Eintrag oder leere den Verlauf, um sein Foto zu entfernen."
+      "android": "• Ziele auf eine gut beleuchtete, strukturierte Fläche, bis das Ziel grün wird, und tippe auf +.\n• Modi: Abstand (Paare), Strecke (Abschnitte), Fläche (3+ Ecken, tippe auf 1 oder Fläche schließen), Winkel (2. Punkt ist Scheitelpunkt).\n• Bearbeiten: Tippe auf einen Punkt oder einen Verschieben-Chip; Rückgängig macht den letzten Schritt rückgängig.\n• Datenschutz: Messungen und Fotos bleiben auf diesem Gerät. Teile Fotos über Android-Teilen.",
+      "ios": "• Ziele auf eine gut beleuchtete, strukturierte Fläche, bis das Ziel grün wird, und tippe auf +.\n• Modi: Abstand (Paare), Strecke (Abschnitte), Fläche (3+ Ecken, tippe auf 1 oder Fläche schließen), Winkel (2. Punkt ist Scheitelpunkt).\n• Bearbeiten: Tippe auf einen Punkt oder einen Verschieben-Chip; Rückgängig macht den letzten Schritt rückgängig.\n• Datenschutz: Messungen und Fotos bleiben auf diesem Gerät. Teile Fotos über das iOS-Teilen-Menü."
     },
     "CFBundleDisplayName": {
       "ios": "AR Ruler"
@@ -261,6 +261,8 @@
     },
     "NSPhotoLibraryAddUsageDescription": {
       "ios": "Speichert Messfotos in deiner Fotomediathek, wenn du „Bild sichern“ wählst."
-    }
+    },
+    "common_close": "Schließen",
+    "history_deleted_message": "%1$s gelöscht"
   }
 }

@@ -3,7 +3,8 @@
 <resources>
     <string name="common_cancel">إلغاء</string>
     <string name="common_copy">نسخ</string>
-    <string name="common_ok">حسنًا</string>
+    <string name="common_ok">تجاهل</string>
+    <string name="common_close">إغلاق</string>
     <string name="mode_distance">المسافة</string>
     <string name="mode_path">المسار</string>
     <string name="mode_area">المساحة</string>
@@ -28,7 +29,7 @@
     <string name="camera_unavailable_title">ميزة AR بالكاميرا غير متاحة</string>
     <string name="camera_permission_title">قِس باستخدام الكاميرا</string>
     <string name="camera_permission_body">اسمح بالوصول إلى الكاميرا لوضع نقاط على أسطح حقيقية. تبقى صور الكاميرا على هذا الجهاز.</string>
-    <string name="camera_retry">إعادة المحاولة</string>
+    <string name="camera_retry">حاول مرة أخرى</string>
     <string name="camera_allow">السماح بالكاميرا</string>
     <string name="camera_open_settings">فتح إعدادات التطبيق</string>
     <string name="measure_details_expanded">موسَّعة</string>
@@ -63,7 +64,7 @@
         <item quantity="other">%1$s نقطة</item>
     </plurals>
     <string name="measure_copy_description">نسخ القياس</string>
-    <string name="measure_area_closed_detail">تم إغلاق المساحة · اضغط على + لبدء مساحة أخرى</string>
+    <string name="measure_area_closed_detail">تم إغلاق المساحة · انقر على + لبدء مساحة أخرى</string>
     <string name="measure_with_next_point">مع النقطة التالية  %1$s</string>
     <string name="measure_perimeter">المحيط  %1$s</string>
     <string name="measure_perimeter_placed">محيط النقاط الموضوعة  %1$s</string>
@@ -96,16 +97,16 @@
     <string name="measure_notice_overlap">هذه النقاط متداخلة · انقل إحداها</string>
     <string name="measure_notice_edge_on">تحرّك جانبًا لرؤية خط القياس</string>
     <string name="measure_guide_move_point">نقل النقطة %1$s: صوّب ثم انقر على «نقل»</string>
-    <string name="measure_guide_area_closed">تم إغلاق المساحة · احفظها أو اضغط على + لبدء مساحة أخرى</string>
+    <string name="measure_guide_area_closed">تم إغلاق المساحة · احفظها أو انقر على + لبدء مساحة أخرى</string>
     <string name="measure_guide_find_surface">حرّك الهاتف ببطء فوق سطح ذي ملمس واضح</string>
-    <string name="measure_guide_distances_done">احفظ كل المسافات، أو اضغط على + لبدء مسافة أخرى</string>
+    <string name="measure_guide_distances_done">احفظ كل المسافات أو انقر على + لبدء مسافة أخرى</string>
     <string name="measure_guide_distance_end">ضع نهاية المسافة %1$s</string>
     <string name="measure_guide_ready">القياس جاهز. احفظه أو ابدأ قياسًا جديدًا.</string>
-    <string name="measure_guide_start">صوّب نحو نقطة البداية، ثم اضغط على +</string>
+    <string name="measure_guide_start">صوّب نحو نقطة البداية، ثم انقر على +</string>
     <string name="measure_guide_angle_vertex">ضع رأس الزاوية</string>
     <string name="measure_guide_angle_arm">ضع نهاية الضلع الثاني</string>
     <string name="measure_guide_area_corner">ضع الركن التالي على السطح المستوي نفسه</string>
-    <string name="measure_guide_next">صوّب نحو النقطة التالية، ثم اضغط على +</string>
+    <string name="measure_guide_next">صوّب نحو النقطة التالية، ثم انقر على +</string>
     <string name="measure_default_name">قياس AR</string>
     <string name="measure_saved">تم الحفظ: %1$s</string>
     <string name="measure_save_failed">تعذّر حفظ القياس والصورة. ثبّت الهاتف وحاول مجددًا.</string>
@@ -134,6 +135,7 @@
         <item quantity="other">%1$s · %2$s نقطة</item>
     </plurals>
     <string name="history_delete_description">حذف %1$s</string>
+    <string name="history_deleted_message">تم حذف %1$s</string>
     <string name="history_photo_description">%1$s: %2$s</string>
     <string name="history_photo_unavailable">الصورة غير متاحة</string>
     <string name="history_no_photo">لم تُحفظ أي صورة</string>
@@ -169,7 +171,7 @@
     <string name="settings_history_limit">حد السجل</string>
     <plurals name="settings_history_limit_choose">
         <item quantity="zero">لديك %1$s من القياسات المحفوظة. اختر حدًا قبل الحفظ مرة أخرى.</item>
-        <item quantity="one">لديك %1$s من القياسات المحفوظة. اختر حدًا قبل الحفظ مرة أخرى.</item>
+        <item quantity="one">لديك قياس واحد (%1$s) محفوظ. اختر حدًا قبل الحفظ مرة أخرى.</item>
         <item quantity="two">لديك %1$s من القياسات المحفوظة. اختر حدًا قبل الحفظ مرة أخرى.</item>
         <item quantity="few">لديك %1$s من القياسات المحفوظة. اختر حدًا قبل الحفظ مرة أخرى.</item>
         <item quantity="many">لديك %1$s من القياسات المحفوظة. اختر حدًا قبل الحفظ مرة أخرى.</item>
@@ -177,7 +179,7 @@
     </plurals>
     <plurals name="settings_history_limit_body">
         <item quantity="zero">الاحتفاظ بأحدث %1$s من القياسات وصورها. تُزال القياسات الأقدم عند امتلاء السجل.</item>
-        <item quantity="one">الاحتفاظ بأحدث %1$s من القياسات وصورها. تُزال القياسات الأقدم عند امتلاء السجل.</item>
+        <item quantity="one">الاحتفاظ بأحدث قياس (%1$s) وصورته. تُزال القياسات الأقدم عند امتلاء السجل.</item>
         <item quantity="two">الاحتفاظ بأحدث %1$s من القياسات وصورها. تُزال القياسات الأقدم عند امتلاء السجل.</item>
         <item quantity="few">الاحتفاظ بأحدث %1$s من القياسات وصورها. تُزال القياسات الأقدم عند امتلاء السجل.</item>
         <item quantity="many">الاحتفاظ بأحدث %1$s من القياسات وصورها. تُزال القياسات الأقدم عند امتلاء السجل.</item>
@@ -185,7 +187,7 @@
     </plurals>
     <plurals name="settings_limit_confirm_title">
         <item quantity="zero">هل تريد الاحتفاظ بأحدث %1$s من القياسات فقط؟</item>
-        <item quantity="one">هل تريد الاحتفاظ بأحدث %1$s من القياسات فقط؟</item>
+        <item quantity="one">هل تريد الاحتفاظ بأحدث قياس (%1$s) فقط؟</item>
         <item quantity="two">هل تريد الاحتفاظ بأحدث %1$s من القياسات فقط؟</item>
         <item quantity="few">هل تريد الاحتفاظ بأحدث %1$s من القياسات فقط؟</item>
         <item quantity="many">هل تريد الاحتفاظ بأحدث %1$s من القياسات فقط؟</item>
@@ -202,5 +204,5 @@
     <string name="settings_limit_confirm_action">حذف السجلات الأقدم</string>
     <string name="settings_angle_units">وحدات الزوايا</string>
     <string name="settings_guidance_title">بعض الإرشادات</string>
-    <string name="settings_guidance_body">حرّك هاتفك ببطء فوق أرضية أو طاولة أو جدار جيد الإضاءة وذي ملمس واضح. عندما يتحول الهدف إلى اللون الأخضر، صوّب نحو نقطة البداية واضغط على +. انتقل إلى النقطة التالية وكرّر ذلك.\n\nيستخدم وضع المسافة أزواجًا من النقاط: بعد إكمال مسافة، اضغط على + مرتين لإضافة مسافة أخرى دون مسح الأولى. يحفظ زر «حفظ» كل المسافات المكتملة معًا في صورة واحدة. قبل الحفظ، أكمل الزوج الحالي أو أزل نقطة بدايته باستخدام «تراجع». يضيف وضع المسار مقاطع متصلة يُكتب بجانب كل منها طولها، وتعرض لوحة النتيجة الإجمالي. في وضع المساحة، ضع ثلاثة أركان على الأقل بالترتيب على سطح مستوٍ واحد، ثم انقر على النقطة الأولى أو على «إغلاق المساحة». يبقى الشكل المملوء شفافًا جزئيًا لتتمكن من رؤية السطح. اضغط على + بعد الإغلاق لبدء مساحة جديدة. يستخدم وضع الزاوية ثلاث نقاط، وتكون الثانية رأس الزاوية.\n\nانقر على نقطة موضوعة أو على رقمها في «نقل نقطة» لتحديدها. صوّب نحو موضعها الجديد وانقر على «نقل». للإلغاء، انقر على «إلغاء» أو على النقطة المحددة مرة أخرى. يعيد «تراجع» فتح المساحة المغلقة قبل إزالة الأركان، وإلا فإنه يزيل آخر نقطة. ويتيح «مسح» البدء من جديد. ويحفظ زر «حفظ» القياس في السجل. تغيّر الوحدات طريقة العرض دون تغيير نقاطك.\n\nتقدّم تقنية AR قياسًا تقديريًا. قد تقلّ الدقة على الأسطح العاكسة أو الخالية من التفاصيل وعند فقدان التتبّع.\n\nتبقى كل القياسات على جهازك. بلا حساب ولا إعلانات ولا تحليلات. يحتفظ السجل افتراضيًا بآخر 20 قياسًا محفوظًا، ويمكنك اختيار حد أكبر من الإعدادات. عند حفظ قياس بالكاميرا، تُحفظ أيضًا على هذا الجهاز صورة يظهر عليها القياس. يرسل زر «مشاركة الصورة» في السجل أو في العارض المكبَّر الصورة المحفوظة مع القياس الظاهر عليها عبر أدوات المشاركة في Android. أما زر «مشاركة النص» فيرسل النتيجة بدلًا من ذلك. احذف سجلًا أو استخدم «مسح السجل» لإزالة الصور.</string>
+    <string name="settings_guidance_body">• صوّب نحو سطح مضاء وذي ملمس واضح حتى يتحوّل الهدف إلى الأخضر، ثم انقر على +.\n• الأوضاع: المسافة (أزواج)، المسار (مقاطع)، المساحة (3 زوايا فأكثر ثم انقر على 1 أو إغلاق المساحة)، الزاوية (النقطة الثانية هي الرأس).\n• التعديل: انقر على أي نقطة أو زر نقل النقطة لتعديل مكانها؛ التراجع يعكس الخطوة الأخيرة.\n• الخصوصية: تبقى القياسات والصور على هذا الجهاز. شارك الصور عبر أدوات المشاركة في Android.</string>
 </resources>

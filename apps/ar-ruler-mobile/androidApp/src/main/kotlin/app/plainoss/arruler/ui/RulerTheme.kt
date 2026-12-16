@@ -21,5 +21,5 @@ internal val RulerColors =
         onSecondary = Ink,
         secondaryContainer = Color(0xFF34452C),
         onSecondaryContainer = Lime,
-        outline = Color(0xFF4C5B50),
+        outline = Color(0xFF6E8073),
     )

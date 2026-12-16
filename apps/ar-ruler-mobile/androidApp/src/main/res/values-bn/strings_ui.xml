@@ -3,7 +3,8 @@
 <resources>
     <string name="common_cancel">বাতিল করুন</string>
     <string name="common_copy">কপি করুন</string>
-    <string name="common_ok">ঠিক আছে</string>
+    <string name="common_ok">বাদ দিন</string>
+    <string name="common_close">বন্ধ করুন</string>
     <string name="mode_distance">দূরত্ব</string>
     <string name="mode_path">পথ</string>
     <string name="mode_area">ক্ষেত্রফল</string>
@@ -55,7 +56,7 @@
         <item quantity="other">%1$sটি পয়েন্ট</item>
     </plurals>
     <string name="measure_copy_description">মাপ কপি করুন</string>
-    <string name="measure_area_closed_detail">ক্ষেত্র বন্ধ হয়েছে · আরেকটি শুরু করতে + চাপুন</string>
+    <string name="measure_area_closed_detail">ক্ষেত্র বন্ধ হয়েছে · আরেকটি শুরু করতে + ট্যাপ করুন</string>
     <string name="measure_with_next_point">পরের পয়েন্টসহ  %1$s</string>
     <string name="measure_perimeter">পরিসীমা  %1$s</string>
     <string name="measure_perimeter_placed">এ পর্যন্ত পরিসীমা  %1$s</string>
@@ -84,16 +85,16 @@
     <string name="measure_notice_overlap">পয়েন্টগুলো একটির ওপর আরেকটি পড়েছে · একটি পয়েন্ট সরান</string>
     <string name="measure_notice_edge_on">মাপের লাইন দেখতে পাশে সরে যান</string>
     <string name="measure_guide_move_point">পয়েন্ট %1$s সরান: তাক করুন, তারপর “সরান” ট্যাপ করুন</string>
-    <string name="measure_guide_area_closed">ক্ষেত্র বন্ধ হয়েছে · সেভ করুন বা আরেকটি শুরু করতে + চাপুন</string>
+    <string name="measure_guide_area_closed">ক্ষেত্র বন্ধ হয়েছে · সেভ করুন বা আরেকটি শুরু করতে + ট্যাপ করুন</string>
     <string name="measure_guide_find_surface">টেক্সচারযুক্ত তলের ওপর ধীরে ধীরে ফোন সরান</string>
-    <string name="measure_guide_distances_done">সব দূরত্ব সেভ করুন, বা আরেকটি শুরু করতে + চাপুন</string>
+    <string name="measure_guide_distances_done">সব দূরত্ব সেভ করুন, বা আরেকটি শুরু করতে + ট্যাপ করুন</string>
     <string name="measure_guide_distance_end">দূরত্ব %1$s-এর শেষ পয়েন্ট বসান</string>
     <string name="measure_guide_ready">মাপ তৈরি। সেভ করুন বা নতুন মাপ শুরু করুন।</string>
-    <string name="measure_guide_start">শুরুর পয়েন্টে তাক করুন, তারপর + চাপুন</string>
+    <string name="measure_guide_start">শুরুর পয়েন্টে তাক করুন, তারপর + ট্যাপ করুন</string>
     <string name="measure_guide_angle_vertex">আপনার কোণের শীর্ষবিন্দু বসান</string>
     <string name="measure_guide_angle_arm">দ্বিতীয় বাহুর শেষ পয়েন্ট বসান</string>
     <string name="measure_guide_area_corner">একই সমতল তলে পরের কোনা বসান</string>
-    <string name="measure_guide_next">পরের পয়েন্টে তাক করুন, তারপর + চাপুন</string>
+    <string name="measure_guide_next">পরের পয়েন্টে তাক করুন, তারপর + ট্যাপ করুন</string>
     <string name="measure_default_name">AR মাপ</string>
     <string name="measure_saved">সেভ হয়েছে: %1$s</string>
     <string name="measure_save_failed">মাপ ও ছবি সেভ করা যায়নি। ফোন স্থির রেখে আবার চেষ্টা করুন।</string>
@@ -118,6 +119,7 @@
         <item quantity="other">%1$s · %2$sটি পয়েন্ট</item>
     </plurals>
     <string name="history_delete_description">%1$s মুছুন</string>
+    <string name="history_deleted_message">%1$s মুছে ফেলা হয়েছে</string>
     <string name="history_photo_description">%1$s: %2$s</string>
     <string name="history_photo_unavailable">ছবি পাওয়া যাচ্ছে না</string>
     <string name="history_no_photo">কোনো ছবি সেভ করা হয়নি</string>
@@ -152,7 +154,7 @@
         <item quantity="other">আপনার %1$sটি মাপ সেভ করা আছে। আবার সেভ করার আগে একটি সীমা বেছে নিন।</item>
     </plurals>
     <plurals name="settings_history_limit_body">
-        <item quantity="one">সর্বশেষ %1$sটি মাপ ও সেগুলোর ছবি রাখা হয়। সীমা পূর্ণ হলে পুরোনো সেভগুলো সরানো হয়।</item>
+        <item quantity="one">সর্বশেষ %1$sটি মাপ ও এর ছবি রাখা হয়। সীমা পূর্ণ হলে পুরোনো সেভগুলো সরানো হয়।</item>
         <item quantity="other">সর্বশেষ %1$sটি মাপ ও সেগুলোর ছবি রাখা হয়। সীমা পূর্ণ হলে পুরোনো সেভগুলো সরানো হয়।</item>
     </plurals>
     <plurals name="settings_limit_confirm_title">
@@ -166,5 +168,5 @@
     <string name="settings_limit_confirm_action">পুরোনো রেকর্ড মুছুন</string>
     <string name="settings_angle_units">কোণের একক</string>
     <string name="settings_guidance_title">কিছু পরামর্শ</string>
-    <string name="settings_guidance_body">ভালো আলোয় থাকা টেক্সচারযুক্ত মেঝে, টেবিল বা দেয়ালের ওপর ধীরে ধীরে ফোন সরান। টার্গেট সবুজ হলে শুরুর পয়েন্টে তাক করে + চাপুন। পরের পয়েন্টে গিয়ে একই কাজ করুন।\n\nদূরত্ব মোডে পয়েন্ট বসে জোড়ায় জোড়ায়: একটি দূরত্ব শেষ হলে প্রথমটি না মুছে আরেকটি যোগ করতে দুবার + চাপুন। “সেভ” সব সম্পূর্ণ দূরত্ব একসঙ্গে একটি ছবিতে রাখে। সেভ করার আগে চলতি জোড়াটি শেষ করুন, অথবা “আনডু” দিয়ে তার শুরুর পয়েন্ট সরিয়ে দিন। পথ মোডে যুক্ত অংশ যোগ হয়, প্রতিটির পাশে তার দৈর্ঘ্য লেখা থাকে; ফলাফল প্যানেলে মোট দেখায়। ক্ষেত্রফল মোডে একটি সমতল তলে ক্রমানুসারে অন্তত তিনটি কোনা বসান, তারপর প্রথম পয়েন্ট বা “ক্ষেত্র বন্ধ করুন” ট্যাপ করুন। ভরাট আকারটি আধা-স্বচ্ছ থাকে, যাতে আপনি তলটি দেখতে পান। বন্ধ করার পর নতুন ক্ষেত্র শুরু করতে + চাপুন। কোণ মোডে তিনটি পয়েন্ট লাগে, দ্বিতীয়টি হয় শীর্ষবিন্দু।\n\nকোনো পয়েন্ট নির্বাচন করতে বসানো পয়েন্টটি বা “পয়েন্ট সরান” অংশে তার নম্বর ট্যাপ করুন। নতুন জায়গায় তাক করে “সরান” ট্যাপ করুন। বাতিল করতে “বাতিল করুন” বা নির্বাচিত পয়েন্টটি আবার ট্যাপ করুন। “আনডু” কোনা সরানোর আগে বন্ধ ক্ষেত্র আবার খুলে দেয়; নইলে শেষ পয়েন্টটি সরায়। “মুছুন” দিয়ে নতুন করে শুরু হয়। “সেভ” মাপটি হিস্ট্রিতে রাখে। একক বদলালে শুধু দেখানোর ধরন বদলায়, আপনার পয়েন্ট বদলায় না।\n\nAR আনুমানিক মাপ দেয়। চকচকে বা সাদামাটা তল এবং ট্র্যাকিং হারিয়ে গেলে নির্ভুলতা কমতে পারে।\n\nসব মাপ আপনার ডিভাইসেই থাকে। কোনো অ্যাকাউন্ট, বিজ্ঞাপন বা অ্যানালিটিক্স নেই। ডিফল্টভাবে হিস্ট্রিতে সর্বশেষ ২০টি সেভ থাকে; সেটিংসে বড় সীমা বেছে নিতে পারেন। ক্যামেরার মাপ সেভ করলে মাপ বসানো একটি ছবিও এই ডিভাইসে সেভ হয়। হিস্ট্রি বা বড় করে দেখার স্ক্রিনে “ছবি শেয়ার করুন” চাপলে Android-এর শেয়ার সুবিধা দিয়ে মাপসহ সেভ করা ছবিটি পাঠানো হয়। “টেক্সট শেয়ার করুন” চাপলে তার বদলে ফলাফল পাঠানো হয়। ছবি সরাতে রেকর্ডটি মুছুন বা “হিস্ট্রি মুছুন” ব্যবহার করুন।</string>
+    <string name="settings_guidance_body">• ভালো আলোযুক্ত, টেক্সচার্ড সারফেসে তাক করুন; টার্গেট সবুজ হলে + ট্যাপ করুন।\n• মোড: দূরত্ব (জোড়া), পাথ (ধাপ), ক্ষেত্রফল (৩+ কোণ, ১ বা ক্ষেত্র বন্ধ করুন ট্যাপ করুন), কোণ (২য় বিন্দু শীর্ষ)।\n• সম্পাদনা: সরাতে যেকোনো বিন্দু বা বিন্দু সরান চিপ ট্যাপ করুন; আনডু শেষ ধাপ ফিরিয়ে দেয়।\n• গোপনীয়তা: মাপ ও ছবি এই ডিভাইসেই থাকে। Android-এর শেয়ার টুল দিয়ে ছবি শেয়ার করুন।</string>
 </resources>

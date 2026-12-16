@@ -2,6 +2,8 @@ package app.plainoss.speedometer.ui
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -39,6 +41,7 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import app.plainoss.speedometer.SpeedUi
 import app.plainoss.speedometer.SpeedUiActions
+import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.live.LiveCallbacks
 import app.plainoss.speedometer.ui.live.LiveScreen
 import app.plainoss.speedometer.ui.settings.SettingsScreen
@@ -165,11 +168,12 @@ fun SpeedApp(
     }
 
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val reduced = rememberReducedMotion()
     Box(modifier.fillMaxSize().background(SpeedTheme.colors.background)) {
         AnimatedContent(
             targetState = pane,
             contentKey = { it.key },
-            transitionSpec = { paneTransition(initialState, targetState, rtl) },
+            transitionSpec = { paneTransition(initialState, targetState, rtl, reduced) },
             label = "screens",
         ) { shown ->
             Box(
@@ -258,7 +262,10 @@ private fun PaneContent(
 }
 
 /** Deeper screens slide in a little from the end; going back reverses it. The summary rises from below. */
-private fun paneTransition(from: Pane, to: Pane, rtl: Boolean): ContentTransform {
+private fun paneTransition(from: Pane, to: Pane, rtl: Boolean, reduced: Boolean): ContentTransform {
+    if (reduced) {
+        return EnterTransition.None togetherWith ExitTransition.None
+    }
     if (to == SummaryPane) {
         return (slideInVertically(tween(320)) { it / 8 } + fadeIn(tween(240))) togetherWith fadeOut(tween(180))
     }

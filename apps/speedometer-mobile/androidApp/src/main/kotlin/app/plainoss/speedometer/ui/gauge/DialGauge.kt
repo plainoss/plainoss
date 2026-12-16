@@ -37,7 +37,6 @@ import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
@@ -46,7 +45,6 @@ import app.plainoss.speedometer.gauge.GaugeMath
 import app.plainoss.speedometer.gauge.GaugeModel
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
 import app.plainoss.speedometer.ui.format.spokenSpeed
-import app.plainoss.speedometer.ui.format.uppercase
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.NumeralStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
@@ -102,7 +100,7 @@ fun DialGauge(model: GaugeModel, modifier: Modifier = Modifier, digitsTag: Strin
     val labels = remember(model.scale, format) { model.scale.ticks.filter { it.labelled }.associate { it.value to format.int(it.value) } }
     val limitText = limit?.let { format.int(it) }
     val overText = if (model.over && !model.dimmed && !blank) stringResource(R.string.over_by, format.int(model.overBy)) else null
-    val unitText = format.speedSymbol(model.unit).uppercase(Locale.current)
+    val unitText = format.speedSymbol(model.unit)
 
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         val side = minOf(maxWidth, maxHeight)
@@ -170,7 +168,7 @@ fun DialGauge(model: GaugeModel, modifier: Modifier = Modifier, digitsTag: Strin
                 Text(
                     text = overText ?: unitText,
                     color = if (overText != null) colors.red else colors.muted,
-                    style = LabelStyle.copy(fontSize = sp(11f), letterSpacing = sp(1.6f)),
+                    style = LabelStyle.copy(fontSize = sp(11f), letterSpacing = sp(0.5f)),
                     maxLines = 1,
                 )
             }

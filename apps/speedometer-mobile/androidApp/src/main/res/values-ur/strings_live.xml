@@ -76,11 +76,11 @@
     <string name="alert_vibrate_summary">حد سے بڑھنے پر دو چھوٹے جھٹکے</string>
     <string name="alert_chime">گھنٹی</string>
     <string name="alert_chime_summary">ہلکی آواز، موسیقی کے اوپر بجتی ہے</string>
-    <string name="location_intro">آپ کی رفتار، GPS سے۔\nکچھ بھی آپ کے فون سے باہر نہیں جاتا۔</string>
+    <string name="location_intro">آپ کی رفتار، GPS سے۔\nکچھ بھی آپ کے آلے سے باہر نہیں جاتا۔</string>
     <string name="location_allow">مقام کی اجازت دیں</string>
     <string name="location_fine_print">مفت اور اوپن سورس · کوئی اشتہار نہیں · کوئی اکاؤنٹ نہیں</string>
     <string name="location_denied_title">رفتار کے لیے آپ کا مقام درکار ہے</string>
-    <string name="location_denied_text">Speedometer رفتار GPS سے پڑھتا ہے، اس لیے مقام کے بغیر دکھانے کو کچھ نہیں۔ آپ کا مقام کبھی اس فون سے باہر نہیں جاتا۔</string>
+    <string name="location_denied_text">Speedometer رفتار GPS سے پڑھتا ہے، اس لیے مقام کے بغیر دکھانے کو کچھ نہیں۔ آپ کا مقام کبھی اس آلے سے باہر نہیں جاتا۔</string>
     <string name="location_approximate_title">رفتار کے لیے درست مقام درکار ہے</string>
     <string name="location_approximate_text">تخمینی مقام صرف چند کلومیٹر تک درست ہوتا ہے، جو رفتار ناپنے کے لیے ناکافی ہے۔ Android پوچھے تو ”درست“ منتخب کریں۔</string>
     <string name="tape_in_10_s">10 سیکنڈ بعد</string>
@@ -101,4 +101,6 @@
     <string name="trip_resume">جاری رکھیں</string>
     <string name="trip_end">ختم کریں</string>
     <string name="trip_resume_description">ٹرپ جاری رکھیں، %1$s ریکارڈ ہو گیا</string>
+    <string name="stats_max_reset_done">زیادہ سے زیادہ رفتار ری سیٹ ہو گئی</string>
+    <string name="speed_only_exit">کنٹرولز دکھائیں</string>
 </resources>

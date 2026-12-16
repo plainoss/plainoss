@@ -1,7 +1,10 @@
 package app.plainoss.speedometer.ui.settings
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -19,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -57,8 +61,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.plainoss.foundation.WindowWidthClass
+import app.plainoss.foundation.compose.rememberWindowWidthClass
 import app.plainoss.speedometer.R
 import app.plainoss.speedometer.SpeedUi
 import app.plainoss.speedometer.SpeedUiActions
@@ -77,10 +84,12 @@ import app.plainoss.speedometer.ui.format.rememberSpeedFormat
 import app.plainoss.speedometer.ui.format.uppercase
 import app.plainoss.speedometer.ui.gauge.Gauge
 import app.plainoss.speedometer.ui.gauge.labelRes
+import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.live.AlertSheet
 import app.plainoss.speedometer.ui.live.AlertSheetActions
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
+import app.plainoss.speedometer.ui.theme.TabularNumbers
 
 const val SETTINGS_TAG = "settings"
 const val SETTINGS_ALERT_TAG = "settings_alert"
@@ -109,6 +118,8 @@ fun SettingsScreen(ui: SpeedUi, actions: SpeedUiActions, onBack: () -> Unit) {
     val colors = SpeedTheme.colors
     val format = rememberSpeedFormat()
     val platform = LocalSpeedPlatform.current
+    val widthClass = rememberWindowWidthClass()
+    val maxContentWidth = if (widthClass == WindowWidthClass.Compact) Dp.Unspecified else 680.dp
     val app = ui.app
     val speed = ui.speed.settings
     var alertOpen by rememberSaveable { mutableStateOf(false) }
@@ -116,13 +127,14 @@ fun SettingsScreen(ui: SpeedUi, actions: SpeedUiActions, onBack: () -> Unit) {
     fun update(transform: (AppSettings) -> AppSettings) = actions.updateSettings(transform)
 
     ScreenScaffold(title = stringResource(R.string.settings_title), onBack = onBack, modifier = Modifier.testTag(SETTINGS_TAG)) {
-        Column(
-            Modifier
-                .weight(1f)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 18.dp)
-                .padding(bottom = 32.dp),
-        ) {
+        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            Column(
+                Modifier
+                    .widthIn(max = maxContentWidth)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 18.dp)
+                    .padding(bottom = 32.dp),
+            ) {
             Section(stringResource(R.string.settings_display))
             Label(stringResource(R.string.settings_units))
             Segmented(
@@ -198,6 +210,7 @@ fun SettingsScreen(ui: SpeedUi, actions: SpeedUiActions, onBack: () -> Unit) {
 
             Section(stringResource(R.string.settings_about))
             AboutRow(aboutOpen, onToggle = { aboutOpen = !aboutOpen })
+            }
         }
     }
 
@@ -247,6 +260,7 @@ private fun <T> Segmented(
     onSelect: (T) -> Unit,
 ) {
     val colors = SpeedTheme.colors
+    val reduced = rememberReducedMotion()
     Row(
         Modifier
             .fillMaxWidth()
@@ -258,7 +272,7 @@ private fun <T> Segmented(
     ) {
         options.forEach { option ->
             val isSelected = option == selected
-            val background by animateFloatAsState(if (isSelected) 1f else 0f, label = "segment")
+            val background by animateFloatAsState(if (isSelected) 1f else 0f, if (reduced) snap() else androidx.compose.animation.core.spring(), label = "segment")
             Box(
                 Modifier
                     .weight(1f)
@@ -285,6 +299,7 @@ private fun <T> Segmented(
 @Composable
 private fun GaugeStylePicker(current: GaugeStyle, settings: SpeedSettings, onSelect: (GaugeStyle) -> Unit) {
     val colors = SpeedTheme.colors
+    val reduced = rememberReducedMotion()
     val sample = remember(settings.unit, settings.limitMps) { sampleModel(settings) }
     Row(
         Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 8.dp).selectableGroup(),
@@ -294,7 +309,7 @@ private fun GaugeStylePicker(current: GaugeStyle, settings: SpeedSettings, onSel
             val selected = style == current
             val name = stringResource(style.labelRes())
             val description = stringResource(R.string.settings_gauge_style_description, name)
-            val border by animateFloatAsState(if (selected) 1f else 0f, label = "gauge-border")
+            val border by animateFloatAsState(if (selected) 1f else 0f, if (reduced) snap() else androidx.compose.animation.core.spring(), label = "gauge-border")
             Column(
                 Modifier
                     .weight(1f)
@@ -370,7 +385,7 @@ private fun NavRow(title: String, summary: String, onClick: () -> Unit, modifier
     ) {
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleMedium, color = colors.ink)
-            Text(summary, style = MaterialTheme.typography.bodySmall, color = colors.muted)
+            Text(summary, style = MaterialTheme.typography.bodySmall.merge(TabularNumbers), color = colors.muted)
         }
         Icon(Chevron, null, Modifier.size(20.dp), tint = colors.muted)
     }
@@ -379,7 +394,8 @@ private fun NavRow(title: String, summary: String, onClick: () -> Unit, modifier
 @Composable
 private fun AboutRow(open: Boolean, onToggle: () -> Unit) {
     val colors = SpeedTheme.colors
-    val rotation by animateFloatAsState(if (open) 180f else 0f, label = "about-chevron")
+    val reduced = rememberReducedMotion()
+    val rotation by animateFloatAsState(if (open) 180f else 0f, if (reduced) snap() else androidx.compose.animation.core.spring(), label = "about-chevron")
     val state = stringResource(if (open) R.string.settings_expanded else R.string.settings_collapsed)
     Row(
         Modifier
@@ -397,7 +413,11 @@ private fun AboutRow(open: Boolean, onToggle: () -> Unit) {
         }
         Icon(ChevronDown, null, Modifier.size(20.dp).rotate(rotation), tint = colors.muted)
     }
-    AnimatedVisibility(open, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+    AnimatedVisibility(
+        open,
+        enter = if (reduced) EnterTransition.None else fadeIn() + expandVertically(),
+        exit = if (reduced) ExitTransition.None else fadeOut() + shrinkVertically(),
+    ) {
         Column(
             Modifier
                 .fillMaxWidth()

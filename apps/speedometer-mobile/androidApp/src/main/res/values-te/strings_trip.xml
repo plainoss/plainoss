@@ -17,13 +17,13 @@
     <string name="summary_keep">ఉంచండి</string>
     <string name="summary_discard_title">ఈ ట్రిప్‌ను విస్మరించాలా?</string>
     <string name="summary_delete_title">ఈ ట్రిప్‌ను తొలగించాలా?</string>
-    <string name="summary_confirm_body">ఇది ఈ ఫోన్ నుండి తొలగించబడుతుంది. దీన్ని రద్దు చేయడం సాధ్యం కాదు.</string>
+    <string name="summary_confirm_body">ఇది ఈ పరికరం నుండి తొలగించబడుతుంది. దీన్ని రద్దు చేయడం సాధ్యం కాదు.</string>
     <string name="summary_saved">సేవ్ చేయబడింది</string>
     <string name="summary_trivial_title">చాలా చిన్న ట్రిప్</string>
     <string name="summary_trivial_body">50 మీ. లేదా 10 సెకన్ల కదలిక కంటే తక్కువ. దీన్ని ఉంచాల్సిన అవసరం బహుశా లేదు.</string>
     <string name="summary_history_off">ట్రిప్ చరిత్ర ఆఫ్‌లో ఉంది, కాబట్టి ఈ ట్రిప్ ఉంచబడదు.</string>
-    <string name="summary_on_device">ఈ ఫోన్‌లో మాత్రమే స్టోర్ చేయబడింది</string>
-    <string name="trip_not_found">ఈ ట్రిప్ ఇప్పుడు ఈ ఫోన్‌లో లేదు.</string>
+    <string name="summary_on_device">ఈ పరికరంలో మాత్రమే స్టోర్ చేయబడింది</string>
+    <string name="trip_not_found">ఈ ట్రిప్ ఇప్పుడు ఈ పరికరంలో లేదు.</string>
     <string name="chart_legend_speed">వేగం</string>
     <string name="chart_legend_range">పరిధి</string>
     <string name="chart_legend_over">పరిమితి దాటింది</string>
@@ -34,9 +34,9 @@
     <string name="chart_description_over">%1$s పాటు పరిమితి దాటింది.</string>
     <string name="chart_empty">వేగం ఏదీ రికార్డ్ కాలేదు</string>
     <string name="history_title">చరిత్ర</string>
-    <string name="history_subtitle">ఈ ఫోన్‌లో మాత్రమే · ఖాతా లేదు, క్లౌడ్ లేదు</string>
+    <string name="history_subtitle">ఈ పరికరంలో మాత్రమే · ఖాతా లేదు, క్లౌడ్ లేదు</string>
     <string name="history_empty_title">ఇంకా ట్రిప్‌లు లేవు</string>
-    <string name="history_empty_body">పూర్తయిన ట్రిప్‌లు ఇక్కడ కనిపిస్తాయి. అవి ఈ ఫోన్‌లోనే ఉంటాయి.</string>
+    <string name="history_empty_body">పూర్తయిన ట్రిప్‌లు ఇక్కడ కనిపిస్తాయి. అవి ఈ పరికరంలోనే ఉంటాయి.</string>
     <string name="history_off">ట్రిప్ చరిత్ర ఆఫ్‌లో ఉంది. కొత్త ట్రిప్‌లు సేవ్ చేయబడవు.</string>
     <string name="history_delete_all">అన్నీ తొలగించండి</string>
     <plurals name="history_delete_all_title">
@@ -53,4 +53,5 @@
     <string name="duration_minutes">%1$s ని</string>
     <string name="duration_hours_minutes">%1$s గం %2$s ని</string>
     <string name="duration_seconds">%1$s సె</string>
+    <string name="over_limit_badge">మించి</string>
 </resources>

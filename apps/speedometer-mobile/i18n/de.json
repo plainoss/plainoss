@@ -81,10 +81,7 @@
     "action_open_settings": "Einstellungen öffnen",
     "action_try_again": "Erneut versuchen",
     "hud_hint_title": "Die Ziffern sind gespiegelt, damit sie in der Scheibe richtig herum erscheinen",
-    "hud_hint_text": {
-      "android": "Handy flach unter die Windschutzscheibe legen · Doppeltippen hebt die Spiegelung auf",
-      "ios": "Gerät flach unter die Windschutzscheibe legen · Doppeltippen hebt die Spiegelung auf"
-    },
+    "hud_hint_text": "Gerät flach unter die Windschutzscheibe legen · unten auf Spiegeln tippen",
     "hud_mirror_on": "Spiegeln: an",
     "hud_mirror_off": "Spiegeln: aus",
     "hud_mirror": "Ziffern spiegeln",
@@ -113,7 +110,7 @@
     "gauge_tape": "Band",
     "gauge_ambient": "Ambient",
     "gauge_dot_description": "Anzeige %1$s",
-    "limit_label": "LIMIT %1$s",
+    "limit_label": "Limit %1$s",
     "over_by": "+%1$s drüber",
     "limit_bar_off_description": "Tempo-Alarm aus. Tempo-Alarm einstellen.",
     "limit_bar_description": "Tempo-Alarm bei %1$s. Tempo-Alarm ändern.",
@@ -169,17 +166,11 @@
     "alert_vibrate_summary": "Zwei kurze Impulse beim Überschreiten",
     "alert_chime": "Signalton",
     "alert_chime_summary": "Ein sanfter Ton, auch über Musik",
-    "location_intro": {
-      "android": "Dein Tempo, per GPS.\nNichts verlässt dein Handy.",
-      "ios": "Dein Tempo, per GPS.\nNichts verlässt dein Gerät."
-    },
+    "location_intro": "Dein Tempo, per GPS.\nNichts verlässt dein Gerät.",
     "location_allow": "Standort erlauben",
     "location_fine_print": "Kostenlos und Open Source · Keine Werbung · Kein Konto",
     "location_denied_title": "Für das Tempo braucht es deinen Standort",
-    "location_denied_text": {
-      "android": "Speedometer liest das Tempo per GPS. Ohne Standort gibt es nichts anzuzeigen. Deine Position verlässt nie dieses Handy.",
-      "ios": "Speedometer liest das Tempo per GPS. Ohne Standort gibt es nichts anzuzeigen. Deine Position verlässt nie dieses Gerät."
-    },
+    "location_denied_text": "Speedometer liest das Tempo per GPS. Ohne Standort gibt es nichts anzuzeigen. Deine Position verlässt nie dieses Gerät.",
     "location_approximate_title": "Für das Tempo braucht es den genauen Standort",
     "location_approximate_text": {
       "android": "Der ungefähre Standort ist nur auf einige Kilometer genau, zu grob, um das Tempo zu messen. Wähle „Genau“, wenn Android fragt.",
@@ -203,7 +194,10 @@
     "settings_title": "Einstellungen",
     "settings_display": "Anzeige",
     "settings_units": "Einheiten",
-    "settings_unit_knots": "Knoten",
+    "settings_unit_knots": {
+      "android": "Knoten",
+      "ios": "kn"
+    },
     "settings_gps_note": "Das GPS-Tempo ist meist etwas niedriger als der Tacho im Auto – Autotachos zeigen bewusst etwas mehr an.",
     "settings_gauge_style": "Anzeigestil",
     "settings_gauge_style_description": "Anzeigestil %1$s",
@@ -228,10 +222,7 @@
     "settings_auto_pause": "Auto-Pause",
     "settings_auto_pause_summary": "Uhr an Ampeln und im Stau anhalten",
     "settings_save_history": "Fahrtverlauf speichern",
-    "settings_save_history_summary": {
-      "android": "Beendete Fahrten auf diesem Handy behalten",
-      "ios": "Beendete Fahrten auf diesem Gerät behalten"
-    },
+    "settings_save_history_summary": "Beendete Fahrten auf diesem Gerät behalten",
     "settings_float": "Float",
     "settings_float_battery_title": "Float aktiv halten",
     "settings_float_battery_body": "Manche Handys schließen Apps im Hintergrund, um Akku zu sparen. Das kann Float und die Fahrtaufzeichnung stoppen. Öffne dann die Akkueinstellungen von Speedometer und wähle „Nicht eingeschränkt“ (auf manchen Handys: „Nicht optimieren“).",
@@ -240,14 +231,8 @@
     "settings_float_battery_open": "Akkueinstellungen öffnen",
     "settings_about": "Über",
     "settings_about_privacy": "Über & Datenschutz",
-    "settings_about_summary": {
-      "android": "Keine Werbung, kein Konto, nichts verlässt dein Handy",
-      "ios": "Keine Werbung, kein Konto, nichts verlässt dein Gerät"
-    },
-    "settings_privacy": {
-      "android": "Der Standort kommt vom GPS und wird auf diesem Handy verarbeitet. Nichts wird hochgeladen, niemals. Keine Werbung, kein Tracking, kein Konto. Fahrten bleiben im Gerätespeicher, bis du sie löschst.",
-      "ios": "Der Standort kommt vom GPS und wird auf diesem Gerät verarbeitet. Nichts wird hochgeladen, niemals. Keine Werbung, kein Tracking, kein Konto. Fahrten bleiben im Gerätespeicher, bis du sie löschst."
-    },
+    "settings_about_summary": "Keine Werbung, kein Konto, nichts verlässt dein Gerät",
+    "settings_privacy": "Der Standort kommt vom GPS und wird auf diesem Gerät verarbeitet. Nichts wird hochgeladen, niemals. Keine Werbung, kein Tracking, kein Konto. Fahrten bleiben im Gerätespeicher, bis du sie löschst.",
     "settings_version": "Version %1$s",
     "settings_license": "Lizenz",
     "settings_source": "Quellcode",
@@ -269,22 +254,13 @@
     "summary_keep": "Behalten",
     "summary_discard_title": "Diese Fahrt verwerfen?",
     "summary_delete_title": "Diese Fahrt löschen?",
-    "summary_confirm_body": {
-      "android": "Sie wird von diesem Handy entfernt. Das lässt sich nicht rückgängig machen.",
-      "ios": "Sie wird von diesem Gerät entfernt. Das lässt sich nicht rückgängig machen."
-    },
+    "summary_confirm_body": "Sie wird von diesem Gerät entfernt. Das lässt sich nicht rückgängig machen.",
     "summary_saved": "Gespeichert",
     "summary_trivial_title": "Sehr kurze Fahrt",
     "summary_trivial_body": "Unter 50 m oder 10 Sekunden in Bewegung. Die brauchst du wohl nicht.",
     "summary_history_off": "Der Fahrtverlauf ist aus, diese Fahrt wird nicht behalten.",
-    "summary_on_device": {
-      "android": "Nur auf diesem Handy gespeichert",
-      "ios": "Nur auf diesem Gerät gespeichert"
-    },
-    "trip_not_found": {
-      "android": "Diese Fahrt ist nicht mehr auf diesem Handy.",
-      "ios": "Diese Fahrt ist nicht mehr auf diesem Gerät."
-    },
+    "summary_on_device": "Nur auf diesem Gerät gespeichert",
+    "trip_not_found": "Diese Fahrt ist nicht mehr auf diesem Gerät.",
     "chart_legend_speed": "Tempo",
     "chart_legend_range": "Bereich",
     "chart_legend_over": "Über dem Limit",
@@ -295,15 +271,9 @@
     "chart_description_over": "%1$s über dem Limit.",
     "chart_empty": "Kein Tempo aufgezeichnet",
     "history_title": "Verlauf",
-    "history_subtitle": {
-      "android": "Nur auf diesem Handy · kein Konto, keine Cloud",
-      "ios": "Nur auf diesem Gerät · kein Konto, keine Cloud"
-    },
+    "history_subtitle": "Nur auf diesem Gerät · kein Konto, keine Cloud",
     "history_empty_title": "Noch keine Fahrten",
-    "history_empty_body": {
-      "android": "Beendete Fahrten erscheinen hier. Sie bleiben auf diesem Handy.",
-      "ios": "Beendete Fahrten erscheinen hier. Sie bleiben auf diesem Gerät."
-    },
+    "history_empty_body": "Beendete Fahrten erscheinen hier. Sie bleiben auf diesem Gerät.",
     "history_off": "Der Fahrtverlauf ist aus. Neue Fahrten werden nicht gespeichert.",
     "history_delete_all": "Alle löschen",
     "history_delete_all_title": {
@@ -328,6 +298,10 @@
     },
     "trip_resume": "Fortsetzen",
     "trip_end": "Beenden",
-    "trip_resume_description": "Fahrt fortsetzen, %1$s aufgezeichnet"
+    "trip_resume_description": "Fahrt fortsetzen, %1$s aufgezeichnet",
+    "action_undo": "Rückgängig",
+    "stats_max_reset_done": "Höchstwert zurückgesetzt",
+    "speed_only_exit": "Steuerung einblenden",
+    "over_limit_badge": "Drüber"
   }
 }

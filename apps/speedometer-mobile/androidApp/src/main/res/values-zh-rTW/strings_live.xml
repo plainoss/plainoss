@@ -76,11 +76,11 @@
     <string name="alert_vibrate_summary">超速時短震兩下</string>
     <string name="alert_chime">提示音</string>
     <string name="alert_chime_summary">柔和的提示音，可在播放音樂時響起</string>
-    <string name="location_intro">你的速度，來自 GPS。\n任何資料都不會離開你的手機。</string>
+    <string name="location_intro">你的速度，來自 GPS。\n任何資料都不會離開你的裝置。</string>
     <string name="location_allow">允許存取位置資訊</string>
     <string name="location_fine_print">免費開源 · 無廣告 · 不需要帳號</string>
     <string name="location_denied_title">顯示速度需要位置資訊</string>
-    <string name="location_denied_text">Speedometer 透過 GPS 讀取速度，沒有位置資訊就無法顯示任何內容。你的位置永遠不會離開這支手機。</string>
+    <string name="location_denied_text">Speedometer 透過 GPS 讀取速度，沒有位置資訊就無法顯示任何內容。你的位置永遠不會離開這部裝置。</string>
     <string name="location_approximate_title">顯示速度需要精確位置</string>
     <string name="location_approximate_text">概略位置只精確到幾公里，不足以測量速度。Android 詢問時請選擇「精確」。</string>
     <string name="tape_in_10_s">10 秒後</string>
@@ -99,4 +99,6 @@
     <string name="trip_resume">繼續</string>
     <string name="trip_end">結束</string>
     <string name="trip_resume_description">繼續行程，已記錄 %1$s</string>
+    <string name="stats_max_reset_done">已重設最高速度</string>
+    <string name="speed_only_exit">顯示控制項</string>
 </resources>

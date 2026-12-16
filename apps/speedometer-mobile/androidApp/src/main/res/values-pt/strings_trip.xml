@@ -17,13 +17,13 @@
     <string name="summary_keep">Manter</string>
     <string name="summary_discard_title">Descartar esta viagem?</string>
     <string name="summary_delete_title">Excluir esta viagem?</string>
-    <string name="summary_confirm_body">Ela será apagada deste celular. Não é possível desfazer.</string>
+    <string name="summary_confirm_body">Ela será apagada deste aparelho. Não é possível desfazer.</string>
     <string name="summary_saved">Salva</string>
     <string name="summary_trivial_title">Viagem muito curta</string>
     <string name="summary_trivial_body">Menos de 50 m ou 10 segundos em movimento. Provavelmente não vale a pena guardar.</string>
     <string name="summary_history_off">O histórico de viagens está desativado, então esta viagem não será guardada.</string>
-    <string name="summary_on_device">Guardada só neste celular</string>
-    <string name="trip_not_found">Esta viagem não está mais neste celular.</string>
+    <string name="summary_on_device">Guardada só neste aparelho</string>
+    <string name="trip_not_found">Esta viagem não está mais neste aparelho.</string>
     <string name="chart_legend_speed">Velocidade</string>
     <string name="chart_legend_range">Faixa</string>
     <string name="chart_legend_over">Acima do limite</string>
@@ -34,9 +34,9 @@
     <string name="chart_description_over">Acima do limite por %1$s.</string>
     <string name="chart_empty">Nenhuma velocidade registrada</string>
     <string name="history_title">Histórico</string>
-    <string name="history_subtitle">Só neste celular · sem conta, sem nuvem</string>
+    <string name="history_subtitle">Só neste aparelho · sem conta, sem nuvem</string>
     <string name="history_empty_title">Nenhuma viagem ainda</string>
-    <string name="history_empty_body">As viagens concluídas aparecem aqui. Elas ficam neste celular.</string>
+    <string name="history_empty_body">As viagens concluídas aparecem aqui. Elas ficam neste aparelho.</string>
     <string name="history_off">O histórico de viagens está desativado. Novas viagens não são salvas.</string>
     <string name="history_delete_all">Excluir tudo</string>
     <plurals name="history_delete_all_title">
@@ -54,4 +54,5 @@
     <string name="duration_minutes">%1$s min</string>
     <string name="duration_hours_minutes">%1$s h %2$s min</string>
     <string name="duration_seconds">%1$s s</string>
+    <string name="over_limit_badge">Acima</string>
 </resources>

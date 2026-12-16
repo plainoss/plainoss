@@ -40,4 +40,5 @@
     <string name="action_done">Listo</string>
     <string name="action_open_settings">Abrir ajustes</string>
     <string name="action_try_again">Reintentar</string>
+    <string name="action_undo">Deshacer</string>
 </resources>

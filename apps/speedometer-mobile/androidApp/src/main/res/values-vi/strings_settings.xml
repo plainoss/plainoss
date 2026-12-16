@@ -26,7 +26,7 @@
     <string name="settings_auto_pause">Tự động tạm dừng</string>
     <string name="settings_auto_pause_summary">Dừng đồng hồ khi chờ đèn đỏ và kẹt xe</string>
     <string name="settings_save_history">Lưu lịch sử chuyến đi</string>
-    <string name="settings_save_history_summary">Giữ các chuyến đi đã xong trên điện thoại này</string>
+    <string name="settings_save_history_summary">Giữ các chuyến đi đã xong trên thiết bị này</string>
     <string name="settings_float">Float</string>
     <string name="settings_float_battery_title">Giữ Float luôn chạy</string>
     <string name="settings_float_battery_body">Một số điện thoại đóng ứng dụng chạy nền để tiết kiệm pin, có thể làm dừng Float và việc ghi chuyến đi. Nếu vậy, hãy mở cài đặt pin của Speedometer và chọn Không hạn chế (trên một số điện thoại: Không tối ưu hóa).</string>
@@ -35,8 +35,8 @@
     <string name="settings_float_battery_open">Mở cài đặt pin</string>
     <string name="settings_about">Giới thiệu</string>
     <string name="settings_about_privacy">Giới thiệu &amp; quyền riêng tư</string>
-    <string name="settings_about_summary">Không quảng cáo, không tài khoản, không gì rời khỏi điện thoại</string>
-    <string name="settings_privacy">Vị trí được đọc từ GPS và xử lý trên điện thoại này. Không bao giờ tải bất cứ thứ gì lên. Không quảng cáo, không theo dõi, không tài khoản. Chuyến đi nằm trong bộ nhớ thiết bị cho đến khi bạn xóa.</string>
+    <string name="settings_about_summary">Không quảng cáo, không tài khoản, không gì rời khỏi thiết bị</string>
+    <string name="settings_privacy">Vị trí được đọc từ GPS và xử lý trên thiết bị này. Không bao giờ tải bất cứ thứ gì lên. Không quảng cáo, không theo dõi, không tài khoản. Chuyến đi nằm trong bộ nhớ thiết bị cho đến khi bạn xóa.</string>
     <string name="settings_version">Phiên bản %1$s</string>
     <string name="settings_license">Giấy phép</string>
     <string name="settings_source">Mã nguồn</string>

@@ -8,11 +8,13 @@ struct SettingsView: View {
 
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.windowWidthClass) private var widthClass
     @State private var alertOpen = false
     @State private var aboutOpen = false
 
     var body: some View {
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
         let speed = ui.speed.settings
         let app = ui.app
 
@@ -69,6 +71,7 @@ struct SettingsView: View {
                                         .frame(maxWidth: .infinity)
                                         .aspectRatio(0.78, contentMode: .fit)
                                         .background(colors.background, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                                         .overlay(
                                             RoundedRectangle(cornerRadius: 14, style: .continuous)
                                                 .strokeBorder(selected ? colors.amber : colors.line, lineWidth: selected ? 1.5 : 1)
@@ -171,7 +174,7 @@ struct SettingsView: View {
                 .background(colors.surface1, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
             .padding(18)
-            .readableWidth()
+            .readableWidth(maxWidth: widthClass == .compact ? .infinity : 680)
         }
         .background(colors.background.ignoresSafeArea())
         .navigationTitle(SpeedStrings.localized("settings_title"))
@@ -210,7 +213,7 @@ struct SettingsView: View {
                     .foregroundStyle(colors.muted)
             }
         }
-        .tint(colors.amber)
+        .toggleStyle(CrispSwitchToggleStyle())
         .padding(14)
         .background(colors.surface1, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }

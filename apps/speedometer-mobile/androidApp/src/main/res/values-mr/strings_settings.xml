@@ -26,7 +26,7 @@
     <string name="settings_auto_pause">ऑटो-पॉज</string>
     <string name="settings_auto_pause_summary">सिग्नल आणि ट्रॅफिकमध्ये घड्याळ थांबवा</string>
     <string name="settings_save_history">ट्रिप इतिहास सेव्ह करा</string>
-    <string name="settings_save_history_summary">पूर्ण झालेल्या ट्रिप या फोनवर ठेवा</string>
+    <string name="settings_save_history_summary">पूर्ण झालेल्या ट्रिप या डिव्हाइसवर ठेवा</string>
     <string name="settings_float">Float</string>
     <string name="settings_float_battery_title">Float सुरू ठेवा</string>
     <string name="settings_float_battery_body">काही फोन बॅटरी वाचवण्यासाठी बॅकग्राउंडमधील ॲप्स बंद करतात, ज्यामुळे Float आणि ट्रिप रेकॉर्डिंग थांबू शकते. असे झाल्यास, Speedometer च्या बॅटरी सेटिंग्ज उघडा आणि “अप्रतिबंधित” निवडा (काही फोनवर: “ऑप्टिमाइझ करू नका”).</string>
@@ -35,8 +35,8 @@
     <string name="settings_float_battery_open">बॅटरी सेटिंग्ज उघडा</string>
     <string name="settings_about">माहिती</string>
     <string name="settings_about_privacy">माहिती आणि गोपनीयता</string>
-    <string name="settings_about_summary">जाहिराती नाहीत, खाते नाही, काहीही फोनबाहेर जात नाही</string>
-    <string name="settings_privacy">स्थान GPS वरून वाचले जाते आणि याच फोनवर प्रक्रिया केली जाते. काहीही कधीही अपलोड होत नाही. जाहिराती नाहीत, ट्रॅकिंग नाही, खाते नाही. तुम्ही हटवेपर्यंत ट्रिप डिव्हाइसवरील स्टोरेजमध्ये राहतात.</string>
+    <string name="settings_about_summary">जाहिराती नाहीत, खाते नाही, काहीही डिव्हाइसबाहेर जात नाही</string>
+    <string name="settings_privacy">स्थान GPS वरून वाचले जाते आणि याच डिव्हाइसवर प्रक्रिया केली जाते. काहीही कधीही अपलोड होत नाही. जाहिराती नाहीत, ट्रॅकिंग नाही, खाते नाही. तुम्ही हटवेपर्यंत ट्रिप डिव्हाइसवरील स्टोरेजमध्ये राहतात.</string>
     <string name="settings_version">आवृत्ती %1$s</string>
     <string name="settings_license">परवाना</string>
     <string name="settings_source">सोर्स कोड</string>

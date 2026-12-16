@@ -34,4 +34,5 @@
     <string name="action_done">Xong</string>
     <string name="action_open_settings">Mở cài đặt</string>
     <string name="action_try_again">Thử lại</string>
+    <string name="action_undo">Hoàn tác</string>
 </resources>

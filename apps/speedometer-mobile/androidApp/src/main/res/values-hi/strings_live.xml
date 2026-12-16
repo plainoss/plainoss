@@ -76,11 +76,11 @@
     <string name="alert_vibrate_summary">सीमा पार करने पर दो छोटे वाइब्रेशन</string>
     <string name="alert_chime">आवाज़</string>
     <string name="alert_chime_summary">हल्की आवाज़, संगीत के ऊपर भी सुनाई देती है</string>
-    <string name="location_intro">आपकी स्पीड, GPS से।\nकुछ भी आपके फ़ोन से बाहर नहीं जाता।</string>
+    <string name="location_intro">आपकी स्पीड, GPS से।\nकुछ भी आपके डिवाइस से बाहर नहीं जाता।</string>
     <string name="location_allow">जगह की जानकारी की अनुमति दें</string>
     <string name="location_fine_print">मुफ़्त और ओपन सोर्स · कोई विज्ञापन नहीं · कोई खाता नहीं</string>
     <string name="location_denied_title">स्पीड के लिए आपकी जगह की जानकारी ज़रूरी है</string>
-    <string name="location_denied_text">Speedometer स्पीड GPS से पढ़ता है, इसलिए जगह की जानकारी के बिना उसके पास दिखाने को कुछ नहीं है। आपकी जगह इस फ़ोन से कभी बाहर नहीं जाती।</string>
+    <string name="location_denied_text">Speedometer स्पीड GPS से पढ़ता है, इसलिए जगह की जानकारी के बिना उसके पास दिखाने को कुछ नहीं है। आपकी जगह इस डिवाइस से कभी बाहर नहीं जाती।</string>
     <string name="location_approximate_title">स्पीड के लिए सटीक जगह ज़रूरी है</string>
     <string name="location_approximate_text">अनुमानित जगह सिर्फ़ कुछ किलोमीटर तक सही होती है, जो स्पीड मापने के लिए काफ़ी नहीं है। Android पूछे, तो “सटीक” चुनें।</string>
     <string name="tape_in_10_s">10 से. में</string>
@@ -101,4 +101,6 @@
     <string name="trip_resume">फिर शुरू</string>
     <string name="trip_end">समाप्त</string>
     <string name="trip_resume_description">ट्रिप फिर शुरू करें, %1$s रिकॉर्ड हुआ</string>
+    <string name="stats_max_reset_done">अधिकतम गति रीसेट हुई</string>
+    <string name="speed_only_exit">नियंत्रण दिखाएं</string>
 </resources>

@@ -31,7 +31,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.scale
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
@@ -40,7 +39,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -50,7 +48,6 @@ import app.plainoss.speedometer.gauge.AmbientPalette
 import app.plainoss.speedometer.gauge.GaugeModel
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
 import app.plainoss.speedometer.ui.format.spokenSpeed
-import app.plainoss.speedometer.ui.format.uppercase
 import app.plainoss.speedometer.ui.theme.DigitAdvanceEm
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.NumeralStyle
@@ -144,7 +141,7 @@ fun AmbientGauge(model: GaugeModel, modifier: Modifier = Modifier, digitsTag: St
                     spoken = spoken,
                     modifier = Modifier.size(boxWidth, size),
                     ringDiameter = min(min(boxWidth, boxHeight) * 0.7f, 260.dp),
-                    color = colors.ink.copy(alpha = 0.35f),
+                    color = colors.dim,
                     digitsTag = digitsTag,
                 )
             } else {
@@ -165,10 +162,10 @@ fun AmbientGauge(model: GaugeModel, modifier: Modifier = Modifier, digitsTag: St
                 )
             }
             Text(
-                text = format.speedSymbol(model.unit).uppercase(Locale.current),
+                text = format.speedSymbol(model.unit),
                 modifier = Modifier.padding(top = if (compact) 4.dp else 12.dp).clearAndSetSemantics { },
-                color = colors.ink.copy(alpha = if (blank || model.dimmed) 0.35f else 0.7f),
-                style = LabelStyle.copy(fontSize = with(density) { unitFont.toSp() }, letterSpacing = with(density) { 3.dp.toSp() }),
+                color = if (blank || model.dimmed) colors.dim else colors.ink.copy(alpha = 0.85f),
+                style = LabelStyle.copy(fontSize = with(density) { unitFont.toSp() }, letterSpacing = with(density) { 1.2.dp.toSp() }),
                 maxLines = 1,
             )
             if (deltaText != null && !compact) {
@@ -178,9 +175,8 @@ fun AmbientGauge(model: GaugeModel, modifier: Modifier = Modifier, digitsTag: St
                     text = deltaText,
                     modifier = Modifier
                         .padding(top = 12.dp)
-                        .testTag(AMBIENT_DELTA_TAG)
-                        .graphicsLayer { alpha = 0.9f },
-                    color = if (model.over) colors.ink else colors.ink.copy(alpha = 0.86f),
+                        .testTag(AMBIENT_DELTA_TAG),
+                    color = if (model.over) colors.ink else colors.ink.copy(alpha = 0.88f),
                     style = LabelStyle.copy(fontWeight = FontWeight.Medium, fontSize = with(density) { 15.dp.toSp() }, letterSpacing = with(density) { 0.3.dp.toSp() }),
                     textAlign = TextAlign.Center,
                     maxLines = 1,

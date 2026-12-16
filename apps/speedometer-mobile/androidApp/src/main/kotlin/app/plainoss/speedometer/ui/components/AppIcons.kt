@@ -84,4 +84,13 @@ object AppIcons {
     val Minus = icon("Minus") { moveTo(5f, 12f); horizontalLineTo(19f) }
 
     val Plus = icon("Plus") { moveTo(5f, 12f); horizontalLineTo(19f); moveTo(12f, 5f); verticalLineTo(19f) }
+
+    /** Non-color over-limit warning indicator (triangle with exclamation mark). */
+    val Warning = ImageVector.Builder("Warning", 24.dp, 24.dp, 24f, 24f).apply {
+        path(stroke = SolidColor(Color.Black), strokeLineWidth = 1.8f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round) {
+            moveTo(12f, 4f); lineTo(21f, 19.5f); horizontalLineTo(3f); close()
+            moveTo(12f, 10f); verticalLineTo(14f)
+            moveTo(12f, 17f); verticalLineTo(17.2f)
+        }
+    }.build()
 }

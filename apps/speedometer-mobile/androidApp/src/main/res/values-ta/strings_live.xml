@@ -76,11 +76,11 @@
     <string name="alert_vibrate_summary">வரம்பை மீறும்போது இரண்டு சிறிய அதிர்வுகள்</string>
     <string name="alert_chime">ஒலி</string>
     <string name="alert_chime_summary">மென்மையான ஒலி, இசையின் மேலும் ஒலிக்கும்</string>
-    <string name="location_intro">உங்கள் வேகம், GPS-இலிருந்து.\nஎதுவும் உங்கள் மொபைலை விட்டு வெளியேறாது.</string>
+    <string name="location_intro">உங்கள் வேகம், GPS-இலிருந்து.\nஎதுவும் உங்கள் சாதனத்தை விட்டு வெளியேறாது.</string>
     <string name="location_allow">இருப்பிடத்தை அனுமதி</string>
     <string name="location_fine_print">இலவசம், ஓப்பன் சோர்ஸ் · விளம்பரங்கள் இல்லை · கணக்கு இல்லை</string>
     <string name="location_denied_title">வேகத்திற்கு உங்கள் இருப்பிடம் தேவை</string>
-    <string name="location_denied_text">Speedometer GPS-இலிருந்து வேகத்தைப் படிக்கிறது, எனவே இருப்பிடம் இல்லாமல் காட்ட எதுவும் இல்லை. உங்கள் நிலை இந்த மொபைலை விட்டு ஒருபோதும் வெளியேறாது.</string>
+    <string name="location_denied_text">Speedometer GPS-இலிருந்து வேகத்தைப் படிக்கிறது, எனவே இருப்பிடம் இல்லாமல் காட்ட எதுவும் இல்லை. உங்கள் நிலை இந்தச் சாதனத்தை விட்டு ஒருபோதும் வெளியேறாது.</string>
     <string name="location_approximate_title">வேகத்திற்குத் துல்லியமான இருப்பிடம் தேவை</string>
     <string name="location_approximate_text">தோராயமான இருப்பிடம் சில கிலோமீட்டர் வரை மட்டுமே துல்லியமானது, இது வேகத்தை அளக்கப் போதாது. Android கேட்கும்போது “துல்லியமானது” என்பதைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="tape_in_10_s">10 வி-இல்</string>
@@ -101,4 +101,6 @@
     <string name="trip_resume">தொடர்</string>
     <string name="trip_end">முடி</string>
     <string name="trip_resume_description">பயணத்தைத் தொடர், %1$s பதிவு செய்யப்பட்டது</string>
+    <string name="stats_max_reset_done">அதிகபட்ச வேகம் மீட்டமைக்கப்பட்டது</string>
+    <string name="speed_only_exit">கட்டுப்பாடுகளைக் காட்டு</string>
 </resources>

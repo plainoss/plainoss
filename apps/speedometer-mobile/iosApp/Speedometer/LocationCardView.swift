@@ -12,9 +12,10 @@ struct LocationGateLayoutView: View {
 
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
+    @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
         GeometryReader { geo in
             let landscape = geo.size.width > geo.size.height
             ZStack {
@@ -23,31 +24,37 @@ struct LocationGateLayoutView: View {
                     HStack(spacing: 20) {
                         previewContent(formatter: formatter)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        LocationCardView(
-                            gate: gate,
-                            canRequestTemporaryFullAccuracy: canRequestTemporaryFullAccuracy,
-                            onRequestLocation: onRequestLocation,
-                            onRequestTemporaryFullAccuracy: onRequestTemporaryFullAccuracy,
-                            onOpenAppSettings: onOpenAppSettings
-                        )
-                        .frame(maxWidth: 460)
+                        ScrollView(.vertical, showsIndicators: false) {
+                            LocationCardView(
+                                gate: gate,
+                                canRequestTemporaryFullAccuracy: canRequestTemporaryFullAccuracy,
+                                onRequestLocation: onRequestLocation,
+                                onRequestTemporaryFullAccuracy: onRequestTemporaryFullAccuracy,
+                                onOpenAppSettings: onOpenAppSettings
+                            )
+                            .frame(maxWidth: 460)
+                        }
                     }
                     .padding(16)
                 } else {
-                    VStack(spacing: 16) {
-                        Spacer(minLength: 16)
-                        previewContent(formatter: formatter)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        LocationCardView(
-                            gate: gate,
-                            canRequestTemporaryFullAccuracy: canRequestTemporaryFullAccuracy,
-                            onRequestLocation: onRequestLocation,
-                            onRequestTemporaryFullAccuracy: onRequestTemporaryFullAccuracy,
-                            onOpenAppSettings: onOpenAppSettings
-                        )
+                    ScrollView(.vertical, showsIndicators: false) {
+                        VStack(spacing: 16) {
+                            Spacer(minLength: 16)
+                            previewContent(formatter: formatter)
+                                .frame(maxWidth: .infinity, minHeight: 140)
+                                .frame(maxHeight: .infinity)
+                            LocationCardView(
+                                gate: gate,
+                                canRequestTemporaryFullAccuracy: canRequestTemporaryFullAccuracy,
+                                onRequestLocation: onRequestLocation,
+                                onRequestTemporaryFullAccuracy: onRequestTemporaryFullAccuracy,
+                                onOpenAppSettings: onOpenAppSettings
+                            )
+                        }
+                        .frame(minHeight: max(0, geo.size.height - 16))
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 16)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 16)
                 }
             }
         }
@@ -59,7 +66,7 @@ struct LocationGateLayoutView: View {
             Text(SpeedFormat.companion.BLANK)
                 .font(SpeedTypography.numeral(size: 96, weight: .bold))
                 .foregroundStyle(colors.dim)
-            Text(formatter.speedSymbol(unit).uppercased(with: locale))
+            Text(formatter.speedSymbol(unit))
                 .font(SpeedTypography.label(size: 16, weight: .semibold))
                 .foregroundStyle(colors.muted)
         }

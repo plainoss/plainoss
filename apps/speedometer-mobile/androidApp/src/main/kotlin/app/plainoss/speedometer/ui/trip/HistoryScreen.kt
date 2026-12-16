@@ -2,6 +2,8 @@ package app.plainoss.speedometer.ui.trip
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -19,9 +21,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -44,18 +48,20 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.plainoss.foundation.WindowWidthClass
+import app.plainoss.foundation.compose.rememberWindowWidthClass
 import app.plainoss.speedometer.R
 import app.plainoss.speedometer.core.SpeedUnit
 import app.plainoss.speedometer.data.StoredTrip
 import app.plainoss.speedometer.trip.TripSummary
+import app.plainoss.speedometer.ui.components.AppIcons
 import app.plainoss.speedometer.ui.components.ScreenScaffold
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
-import app.plainoss.speedometer.ui.format.uppercase
+import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.NumeralStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
@@ -85,6 +91,9 @@ fun HistoryScreen(
     onBack: () -> Unit,
 ) {
     val colors = SpeedTheme.colors
+    val reduced = rememberReducedMotion()
+    val widthClass = rememberWindowWidthClass()
+    val contentMax = if (widthClass == WindowWidthClass.Compact) androidx.compose.ui.unit.Dp.Unspecified else 680.dp
     LaunchedEffect(Unit) { onRefresh() }
     var confirmAll by rememberSaveable { mutableStateOf(false) }
     BackHandler(enabled = confirmAll) { confirmAll = false }
@@ -102,41 +111,52 @@ fun HistoryScreen(
             }
         },
     ) {
-        AnimatedVisibility(confirmAll && list.isNotEmpty(), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
-            ConfirmCard(
-                title = pluralStringResource(R.plurals.history_delete_all_title, list.size, list.size),
-                confirmLabel = stringResource(R.string.history_delete_all),
-                onKeep = { confirmAll = false },
-                onConfirm = {
-                    confirmAll = false
-                    onDeleteAll()
-                },
-                modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
-            )
+        AnimatedVisibility(
+            confirmAll && list.isNotEmpty(),
+            enter = if (reduced) EnterTransition.None else fadeIn() + expandVertically(),
+            exit = if (reduced) ExitTransition.None else fadeOut() + shrinkVertically(),
+        ) {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                ConfirmCard(
+                    title = pluralStringResource(R.plurals.history_delete_all_title, list.size, list.size),
+                    confirmLabel = stringResource(R.string.history_delete_all),
+                    onKeep = { confirmAll = false },
+                    onConfirm = {
+                        confirmAll = false
+                        onDeleteAll()
+                    },
+                    modifier = Modifier.widthIn(max = contentMax).padding(horizontal = 18.dp, vertical = 8.dp),
+                )
+            }
         }
         if (!saveHistory) {
-            Text(
-                stringResource(R.string.history_off),
-                color = colors.amber,
-                fontSize = 13.sp,
-                modifier = Modifier
-                    .testTag(HISTORY_OFF_TAG)
-                    .padding(horizontal = 18.dp, vertical = 6.dp)
-                    .fillMaxWidth()
-                    .background(colors.amber.copy(alpha = 0.10f), RoundedCornerShape(12.dp))
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
-            )
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Text(
+                    stringResource(R.string.history_off),
+                    color = colors.amber,
+                    fontSize = 13.sp,
+                    modifier = Modifier
+                        .testTag(HISTORY_OFF_TAG)
+                        .widthIn(max = contentMax)
+                        .padding(horizontal = 18.dp, vertical = 6.dp)
+                        .fillMaxWidth()
+                        .background(colors.amber.copy(alpha = 0.10f), RoundedCornerShape(12.dp))
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                )
+            }
         }
         when {
             trips == null -> Unit
             list.isEmpty() -> EmptyHistory(Modifier.weight(1f))
-            else -> LazyColumn(
-                Modifier.weight(1f).fillMaxWidth(),
-                contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 4.dp, bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                items(list, key = { it.id }) { trip ->
-                    HistoryRow(trip, unit, onOpen = { onOpen(trip.id) }, modifier = Modifier.animateItem())
+            else -> Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                LazyColumn(
+                    Modifier.widthIn(max = contentMax).fillMaxSize(),
+                    contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 4.dp, bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    items(list, key = { it.id }) { trip ->
+                        HistoryRow(trip, unit, onOpen = { onOpen(trip.id) }, modifier = Modifier.animateItem())
+                    }
                 }
             }
         }
@@ -177,7 +197,7 @@ private fun HistoryRow(trip: StoredTrip, unit: SpeedUnit, onOpen: () -> Unit, mo
     ) {
         MiniSpeedChart(s, unit, Modifier.size(64.dp, 36.dp))
         Column(Modifier.weight(1f)) {
-            Text(date, color = colors.ink, fontSize = 14.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(date, color = colors.ink, style = TabularNumbers.copy(fontSize = 14.5.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
                 stringResource(R.string.history_row, distance, duration),
                 color = colors.muted,
@@ -188,15 +208,20 @@ private fun HistoryRow(trip: StoredTrip, unit: SpeedUnit, onOpen: () -> Unit, mo
             )
         }
         Column(horizontalAlignment = Alignment.End) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (over) {
+                    Icon(AppIcons.Warning, null, Modifier.size(15.dp), tint = colors.red)
+                }
+                Text(
+                    format.int(unit.display(s.maxMps)),
+                    style = NumeralStyle.copy(fontSize = 22.sp, lineHeight = 24.sp),
+                    color = if (over) colors.red else colors.ink,
+                    maxLines = 1,
+                )
+            }
             Text(
-                format.int(unit.display(s.maxMps)),
-                style = NumeralStyle.copy(fontSize = 22.sp, lineHeight = 24.sp),
-                color = if (over) colors.red else colors.ink,
-                maxLines = 1,
-            )
-            Text(
-                stringResource(R.string.history_max_label, format.speedSymbol(unit)).uppercase(Locale.current),
-                style = LabelStyle.copy(fontSize = 10.5.sp, letterSpacing = 0.6.sp),
+                stringResource(R.string.history_max_label, format.speedSymbol(unit)),
+                style = LabelStyle.copy(fontSize = 10.5.sp, letterSpacing = 0.2.sp),
                 color = colors.muted,
                 maxLines = 1,
             )

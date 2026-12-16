@@ -429,10 +429,9 @@
     },
     "hud_hint_text": {
       "kind": "string",
+      "common": "Lay the device flat under the windshield · tap Mirror below to un-mirror",
       "platforms": ["android", "ios"],
-      "androidFile": "strings_hud.xml",
-      "android": "Lay the phone flat under the windshield · double-tap to un-mirror",
-      "ios": "Lay the device flat under the windshield · double-tap to un-mirror"
+      "androidFile": "strings_hud.xml"
     },
     "hud_mirror_on": {
       "kind": "string",
@@ -604,7 +603,7 @@
     },
     "limit_label": {
       "kind": "string",
-      "common": "LIMIT %1$s",
+      "common": "Limit %1$s",
       "platforms": ["android", "ios"],
       "androidFile": "strings_live.xml"
     },
@@ -942,8 +941,7 @@
       "kind": "string",
       "platforms": ["android", "ios"],
       "androidFile": "strings_live.xml",
-      "android": "Your speed, from GPS.\nNothing leaves your phone.",
-      "ios": "Your speed, from GPS.\nNothing leaves your device."
+      "common": "Your speed, from GPS.\nNothing leaves your device."
     },
     "location_allow": {
       "kind": "string",
@@ -967,8 +965,7 @@
       "kind": "string",
       "platforms": ["android", "ios"],
       "androidFile": "strings_live.xml",
-      "android": "Speedometer reads speed from GPS, so without location it has nothing to show. Your position never leaves this phone.",
-      "ios": "Speedometer reads speed from GPS, so without location it has nothing to show. Your position never leaves this device."
+      "common": "Speedometer reads speed from GPS, so without location it has nothing to show. Your position never leaves this device."
     },
     "location_approximate_title": {
       "kind": "string",
@@ -1065,9 +1062,10 @@
     },
     "settings_unit_knots": {
       "kind": "string",
-      "common": "knots",
       "platforms": ["android", "ios"],
-      "androidFile": "strings_settings.xml"
+      "androidFile": "strings_settings.xml",
+      "android": "knots",
+      "ios": "kn"
     },
     "settings_gps_note": {
       "kind": "string",
@@ -1200,8 +1198,7 @@
       "kind": "string",
       "platforms": ["android", "ios"],
       "androidFile": "strings_settings.xml",
-      "android": "Keep finished trips on this phone",
-      "ios": "Keep finished trips on this device"
+      "common": "Keep finished trips on this device"
     },
     "settings_float": {
       "kind": "string",
@@ -1255,15 +1252,13 @@
       "kind": "string",
       "platforms": ["android", "ios"],
       "androidFile": "strings_settings.xml",
-      "android": "No ads, no account, nothing leaves your phone",
-      "ios": "No ads, no account, nothing leaves your device"
+      "common": "No ads, no account, nothing leaves your device"
     },
     "settings_privacy": {
       "kind": "string",
       "platforms": ["android", "ios"],
       "androidFile": "strings_settings.xml",
-      "android": "Location is read from GPS and processed on this phone. Nothing is uploaded, ever. No ads, no tracking, no account. Trips stay in on-device storage until you delete them.",
-      "ios": "Location is read from GPS and processed on this device. Nothing is uploaded, ever. No ads, no tracking, no account. Trips stay in on-device storage until you delete them."
+      "common": "Location is read from GPS and processed on this device. Nothing is uploaded, ever. No ads, no tracking, no account. Trips stay in on-device storage until you delete them."
     },
     "settings_version": {
       "kind": "string",
@@ -1409,8 +1404,7 @@
       "kind": "string",
       "platforms": ["android", "ios"],
       "androidFile": "strings_trip.xml",
-      "android": "It will be gone from this phone. This can't be undone.",
-      "ios": "It will be gone from this device. This can't be undone."
+      "common": "It will be gone from this device. This can't be undone."
     },
     "summary_saved": {
       "kind": "string",
@@ -1440,15 +1434,13 @@
       "kind": "string",
       "platforms": ["android", "ios"],
       "androidFile": "strings_trip.xml",
-      "android": "Stored only on this phone",
-      "ios": "Stored only on this device"
+      "common": "Stored only on this device"
     },
     "trip_not_found": {
       "kind": "string",
       "platforms": ["android", "ios"],
       "androidFile": "strings_trip.xml",
-      "android": "This trip is no longer on this phone.",
-      "ios": "This trip is no longer on this device."
+      "common": "This trip is no longer on this device."
     },
     "chart_legend_speed": {
       "kind": "string",
@@ -1514,8 +1506,7 @@
       "kind": "string",
       "platforms": ["android", "ios"],
       "androidFile": "strings_trip.xml",
-      "android": "On this phone only · no account, no cloud",
-      "ios": "On this device only · no account, no cloud"
+      "common": "On this device only · no account, no cloud"
     },
     "history_empty_title": {
       "kind": "string",
@@ -1527,8 +1518,7 @@
       "kind": "string",
       "platforms": ["android", "ios"],
       "androidFile": "strings_trip.xml",
-      "android": "Finished trips appear here. They stay on this phone.",
-      "ios": "Finished trips appear here. They stay on this device."
+      "common": "Finished trips appear here. They stay on this device."
     },
     "history_off": {
       "kind": "string",
@@ -1640,6 +1630,30 @@
       "common": "Resume trip, %1$s recorded",
       "platforms": ["android", "ios"],
       "androidFile": "strings_live.xml"
+    },
+    "action_undo": {
+      "kind": "string",
+      "common": "Undo",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "stats_max_reset_done": {
+      "kind": "string",
+      "common": "Max speed reset",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "speed_only_exit": {
+      "kind": "string",
+      "common": "Show controls",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "over_limit_badge": {
+      "kind": "string",
+      "common": "Over",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
     }
   }
 }

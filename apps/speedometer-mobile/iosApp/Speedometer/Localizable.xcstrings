@@ -4844,127 +4844,127 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lay the device flat under the windshield · double-tap to un-mirror"
+            "value": "Lay the device flat under the windshield · tap Mirror below to un-mirror"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ضع الجهاز مسطحًا أسفل الزجاج الأمامي · انقر مرتين لإلغاء العكس"
+            "value": "ضع الجهاز مسطحًا أسفل الزجاج الأمامي · اضغط على «المرآة» أدناه لإلغاء العكس"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ডিভাইসটি উইন্ডশিল্ডের নিচে সমানভাবে রাখুন · উল্টো বন্ধ করতে দুবার ট্যাপ করুন"
+            "value": "ডিভাইসটি উইন্ডশিল্ডের নিচে সমানভাবে রাখুন · উল্টো বন্ধ করতে নিচে মিরর ট্যাপ করুন"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gerät flach unter die Windschutzscheibe legen · Doppeltippen hebt die Spiegelung auf"
+            "value": "Gerät flach unter die Windschutzscheibe legen · unten auf Spiegeln tippen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pon el dispositivo plano bajo el parabrisas · toca dos veces para quitar el espejo"
+            "value": "Pon el dispositivo plano bajo el parabrisas · toca Espejo abajo para desactivar"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Posez l'appareil à plat sous le pare-brise · appuyez deux fois pour désinverser"
+            "value": "Posez l'appareil à plat sous le pare-brise · touchez Miroir ci-dessous"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "डिवाइस को विंडशील्ड के नीचे सीधा रखें · उल्टा हटाने के लिए दो बार टैप करें"
+            "value": "डिवाइस को विंडशील्ड के नीचे सीधा रखें · उल्टा हटाने के लिए नीचे मिरर टैप करें"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Letakkan perangkat datar di bawah kaca depan · ketuk dua kali untuk mematikan cermin"
+            "value": "Letakkan perangkat datar di bawah kaca depan · ketuk Cermin di bawah"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appoggia il dispositivo sotto il parabrezza · tocca due volte per togliere lo specchio"
+            "value": "Appoggia il dispositivo sotto il parabrezza · tocca Specchio qui sotto"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "フロントガラスの下に端末を平らに置く · ダブルタップで反転を解除"
+            "value": "フロントガラスの下に端末を水平に置きます · 反転解除は下の「ミラー」をタップ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "기기를 앞유리 아래에 평평하게 놓으세요 · 두 번 탭하면 반전 해제"
+            "value": "기기를 앞유리 아래에 평평하게 놓으세요 · 반전 해제는 아래 미러를 탭하세요"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "डिव्हाइस विंडशील्डखाली सपाट ठेवा · उलटे काढण्यासाठी दोनदा टॅप करा"
+            "value": "डिव्हाइस विंडशील्डखाली सपाट ठेवा · उलटे काढण्यासाठी खाली मिररवर टॅप करा"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deite o aparelho sob o para-brisa · toque duas vezes para desespelhar"
+            "value": "Deite o dispositivo sob o para-brisa · toque em Espelhar abaixo"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Положите устройство под лобовое стекло · двойное касание отключает зеркало"
+            "value": "Положите устройство под лобовое стекло · нажмите «Зеркало» ниже"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "சாதனத்தை விண்ட்ஷீல்டின் கீழே தட்டையாக வைக்கவும் · தலைகீழை நீக்க இருமுறை தட்டவும்"
+            "value": "சாதனத்தை விண்ட்ஷீல்டின் கீழ் சமமாக வைக்கவும் · கீழே உள்ள கண்ணாடியைத் தட்டவும்"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "పరికరాన్ని విండ్‌షీల్డ్ కింద సమతలంగా ఉంచండి · తిప్పడం ఆపడానికి రెండుసార్లు నొక్కండి"
+            "value": "పరికరాన్ని విండ్‌షీల్డ్ కింద సమంగా ఉంచండి · దిగువ మిర్రర్‌ను నొక్కండి"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aygıtı ön camın altına düz yatırın · aynalamayı kapatmak için iki kez dokunun"
+            "value": "Aygıtı ön camın altına düz yatırın · kapatmak için aşağıdan Ayna'ya dokunun"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "آلے کو ونڈ اسکرین کے نیچے سیدھا رکھیں · سیدھا کرنے کے لیے دو بار تھپتھپائیں"
+            "value": "ڈیوائس کو ونڈ اسکرین کے نیچے سیدھا رکھیں · الٹ بند کرنے کے لیے نیچے آئینہ دبائیں"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đặt thiết bị nằm phẳng dưới kính chắn gió · nhấn đúp để bỏ lật"
+            "value": "Đặt thiết bị phẳng dưới kính chắn gió · chạm Gương bên dưới để tắt"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "将设备平放在挡风玻璃下方 · 点按两次取消镜像"
+            "value": "将设备平放在挡风玻璃下 · 点击下方“镜像”可取消"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "將裝置平放在擋風玻璃下方 · 輕觸兩下取消鏡像"
+            "value": "將裝置平放在擋風玻璃下 · 點一下下方「鏡像」可取消"
           }
         }
       }
@@ -8614,7 +8614,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "LIMIT %1$@"
+            "value": "Limit %1$@"
           }
         },
         "ar": {
@@ -8632,19 +8632,19 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "LIMIT %1$@"
+            "value": "Limit %1$@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "LÍMITE %1$@"
+            "value": "Límite %1$@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "LIMITE %1$@"
+            "value": "Limite %1$@"
           }
         },
         "hi": {
@@ -8656,13 +8656,13 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "BATAS %1$@"
+            "value": "Batas %1$@"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "LIMITE %1$@"
+            "value": "Limite %1$@"
           }
         },
         "ja": {
@@ -8686,13 +8686,13 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "LIMITE %1$@"
+            "value": "Limite %1$@"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "ЛИМИТ %1$@"
+            "value": "Лимит %1$@"
           }
         },
         "ta": {
@@ -8710,7 +8710,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "SINIR %1$@"
+            "value": "Sınır %1$@"
           }
         },
         "ur": {
@@ -8722,7 +8722,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "GIỚI HẠN %1$@"
+            "value": "Giới hạn %1$@"
           }
         },
         "zh-Hans": {
@@ -18816,7 +18816,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "knots"
+            "value": "kn"
           }
         },
         "ar": {
@@ -18828,25 +18828,25 @@
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "নট"
+            "value": "kn"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Knoten"
+            "value": "kn"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "nudos"
+            "value": "kn"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "nœuds"
+            "value": "nd"
           }
         },
         "hi": {
@@ -18864,19 +18864,19 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "nodi"
+            "value": "kn"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ノット"
+            "value": "kn"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "노트"
+            "value": "kn"
           }
         },
         "mr": {
@@ -18894,25 +18894,25 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "узлы"
+            "value": "уз"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "நாட்"
+            "value": "kn"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "నాట్‌లు"
+            "value": "kn"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "knot"
+            "value": "kn"
           }
         },
         "ur": {
@@ -18924,7 +18924,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "hải lý/giờ"
+            "value": "kn"
           }
         },
         "zh-Hans": {
@@ -30025,6 +30025,526 @@
           "stringUnit": {
             "state": "translated",
             "value": "繼續行程，已記錄 %1$@"
+          }
+        }
+      }
+    },
+    "action_undo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تراجع"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আনডু"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rückgängig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deshacer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Défaire"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूर्ववत"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urungkan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indietro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元に戻す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실행 취소"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूर्ववत करा"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desfazer"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "செயல்தவிர்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అన్‌డూ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri al"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "واپس لیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoàn tác"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撤销"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復原"
+          }
+        }
+      }
+    },
+    "stats_max_reset_done": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max speed reset"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمت إعادة تعيين السرعة القصوى"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সর্বোচ্চ গতি রিসেট হয়েছে"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Höchstwert zurückgesetzt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máxima restablecida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max réinitialisé"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अधिकतम गति रीसेट हुई"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maks direset"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocità max azzerata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高速度をリセットしました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최고 속도가 재설정됨"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कमाल वेग रीसेट केला"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máxima redefinida"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Максимум сброшен"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "அதிகபட்ச வேகம் மீட்டமைக்கப்பட்டது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "గరిష్ఠ వేగం రీసెట్ చేయబడింది"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maks. hız sıfırlandı"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زیادہ سے زیادہ رفتار ری سیٹ ہو گئی"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã đặt lại tốc độ tối đa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高速度已重置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已重設最高速度"
+          }
+        }
+      }
+    },
+    "speed_only_exit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show controls"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار عناصر التحكم"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "নিয়ন্ত্রণ দেখান"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steuerung einblenden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar controles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les commandes"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नियंत्रण दिखाएं"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan kontrol"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra controlli"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コントロールを表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "컨트롤 표시"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नियंत्रणे दाखवा"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar controles"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать элементы"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "கட்டுப்பாடுகளைக் காட்டு"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "నియంత్రణలు చూపు"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrolleri göster"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کنٹرولز دکھائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện điều khiển"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示控制"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示控制項"
+          }
+        }
+      }
+    },
+    "over_limit_badge": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجاوز"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বেশি"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drüber"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exceso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excès"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अधिक"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lebih"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oltre"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "超過"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초과"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जास्त"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acima"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Превыш."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "மிகை"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మించి"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aşım"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زائد"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vượt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "超速"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "超速"
           }
         }
       }

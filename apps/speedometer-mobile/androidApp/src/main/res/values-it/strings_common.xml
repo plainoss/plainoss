@@ -40,4 +40,5 @@
     <string name="action_done">Fine</string>
     <string name="action_open_settings">Apri impostazioni</string>
     <string name="action_try_again">Riprova</string>
+    <string name="action_undo">Indietro</string>
 </resources>

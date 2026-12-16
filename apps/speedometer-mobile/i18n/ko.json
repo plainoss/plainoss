@@ -87,10 +87,7 @@
     "action_open_settings": "설정 열기",
     "action_try_again": "다시 시도",
     "hud_hint_title": "유리에 비쳤을 때 바르게 읽히도록 숫자가 반전되어 있습니다",
-    "hud_hint_text": {
-      "android": "휴대전화를 앞유리 아래에 평평하게 놓으세요 · 두 번 탭하면 반전 해제",
-      "ios": "기기를 앞유리 아래에 평평하게 놓으세요 · 두 번 탭하면 반전 해제"
-    },
+    "hud_hint_text": "기기를 앞유리 아래에 평평하게 놓으세요 · 반전 해제는 아래 미러를 탭하세요",
     "hud_mirror_on": "반전: 켜짐",
     "hud_mirror_off": "반전: 꺼짐",
     "hud_mirror": "숫자 반전",
@@ -175,17 +172,11 @@
     "alert_vibrate_summary": "초과하면 짧게 두 번 진동",
     "alert_chime": "알림음",
     "alert_chime_summary": "음악 위로 재생되는 부드러운 소리",
-    "location_intro": {
-      "android": "GPS로 측정하는 내 속도.\n어떤 데이터도 휴대전화 밖으로 나가지 않습니다.",
-      "ios": "GPS로 측정하는 내 속도.\n어떤 데이터도 기기 밖으로 나가지 않습니다."
-    },
+    "location_intro": "GPS로 측정하는 내 속도.\n어떤 데이터도 기기 밖으로 나가지 않습니다.",
     "location_allow": "위치 허용",
     "location_fine_print": "무료 오픈소스 · 광고 없음 · 계정 없음",
     "location_denied_title": "속도를 표시하려면 위치가 필요합니다",
-    "location_denied_text": {
-      "android": "Speedometer는 GPS로 속도를 읽기 때문에 위치 정보가 없으면 표시할 것이 없습니다. 위치는 이 휴대전화 밖으로 나가지 않습니다.",
-      "ios": "Speedometer는 GPS로 속도를 읽기 때문에 위치 정보가 없으면 표시할 것이 없습니다. 위치는 이 기기 밖으로 나가지 않습니다."
-    },
+    "location_denied_text": "Speedometer는 GPS로 속도를 읽기 때문에 위치 정보가 없으면 표시할 것이 없습니다. 위치는 이 기기 밖으로 나가지 않습니다.",
     "location_approximate_title": "속도를 표시하려면 정확한 위치가 필요합니다",
     "location_approximate_text": {
       "android": "대략적인 위치는 몇 킬로미터 단위로만 정확해서 속도를 측정하기에는 너무 부정확합니다. Android에서 물어보면 ‘정확한 위치’를 선택하세요.",
@@ -207,7 +198,10 @@
     "settings_title": "설정",
     "settings_display": "디스플레이",
     "settings_units": "단위",
-    "settings_unit_knots": "노트",
+    "settings_unit_knots": {
+      "android": "노트",
+      "ios": "kn"
+    },
     "settings_gps_note": "GPS 속도는 보통 차량 속도계보다 조금 낮게 나옵니다. 차량 속도계는 원래 높게 표시되도록 설계되어 있습니다.",
     "settings_gauge_style": "계기판 스타일",
     "settings_gauge_style_description": "%1$s 계기판 스타일",
@@ -232,10 +226,7 @@
     "settings_auto_pause": "자동 일시중지",
     "settings_auto_pause_summary": "신호 대기와 정체 중에는 시간을 멈춤",
     "settings_save_history": "주행 기록 저장",
-    "settings_save_history_summary": {
-      "android": "끝난 주행을 이 휴대전화에 보관",
-      "ios": "끝난 주행을 이 기기에 보관"
-    },
+    "settings_save_history_summary": "끝난 주행을 이 기기에 보관",
     "settings_float": "Float",
     "settings_float_battery_title": "Float 계속 실행하기",
     "settings_float_battery_body": "일부 휴대전화는 배터리를 아끼려고 백그라운드 앱을 종료하며, 이 때문에 Float와 주행 기록이 멈출 수 있습니다. 이런 경우 Speedometer의 배터리 설정을 열고 ‘제한 없음’(일부 휴대전화에서는 ‘최적화 안 함’)을 선택하세요.",
@@ -244,14 +235,8 @@
     "settings_float_battery_open": "배터리 설정 열기",
     "settings_about": "정보",
     "settings_about_privacy": "정보 및 개인정보 보호",
-    "settings_about_summary": {
-      "android": "광고 없음, 계정 없음, 어떤 데이터도 휴대전화 밖으로 나가지 않음",
-      "ios": "광고 없음, 계정 없음, 어떤 데이터도 기기 밖으로 나가지 않음"
-    },
-    "settings_privacy": {
-      "android": "위치는 GPS에서 읽어 이 휴대전화에서 처리합니다. 어떤 것도 업로드하지 않습니다. 광고, 추적, 계정이 없습니다. 주행 기록은 삭제할 때까지 기기 저장공간에만 남습니다.",
-      "ios": "위치는 GPS에서 읽어 이 기기에서 처리합니다. 어떤 것도 업로드하지 않습니다. 광고, 추적, 계정이 없습니다. 주행 기록은 삭제할 때까지 기기 저장공간에만 남습니다."
-    },
+    "settings_about_summary": "광고 없음, 계정 없음, 어떤 데이터도 기기 밖으로 나가지 않음",
+    "settings_privacy": "위치는 GPS에서 읽어 이 기기에서 처리합니다. 어떤 것도 업로드하지 않습니다. 광고, 추적, 계정이 없습니다. 주행 기록은 삭제할 때까지 기기 저장공간에만 남습니다.",
     "settings_version": "버전 %1$s",
     "settings_license": "라이선스",
     "settings_source": "소스 코드",
@@ -273,22 +258,13 @@
     "summary_keep": "유지",
     "summary_discard_title": "이 주행을 버릴까요?",
     "summary_delete_title": "이 주행을 삭제할까요?",
-    "summary_confirm_body": {
-      "android": "이 휴대전화에서 사라지며 되돌릴 수 없습니다.",
-      "ios": "이 기기에서 사라지며 되돌릴 수 없습니다."
-    },
+    "summary_confirm_body": "이 기기에서 사라지며 되돌릴 수 없습니다.",
     "summary_saved": "저장됨",
     "summary_trivial_title": "아주 짧은 주행",
     "summary_trivial_body": "이동 거리가 50 m 미만이거나 이동 시간이 10초 미만입니다. 보관하지 않아도 될 것 같습니다.",
     "summary_history_off": "주행 기록 저장이 꺼져 있어 이 주행은 보관되지 않습니다.",
-    "summary_on_device": {
-      "android": "이 휴대전화에만 저장됨",
-      "ios": "이 기기에만 저장됨"
-    },
-    "trip_not_found": {
-      "android": "이 주행은 더 이상 이 휴대전화에 없습니다.",
-      "ios": "이 주행은 더 이상 이 기기에 없습니다."
-    },
+    "summary_on_device": "이 기기에만 저장됨",
+    "trip_not_found": "이 주행은 더 이상 이 기기에 없습니다.",
     "chart_legend_speed": "속도",
     "chart_legend_range": "범위",
     "chart_legend_over": "제한 초과",
@@ -299,15 +275,9 @@
     "chart_description_over": "제한 초과 시간 %1$s.",
     "chart_empty": "기록된 속도 없음",
     "history_title": "기록",
-    "history_subtitle": {
-      "android": "이 휴대전화에만 · 계정 없음, 클라우드 없음",
-      "ios": "이 기기에만 · 계정 없음, 클라우드 없음"
-    },
+    "history_subtitle": "이 기기에만 · 계정 없음, 클라우드 없음",
     "history_empty_title": "아직 주행 기록이 없습니다",
-    "history_empty_body": {
-      "android": "끝난 주행이 여기에 표시됩니다. 이 휴대전화에만 남습니다.",
-      "ios": "끝난 주행이 여기에 표시됩니다. 이 기기에만 남습니다."
-    },
+    "history_empty_body": "끝난 주행이 여기에 표시됩니다. 이 기기에만 남습니다.",
     "history_off": "주행 기록 저장이 꺼져 있습니다. 새 주행은 저장되지 않습니다.",
     "history_delete_all": "모두 삭제",
     "history_delete_all_title": {
@@ -331,6 +301,10 @@
     },
     "trip_resume": "재개",
     "trip_end": "종료",
-    "trip_resume_description": "주행 기록 재개, %1$s 기록됨"
+    "trip_resume_description": "주행 기록 재개, %1$s 기록됨",
+    "action_undo": "실행 취소",
+    "stats_max_reset_done": "최고 속도가 재설정됨",
+    "speed_only_exit": "컨트롤 표시",
+    "over_limit_badge": "초과"
   }
 }

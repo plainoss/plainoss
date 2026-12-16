@@ -34,4 +34,5 @@
     <string name="action_done">Selesai</string>
     <string name="action_open_settings">Buka setelan</string>
     <string name="action_try_again">Coba lagi</string>
+    <string name="action_undo">Urungkan</string>
 </resources>

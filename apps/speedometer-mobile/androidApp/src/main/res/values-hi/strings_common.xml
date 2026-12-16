@@ -37,4 +37,5 @@
     <string name="action_done">हो गया</string>
     <string name="action_open_settings">सेटिंग खोलें</string>
     <string name="action_try_again">फिर से कोशिश करें</string>
+    <string name="action_undo">पूर्ववत</string>
 </resources>

@@ -26,7 +26,7 @@
     <string name="settings_auto_pause">Auto-Pause</string>
     <string name="settings_auto_pause_summary">Uhr an Ampeln und im Stau anhalten</string>
     <string name="settings_save_history">Fahrtverlauf speichern</string>
-    <string name="settings_save_history_summary">Beendete Fahrten auf diesem Handy behalten</string>
+    <string name="settings_save_history_summary">Beendete Fahrten auf diesem Gerät behalten</string>
     <string name="settings_float">Float</string>
     <string name="settings_float_battery_title">Float aktiv halten</string>
     <string name="settings_float_battery_body">Manche Handys schließen Apps im Hintergrund, um Akku zu sparen. Das kann Float und die Fahrtaufzeichnung stoppen. Öffne dann die Akkueinstellungen von Speedometer und wähle „Nicht eingeschränkt“ (auf manchen Handys: „Nicht optimieren“).</string>
@@ -35,8 +35,8 @@
     <string name="settings_float_battery_open">Akkueinstellungen öffnen</string>
     <string name="settings_about">Über</string>
     <string name="settings_about_privacy">Über &amp; Datenschutz</string>
-    <string name="settings_about_summary">Keine Werbung, kein Konto, nichts verlässt dein Handy</string>
-    <string name="settings_privacy">Der Standort kommt vom GPS und wird auf diesem Handy verarbeitet. Nichts wird hochgeladen, niemals. Keine Werbung, kein Tracking, kein Konto. Fahrten bleiben im Gerätespeicher, bis du sie löschst.</string>
+    <string name="settings_about_summary">Keine Werbung, kein Konto, nichts verlässt dein Gerät</string>
+    <string name="settings_privacy">Der Standort kommt vom GPS und wird auf diesem Gerät verarbeitet. Nichts wird hochgeladen, niemals. Keine Werbung, kein Tracking, kein Konto. Fahrten bleiben im Gerätespeicher, bis du sie löschst.</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_license">Lizenz</string>
     <string name="settings_source">Quellcode</string>

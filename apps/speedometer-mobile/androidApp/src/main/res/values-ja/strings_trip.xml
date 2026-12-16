@@ -17,13 +17,13 @@
     <string name="summary_keep">残す</string>
     <string name="summary_discard_title">この走行を破棄しますか？</string>
     <string name="summary_delete_title">この走行を削除しますか？</string>
-    <string name="summary_confirm_body">このスマホから削除されます。元に戻すことはできません。</string>
+    <string name="summary_confirm_body">この端末から削除されます。元に戻すことはできません。</string>
     <string name="summary_saved">保存済み</string>
     <string name="summary_trivial_title">とても短い走行</string>
     <string name="summary_trivial_body">走行が 50 m 未満または 10 秒未満です。保存する必要はなさそうです。</string>
     <string name="summary_history_off">走行履歴がオフのため、この走行は保存されません。</string>
-    <string name="summary_on_device">このスマホにのみ保存</string>
-    <string name="trip_not_found">この走行はもうこのスマホにありません。</string>
+    <string name="summary_on_device">この端末にのみ保存</string>
+    <string name="trip_not_found">この走行はもうこの端末にありません。</string>
     <string name="chart_legend_speed">速度</string>
     <string name="chart_legend_range">範囲</string>
     <string name="chart_legend_over">制限超過</string>
@@ -34,9 +34,9 @@
     <string name="chart_description_over">制限超過 %1$s。</string>
     <string name="chart_empty">速度の記録なし</string>
     <string name="history_title">履歴</string>
-    <string name="history_subtitle">このスマホのみ · アカウントもクラウドもなし</string>
+    <string name="history_subtitle">この端末のみ · アカウントもクラウドもなし</string>
     <string name="history_empty_title">まだ走行記録はありません</string>
-    <string name="history_empty_body">終了した走行がここに表示されます。データはこのスマホに残ります。</string>
+    <string name="history_empty_body">終了した走行がここに表示されます。データはこの端末に残ります。</string>
     <string name="history_off">走行履歴はオフです。新しい走行は保存されません。</string>
     <string name="history_delete_all">すべて削除</string>
     <plurals name="history_delete_all_title">
@@ -52,4 +52,5 @@
     <string name="duration_minutes">%1$s 分</string>
     <string name="duration_hours_minutes">%1$s 時間 %2$s 分</string>
     <string name="duration_seconds">%1$s 秒</string>
+    <string name="over_limit_badge">超過</string>
 </resources>

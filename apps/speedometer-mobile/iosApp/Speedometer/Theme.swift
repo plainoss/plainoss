@@ -1,3 +1,4 @@
+import PlainOssUI
 import SpeedometerShared
 import SwiftUI
 
@@ -26,8 +27,8 @@ struct SpeedColors: Sendable {
         surface3: Color(red: 0x22 / 255, green: 0x26 / 255, blue: 0x2A / 255),
         line: Color(red: 0x2A / 255, green: 0x30 / 255, blue: 0x35 / 255),
         ink: Color(red: 0xEE / 255, green: 0xF1 / 255, blue: 0xEE / 255),
-        muted: Color(red: 0x8A / 255, green: 0x94 / 255, blue: 0x9E / 255),
-        dim: Color(red: 0x45 / 255, green: 0x4C / 255, blue: 0x52 / 255),
+        muted: Color(red: 0x96 / 255, green: 0x9F / 255, blue: 0x9B / 255),
+        dim: Color(red: 0x82 / 255, green: 0x8B / 255, blue: 0x87 / 255),
         amber: Color(red: 0xFF / 255, green: 0xB5 / 255, blue: 0x47 / 255),
         onAmber: Color(red: 0x14 / 255, green: 0x0D / 255, blue: 0x03 / 255),
         green: Color(red: 0x34 / 255, green: 0xD3 / 255, blue: 0x99 / 255),
@@ -76,5 +77,52 @@ enum SpeedTypography {
 
     static func label(size: CGFloat, weight: Font.Weight = .semibold) -> Font {
         .system(size: size, weight: weight, design: .default)
+    }
+}
+
+/// Crisp high-contrast switch style whose white thumb stays distinct against the amber track
+/// across both live iOS 26 rendering and snapshot rendering.
+struct CrispSwitchToggleStyle: ToggleStyle {
+    @Environment(\.speedColors) private var colors
+    @Environment(\.plainReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 12) {
+            configuration.label
+            Spacer(minLength: 8)
+            Button {
+                if reduceMotion {
+                    configuration.isOn.toggle()
+                } else {
+                    withAnimation(.spring(response: 0.25, dampingFraction: 0.8)) {
+                        configuration.isOn.toggle()
+                    }
+                }
+            } label: {
+                ZStack(alignment: configuration.isOn ? .trailing : .leading) {
+                    Capsule()
+                        .fill(configuration.isOn ? colors.amber : colors.surface3)
+                        .overlay(
+                            Capsule()
+                                .strokeBorder(configuration.isOn ? colors.amber : colors.line, lineWidth: 1)
+                        )
+                        .frame(width: 51, height: 31)
+                    Circle()
+                        .fill(Color.white)
+                        .shadow(color: Color.black.opacity(0.28), radius: 2, x: 0, y: 1)
+                        .frame(width: 27, height: 27)
+                        .padding(2)
+                }
+                .frame(minWidth: 51, minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .ignore)
+            .accessibilityAddTraits(.isToggle)
+            .accessibilityValue(configuration.isOn ? "On" : "Off")
+            .accessibilityAction {
+                configuration.isOn.toggle()
+            }
+        }
     }
 }

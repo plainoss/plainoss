@@ -40,4 +40,5 @@
     <string name="action_done">OK</string>
     <string name="action_open_settings">Ouvrir les paramètres</string>
     <string name="action_try_again">Réessayer</string>
+    <string name="action_undo">Défaire</string>
 </resources>

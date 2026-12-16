@@ -76,11 +76,11 @@
     <string name="alert_vibrate_summary">超過すると短く 2 回振動</string>
     <string name="alert_chime">チャイム</string>
     <string name="alert_chime_summary">音楽の上に流れる控えめな音</string>
-    <string name="location_intro">GPS で測るあなたの速度。\nデータはスマホの外に出ません。</string>
+    <string name="location_intro">GPS で測るあなたの速度。\nデータは端末の外に出ません。</string>
     <string name="location_allow">位置情報を許可</string>
     <string name="location_fine_print">無料・オープンソース · 広告なし · アカウント不要</string>
     <string name="location_denied_title">速度の表示には位置情報が必要です</string>
-    <string name="location_denied_text">Speedometer は GPS から速度を読み取るため、位置情報がないと何も表示できません。位置情報がこのスマホの外に出ることはありません。</string>
+    <string name="location_denied_text">Speedometer は GPS から速度を読み取るため、位置情報がないと何も表示できません。位置情報がこの端末の外に出ることはありません。</string>
     <string name="location_approximate_title">速度の表示には正確な位置情報が必要です</string>
     <string name="location_approximate_text">おおよその位置情報は数キロ単位の精度しかなく、速度の測定には粗すぎます。Android で確認されたら「正確」を選んでください。</string>
     <string name="tape_in_10_s">10 秒後</string>
@@ -99,4 +99,6 @@
     <string name="trip_resume">再開</string>
     <string name="trip_end">終了</string>
     <string name="trip_resume_description">記録を再開、%1$s を記録済み</string>
+    <string name="stats_max_reset_done">最高速度をリセットしました</string>
+    <string name="speed_only_exit">コントロールを表示</string>
 </resources>

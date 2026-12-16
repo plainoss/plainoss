@@ -1,14 +1,9 @@
 package app.plainoss.speedometer.ui.trip
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -42,7 +37,6 @@ import app.plainoss.speedometer.trip.LabelRect
 import app.plainoss.speedometer.trip.SeriesPoint
 import app.plainoss.speedometer.trip.TripSummary
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
-import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.theme.NumeralStyle
 import app.plainoss.speedometer.ui.theme.SpeedColors
 import app.plainoss.speedometer.ui.theme.SpeedTheme
@@ -54,7 +48,7 @@ const val SPEED_CHART_TAG = "speed_chart"
  * Speed over the trip: the mean speed as an amber line over a soft area, the min..max of each
  * moment as a faint band, red shading where the alert was exceeded (with the line turning
  * red there), the limit as a dashed line, and the top speed marked. Axis labels use the
- * device's digits. The line draws in from the left once (not with reduced motion).
+ * device's digits and appear immediately.
  */
 @Composable
 fun SpeedChart(trip: TripSummary, unit: SpeedUnit, modifier: Modifier = Modifier) {
@@ -62,9 +56,6 @@ fun SpeedChart(trip: TripSummary, unit: SpeedUnit, modifier: Modifier = Modifier
     val format = rememberSpeedFormat()
     val density = LocalDensity.current
     val measurer = rememberTextMeasurer()
-    val reduced = rememberReducedMotion()
-    val reveal = remember(trip) { Animatable(if (reduced) 1f else 0f) }
-    LaunchedEffect(trip) { if (!reduced) reveal.animateTo(1f, tween(REVEAL_MS, easing = FastOutSlowInEasing)) }
 
     val spanMs = ChartScale.spanMs(trip)
     val limit = trip.limitMps?.let { unit.fromMps(it) }
@@ -105,7 +96,7 @@ fun SpeedChart(trip: TripSummary, unit: SpeedUnit, modifier: Modifier = Modifier
                 val x1 = maxOf(plot.x(segment.endOffsetMs), x0 + 1.dp.toPx())
                 drawRect(colors.red.copy(alpha = 0.16f), Offset(x0, plot.top), Size(x1 - x0, plot.bottom - plot.top))
             }
-            clipRect(right = plot.left + (plot.right - plot.left) * reveal.value + 8.dp.toPx()) {
+            clipRect(right = plot.right + 8.dp.toPx()) {
                 drawSeries(plot, trip.series, unit, colors, trip, mini = false)
             }
             val at = trip.maxAtOffsetMs
@@ -153,7 +144,7 @@ fun SpeedChart(trip: TripSummary, unit: SpeedUnit, modifier: Modifier = Modifier
                 }
                 drawText(layout, topLeft = Offset(spot.rect.left, spot.rect.top))
             }
-            if (showMax && reveal.value >= 0.98f) {
+            if (showMax) {
                 drawCircle(colors.background, 4.5.dp.toPx(), Offset(mx, my))
                 drawCircle(if (maxOver) colors.red else colors.amber, 4.5.dp.toPx(), Offset(mx, my), style = Stroke(2.dp.toPx()))
                 drawText(maxLayout, topLeft = Offset(maxRect.left, maxRect.top))
@@ -259,5 +250,3 @@ private fun DrawScope.drawSeries(plot: Plot, points: List<SeriesPoint>, unit: Sp
         }
     }
 }
-
-private const val REVEAL_MS = 700

@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.sp
 import app.plainoss.speedometer.R
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
+import app.plainoss.speedometer.ui.theme.TabularNumbers
 
 /** A full screen with a back button, a title and optional header [actions]; the content scrolls itself if needed. */
 @Composable
@@ -46,7 +47,7 @@ fun ScreenScaffold(
                     color = colors.ink,
                     modifier = Modifier.semantics { heading() },
                 )
-                if (subtitle != null) Text(subtitle, fontSize = 12.sp, color = colors.muted)
+                if (subtitle != null) Text(subtitle, style = TabularNumbers.copy(fontSize = 12.sp), color = colors.muted)
             }
             actions()
         }

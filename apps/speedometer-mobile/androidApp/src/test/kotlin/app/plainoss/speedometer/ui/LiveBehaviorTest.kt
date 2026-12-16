@@ -37,6 +37,8 @@ import app.plainoss.speedometer.ui.live.GPS_PILL_TAG
 import app.plainoss.speedometer.ui.live.HUD_BUTTON_TAG
 import app.plainoss.speedometer.ui.live.LiveCallbacks
 import app.plainoss.speedometer.ui.live.LiveScreen
+import app.plainoss.speedometer.ui.live.MAX_TILE_TAG
+import app.plainoss.speedometer.ui.live.MAX_UNDO_TAG
 import app.plainoss.speedometer.ui.live.STATS_HANDLE_TAG
 import app.plainoss.speedometer.ui.live.STATS_SHEET_TAG
 import app.plainoss.speedometer.ui.live.TRIP_BUTTON_TAG
@@ -203,5 +205,41 @@ class LiveBehaviorTest {
         }
         compose.onNodeWithTag(SUMMARY_SAVE_TAG).performScrollTo().performClick()
         assertTrue(saved)
+    }
+
+    @Test
+    fun maxTileTapResetSupportsUndo() {
+        val initial = Fixtures.ui(Fixtures.driving(72.0, limitKmh = 80))
+        val originalMax = initial.speed.trip.stats.maxMps
+        val actions = FakeActions(initial)
+        var ui by mutableStateOf(initial)
+        actions.onChange = { ui = it }
+
+        compose.setContent {
+            SpeedTheme { LiveScreen(ui, actions, LiveCallbacks()) }
+        }
+
+        compose.onNodeWithTag(STATS_HANDLE_TAG).performClick()
+        compose.onNodeWithTag(STATS_SHEET_TAG).assertIsDisplayed()
+        compose.onNodeWithTag(MAX_TILE_TAG).performClick()
+        assertTrue(actions.calls.contains("resetMax"))
+        compose.onNodeWithTag(MAX_UNDO_TAG).assertIsDisplayed()
+        compose.onNodeWithText("Undo").performClick()
+        assertEquals(originalMax, actions.ui.speed.trip.stats.maxMps, 1e-6)
+    }
+
+    @Test
+    fun speedOnlyShowsControlsFallback() {
+        val initial = Fixtures.ui(Fixtures.driving(72.0), app = AppSettings(speedOnly = true))
+        val actions = FakeActions(initial)
+        var ui by mutableStateOf(initial)
+        actions.onChange = { ui = it }
+
+        compose.setContent {
+            SpeedTheme { LiveScreen(ui, actions, LiveCallbacks()) }
+        }
+
+        compose.onNodeWithText("Show controls").assertIsDisplayed().performClick()
+        assertEquals(false, actions.ui.app.speedOnly)
     }
 }

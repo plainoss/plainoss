@@ -21,11 +21,10 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.Locale
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.plainoss.speedometer.platform.LocalSpeedPlatform
 import app.plainoss.speedometer.ui.format.uppercase
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.NumeralStyle
@@ -86,7 +85,7 @@ fun Badge(text: String, modifier: Modifier = Modifier, dim: Boolean = false) {
     )
 }
 
-/** A stat with an upper-case label over a big tabular value and a small unit. */
+/** A stat with a sentence-case label over a big tabular value and a small unit. */
 @Composable
 fun StatTile(
     label: String,
@@ -97,17 +96,17 @@ fun StatTile(
     compact: Boolean = false,
 ) {
     val colors = SpeedTheme.colors
+    val hasLatinUnit = unit?.any { it in 'A'..'Z' || it in 'a'..'z' } == true
+    val baseValueStyle = if (compact) NumeralStyle.copy(fontSize = 20.sp, lineHeight = 24.sp) else NumeralStyle.copy(fontSize = 26.sp, lineHeight = 30.sp)
     Column(
         modifier = modifier
             .background(colors.surface1, RoundedCornerShape(14.dp))
             .padding(horizontal = if (compact) 8.dp else 12.dp, vertical = 8.dp),
     ) {
         Text(
-            text = label.uppercase(Locale.current),
-            style = LabelStyle.copy(fontSize = 11.sp, letterSpacing = 1.sp),
+            text = label,
+            style = LabelStyle.copy(fontSize = 11.5.sp, letterSpacing = 0.2.sp),
             color = colors.muted,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
         )
         Text(
             text = buildAnnotatedString {
@@ -116,10 +115,8 @@ fun StatTile(
                     withStyle(SpanStyle(fontSize = 12.sp, color = colors.muted, fontWeight = FontWeight.Medium)) { append(" $unit") }
                 }
             },
-            style = if (compact) NumeralStyle.copy(fontSize = 20.sp, lineHeight = 24.sp) else NumeralStyle.copy(fontSize = 26.sp, lineHeight = 30.sp),
+            style = if (hasLatinUnit) baseValueStyle.copy(textDirection = TextDirection.Ltr) else baseValueStyle,
             color = if (dimmed) colors.muted else colors.ink,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
         )
     }
 }

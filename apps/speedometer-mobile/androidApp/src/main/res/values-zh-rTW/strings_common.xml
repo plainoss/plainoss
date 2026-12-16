@@ -34,4 +34,5 @@
     <string name="action_done">完成</string>
     <string name="action_open_settings">開啟設定</string>
     <string name="action_try_again">再試一次</string>
+    <string name="action_undo">復原</string>
 </resources>

@@ -26,7 +26,7 @@
     <string name="settings_auto_pause">Pausa automatica</string>
     <string name="settings_auto_pause_summary">Ferma il cronometro ai semafori e nel traffico</string>
     <string name="settings_save_history">Salva cronologia viaggi</string>
-    <string name="settings_save_history_summary">Conserva i viaggi terminati su questo telefono</string>
+    <string name="settings_save_history_summary">Conserva i viaggi terminati su questo dispositivo</string>
     <string name="settings_float">Float</string>
     <string name="settings_float_battery_title">Mantieni Float attivo</string>
     <string name="settings_float_battery_body">Alcuni telefoni chiudono le app in background per risparmiare batteria, e questo può fermare Float e la registrazione dei viaggi. In quel caso apri le impostazioni della batteria di Speedometer e scegli “Senza restrizioni” (su alcuni telefoni: “Non ottimizzare”).</string>
@@ -35,8 +35,8 @@
     <string name="settings_float_battery_open">Apri impostazioni batteria</string>
     <string name="settings_about">Informazioni</string>
     <string name="settings_about_privacy">Informazioni e privacy</string>
-    <string name="settings_about_summary">Niente pubblicità, nessun account, nulla lascia il telefono</string>
-    <string name="settings_privacy">La posizione viene letta dal GPS ed elaborata su questo telefono. Non viene caricato nulla, mai. Niente pubblicità, niente tracciamento, nessun account. I viaggi restano nella memoria del dispositivo finché non li elimini.</string>
+    <string name="settings_about_summary">Niente pubblicità, nessun account, nulla lascia il dispositivo</string>
+    <string name="settings_privacy">La posizione viene letta dal GPS ed elaborata su questo dispositivo. Non viene caricato nulla, mai. Niente pubblicità, niente tracciamento, nessun account. I viaggi restano nella memoria del dispositivo finché non li elimini.</string>
     <string name="settings_version">Versione %1$s</string>
     <string name="settings_license">Licenza</string>
     <string name="settings_source">Codice sorgente</string>

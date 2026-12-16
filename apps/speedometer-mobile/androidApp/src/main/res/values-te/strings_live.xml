@@ -76,11 +76,11 @@
     <string name="alert_vibrate_summary">పరిమితి దాటినప్పుడు రెండు చిన్న వైబ్రేషన్‌లు</string>
     <string name="alert_chime">శబ్దం</string>
     <string name="alert_chime_summary">మృదువైన శబ్దం, సంగీతం పైన కూడా వినిపిస్తుంది</string>
-    <string name="location_intro">మీ వేగం, GPS నుండి.\nఏదీ మీ ఫోన్ నుండి బయటకు వెళ్లదు.</string>
+    <string name="location_intro">మీ వేగం, GPS నుండి.\nఏదీ మీ పరికరం నుండి బయటకు వెళ్లదు.</string>
     <string name="location_allow">లొకేషన్‌ను అనుమతించండి</string>
     <string name="location_fine_print">ఉచితం, ఓపెన్ సోర్స్ · ప్రకటనలు లేవు · ఖాతా లేదు</string>
     <string name="location_denied_title">వేగానికి మీ లొకేషన్ అవసరం</string>
-    <string name="location_denied_text">Speedometer GPS నుండి వేగాన్ని చదువుతుంది, కాబట్టి లొకేషన్ లేకుండా చూపడానికి ఏమీ ఉండదు. మీ స్థానం ఎప్పటికీ ఈ ఫోన్ నుండి బయటకు వెళ్లదు.</string>
+    <string name="location_denied_text">Speedometer GPS నుండి వేగాన్ని చదువుతుంది, కాబట్టి లొకేషన్ లేకుండా చూపడానికి ఏమీ ఉండదు. మీ స్థానం ఎప్పటికీ ఈ పరికరం నుండి బయటకు వెళ్లదు.</string>
     <string name="location_approximate_title">వేగానికి ఖచ్చితమైన లొకేషన్ అవసరం</string>
     <string name="location_approximate_text">సుమారు లొకేషన్ కొన్ని కిలోమీటర్ల వరకు మాత్రమే ఖచ్చితంగా ఉంటుంది, ఇది వేగాన్ని కొలవడానికి సరిపోదు. Android అడిగినప్పుడు “ఖచ్చితమైనది” ఎంచుకోండి.</string>
     <string name="tape_in_10_s">10 సె. తర్వాత</string>
@@ -101,4 +101,6 @@
     <string name="trip_resume">కొనసాగించు</string>
     <string name="trip_end">ముగించు</string>
     <string name="trip_resume_description">ట్రిప్‌ను కొనసాగించండి, %1$s నమోదైంది</string>
+    <string name="stats_max_reset_done">గరిష్ఠ వేగం రీసెట్ చేయబడింది</string>
+    <string name="speed_only_exit">నియంత్రణలు చూపు</string>
 </resources>

@@ -126,12 +126,13 @@ final class SpeedometerSnapshotTests: XCTestCase {
     @MainActor
     func testStandardSnapshotMatrixAndAccessibility() throws {
         let ui = makeUiState(style: .dial)
+        let enUsLocale = Locale(identifier: "en_US")
         let arLocale = Locale(identifier: "ar")
 
         for device in SnapshotDevice.allCases {
             var captured: [String: Data] = [:]
             for preset in SnapshotPreset.standardMatrix {
-                let locale = (preset.name == "rtl") ? arLocale : Locale(identifier: "en")
+                let locale = (preset.name == "rtl") ? arLocale : enUsLocale
                 let url = try SnapshotHarness.capture(
                     name: "speedometer",
                     device: device,
@@ -176,6 +177,8 @@ final class SpeedometerSnapshotTests: XCTestCase {
             ("04-ambient", ambientUi),
         ]
 
+        let enUsLocale = Locale(identifier: "en_US")
+
         for device in SnapshotDevice.allCases {
             for (name, st) in shots {
                 try SnapshotHarness.capture(name: name, device: device, preset: .dark, testCase: self) {
@@ -190,6 +193,7 @@ final class SpeedometerSnapshotTests: XCTestCase {
                         onOpenAppSettings: {},
                         onOpenLocationSettings: {}
                     )
+                    .environment(\.locale, enUsLocale)
                 }
             }
             try SnapshotHarness.capture(name: "05-trip-detail", device: device, preset: .dark, testCase: self) {
@@ -204,12 +208,18 @@ final class SpeedometerSnapshotTests: XCTestCase {
                     )
                 }
                 .environment(\.speedColors, .trueBlack)
+                .environment(\.locale, enUsLocale)
+                .observeReduceMotion()
+                .adaptiveWindowWidthClass()
             }
             try SnapshotHarness.capture(name: "06-settings", device: device, preset: .dark, testCase: self) {
                 NavigationStack {
                     SettingsView(ui: dialUi, onAction: { _ in })
                 }
                 .environment(\.speedColors, .trueBlack)
+                .environment(\.locale, enUsLocale)
+                .observeReduceMotion()
+                .adaptiveWindowWidthClass()
             }
             try SnapshotHarness.capture(name: "07-paused-trip", device: device, preset: .dark, testCase: self) {
                 SpeedometerRootView(
@@ -223,6 +233,7 @@ final class SpeedometerSnapshotTests: XCTestCase {
                     onOpenAppSettings: {},
                     onOpenLocationSettings: {}
                 )
+                .environment(\.locale, enUsLocale)
             }
         }
     }

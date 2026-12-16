@@ -20,7 +20,7 @@
     <string name="gauge_tape">Tape</string>
     <string name="gauge_ambient">Ambient</string>
     <string name="gauge_dot_description">%1$s gauge</string>
-    <string name="limit_label">LIMIT %1$s</string>
+    <string name="limit_label">Limit %1$s</string>
     <string name="over_by">+%1$s over</string>
     <string name="limit_bar_off_description">Speed alert off. Set speed alert.</string>
     <string name="limit_bar_description">Speed alert at %1$s. Change speed alert.</string>
@@ -76,11 +76,11 @@
     <string name="alert_vibrate_summary">Two short pulses when you go over</string>
     <string name="alert_chime">Chime</string>
     <string name="alert_chime_summary">A soft tone, plays over music</string>
-    <string name="location_intro">Your speed, from GPS.\nNothing leaves your phone.</string>
+    <string name="location_intro">Your speed, from GPS.\nNothing leaves your device.</string>
     <string name="location_allow">Allow location</string>
     <string name="location_fine_print">Free and open source · No ads · No account</string>
     <string name="location_denied_title">Speed needs your location</string>
-    <string name="location_denied_text">Speedometer reads speed from GPS, so without location it has nothing to show. Your position never leaves this phone.</string>
+    <string name="location_denied_text">Speedometer reads speed from GPS, so without location it has nothing to show. Your position never leaves this device.</string>
     <string name="location_approximate_title">Speed needs precise location</string>
     <string name="location_approximate_text">Approximate location is only accurate to a few kilometres, which is too coarse to measure speed. Choose “Precise” when Android asks.</string>
     <string name="tape_in_10_s">In 10 s</string>
@@ -101,4 +101,6 @@
     <string name="trip_resume">Resume</string>
     <string name="trip_end">End</string>
     <string name="trip_resume_description">Resume trip, %1$s recorded</string>
+    <string name="stats_max_reset_done">Max speed reset</string>
+    <string name="speed_only_exit">Show controls</string>
 </resources>

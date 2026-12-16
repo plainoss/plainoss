@@ -17,13 +17,13 @@
     <string name="summary_keep">Conserva</string>
     <string name="summary_discard_title">Scartare questo viaggio?</string>
     <string name="summary_delete_title">Eliminare questo viaggio?</string>
-    <string name="summary_confirm_body">Verrà rimosso da questo telefono. L\'operazione non può essere annullata.</string>
+    <string name="summary_confirm_body">Verrà rimosso da questo dispositivo. L\'operazione non può essere annullata.</string>
     <string name="summary_saved">Salvato</string>
     <string name="summary_trivial_title">Viaggio molto breve</string>
     <string name="summary_trivial_body">Meno di 50 m o 10 secondi in movimento. Probabilmente non serve conservarlo.</string>
     <string name="summary_history_off">La cronologia viaggi è disattivata, quindi questo viaggio non verrà conservato.</string>
-    <string name="summary_on_device">Memorizzato solo su questo telefono</string>
-    <string name="trip_not_found">Questo viaggio non è più su questo telefono.</string>
+    <string name="summary_on_device">Memorizzato solo su questo dispositivo</string>
+    <string name="trip_not_found">Questo viaggio non è più su questo dispositivo.</string>
     <string name="chart_legend_speed">Velocità</string>
     <string name="chart_legend_range">Intervallo</string>
     <string name="chart_legend_over">Oltre il limite</string>
@@ -34,9 +34,9 @@
     <string name="chart_description_over">Oltre il limite per %1$s.</string>
     <string name="chart_empty">Nessuna velocità registrata</string>
     <string name="history_title">Cronologia</string>
-    <string name="history_subtitle">Solo su questo telefono · nessun account, nessun cloud</string>
+    <string name="history_subtitle">Solo su questo dispositivo · nessun account, nessun cloud</string>
     <string name="history_empty_title">Ancora nessun viaggio</string>
-    <string name="history_empty_body">I viaggi terminati compaiono qui. Restano su questo telefono.</string>
+    <string name="history_empty_body">I viaggi terminati compaiono qui. Restano su questo dispositivo.</string>
     <string name="history_off">La cronologia viaggi è disattivata. I nuovi viaggi non vengono salvati.</string>
     <string name="history_delete_all">Elimina tutto</string>
     <plurals name="history_delete_all_title">
@@ -54,4 +54,5 @@
     <string name="duration_minutes">%1$s min</string>
     <string name="duration_hours_minutes">%1$s h %2$s min</string>
     <string name="duration_seconds">%1$s s</string>
+    <string name="over_limit_badge">Oltre</string>
 </resources>

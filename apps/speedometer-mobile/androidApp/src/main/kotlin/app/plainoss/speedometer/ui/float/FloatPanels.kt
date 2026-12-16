@@ -48,7 +48,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -60,13 +59,13 @@ import app.plainoss.speedometer.format.SpeedFormat
 import app.plainoss.speedometer.gauge.GaugeModel
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
 import app.plainoss.speedometer.ui.format.spokenSpeed
-import app.plainoss.speedometer.ui.format.uppercase
 import app.plainoss.speedometer.ui.gauge.SPEED_TWEEN_MS
 import app.plainoss.speedometer.ui.gauge.SpeedBar
 import app.plainoss.speedometer.ui.gauge.animatedSpeed
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.NumeralStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
+import app.plainoss.speedometer.ui.theme.TabularNumbers
 
 const val FLOAT_CARD_TAG = "float_card"
 const val FLOAT_STYLE_TAG = "float_style"
@@ -148,10 +147,10 @@ fun FloatCard(
                     .semantics { contentDescription = spoken },
             )
             Text(
-                format.speedSymbol(model.unit).uppercase(Locale.current),
+                format.speedSymbol(model.unit),
                 Modifier.alignByBaseline().clearAndSetSemantics { },
                 color = if (blank) colors.dim else colors.muted,
-                style = LabelStyle.copy(fontSize = 13.sp, letterSpacing = 0.8.sp),
+                style = LabelStyle.copy(fontSize = 13.sp, letterSpacing = 0.2.sp),
                 maxLines = 1,
             )
             if (over) {
@@ -172,7 +171,7 @@ fun FloatCard(
             Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text(limitText, color = colors.muted, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+            Text(limitText, color = colors.muted, style = MaterialTheme.typography.labelMedium.merge(TabularNumbers), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
             Text(
                 stringResource(R.string.float_card_trip, tripDistance),
                 Modifier.padding(start = 8.dp),

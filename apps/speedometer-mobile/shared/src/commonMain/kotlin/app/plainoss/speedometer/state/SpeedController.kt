@@ -75,6 +75,7 @@ sealed interface SpeedUiAction {
     data class SetAutoTrip(val on: Boolean) : SpeedUiAction
     data class SetAutoPause(val on: Boolean) : SpeedUiAction
     data object ResetMax : SpeedUiAction
+    data class RestoreMax(val maxMps: Double, val maxAtOffsetMs: Long?) : SpeedUiAction
     data class SetSpeedOnly(val on: Boolean) : SpeedUiAction
     data class SetTrueBlack(val on: Boolean) : SpeedUiAction
     data class SetKeepScreenOn(val on: Boolean) : SpeedUiAction
@@ -163,6 +164,7 @@ class SpeedController(
             is SpeedUiAction.SetAutoTrip -> session.update { SpeedActions.setAutoTrip(it, action.on) }
             is SpeedUiAction.SetAutoPause -> session.update { SpeedActions.setAutoPause(it, action.on) }
             SpeedUiAction.ResetMax -> session.update(SpeedActions::resetMax)
+            is SpeedUiAction.RestoreMax -> session.update { SpeedActions.restoreMax(it, action.maxMps, action.maxAtOffsetMs) }
             is SpeedUiAction.SetSpeedOnly -> session.updateApp { it.copy(speedOnly = action.on) }
             is SpeedUiAction.SetTrueBlack -> session.updateApp { it.copy(trueBlack = action.on) }
             is SpeedUiAction.SetKeepScreenOn -> session.updateApp { it.copy(keepScreenOn = action.on) }

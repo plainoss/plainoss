@@ -10,7 +10,7 @@ struct HudView: View {
     let onExit: () -> Void
 
     @Environment(\.speedColors) private var baseColors
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.plainReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var mirrored = true
@@ -55,11 +55,8 @@ struct HudView: View {
             .scaleEffect(x: mirrored ? -1 : 1, y: 1)
             .animation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.8), value: mirrored)
             .contentShape(Rectangle())
-            .onTapGesture(count: 2) {
-                flipMirror()
-            }
-            .onTapGesture(count: 1) {
-                revealControls()
+            .onTapGesture {
+                toggleControls()
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(SpeedStrings.localized("hud_area_description"))
@@ -124,7 +121,7 @@ struct HudView: View {
                     }
                     .buttonStyle(.plain)
                 }
-                .opacity(controlsBright ? 1.0 : 0.28)
+                .opacity(controlsBright ? 1.0 : 0.80)
                 .animation(reduceMotion ? nil : .easeInOut(duration: 0.35), value: controlsBright)
             }
             .padding(.horizontal, 24)
@@ -159,6 +156,15 @@ struct HudView: View {
             hideControlsTask?.cancel()
             hideToastTask?.cancel()
             IosSpeedometer.shared.brightnessManager.setBrightness(level: nil)
+        }
+    }
+
+    private func toggleControls() {
+        if controlsBright {
+            hideControlsTask?.cancel()
+            controlsBright = false
+        } else {
+            revealControls()
         }
     }
 

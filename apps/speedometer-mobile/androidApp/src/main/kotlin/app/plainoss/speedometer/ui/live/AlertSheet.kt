@@ -5,13 +5,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -27,7 +24,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.plainoss.speedometer.R
@@ -35,7 +31,6 @@ import app.plainoss.speedometer.state.SpeedSettings
 import app.plainoss.speedometer.ui.components.AppIcons
 import app.plainoss.speedometer.ui.components.SwitchRow
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
-import app.plainoss.speedometer.ui.format.uppercase
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.NumeralStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
@@ -73,13 +68,13 @@ fun AlertSheet(settings: SpeedSettings, actions: AlertSheetActions, onDismiss: (
                 .padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            AlertContent(settings, actions, onDismiss)
+            AlertContent(settings, actions)
         }
     }
 }
 
 @Composable
-private fun AlertContent(settings: SpeedSettings, actions: AlertSheetActions, onDismiss: () -> Unit) {
+private fun AlertContent(settings: SpeedSettings, actions: AlertSheetActions) {
     val colors = SpeedTheme.colors
     val format = rememberSpeedFormat()
     val unit = settings.unit
@@ -113,8 +108,8 @@ private fun AlertContent(settings: SpeedSettings, actions: AlertSheetActions, on
         )
         if (on) {
             Text(
-                text = " " + format.speedSymbol(unit).uppercase(Locale.current),
-                style = LabelStyle.copy(fontSize = 15.sp),
+                text = " " + format.speedSymbol(unit),
+                style = LabelStyle.copy(fontSize = 15.sp, letterSpacing = 0.2.sp),
                 color = colors.muted,
                 modifier = Modifier.padding(bottom = 10.dp),
             )
@@ -122,7 +117,7 @@ private fun AlertContent(settings: SpeedSettings, actions: AlertSheetActions, on
     }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         IconButton(onClick = { actions.stepLimit(-1) }, enabled = on) {
-            Icon(AppIcons.Minus, stringResource(R.string.alert_lower), tint = colors.ink)
+            Icon(AppIcons.Minus, stringResource(R.string.alert_lower), tint = if (on) colors.ink else colors.dim)
         }
         RulerDial(
             value = limit ?: unit.defaultLimit,
@@ -134,7 +129,7 @@ private fun AlertContent(settings: SpeedSettings, actions: AlertSheetActions, on
             modifier = Modifier.weight(1f).height(72.dp),
         )
         IconButton(onClick = { actions.stepLimit(1) }, enabled = on) {
-            Icon(AppIcons.Plus, stringResource(R.string.alert_raise), tint = colors.ink)
+            Icon(AppIcons.Plus, stringResource(R.string.alert_raise), tint = if (on) colors.ink else colors.dim)
         }
     }
     Text(
@@ -156,11 +151,4 @@ private fun AlertContent(settings: SpeedSettings, actions: AlertSheetActions, on
         checked = settings.alertChime,
         onCheckedChange = actions.setChime,
     )
-    Button(
-        onClick = onDismiss,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(top = 6.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = colors.amber, contentColor = colors.onAmber),
-    ) {
-        Text(stringResource(R.string.action_done), style = LabelStyle.copy(fontSize = 16.sp))
-    }
 }

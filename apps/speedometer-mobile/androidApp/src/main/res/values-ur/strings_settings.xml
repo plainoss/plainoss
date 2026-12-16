@@ -26,7 +26,7 @@
     <string name="settings_auto_pause">خودکار وقفہ</string>
     <string name="settings_auto_pause_summary">سگنل اور ٹریفک میں گھڑی روکیں</string>
     <string name="settings_save_history">ٹرپ ہسٹری محفوظ کریں</string>
-    <string name="settings_save_history_summary">مکمل ٹرپس اس فون پر رکھیں</string>
+    <string name="settings_save_history_summary">مکمل ٹرپس اس آلے پر رکھیں</string>
     <string name="settings_float">Float</string>
     <string name="settings_float_battery_title">Float چلتا رکھیں</string>
     <string name="settings_float_battery_body">کچھ فون بیٹری بچانے کے لیے پس منظر میں ایپس بند کر دیتے ہیں، جس سے Float اور ٹرپ ریکارڈنگ رک سکتی ہے۔ ایسا ہو تو Speedometer کی بیٹری ترتیبات کھولیں اور ”غیر محدود“ منتخب کریں (کچھ فونز پر: ”آپٹمائز نہ کریں“)۔</string>
@@ -35,8 +35,8 @@
     <string name="settings_float_battery_open">بیٹری ترتیبات کھولیں</string>
     <string name="settings_about">تعارف</string>
     <string name="settings_about_privacy">تعارف اور رازداری</string>
-    <string name="settings_about_summary">کوئی اشتہار نہیں، کوئی اکاؤنٹ نہیں، کچھ بھی فون سے باہر نہیں جاتا</string>
-    <string name="settings_privacy">مقام GPS سے پڑھا جاتا ہے اور اسی فون پر پروسیس ہوتا ہے۔ کچھ بھی کبھی اپ لوڈ نہیں ہوتا۔ کوئی اشتہار نہیں، کوئی ٹریکنگ نہیں، کوئی اکاؤنٹ نہیں۔ ٹرپس آلے کے اسٹوریج میں رہتے ہیں جب تک آپ انہیں حذف نہ کریں۔</string>
+    <string name="settings_about_summary">کوئی اشتہار نہیں، کوئی اکاؤنٹ نہیں، کچھ بھی آلے سے باہر نہیں جاتا</string>
+    <string name="settings_privacy">مقام GPS سے پڑھا جاتا ہے اور اسی آلے پر پروسیس ہوتا ہے۔ کچھ بھی کبھی اپ لوڈ نہیں ہوتا۔ کوئی اشتہار نہیں، کوئی ٹریکنگ نہیں، کوئی اکاؤنٹ نہیں۔ ٹرپس آلے کے اسٹوریج میں رہتے ہیں جب تک آپ انہیں حذف نہ کریں۔</string>
     <string name="settings_version">ورژن %1$s</string>
     <string name="settings_license">لائسنس</string>
     <string name="settings_source">سورس کوڈ</string>

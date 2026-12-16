@@ -1,3 +1,4 @@
+import PlainOssUI
 import SpeedometerShared
 import SwiftUI
 
@@ -32,7 +33,7 @@ struct BlankSpeedView: View {
     let ringDiameter: CGFloat
 
     @Environment(\.speedColors) private var colors
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.plainReduceMotion) private var reduceMotion
     @State private var pulse = false
 
     var body: some View {
@@ -61,10 +62,11 @@ struct DigitsGaugeView: View {
 
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.plainReduceMotion) private var reduceMotion
 
     var body: some View {
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
         let blank = model.speed == nil
         let speedInt = model.speed?.intValue
         let text = speedInt.map { formatter.int($0) } ?? SpeedFormat.companion.BLANK
@@ -75,16 +77,17 @@ struct DigitsGaugeView: View {
         GeometryReader { geo in
             let w = geo.size.width
             let h = geo.size.height
-            let digitSize = max(56, min(h * 0.48, w * 0.42))
-            let unitSize = max(14, min(digitSize * 0.16, 24))
-            VStack(spacing: 4) {
-                Spacer(minLength: 4)
+            let compact = w < 180 || h < 200
+            let digitSize = compact ? max(22, min(h * 0.44, w * 0.46)) : max(56, min(h * 0.48, w * 0.42))
+            let unitSize = compact ? max(9, min(digitSize * 0.24, 13)) : max(14, min(digitSize * 0.16, 24))
+            VStack(spacing: compact ? 2 : 4) {
+                Spacer(minLength: 2)
                 ZStack {
                     if blank {
                         BlankSpeedView(
                             acquiring: model.acquiring,
                             dashColor: colors.dim,
-                            dashHeight: max(5, digitSize * 0.06),
+                            dashHeight: max(3, digitSize * 0.06),
                             ringDiameter: min(w, h) * 0.48
                         )
                     } else {
@@ -100,15 +103,15 @@ struct DigitsGaugeView: View {
                 .accessibilityLabel(spoken)
 
                 HStack(spacing: 8) {
-                    Text(formatter.speedSymbol(model.unit).uppercased(with: locale))
+                    Text(formatter.speedSymbol(model.unit))
                         .font(SpeedTypography.label(size: unitSize, weight: .semibold))
-                        .tracking(1.2)
+                        .tracking(compact ? 0.3 : 0.6)
                         .foregroundStyle(unitColor)
-                    if model.over && !model.dimmed {
+                    if model.over && !model.dimmed && !compact {
                         OverBadge(overBy: Int(model.overBy), formatter: formatter)
                     }
                 }
-                Spacer(minLength: 4)
+                Spacer(minLength: 2)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
@@ -120,10 +123,11 @@ struct DialGaugeView: View {
 
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.plainReduceMotion) private var reduceMotion
 
     var body: some View {
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
         let blank = model.speed == nil
         let speedInt = model.speed?.intValue
         let text = speedInt.map { formatter.int($0) } ?? SpeedFormat.companion.BLANK
@@ -261,10 +265,10 @@ struct DialGaugeView: View {
                             .contentTransition(reduceMotion ? .identity : .numericText())
                     }
                     HStack(spacing: 6) {
-                        Text(formatter.speedSymbol(model.unit).uppercased(with: locale))
-                            .font(SpeedTypography.label(size: max(9, side * 0.045), weight: .semibold))
+                        Text(formatter.speedSymbol(model.unit))
+                            .font(SpeedTypography.label(size: max(8, side * 0.045), weight: .semibold))
                             .foregroundStyle(unitColor)
-                        if model.over && !model.dimmed {
+                        if model.over && !model.dimmed && side >= 160 {
                             OverBadge(overBy: Int(model.overBy), formatter: formatter)
                         }
                     }
@@ -288,10 +292,11 @@ struct TapeGaugeView: View {
 
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.plainReduceMotion) private var reduceMotion
 
     var body: some View {
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
         let blank = model.speed == nil
         let speedInt = model.speed?.intValue
         let text = speedInt.map { formatter.int($0) } ?? SpeedFormat.companion.BLANK
@@ -302,33 +307,40 @@ struct TapeGaugeView: View {
         GeometryReader { geo in
             let w = geo.size.width
             let h = geo.size.height
+            let compact = w < 180 || h < 200
             let halfSpan = max(20.0, Double(model.scale.fullScale) * 0.25)
             let step = max(1, Int(model.scale.minorStep))
             let ticks = GaugeMath.shared.tapeTicks(center: centerValue, halfSpan: halfSpan, step: Int32(step), floor: 0)
 
-            VStack(spacing: 10) {
-                // Compass heading bar
-                HStack {
-                    if let heading = model.headingDeg?.doubleValue {
-                        Text(formatter.heading(heading))
-                            .font(SpeedTypography.label(size: 13, weight: .semibold))
-                            .foregroundStyle(model.headingStale ? colors.muted : colors.ink)
-                    } else {
-                        Text("—")
-                            .font(SpeedTypography.label(size: 13, weight: .semibold))
-                            .foregroundStyle(colors.dim)
+            VStack(spacing: compact ? 0 : 10) {
+                if !compact {
+                    // Compass heading bar
+                    HStack(spacing: 6) {
+                        if let heading = model.headingDeg?.doubleValue {
+                            Text(formatter.heading(heading))
+                                .font(SpeedTypography.label(size: 13, weight: .semibold))
+                                .foregroundStyle(model.headingStale ? colors.muted : colors.ink)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                        } else {
+                            Text("—")
+                                .font(SpeedTypography.label(size: 13, weight: .semibold))
+                                .foregroundStyle(colors.dim)
+                        }
+                        Spacer(minLength: 4)
+                        if let alt = model.altitudeM?.doubleValue {
+                            let converted = Int(Units.shared.altitude(meters: alt, unit: model.unit.altitudeUnit))
+                            Text(SpeedStrings.formatted("tape_altitude", formatter.withUnit(number: formatter.int(converted), symbol: formatter.lengthSymbol(model.unit.altitudeUnit))))
+                                .font(SpeedTypography.label(size: 13, weight: .medium))
+                                .foregroundStyle(colors.muted)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                        }
                     }
-                    Spacer()
-                    if let alt = model.altitudeM?.doubleValue {
-                        let converted = Int(Units.shared.altitude(meters: alt, unit: model.unit.altitudeUnit))
-                        Text(SpeedStrings.formatted("tape_altitude", formatter.int(converted) + " " + formatter.lengthSymbol(model.unit.altitudeUnit)))
-                            .font(SpeedTypography.label(size: 13, weight: .medium))
-                            .foregroundStyle(colors.muted)
-                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .background(colors.surface1, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 8)
-                .background(colors.surface1, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
 
                 // Speed tape + central readout
                 ZStack {
@@ -351,7 +363,7 @@ struct TapeGaugeView: View {
                         }
 
                         // Trend vector
-                        if let spdMps = model.speedMps?.doubleValue, let accel = model.accelMps2?.doubleValue, abs(accel) > 0.12 {
+                        if !compact, let spdMps = model.speedMps?.doubleValue, let accel = model.accelMps2?.doubleValue, abs(accel) > 0.12 {
                             let pred = GaugeMath.shared.predicted(speed: spdMps, accelPerSecond: accel)
                             let predUnit = model.unit.fromMps(mps: pred)
                             let tipY = max(12, min(size.height - 12, midY - CGFloat(predUnit - centerValue) * pxPerUnit))
@@ -366,14 +378,14 @@ struct TapeGaugeView: View {
                             let y = midY - CGFloat(v - centerValue) * pxPerUnit
                             guard y >= 8 && y <= size.height - 8 else { continue }
                             let major = t.intValue % Int(model.scale.majorStep) == 0
-                            let tickW: CGFloat = major ? 28 : 14
+                            let tickW: CGFloat = compact ? (major ? 14 : 7) : (major ? 28 : 14)
                             var line = Path()
-                            line.move(to: CGPoint(x: size.width * 0.26, y: y))
-                            line.addLine(to: CGPoint(x: size.width * 0.26 + tickW, y: y))
-                            ctx.stroke(line, with: .color(major ? colors.ink.opacity(0.75) : colors.dim), lineWidth: major ? 2 : 1)
+                            line.move(to: CGPoint(x: size.width * (compact ? 0.14 : 0.26), y: y))
+                            line.addLine(to: CGPoint(x: size.width * (compact ? 0.14 : 0.26) + tickW, y: y))
+                            ctx.stroke(line, with: .color(major ? colors.ink.opacity(0.75) : colors.dim), lineWidth: major ? (compact ? 1.5 : 2) : 1)
 
                             let closeToLimit = limitValue.map { abs(v - $0) < Double(model.scale.labelStep) * 0.25 } ?? false
-                            if t.intValue % Int(model.scale.labelStep) == 0 && !closeToLimit {
+                            if !compact && t.intValue % Int(model.scale.labelStep) == 0 && !closeToLimit {
                                 let label = ctx.resolve(
                                     Text(formatter.int(Int(t.intValue)))
                                         .font(SpeedTypography.numeral(size: 14, weight: .medium))
@@ -386,38 +398,65 @@ struct TapeGaugeView: View {
                     .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: centerValue)
 
                     // Central window pill
-                    HStack(spacing: 8) {
-                        if blank {
-                            BlankSpeedView(acquiring: model.acquiring, dashColor: colors.dim, dashHeight: 4, ringDiameter: 44)
-                        } else {
-                            Text(text)
-                                .font(SpeedTypography.numeral(size: min(56, max(36, h * 0.16)), weight: .bold))
-                                .foregroundStyle(model.dimmed ? colors.dim : (model.over ? colors.red : colors.ink))
-                                .contentTransition(reduceMotion ? .identity : .numericText())
-                        }
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(formatter.speedSymbol(model.unit).uppercased(with: locale))
-                                .font(SpeedTypography.label(size: 13, weight: .semibold))
+                    if compact {
+                        VStack(spacing: 1) {
+                            if blank {
+                                BlankSpeedView(acquiring: model.acquiring, dashColor: colors.dim, dashHeight: 3, ringDiameter: 28)
+                            } else {
+                                Text(text)
+                                    .font(SpeedTypography.numeral(size: max(18, min(28, h * 0.26)), weight: .bold))
+                                    .foregroundStyle(model.dimmed ? colors.dim : (model.over ? colors.red : colors.ink))
+                                    .minimumScaleFactor(0.7)
+                                    .lineLimit(1)
+                            }
+                            Text(formatter.speedSymbol(model.unit))
+                                .font(SpeedTypography.label(size: 8.5, weight: .semibold))
                                 .foregroundStyle(colors.muted)
-                            if let lim = model.limit?.intValue {
-                                Text("\(SpeedStrings.localized("tape_limit")) \(formatter.int(lim))")
-                                    .font(SpeedTypography.label(size: 11, weight: .medium))
-                                    .foregroundStyle(model.over ? colors.red : colors.muted)
+                                .lineLimit(1)
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(colors.surface2, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .strokeBorder(model.over && !model.dimmed ? colors.red : colors.amber.opacity(0.65), lineWidth: 1.2)
+                        )
+                    } else {
+                        HStack(spacing: 8) {
+                            if blank {
+                                BlankSpeedView(acquiring: model.acquiring, dashColor: colors.dim, dashHeight: 4, ringDiameter: 44)
+                            } else {
+                                Text(text)
+                                    .font(SpeedTypography.numeral(size: min(56, max(32, h * 0.16)), weight: .bold))
+                                    .foregroundStyle(model.dimmed ? colors.dim : (model.over ? colors.red : colors.ink))
+                                    .contentTransition(reduceMotion ? .identity : .numericText())
+                            }
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(formatter.speedSymbol(model.unit))
+                                    .font(SpeedTypography.label(size: 13, weight: .semibold))
+                                    .foregroundStyle(colors.muted)
+                                    .lineLimit(1)
+                                if let lim = model.limit?.intValue {
+                                    Text("\(SpeedStrings.localized("tape_limit")) \(formatter.int(lim))")
+                                        .font(SpeedTypography.label(size: 11, weight: .medium))
+                                        .foregroundStyle(model.over ? colors.red : colors.muted)
+                                        .lineLimit(1)
+                                }
                             }
                         }
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 10)
+                        .background(colors.surface2, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                .strokeBorder(model.over && !model.dimmed ? colors.red : colors.amber.opacity(0.65), lineWidth: 1.5)
+                        )
+                        .accessibilityElement(children: .combine)
+                        .accessibilityLabel(spoken)
                     }
-                    .padding(.horizontal, 18)
-                    .padding(.vertical, 10)
-                    .background(colors.surface2, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .strokeBorder(model.over && !model.dimmed ? colors.red : colors.amber.opacity(0.65), lineWidth: 1.5)
-                    )
-                    .accessibilityElement(children: .combine)
-                    .accessibilityLabel(spoken)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(colors.surface1.opacity(0.5), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                .background(colors.surface1.opacity(0.5), in: RoundedRectangle(cornerRadius: compact ? 14 : 24, style: .continuous))
                 .frame(width: min(w, 420))
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -430,10 +469,11 @@ struct AmbientGaugeView: View {
 
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.plainReduceMotion) private var reduceMotion
 
     var body: some View {
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
         let blank = model.speed == nil
         let speedInt = model.speed?.intValue
         let text = speedInt.map { formatter.int($0) } ?? SpeedFormat.companion.BLANK
@@ -445,7 +485,12 @@ struct AmbientGaugeView: View {
         }()
 
         GeometryReader { geo in
-            let side = min(geo.size.width, geo.size.height)
+            let w = geo.size.width
+            let h = geo.size.height
+            let side = min(w, h)
+            let compact = w < 180 || h < 200
+            let digitSize = compact ? max(22, min(h * 0.44, w * 0.48)) : max(68, side * 0.36)
+            let unitSize = compact ? max(9, min(digitSize * 0.24, 13)) : 16
             ZStack {
                 RadialGradient(
                     colors: [haloColor.opacity(blank ? 0.14 : (model.over ? 0.34 : 0.24)), haloColor.opacity(0.0)],
@@ -455,21 +500,23 @@ struct AmbientGaugeView: View {
                 )
                 .animation(reduceMotion ? nil : .easeInOut(duration: 0.45), value: model.over)
 
-                VStack(spacing: 8) {
+                VStack(spacing: compact ? 2 : 8) {
                     if blank {
-                        BlankSpeedView(acquiring: model.acquiring, dashColor: colors.dim, dashHeight: 6, ringDiameter: side * 0.42)
+                        BlankSpeedView(acquiring: model.acquiring, dashColor: colors.dim, dashHeight: compact ? 3 : 6, ringDiameter: side * 0.42)
                     } else {
                         Text(text)
-                            .font(SpeedTypography.numeral(size: max(68, side * 0.36), weight: .bold))
+                            .font(SpeedTypography.numeral(size: digitSize, weight: .bold))
                             .foregroundStyle(model.dimmed ? colors.dim : (model.over ? colors.red : colors.ink))
+                            .minimumScaleFactor(0.6)
+                            .lineLimit(1)
                             .contentTransition(reduceMotion ? .identity : .numericText())
                     }
-                    Text(formatter.speedSymbol(model.unit).uppercased(with: locale))
-                        .font(SpeedTypography.label(size: 16, weight: .semibold))
-                        .tracking(1.4)
-                        .foregroundStyle(blank || model.dimmed ? colors.dim : colors.muted)
+                    Text(formatter.speedSymbol(model.unit))
+                        .font(SpeedTypography.label(size: unitSize, weight: .semibold))
+                        .tracking(compact ? 0.3 : 0.6)
+                        .foregroundStyle(blank || model.dimmed ? colors.dim : colors.ink.opacity(0.85))
 
-                    if let limit = model.limit?.intValue, let speed = speedInt {
+                    if !compact, let limit = model.limit?.intValue, let speed = speedInt {
                         let diff = speed - limit
                         let deltaText: String = {
                             if diff == 0 { return SpeedStrings.localized("ambient_at_limit") }
@@ -478,7 +525,7 @@ struct AmbientGaugeView: View {
                         }()
                         Text(deltaText)
                             .font(SpeedTypography.label(size: 15, weight: .semibold))
-                            .foregroundStyle(diff > 0 ? colors.red : colors.muted)
+                            .foregroundStyle(diff > 0 ? colors.red : colors.ink.opacity(0.88))
                             .padding(.top, 4)
                     }
                 }

@@ -17,13 +17,13 @@
     <string name="summary_keep">ठेवा</string>
     <string name="summary_discard_title">ही ट्रिप टाकून द्यायची?</string>
     <string name="summary_delete_title">ही ट्रिप हटवायची?</string>
-    <string name="summary_confirm_body">ती या फोनवरून काढली जाईल. हे पूर्ववत करता येणार नाही.</string>
+    <string name="summary_confirm_body">ती या डिव्हाइसवरून काढली जाईल. हे पूर्ववत करता येणार नाही.</string>
     <string name="summary_saved">सेव्ह केली</string>
     <string name="summary_trivial_title">खूप लहान ट्रिप</string>
     <string name="summary_trivial_body">50 मी किंवा 10 सेकंदांपेक्षा कमी हालचाल. बहुधा ती ठेवण्याची गरज नाही.</string>
     <string name="summary_history_off">ट्रिप इतिहास बंद आहे, त्यामुळे ही ट्रिप ठेवली जाणार नाही.</string>
-    <string name="summary_on_device">फक्त या फोनवर साठवलेले</string>
-    <string name="trip_not_found">ही ट्रिप आता या फोनवर नाही.</string>
+    <string name="summary_on_device">फक्त या डिव्हाइसवर साठवलेले</string>
+    <string name="trip_not_found">ही ट्रिप आता या डिव्हाइसवर नाही.</string>
     <string name="chart_legend_speed">वेग</string>
     <string name="chart_legend_range">श्रेणी</string>
     <string name="chart_legend_over">मर्यादेपेक्षा जास्त</string>
@@ -34,9 +34,9 @@
     <string name="chart_description_over">%1$s मर्यादेपेक्षा जास्त.</string>
     <string name="chart_empty">कोणताही वेग रेकॉर्ड झाला नाही</string>
     <string name="history_title">इतिहास</string>
-    <string name="history_subtitle">फक्त या फोनवर · खाते नाही, क्लाउड नाही</string>
+    <string name="history_subtitle">फक्त या डिव्हाइसवर · खाते नाही, क्लाउड नाही</string>
     <string name="history_empty_title">अद्याप ट्रिप नाहीत</string>
-    <string name="history_empty_body">पूर्ण झालेल्या ट्रिप येथे दिसतात. त्या याच फोनवर राहतात.</string>
+    <string name="history_empty_body">पूर्ण झालेल्या ट्रिप येथे दिसतात. त्या याच डिव्हाइसवर राहतात.</string>
     <string name="history_off">ट्रिप इतिहास बंद आहे. नवीन ट्रिप सेव्ह होत नाहीत.</string>
     <string name="history_delete_all">सर्व हटवा</string>
     <plurals name="history_delete_all_title">
@@ -53,4 +53,5 @@
     <string name="duration_minutes">%1$s मि</string>
     <string name="duration_hours_minutes">%1$s ता %2$s मि</string>
     <string name="duration_seconds">%1$s से</string>
+    <string name="over_limit_badge">जास्त</string>
 </resources>

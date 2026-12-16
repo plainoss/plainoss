@@ -17,13 +17,13 @@
     <string name="summary_keep">保留</string>
     <string name="summary_discard_title">要捨棄這個行程嗎？</string>
     <string name="summary_delete_title">要刪除這個行程嗎？</string>
-    <string name="summary_confirm_body">它將從這支手機上消失，而且無法復原。</string>
+    <string name="summary_confirm_body">它將從這部裝置上消失，而且無法復原。</string>
     <string name="summary_saved">已儲存</string>
     <string name="summary_trivial_title">行程很短</string>
     <string name="summary_trivial_body">行駛不到 50 m 或 10 秒，可能不需要保留。</string>
     <string name="summary_history_off">行程歷史記錄已關閉，因此不會保留這個行程。</string>
-    <string name="summary_on_device">僅儲存在這支手機上</string>
-    <string name="trip_not_found">這個行程已不在這支手機上。</string>
+    <string name="summary_on_device">僅儲存在這部裝置上</string>
+    <string name="trip_not_found">這個行程已不在這部裝置上。</string>
     <string name="chart_legend_speed">速度</string>
     <string name="chart_legend_range">範圍</string>
     <string name="chart_legend_over">超速</string>
@@ -34,9 +34,9 @@
     <string name="chart_description_over">超速時長 %1$s。</string>
     <string name="chart_empty">未記錄到速度</string>
     <string name="history_title">歷史記錄</string>
-    <string name="history_subtitle">僅在這支手機上 · 無帳號，無雲端</string>
+    <string name="history_subtitle">僅在這部裝置上 · 無帳號，無雲端</string>
     <string name="history_empty_title">還沒有行程</string>
-    <string name="history_empty_body">已結束的行程會顯示在這裡，並保留在這支手機上。</string>
+    <string name="history_empty_body">已結束的行程會顯示在這裡，並保留在這部裝置上。</string>
     <string name="history_off">行程歷史記錄已關閉。新行程不會被儲存。</string>
     <string name="history_delete_all">全部刪除</string>
     <plurals name="history_delete_all_title">
@@ -52,4 +52,5 @@
     <string name="duration_minutes">%1$s 分鐘</string>
     <string name="duration_hours_minutes">%1$s 小時 %2$s 分鐘</string>
     <string name="duration_seconds">%1$s 秒</string>
+    <string name="over_limit_badge">超速</string>
 </resources>

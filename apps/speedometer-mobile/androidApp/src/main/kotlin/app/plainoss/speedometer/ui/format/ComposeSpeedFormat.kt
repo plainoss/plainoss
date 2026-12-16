@@ -2,11 +2,13 @@ package app.plainoss.speedometer.ui.format
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.toUpperCase
+import androidx.compose.ui.unit.LayoutDirection
 import app.plainoss.speedometer.R
 import app.plainoss.speedometer.core.SpeedUnit
 import app.plainoss.speedometer.format.FormatStrings
@@ -27,12 +29,13 @@ fun rememberFormatStrings(): FormatStrings = FormatStrings(
     compass = stringArrayResource(R.array.compass_points_8).toList(),
 )
 
-/** [SpeedFormat] for the current language. */
+/** [SpeedFormat] for the current language and layout direction. */
 @Composable
 fun rememberSpeedFormat(): SpeedFormat {
     val strings = rememberFormatStrings()
     val tag = Locale.current.toLanguageTag()
-    return remember(strings, tag) { SpeedFormat(strings, tag) }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    return remember(strings, tag, rtl) { SpeedFormat(strings, tag, rtl = rtl) }
 }
 
 /** "72 kilometres per hour" for screen readers. */

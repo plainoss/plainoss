@@ -25,5 +25,6 @@ rootProject.name = "baby-monitor-mobile"
 // shared: protocol, pairing, noise detection and session engines (pure Kotlin).
 // androidApp: Android Compose M3 UI + platform layer.
 // iosApp (Xcode, not Gradle): iOS SwiftUI UI + platform layer.
-include(":shared", ":androidApp", ":testkit", ":kmp-foundation")
+include(":shared", ":androidApp", ":testkit", ":kmp-foundation", ":kmp-foundation-compose")
 project(":kmp-foundation").projectDir = file("../../packages/kmp-foundation")
+project(":kmp-foundation-compose").projectDir = file("../../packages/kmp-foundation/compose")

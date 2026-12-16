@@ -21,6 +21,7 @@ android {
 
 dependencies {
     implementation(project(":shared"))
+    implementation(project(":kmp-foundation-compose"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigationevent.compose)
     implementation(platform(libs.androidx.compose.bom))

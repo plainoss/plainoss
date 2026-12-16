@@ -21,6 +21,7 @@ const sharedReferenceFiles = [
   "mobile-build-logic/build.gradle.kts",
   "mobile-build-logic/gradle/libs.versions.toml",
   "packages/kmp-foundation/build.gradle.kts",
+  "packages/kmp-foundation/compose/build.gradle.kts",
   "packages/ios-foundation/Package.swift",
 ];
 
@@ -86,8 +87,9 @@ dependencyResolutionManagement {
 
 rootProject.name = "${toolKebab}-mobile"
 
-include(":shared", ":androidApp", ":kmp-foundation")
+include(":shared", ":androidApp", ":kmp-foundation", ":kmp-foundation-compose")
 project(":kmp-foundation").projectDir = file("../../packages/kmp-foundation")
+project(":kmp-foundation-compose").projectDir = file("../../packages/kmp-foundation/compose")
 `,
   );
 
@@ -347,6 +349,7 @@ android {
 
 dependencies {
     implementation(project(":shared"))
+    implementation(project(":kmp-foundation-compose"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

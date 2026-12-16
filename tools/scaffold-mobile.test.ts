@@ -93,11 +93,15 @@ test("scaffoldMobile generates clean agent-native KMP, Compose+Roborazzi, i18n, 
     assert.match(settings, /rootProject\.name = "unit-converter-mobile"/);
     assert.match(
       settings,
-      /include\(":shared", ":androidApp", ":kmp-foundation"\)/,
+      /include\(":shared", ":androidApp", ":kmp-foundation", ":kmp-foundation-compose"\)/,
     );
     assert.match(
       settings,
       /project\(":kmp-foundation"\)\.projectDir = file\("\.\.\/\.\.\/packages\/kmp-foundation"\)/,
+    );
+    assert.match(
+      settings,
+      /project\(":kmp-foundation-compose"\)\.projectDir = file\("\.\.\/\.\.\/packages\/kmp-foundation\/compose"\)/,
     );
     assert.doesNotMatch(
       settings,
@@ -126,6 +130,10 @@ test("scaffoldMobile generates clean agent-native KMP, Compose+Roborazzi, i18n, 
       /applicationId = "app\.plainoss\.unitconverter"/,
     );
     assert.match(androidBuild, /implementation\(project\(":shared"\)\)/);
+    assert.match(
+      androidBuild,
+      /implementation\(project\(":kmp-foundation-compose"\)\)/,
+    );
 
     const catalog = readFileSync(
       path.join(root, "mobile-build-logic/gradle/libs.versions.toml"),

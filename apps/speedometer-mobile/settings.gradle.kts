@@ -22,5 +22,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "speedometer-mobile"
 
-include(":shared", ":androidApp", ":kmp-foundation")
+include(":shared", ":androidApp", ":kmp-foundation", ":kmp-foundation-compose")
 project(":kmp-foundation").projectDir = file("../../packages/kmp-foundation")
+project(":kmp-foundation-compose").projectDir = file("../../packages/kmp-foundation/compose")

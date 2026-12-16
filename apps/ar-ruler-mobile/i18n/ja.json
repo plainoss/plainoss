@@ -1,0 +1,257 @@
+{
+  "locale": "ja",
+  "entries": {
+    "app_name": {
+      "android": "AR Ruler"
+    },
+    "ar_status_starting": "カメラを起動しています…",
+    "ar_status_updating": "測定結果を更新しています…",
+    "ar_status_permission_needed": "AR で測定するにはカメラの権限が必要です。",
+    "ar_status_checking_support": {
+      "android": "AR に対応しているか確認しています…"
+    },
+    "ar_status_install_services": {
+      "android": "測定を始めるには Google Play Services for AR をインストールしてください。"
+    },
+    "ar_status_find_surface": {
+      "android": "スマートフォンをゆっくり動かして面を探してください。",
+      "ios": "デバイスをゆっくり動かして面を探してください。"
+    },
+    "ar_status_anchor_lost": "置いたポイントを追跡できなくなりました。ポイントの方へ戻るか、「元に戻す」で取り消してください。",
+    "ar_status_aim_textured": "模様のある面に向けて、ゆっくり動かしてください。",
+    "ar_status_point_selected": "ポイント %1$s を選択中 · 照準を合わせて「移動」をタップ",
+    "ar_status_surface_found": "面を検出しました · + をタップしてポイントを置く",
+    "ar_error_unsupported": {
+      "android": "この端末は ARCore に対応していません。サンプルの測定結果は引き続きご覧いただけます。"
+    },
+    "ar_error_unsupported_arkit": {
+      "ios": "この端末は ARKit のワールドトラッキングに対応していないため、カメラで測定できません。"
+    },
+    "ar_error_check_failed": {
+      "android": "AR の対応状況を確認できませんでした。接続を確認して再試行してください。"
+    },
+    "ar_error_install_declined": {
+      "android": "Google Play Services for AR が必要です。「再試行」をタップしてインストールしてください。"
+    },
+    "ar_error_install_update": {
+      "android": "Google Play Services for AR をインストールまたは更新してから、再試行してください。"
+    },
+    "ar_error_app_too_old": {
+      "android": "Google Play Services for AR で動作させるには、このアプリの更新が必要です。"
+    },
+    "ar_error_camera_unavailable": "カメラを使用できません。他のカメラアプリを閉じて「再試行」をタップしてください。",
+    "ar_error_camera_disabled": {
+      "android": "カメラへのアクセスがオフになっています。Android の設定でカメラへのアクセスを許可してから、再試行してください。",
+      "ios": "カメラへのアクセスがオフになっています。iOS の設定でカメラへのアクセスを許可してから、再試行してください。"
+    },
+    "ar_error_start_failed": "AR を開始できませんでした。「再試行」をタップしてもう一度お試しください。",
+    "ar_error_display_failed": {
+      "android": "カメラの表示を初期化できませんでした。「再試行」をタップしてもう一度お試しください。"
+    },
+    "ar_error_tracking_unrecoverable": {
+      "android": "トラッキングを回復できませんでした。「再試行」をタップして新しい測定を始めてください。"
+    },
+    "ar_error_tracking_interrupted": {
+      "android": "AR のトラッキングが中断されました。「再試行」をタップして新しい測定を始めてください。"
+    },
+    "ar_place_wait_tracking": "トラッキングが回復するまで待ってからポイントを置いてください。",
+    "ar_place_no_surface": "ここではまだ面が見つかっていません。ゆっくり動かしてもう一度お試しください。",
+    "ar_place_surface_lost": "面を追跡できなくなりました。端末を動かさずにもう一度お試しください。",
+    "ar_place_limit_reached": {
+      "android": "AR のポイント数が上限に達しました。この測定を保存してからクリアしてください。"
+    },
+    "ar_place_surface_changed": {
+      "android": "面が変化しました。端末を動かさずにもう一度お試しください。"
+    },
+    "ar_place_max_points": "この測定には %1$s 個のポイントがあります。保存してから新しい測定を始めてください。",
+    "ar_tracking_light": {
+      "android": "明るさが足りません。カメラへのアクセスが有効になっているか確認してください。"
+    },
+    "ar_tracking_motion": {
+      "android": "スマートフォンをもっとゆっくり動かしてください。",
+      "ios": "デバイスをもっとゆっくり動かしてください。"
+    },
+    "ar_tracking_features": "模様や凹凸がもっとある面に向けてください。",
+    "ar_tracking_camera_busy": "別のアプリがカメラを使用しています。このアプリに戻ると続行できます。",
+    "ar_tracking_bad_state": {
+      "android": "トラッキングが失われました。「再試行」をタップして AR を再起動してください。"
+    },
+    "ar_camera_description": "AR カメラのライブ映像",
+    "common_cancel": "キャンセル",
+    "common_copy": "コピー",
+    "common_ok": "OK",
+    "mode_distance": "距離",
+    "mode_path": "経路",
+    "mode_area": "面積",
+    "mode_angle": "角度",
+    "unit_meters": "メートル",
+    "unit_centimeters": "センチメートル",
+    "unit_millimeters": "ミリメートル",
+    "unit_inches": "インチ",
+    "unit_feet": "フィート",
+    "unit_yards": "ヤード",
+    "unit_degrees": "度 °",
+    "unit_radians": "ラジアン",
+    "unit_sheet_title": "測定単位",
+    "unit_sheet_subtitle": "選んだ単位は次回も使われます。",
+    "main_history_description": "保存した測定結果",
+    "main_settings_description": "設定とヘルプ",
+    "main_status_camera_needed": "カメラへのアクセスが必要",
+    "main_status_camera_unavailable": "カメラを使用できません",
+    "main_status_tracking_paused": "トラッキング一時停止中",
+    "main_status_surface_found": "面を検出しました",
+    "main_status_finding_surface": "面を探しています",
+    "camera_unavailable_title": "カメラ AR を使用できません",
+    "camera_permission_title": "カメラで測定",
+    "camera_permission_body": "実際の面にポイントを置くには、カメラへのアクセスを許可してください。カメラの映像が端末の外に送られることはありません。",
+    "camera_retry": "再試行",
+    "camera_allow": "カメラを許可",
+    "camera_open_settings": {
+      "android": "アプリの設定を開く",
+      "ios": "設定を開く"
+    },
+    "measure_details_expanded": "展開",
+    "measure_details_collapsed": "折りたたみ",
+    "measure_details_collapse": "測定の詳細を折りたたむ",
+    "measure_details_expand": "測定の詳細を展開する",
+    "measure_header_preview": "%1$s · プレビュー",
+    "measure_header_area_closed": "面積 · 確定",
+    "measure_header_area_drawing": "面積 · 描画中",
+    "measure_header_path_total": "経路 · 合計",
+    "measure_header_collapsed": "%1$s · 詳細 ▾",
+    "measure_header_expanded": "%1$s · 詳細を隠す ▴",
+    "measure_distance_count": {
+      "other": "%1$s つの距離"
+    },
+    "measure_close_area": "図形を閉じる",
+    "measure_save": "保存",
+    "measure_hint_move": "新しい位置に照準を合わせて「移動」をタップ",
+    "measure_hint_close_area": "最初のポイントか「図形を閉じる」をタップして完了",
+    "measure_hint_area_min": "図形を閉じるには 3 つ以上の角を置いてください",
+    "measure_point_count": {
+      "other": "%1$s ポイント"
+    },
+    "measure_copy_description": "測定結果をコピー",
+    "measure_area_closed_detail": "面積を確定 · + で次の面積を開始",
+    "measure_with_next_point": "次のポイントを含めると  %1$s",
+    "measure_perimeter": "周囲長  %1$s",
+    "measure_perimeter_placed": "ここまでの周囲長  %1$s",
+    "measure_segment_count": {
+      "other": "つながった線分 %1$s 本"
+    },
+    "measure_angle_vertex_hint": "2 つ目のポイントが頂点になります",
+    "measure_segment_row": "%1$s–%2$s  %3$s",
+    "measure_segment_label": "%1$s–%2$s: %3$s",
+    "measure_move_point_label": "ポイントを移動",
+    "measure_move_point_description": "ポイント %1$s を移動",
+    "measure_reopen_area": "図形を再び開く",
+    "measure_undo_description": "最後のポイントを元に戻す",
+    "measure_undo": "元に戻す",
+    "measure_move_to_target": "選択したポイントを照準の位置に移動",
+    "measure_new_area_at_target": "照準の位置で新しい面積を開始",
+    "measure_place_at_target": "照準の位置にポイントを置く",
+    "measure_move": "移動",
+    "measure_clear_description": "測定をクリア",
+    "measure_clear": "クリア",
+    "measure_notice_paused_ready": "トラッキング一時停止中 · 最後の測定結果を表示",
+    "measure_notice_paused_aim": "トラッキング一時停止中 · ポイントに照準を戻してください",
+    "measure_notice_outside_view": "線が画面外にあります · ポイントに照準を戻してください",
+    "measure_notice_behind_controls": "線が操作パネルに隠れています · ポイントに照準を戻してください",
+    "measure_notice_overlap": "ポイントが重なっています · どちらかを移動してください",
+    "measure_notice_edge_on": "横に移動すると測定線が見えます",
+    "measure_guide_move_point": "ポイント %1$s を移動：照準を合わせて「移動」をタップ",
+    "measure_guide_area_closed": "面積を確定 · 保存するか、+ で次の面積を開始",
+    "measure_guide_find_surface": "模様のある面の上でゆっくり動かしてください",
+    "measure_guide_distances_done": "すべての距離を保存するか、+ で次の距離を開始",
+    "measure_guide_distance_end": "距離 %1$s の終点を置いてください",
+    "measure_guide_ready": "測定完了。保存するか、新しく測定を始めてください。",
+    "measure_guide_start": "始点に照準を合わせて + を押してください",
+    "measure_guide_angle_vertex": "角度の頂点を置いてください",
+    "measure_guide_angle_arm": "2 本目の辺の終点を置いてください",
+    "measure_guide_area_corner": "同じ平らな面に次の角を置いてください",
+    "measure_guide_next": "次のポイントに照準を合わせて + を押してください",
+    "measure_default_name": "AR 測定",
+    "measure_saved": "%1$s を保存しました",
+    "measure_save_failed": "測定結果と写真を保存できませんでした。端末を動かさずにもう一度お試しください。",
+    "measure_saving": "保存中…",
+    "measure_photo_path_total": "経路の合計：%1$s",
+    "measure_photo_summary": "%1$s：%2$s",
+    "history_title": "測定の履歴",
+    "history_subtitle_no_limit": "この端末に保存 · %1$s 件 · 設定で上限を選んでください",
+    "history_subtitle": "この端末に保存 · %1$s / %2$s 件",
+    "history_empty_title": "まだ何もありません",
+    "history_empty_body": "測定結果を保存すると、ここに表示されます。",
+    "history_share_all": "すべてテキストで共有",
+    "history_copy_all": "すべてコピー",
+    "history_clear": "履歴を消去",
+    "history_open_photo": "測定の写真を開く",
+    "history_rename": "名前を変更",
+    "history_rename_title": "測定の名前を変更",
+    "history_rename_label": "名前",
+    "history_rename_save": "名前を保存",
+    "history_record_summary": {
+      "other": "%1$s · %2$s ポイント"
+    },
+    "history_delete_description": "%1$s を削除",
+    "history_photo_description": "%1$s：%2$s",
+    "history_photo_unavailable": "写真を表示できません",
+    "history_no_photo": "写真は保存されていません",
+    "history_photo_subtitle": "%1$s · %2$s",
+    "history_close_photo": "写真を閉じる",
+    "history_clear_title": "保存した測定結果を消去しますか？",
+    "history_clear_body": {
+      "other": "保存した %1$s 件の測定結果と写真をすべてこの端末から削除します。"
+    },
+    "history_update_failed": "履歴を更新できませんでした。もう一度お試しください。",
+    "history_choose_limit_first": "保存する前に履歴の上限を選んでください",
+    "share_copied": "クリップボードにコピーしました",
+    "share_clip_label": "AR Ruler の測定結果",
+    "share_text_chooser": "測定結果を共有",
+    "share_photo_chooser": "測定の写真を共有",
+    "share_photo": "写真を共有",
+    "share_text": "テキストを共有",
+    "share_record_text": "%1$s：%2$s（%3$s）",
+    "share_photo_text": "%1$s · %2$s：%3$s",
+    "share_photo_clip_label": "測定の写真",
+    "share_photo_error_title": "写真を共有できません",
+    "share_photo_error_body": "写真がないか、準備できませんでした。測定結果はテキストで共有できます。",
+    "settings_title": "自分好みに",
+    "settings_subtitle": "シンプルなツール。余計なものはなし。",
+    "settings_arcore_notice": {
+      "android": "カメラでの測定には、Google が提供する Google Play Services for AR（ARCore）を使用します。このサービスには Google のプライバシー ポリシーが適用されます。"
+    },
+    "settings_google_privacy": {
+      "android": "Google プライバシー ポリシー"
+    },
+    "settings_app_privacy": "AR Ruler のプライバシー ポリシー",
+    "settings_history_limit": "履歴の上限",
+    "settings_history_limit_choose": {
+      "other": "保存済みの測定結果が %1$s 件あります。もう一度保存する前に上限を選んでください。"
+    },
+    "settings_history_limit_body": {
+      "other": "最新の %1$s 件の測定結果と写真を残します。上限に達すると古いものから削除されます。"
+    },
+    "settings_limit_confirm_title": {
+      "other": "最新の %1$s 件だけを残しますか？"
+    },
+    "settings_limit_confirm_body": {
+      "other": "古い測定結果 %1$s 件とその写真が削除されます。"
+    },
+    "settings_limit_confirm_action": "古い記録を削除",
+    "settings_angle_units": "角度の単位",
+    "settings_guidance_title": "使い方のヒント",
+    "settings_guidance_body": {
+      "android": "明るく、模様や質感のある床、テーブル、壁の上でスマートフォンをゆっくり動かします。照準が緑色になったら始点に合わせて + を押し、次のポイントに移動して同じ操作を繰り返します。\n\n距離は 2 点ずつで測ります。1 つの距離を測り終えたら、+ を 2 回押すと、最初の距離を残したまま別の距離を追加できます。保存すると、完成したすべての距離が 1 枚の写真にまとめて記録されます。保存する前に、測定中の 2 点を完成させるか、その始点を元に戻してください。経路ではつながった線分を追加でき、各線分に長さが表示され、結果パネルに合計が表示されます。面積では、1 つの平らな面に 3 つ以上の角を順に置き、最初のポイントか「図形を閉じる」をタップします。塗りつぶした図形は半透明なので、下の面が見えます。閉じた後に + を押すと新しい面積を始められます。角度は 3 点で測り、2 つ目のポイントが頂点になります。\n\n置いたポイントか、「ポイントを移動」にあるその番号をタップすると選択できます。新しい位置に照準を合わせて「移動」をタップします。取り消すには「キャンセル」か、選択したポイントをもう一度タップします。「元に戻す」は、閉じた図形がある場合はまず図形を再び開き、それ以外は最後のポイントを削除します。「クリア」で最初からやり直せます。「保存」で測定結果を履歴に残せます。単位を変えても表示が変わるだけで、ポイントは変わりません。\n\nAR による測定はあくまで目安です。反射する面や模様のない面、トラッキングが途切れた場合は精度が下がることがあります。\n\n測定結果はすべてお使いの端末に保存されます。アカウント、広告、分析はありません。履歴には標準で最新 20 件が保存され、設定でより大きな上限を選べます。カメラでの測定を保存すると、測定結果を重ねた写真もこの端末に保存されます。履歴や拡大表示で「写真を共有」をタップすると、測定結果を重ねた保存済みの画像を Android の共有機能で送れます。「テキストを共有」では結果をテキストで送ります。記録を削除するか履歴を消去すると、その写真も削除されます。",
+      "ios": "明るく、模様や質感のある床、テーブル、壁の上でデバイスをゆっくり動かします。照準が緑色になったら始点に合わせて + を押し、次のポイントに移動して同じ操作を繰り返します。\n\n距離は 2 点ずつで測ります。1 つの距離を測り終えたら、+ を 2 回押すと、最初の距離を残したまま別の距離を追加できます。保存すると、完成したすべての距離が 1 枚の写真にまとめて記録されます。保存する前に、測定中の 2 点を完成させるか、その始点を元に戻してください。経路ではつながった線分を追加でき、各線分に長さが表示され、結果パネルに合計が表示されます。面積では、1 つの平らな面に 3 つ以上の角を順に置き、最初のポイントか「図形を閉じる」をタップします。塗りつぶした図形は半透明なので、下の面が見えます。閉じた後に + を押すと新しい面積を始められます。角度は 3 点で測り、2 つ目のポイントが頂点になります。\n\n置いたポイントか、「ポイントを移動」にあるその番号をタップすると選択できます。新しい位置に照準を合わせて「移動」をタップします。取り消すには「キャンセル」か、選択したポイントをもう一度タップします。「元に戻す」は、閉じた図形がある場合はまず図形を再び開き、それ以外は最後のポイントを削除します。「クリア」で最初からやり直せます。「保存」で測定結果を履歴に残せます。単位を変えても表示が変わるだけで、ポイントは変わりません。\n\nAR による測定はあくまで目安です。反射する面や模様のない面、トラッキングが途切れた場合は精度が下がることがあります。\n\n測定結果はすべてお使いの端末に保存されます。アカウント、広告、分析はありません。履歴には標準で最新 20 件が保存され、設定でより大きな上限を選べます。カメラでの測定を保存すると、測定結果を重ねた写真もこの端末に保存されます。履歴や拡大表示で「写真を共有」をタップすると、測定結果を重ねた保存済みの画像を iOS の共有シートで送れます。「テキストを共有」では結果をテキストで送ります。記録を削除するか履歴を消去すると、その写真も削除されます。"
+    },
+    "CFBundleDisplayName": {
+      "ios": "AR Ruler"
+    },
+    "NSCameraUsageDescription": {
+      "ios": "実際の面にポイントを置くには、カメラへのアクセスを許可してください。カメラの映像が端末の外に送られることはありません。"
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "ios": "「画像を保存」を選ぶと、測定写真を写真ライブラリに保存します。"
+    }
+  }
+}

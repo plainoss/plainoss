@@ -6,9 +6,7 @@ import android.content.Intent
 import androidx.core.content.FileProvider
 import app.plainoss.arruler.core.MeasurementRecord
 import app.plainoss.arruler.platform.AndroidMeasurementStore
-import app.plainoss.arruler.resources.*
 import app.plainoss.arruler.ui.labelRes
-import org.jetbrains.compose.resources.getString
 import java.io.File
 import java.util.concurrent.TimeUnit
 
@@ -23,8 +21,13 @@ internal suspend fun measurementImageShareIntent(context: Context, store: Androi
     val expiredBefore = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1)
     directory.listFiles()?.filter { it.lastModified() < expiredBefore }?.forEach { it.delete() }
     // Resolved before the copy exists, so a failed lookup leaves no file behind.
-    val caption = getString(Res.string.share_photo_text, record.label, getString(record.mode.labelRes), record.formatted)
-    val clipLabel = getString(Res.string.share_photo_clip_label)
+    val caption = context.getString(
+        R.string.share_photo_text,
+        record.label,
+        context.getString(record.mode.labelRes),
+        record.formatted,
+    )
+    val clipLabel = context.getString(R.string.share_photo_clip_label)
     val copy = File.createTempFile("measurement-", ".jpg", directory)
     try {
         store.copyPhotoForSharing(record.id, copy)

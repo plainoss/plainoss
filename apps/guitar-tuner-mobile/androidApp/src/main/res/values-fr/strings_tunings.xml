@@ -40,4 +40,6 @@
     <string name="custom_lower">Baisser la corde %1$d</string>
     <string name="custom_raise">Monter la corde %1$d</string>
     <string name="custom_play">Jouer la corde %1$d</string>
+    <string name="undo">Défaire</string>
+    <string name="deleted_tuning">%1$s supprimé</string>
 </resources>

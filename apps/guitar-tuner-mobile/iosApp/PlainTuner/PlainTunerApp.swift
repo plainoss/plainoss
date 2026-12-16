@@ -8,10 +8,7 @@ struct PlainTunerApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @State private var observer: StoreObserver<TunerUiState>
     @State private var mic: MicAccess
-    @State private var micRefused = false
-    @State private var requested = false
     @State private var requestInFlight = false
-    @State private var autoAsked = false
     @State private var navPath: [TunerRoute] = []
 
     private let store: TunerStore
@@ -48,7 +45,6 @@ struct PlainTunerApp: App {
             TunerRootView(
                 state: state,
                 mic: mic,
-                micRefused: micRefused,
                 navPath: $navPath,
                 onAction: { store.dispatch(action: $0) },
                 onRequestMic: askMic,
@@ -68,19 +64,9 @@ struct PlainTunerApp: App {
                 refreshMic()
             }
             .onChange(of: state.loaded) { _, _ in
-                maybeAutoAskMic(state: state)
                 syncListening(state: state, isForeground: isForeground)
             }
-            .onChange(of: settings.onboarded) { _, _ in
-                maybeAutoAskMic(state: state)
-                syncListening(state: state, isForeground: isForeground)
-            }
-            .onChange(of: mic) { _, newMic in
-                if newMic == .granted {
-                    micRefused = false
-                } else if requested {
-                    micRefused = true
-                }
+            .onChange(of: mic) { _, _ in
                 syncListening(state: state, isForeground: isForeground)
             }
             .onChange(of: state.screen) { _, newScreen in
@@ -114,17 +100,9 @@ struct PlainTunerApp: App {
     private func askMic() {
         guard !requestInFlight else { return }
         requestInFlight = true
-        requested = true
-        autoAsked = true
         IosTuner.shared.requestMicPermission { _ in
             requestInFlight = false
             mic = IosTuner.shared.micAccess()
-        }
-    }
-
-    private func maybeAutoAskMic(state: TunerUiState) {
-        if state.loaded && state.settings.onboarded && mic == .canAsk && !autoAsked {
-            askMic()
         }
     }
 
@@ -132,7 +110,6 @@ struct PlainTunerApp: App {
         let shouldListen = isForeground &&
             mic == .granted &&
             state.loaded &&
-            state.settings.onboarded &&
             state.screen == .tuner
         store.dispatch(action: shouldListen ? TunerUiActionStartListening() : TunerUiActionStopListening())
     }
@@ -146,7 +123,6 @@ struct PlainTunerApp: App {
 struct TunerRootView: View {
     let state: TunerUiState
     let mic: MicAccess
-    let micRefused: Bool
     @Binding var navPath: [TunerRoute]
     let onAction: (TunerUiAction) -> Void
     let onRequestMic: () -> Void
@@ -159,24 +135,14 @@ struct TunerRootView: View {
         Group {
             if !state.loaded {
                 colors.background.ignoresSafeArea()
-            } else if !state.settings.onboarded {
-                WelcomeView {
-                    onAction(TunerUiActionCompleteOnboarding())
-                    if mic != .granted { onRequestMic() }
-                }
-            } else if mic != .granted && (micRefused || mic == .blocked) && state.screen == .tuner {
-                MicPermissionView(
-                    blocked: mic == .blocked,
-                    onAllow: { if mic == .blocked { onOpenSettings() } else { onRequestMic() } },
-                    onByEar: { onAction(TunerUiActionNavigateTo(route: .reference)) }
-                )
             } else {
                 NavigationStack(path: $navPath) {
                     TunerView(
                         state: state,
-                        micGranted: mic == .granted,
+                        mic: mic,
                         onAction: onAction,
-                        onRequestMic: onRequestMic
+                        onRequestMic: onRequestMic,
+                        onOpenSettings: onOpenSettings
                     )
                     .navigationDestination(for: TunerRoute.self) { route in
                         switch route {
@@ -207,6 +173,8 @@ struct TunerRootView: View {
                 }
             }
         }
+        .observeReduceMotion()
+        .adaptiveWindowWidthClass()
         .environment(\.tunerColors, colors)
         .tint(colors.tuned)
     }

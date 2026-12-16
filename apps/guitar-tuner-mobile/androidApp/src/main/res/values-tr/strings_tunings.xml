@@ -40,4 +40,6 @@
     <string name="custom_lower">%1$d. teli pesleştir</string>
     <string name="custom_raise">%1$d. teli tizleştir</string>
     <string name="custom_play">%1$d. teli çal</string>
+    <string name="undo">Geri al</string>
+    <string name="deleted_tuning">%1$s silindi</string>
 </resources>

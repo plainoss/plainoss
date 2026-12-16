@@ -40,4 +40,6 @@
     <string name="custom_lower">降低第 %1$d 弦</string>
     <string name="custom_raise">升高第 %1$d 弦</string>
     <string name="custom_play">彈奏第 %1$d 弦</string>
+    <string name="undo">復原</string>
+    <string name="deleted_tuning">已刪除 %1$s</string>
 </resources>

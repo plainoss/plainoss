@@ -10,18 +10,15 @@
     <string name="ref_use_mic">استخدام الميكروفون بدلًا من ذلك</string>
     <string name="ref_hint">اضغط مطولًا على وتر في المدوزن لتسمع نغمته.</string>
     <string name="set_a4">طبقة المرجع</string>
-    <string name="set_a4_desc">طابِق البيانو أو الفرقة. التردد المعياري 440 Hz، و432 و442 شائعان أيضًا.</string>
     <string name="set_a4_value">A4 = %1$d Hz</string>
     <string name="set_a4_lower">خفض طبقة المرجع</string>
     <string name="set_a4_raise">رفع طبقة المرجع</string>
     <string name="set_display">طريقة العرض</string>
-    <string name="set_display_desc">المؤشر للدوزنة اليومية، والستروب للضبط الدقيق، والشاشة الكاملة للقراءة من بعيد، والمسار لرؤية الطبقة عبر الزمن.</string>
     <string name="style_dial">المؤشر</string>
     <string name="style_strobe">ستروب</string>
     <string name="style_field">شاشة كاملة</string>
     <string name="style_trace">المسار</string>
     <string name="set_precision">الدقة</string>
-    <string name="set_precision_desc">مدى القرب الذي يُعد مضبوطًا. تناسب ±3 سنت معظم العازفين، و±1 لأعمال الضبط الدقيق.</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">الانتقال إلى الوتر التالي عند ضبطه</string>
     <string name="set_advance_desc">في وضع «اختر الوتر».</string>

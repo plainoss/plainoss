@@ -10,18 +10,15 @@
     <string name="ref_use_mic">Mikrofonu kullan</string>
     <string name="ref_hint">Notasını duymak için akort ekranında bir tele uzun basın.</string>
     <string name="set_a4">Referans frekansı</string>
-    <string name="set_a4_desc">Piyanoya veya gruba uyun. 440 Hz standarttır; 432 ve 442 de yaygındır.</string>
     <string name="set_a4_value">A4 = %1$d Hz</string>
     <string name="set_a4_lower">Referans frekansını düşür</string>
     <string name="set_a4_raise">Referans frekansını yükselt</string>
     <string name="set_display">Görünüm</string>
-    <string name="set_display_desc">Günlük akort için Kadran, ince ayar için Strobe, uzaktan okumak için Alan, perdeyi zaman içinde görmek için İz.</string>
     <string name="style_dial">Kadran</string>
     <string name="style_strobe">Strobe</string>
     <string name="style_field">Alan</string>
     <string name="style_trace">İz</string>
     <string name="set_precision">Hassasiyet</string>
-    <string name="set_precision_desc">Ne kadar yakını akortlu sayılsın. ±3 cent çoğu müzisyene uyar; ince ayar için ±1.</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">Akort olunca sonraki tele geç</string>
     <string name="set_advance_desc">Tel seç modunda.</string>

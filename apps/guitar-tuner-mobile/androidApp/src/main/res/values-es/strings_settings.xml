@@ -10,18 +10,15 @@
     <string name="ref_use_mic">Usar el micrófono</string>
     <string name="ref_hint">Mantén pulsada una cuerda en el afinador para oír su nota.</string>
     <string name="set_a4">Frecuencia del La</string>
-    <string name="set_a4_desc">Iguálala con un piano o tu banda. 440 Hz es lo estándar; 432 y 442 también son comunes.</string>
     <string name="set_a4_value">A4 = %1$d Hz</string>
     <string name="set_a4_lower">Bajar la frecuencia del La</string>
     <string name="set_a4_raise">Subir la frecuencia del La</string>
     <string name="set_display">Pantalla</string>
-    <string name="set_display_desc">Dial para afinar a diario, Estrobo para ajustes finos, Campo para leer de lejos y Trazo para ver la afinación en el tiempo.</string>
     <string name="style_dial">Dial</string>
     <string name="style_strobe">Estrobo</string>
     <string name="style_field">Campo</string>
     <string name="style_trace">Trazo</string>
     <string name="set_precision">Precisión</string>
-    <string name="set_precision_desc">Cuánto margen cuenta como afinado. ±3 cents sirve para casi todos; ±1 para ajustes finos.</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">Pasar a la siguiente cuerda al afinar</string>
     <string name="set_advance_desc">En el modo Por cuerda.</string>

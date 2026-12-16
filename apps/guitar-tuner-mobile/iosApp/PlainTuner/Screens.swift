@@ -3,151 +3,6 @@ import PlainTunerShared
 import SwiftUI
 import UIKit
 
-struct WelcomeView: View {
-    let onStart: () -> Void
-
-    @Environment(\.tunerColors) private var colors
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 28) {
-                Canvas { context, size in
-                    context.fill(
-                        Path(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: 18),
-                        with: .color(colors.surface)
-                    )
-                    let w = size.width
-                    let r = w * 0.3
-                    let pivot = CGPoint(x: w / 2, y: w * 0.68)
-                    var arc = Path()
-                    arc.addArc(center: pivot, radius: r, startAngle: .degrees(205), endAngle: .degrees(335), clockwise: false)
-                    context.stroke(arc, with: .color(colors.muted), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
-
-                    var needle = Path()
-                    needle.move(to: pivot)
-                    needle.addLine(to: CGPoint(x: pivot.x, y: pivot.y - r * 1.15))
-                    context.stroke(needle, with: .color(colors.tuned), style: StrokeStyle(lineWidth: 3.5, lineCap: .round))
-                    context.fill(
-                        Path(ellipseIn: CGRect(x: pivot.x - 4, y: pivot.y - 4, width: 8, height: 8)),
-                        with: .color(colors.tuned)
-                    )
-                }
-                .frame(width: 64, height: 64)
-
-                VStack(alignment: .leading, spacing: 10) {
-                    Text(TunerStrings.localized("app_title"))
-                        .font(.system(size: 40, weight: .black))
-                        .foregroundStyle(colors.onSurface)
-                        .accessibilityAddTraits(.isHeader)
-                    Text(TunerStrings.localized("welcome_body"))
-                        .font(.system(size: 17))
-                        .foregroundStyle(colors.muted)
-                }
-
-                VStack(alignment: .leading, spacing: 14) {
-                    ForEach(["welcome_point_offline", "welcome_point_ads", "welcome_point_private"], id: \.self) { key in
-                        HStack(alignment: .top, spacing: 12) {
-                            Circle()
-                                .fill(colors.tuned)
-                                .frame(width: 8, height: 8)
-                                .padding(.top, 6)
-                            Text(TunerStrings.localized(String.LocalizationValue(key)))
-                                .font(.system(size: 15))
-                                .foregroundStyle(colors.onSurface)
-                        }
-                    }
-                }
-
-                Spacer(minLength: 12)
-
-                VStack(spacing: 10) {
-                    Button(action: onStart) {
-                        Text(TunerStrings.localized("welcome_start"))
-                            .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(colors.onTuned)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 54)
-                            .background(Capsule(style: .continuous).fill(colors.tuned))
-                    }
-                    .buttonStyle(.plain)
-
-                    Text(TunerStrings.localized("welcome_mic_note"))
-                        .font(.system(size: 12))
-                        .foregroundStyle(colors.muted)
-                        .multilineTextAlignment(.center)
-                }
-            }
-            .padding(.horizontal, 28)
-            .padding(.vertical, 32)
-            .readableWidth()
-        }
-        .background(colors.background.ignoresSafeArea())
-    }
-}
-
-struct MicPermissionView: View {
-    let blocked: Bool
-    let onAllow: () -> Void
-    let onByEar: () -> Void
-
-    @Environment(\.tunerColors) private var colors
-
-    var body: some View {
-        ScrollView {
-            VStack(spacing: 16) {
-                ZStack {
-                    Circle().fill(colors.surface)
-                    Image(systemName: "mic.slash")
-                        .font(.system(size: 30))
-                        .foregroundStyle(colors.muted)
-                }
-                .frame(width: 76, height: 76)
-
-                Text(TunerStrings.localized("mic_title"))
-                    .font(.system(size: 24, weight: .bold))
-                    .foregroundStyle(colors.onSurface)
-                    .multilineTextAlignment(.center)
-                    .accessibilityAddTraits(.isHeader)
-
-                Text(TunerStrings.localized("mic_body"))
-                    .foregroundStyle(colors.muted)
-                    .multilineTextAlignment(.center)
-
-                if blocked {
-                    Text(TunerStrings.localized("mic_blocked_note"))
-                        .font(.system(size: 13))
-                        .foregroundStyle(colors.muted)
-                        .multilineTextAlignment(.center)
-                }
-
-                Button(action: onAllow) {
-                    Text(TunerStrings.localized(blocked ? "mic_open_settings" : "mic_allow"))
-                        .fontWeight(.semibold)
-                        .foregroundStyle(colors.onTuned)
-                        .frame(maxWidth: 420)
-                        .frame(height: 52)
-                        .background(Capsule(style: .continuous).fill(colors.tuned))
-                }
-                .buttonStyle(.plain)
-
-                Button(action: onByEar) {
-                    Text(TunerStrings.localized("mic_by_ear"))
-                        .fontWeight(.semibold)
-                        .foregroundStyle(colors.onSurface)
-                        .frame(maxWidth: 420)
-                        .frame(height: 52)
-                        .background(Capsule(style: .continuous).fill(colors.surface2))
-                }
-                .buttonStyle(.plain)
-            }
-            .padding(28)
-            .frame(maxWidth: .infinity)
-            .readableWidth()
-        }
-        .background(colors.background.ignoresSafeArea())
-    }
-}
-
 struct ReferenceView: View {
     let tuning: Tuning
     let naming: NoteNaming
@@ -156,9 +11,13 @@ struct ReferenceView: View {
     let onUseMic: () -> Void
 
     @Environment(\.tunerColors) private var colors
+    @Environment(\.windowWidthClass) private var widthClass
     @State private var playing: Int32?
 
-    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    private var columns: [GridItem] {
+        let count = widthClass == .compact ? 2 : 3
+        return Array(repeating: GridItem(.flexible(), spacing: 12), count: count)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -193,6 +52,10 @@ struct ReferenceView: View {
                             .background(
                                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                                     .fill(active ? colors.tuned.opacity(0.25) : colors.surface)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                                            .strokeBorder(colors.isDark ? .clear : colors.track.opacity(0.45), lineWidth: 1)
+                                    )
                             )
                         }
                         .buttonStyle(.plain)
@@ -206,6 +69,7 @@ struct ReferenceView: View {
                     Text(TunerStrings.localized("ref_use_mic"))
                         .fontWeight(.semibold)
                         .foregroundStyle(colors.tuned)
+                        .frame(minHeight: 44)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.bottom, 16)
@@ -241,7 +105,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 20) {
                 settingBlock(
                     title: TunerStrings.localized("set_a4"),
-                    description: TunerStrings.localized("set_a4_desc")
+                    description: nil
                 ) {
                     HStack(spacing: 12) {
                         stepButton("minus", label: TunerStrings.localized("set_a4_lower"), enabled: settings.a4 > Pitches.shared.MIN_A4) {
@@ -255,20 +119,41 @@ struct SettingsView: View {
                             onAction(TunerUiActionSetA4(a4: settings.a4 + 1))
                         }
                     }
-                    HStack(spacing: 12) {
+                    HStack(spacing: 8) {
                         ForEach([432, 440, 442], id: \.self) { hz in
-                            Button("\(hz) Hz") {
+                            let selected = settings.a4 == Int32(hz)
+                            Button {
                                 onAction(TunerUiActionSetA4(a4: Int32(hz)))
+                            } label: {
+                                HStack(spacing: 6) {
+                                    if selected {
+                                        Image(systemName: "checkmark")
+                                            .font(.system(size: 12, weight: .bold))
+                                    }
+                                    Text("\(hz) Hz")
+                                        .font(.system(size: 13, weight: selected ? .bold : .medium, design: .monospaced))
+                                }
+                                .foregroundStyle(selected ? colors.tuned : colors.onSurface)
+                                .padding(.horizontal, 12)
+                                .frame(minWidth: 72, minHeight: 44)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                        .fill(selected ? colors.tuned.opacity(0.16) : colors.surface)
+                                )
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                        .strokeBorder(selected ? colors.tuned : colors.track, lineWidth: selected ? 1.5 : 1)
+                                )
                             }
-                            .font(.system(size: 14, design: .monospaced))
-                            .foregroundStyle(settings.a4 == Int32(hz) ? colors.tuned : colors.muted)
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(selected ? [.isSelected] : [])
                         }
                     }
                 }
 
                 settingBlock(
                     title: TunerStrings.localized("set_display"),
-                    description: TunerStrings.localized("set_display_desc")
+                    description: nil
                 ) {
                     Picker("", selection: Binding(
                         get: { settings.style },
@@ -284,7 +169,7 @@ struct SettingsView: View {
 
                 settingBlock(
                     title: TunerStrings.localized("set_precision"),
-                    description: TunerStrings.localized("set_precision_desc")
+                    description: nil
                 ) {
                     Picker("", selection: Binding(
                         get: { settings.toleranceCents },
@@ -431,7 +316,7 @@ struct SettingsView: View {
         Button(action: action) {
             Image(systemName: symbol)
                 .foregroundStyle(enabled ? colors.onSurface : colors.muted)
-                .frame(width: 40, height: 40)
+                .frame(width: 44, height: 44)
                 .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(colors.surface2))
         }
         .buttonStyle(.plain)
@@ -504,9 +389,8 @@ struct CustomTuningView: View {
                 }
                 .padding(.top, 6)
 
-                Text(TunerStrings.localized("custom_strings").uppercased())
-                    .font(.system(size: 11, weight: .medium))
-                    .tracking(1)
+                Text(TunerStrings.localized("custom_strings"))
+                    .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(colors.muted)
                     .padding(.top, 8)
 
@@ -520,7 +404,7 @@ struct CustomTuningView: View {
                         Button { onPlay(midi) } label: {
                             Image(systemName: "play.fill")
                                 .foregroundStyle(colors.tuned)
-                                .frame(width: 36, height: 36)
+                                .frame(width: 44, height: 44)
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(TunerStrings.formatted("custom_play", Int64(number)))
@@ -569,7 +453,7 @@ struct CustomTuningView: View {
         Button(action: action) {
             Image(systemName: symbol)
                 .foregroundStyle(enabled ? colors.onSurface : colors.muted)
-                .frame(width: 40, height: 40)
+                .frame(width: 44, height: 44)
                 .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(colors.surface2))
         }
         .buttonStyle(.plain)

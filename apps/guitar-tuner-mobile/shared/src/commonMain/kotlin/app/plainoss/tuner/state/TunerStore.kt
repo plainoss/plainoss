@@ -24,6 +24,7 @@ sealed interface TunerUiAction {
     data object StopTone : TunerUiAction
     data class SaveCustomTuning(val tuning: Tuning) : TunerUiAction
     data class DeleteCustomTuning(val id: String) : TunerUiAction
+    data class RestoreCustomTuning(val tuning: Tuning, val select: Boolean) : TunerUiAction
     data class SetA4(val a4: Int) : TunerUiAction
     data class SetDisplayStyle(val style: DisplayStyle) : TunerUiAction
     data class SetTolerance(val toleranceCents: Int) : TunerUiAction
@@ -140,6 +141,7 @@ class TunerStore(
                 controller.saveCustomTuning(fixed)
             }
             is TunerUiAction.DeleteCustomTuning -> controller.deleteCustomTuning(action.id)
+            is TunerUiAction.RestoreCustomTuning -> controller.restoreCustomTuning(action.tuning, action.select)
             is TunerUiAction.SetA4 -> {
                 val clamped = action.a4.coerceIn(Pitches.MIN_A4, Pitches.MAX_A4)
                 controller.updateSettings { it.copy(a4 = clamped) }

@@ -93,17 +93,17 @@ class TunerAppFlowTest {
     }
 
     @Test
-    fun welcomeStartsOnboardingAndAsksForTheMicrophone() {
+    fun zeroGateLaunchOpensTunerDirectlyAndPromptsInlineForMic() {
         val s = store(TunerSettings(onboarded = false))
         var asked = 0
         composeRule.setContent {
             TunerApp(s, MicAccess.CanAsk, foreground = true, onRequestMic = { asked++ }, onOpenSystemSettings = {})
         }
         composeRule.waitUntil(5_000) { s.state.value.loaded }
-        composeRule.onNodeWithText("Start tuning").performClick()
+        composeRule.onNodeWithText("Auto").assertIsDisplayed()
+        composeRule.onNodeWithText("Allow microphone").performClick()
         composeRule.waitForIdle()
         assertEquals(1, asked)
-        composeRule.waitUntil(5_000) { s.state.value.settings.onboarded }
     }
 
     @Test
@@ -145,7 +145,7 @@ class TunerAppFlowTest {
     }
 
     @Test
-    fun customTuningIsCreatedFromTheSheet() {
+    fun customTuningIsCreatedAndDeletedWithUndo() {
         val s = store()
         composeRule.setContent {
             TunerApp(s, MicAccess.CanAsk, foreground = true, onRequestMic = {}, onOpenSystemSettings = {})
@@ -162,6 +162,12 @@ class TunerAppFlowTest {
         assertEquals("Drop D custom", t.name)
         assertEquals(38, t.notes[0])
         composeRule.waitUntil(5_000) { s.state.value.settings.tuningId == t.id }
+
+        composeRule.onNodeWithText("Drop D custom").performClick()
+        composeRule.onNodeWithContentDescription("Delete Drop D custom").performScrollTo().performClick()
+        composeRule.waitUntil(5_000) { s.state.value.customTunings.isEmpty() }
+        composeRule.onNodeWithText("Undo").performClick()
+        composeRule.waitUntil(5_000) { s.state.value.customTunings.size == 1 && s.state.value.settings.tuningId == t.id }
     }
 
     @Test
@@ -172,6 +178,7 @@ class TunerAppFlowTest {
         }
         composeRule.waitUntil(5_000) { s.state.value.loaded }
         composeRule.onNodeWithContentDescription("Settings").performClick()
+        composeRule.waitUntil(5_000) { s.state.value.screen == app.plainoss.tuner.state.TunerRoute.Settings }
         composeRule.onNodeWithText("Strobe").performClick()
         composeRule.onNodeWithText("432 Hz").performClick()
         composeRule.onNodeWithContentDescription("Raise reference pitch").performClick()
@@ -187,9 +194,11 @@ class TunerAppFlowTest {
             TunerApp(s, MicAccess.Blocked, foreground = true, onRequestMic = {}, onOpenSystemSettings = { opened++ })
         }
         composeRule.waitUntil(5_000) { s.state.value.loaded }
+        composeRule.onNodeWithText("Auto").assertIsDisplayed()
         composeRule.onNodeWithText("Open settings").performClick()
         assertEquals(1, opened)
-        composeRule.onNodeWithText("Tune by ear instead").performClick()
+        composeRule.onNodeWithContentDescription("Reference tones").performClick()
+        composeRule.waitUntil(5_000) { s.state.value.screen == app.plainoss.tuner.state.TunerRoute.Reference }
         composeRule.onNodeWithText("Reference tones").assertIsDisplayed()
         composeRule.onNodeWithText("A").performClick()
         composeRule.waitUntil(5_000) { tones.played == 1 }

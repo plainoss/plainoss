@@ -10,18 +10,15 @@
     <string name="ref_use_mic">Dùng micrô</string>
     <string name="ref_hint">Nhấn giữ một dây trên màn hình lên dây để nghe nốt của dây đó.</string>
     <string name="set_a4">Cao độ chuẩn</string>
-    <string name="set_a4_desc">Khớp với piano hoặc ban nhạc. 440 Hz là chuẩn; 432 và 442 cũng phổ biến.</string>
     <string name="set_a4_value">A4 = %1$d Hz</string>
     <string name="set_a4_lower">Giảm cao độ chuẩn</string>
     <string name="set_a4_raise">Tăng cao độ chuẩn</string>
     <string name="set_display">Hiển thị</string>
-    <string name="set_display_desc">Đồng hồ để lên dây hằng ngày, Strobe để căn chỉnh tinh, Toàn màn để đọc từ xa, Biểu đồ để xem cao độ theo thời gian.</string>
     <string name="style_dial">Đồng hồ</string>
     <string name="style_strobe">Strobe</string>
     <string name="style_field">Toàn màn</string>
     <string name="style_trace">Biểu đồ</string>
     <string name="set_precision">Độ chính xác</string>
-    <string name="set_precision_desc">Lệch bao nhiêu thì tính là đúng. ±3 cent hợp với đa số người chơi; ±1 để căn chỉnh tinh.</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">Chuyển sang dây tiếp theo khi đã chuẩn</string>
     <string name="set_advance_desc">Ở chế độ Chọn dây.</string>

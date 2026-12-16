@@ -96,10 +96,21 @@ enum TunerStrings {
         }
     }
 
-    static func readingA11yText(_ a11y: ReadingA11y) -> String {
+    static func readingA11yText(_ a11y: ReadingA11y, hint: TunerHint) -> String {
         switch onEnum(of: a11y) {
         case .noSignal:
             return localized("a11y_no_signal")
+        case .tooNoisy:
+            return localized("hint_too_noisy")
+        case .unmatched(let u):
+            return formatted("hint_not_a_string", u.noteName)
+        case .otherString(let o):
+            if case .otherString(let h) = onEnum(of: hint) {
+                return formatted("hint_other_string", Int64(h.stringNumber), h.noteName)
+            }
+            return o.noteName
+        case .tooHigh(let h):
+            return "\(h.noteName), \(plural("hint_too_high", count: Int(h.semitones)))"
         case .inTune(let v):
             return formatted("a11y_in_tune", v.noteName)
         case .flat(let v):

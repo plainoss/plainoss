@@ -10,18 +10,15 @@
     <string name="ref_use_mic">改用麦克风</string>
     <string name="ref_hint">在调音界面长按一根弦即可听到它的音。</string>
     <string name="set_a4">标准音高</string>
-    <string name="set_a4_desc">与钢琴或乐队保持一致。440 Hz 为标准，432 和 442 也很常用。</string>
     <string name="set_a4_value">A4 = %1$d Hz</string>
     <string name="set_a4_lower">降低标准音高</string>
     <string name="set_a4_raise">提高标准音高</string>
     <string name="set_display">显示方式</string>
-    <string name="set_display_desc">表盘适合日常调音，频闪适合精细调校，全屏适合远距离查看，轨迹可查看音高随时间的变化。</string>
     <string name="style_dial">表盘</string>
     <string name="style_strobe">频闪</string>
     <string name="style_field">全屏</string>
     <string name="style_trace">轨迹</string>
     <string name="set_precision">精度</string>
-    <string name="set_precision_desc">偏差多小算调准。±3 音分适合大多数人；精细调校用 ±1。</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">调准后自动切到下一根弦</string>
     <string name="set_advance_desc">在“选弦”模式下。</string>

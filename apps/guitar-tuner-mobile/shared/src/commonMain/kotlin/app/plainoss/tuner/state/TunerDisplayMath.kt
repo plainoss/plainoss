@@ -41,6 +41,10 @@ sealed interface StrobeHint {
 /** Typed screen-reader summary of the pitch reading, rounded to 5¢ increments. */
 sealed interface ReadingA11y {
     data object NoSignal : ReadingA11y
+    data object TooNoisy : ReadingA11y
+    data class Unmatched(val noteName: String) : ReadingA11y
+    data class OtherString(val noteName: String) : ReadingA11y
+    data class TooHigh(val noteName: String, val semitones: Int) : ReadingA11y
     data class InTune(val noteName: String) : ReadingA11y
     data class Flat(val noteName: String, val roundedCents: Int) : ReadingA11y
     data class Sharp(val noteName: String, val roundedCents: Int) : ReadingA11y
@@ -184,14 +188,28 @@ object TunerDisplayMath {
 
     /** Screen-reader summary rounded to 5¢ so live announcements don't spam every frame. */
     fun resolveReadingA11y(reading: TunerReading, naming: NoteNaming): ReadingA11y {
-        val midi = reading.noteMidi
-        if (!reading.hasSignal || midi == null) return ReadingA11y.NoSignal
+        if (!reading.hasSignal) {
+            return if (reading.noisy) ReadingA11y.TooNoisy else ReadingA11y.NoSignal
+        }
+        val midi = reading.noteMidi ?: return ReadingA11y.NoSignal
         val note = naming.name(midi)
+        if (reading.unmatched || reading.state == PitchState.Idle) {
+            val heard = reading.heardMidi?.let { naming.name(it) } ?: note
+            return ReadingA11y.Unmatched(heard)
+        }
+        if (reading.otherString != null) {
+            val heard = reading.heardMidi?.let { naming.name(it) } ?: note
+            return ReadingA11y.OtherString(heard)
+        }
+        if (reading.tooHigh) {
+            return ReadingA11y.TooHigh(note, reading.semitonesOff)
+        }
         val rounded = maxOf(5, ((abs(reading.cents) + 2.5) / 5).toInt() * 5)
         return when (reading.state) {
             PitchState.InTune -> ReadingA11y.InTune(note)
             PitchState.Flat -> ReadingA11y.Flat(note, rounded)
-            else -> ReadingA11y.Sharp(note, rounded)
+            PitchState.Sharp -> ReadingA11y.Sharp(note, rounded)
+            PitchState.Idle -> ReadingA11y.Unmatched(note)
         }
     }
 }

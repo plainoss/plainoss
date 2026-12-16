@@ -40,4 +40,6 @@
     <string name="custom_lower">Hạ dây %1$d</string>
     <string name="custom_raise">Nâng dây %1$d</string>
     <string name="custom_play">Gảy dây %1$d</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="deleted_tuning">Đã xóa %1$s</string>
 </resources>

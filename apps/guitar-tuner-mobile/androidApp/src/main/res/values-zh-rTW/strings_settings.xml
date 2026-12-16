@@ -10,18 +10,15 @@
     <string name="ref_use_mic">改用麥克風</string>
     <string name="ref_hint">在調音畫面長按一根弦，就能聽到它的音。</string>
     <string name="set_a4">標準音高</string>
-    <string name="set_a4_desc">配合鋼琴或樂團。440 Hz 是標準，432 和 442 也很常見。</string>
     <string name="set_a4_value">A4 = %1$d Hz</string>
     <string name="set_a4_lower">降低標準音高</string>
     <string name="set_a4_raise">提高標準音高</string>
     <string name="set_display">顯示方式</string>
-    <string name="set_display_desc">錶盤適合日常調音，頻閃適合精細調整，全螢幕適合遠距離觀看，軌跡可查看音高隨時間的變化。</string>
     <string name="style_dial">錶盤</string>
     <string name="style_strobe">頻閃</string>
     <string name="style_field">全螢幕</string>
     <string name="style_trace">軌跡</string>
     <string name="set_precision">精準度</string>
-    <string name="set_precision_desc">誤差多小算是調準。±3 音分適合大多數人；精細調整用 ±1。</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">調準後自動換到下一根弦</string>
     <string name="set_advance_desc">在「選弦」模式下。</string>

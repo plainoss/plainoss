@@ -10,18 +10,15 @@
     <string name="ref_use_mic">Usar o microfone</string>
     <string name="ref_hint">Mantenha pressionada uma corda no afinador para ouvir a nota.</string>
     <string name="set_a4">Frequência de referência</string>
-    <string name="set_a4_desc">Ajuste a um piano ou à banda. 440 Hz é o padrão; 432 e 442 são comuns.</string>
     <string name="set_a4_value">A4 = %1$d Hz</string>
     <string name="set_a4_lower">Diminuir a frequência de referência</string>
     <string name="set_a4_raise">Aumentar a frequência de referência</string>
     <string name="set_display">Visualização</string>
-    <string name="set_display_desc">Mostrador para o dia a dia, Strobe para ajustes finos, Campo para ler à distância, Traço para ver a afinação ao longo do tempo.</string>
     <string name="style_dial">Mostrador</string>
     <string name="style_strobe">Strobe</string>
     <string name="style_field">Campo</string>
     <string name="style_trace">Traço</string>
     <string name="set_precision">Precisão</string>
-    <string name="set_precision_desc">Quão perto conta como afinado. ±3 cents serve para a maioria; ±1 para ajustes finos.</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">Passar à próxima corda quando afinada</string>
     <string name="set_advance_desc">No modo Por corda.</string>

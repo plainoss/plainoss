@@ -40,4 +40,6 @@
     <string name="custom_lower">تار %1$d نیچی کریں</string>
     <string name="custom_raise">تار %1$d اونچی کریں</string>
     <string name="custom_play">تار %1$d بجائیں</string>
+    <string name="undo">واپس لیں</string>
+    <string name="deleted_tuning">%1$s حذف ہو گیا</string>
 </resources>

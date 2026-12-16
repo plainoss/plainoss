@@ -2,28 +2,10 @@
   "locale": "zh-CN",
   "entries": {
     "app_name": "Plain Tuner",
-    "app_title": "Plain Tuner",
-    "welcome_body": "拨一根弦，看该往哪边拧。",
-    "welcome_point_offline": "离线可用，无需账号",
-    "welcome_point_ads": "永无广告",
-    "welcome_point_private": {
-      "android": "声音只在手机上分析，从不保存或发送",
-      "ios": "声音只在设备上分析，从不保存或发送"
-    },
-    "welcome_start": "开始调音",
-    "welcome_mic_note": {
-      "android": "接下来，手机会请求麦克风权限。",
-      "ios": "接下来，设备会请求麦克风权限。"
-    },
     "mic_title": "调音器需要听到你的吉他",
-    "mic_body": {
-      "android": "麦克风的声音在本机实时分析，不会录音，也不会发送到任何地方。",
-      "ios": "麦克风的声音在设备上实时分析，不会录音，也不会发送到任何地方。"
-    },
     "mic_allow": "允许使用麦克风",
     "mic_open_settings": "打开设置",
     "mic_blocked_note": "此应用的麦克风权限已关闭，请在系统设置中开启。",
-    "mic_by_ear": "改用听音调音",
     "mic_unavailable": "麦克风被占用或不可用。请关闭其他正在使用麦克风的应用后重试。",
     "retry": "重试",
     "settings": "设置",
@@ -35,18 +17,15 @@
     "ref_use_mic": "改用麦克风",
     "ref_hint": "在调音界面长按一根弦即可听到它的音。",
     "set_a4": "标准音高",
-    "set_a4_desc": "与钢琴或乐队保持一致。440 Hz 为标准，432 和 442 也很常用。",
     "set_a4_value": "A4 = %1$d Hz",
     "set_a4_lower": "降低标准音高",
     "set_a4_raise": "提高标准音高",
     "set_display": "显示方式",
-    "set_display_desc": "表盘适合日常调音，频闪适合精细调校，全屏适合远距离查看，轨迹可查看音高随时间的变化。",
     "style_dial": "表盘",
     "style_strobe": "频闪",
     "style_field": "全屏",
     "style_trace": "轨迹",
     "set_precision": "精度",
-    "set_precision_desc": "偏差多小算调准。±3 音分适合大多数人；精细调校用 ±1。",
     "precision_value": "±%1$d¢",
     "set_advance": "调准后自动切到下一根弦",
     "set_advance_desc": "在“选弦”模式下。",
@@ -84,10 +63,7 @@
       "other": "太高 · 放松 %1$d 个半音"
     },
     "hint_all_done": "所有弦已调准",
-    "hint_too_noisy": {
-      "android": "太吵了，听不清音符。请把手机靠近吉他。",
-      "ios": "太吵了，听不清音符。请把设备靠近吉他。"
-    },
+    "hint_too_noisy": "太吵了，听不清音符。请把设备靠近吉他。",
     "hint_not_a_string": "听到 %1$s，与此定弦的每根弦都相差较远。请点按你正在调的弦。",
     "hint_other_string": "听起来像第 %1$d 弦（%2$s）",
     "strobe_left": "条纹左移 · 调高",
@@ -150,6 +126,8 @@
     },
     "NSMicrophoneUsageDescription": {
       "ios": "Plain Tuner 会聆听您的乐器以测量音高。音频仅在设备本地分析，绝不录音或发送到任何地方。"
-    }
+    },
+    "undo": "撤销",
+    "deleted_tuning": "已删除 %1$s"
   }
 }

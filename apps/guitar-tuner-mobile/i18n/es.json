@@ -2,28 +2,10 @@
   "locale": "es",
   "entries": {
     "app_name": "Plain Tuner",
-    "app_title": "Plain Tuner",
-    "welcome_body": "Toca una cuerda. Mira hacia dónde girar.",
-    "welcome_point_offline": "Funciona sin conexión y sin cuenta",
-    "welcome_point_ads": "Sin anuncios, nunca",
-    "welcome_point_private": {
-      "android": "El sonido se analiza en tu teléfono y nunca se guarda ni se envía",
-      "ios": "El sonido se analiza en tu dispositivo y nunca se guarda ni se envía"
-    },
-    "welcome_start": "Empezar a afinar",
-    "welcome_mic_note": {
-      "android": "A continuación, tu teléfono pedirá acceso al micrófono.",
-      "ios": "A continuación, tu dispositivo pedirá acceso al micrófono."
-    },
     "mic_title": "El afinador necesita oír tu guitarra",
-    "mic_body": {
-      "android": "El sonido del micrófono se analiza en tiempo real en este teléfono. No se graba ni se envía nada.",
-      "ios": "El sonido del micrófono se analiza en tiempo real en este dispositivo. No se graba ni se envía nada."
-    },
     "mic_allow": "Permitir micrófono",
     "mic_open_settings": "Abrir ajustes",
     "mic_blocked_note": "El acceso al micrófono está desactivado para esta app. Actívalo en los ajustes del sistema.",
-    "mic_by_ear": "Afinar de oído",
     "mic_unavailable": "El micrófono está ocupado o no disponible. Cierra otras apps que lo usen y vuelve a intentarlo.",
     "retry": "Reintentar",
     "settings": "Ajustes",
@@ -35,18 +17,15 @@
     "ref_use_mic": "Usar el micrófono",
     "ref_hint": "Mantén pulsada una cuerda en el afinador para oír su nota.",
     "set_a4": "Frecuencia del La",
-    "set_a4_desc": "Iguálala con un piano o tu banda. 440 Hz es lo estándar; 432 y 442 también son comunes.",
     "set_a4_value": "A4 = %1$d Hz",
     "set_a4_lower": "Bajar la frecuencia del La",
     "set_a4_raise": "Subir la frecuencia del La",
     "set_display": "Pantalla",
-    "set_display_desc": "Dial para afinar a diario, Estrobo para ajustes finos, Campo para leer de lejos y Trazo para ver la afinación en el tiempo.",
     "style_dial": "Dial",
     "style_strobe": "Estrobo",
     "style_field": "Campo",
     "style_trace": "Trazo",
     "set_precision": "Precisión",
-    "set_precision_desc": "Cuánto margen cuenta como afinado. ±3 cents sirve para casi todos; ±1 para ajustes finos.",
     "precision_value": "±%1$d¢",
     "set_advance": "Pasar a la siguiente cuerda al afinar",
     "set_advance_desc": "En el modo Por cuerda.",
@@ -88,10 +67,7 @@
       "other": "Muy alta · afloja %1$d semitonos"
     },
     "hint_all_done": "Todas las cuerdas afinadas",
-    "hint_too_noisy": {
-      "android": "Hay demasiado ruido para oír una nota clara. Acerca el teléfono a la guitarra.",
-      "ios": "Hay demasiado ruido para oír una nota clara. Acerca el dispositivo a la guitarra."
-    },
+    "hint_too_noisy": "Hay demasiado ruido para oír una nota clara. Acerca el dispositivo a la guitarra.",
     "hint_not_a_string": "Se oye %1$s, lejos de todas las cuerdas de esta afinación. Pulsa la cuerda que estás afinando.",
     "hint_other_string": "Parece la cuerda %1$d (%2$s)",
     "strobe_left": "Las franjas van a la izquierda · sube",
@@ -156,6 +132,8 @@
     },
     "NSMicrophoneUsageDescription": {
       "ios": "Plain Tuner escucha tu instrumento para medir su afinación. El audio se analiza en el dispositivo y nunca se graba ni se envía a ningún sitio."
-    }
+    },
+    "undo": "Deshacer",
+    "deleted_tuning": "Se eliminó %1$s"
   }
 }

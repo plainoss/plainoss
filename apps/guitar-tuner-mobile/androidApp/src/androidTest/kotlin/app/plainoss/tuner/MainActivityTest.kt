@@ -32,20 +32,13 @@ class MainActivityTest {
     @get:Rule(order = 1)
     val compose = createAndroidComposeRule<MainActivity>()
 
-    private fun skipWelcome() {
-        compose.waitUntil(10_000) {
-            compose.onAllNodes(hasText("Start tuning")).fetchSemanticsNodes().isNotEmpty() ||
-                compose.onAllNodes(hasText("Auto")).fetchSemanticsNodes().isNotEmpty()
-        }
-        if (compose.onAllNodes(hasText("Start tuning")).fetchSemanticsNodes().isNotEmpty()) {
-            compose.onNodeWithText("Start tuning").performClick()
-        }
+    private fun waitForTuner() {
         compose.waitUntil(10_000) { compose.onAllNodes(hasText("Auto")).fetchSemanticsNodes().isNotEmpty() }
     }
 
     @Test
     fun opensTunerAndSettings() {
-        skipWelcome()
+        waitForTuner()
         compose.onNodeWithText("Pick string").assertExists()
         compose.onNodeWithContentDescription("Settings").performClick()
         compose.onNodeWithText("Reference pitch").assertExists()

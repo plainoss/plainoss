@@ -2,28 +2,10 @@
   "locale": "tr",
   "entries": {
     "app_name": "Plain Tuner",
-    "app_title": "Plain Tuner",
-    "welcome_body": "Bir tel çalın. Hangi yöne çevireceğinizi görün.",
-    "welcome_point_offline": "Çevrimdışı çalışır, hesap gerekmez",
-    "welcome_point_ads": "Asla reklam yok",
-    "welcome_point_private": {
-      "android": "Ses telefonunuzda analiz edilir; asla saklanmaz veya gönderilmez",
-      "ios": "Ses aygıtınızda analiz edilir; asla saklanmaz veya gönderilmez"
-    },
-    "welcome_start": "Akort etmeye başla",
-    "welcome_mic_note": {
-      "android": "Şimdi telefonunuz mikrofon izni isteyecek.",
-      "ios": "Şimdi aygıtınız mikrofon izni isteyecek."
-    },
     "mic_title": "Akort aletinin gitarınızı duyması gerekiyor",
-    "mic_body": {
-      "android": "Mikrofon sesi bu telefonda anlık olarak analiz edilir. Hiçbir şey kaydedilmez veya bir yere gönderilmez.",
-      "ios": "Mikrofon sesi bu aygıtta anlık olarak analiz edilir. Hiçbir şey kaydedilmez veya bir yere gönderilmez."
-    },
     "mic_allow": "Mikrofona izin ver",
     "mic_open_settings": "Ayarları aç",
     "mic_blocked_note": "Bu uygulama için mikrofon erişimi kapalı. Sistem ayarlarından açın.",
-    "mic_by_ear": "Kulakla akort et",
     "mic_unavailable": "Mikrofon meşgul veya kullanılamıyor. Mikrofonu kullanan diğer uygulamaları kapatıp tekrar deneyin.",
     "retry": "Tekrar dene",
     "settings": "Ayarlar",
@@ -35,18 +17,15 @@
     "ref_use_mic": "Mikrofonu kullan",
     "ref_hint": "Notasını duymak için akort ekranında bir tele uzun basın.",
     "set_a4": "Referans frekansı",
-    "set_a4_desc": "Piyanoya veya gruba uyun. 440 Hz standarttır; 432 ve 442 de yaygındır.",
     "set_a4_value": "A4 = %1$d Hz",
     "set_a4_lower": "Referans frekansını düşür",
     "set_a4_raise": "Referans frekansını yükselt",
     "set_display": "Görünüm",
-    "set_display_desc": "Günlük akort için Kadran, ince ayar için Strobe, uzaktan okumak için Alan, perdeyi zaman içinde görmek için İz.",
     "style_dial": "Kadran",
     "style_strobe": "Strobe",
     "style_field": "Alan",
     "style_trace": "İz",
     "set_precision": "Hassasiyet",
-    "set_precision_desc": "Ne kadar yakını akortlu sayılsın. ±3 cent çoğu müzisyene uyar; ince ayar için ±1.",
     "precision_value": "±%1$d¢",
     "set_advance": "Akort olunca sonraki tele geç",
     "set_advance_desc": "Tel seç modunda.",
@@ -86,10 +65,7 @@
       "other": "Çok tiz · %1$d yarım ses gevşetin"
     },
     "hint_all_done": "Tüm teller akortlu",
-    "hint_too_noisy": {
-      "android": "Ortam çok gürültülü, net bir nota duyulmuyor. Telefonu gitara yaklaştırın.",
-      "ios": "Ortam çok gürültülü, net bir nota duyulmuyor. Aygıtı gitara yaklaştırın."
-    },
+    "hint_too_noisy": "Ortam çok gürültülü, net bir nota duyulmuyor. Aygıtı gitara yaklaştırın.",
     "hint_not_a_string": "Duyulan: %1$s, bu akordun hiçbir teline yakın değil. Akort ettiğiniz tele dokunun.",
     "hint_other_string": "Bu %1$d. tel (%2$s) gibi duyuluyor",
     "strobe_left": "Çizgiler sola kayıyor · gerin",
@@ -153,6 +129,8 @@
     },
     "NSMicrophoneUsageDescription": {
       "ios": "Plain Tuner, enstrümanınızın perdesini ölçmek için dinler. Ses aygıtta analiz edilir ve hiçbir zaman kaydedilmez veya bir yere gönderilmez."
-    }
+    },
+    "undo": "Geri al",
+    "deleted_tuning": "%1$s silindi"
   }
 }

@@ -40,4 +40,6 @@
     <string name="custom_lower">Abbassa corda %1$d</string>
     <string name="custom_raise">Alza corda %1$d</string>
     <string name="custom_play">Suona corda %1$d</string>
+    <string name="undo">Indietro</string>
+    <string name="deleted_tuning">%1$s eliminato</string>
 </resources>

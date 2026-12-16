@@ -7,62 +7,11 @@
       "platforms": ["android"],
       "androidFile": "strings_app.xml"
     },
-    "app_title": {
-      "kind": "string",
-      "common": "Plain Tuner",
-      "platforms": ["android", "ios"],
-      "androidFile": "strings_onboarding.xml"
-    },
-    "welcome_body": {
-      "kind": "string",
-      "common": "Play a string. See which way to turn.",
-      "platforms": ["android", "ios"],
-      "androidFile": "strings_onboarding.xml"
-    },
-    "welcome_point_offline": {
-      "kind": "string",
-      "common": "Works offline, no account",
-      "platforms": ["android", "ios"],
-      "androidFile": "strings_onboarding.xml"
-    },
-    "welcome_point_ads": {
-      "kind": "string",
-      "common": "No ads, ever",
-      "platforms": ["android", "ios"],
-      "androidFile": "strings_onboarding.xml"
-    },
-    "welcome_point_private": {
-      "kind": "string",
-      "platforms": ["android", "ios"],
-      "androidFile": "strings_onboarding.xml",
-      "android": "Sound is analysed on your phone and never stored or sent",
-      "ios": "Sound is analysed on your device and never stored or sent"
-    },
-    "welcome_start": {
-      "kind": "string",
-      "common": "Start tuning",
-      "platforms": ["android", "ios"],
-      "androidFile": "strings_onboarding.xml"
-    },
-    "welcome_mic_note": {
-      "kind": "string",
-      "platforms": ["android", "ios"],
-      "androidFile": "strings_onboarding.xml",
-      "android": "Next, your phone asks for microphone access.",
-      "ios": "Next, your device asks for microphone access."
-    },
     "mic_title": {
       "kind": "string",
-      "common": "The tuner needs to hear your guitar",
+      "common": "The tuner needs to hear your instrument",
       "platforms": ["android", "ios"],
       "androidFile": "strings_onboarding.xml"
-    },
-    "mic_body": {
-      "kind": "string",
-      "platforms": ["android", "ios"],
-      "androidFile": "strings_onboarding.xml",
-      "android": "Microphone sound is analysed live on this phone. Nothing is recorded or sent anywhere.",
-      "ios": "Microphone sound is analysed live on this device. Nothing is recorded or sent anywhere."
     },
     "mic_allow": {
       "kind": "string",
@@ -79,12 +28,6 @@
     "mic_blocked_note": {
       "kind": "string",
       "common": "Microphone access is turned off for this app. Turn it on in system settings.",
-      "platforms": ["android", "ios"],
-      "androidFile": "strings_onboarding.xml"
-    },
-    "mic_by_ear": {
-      "kind": "string",
-      "common": "Tune by ear instead",
       "platforms": ["android", "ios"],
       "androidFile": "strings_onboarding.xml"
     },
@@ -154,12 +97,6 @@
       "platforms": ["android", "ios"],
       "androidFile": "strings_settings.xml"
     },
-    "set_a4_desc": {
-      "kind": "string",
-      "common": "Match a piano or band. 440 Hz is standard; 432 and 442 are common.",
-      "platforms": ["android", "ios"],
-      "androidFile": "strings_settings.xml"
-    },
     "set_a4_value": {
       "kind": "string",
       "common": "A4 = %1$d Hz",
@@ -181,12 +118,6 @@
     "set_display": {
       "kind": "string",
       "common": "Display",
-      "platforms": ["android", "ios"],
-      "androidFile": "strings_settings.xml"
-    },
-    "set_display_desc": {
-      "kind": "string",
-      "common": "Dial for everyday tuning, Strobe for fine setup work, Field to read from a distance, Trace to see pitch over time.",
       "platforms": ["android", "ios"],
       "androidFile": "strings_settings.xml"
     },
@@ -217,12 +148,6 @@
     "set_precision": {
       "kind": "string",
       "common": "Precision",
-      "platforms": ["android", "ios"],
-      "androidFile": "strings_settings.xml"
-    },
-    "set_precision_desc": {
-      "kind": "string",
-      "common": "How close counts as in tune. ±3 cents suits most players; ±1 for setup work.",
       "platforms": ["android", "ios"],
       "androidFile": "strings_settings.xml"
     },
@@ -438,10 +363,9 @@
     },
     "hint_too_noisy": {
       "kind": "string",
+      "common": "Too noisy to hear a clear note. Hold this device closer to the instrument.",
       "platforms": ["android", "ios"],
-      "androidFile": "strings_tuner.xml",
-      "android": "Too noisy to hear a clear note. Hold the phone closer to the guitar.",
-      "ios": "Too noisy to hear a clear note. Hold the device closer to the guitar."
+      "androidFile": "strings_tuner.xml"
     },
     "hint_other_string": {
       "kind": "string",
@@ -781,6 +705,18 @@
       "ios": "Plain Tuner listens to your instrument to measure its pitch. Audio is analysed on the device and never recorded or sent anywhere.",
       "platforms": ["ios"],
       "table": "InfoPlist"
+    },
+    "undo": {
+      "kind": "string",
+      "common": "Undo",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "deleted_tuning": {
+      "kind": "string",
+      "common": "Deleted %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
     }
   }
 }

@@ -2,28 +2,10 @@
   "locale": "fr",
   "entries": {
     "app_name": "Plain Tuner",
-    "app_title": "Plain Tuner",
-    "welcome_body": "Jouez une corde. Voyez dans quel sens tourner.",
-    "welcome_point_offline": "Fonctionne hors ligne, sans compte",
-    "welcome_point_ads": "Jamais de pub",
-    "welcome_point_private": {
-      "android": "Le son est analysé sur votre téléphone, jamais enregistré ni envoyé",
-      "ios": "Le son est analysé sur votre appareil, jamais enregistré ni envoyé"
-    },
-    "welcome_start": "Commencer l’accordage",
-    "welcome_mic_note": {
-      "android": "Votre téléphone va ensuite demander l’accès au micro.",
-      "ios": "Votre appareil va ensuite demander l’accès au micro."
-    },
     "mic_title": "L’accordeur doit entendre votre guitare",
-    "mic_body": {
-      "android": "Le son du micro est analysé en direct sur ce téléphone. Rien n’est enregistré ni envoyé.",
-      "ios": "Le son du micro est analysé en direct sur cet appareil. Rien n’est enregistré ni envoyé."
-    },
     "mic_allow": "Autoriser le micro",
     "mic_open_settings": "Ouvrir les paramètres",
     "mic_blocked_note": "L’accès au micro est désactivé pour cette app. Activez-le dans les paramètres système.",
-    "mic_by_ear": "Accorder plutôt à l’oreille",
     "mic_unavailable": "Le micro est occupé ou indisponible. Fermez les autres apps qui l’utilisent et réessayez.",
     "retry": "Réessayer",
     "settings": "Paramètres",
@@ -35,18 +17,15 @@
     "ref_use_mic": "Utiliser plutôt le micro",
     "ref_hint": "Appuyez longuement sur une corde de l’accordeur pour entendre sa note.",
     "set_a4": "Diapason",
-    "set_a4_desc": "Calez-vous sur un piano ou un groupe. 440 Hz est la norme ; 432 et 442 sont courants.",
     "set_a4_value": "A4 = %1$d Hz",
     "set_a4_lower": "Baisser le diapason",
     "set_a4_raise": "Monter le diapason",
     "set_display": "Affichage",
-    "set_display_desc": "Cadran pour l’accordage courant, Strobe pour les réglages fins, Plein écran pour lire de loin, Courbe pour suivre la hauteur dans le temps.",
     "style_dial": "Cadran",
     "style_strobe": "Strobe",
     "style_field": "Plein écran",
     "style_trace": "Courbe",
     "set_precision": "Précision",
-    "set_precision_desc": "L’écart toléré pour être juste. ±3 cents conviennent à la plupart ; ±1 pour les réglages.",
     "precision_value": "±%1$d¢",
     "set_advance": "Passer à la corde suivante une fois juste",
     "set_advance_desc": "En mode Par corde.",
@@ -88,10 +67,7 @@
       "other": "Trop haut · détendez de %1$d demi-tons"
     },
     "hint_all_done": "Toutes les cordes sont justes",
-    "hint_too_noisy": {
-      "android": "Trop de bruit pour entendre une note nette. Approchez le téléphone de la guitare.",
-      "ios": "Trop de bruit pour entendre une note nette. Approchez l’appareil de la guitare."
-    },
+    "hint_too_noisy": "Trop de bruit pour entendre une note nette. Approchez l’appareil de la guitare.",
     "hint_not_a_string": "J’entends %1$s, loin de toutes les cordes de cet accordage. Touchez la corde que vous accordez.",
     "hint_other_string": "On dirait la corde %1$d (%2$s)",
     "strobe_left": "Les bandes filent à gauche · montez",
@@ -156,6 +132,8 @@
     },
     "NSMicrophoneUsageDescription": {
       "ios": "Plain Tuner écoute votre instrument pour mesurer sa hauteur. L’audio est analysé sur l’appareil et n’est jamais enregistré ni envoyé."
-    }
+    },
+    "undo": "Défaire",
+    "deleted_tuning": "%1$s supprimé"
   }
 }

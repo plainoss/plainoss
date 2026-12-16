@@ -40,4 +40,6 @@
     <string name="custom_lower">तार %1$d नीचे करें</string>
     <string name="custom_raise">तार %1$d ऊपर करें</string>
     <string name="custom_play">तार %1$d बजाएँ</string>
+    <string name="undo">पूर्ववत</string>
+    <string name="deleted_tuning">%1$s हटाया गया</string>
 </resources>

@@ -2,28 +2,10 @@
   "locale": "ja",
   "entries": {
     "app_name": "Plain Tuner",
-    "app_title": "Plain Tuner",
-    "welcome_body": "弦を鳴らせば、ペグを回す向きがわかります。",
-    "welcome_point_offline": "オフラインで使え、アカウント不要",
-    "welcome_point_ads": "広告は一切なし",
-    "welcome_point_private": {
-      "android": "音はスマートフォン上で解析され、保存も送信もされません",
-      "ios": "音はデバイス上で解析され、保存も送信もされません"
-    },
-    "welcome_start": "チューニングを始める",
-    "welcome_mic_note": {
-      "android": "次に、マイクへのアクセス許可を求められます。",
-      "ios": "次に、マイクへのアクセス許可を求められます。"
-    },
     "mic_title": "ギターの音を聞くにはマイクが必要です",
-    "mic_body": {
-      "android": "マイクの音はこのスマートフォン上でリアルタイムに解析されます。録音も送信も一切ありません。",
-      "ios": "マイクの音はこのデバイス上でリアルタイムに解析されます。録音も送信も一切ありません。"
-    },
     "mic_allow": "マイクを許可",
     "mic_open_settings": "設定を開く",
     "mic_blocked_note": "このアプリのマイクへのアクセスがオフになっています。システム設定でオンにしてください。",
-    "mic_by_ear": "耳でチューニングする",
     "mic_unavailable": "マイクが使用中か、利用できません。マイクを使う他のアプリを閉じて、もう一度お試しください。",
     "retry": "再試行",
     "settings": "設定",
@@ -35,18 +17,15 @@
     "ref_use_mic": "マイクを使う",
     "ref_hint": "チューナー画面で弦を長押しすると音を聞けます。",
     "set_a4": "基準ピッチ",
-    "set_a4_desc": "ピアノやバンドに合わせます。標準は 440 Hz、432 や 442 もよく使われます。",
     "set_a4_value": "A4 = %1$d Hz",
     "set_a4_lower": "基準ピッチを下げる",
     "set_a4_raise": "基準ピッチを上げる",
     "set_display": "表示",
-    "set_display_desc": "普段のチューニングにはメーター、精密な調整にはストロボ、離れて見るならフィールド、ピッチの変化を追うならトレース。",
     "style_dial": "メーター",
     "style_strobe": "ストロボ",
     "style_field": "フィールド",
     "style_trace": "トレース",
     "set_precision": "精度",
-    "set_precision_desc": "どこまで近ければ合っているとみなすか。多くの人は ±3 セント、調整作業には ±1。",
     "precision_value": "±%1$d¢",
     "set_advance": "合ったら次の弦へ進む",
     "set_advance_desc": "「弦を選択」モードで有効です。",
@@ -84,10 +63,7 @@
       "other": "高すぎます · %1$d 半音緩める"
     },
     "hint_all_done": "全弦チューニング完了",
-    "hint_too_noisy": {
-      "android": "周囲がうるさく、音をはっきり検出できません。スマートフォンをギターに近づけてください。",
-      "ios": "周囲がうるさく、音をはっきり検出できません。デバイスをギターに近づけてください。"
-    },
+    "hint_too_noisy": "周囲がうるさく、音をはっきり検出できません。デバイスをギターに近づけてください。",
     "hint_not_a_string": "%1$s を検出：このチューニングのどの弦にも近くありません。チューニング中の弦をタップしてください。",
     "hint_other_string": "%1$d 弦（%2$s）の音のようです",
     "strobe_left": "縞が左へ流れる · 上げる",
@@ -150,6 +126,8 @@
     },
     "NSMicrophoneUsageDescription": {
       "ios": "Plain Tuner は楽器の音程を測定するためにマイクを使用します。音声はデバイス上で解析され、録音や送信は一切行われません。"
-    }
+    },
+    "undo": "元に戻す",
+    "deleted_tuning": "%1$s を削除しました"
   }
 }

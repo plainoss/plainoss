@@ -257,6 +257,19 @@ class TunerController(
         }
     }
 
+    /** Restores a previously deleted custom tuning (e.g. via Undo) without forcing selection unless [select] is true. */
+    fun restoreCustomTuning(tuning: Tuning, select: Boolean) {
+        val restored = tuning.copy(custom = true)
+        val list = _custom.value.filterNot { it.id == restored.id } + restored
+        _custom.value = list
+        scope.launch {
+            store.saveCustomTunings(list)
+            if (select) {
+                applySettings(persist = true) { it.copy(tuningId = restored.id) }
+            }
+        }
+    }
+
     /** Transforms the current settings under the engine lock; disk writes happen after releasing it. */
     private suspend fun applySettings(persist: Boolean, transform: suspend (TunerSettings) -> TunerSettings) {
         val saved = engineLock.withLock {

@@ -2,28 +2,10 @@
   "locale": "zh-TW",
   "entries": {
     "app_name": "Plain Tuner",
-    "app_title": "Plain Tuner",
-    "welcome_body": "撥一根弦，看看要往哪邊轉。",
-    "welcome_point_offline": "可離線使用，不需帳號",
-    "welcome_point_ads": "永遠沒有廣告",
-    "welcome_point_private": {
-      "android": "聲音只在手機上分析，絕不儲存或傳送",
-      "ios": "聲音只在裝置上分析，絕不儲存或傳送"
-    },
-    "welcome_start": "開始調音",
-    "welcome_mic_note": {
-      "android": "接下來，手機會要求麥克風存取權。",
-      "ios": "接下來，裝置會要求麥克風存取權。"
-    },
     "mic_title": "調音器需要聽到你的吉他",
-    "mic_body": {
-      "android": "麥克風的聲音會在這支手機上即時分析，不會錄音，也不會傳送到任何地方。",
-      "ios": "麥克風的聲音會在這台裝置上即時分析，不會錄音，也不會傳送到任何地方。"
-    },
     "mic_allow": "允許使用麥克風",
     "mic_open_settings": "開啟設定",
     "mic_blocked_note": "這個應用程式的麥克風存取權已關閉，請到系統設定中開啟。",
-    "mic_by_ear": "改用聽音調音",
     "mic_unavailable": "麥克風忙碌中或無法使用。請關閉其他正在使用麥克風的應用程式後再試一次。",
     "retry": "再試一次",
     "settings": "設定",
@@ -35,18 +17,15 @@
     "ref_use_mic": "改用麥克風",
     "ref_hint": "在調音畫面長按一根弦，就能聽到它的音。",
     "set_a4": "標準音高",
-    "set_a4_desc": "配合鋼琴或樂團。440 Hz 是標準，432 和 442 也很常見。",
     "set_a4_value": "A4 = %1$d Hz",
     "set_a4_lower": "降低標準音高",
     "set_a4_raise": "提高標準音高",
     "set_display": "顯示方式",
-    "set_display_desc": "錶盤適合日常調音，頻閃適合精細調整，全螢幕適合遠距離觀看，軌跡可查看音高隨時間的變化。",
     "style_dial": "錶盤",
     "style_strobe": "頻閃",
     "style_field": "全螢幕",
     "style_trace": "軌跡",
     "set_precision": "精準度",
-    "set_precision_desc": "誤差多小算是調準。±3 音分適合大多數人；精細調整用 ±1。",
     "precision_value": "±%1$d¢",
     "set_advance": "調準後自動換到下一根弦",
     "set_advance_desc": "在「選弦」模式下。",
@@ -84,10 +63,7 @@
       "other": "太高 · 放鬆 %1$d 個半音"
     },
     "hint_all_done": "所有弦都已調準",
-    "hint_too_noisy": {
-      "android": "太吵了，聽不清音符。請把手機靠近吉他。",
-      "ios": "太吵了，聽不清音符。請把裝置靠近吉他。"
-    },
+    "hint_too_noisy": "太吵了，聽不清音符。請把裝置靠近吉他。",
     "hint_not_a_string": "聽到 %1$s，與此調弦的每根弦都相差較遠。請點按你正在調的弦。",
     "hint_other_string": "聽起來像第 %1$d 弦（%2$s）",
     "strobe_left": "條紋左移 · 調高",
@@ -150,6 +126,8 @@
     },
     "NSMicrophoneUsageDescription": {
       "ios": "Plain Tuner 會聆聽您的樂器以測量音高。音訊僅在裝置上即時分析，絕不錄音或傳送到任何地方。"
-    }
+    },
+    "undo": "復原",
+    "deleted_tuning": "已刪除 %1$s"
   }
 }

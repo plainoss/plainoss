@@ -10,18 +10,15 @@
     <string name="ref_use_mic">त्याऐवजी मायक्रोफोन वापरा</string>
     <string name="ref_hint">तारेचा स्वर ऐकण्यासाठी ट्यूनरवर ती तार दाबून धरा.</string>
     <string name="set_a4">संदर्भ पिच</string>
-    <string name="set_a4_desc">पियानो किंवा बँडशी जुळवा. 440 Hz मानक आहे; 432 आणि 442 देखील प्रचलित आहेत.</string>
     <string name="set_a4_value">A4 = %1$d Hz</string>
     <string name="set_a4_lower">संदर्भ पिच कमी करा</string>
     <string name="set_a4_raise">संदर्भ पिच वाढवा</string>
     <string name="set_display">डिस्प्ले</string>
-    <string name="set_display_desc">रोजच्या ट्यूनिंगसाठी डायल, बारीक सेटअपसाठी स्ट्रोब, दुरून वाचण्यासाठी फील्ड, वेळेनुसार पिच पाहण्यासाठी ट्रेस.</string>
     <string name="style_dial">डायल</string>
     <string name="style_strobe">स्ट्रोब</string>
     <string name="style_field">फील्ड</string>
     <string name="style_trace">ट्रेस</string>
     <string name="set_precision">अचूकता</string>
-    <string name="set_precision_desc">किती जवळ असल्यास ट्यूनमध्ये मानावे. बहुतेक वादकांसाठी ±3 सेंट्स; सेटअपसाठी ±1.</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">ट्यून झाल्यावर पुढच्या तारेवर जा</string>
     <string name="set_advance_desc">“तार निवडा” मोडमध्ये.</string>

@@ -40,4 +40,6 @@
     <string name="custom_lower">Saite %1$d tiefer</string>
     <string name="custom_raise">Saite %1$d höher</string>
     <string name="custom_play">Saite %1$d spielen</string>
+    <string name="undo">Rückgängig</string>
+    <string name="deleted_tuning">%1$s gelöscht</string>
 </resources>

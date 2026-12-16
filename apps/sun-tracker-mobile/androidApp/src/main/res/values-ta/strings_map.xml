@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">வரைபடத்தில் இட்ட பின்</string>
     <string name="place_unnamed">பெயரிடப்படாத இடம்</string>
     <string name="map_unavailable">வரைபடத்துக்கு Google Play சேவைகள் தேவை, அவை இந்த ஃபோனில் இல்லை. சூரிய நேரங்கள், திசைகள், நிழல்கள் தொடர்ந்து வேலை செய்யும்.</string>
+    <string name="place_undo">செயல்தவிர்</string>
+    <string name="place_removed_recent">%1$s அகற்றப்பட்டது</string>
 </resources>

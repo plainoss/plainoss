@@ -81,7 +81,7 @@ fun AlignPanel(
                 Text(
                     stringResource(R.string.ar_align_correction, signedDegrees(currentOffset)),
                     style = MaterialTheme.typography.labelMedium,
-                    color = Color.White.copy(alpha = 0.7f),
+                    color = Color.White.copy(alpha = 0.88f),
                 )
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {

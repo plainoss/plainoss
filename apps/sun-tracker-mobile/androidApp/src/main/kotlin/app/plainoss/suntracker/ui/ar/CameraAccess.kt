@@ -3,10 +3,12 @@ package app.plainoss.suntracker.ui.ar
 import app.plainoss.suntracker.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
@@ -93,13 +95,17 @@ fun DrawnSkyNotice(access: CameraAccess, onAllowCamera: () -> Unit, onOpenSettin
         CameraAccess.Failed -> R.string.ar_camera_failed to null
         CameraAccess.Granted -> return
     }
-    Surface(color = Color.Black.copy(alpha = 0.55f), contentColor = Color.White, shape = RoundedCornerShape(50), modifier = modifier) {
-        Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(message), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(vertical = 14.dp))
+    Surface(color = HudBackground, contentColor = Color.White, shape = RoundedCornerShape(50), modifier = modifier.heightIn(min = 48.dp)) {
+        Row(Modifier.padding(start = 16.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(message), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(vertical = 8.dp))
             if (action != null) {
-                TextButton(onClick = action.second) { Text(stringResource(action.first), color = PhaseColors.Sun) }
+                TextButton(
+                    onClick = action.second,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) { Text(stringResource(action.first), color = PhaseColors.Sun) }
             } else {
-                Spacer(Modifier.size(12.dp))
+                Spacer(Modifier.size(10.dp))
             }
         }
     }

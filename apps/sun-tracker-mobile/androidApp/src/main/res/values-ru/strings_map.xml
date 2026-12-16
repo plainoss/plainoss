@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">Метка на карте</string>
     <string name="place_unnamed">Место без названия</string>
     <string name="map_unavailable">Для карты нужны сервисы Google Play, которых нет на этом телефоне. Время солнца, направления и тени по-прежнему работают.</string>
+    <string name="place_undo">Отменить</string>
+    <string name="place_removed_recent">Удалено: %1$s</string>
 </resources>

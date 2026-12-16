@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">Repère placé</string>
     <string name="place_unnamed">Lieu sans nom</string>
     <string name="map_unavailable">La carte nécessite les services Google Play, absents de ce téléphone. Les horaires du soleil, les directions et les ombres restent disponibles.</string>
+    <string name="place_undo">Défaire</string>
+    <string name="place_removed_recent">%1$s supprimé</string>
 </resources>

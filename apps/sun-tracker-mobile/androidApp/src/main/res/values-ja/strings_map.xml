@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">ドロップされたピン</string>
     <string name="place_unnamed">名前のない場所</string>
     <string name="map_unavailable">地図には Google Play 開発者サービスが必要ですが、このスマートフォンにはありません。太陽の時刻、方角、影は引き続き使えます。</string>
+    <string name="place_undo">元に戻す</string>
+    <string name="place_removed_recent">%1$sを削除しました</string>
 </resources>

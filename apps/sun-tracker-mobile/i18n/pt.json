@@ -301,6 +301,8 @@
     },
     "NSMotionUsageDescription": {
       "ios": "A visualização em RA usa os sensores de movimento para saber para onde o celular está apontando."
-    }
+    },
+    "place_undo": "Desfazer",
+    "place_removed_recent": "%1$s removido"
   }
 }

@@ -1,15 +1,14 @@
 package app.plainoss.suntracker.ui.map
 
 import app.plainoss.suntracker.R
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.FilterChip
@@ -30,11 +29,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.ImeAction
@@ -147,6 +148,7 @@ private fun PoleHeightEditor(meters: Double, unit: LengthUnit, onPoleHeight: (Do
         if (current !is HeightInput.Valid || !PoleHeight.isSame(current.meters, meters)) text = PoleHeight.format(meters, unit)
     }
 
+    val errorMessage = heightError(input, unit)
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(AppIcons.Pole, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -159,7 +161,7 @@ private fun PoleHeightEditor(meters: Double, unit: LengthUnit, onPoleHeight: (Do
                     (PoleHeight.parse(value, unit) as? HeightInput.Valid)?.let { onPoleHeight(it.meters) }
                 },
                 singleLine = true,
-                isError = input !is HeightInput.Valid,
+                isError = errorMessage != null,
                 suffix = { Text(unit.symbol) },
                 textStyle = MaterialTheme.typography.bodyLarge.merge(TabularNumbers),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
@@ -167,12 +169,19 @@ private fun PoleHeightEditor(meters: Double, unit: LengthUnit, onPoleHeight: (Do
                 modifier = Modifier
                     .width(132.dp)
                     .testTag("pole_height_field")
-                    .semantics { contentDescription = fieldLabel }
-                    .onFocusChanged { if (!it.isFocused && input !is HeightInput.Valid) text = PoleHeight.format(meters, unit) },
+                    .semantics {
+                        contentDescription = fieldLabel
+                        if (errorMessage != null) error(errorMessage)
+                    },
             )
         }
-        heightError(input, unit)?.let {
-            Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall, modifier = Modifier.align(Alignment.End))
+        errorMessage?.let {
+            Text(
+                it,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.align(Alignment.End).semantics { liveRegion = LiveRegionMode.Polite },
+            )
         }
         Slider(
             value = PoleHeight.toSlider(meters),
@@ -182,7 +191,7 @@ private fun PoleHeightEditor(meters: Double, unit: LengthUnit, onPoleHeight: (Do
                 stateDescription = sliderState
             },
         )
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             PoleHeight.presets(unit).forEach { preset ->
                 FilterChip(
                     selected = PoleHeight.isSame(preset.meters, meters),

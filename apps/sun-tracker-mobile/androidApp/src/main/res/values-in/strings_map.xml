@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">Pin yang ditempatkan</string>
     <string name="place_unnamed">Tempat tanpa nama</string>
     <string name="map_unavailable">Peta memerlukan layanan Google Play, yang tidak ada di ponsel ini. Waktu matahari, arah, dan bayangan tetap berfungsi.</string>
+    <string name="place_undo">Urungkan</string>
+    <string name="place_removed_recent">%1$s dihapus</string>
 </resources>

@@ -301,6 +301,8 @@
     },
     "NSMotionUsageDescription": {
       "ios": "فون کس طرف اشارہ کر رہا ہے یہ جاننے کے لیے AR منظر موشن سینسرز استعمال کرتا ہے۔"
-    }
+    },
+    "place_undo": "واپس لیں",
+    "place_removed_recent": "%1$s ہٹا دیا گیا"
   }
 }

@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">دبوس مُثبَّت</string>
     <string name="place_unnamed">مكان بلا اسم</string>
     <string name="map_unavailable">تحتاج الخريطة إلى خدمات Google Play، وهي غير متوفرة على هذا الهاتف. لا تزال أوقات الشمس واتجاهاتها والظلال تعمل.</string>
+    <string name="place_undo">تراجع</string>
+    <string name="place_removed_recent">تمت إزالة %1$s</string>
 </resources>

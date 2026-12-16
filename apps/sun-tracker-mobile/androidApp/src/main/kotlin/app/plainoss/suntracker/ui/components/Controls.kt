@@ -1,10 +1,13 @@
 package app.plainoss.suntracker.ui.components
 
 import app.plainoss.suntracker.R
+import app.plainoss.foundation.compose.rememberReducedMotion
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -93,6 +96,7 @@ fun DateBar(
     var stripYear by rememberSaveable { mutableIntStateOf(date.year) }
     var scrubbing by remember { mutableStateOf(false) }
     val iconColors = IconButtonDefaults.iconButtonColors(contentColor = contentColor)
+    val reducedMotion = rememberReducedMotion()
     // The strip follows the date into another year unless the user is paging years themselves.
     LaunchedEffect(date.year) { if (!scrubbing) stripYear = date.year }
 
@@ -100,7 +104,11 @@ fun DateBar(
         if (place != null) {
             // Measured through a plain box so its height drops to zero once the exit animation ends.
             Column(Modifier.onSizeChanged { onYearStripHeightChange(it.height) }) {
-            AnimatedVisibility(stripOpen, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+            AnimatedVisibility(
+                visible = stripOpen,
+                enter = if (reducedMotion) EnterTransition.None else expandVertically() + fadeIn(),
+                exit = if (reducedMotion) ExitTransition.None else shrinkVertically() + fadeOut(),
+            ) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     YearStripHeader(
                         year = stripYear,
@@ -226,7 +234,13 @@ private fun ScrubBubble(date: LocalDate, place: Place, modifier: Modifier = Modi
 @Composable
 fun NowChip(visible: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val description = stringResource(R.string.date_back_to_now)
-    AnimatedVisibility(visible, modifier, enter = fadeIn() + scaleIn(initialScale = 0.8f), exit = fadeOut() + scaleOut(targetScale = 0.8f)) {
+    val reducedMotion = rememberReducedMotion()
+    AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+        enter = if (reducedMotion) EnterTransition.None else fadeIn() + scaleIn(initialScale = 0.8f),
+        exit = if (reducedMotion) ExitTransition.None else fadeOut() + scaleOut(targetScale = 0.8f),
+    ) {
         Surface(
             onClick = onClick,
             shape = CircleShape,

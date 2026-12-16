@@ -292,6 +292,8 @@
     },
     "NSMotionUsageDescription": {
       "ios": "AR 보기는 휴대전화가 향하는 방향을 파악하기 위해 모션 센서를 사용합니다."
-    }
+    },
+    "place_undo": "실행 취소",
+    "place_removed_recent": "%1$s 삭제됨"
   }
 }

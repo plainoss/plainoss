@@ -301,6 +301,8 @@
     },
     "NSMotionUsageDescription": {
       "ios": "La vue RA utilise les capteurs de mouvement pour savoir où le téléphone est orienté."
-    }
+    },
+    "place_undo": "Défaire",
+    "place_removed_recent": "%1$s supprimé"
   }
 }

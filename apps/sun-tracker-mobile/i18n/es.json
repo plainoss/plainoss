@@ -301,6 +301,8 @@
     },
     "NSMotionUsageDescription": {
       "ios": "La vista de RA usa los sensores de movimiento para saber hacia dónde apunta el teléfono."
-    }
+    },
+    "place_undo": "Deshacer",
+    "place_removed_recent": "Se quitó %1$s"
   }
 }

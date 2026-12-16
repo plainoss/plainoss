@@ -301,6 +301,8 @@
     },
     "NSMotionUsageDescription": {
       "ios": "फोन कोणत्या दिशेला धरला आहे हे समजण्यासाठी AR दृश्य मोशन सेन्सर्स वापरते."
-    }
+    },
+    "place_undo": "पूर्ववत करा",
+    "place_removed_recent": "%1$s काढले"
   }
 }

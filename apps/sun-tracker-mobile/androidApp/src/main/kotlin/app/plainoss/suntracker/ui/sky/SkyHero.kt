@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.state.SunState
+import app.plainoss.suntracker.ui.i18n.bidiIsolate
 import app.plainoss.suntracker.ui.theme.Names
 import app.plainoss.suntracker.ui.theme.TabularNumbers
 import kotlin.math.min
@@ -56,14 +57,16 @@ internal fun SkyHero(state: SunState, chrome: SkyChrome, modifier: Modifier = Mo
         FlowRow(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             val readout = MaterialTheme.typography.bodyMedium.merge(TabularNumbers)
             val muted = chrome.content.copy(alpha = 0.82f)
-            val altitude = if (sun.altitude >= 0) {
-                stringResource(R.string.sky_altitude_above, Format.degrees(sun.altitude))
-            } else {
-                stringResource(R.string.sky_altitude_below, Format.degrees(-sun.altitude))
-            }
+            val altitude = bidiIsolate(
+                if (sun.altitude >= 0) {
+                    stringResource(R.string.sky_altitude_above, Format.degrees(sun.altitude))
+                } else {
+                    stringResource(R.string.sky_altitude_below, Format.degrees(-sun.altitude))
+                },
+            )
             Text(altitude, style = readout, color = muted)
-            Text("${Format.degrees(sun.azimuth, 0)} ${Format.compass(sun.azimuth)}", style = readout, color = muted)
-            state.shadow?.let { Text(stringResource(R.string.sky_shadow, Format.length(it.length, state.unit)), style = readout, color = muted) }
+            Text(bidiIsolate("${Format.degrees(sun.azimuth, 0)} ${Format.compass(sun.azimuth)}"), style = readout, color = muted)
+            state.shadow?.let { Text(bidiIsolate(stringResource(R.string.sky_shadow, Format.length(it.length, state.unit))), style = readout, color = muted) }
         }
     }
 }

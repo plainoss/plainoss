@@ -1,8 +1,11 @@
 package app.plainoss.suntracker.ui.charts
 
 import app.plainoss.suntracker.R
+import app.plainoss.foundation.compose.rememberReducedMotion
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -89,8 +92,17 @@ private fun EventRowItem(
     modifier: Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
-    val highlight by animateColorAsState(if (isNext) colors.primaryContainer else Color.Transparent, label = "eventHighlight")
-    val contentAlpha by animateFloatAsState(if (isPast) 0.55f else 1f, label = "eventAlpha")
+    val reducedMotion = rememberReducedMotion()
+    val highlight by animateColorAsState(
+        targetValue = if (isNext) colors.primaryContainer else Color.Transparent,
+        animationSpec = if (reducedMotion) snap() else spring(),
+        label = "eventHighlight",
+    )
+    val contentAlpha by animateFloatAsState(
+        targetValue = if (isPast) 0.55f else 1f,
+        animationSpec = if (reducedMotion) snap() else spring(),
+        label = "eventAlpha",
+    )
     val swatch = row.event?.let(PhaseColors::ofEvent) ?: PhaseColors.Sun
     val time = row.timeMillis?.let { SunCalendar.formatTime(it, zoneId) } ?: "—"
     val name = row.name()

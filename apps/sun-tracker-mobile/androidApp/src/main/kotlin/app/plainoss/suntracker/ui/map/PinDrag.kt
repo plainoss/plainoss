@@ -7,6 +7,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -32,6 +33,7 @@ internal fun Modifier.pinDrag(
     controller: MapController,
     pin: () -> GeoPoint,
     enabled: Boolean,
+    visibleBounds: () -> Rect = { Rect(0f, 0f, Float.MAX_VALUE, Float.MAX_VALUE) },
     onDrag: (GeoPoint) -> Unit,
     onDrop: (GeoPoint) -> Unit,
 ): Modifier = composed {
@@ -40,11 +42,13 @@ internal fun Modifier.pinDrag(
     val liftPx = with(density) { PinHandleOffset.toPx() }
     val currentPin by rememberUpdatedState(pin)
     val currentEnabled by rememberUpdatedState(enabled)
+    val currentVisibleBounds by rememberUpdatedState(visibleBounds)
     val currentOnDrag by rememberUpdatedState(onDrag)
     val currentOnDrop by rememberUpdatedState(onDrop)
     pointerInput(controller) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            if (!currentVisibleBounds().contains(down.position)) return@awaitEachGesture
             val pinScreen = controller.toScreen(currentPin())
             val handle = pinScreen?.let { it + Offset(0f, liftPx) }
             val grabbed = currentEnabled && pinScreen != null &&

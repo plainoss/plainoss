@@ -89,13 +89,14 @@ internal class AnimatedSky(zenith: State<Color>, horizon: State<Color>, glow: St
 }
 
 @Composable
-internal fun animateSky(colors: SkyColors): AnimatedSky {
-    val spec = tween<Color>(COLOR_FADE_MILLIS)
+internal fun animateSky(colors: SkyColors, reducedMotion: Boolean = false): AnimatedSky {
+    val duration = if (reducedMotion) 0 else COLOR_FADE_MILLIS
+    val spec = tween<Color>(duration)
     return AnimatedSky(
         zenith = animateColorAsState(Color(colors.zenith), spec, label = "zenith"),
         horizon = animateColorAsState(Color(colors.horizon), spec, label = "horizon"),
         glow = animateColorAsState(Color(colors.glow), spec, label = "glow"),
-        starAlpha = animateFloatAsState(colors.starAlpha.toFloat(), tween(COLOR_FADE_MILLIS), label = "stars"),
+        starAlpha = animateFloatAsState(colors.starAlpha.toFloat(), tween(duration), label = "stars"),
     )
 }
 

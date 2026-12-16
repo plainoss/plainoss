@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">Dropped pin</string>
     <string name="place_unnamed">Unnamed place</string>
     <string name="map_unavailable">The map needs Google Play services, which this phone doesn\'t have. Sun times, directions and shadows still work.</string>
+    <string name="place_undo">Undo</string>
+    <string name="place_removed_recent">Removed %1$s</string>
 </resources>

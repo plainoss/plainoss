@@ -12,7 +12,7 @@ enum SunThemeColors {
     static let mist = Color(red: 0xF4 / 255, green: 0xF5 / 255, blue: 0xFA / 255)
     static let panelContent = Color(red: 0xF1 / 255, green: 0xF3 / 255, blue: 0xFA / 255)
     static let amber = Color(red: 0xFF / 255, green: 0xB5 / 255, blue: 0x47 / 255)
-    static let amberDeep = Color(red: 0xB4 / 255, green: 0x5F / 255, blue: 0x00 / 255)
+    static let amberDeep = Color(red: 0x9E / 255, green: 0x52 / 255, blue: 0x00 / 255)
     static let amberTextOnSun = Color(red: 0x2A / 255, green: 0x1A / 255, blue: 0x00 / 255)
 
     static let nightInk = Color(red: 0xF4 / 255, green: 0xF5 / 255, blue: 0xFA / 255)

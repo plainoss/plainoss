@@ -2,6 +2,7 @@ package app.plainoss.suntracker.ui.map
 
 import app.plainoss.suntracker.R
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Icon
@@ -20,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.state.Place
 import app.plainoss.suntracker.ui.components.AppIcons
@@ -75,7 +77,7 @@ fun PlaceRow(
             }
         },
         trailingContent = {
-            Row {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 IconButton(onClick = onToggleFavorite) {
                     Icon(
                         if (isFavorite) AppIcons.Star else AppIcons.StarOutline,

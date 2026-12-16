@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import app.plainoss.foundation.compose.rememberReducedMotion
 import app.plainoss.suntracker.ui.theme.LocalSunExtras
 
 internal val CardShape = RoundedCornerShape(24.dp)
@@ -49,9 +50,10 @@ internal fun CardTitle(title: String, subtitle: String?, modifier: Modifier = Mo
 /** Text that cross-fades when its value changes, e.g. event times when the date moves. */
 @Composable
 internal fun FadingText(text: String, style: TextStyle, modifier: Modifier = Modifier, color: Color = Color.Unspecified) {
+    val duration = if (rememberReducedMotion()) 0 else 220
     AnimatedContent(
         targetState = text,
-        transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(220)) },
+        transitionSpec = { fadeIn(tween(duration)) togetherWith fadeOut(tween(duration)) },
         modifier = modifier,
         label = "fadingText",
     ) { Text(it, style = style, color = color) }

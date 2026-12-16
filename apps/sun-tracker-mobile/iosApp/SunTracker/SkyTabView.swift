@@ -8,8 +8,9 @@ struct SkyTabView: View {
     let onOpenSearch: () -> Void
     let onRequestLocation: () -> Void
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.plainReduceMotion) private var reduceMotion
+    @Environment(\.windowWidthClass) private var widthClass
+    @Environment(\.colorScheme) private var colorScheme
     @State private var glideTask: Task<Void, Never>?
     @State private var laterEvent: HorizonEvent?
     @State private var summaryHeight: CGFloat = 116
@@ -27,7 +28,7 @@ struct SkyTabView: View {
         )
 
         GeometryReader { geo in
-            let isWide = geo.size.width > geo.size.height && (sizeClass == .regular || geo.size.width >= 660)
+            let isWide = geo.size.width > geo.size.height && widthClass != .compact
             let isLandscape = geo.size.width > geo.size.height
 
             Group {
@@ -85,6 +86,7 @@ struct SkyTabView: View {
         // ScrollView extends into the top safe area via `.ignoresSafeArea(edges: .top)`,
         // so include `geo.safeAreaInsets.top` to stop the details peek cleanly above the dock.
         let pageHeight = max(320, geo.size.height + geo.safeAreaInsets.top - dockHeight - summaryHeight)
+        let dockSurface = colorScheme == .dark ? SunThemeColors.ink : SunThemeColors.mist
 
         ZStack(alignment: .bottom) {
             ScrollView {
@@ -107,10 +109,10 @@ struct SkyTabView: View {
                             if ui.locating == .locating {
                                 locatingHint(inkColor: inkColor)
                             }
-                            if ui.isFallbackPlace {
-                                fallbackCard(place: state.place, inkColor: inkColor, isDarkSky: palette.isDark)
-                            }
                             SkyHeroView(state: state, inkColor: inkColor)
+                            if ui.ready && ui.isFallbackPlace {
+                                fallbackLocationPill
+                            }
                         }
                         .padding(.top, geo.safeAreaInsets.top + 6)
                         .padding(.horizontal, 16)
@@ -146,7 +148,7 @@ struct SkyTabView: View {
                 }
             )
         }
-        .background(SunThemeColors.ink)
+        .background(dockSurface)
     }
 
     @ViewBuilder
@@ -163,6 +165,7 @@ struct SkyTabView: View {
         let skyShare: CGFloat = isWide ? 0.56 : 0.54
         let skyWidth = geo.size.width * skyShare
         let panelWidth = geo.size.width - skyWidth
+        let dockSurface = colorScheme == .dark ? SunThemeColors.ink : SunThemeColors.mist
 
         ZStack(alignment: .trailing) {
             SkySceneView(
@@ -194,11 +197,10 @@ struct SkyTabView: View {
             VStack(spacing: 0) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
-                        if ui.isFallbackPlace {
-                            fallbackCard(place: state.place, inkColor: inkColor, isDarkSky: palette.isDark)
-                                .padding(.horizontal, 12)
-                        } else {
-                            SkyHeroView(state: state, inkColor: inkColor)
+                        SkyHeroView(state: state, inkColor: inkColor)
+                            .padding(.horizontal, 12)
+                        if ui.ready && ui.isFallbackPlace {
+                            fallbackLocationPill
                                 .padding(.horizontal, 12)
                         }
 
@@ -226,7 +228,7 @@ struct SkyTabView: View {
             .frame(width: panelWidth)
             .padding(.trailing, geo.safeAreaInsets.trailing)
         }
-        .background(SunThemeColors.ink)
+        .background(dockSurface)
     }
 
     private func topBar(state: SunState, inkColor: Color, isDarkSky: Bool) -> some View {
@@ -244,7 +246,7 @@ struct SkyTabView: View {
                 Image(systemName: ui.isFavorite ? "star.fill" : "star")
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(ui.isFavorite ? PhasePalette.sun : inkColor)
-                    .frame(width: 42, height: 42)
+                    .frame(width: 44, height: 44)
                     .plainGlassPill(interactive: true, tint: isDarkSky ? SunThemeColors.ink.opacity(0.3) : .white.opacity(0.45))
             }
             .buttonStyle(.plain)
@@ -266,48 +268,18 @@ struct SkyTabView: View {
         .padding(.horizontal, 8)
     }
 
-    private func fallbackCard(place: Place, inkColor: Color, isDarkSky: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(SunStrings.localized("sky_fallback_title"))
-                .font(.headline)
-                .foregroundStyle(inkColor)
-                .accessibilityAddTraits(.isHeader)
-
-            Text(SunStrings.formatted("sky_fallback_body", place.name))
-                .font(.subheadline)
-                .foregroundStyle(inkColor.opacity(0.84))
-
-            HStack(spacing: 10) {
-                Button(action: onRequestLocation) {
-                    Label(SunStrings.localized("sky_use_my_location"), systemImage: "location.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(SunThemeColors.amberTextOnSun)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 9)
-                        .background(Capsule(style: .continuous).fill(PhasePalette.sun))
-                }
-                .buttonStyle(.plain)
-                .disabled(ui.locating == .locating)
-
-                Button(action: onOpenSearch) {
-                    Label(SunStrings.localized("sky_search"), systemImage: "magnifyingglass")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(inkColor)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 9)
-                        .overlay(Capsule(style: .continuous).strokeBorder(inkColor.opacity(0.35), lineWidth: 1))
-                }
-                .buttonStyle(.plain)
-            }
-            .padding(.top, 4)
+    private var fallbackLocationPill: some View {
+        Button(action: onRequestLocation) {
+            Label(SunStrings.localized("sky_use_my_location"), systemImage: "location.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(SunThemeColors.amberTextOnSun)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                .frame(minHeight: 44)
+                .background(Capsule(style: .continuous).fill(PhasePalette.sun))
         }
-        .padding(16)
-        .plainGlassSurface(
-            cornerRadius: 24,
-            interactive: false,
-            tint: isDarkSky ? SunThemeColors.ink.opacity(0.35) : .white.opacity(0.5),
-            fallbackFill: isDarkSky ? SunThemeColors.inkContainer : .white.opacity(0.9)
-        )
+        .buttonStyle(.plain)
+        .disabled(ui.locating == .locating)
     }
 
     private func glideTo(from start: Int64, target: Int64) {
@@ -365,10 +337,10 @@ private struct SkyHeroView: View {
                 .foregroundStyle(inkColor)
 
             HStack(spacing: 12) {
-                Text(altText)
-                Text("\(Format.shared.degrees(value: sun.azimuth, decimals: 0)) \(Format.shared.compass(azimuth: sun.azimuth))")
+                Text(SunStrings.bidiIsolate(altText))
+                Text(SunStrings.bidiIsolate("\(Format.shared.degrees(value: sun.azimuth, decimals: 0)) \(Format.shared.compass(azimuth: sun.azimuth))"))
                 if let shadow = state.shadow {
-                    Text(SunStrings.formatted("sky_shadow", Format.shared.length(meters: shadow.length, unit: state.unit)))
+                    Text(SunStrings.bidiIsolate(SunStrings.formatted("sky_shadow", Format.shared.length(meters: shadow.length, unit: state.unit))))
                 }
             }
             .font(.subheadline.monospacedDigit())
@@ -654,63 +626,66 @@ private struct SkyDetailsCardView: View {
     let onSelectDate: (LocalDate) -> Void
     let onSummaryHeight: (CGFloat) -> Void
 
+    @Environment(\.colorScheme) private var colorScheme
+
     var body: some View {
         let today = skyDay.today
         let zone = state.zoneId
         let model = DayModel(place: state.place, date: state.date)
         let none = SunStrings.localized("sky_peek_none")
         let noneToday = SunStrings.localized("sky_detail_none_today")
+        let cardSurface = colorScheme == .dark ? SunThemeColors.ink.opacity(0.96) : SunThemeColors.mist.opacity(0.96)
+        let cardInk = colorScheme == .dark ? SunThemeColors.panelContent : SunThemeColors.dayInk
 
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 6) {
-                Capsule()
-                    .fill(SunThemeColors.panelContent.opacity(0.35))
-                    .frame(width: 36, height: 4)
-                    .frame(maxWidth: .infinity)
-                    .padding(.top, 4)
-
                 if let polar = SunStrings.polarMessage(day: today) {
                     Text(polar)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(SunThemeColors.panelContent)
+                        .foregroundStyle(cardInk)
                 } else {
                     HStack(spacing: 16) {
                         peekTime(
                             label: SunStrings.localized("event_sunrise"),
-                            time: today.sunrise.map { SunCalendar.shared.formatTime(epochMillis: $0.int64Value, zoneId: zone) } ?? none
+                            time: today.sunrise.map { SunCalendar.shared.formatTime(epochMillis: $0.int64Value, zoneId: zone) } ?? none,
+                            ink: cardInk
                         )
                         peekTime(
                             label: SunStrings.localized("event_sunset"),
-                            time: today.sunset.map { SunCalendar.shared.formatTime(epochMillis: $0.int64Value, zoneId: zone) } ?? none
+                            time: today.sunset.map { SunCalendar.shared.formatTime(epochMillis: $0.int64Value, zoneId: zone) } ?? none,
+                            ink: cardInk
                         )
                         peekTime(
                             label: SunStrings.localized("sky_peek_day"),
-                            time: SunStrings.dayLengthText(day: today)
+                            time: SunStrings.dayLengthText(day: today),
+                            ink: cardInk
                         )
                     }
                 }
 
                 if let nextEvent {
                     Text(
-                        SunStrings.formatted(
-                            "sky_next_event",
-                            SunStrings.countdownText(event: nextEvent, fromMillis: state.epochMillis, zoneId: zone)
+                        SunStrings.bidiIsolate(
+                            SunStrings.formatted(
+                                "sky_next_event",
+                                SunStrings.countdownText(event: nextEvent, fromMillis: state.epochMillis, zoneId: zone)
+                            )
                         )
                     )
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(SunThemeColors.panelContent.opacity(0.75))
+                    .foregroundStyle(cardInk.opacity(0.75))
                 }
             }
             .background(
                 GeometryReader { g in
-                    // Include card top padding (12pt), VStack spacing (14pt), and Divider (1pt) so Day length stays cleanly below the dock.
+                    // Include card top padding (14pt), VStack spacing (14pt), and Divider (1pt) so Day length stays cleanly below the dock.
                     Color.clear
-                        .onAppear { onSummaryHeight(g.size.height + 27) }
-                        .onChange(of: g.size.height) { _, h in onSummaryHeight(h + 27) }
+                        .onAppear { onSummaryHeight(g.size.height + 29) }
+                        .onChange(of: g.size.height) { _, h in onSummaryHeight(h + 29) }
                 }
             )
 
-            Divider().overlay(.white.opacity(0.12))
+            Divider().overlay(cardInk.opacity(0.12))
 
             VStack(spacing: 10) {
                 detailRow(
@@ -718,24 +693,28 @@ private struct SkyDetailsCardView: View {
                     value: SunStrings.dayLengthText(day: today),
                     note: SunStrings.formatted(
                         "sky_detail_day_length_change",
-                        Format.shared.signedDelta(millis: skyDay.dayLengthChangeMillis)
-                    )
+                        SunStrings.bidiIsolate(Format.shared.signedDelta(millis: skyDay.dayLengthChangeMillis))
+                    ),
+                    ink: cardInk
                 )
                 detailRow(
                     label: SunStrings.localized("event_solar_noon"),
                     value: SunCalendar.shared.formatTime(epochMillis: today.solarNoonMillis, zoneId: zone),
                     note: SunStrings.formatted(
                         "sky_detail_noon_altitude",
-                        Format.shared.degrees(value: today.noonAltitude, decimals: 1)
-                    )
+                        SunStrings.bidiIsolate(Format.shared.degrees(value: today.noonAltitude, decimals: 1))
+                    ),
+                    ink: cardInk
                 )
                 detailRow(
                     label: SunStrings.phaseName(.goldenHour),
-                    value: SkyDaysKt.phaseWindows(spans: skyDay.spans, phase: .goldenHour, zoneId: zone) ?? noneToday
+                    value: SkyDaysKt.phaseWindows(spans: skyDay.spans, phase: .goldenHour, zoneId: zone) ?? noneToday,
+                    ink: cardInk
                 )
                 detailRow(
                     label: SunStrings.phaseName(.blueHour),
-                    value: SkyDaysKt.phaseWindows(spans: skyDay.spans, phase: .blueHour, zoneId: zone) ?? noneToday
+                    value: SkyDaysKt.phaseWindows(spans: skyDay.spans, phase: .blueHour, zoneId: zone) ?? noneToday,
+                    ink: cardInk
                 )
             }
 
@@ -743,7 +722,7 @@ private struct SkyDetailsCardView: View {
 
             Text(SunStrings.localized("sky_sun_events_title"))
                 .font(.headline)
-                .foregroundStyle(.white)
+                .foregroundStyle(cardInk)
                 .accessibilityAddTraits(.isHeader)
 
             EventListView(model: model, sun: state, onScrub: onScrub)
@@ -751,39 +730,39 @@ private struct SkyDetailsCardView: View {
             AboutFooterView()
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.vertical, 14)
         .background(
             UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28, style: .continuous)
-                .fill(SunThemeColors.ink.opacity(0.96))
+                .fill(cardSurface)
         )
     }
 
-    private func peekTime(label: String, time: String) -> some View {
+    private func peekTime(label: String, time: String, ink: Color) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 5) {
             Text(label)
                 .font(.caption.weight(.medium))
-                .foregroundStyle(SunThemeColors.panelContent.opacity(0.7))
+                .foregroundStyle(ink.opacity(0.72))
             Text(time)
                 .font(.subheadline.weight(.semibold).monospacedDigit())
-                .foregroundStyle(SunThemeColors.panelContent)
+                .foregroundStyle(ink)
         }
         .accessibilityElement(children: .combine)
     }
 
-    private func detailRow(label: String, value: String, note: String? = nil) -> some View {
+    private func detailRow(label: String, value: String, note: String? = nil, ink: Color) -> some View {
         HStack(alignment: .top) {
             Text(label)
                 .font(.subheadline)
-                .foregroundStyle(SunThemeColors.panelContent.opacity(0.72))
+                .foregroundStyle(ink.opacity(0.72))
                 .frame(maxWidth: .infinity, alignment: .leading)
             VStack(alignment: .trailing, spacing: 2) {
                 Text(value)
                     .font(.body.monospacedDigit())
-                    .foregroundStyle(SunThemeColors.panelContent)
+                    .foregroundStyle(ink)
                 if let note {
                     Text(note)
                         .font(.caption.monospacedDigit())
-                        .foregroundStyle(SunThemeColors.panelContent.opacity(0.65))
+                        .foregroundStyle(ink.opacity(0.68))
                 }
             }
         }
@@ -798,15 +777,19 @@ private struct SkyControlDock: View {
     let onSelectDate: (LocalDate) -> Void
     let onNow: () -> Void
 
+    @Environment(\.colorScheme) private var colorScheme
+
     var body: some View {
         let local = SunCalendar.shared.localDateTime(epochMillis: state.epochMillis, zoneId: state.zoneId)
         let minute = Float(local.hour) * 60 + Float(local.minute)
+        let dockSurface = colorScheme == .dark ? SunThemeColors.ink : SunThemeColors.mist
+        let dockInk = colorScheme == .dark ? SunThemeColors.panelContent : SunThemeColors.dayInk
         VStack(spacing: 4) {
-            TimeRibbonView(state: state, contentColor: SunThemeColors.panelContent, onScrub: onScrub)
+            TimeRibbonView(state: state, contentColor: dockInk, onScrub: onScrub)
             DateBarView(
                 date: state.date,
                 showNow: !state.followNow,
-                contentColor: SunThemeColors.panelContent,
+                contentColor: dockInk,
                 place: state.place,
                 selectedMinute: minute,
                 onSelectDate: onSelectDate,
@@ -816,6 +799,6 @@ private struct SkyControlDock: View {
         .padding(.horizontal, 12)
         .padding(.top, 6)
         .padding(.bottom, max(8, bottomInset > 0 ? 6 : 8))
-        .background(SunThemeColors.ink)
+        .background(dockSurface)
     }
 }

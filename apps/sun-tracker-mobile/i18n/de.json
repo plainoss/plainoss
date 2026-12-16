@@ -301,6 +301,8 @@
     },
     "NSMotionUsageDescription": {
       "ios": "Die AR-Ansicht nutzt die Bewegungssensoren, um zu erkennen, wohin das Handy zeigt."
-    }
+    },
+    "place_undo": "Rückgängig",
+    "place_removed_recent": "%1$s entfernt"
   }
 }

@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -103,10 +104,12 @@ fun YearStrip(
     val nextDay = stringResource(R.string.date_next_day)
     val previousMonth = stringResource(R.string.date_previous_month)
     val nextMonth = stringResource(R.string.date_next_month)
+    val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    val stripHeight = (78.dp + 18.dp * fontScale).coerceAtLeast(96.dp)
     Box(
         modifier
             .fillMaxWidth()
-            .height(96.dp)
+            .height(stripHeight)
             .clip(RoundedCornerShape(12.dp))
             .testTag("year_strip")
             .semantics {
@@ -142,9 +145,9 @@ fun YearStrip(
                 }
             },
     ) {
-        Canvas(Modifier.fillMaxWidth().height(96.dp)) {
+        Canvas(Modifier.fillMaxWidth().height(stripHeight)) {
             val top = 4.dp.toPx()
-            val labelBand = 16.dp.toPx()
+            val labelBand = (16.dp * fontScale).toPx()
             val bottom = size.height - labelBand
             val bandHeight = bottom - top
             val column = size.width / days

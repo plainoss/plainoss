@@ -1,4 +1,5 @@
 import MapKit
+import PlainOssUI
 import SunTrackerShared
 import SwiftUI
 
@@ -10,6 +11,7 @@ struct LocationSearchSheet: View {
     let onOpenSettings: () -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.plainReduceMotion) private var reduceMotion
     @State private var query = ""
     @State private var searchState: SearchState = SearchStateIdle.shared
     @State private var isLoading = false
@@ -17,6 +19,8 @@ struct LocationSearchSheet: View {
     @State private var completer = PlaceSearchCompleter()
     @State private var waitingForDeviceFix = false
     @State private var placeBeforeLocate: Place?
+    @State private var pendingRemoval: Place?
+    @State private var undoTask: Task<Void, Never>?
 
     var body: some View {
         NavigationStack {
@@ -50,9 +54,18 @@ struct LocationSearchSheet: View {
                         suggestionsSection
                     }
                     Section {
-                        Text(SunStrings.noResultsText(query: empty.query, kind: empty.kind))
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text(SunStrings.noResultsText(query: empty.query, kind: empty.kind))
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                            Button(SunStrings.localized("place_clear_search")) {
+                                query = ""
+                                searchState = SearchStateIdle.shared
+                            }
+                            .buttonStyle(.bordered)
+                            .controlSize(.small)
+                            .frame(minHeight: 44)
+                        }
                     }
                 case .failed(let failed):
                     Section {
@@ -97,6 +110,39 @@ struct LocationSearchSheet: View {
                         dismiss()
                     }
                 }
+            }
+            .safeAreaInset(edge: .bottom) {
+                if let removed = pendingRemoval {
+                    HStack(spacing: 12) {
+                        Text(SunStrings.formatted("place_removed_recent", removed.name))
+                            .font(.subheadline)
+                            .lineLimit(1)
+                        Spacer(minLength: 8)
+                        Button(SunStrings.localized("place_undo")) {
+                            undoTask?.cancel()
+                            undoTask = nil
+                            if reduceMotion {
+                                pendingRemoval = nil
+                            } else {
+                                withAnimation(.easeInOut(duration: 0.2)) {
+                                    pendingRemoval = nil
+                                }
+                            }
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(SunThemeColors.amberDeep)
+                        .frame(minHeight: 44)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 6)
+                    .plainGlassSurface(cornerRadius: 18, interactive: true)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 8)
+                    .transition(reduceMotion ? .identity : .move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+            .onDisappear {
+                commitPendingRemoval()
             }
         }
     }
@@ -180,7 +226,8 @@ struct LocationSearchSheet: View {
 
     @ViewBuilder
     private var savedPlacesSections: some View {
-        if ui.favorites.isEmpty && ui.recents.isEmpty {
+        let visibleRecents = ui.recents.filter { $0.key != pendingRemoval?.key }
+        if ui.favorites.isEmpty && visibleRecents.isEmpty {
             Section {
                 Text(SunStrings.localized("place_saved_empty"))
                     .font(.subheadline)
@@ -201,9 +248,9 @@ struct LocationSearchSheet: View {
                     }
                 }
             }
-            if !ui.recents.isEmpty {
+            if !visibleRecents.isEmpty {
                 Section(SunStrings.localized("place_recent")) {
-                    ForEach(ui.recents, id: \.key) { place in
+                    ForEach(visibleRecents, id: \.key) { place in
                         PlaceRowView(
                             place: place,
                             date: ui.sun.date,
@@ -214,7 +261,7 @@ struct LocationSearchSheet: View {
                         )
                         .swipeActions(edge: .trailing) {
                             Button(role: .destructive) {
-                                controller.dispatch(action: SunUiActionRemoveRecent(place: place))
+                                scheduleRecentRemoval(place)
                             } label: {
                                 Label(SunStrings.formatted("place_remove_recent", place.name), systemImage: "trash")
                             }
@@ -222,6 +269,34 @@ struct LocationSearchSheet: View {
                     }
                 }
             }
+        }
+    }
+
+    private func scheduleRecentRemoval(_ place: Place) {
+        undoTask?.cancel()
+        if let previous = pendingRemoval, previous.key != place.key {
+            controller.dispatch(action: SunUiActionRemoveRecent(place: previous))
+        }
+        if reduceMotion {
+            pendingRemoval = place
+        } else {
+            withAnimation(.easeInOut(duration: 0.2)) {
+                pendingRemoval = place
+            }
+        }
+        undoTask = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(6))
+            guard !Task.isCancelled else { return }
+            commitPendingRemoval()
+        }
+    }
+
+    private func commitPendingRemoval() {
+        undoTask?.cancel()
+        undoTask = nil
+        if let target = pendingRemoval {
+            pendingRemoval = nil
+            controller.dispatch(action: SunUiActionRemoveRecent(place: target))
         }
     }
 
@@ -342,7 +417,8 @@ struct PlaceRowView: View {
             Button(action: onToggleFavorite) {
                 Image(systemName: isFavorite ? "star.fill" : "star")
                     .foregroundStyle(isFavorite ? PhasePalette.sun : .secondary)
-                    .frame(width: 32, height: 32)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(SunStrings.formatted(isFavorite ? "place_remove_favorite" : "place_add_favorite", place.name))

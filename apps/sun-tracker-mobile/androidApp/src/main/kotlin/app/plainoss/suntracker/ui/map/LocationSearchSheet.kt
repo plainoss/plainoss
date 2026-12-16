@@ -3,10 +3,13 @@ package app.plainoss.suntracker.ui.map
 import app.plainoss.suntracker.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -24,11 +27,16 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -42,6 +50,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -63,8 +72,12 @@ import app.plainoss.suntracker.ui.components.PreviewActions
 import app.plainoss.suntracker.ui.i18n.noResultsMessage
 import app.plainoss.suntracker.ui.theme.SunTheme
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+
+private const val UNDO_WINDOW_MILLIS = 6_000L
 
 /** Full-height sheet to search places, use the device location, or pick a favorite or recent. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -100,6 +113,38 @@ fun LocationSearchContent(
     var immediate by remember { mutableStateOf(false) }
     val keyboard = LocalSoftwareKeyboardController.current
     val focus = remember { FocusRequester() }
+    val resources = LocalResources.current
+    val scope = rememberCoroutineScope()
+    val snackbar = remember { SnackbarHostState() }
+    var pendingRemoval by remember { mutableStateOf<Place?>(null) }
+    var undoJob by remember { mutableStateOf<Job?>(null) }
+    val undoLabel = stringResource(R.string.place_undo)
+
+    DisposableEffect(actions) {
+        onDispose {
+            undoJob?.cancel()
+            pendingRemoval?.let(actions::removeRecent)
+        }
+    }
+
+    fun requestRemoveRecent(place: Place) {
+        undoJob?.cancel()
+        pendingRemoval?.takeIf { it.key != place.key }?.let(actions::removeRecent)
+        pendingRemoval = place
+        val message = resources.getString(R.string.place_removed_recent, place.name)
+        undoJob = scope.launch {
+            val result = withTimeoutOrNull(UNDO_WINDOW_MILLIS) {
+                snackbar.showSnackbar(message = message, actionLabel = undoLabel, duration = SnackbarDuration.Indefinite)
+            }
+            if (result == SnackbarResult.ActionPerformed) {
+                pendingRemoval = null
+            } else {
+                snackbar.currentSnackbarData?.dismiss()
+                pendingRemoval?.let(actions::removeRecent)
+                pendingRemoval = null
+            }
+        }
+    }
 
     LaunchedEffect(query, attempt) {
         val text = SearchModel.searchable(query)
@@ -126,67 +171,81 @@ fun LocationSearchContent(
     }
     if (focusOnStart) LaunchedEffect(Unit) { focus.requestFocus() }
     val markLocationRequest = rememberDeviceLocationCloser(ui, onPlaceChosen)
-    Column(modifier.fillMaxWidth().imePadding()) {
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            singleLine = true,
-            placeholder = { Text(stringResource(if (ui.canSearchAddresses) R.string.place_search_hint else R.string.place_search_hint_coordinates)) },
-            leadingIcon = { Icon(AppIcons.Search, contentDescription = null) },
-            trailingIcon = {
-                when {
-                    loading -> CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-                    query.isNotEmpty() -> IconButton(onClick = { query = "" }) { Icon(AppIcons.Close, contentDescription = stringResource(R.string.place_clear_search)) }
-                }
-            },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(onSearch = {
-                keyboard?.hide()
-                immediate = true
-                attempt++
-            }),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .focusRequester(focus)
-                .testTag("search_field"),
-        )
-        LazyColumn(Modifier.fillMaxWidth().weight(1f)) {
-            item {
-                UseMyLocationRow(ui.locating) {
-                    markLocationRequest()
-                    onRequestLocationPermission()
-                }
-            }
-            if (!ui.canSearchAddresses) item { Notice(stringResource(R.string.place_search_unavailable)) }
-            val select = { place: Place, source: PlaceSource ->
-                actions.selectPlace(place, source)
-                onPlaceChosen()
-            }
-            when (val s = state) {
-                SearchState.Idle -> savedPlaces(ui, actions, select)
-                is SearchState.Results -> {
-                    item { SectionHeader(stringResource(R.string.place_results)) }
-                    itemsIndexed(s.places, key = { _, p -> "result-${p.key}" }) { i, place ->
-                        PlaceRow(
-                            place = place,
-                            date = ui.sun.date,
-                            icon = AppIcons.Pin,
-                            isFavorite = ui.favorites.any { it.key == place.key },
-                            onClick = { select(place, PlaceSource.Search) },
-                            onToggleFavorite = { actions.toggleFavorite(place) },
-                            modifier = Modifier.testTag("search_result_$i"),
-                        )
+    Box(modifier.fillMaxWidth().imePadding()) {
+        Column(Modifier.fillMaxSize()) {
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                singleLine = true,
+                placeholder = { Text(stringResource(if (ui.canSearchAddresses) R.string.place_search_hint else R.string.place_search_hint_coordinates)) },
+                leadingIcon = { Icon(AppIcons.Search, contentDescription = null) },
+                trailingIcon = {
+                    when {
+                        loading -> CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                        query.isNotEmpty() -> IconButton(onClick = { query = "" }) { Icon(AppIcons.Close, contentDescription = stringResource(R.string.place_clear_search)) }
+                    }
+                },
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = {
+                    keyboard?.hide()
+                    immediate = true
+                    attempt++
+                }),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .focusRequester(focus)
+                    .testTag("search_field"),
+            )
+            LazyColumn(Modifier.fillMaxWidth().weight(1f)) {
+                item {
+                    UseMyLocationRow(ui.locating) {
+                        markLocationRequest()
+                        onRequestLocationPermission()
                     }
                 }
-                is SearchState.NoResults -> item { Notice(stringResource(SearchModel.noResultsMessage(s.query, ui.canSearchAddresses), s.query.trim())) }
-                is SearchState.Failed -> item {
-                    Notice(stringResource(R.string.place_search_failed)) {
-                        TextButton(onClick = { immediate = true; attempt++ }) { Text(stringResource(R.string.place_try_again)) }
+                if (!ui.canSearchAddresses) item { Notice(stringResource(R.string.place_search_unavailable)) }
+                val select = { place: Place, source: PlaceSource ->
+                    actions.selectPlace(place, source)
+                    onPlaceChosen()
+                }
+                when (val s = state) {
+                    SearchState.Idle -> savedPlaces(ui, actions, pendingRemoval, ::requestRemoveRecent, select)
+                    is SearchState.Results -> {
+                        item { SectionHeader(stringResource(R.string.place_results)) }
+                        itemsIndexed(s.places, key = { _, p -> "result-${p.key}" }) { i, place ->
+                            PlaceRow(
+                                place = place,
+                                date = ui.sun.date,
+                                icon = AppIcons.Pin,
+                                isFavorite = ui.favorites.any { it.key == place.key },
+                                onClick = { select(place, PlaceSource.Search) },
+                                onToggleFavorite = { actions.toggleFavorite(place) },
+                                modifier = Modifier.testTag("search_result_$i"),
+                            )
+                        }
+                    }
+                    is SearchState.NoResults -> item {
+                        Notice(stringResource(SearchModel.noResultsMessage(s.query, ui.canSearchAddresses), s.query.trim())) {
+                            TextButton(
+                                onClick = { query = "" },
+                                modifier = Modifier.heightIn(min = 48.dp).testTag("clear_search_button"),
+                            ) {
+                                Text(stringResource(R.string.place_clear_search))
+                            }
+                        }
+                    }
+                    is SearchState.Failed -> item {
+                        Notice(stringResource(R.string.place_search_failed)) {
+                            TextButton(onClick = { immediate = true; attempt++ }, modifier = Modifier.heightIn(min = 48.dp)) {
+                                Text(stringResource(R.string.place_try_again))
+                            }
+                        }
                     }
                 }
             }
         }
+        SnackbarHost(snackbar, modifier = Modifier.align(Alignment.BottomCenter).padding(16.dp))
     }
 }
 
@@ -214,8 +273,15 @@ private fun rememberDeviceLocationCloser(ui: SunUiState, onPlaceChosen: () -> Un
     }
 }
 
-private fun LazyListScope.savedPlaces(ui: SunUiState, actions: SunUiActions, select: (Place, PlaceSource) -> Unit) {
-    if (ui.favorites.isEmpty() && ui.recents.isEmpty()) {
+private fun LazyListScope.savedPlaces(
+    ui: SunUiState,
+    actions: SunUiActions,
+    pendingRemoval: Place?,
+    onRequestRemove: (Place) -> Unit,
+    select: (Place, PlaceSource) -> Unit,
+) {
+    val visibleRecents = ui.recents.filterNot { it.key == pendingRemoval?.key }
+    if (ui.favorites.isEmpty() && visibleRecents.isEmpty()) {
         item { Notice(stringResource(R.string.place_saved_empty)) }
         return
     }
@@ -232,9 +298,9 @@ private fun LazyListScope.savedPlaces(ui: SunUiState, actions: SunUiActions, sel
             )
         }
     }
-    if (ui.recents.isNotEmpty()) {
+    if (visibleRecents.isNotEmpty()) {
         item { SectionHeader(stringResource(R.string.place_recent)) }
-        itemsIndexed(ui.recents, key = { _, p -> "recent-${p.key}" }) { _, place ->
+        itemsIndexed(visibleRecents, key = { _, p -> "recent-${p.key}" }) { _, place ->
             PlaceRow(
                 place = place,
                 date = ui.sun.date,
@@ -242,7 +308,7 @@ private fun LazyListScope.savedPlaces(ui: SunUiState, actions: SunUiActions, sel
                 isFavorite = ui.favorites.any { it.key == place.key },
                 onClick = { select(place, PlaceSource.Saved) },
                 onToggleFavorite = { actions.toggleFavorite(place) },
-                onRemove = { actions.removeRecent(place) },
+                onRemove = { onRequestRemove(place) },
             )
         }
     }

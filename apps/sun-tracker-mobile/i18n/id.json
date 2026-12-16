@@ -301,6 +301,8 @@
     },
     "NSMotionUsageDescription": {
       "ios": "Tampilan AR menggunakan sensor gerak untuk mengetahui ke mana ponsel diarahkan."
-    }
+    },
+    "place_undo": "Urungkan",
+    "place_removed_recent": "%1$s dihapus"
   }
 }

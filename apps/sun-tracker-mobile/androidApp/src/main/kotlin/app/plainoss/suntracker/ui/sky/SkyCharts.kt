@@ -25,13 +25,12 @@ import app.plainoss.suntracker.ui.charts.YearBands
 import app.plainoss.suntracker.ui.charts.YearCard
 import app.plainoss.suntracker.ui.charts.YearGraph
 import app.plainoss.suntracker.ui.components.AboutFooter
-import app.plainoss.suntracker.ui.theme.SunTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
  * The day and year charts inside the Sky details sheet: the year's sun graph and every sun
- * event of the day. Always drawn in the dark theme so they sit on the ink sheet.
+ * event of the day.
  */
 @Composable
 internal fun SkyCharts(state: SunState, actions: SunUiActions, modifier: Modifier = Modifier) {
@@ -42,14 +41,12 @@ internal fun SkyCharts(state: SunState, actions: SunUiActions, modifier: Modifie
     val yearGraph by produceState<YearGraph?>(null, place, date.year) {
         value = withContext(Dispatchers.Default) { YearBands.compute(date.year, place.point.latitude, place.point.longitude, place.zoneId) }
     }
-    SunTheme(dark = true) {
-        Column(modifier.testTag(SkyTags.CHARTS), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            YearCard(yearGraph, state, actions::selectDate, Modifier.fillMaxWidth())
-            // The long list goes last so both charts stay near the top of the sheet.
-            SectionTitle(stringResource(R.string.sky_sun_events_title))
-            EventColumn(model, state, actions::scrubTo, Modifier.fillMaxWidth())
-            AboutFooter(Modifier.fillMaxWidth().padding(top = 12.dp))
-        }
+    Column(modifier.testTag(SkyTags.CHARTS), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        YearCard(yearGraph, state, actions::selectDate, Modifier.fillMaxWidth())
+        // The long list goes last so both charts stay near the top of the sheet.
+        SectionTitle(stringResource(R.string.sky_sun_events_title))
+        EventColumn(model, state, actions::scrubTo, Modifier.fillMaxWidth())
+        AboutFooter(Modifier.fillMaxWidth().padding(top = 12.dp))
     }
 }
 

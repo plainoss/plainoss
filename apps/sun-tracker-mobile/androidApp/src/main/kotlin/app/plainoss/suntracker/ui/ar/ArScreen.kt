@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import app.plainoss.foundation.compose.rememberReducedMotion
 import app.plainoss.suntracker.state.SunUiState
 import app.plainoss.suntracker.SunUiActions
 import app.plainoss.suntracker.core.SolarCalculator
@@ -81,23 +82,16 @@ internal fun ArContent(
     platform.KeepScreenOn()
 
     Box(modifier.fillMaxSize().background(Color.Black).testTag("ar_screen")) {
-        if (access == CameraAccess.NeedsExplanation) {
-            CameraExplanation(
-                onContinue = requestCamera,
-                onUseDrawnSky = { access = CameraAccess.Declined },
-            )
-        } else {
-            ArView(
-                ui = ui,
-                actions = actions,
-                poses = poses,
-                access = access,
-                onCameraFailed = { access = CameraAccess.Failed },
-                onAllowCamera = requestCamera,
-                onOpenSettings = camera::openAppSettings,
-                clock = clock,
-            )
-        }
+        ArView(
+            ui = ui,
+            actions = actions,
+            poses = poses,
+            access = access,
+            onCameraFailed = { access = CameraAccess.Failed },
+            onAllowCamera = requestCamera,
+            onOpenSettings = camera::openAppSettings,
+            clock = clock,
+        )
     }
 }
 
@@ -121,6 +115,7 @@ private fun BoxScope.ArView(
     var aligning by rememberSaveable { mutableStateOf(false) }
     var compassHintDismissed by rememberSaveable { mutableStateOf(false) }
     val platform = LocalSunPlatform.current
+    val reducedMotion = rememberReducedMotion()
     val landscape = isLandscape()
     val aligned = abs(poses.headingOffset) >= 0.5
 
@@ -212,14 +207,20 @@ private fun BoxScope.ArView(
             guidanceJob?.cancel()
             guidanceJob = scope.launch {
                 guiding = true
-                launch {
-                    repeat(3) {
-                        pulse.snapTo(0f)
-                        pulse.animateTo(1f, tween(700))
-                    }
+                if (reducedMotion) {
+                    pulse.snapTo(0.6f)
+                    delay(1_500L)
                     pulse.snapTo(0f)
+                } else {
+                    launch {
+                        repeat(3) {
+                            pulse.snapTo(0f)
+                            pulse.animateTo(1f, tween(700))
+                        }
+                        pulse.snapTo(0f)
+                    }
+                    delay(GUIDANCE_MILLIS)
                 }
-                delay(GUIDANCE_MILLIS)
                 guiding = false
             }
         },

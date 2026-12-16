@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">已放置的图钉</string>
     <string name="place_unnamed">未命名地点</string>
     <string name="map_unavailable">地图需要 Google Play 服务，但此手机没有。太阳时间、方向和影子仍可正常使用。</string>
+    <string name="place_undo">撤销</string>
+    <string name="place_removed_recent">已移除 %1$s</string>
 </resources>

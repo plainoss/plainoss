@@ -301,6 +301,8 @@
     },
     "NSMotionUsageDescription": {
       "ios": "La vista AR usa i sensori di movimento per sapere dove è puntato il telefono."
-    }
+    },
+    "place_undo": "Indietro",
+    "place_removed_recent": "%1$s rimosso"
   }
 }

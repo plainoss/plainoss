@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">رکھا گیا پن</string>
     <string name="place_unnamed">بے نام جگہ</string>
     <string name="map_unavailable">نقشے کے لیے Google Play سروسز درکار ہیں، جو اس فون میں نہیں ہیں۔ سورج کے اوقات، سمتیں اور سائے پھر بھی کام کرتے ہیں۔</string>
+    <string name="place_undo">واپس لیں</string>
+    <string name="place_removed_recent">%1$s ہٹا دیا گیا</string>
 </resources>

@@ -292,6 +292,8 @@
     },
     "NSMotionUsageDescription": {
       "ios": "AR 檢視會使用動作感測器來判斷手機所指的方向。"
-    }
+    },
+    "place_undo": "復原",
+    "place_removed_recent": "已移除 %1$s"
   }
 }

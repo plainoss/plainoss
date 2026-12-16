@@ -116,6 +116,11 @@ enum SunStrings {
         return formatted(key, degrees, skyCompassName(azimuth: azimuth), phaseInSentence(phase))
     }
 
+    /// Wraps directional tokens (like "8 h 45 min" or "215° SW") in Unicode First-Strong Isolate so RTL layouts preserve number+unit order.
+    static func bidiIsolate(_ text: String) -> String {
+        "\u{2068}\(text)\u{2069}"
+    }
+
     static func countdownText(event: HorizonEvent, fromMillis: Int64, zoneId: String) -> String {
         let countdown = SkyDaysKt.countdownFor(event: event, fromMillis: fromMillis, zoneId: zoneId)
         switch onEnum(of: countdown) {
@@ -123,7 +128,7 @@ enum SunStrings {
             return localized(s.isSunrise ? "sky_countdown_sunrise_soon" : "sky_countdown_sunset_soon")
         case .inDuration(let d):
             let key = d.isSunrise ? "sky_countdown_sunrise_in" : "sky_countdown_sunset_in"
-            return formatted(key, Format.shared.duration(millis: d.deltaMillis))
+            return formatted(key, bidiIsolate(Format.shared.duration(millis: d.deltaMillis)))
         case .onDate(let o):
             let key = o.isSunrise ? "sky_countdown_sunrise_on" : "sky_countdown_sunset_on"
             return formatted(key, DateFormatter.shared.shortLabel(date: o.date))
@@ -134,7 +139,7 @@ enum SunStrings {
         switch day.polar {
         case .midnightSun: return localized("sky_day_length_midnight_sun")
         case .polarNight: return localized("sky_day_length_polar_night")
-        case .none: return Format.shared.duration(millis: day.dayLengthMillis)
+        case .none: return bidiIsolate(Format.shared.duration(millis: day.dayLengthMillis))
         }
     }
 
@@ -170,9 +175,9 @@ enum SunStrings {
             let degrees = EventRowsKt.signedDegrees(value: a.altitude, decimals: 0)
             switch a.phase {
             case .blueHour:
-                return formatted("chart_event_detail_blue_hour", degrees, Format.shared.duration(millis: a.phaseMillis))
+                return formatted("chart_event_detail_blue_hour", degrees, bidiIsolate(Format.shared.duration(millis: a.phaseMillis)))
             case .goldenHour:
-                return formatted("chart_event_detail_golden_hour", degrees, Format.shared.duration(millis: a.phaseMillis))
+                return formatted("chart_event_detail_golden_hour", degrees, bidiIsolate(Format.shared.duration(millis: a.phaseMillis)))
             default:
                 return formatted("chart_event_detail_altitude", degrees)
             }
@@ -183,7 +188,7 @@ enum SunStrings {
         if deltaMillis < 60_000 {
             return localized("chart_relative_soon")
         }
-        return formatted("chart_relative_in", Format.shared.duration(millis: deltaMillis))
+        return formatted("chart_relative_in", bidiIsolate(Format.shared.duration(millis: deltaMillis)))
     }
 
     static func seasonName(_ season: Season) -> String {

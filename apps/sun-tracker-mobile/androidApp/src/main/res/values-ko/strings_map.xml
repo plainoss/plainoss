@@ -87,4 +87,6 @@
     <string name="place_dropped_pin">지정한 핀</string>
     <string name="place_unnamed">이름 없는 장소</string>
     <string name="map_unavailable">지도를 표시하려면 Google Play 서비스가 필요하지만 이 휴대전화에는 없습니다. 태양 시간, 방향, 그림자는 계속 사용할 수 있습니다.</string>
+    <string name="place_undo">실행 취소</string>
+    <string name="place_removed_recent">%1$s 삭제됨</string>
 </resources>

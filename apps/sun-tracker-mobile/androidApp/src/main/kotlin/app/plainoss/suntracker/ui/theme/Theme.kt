@@ -29,7 +29,7 @@ private val InkContainer = Color(0xFF1C2338)
 private val InkHigh = Color(0xFF252D46)
 private val Mist = Color(0xFFF4F5FA)
 private val Amber = Color(0xFFFFB547)
-private val AmberDeep = Color(0xFFB45F00)
+private val AmberDeep = Color(0xFF9E5200)
 
 private val LightColors = lightColorScheme(
     primary = AmberDeep,

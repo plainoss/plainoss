@@ -12,6 +12,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Typography
 import androidx.compose.material3.Shapes
+import app.plainoss.babymonitor.session.AppState
+import app.plainoss.babymonitor.session.isNightHour
 import androidx.compose.foundation.shape.RoundedCornerShape
 
 /**
@@ -52,7 +54,7 @@ val Horizon = BmColors(
     surface = Color(0xFF110B09),
     surface2 = Color(0xFF1E130F),
     fg = Color(0xFFFFB59A),
-    muted = Color(0xFFA0624F),
+    muted = Color(0xFFC4826C),
     accent = Color(0xFFFF7A52),
     accentInk = Color(0xFF1A0800),
     alert = Color(0xFFFF4B3E),
@@ -60,6 +62,17 @@ val Horizon = BmColors(
     warn = Color(0xFFE0904C),
     night = true,
 )
+
+/** Whether Horizon night colours should be active for [app] at [nowMs]. */
+fun isNightTheme(app: AppState, nowMs: Long): Boolean {
+    if (app.parent == null) return false
+    if (nowMs < app.settings.nightOverrideUntil) return app.settings.nightOverride
+    return when (app.settings.nightMode) {
+        "on" -> true
+        "off" -> false
+        else -> isNightHour(nowMs)
+    }
+}
 
 val LocalBm = staticCompositionLocalOf { Moonlight }
 

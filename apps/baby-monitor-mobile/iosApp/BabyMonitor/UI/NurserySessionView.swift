@@ -17,6 +17,7 @@ struct NurserySessionView: View {
     @State private var showInviteSheet = false
     @State private var holdProgress: CGFloat = 0
     @State private var holdTimer: Timer?
+    @State private var confirmStopTap = false
 
     var body: some View {
         let ui = uiObs.value
@@ -53,6 +54,7 @@ struct NurserySessionView: View {
                             if ui.batteryPercent >= 0 {
                                 Text(L10n.format(ui.charging ? "nursery_battery_charging" : "nursery_battery", ui.batteryPercent))
                                     .font(.caption)
+                                    .monospacedDigit()
                                     .foregroundStyle(c.muted)
                             }
                         }
@@ -78,6 +80,7 @@ struct NurserySessionView: View {
                                 Label(L10n.string("add_parent_phone"), systemImage: "qrcode")
                                     .font(.caption.weight(.semibold))
                                     .foregroundStyle(c.accent)
+                                    .frame(minHeight: 44)
                             }
                         }
                         if ui.listeners.isEmpty {
@@ -215,40 +218,70 @@ struct NurserySessionView: View {
         }
     }
 
+    @ViewBuilder
     private var holdToStopButton: some View {
-        ZStack(alignment: .leading) {
-            GeometryReader { geo in
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .fill(c.alert.opacity(0.28))
-                    .frame(width: geo.size.width * holdProgress)
-            }
-            Text(L10n.string("nursery_hold_to_stop"))
-                .font(.headline)
-                .foregroundStyle(c.fg)
-                .frame(maxWidth: .infinity, minHeight: 54)
-        }
-        .frame(height: 54)
-        .plainGlassSurface(cornerRadius: 18, interactive: true, fallbackFill: c.surface)
-        .gesture(
-            DragGesture(minimumDistance: 0)
-                .onChanged { _ in
-                    guard holdTimer == nil else { return }
-                    holdTimer = Timer.scheduledTimer(withTimeInterval: 0.03, repeats: true) { timer in
-                        holdProgress += 0.03
-                        if holdProgress >= 1.0 {
-                            timer.invalidate()
-                            holdTimer = nil
-                            holdProgress = 0
-                            controller.stopSession()
-                        }
+        if confirmStopTap {
+            VStack(spacing: 8) {
+                Text(L10n.string("stop_confirm_title"))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(c.fg)
+                HStack(spacing: 10) {
+                    BmSecondaryButton(title: L10n.string("cancel")) {
+                        confirmStopTap = false
+                    }
+                    BmPrimaryButton(title: L10n.string("stop"), fill: c.alert, ink: .white) {
+                        confirmStopTap = false
+                        controller.stopSession()
                     }
                 }
-                .onEnded { _ in
-                    holdTimer?.invalidate()
-                    holdTimer = nil
-                    holdProgress = 0
+            }
+            .task {
+                try? await Task.sleep(for: .seconds(6))
+                confirmStopTap = false
+            }
+        } else {
+            ZStack(alignment: .leading) {
+                GeometryReader { geo in
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .fill(c.alert.opacity(0.28))
+                        .frame(width: geo.size.width * holdProgress)
                 }
-        )
+                Text(L10n.string("nursery_hold_to_stop"))
+                    .font(.headline)
+                    .foregroundStyle(c.fg)
+                    .frame(maxWidth: .infinity, minHeight: 54)
+            }
+            .frame(height: 54)
+            .plainGlassSurface(cornerRadius: 18, interactive: true, fallbackFill: c.surface)
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { _ in
+                        guard holdTimer == nil else { return }
+                        holdTimer = Timer.scheduledTimer(withTimeInterval: 0.03, repeats: true) { timer in
+                            holdProgress += 0.03
+                            if holdProgress >= 1.0 {
+                                timer.invalidate()
+                                holdTimer = nil
+                                holdProgress = 0
+                                controller.stopSession()
+                            }
+                        }
+                    }
+                    .onEnded { _ in
+                        let completed = holdProgress >= 1.0
+                        holdTimer?.invalidate()
+                        holdTimer = nil
+                        holdProgress = 0
+                        if !completed {
+                            confirmStopTap = true
+                        }
+                    }
+            )
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction {
+                confirmStopTap = true
+            }
+        }
     }
 }
 
@@ -385,9 +418,11 @@ struct InSessionPairSheet: View {
                 if case .shown(let shown) = onEnum(of: ready.code) {
                     Text(Pairing.shared.formatCode(code: shown.code))
                         .font(.title.bold().monospaced())
+                        .monospacedDigit()
                 } else {
                     Button(L10n.string("pair_show_code")) { flow?.showCode(refresh: false) }
                         .foregroundStyle(c.accent)
+                        .frame(minHeight: 44)
                 }
             } else {
                 Spacer()

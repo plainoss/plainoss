@@ -22,6 +22,8 @@ struct NurseryHomeView: View {
                 Button(L10n.string("mode_back"), action: onChangeMode)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(c.muted)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
                 Spacer()
                 BmRoundIconButton(systemName: "gearshape.fill", label: L10n.string("settings"), action: onSettings)
             }
@@ -50,7 +52,7 @@ struct NurseryHomeView: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(c.muted)
                 ForEach(parents, id: \.id) { p in
-                    HStack {
+                    HStack(spacing: 10) {
                         Image(systemName: "iphone")
                             .foregroundStyle(c.accent)
                         Text(BmFormat.friendlyName(p.name) ?? p.name)
@@ -61,15 +63,18 @@ struct NurseryHomeView: View {
                         }
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(c.alert)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                     }
-                    .padding(.vertical, 4)
+                    .padding(.vertical, 2)
                 }
                 Button(action: onAddParent) {
                     Label(L10n.string("add_parent_phone"), systemImage: "plus.circle.fill")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(c.accent)
+                        .frame(minHeight: 44)
                 }
-                .padding(.top, 4)
+                .padding(.top, 2)
             }
             .padding(16)
             .plainGlassSurface(cornerRadius: 20, fallbackFill: c.surface)
@@ -81,8 +86,8 @@ struct NurseryHomeView: View {
             Button(L10n.string("set_unpair_nursery")) { showDeleteConfirm = true }
                 .font(.subheadline)
                 .foregroundStyle(c.alert)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 4)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
         }
         .confirmationDialog(L10n.string("set_unpair_nursery"), isPresented: $showDeleteConfirm, titleVisibility: .visible) {
             Button(L10n.string("set_unpair_nursery"), role: .destructive) {
@@ -114,6 +119,8 @@ struct ParentHomeView: View {
                 Button(L10n.string("mode_back"), action: onChangeMode)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(c.muted)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
                 Spacer()
                 BmRoundIconButton(systemName: "gearshape.fill", label: L10n.string("settings"), action: onSettings)
             }
@@ -137,7 +144,7 @@ struct ParentHomeView: View {
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(selected ? c.accentInk : c.fg)
                             .padding(.horizontal, 14)
-                            .padding(.vertical, 8)
+                            .frame(minHeight: 44)
                             .plainGlassPill(
                                 interactive: true,
                                 tint: selected ? c.accent : nil,
@@ -174,8 +181,8 @@ struct ParentHomeView: View {
                 Label(L10n.string("picker_add"), systemImage: "plus.circle")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(c.accent)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 6)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
             }
         }
         .onAppear {
@@ -202,14 +209,14 @@ struct ParentHomeView: View {
             case .notListening(let s):
                 VStack(spacing: 4) {
                     let text = s.since.map { L10n.format("bp_not_listening_since", BmFormat.since($0.int64Value, now: nowMs)) } ?? L10n.string("bp_not_listening")
-                    Text(text).font(.subheadline).foregroundStyle(c.muted)
+                    Text(text).font(.subheadline).monospacedDigit().foregroundStyle(c.muted)
                     Text(L10n.format("bp_start_listening_hint", phoneName))
                         .font(.caption).foregroundStyle(c.muted).multilineTextAlignment(.center)
                 }
             case .unreachable(let s):
                 VStack(spacing: 4) {
                     Text(L10n.format("bp_unreachable_since", BmFormat.since(s.since, now: nowMs)))
-                        .font(.subheadline).foregroundStyle(c.warn)
+                        .font(.subheadline).monospacedDigit().foregroundStyle(c.warn)
                     Text(L10n.format("bp_unreachable_hint", phoneName))
                         .font(.caption).foregroundStyle(c.muted).multilineTextAlignment(.center)
                 }
@@ -263,7 +270,7 @@ struct SettingsView: View {
     var body: some View {
         let s = app.settings
 
-        BmScreen {
+        BmScreen(scroll: false) {
             HStack {
                 BmRoundIconButton(systemName: "chevron.backward", label: L10n.string("back"), action: onBack)
                 Text(L10n.string("settings"))
@@ -271,7 +278,7 @@ struct SettingsView: View {
                 Spacer()
             }
 
-            ScrollView {
+            ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 18) {
                     SectionCard(title: L10n.string("set_alerts")) {
                         PickerRow(
@@ -305,17 +312,16 @@ struct SettingsView: View {
                     }
 
                     SectionCard(title: L10n.string("set_video")) {
+                        let videoOptions: [(String, String)] = Settings.companion.VIDEO_AUTO_STOP_OPTIONS.map { mins in
+                            let value = mins.intValue
+                            return (String(value), L10n.format("set_minutes", value))
+                        }
                         PickerRow(
                             title: L10n.string("set_video_auto_off"),
-                            options: [
-                                ("2", L10n.format("set_minutes", 2)),
-                                ("5", L10n.format("set_minutes", 5)),
-                                ("10", L10n.format("set_minutes", 10)),
-                                ("15", L10n.format("set_minutes", 15)),
-                            ],
+                            options: videoOptions,
                             selection: String(s.videoAutoStopMinutes)
                         ) { newVal in
-                            let mins = Int32(newVal) ?? 5
+                            let mins = Int32(newVal) ?? 10
                             controller.updateSettings { $0.doCopy(alertMode: $0.alertMode, listenMode: $0.listenMode, alertStyle: $0.alertStyle, videoAutoStopMinutes: mins, nightMode: $0.nightMode, glowLevel: $0.glowLevel, frontCamera: $0.frontCamera, listenVolume: $0.listenVolume, nightOverride: $0.nightOverride, nightOverrideUntil: $0.nightOverrideUntil, showHears: $0.showHears) }
                         }
                     }
@@ -350,7 +356,7 @@ struct SettingsView: View {
                     if !app.pairings.parents.isEmpty {
                         SectionCard(title: L10n.string("set_baby_phones")) {
                             ForEach(app.pairings.parents, id: \.roomId) { p in
-                                HStack {
+                                HStack(spacing: 10) {
                                     VStack(alignment: .leading) {
                                         Text(L10n.babyDisplayName(p.babyName)).font(.subheadline.weight(.semibold))
                                         Text(p.babyPhoneName).font(.caption).foregroundStyle(c.muted)
@@ -361,12 +367,15 @@ struct SettingsView: View {
                                     }
                                     .font(.caption.weight(.semibold))
                                     .foregroundStyle(c.alert)
+                                    .frame(minWidth: 44, minHeight: 44)
+                                    .contentShape(Rectangle())
                                 }
                             }
                             Button(action: onAddBabyPhone) {
                                 Label(L10n.string("picker_add"), systemImage: "plus.circle.fill")
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundStyle(c.accent)
+                                    .frame(minHeight: 44)
                             }
                         }
                     }
@@ -402,9 +411,8 @@ private struct SectionCard<Content: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(title)
-                .font(.caption.weight(.bold))
+                .font(.subheadline.weight(.bold))
                 .foregroundStyle(c.accent)
-                .textCase(.uppercase)
             content()
         }
         .padding(16)
@@ -429,8 +437,7 @@ private struct PickerRow: View {
                     Button(label) { onSelect(value) }
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(active ? c.accentInk : c.fg)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 9)
+                        .frame(maxWidth: .infinity, minHeight: 44)
                         .padding(.horizontal, 6)
                         .background(active ? c.accent : c.surface2, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }

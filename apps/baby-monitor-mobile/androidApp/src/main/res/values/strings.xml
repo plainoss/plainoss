@@ -125,7 +125,7 @@
     <string name="security_problem">The baby phone\'s identity couldn\'t be verified, so this phone didn\'t connect. Unpair and pair again.</string>
     <string name="unpaired_body">The baby phone was unpaired. Pair again to keep monitoring.</string>
     <string name="pair_again">Pair again</string>
-    <string name="video_live">LIVE</string>
+    <string name="video_live">Live</string>
     <string name="video_starting">Turning on the camera…</string>
     <string name="video_no_camera">The baby phone has no camera access.</string>
     <string name="video_full">Full screen</string>
@@ -263,7 +263,7 @@
     <string name="interrupted_baby">Listening stopped unexpectedly at %1$s</string>
     <string name="interrupted_body">The app was closed or the phone restarted. Nothing is being monitored now.</string>
     <string name="interrupted_start">Start again</string>
-    <string name="interrupted_dismiss">OK</string>
+    <string name="interrupted_dismiss">Dismiss</string>
     <string name="picker_title">Which baby phone?</string>
     <string name="picker_add">Add a baby phone</string>
     <string name="home_start">Start</string>
@@ -338,4 +338,16 @@
     <string name="set_phone_name_label">Phone name</string>
     <string name="set_night_mode_body">Dim red-black screen while monitoring at night.</string>
     <string name="set_fullscreen_limited">Lock-screen alarms are off</string>
+    <string name="interrupted_parent_on">Monitoring stopped unexpectedly · %1$s</string>
+    <string name="interrupted_baby_on">Listening stopped unexpectedly · %1$s</string>
+    <string name="st_stopped_body_on">Someone stopped it on the baby phone · %1$s. No alarm.</string>
+    <string name="video_timeout">Couldn\'t start video. Check both phones\' connection.</string>
+    <string name="video_zoom_reset">Reset view</string>
+    <string name="video_zoom_1x">1×</string>
+    <string name="turn_on">Turn on</string>
+    <string name="code_pair_cta">Pair</string>
+    <string name="dur_sec">%1$d s</string>
+    <string name="dur_min">%1$d min</string>
+    <string name="dur_hr">%1$d h</string>
+    <string name="dur_hr_min">%1$d h %2$d min</string>
 </resources>

@@ -23,6 +23,10 @@ enum L10n {
         String(format: string(key), locale: .current, Int64(number))
     }
 
+    static func format2(_ key: String, _ first: Int, _ second: Int) -> String {
+        String(format: string(key), locale: .current, Int64(first), Int64(second))
+    }
+
     static func babyDisplayName(_ raw: String?) -> String {
         let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         return trimmed.isEmpty ? string("baby_default") : trimmed

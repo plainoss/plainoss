@@ -25,7 +25,13 @@ import kotlin.random.Random
 /** Native views stand-ins for Robolectric / Roborazzi tests. */
 object FakeViews : PlatformViews {
     @Composable
-    override fun VideoView(handle: Any?, modifier: Modifier) {
+    override fun VideoView(
+        handle: Any?,
+        modifier: Modifier,
+        onZoomChange: ((Float) -> Unit)?,
+        resetZoomToken: Int,
+        targetZoom: Float?,
+    ) {
         Box(modifier.background(Brush.radialGradient(listOf(Color(0xFF6B6F86), Color(0xFF15161F)))), contentAlignment = Alignment.Center) {
             Box(Modifier.size(120.dp, 60.dp).background(Color(0xFFB9BCD0)))
         }
@@ -40,7 +46,13 @@ object FakeViews : PlatformViews {
 /** A drawn night-vision view of a sleeping baby, standing in for live video in visual tests. */
 object NurseryCamViews : PlatformViews {
     @Composable
-    override fun VideoView(handle: Any?, modifier: Modifier) {
+    override fun VideoView(
+        handle: Any?,
+        modifier: Modifier,
+        onZoomChange: ((Float) -> Unit)?,
+        resetZoomToken: Int,
+        targetZoom: Float?,
+    ) {
         Canvas(modifier.background(Color(0xFF0C110E))) {
             val w = size.width
             val h = size.height

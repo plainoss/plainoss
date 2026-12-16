@@ -1,26 +1,30 @@
 package app.plainoss.babymonitor.ui
 
 import app.plainoss.babymonitor.session.formatSince
+import app.plainoss.babymonitor.session.formatTimeOfDay
 import app.plainoss.babymonitor.session.friendlyName
+import app.plainoss.babymonitor.session.isSameDay
+import app.plainoss.foundation.WindowWidthClass
+import app.plainoss.foundation.compose.rememberWindowWidthClass
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -43,9 +47,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -70,9 +74,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
 
 // ---------- Mode ----------
@@ -91,36 +95,70 @@ fun ModeScreen(
     onStartAgain: () -> Unit = {},
     onDismissInterrupted: () -> Unit = {},
 ) {
-    Screen {
-        Row(Modifier.padding(top = 18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Icon(BmIcon.MOON, Bm.c.accent, 26.dp)
-            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium, color = Bm.c.fg)
+    val widthClass = rememberWindowWidthClass()
+    Screen(scroll = false) {
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .heightIn(min = maxHeight),
+                verticalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Icon(BmIcon.MOON, Bm.c.accent, 26.dp)
+                        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium, color = Bm.c.fg)
+                    }
+                    interrupted?.let { InterruptedNote(it, now, onStartAgain, onDismissInterrupted) }
+                    VSpace(6.dp)
+                    Text(stringResource(R.string.role_title), style = MaterialTheme.typography.headlineLarge, color = Bm.c.fg)
+                    Body(stringResource(R.string.role_subtitle))
+                    VSpace(2.dp)
+                    if (widthClass != WindowWidthClass.Compact) {
+                        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                            Box(Modifier.weight(1f).fillMaxHeight()) {
+                                ChoiceCard(BmIcon.CRIB, stringResource(R.string.mode_baby), stringResource(R.string.role_nursery_hint), onBaby)
+                            }
+                            Box(Modifier.weight(1f).fillMaxHeight()) {
+                                ChoiceCard(BmIcon.EAR, stringResource(R.string.mode_parent), stringResource(R.string.role_parent_hint), onParent)
+                            }
+                        }
+                    } else {
+                        ChoiceCard(BmIcon.CRIB, stringResource(R.string.mode_baby), stringResource(R.string.role_nursery_hint), onBaby)
+                        ChoiceCard(BmIcon.EAR, stringResource(R.string.mode_parent), stringResource(R.string.role_parent_hint), onParent)
+                    }
+                }
+                Small(
+                    stringResource(R.string.role_privacy),
+                    Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 4.dp),
+                    align = TextAlign.Center,
+                )
+            }
         }
-        interrupted?.let { InterruptedNote(it, now, onStartAgain, onDismissInterrupted) }
-        VSpace(18.dp)
-        Text(stringResource(R.string.role_title), style = MaterialTheme.typography.headlineLarge, color = Bm.c.fg)
-        Body(stringResource(R.string.role_subtitle))
-        VSpace(4.dp)
-        ChoiceCard(BmIcon.CRIB, stringResource(R.string.mode_baby), stringResource(R.string.role_nursery_hint), onBaby)
-        ChoiceCard(BmIcon.EAR, stringResource(R.string.mode_parent), stringResource(R.string.role_parent_hint), onParent)
-        Spacer(Modifier.weight(1f))
-        Small(stringResource(R.string.role_privacy), Modifier.fillMaxWidth(), align = TextAlign.Center)
     }
 }
 
 /** "Monitoring stopped unexpectedly at 03:12 · Start again". */
 @Composable
 private fun InterruptedNote(session: RunningSession, now: Long, onStartAgain: () -> Unit, onDismiss: () -> Unit) {
-    VSpace(12.dp)
+    VSpace(4.dp)
+    val sameDay = isSameDay(session.aliveAt, now)
+    val titleRes = when {
+        session.mode == PhoneMode.PARENT && sameDay -> R.string.interrupted_parent
+        session.mode == PhoneMode.PARENT -> R.string.interrupted_parent_on
+        sameDay -> R.string.interrupted_baby
+        else -> R.string.interrupted_baby_on
+    }
+    val whenText = if (sameDay) formatTimeOfDay(session.aliveAt) else formatSince(session.aliveAt, now)
     Card(Modifier.semantics(mergeDescendants = false) { liveRegion = LiveRegionMode.Polite }, color = Bm.c.surface2) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(BmIcon.BELL, Bm.c.warn, 24.dp)
             Text(
-                stringResource(
-                    if (session.mode == PhoneMode.PARENT) R.string.interrupted_parent else R.string.interrupted_baby,
-                    formatSince(session.aliveAt, now),
-                ),
-                Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = Bm.c.fg,
+                stringResource(titleRes, whenText),
+                Modifier.weight(1f),
+                style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
+                color = Bm.c.fg,
             )
         }
         Body(stringResource(R.string.interrupted_body))
@@ -134,10 +172,10 @@ private fun InterruptedNote(session: RunningSession, now: Long, onStartAgain: ()
 /** A start screen's header: back to the mode screen, which phone this is, optional extra action, and the settings. */
 @Composable
 fun ModeHeader(icon: BmIcon, title: String, onBack: () -> Unit, onSettings: () -> Unit, extra: (@Composable () -> Unit)? = null) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         RoundIcon(BmIcon.BACK, stringResource(R.string.mode_back), onBack, background = Bm.c.bg)
         Icon(icon, Bm.c.accent, 24.dp)
-        Text(title, Modifier.padding(start = 10.dp).weight(1f), style = MaterialTheme.typography.titleMedium, color = Bm.c.fg)
+        Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = Bm.c.fg)
         extra?.invoke()
         RoundIcon(BmIcon.GEAR, stringResource(R.string.settings), onSettings, background = Bm.c.bg)
     }
@@ -258,6 +296,9 @@ fun NurseryPairScreen(
     }
     val requests by controller.parentRequests.requests.collectAsState()
     Screen {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            RoundIcon(BmIcon.BACK, stringResource(R.string.back), onBack, background = Bm.c.bg)
+        }
         if (requests.isNotEmpty()) {
             // Focus entirely on approval so the 4-digit check number never competes with the QR or 6-digit code.
             Spacer(Modifier.weight(1f))
@@ -265,7 +306,6 @@ fun NurseryPairScreen(
                 ParentRequestCard(request, onAllow = { controller.approveParent(request.id) }, onDeny = { controller.denyParent(request.id) })
             }
             Spacer(Modifier.weight(1f))
-            TextLink(stringResource(R.string.back), onBack, Modifier.align(Alignment.CenterHorizontally), Bm.c.muted)
             return@Screen
         }
         Title(stringResource(R.string.pair_show_title))
@@ -297,7 +337,7 @@ fun NurseryPairScreen(
                         Text(
                             Pairing.formatCode(code.code),
                             Modifier.fillMaxWidth().semantics { contentDescription = code.code.toList().joinToString(" ") },
-                            style = MaterialTheme.typography.displayMedium.copy(letterSpacing = 6.sp, fontWeight = FontWeight.SemiBold),
+                            style = MaterialTheme.typography.displayMedium.copy(letterSpacing = 6.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
                             color = Bm.c.fg,
                             textAlign = TextAlign.Center,
                         )
@@ -319,8 +359,6 @@ fun NurseryPairScreen(
                 PrimaryButton(stringResource(R.string.pair_retry), { flow.start() })
             }
         }
-        Spacer(Modifier.weight(1f))
-        TextLink(stringResource(R.string.back), onBack, Modifier.align(Alignment.CenterHorizontally), Bm.c.muted)
     }
 }
 
@@ -505,6 +543,9 @@ fun ParentScanScreen(
         startJoin(text)
     }
     Screen {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            RoundIcon(BmIcon.BACK, stringResource(R.string.back), onBack, background = Bm.c.bg)
+        }
         if (waiting != null) {
             Spacer(Modifier.weight(1f))
             WaitingForApproval(waiting.orEmpty(), Modifier.fillMaxWidth(), onCancel = ::cancelJoin)
@@ -550,7 +591,6 @@ fun ParentScanScreen(
         error?.let { Body(pairingErrorText(it), color = Bm.c.alert) }
         Spacer(Modifier.weight(1f))
         SecondaryButton(stringResource(R.string.scan_type_code), onTypeCode)
-        TextLink(stringResource(R.string.back), onBack, Modifier.align(Alignment.CenterHorizontally), Bm.c.muted)
     }
 }
 
@@ -572,6 +612,7 @@ private fun ScanCorners() {
 
 @Composable
 fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (roomId: String) -> Unit) {
+    val focus = LocalFocusManager.current
     var code by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var waiting by remember { mutableStateOf<String?>(null) }
@@ -581,6 +622,9 @@ fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (r
     val scope = rememberCoroutineScope()
     val flow = remember { controller.parentPairing() }
     fun submit(c: String) {
+        val clean = c.filter(Char::isDigit).take(Pairing.CODE_LENGTH)
+        if (clean.length != Pairing.CODE_LENGTH || busy) return
+        focus.clearFocus()
         joinJob?.cancel()
         val seq = ++joinSeq
         busy = true
@@ -588,7 +632,7 @@ fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (r
         error = null
         joinJob = scope.launch {
             try {
-                val paired = flow.joinWithCode(c, babyName = "", onWaiting = { if (joinSeq == seq) waiting = it })
+                val paired = flow.joinWithCode(clean, babyName = "", onWaiting = { if (joinSeq == seq) waiting = it })
                 if (joinSeq == seq) {
                     controller.refresh()
                     onPaired(paired.roomId)
@@ -596,7 +640,6 @@ fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (r
             } catch (e: PairingFailure) {
                 if (joinSeq == seq) {
                     error = e.error
-                    code = ""
                 }
             } finally {
                 if (joinSeq == seq) {
@@ -612,12 +655,14 @@ fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (r
         joinJob = null
         waiting = null
         busy = false
-        code = ""
         old?.cancel()
     }
     Screen {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            RoundIcon(BmIcon.BACK, stringResource(R.string.back), onScan, background = Bm.c.bg)
+        }
         if (waiting != null) {
-            // Focus solely on the 4-digit check number so the 6-digit code and keypad don't distract or invite typing.
+            // Focus solely on the 4-digit check number so the 6-digit code doesn't distract.
             Spacer(Modifier.weight(1f))
             WaitingForApproval(waiting.orEmpty(), Modifier.fillMaxWidth(), onCancel = ::cancelJoin)
             Spacer(Modifier.weight(1f))
@@ -626,60 +671,67 @@ fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (r
         Title(stringResource(R.string.code_title))
         Body(stringResource(R.string.code_body))
         VSpace(4.dp)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
-            for (i in 0 until Pairing.CODE_LENGTH) {
-                if (i == 3) Spacer(Modifier.width(8.dp))
-                val current = i == code.length && !busy
-                Box(
-                    Modifier
-                        .size(width = 42.dp, height = 56.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(Bm.c.surface)
-                        .border(2.dp, if (current) Bm.c.accent else Color.Transparent, RoundedCornerShape(14.dp)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(code.getOrNull(i)?.toString() ?: "", style = MaterialTheme.typography.headlineMedium, color = Bm.c.fg)
-                }
+        OutlinedTextField(
+            value = Pairing.formatCode(code),
+            onValueChange = { raw ->
+                val digits = raw.filter(Char::isDigit).take(Pairing.CODE_LENGTH)
+                val changed = digits != code
+                code = digits
+                error = null
+                if (changed && digits.length == Pairing.CODE_LENGTH) submit(digits)
+            },
+            placeholder = {
+                Text(
+                    "000 000",
+                    Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.headlineLarge.copy(
+                        fontFamily = FontFamily.Monospace,
+                        fontFeatureSettings = "tnum",
+                        letterSpacing = 4.sp,
+                    ),
+                    color = Bm.c.muted.copy(alpha = 0.55f),
+                    textAlign = TextAlign.Center,
+                )
+            },
+            textStyle = MaterialTheme.typography.headlineLarge.copy(
+                fontFamily = FontFamily.Monospace,
+                fontFeatureSettings = "tnum",
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 4.sp,
+                textAlign = TextAlign.Center,
+                color = Bm.c.fg,
+            ),
+            singleLine = true,
+            enabled = !busy,
+            isError = error != null,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { submit(code) }),
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = Bm.c.surface,
+                unfocusedContainerColor = Bm.c.surface,
+                errorContainerColor = Bm.c.surface,
+                focusedBorderColor = Bm.c.accent,
+                unfocusedBorderColor = Bm.c.surface2,
+                errorBorderColor = Bm.c.alert,
+                cursorColor = Bm.c.accent,
+            ),
+        )
+        if (busy) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+                Spinner()
+                Small(stringResource(R.string.joining), color = Bm.c.fg)
             }
         }
-        if (busy) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) { Spinner() }
         error?.let { Body(pairingErrorText(it), Modifier.fillMaxWidth(), color = Bm.c.alert, align = TextAlign.Center) }
         Spacer(Modifier.weight(1f))
-        val keys = listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫")
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            keys.chunked(3).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    row.forEach { k ->
-                        Box(Modifier.weight(1f)) {
-                            if (k.isNotEmpty()) {
-                                val label = if (k == "⌫") stringResource(R.string.code_delete) else k
-                                Box(
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .heightIn(min = 58.dp)
-                                        .clip(RoundedCornerShape(18.dp))
-                                        .background(Bm.c.surface)
-                                        .clickable(enabled = !busy, role = Role.Button) {
-                                            error = null
-                                            if (k == "⌫") code = code.dropLast(1)
-                                            else if (code.length < Pairing.CODE_LENGTH) {
-                                                code += k
-                                                if (code.length == Pairing.CODE_LENGTH) submit(code)
-                                            }
-                                        }
-                                        .semantics { contentDescription = label },
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    if (k == "⌫") Icon(BmIcon.BACKSPACE, Bm.c.fg, 22.dp)
-                                    else Text(k, style = MaterialTheme.typography.headlineSmall, color = Bm.c.fg)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        TextLink(stringResource(R.string.code_scan_instead), onScan, Modifier.align(Alignment.CenterHorizontally))
+        PrimaryButton(
+            stringResource(R.string.code_pair_cta),
+            { submit(code) },
+            enabled = code.length == Pairing.CODE_LENGTH && !busy,
+        )
+        SecondaryButton(stringResource(R.string.code_scan_instead), onScan)
     }
 }
 

@@ -125,7 +125,7 @@
     <string name="security_problem">Identitas ponsel bayi tidak dapat diverifikasi, jadi ponsel ini tidak tersambung. Putuskan lalu sambungkan lagi.</string>
     <string name="unpaired_body">Ponsel bayi sudah diputuskan. Sambungkan lagi untuk terus memantau.</string>
     <string name="pair_again">Sambungkan lagi</string>
-    <string name="video_live">LIVE</string>
+    <string name="video_live">Live</string>
     <string name="video_starting">Menyalakan kamera…</string>
     <string name="video_no_camera">Ponsel bayi tidak punya akses kamera.</string>
     <string name="video_full">Layar penuh</string>
@@ -263,7 +263,7 @@
     <string name="interrupted_baby">Mendengarkan berhenti tiba-tiba pukul %1$s</string>
     <string name="interrupted_body">Aplikasi ditutup atau ponsel dimulai ulang. Saat ini tidak ada yang dipantau.</string>
     <string name="interrupted_start">Mulai lagi</string>
-    <string name="interrupted_dismiss">OK</string>
+    <string name="interrupted_dismiss">Tutup</string>
     <string name="picker_title">Ponsel bayi yang mana?</string>
     <string name="picker_add">Tambah ponsel bayi</string>
     <string name="home_start">Mulai</string>
@@ -338,4 +338,16 @@
     <string name="set_phone_name_label">Nama ponsel</string>
     <string name="set_night_mode_body">Layar merah-hitam redup saat memantau di malam hari.</string>
     <string name="set_fullscreen_limited">Alarm layar kunci nonaktif</string>
+    <string name="interrupted_parent_on">Pemantauan berhenti tiba-tiba · %1$s</string>
+    <string name="interrupted_baby_on">Mendengarkan berhenti tiba-tiba · %1$s</string>
+    <string name="st_stopped_body_on">Seseorang menghentikannya di ponsel bayi · %1$s. Tidak ada alarm.</string>
+    <string name="video_timeout">Tidak dapat memulai video. Periksa koneksi kedua ponsel.</string>
+    <string name="video_zoom_reset">Atur ulang tampilan</string>
+    <string name="video_zoom_1x">1×</string>
+    <string name="turn_on">Nyalakan</string>
+    <string name="code_pair_cta">Pasangkan</string>
+    <string name="dur_sec">%1$d dtk</string>
+    <string name="dur_min">%1$d mnt</string>
+    <string name="dur_hr">%1$d jam</string>
+    <string name="dur_hr_min">%1$d jam %2$d mnt</string>
 </resources>

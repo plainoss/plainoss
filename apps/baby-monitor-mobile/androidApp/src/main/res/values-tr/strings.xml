@@ -125,7 +125,7 @@
     <string name="security_problem">Bebek odasındaki telefonun kimliği doğrulanamadı, bu yüzden bu telefon bağlanmadı. Eşlemeyi kaldırıp yeniden eşleyin.</string>
     <string name="unpaired_body">Bebek odasındaki telefonun eşlemesi kaldırıldı. İzlemeye devam etmek için yeniden eşleyin.</string>
     <string name="pair_again">Yeniden eşle</string>
-    <string name="video_live">CANLI</string>
+    <string name="video_live">Canlı</string>
     <string name="video_starting">Kamera açılıyor…</string>
     <string name="video_no_camera">Bebek odasındaki telefonun kamera erişimi yok.</string>
     <string name="video_full">Tam ekran</string>
@@ -263,7 +263,7 @@
     <string name="interrupted_baby">Dinleme %1$s saatinde beklenmedik şekilde durdu</string>
     <string name="interrupted_body">Uygulama kapandı ya da telefon yeniden başladı. Şu anda hiçbir şey izlenmiyor.</string>
     <string name="interrupted_start">Yeniden başlat</string>
-    <string name="interrupted_dismiss">Tamam</string>
+    <string name="interrupted_dismiss">Kapat</string>
     <string name="picker_title">Hangi bebek odası telefonu?</string>
     <string name="picker_add">Bebek odası telefonu ekle</string>
     <string name="home_start">Başlat</string>
@@ -338,4 +338,16 @@
     <string name="set_phone_name_label">Telefon adı</string>
     <string name="set_night_mode_body">Gece izlerken loş kırmızı-siyah ekran.</string>
     <string name="set_fullscreen_limited">Kilit ekranı alarmları kapalı</string>
+    <string name="interrupted_parent_on">İzleme beklenmedik şekilde durdu · %1$s</string>
+    <string name="interrupted_baby_on">Dinleme beklenmedik şekilde durdu · %1$s</string>
+    <string name="st_stopped_body_on">Biri onu bebek odası telefonunda durdurdu · %1$s. Alarm yok.</string>
+    <string name="video_timeout">Video başlatılamadı. İki telefonun bağlantısını kontrol edin.</string>
+    <string name="video_zoom_reset">Görünümü sıfırla</string>
+    <string name="video_zoom_1x">1×</string>
+    <string name="turn_on">Aç</string>
+    <string name="code_pair_cta">Eşleştir</string>
+    <string name="dur_sec">%1$d sn</string>
+    <string name="dur_min">%1$d dk</string>
+    <string name="dur_hr">%1$d sa</string>
+    <string name="dur_hr_min">%1$d sa %2$d dk</string>
 </resources>

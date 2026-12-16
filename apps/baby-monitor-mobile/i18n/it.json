@@ -127,7 +127,7 @@
     "security_problem": "Non è stato possibile verificare l'identità del telefono della cameretta, quindi questo telefono non si è collegato. Scollega e abbina di nuovo i telefoni.",
     "unpaired_body": "Il telefono della cameretta è stato scollegato. Abbinalo di nuovo per continuare il monitoraggio.",
     "pair_again": "Abbina di nuovo",
-    "video_live": "LIVE",
+    "video_live": "In diretta",
     "video_starting": "Accensione della fotocamera…",
     "video_no_camera": "Il telefono della cameretta non ha accesso alla fotocamera.",
     "video_full": "Schermo intero",
@@ -265,7 +265,7 @@
     "interrupted_baby": "Ascolto interrotto inaspettatamente alle %1$s",
     "interrupted_body": "L'app è stata chiusa o il telefono si è riavviato. Ora non si sta monitorando nulla.",
     "interrupted_start": "Ricomincia",
-    "interrupted_dismiss": "OK",
+    "interrupted_dismiss": "Ignora",
     "picker_title": "Quale telefono della cameretta?",
     "picker_add": "Aggiungi un telefono della cameretta",
     "home_start": "Avvia",
@@ -376,6 +376,18 @@
     "nursery_keep_awake_body": {
       "kind": "string",
       "common": "Oscura lo schermo senza bloccarlo così il genitore può attivare Guarda."
-    }
+    },
+    "interrupted_parent_on": "Monitoraggio interrotto inaspettatamente · %1$s",
+    "interrupted_baby_on": "Ascolto interrotto inaspettatamente · %1$s",
+    "st_stopped_body_on": "Qualcuno l'ha fermato sul telefono della cameretta · %1$s. Nessun allarme.",
+    "video_timeout": "Impossibile avviare il video. Controlla la connessione di entrambi i telefoni.",
+    "video_zoom_reset": "Ripristina vista",
+    "video_zoom_1x": "1×",
+    "turn_on": "Accendi",
+    "code_pair_cta": "Abbina",
+    "dur_sec": "%1$d s",
+    "dur_min": "%1$d min",
+    "dur_hr": "%1$d h",
+    "dur_hr_min": "%1$d h %2$d min"
   }
 }

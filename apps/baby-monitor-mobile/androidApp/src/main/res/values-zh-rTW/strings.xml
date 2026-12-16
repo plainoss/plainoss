@@ -263,7 +263,7 @@
     <string name="interrupted_baby">聆聽在 %1$s 意外停止</string>
     <string name="interrupted_body">App 已被關閉或手機已重新啟動。目前沒有在監測。</string>
     <string name="interrupted_start">重新開始</string>
-    <string name="interrupted_dismiss">好</string>
+    <string name="interrupted_dismiss">關閉</string>
     <string name="picker_title">選擇哪支寶寶端手機？</string>
     <string name="picker_add">新增寶寶端手機</string>
     <string name="home_start">開始</string>
@@ -338,4 +338,16 @@
     <string name="set_phone_name_label">手機名稱</string>
     <string name="set_night_mode_body">夜間看護時使用柔和的黑紅低亮介面。</string>
     <string name="set_fullscreen_limited">鎖定畫面警報已關閉</string>
+    <string name="interrupted_parent_on">監測意外停止 · %1$s</string>
+    <string name="interrupted_baby_on">聆聽意外停止 · %1$s</string>
+    <string name="st_stopped_body_on">有人在寶寶端手機上停止了它 · %1$s。不會響警報。</string>
+    <string name="video_timeout">無法開啟視訊。請檢查兩支手機的網路連線。</string>
+    <string name="video_zoom_reset">重設檢視</string>
+    <string name="video_zoom_1x">1×</string>
+    <string name="turn_on">開啟</string>
+    <string name="code_pair_cta">配對</string>
+    <string name="dur_sec">%1$d 秒</string>
+    <string name="dur_min">%1$d 分鐘</string>
+    <string name="dur_hr">%1$d 小時</string>
+    <string name="dur_hr_min">%1$d 小時 %2$d 分鐘</string>
 </resources>

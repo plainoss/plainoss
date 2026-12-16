@@ -1,22 +1,25 @@
 import PlainOssUI
 import SwiftUI
 
-/** Root screen container applying the active theme background cleanly edge-to-edge. */
+/** Root screen container applying the active theme background, adaptive width, and optional scroll. */
 struct BmScreen<Content: View>: View {
     @Environment(\.bmColors) private var c
     let alignment: HorizontalAlignment
     let padding: CGFloat
+    let scroll: Bool
     let topGlow: Color?
     @ViewBuilder let content: () -> Content
 
     init(
         alignment: HorizontalAlignment = .leading,
         padding: CGFloat = 20,
+        scroll: Bool = true,
         topGlow: Color? = nil,
         @ViewBuilder content: @escaping () -> Content
     ) {
         self.alignment = alignment
         self.padding = padding
+        self.scroll = scroll
         self.topGlow = topGlow
         self.content = content
     }
@@ -32,10 +35,35 @@ struct BmScreen<Content: View>: View {
                 )
                 .ignoresSafeArea()
             }
-            VStack(alignment: alignment, spacing: 14, content: content)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: Alignment(horizontal: alignment, vertical: .top))
-                .padding(.horizontal, padding)
-                .padding(.vertical, 12)
+            AdaptiveWindowWidthContainer { widthClass in
+                let horizPad: CGFloat = switch widthClass {
+                case .compact: padding
+                case .medium: max(padding, 32)
+                case .expanded: max(padding, 40)
+                }
+                let maxW: CGFloat = switch widthClass {
+                case .compact: .infinity
+                case .medium: 640
+                case .expanded: 720
+                }
+                if scroll {
+                    GeometryReader { geo in
+                        ScrollView(.vertical, showsIndicators: false) {
+                            VStack(alignment: alignment, spacing: 14, content: content)
+                                .frame(maxWidth: maxW, minHeight: max(0, geo.size.height - 24), alignment: Alignment(horizontal: alignment, vertical: .top))
+                                .padding(.horizontal, horizPad)
+                                .padding(.vertical, 12)
+                                .frame(maxWidth: .infinity)
+                        }
+                    }
+                } else {
+                    VStack(alignment: alignment, spacing: 14, content: content)
+                        .frame(maxWidth: maxW, maxHeight: .infinity, alignment: Alignment(horizontal: alignment, vertical: .top))
+                        .padding(.horizontal, horizPad)
+                        .padding(.vertical, 12)
+                        .frame(maxWidth: .infinity)
+                }
+            }
         }
         .foregroundStyle(c.fg)
         .environment(\.colorScheme, .dark)
@@ -158,6 +186,9 @@ struct BmHoldTile: View {
     var disabled: Bool = false
     let onHoldChanged: (Bool) -> Void
 
+    @State private var pressStartedAt: Date?
+    @State private var wasHoldingOnDown = false
+
     var body: some View {
         VStack(spacing: 5) {
             Image(systemName: systemName)
@@ -165,6 +196,7 @@ struct BmHoldTile: View {
             Text(title)
                 .font(.subheadline.weight(.semibold))
                 .lineLimit(1)
+                .minimumScaleFactor(0.8)
             Text(subtitle)
                 .font(.caption2)
                 .opacity(0.8)
@@ -184,22 +216,40 @@ struct BmHoldTile: View {
         .gesture(
             DragGesture(minimumDistance: 0)
                 .onChanged { _ in
-                    guard !disabled, !holding else { return }
-                    onHoldChanged(true)
+                    guard !disabled else { return }
+                    if pressStartedAt == nil {
+                        pressStartedAt = Date()
+                        wasHoldingOnDown = holding
+                        if !holding { onHoldChanged(true) }
+                    }
                 }
                 .onEnded { _ in
-                    if holding { onHoldChanged(false) }
+                    let start = pressStartedAt
+                    pressStartedAt = nil
+                    if wasHoldingOnDown {
+                        onHoldChanged(false)
+                    } else if let start, Date().timeIntervalSince(start) >= 0.35 {
+                        if holding { onHoldChanged(false) }
+                    }
+                    // Quick tap (< 0.35s) leaves holding active as a tap-to-toggle fallback (WCAG 2.5.7).
                 }
         )
         .accessibilityAddTraits(.isButton)
+        .accessibilityAction {
+            guard !disabled else { return }
+            onHoldChanged(!holding)
+        }
     }
 }
 
 struct BreathingDot: View {
     let color: Color
     var size: CGFloat = 10
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.plainReduceMotion) private var plainReduceMotion
     @State private var pulsing = false
+
+    private var reduceMotion: Bool { systemReduceMotion || plainReduceMotion }
 
     var body: some View {
         Circle()

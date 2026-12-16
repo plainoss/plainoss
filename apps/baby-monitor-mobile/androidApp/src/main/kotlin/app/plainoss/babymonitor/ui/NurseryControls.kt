@@ -55,6 +55,7 @@ import app.plainoss.babymonitor.session.NightLight
 import app.plainoss.babymonitor.session.ParentEngine
 import app.plainoss.babymonitor.session.ParentUi
 import app.plainoss.babymonitor.R
+import app.plainoss.foundation.compose.rememberReducedMotion
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 
@@ -97,11 +98,20 @@ fun LightButtons(light: NightLight, hasTorch: Boolean, onChange: (NightLight) ->
     else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Items { Modifier.weight(1f) } }
 }
 
-/** The flashlight: off with a tap, on only with a 0.6 s hold (a ring fills while holding). */
+/** The flashlight: off with a tap; turns on with a 0.6 s hold or via tap-to-confirm fallback (WCAG 2.5.7). */
 @Composable
 private fun TorchButton(on: Boolean, modifier: Modifier, onHint: (Boolean) -> Unit, onToggle: () -> Unit) {
+    val reduced = rememberReducedMotion()
     val progress = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
+    var tapArmed by remember(on) { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(tapArmed) {
+        if (tapArmed) {
+            kotlinx.coroutines.delay(4_000)
+            tapArmed = false
+            onHint(false)
+        }
+    }
     val label = stringResource(R.string.light_torch)
     val accent = Bm.c.accent
     Box(modifier) {
@@ -113,23 +123,35 @@ private fun TorchButton(on: Boolean, modifier: Modifier, onHint: (Boolean) -> Un
                 .background(if (on) Bm.c.surface2 else Bm.c.bg)
                 .border(if (on) 2.dp else 1.dp, if (on) Bm.c.accent else Bm.c.surface2, MaterialTheme.shapes.medium)
                 .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = label; onClick { onToggle(); true } }
-                .pointerInput(on) {
+                .pointerInput(on, tapArmed) {
                     awaitEachGesture {
                         awaitFirstDown()
                         if (on) {
                             waitForUpOrCancellation()?.let { onToggle() }
                             return@awaitEachGesture
                         }
+                        var completed = false
                         val job = scope.launch {
                             progress.snapTo(0f)
-                            progress.animateTo(1f, tween(600, easing = LinearEasing))
+                            progress.animateTo(1f, tween(if (reduced) 300 else 600, easing = LinearEasing))
+                            completed = true
+                            tapArmed = false
                             onHint(false)
                             onToggle()
                         }
                         val up = waitForUpOrCancellation()
-                        if (progress.value < 1f) {
+                        if (!completed) {
                             job.cancel()
-                            if (up != null) onHint(true)
+                            if (up != null) {
+                                if (tapArmed) {
+                                    tapArmed = false
+                                    onHint(false)
+                                    onToggle()
+                                } else {
+                                    tapArmed = true
+                                    onHint(true)
+                                }
+                            }
                         }
                         scope.launch { progress.snapTo(0f) }
                     }
@@ -145,7 +167,13 @@ private fun TorchButton(on: Boolean, modifier: Modifier, onHint: (Boolean) -> Un
                 }
             }
             Text(label, style = MaterialTheme.typography.labelLarge, color = Bm.c.fg, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (!on) Text(stringResource(R.string.light_hold), style = MaterialTheme.typography.labelSmall, color = Bm.c.muted)
+            if (!on) {
+                Text(
+                    stringResource(if (tapArmed) R.string.turn_on else R.string.light_hold),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (tapArmed) Bm.c.accent else Bm.c.muted,
+                )
+            }
         }
     }
 }
@@ -173,7 +201,12 @@ fun LightSheet(
             RoundIcon(BmIcon.CLOSE, stringResource(R.string.done), onClose)
         }
         LightButtons(light, hasTorch, onChange, onHint = { hint = it })
-        if (hint) Small(stringResource(R.string.light_torch_hold_hint), Modifier.fillMaxWidth(), color = Bm.c.warn, align = TextAlign.Center)
+        if (hint) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+                Small(stringResource(R.string.light_torch_hold_hint), color = Bm.c.warn, align = TextAlign.Center)
+                TextLink(stringResource(R.string.turn_on), { hint = false; onChange(light.copy(torch = true)) })
+            }
+        }
         if (light.level > 0f) {
             var local by remember(light.level) { mutableFloatStateOf(light.level) }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -212,7 +245,7 @@ fun VideoLightRail(ui: ParentUi, engine: ParentEngine, modifier: Modifier = Modi
     }
     Column(modifier, horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (open) {
-            Column(Modifier.clip(MaterialTheme.shapes.large).background(Color(0xB3000000)).padding(8.dp)) {
+            Column(Modifier.clip(MaterialTheme.shapes.large).background(Color(0xCC000000)).padding(8.dp)) {
                 BmTheme(Bm.c) { LightButtons(ui.light, ui.hasTorch, engine::setLight, vertical = true, onHint = { hint = it }) }
             }
             if (hint) Text(stringResource(R.string.light_torch_hold_hint), Modifier.widthIn(max = 160.dp), style = MaterialTheme.typography.labelSmall, color = Color.White, textAlign = TextAlign.End)
@@ -220,7 +253,7 @@ fun VideoLightRail(ui: ParentUi, engine: ParentEngine, modifier: Modifier = Modi
             RoundIcon(
                 BmIcon.BULB, stringResource(R.string.light_title), { open = true },
                 tint = if (ui.light.on) Bm.c.accentInk else Color.White,
-                background = if (ui.light.on) Bm.c.accent else Color(0x99000000),
+                background = if (ui.light.on) Bm.c.accent else Color(0xB8000000),
             )
         }
     }

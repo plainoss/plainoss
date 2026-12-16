@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import app.plainoss.babymonitor.protocol.SessionState
+import app.plainoss.foundation.compose.rememberReducedMotion
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -33,18 +34,18 @@ import kotlin.math.sin
 
 /** Colours for the baby, following the theme: soft pastels at dusk, red-only at night so the screen stays dark. */
 private class BabyPalette(night: Boolean) {
-    val skin = if (night) Color(0xFF8A4230) else Color(0xFFF6D2B4)
-    val skinShade = if (night) Color(0xFF6E3324) else Color(0xFFE9BB98)
-    val cheek = if (night) Color(0xFFA8473A) else Color(0xFFF4A3A0)
+    val skin = if (night) Color(0xFFE08C6E) else Color(0xFFF6D2B4)
+    val skinShade = if (night) Color(0xFFBC6A4F) else Color(0xFFE9BB98)
+    val cheek = if (night) Color(0xFFFF7E6B) else Color(0xFFF4A3A0)
     val ink = if (night) Color(0xFF1A0705) else Color(0xFF3A2A33)
-    val blanket = if (night) Color(0xFF5C2216) else Color(0xFF8D8BD8)
-    val blanketLight = if (night) Color(0xFF702C1E) else Color(0xFFA9A7EA)
-    val hat = if (night) Color(0xFF4A1A12) else Color(0xFF7FC8C0)
-    val hatBand = if (night) Color(0xFF702C1E) else Color(0xFFA9E0DA)
-    val pacifier = if (night) Color(0xFFB0503A) else Color(0xFFF4B968)
-    val tear = if (night) Color(0xFFB0503A) else Color(0xFF8FD0FF)
-    val mouth = if (night) Color(0xFF2A0D08) else Color(0xFF7A2E3A)
-    val glint = if (night) Color(0x55FFB59A) else Color(0xE6FFFFFF)
+    val blanket = if (night) Color(0xFF9C4634) else Color(0xFF8D8BD8)
+    val blanketLight = if (night) Color(0xFFC7644B) else Color(0xFFA9A7EA)
+    val hat = if (night) Color(0xFF963D2A) else Color(0xFF7FC8C0)
+    val hatBand = if (night) Color(0xFFD97254) else Color(0xFFA9E0DA)
+    val pacifier = if (night) Color(0xFFFF9866) else Color(0xFFF4B968)
+    val tear = if (night) Color(0xFFFFB59A) else Color(0xFF8FD0FF)
+    val mouth = if (night) Color(0xFF2B0A06) else Color(0xFF7A2E3A)
+    val glint = if (night) Color(0x88FFD5C2) else Color(0xE6FFFFFF)
 }
 
 /**
@@ -65,13 +66,15 @@ fun BabyIllustration(
 ) {
     val c = Bm.c
     val p = BabyPalette(c.night)
+    val reduced = rememberReducedMotion()
+    val shouldAnimate = animate && !reduced
     val breath: Float
     val fast: Float
     val wig: Float
     val zs: Float
     val tears: Float
     val blinkT: Float
-    if (animate) {
+    if (shouldAnimate) {
         val t = rememberInfiniteTransition()
         breath = t.animateFloat(0f, (2 * PI).toFloat(), infiniteRepeatable(tween(3800, easing = LinearEasing))).value
         fast = t.animateFloat(0f, (2 * PI).toFloat(), infiniteRepeatable(tween(480, easing = LinearEasing))).value
@@ -80,16 +83,16 @@ fun BabyIllustration(
         tears = t.animateFloat(0f, 1f, infiniteRepeatable(tween(900, easing = LinearEasing))).value
         blinkT = t.animateFloat(0f, 1f, infiniteRepeatable(tween(3200, easing = LinearEasing))).value
     } else {
-        breath = 0f; fast = 0f; wig = 0f; zs = 0.4f; tears = 0f; blinkT = 0f
+        breath = 0f; fast = 0f; wig = 0f; zs = 0.4f; tears = if (state == SessionState.ALERT) 0.45f else 0f; blinkT = 0f
     }
-    val shown by animateFloatAsState(level, tween(160))
+    val shown by animateFloatAsState(level, tween(if (reduced) 0 else 160))
     val mood by animateFloatAsState(
         when (state) {
             SessionState.QUIET -> 0f
             SessionState.STIRRING -> 1f
             SessionState.ALERT -> 2f
         },
-        tween(500, easing = FastOutSlowInEasing),
+        tween(if (reduced) 0 else 500, easing = FastOutSlowInEasing),
     )
     val glow by animateColorAsState(
         when (state) {
@@ -97,7 +100,7 @@ fun BabyIllustration(
             SessionState.STIRRING -> c.warn
             SessionState.ALERT -> c.alert
         },
-        tween(600),
+        tween(if (reduced) 0 else 600),
     )
 
     Canvas(modifier) {

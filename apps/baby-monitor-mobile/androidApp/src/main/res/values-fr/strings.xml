@@ -125,7 +125,7 @@
     <string name="security_problem">L\'identité du téléphone bébé n\'a pas pu être vérifiée, ce téléphone ne s\'est donc pas connecté. Dissociez puis associez à nouveau les téléphones.</string>
     <string name="unpaired_body">Le téléphone bébé a été dissocié. Associez-le à nouveau pour continuer la surveillance.</string>
     <string name="pair_again">Associer à nouveau</string>
-    <string name="video_live">DIRECT</string>
+    <string name="video_live">En direct</string>
     <string name="video_starting">Allumage de la caméra…</string>
     <string name="video_no_camera">Le téléphone bébé n\'a pas accès à la caméra.</string>
     <string name="video_full">Plein écran</string>
@@ -263,7 +263,7 @@
     <string name="interrupted_baby">Écoute arrêtée de façon inattendue à %1$s</string>
     <string name="interrupted_body">L\'app a été fermée ou le téléphone a redémarré. Plus rien n\'est surveillé.</string>
     <string name="interrupted_start">Relancer</string>
-    <string name="interrupted_dismiss">OK</string>
+    <string name="interrupted_dismiss">Ignorer</string>
     <string name="picker_title">Quel téléphone bébé ?</string>
     <string name="picker_add">Ajouter un téléphone bébé</string>
     <string name="home_start">Démarrer</string>
@@ -338,4 +338,16 @@
     <string name="set_phone_name_label">Nom du téléphone</string>
     <string name="set_night_mode_body">Écran rouge et noir tamisé pendant la surveillance de nuit.</string>
     <string name="set_fullscreen_limited">Les alarmes sur l\'écran verrouillé sont désactivées</string>
+    <string name="interrupted_parent_on">Surveillance arrêtée de façon inattendue · %1$s</string>
+    <string name="interrupted_baby_on">Écoute arrêtée de façon inattendue · %1$s</string>
+    <string name="st_stopped_body_on">Quelqu\'un l\'a arrêté sur le téléphone bébé · %1$s. Pas d\'alarme.</string>
+    <string name="video_timeout">Impossible de démarrer la vidéo. Vérifiez la connexion des deux téléphones.</string>
+    <string name="video_zoom_reset">Réinitialiser la vue</string>
+    <string name="video_zoom_1x">1×</string>
+    <string name="turn_on">Allumer</string>
+    <string name="code_pair_cta">Associer</string>
+    <string name="dur_sec">%1$d s</string>
+    <string name="dur_min">%1$d min</string>
+    <string name="dur_hr">%1$d h</string>
+    <string name="dur_hr_min">%1$d h %2$d min</string>
 </resources>

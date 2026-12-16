@@ -127,7 +127,7 @@
     "security_problem": "No se pudo verificar la identidad del teléfono del bebé, así que este teléfono no se conectó. Desvincúlalos y vuelve a vincularlos.",
     "unpaired_body": "El teléfono del bebé se desvinculó. Vuelve a vincularlo para seguir vigilando.",
     "pair_again": "Volver a vincular",
-    "video_live": "EN VIVO",
+    "video_live": "En vivo",
     "video_starting": "Encendiendo la cámara…",
     "video_no_camera": "El teléfono del bebé no tiene acceso a la cámara.",
     "video_full": "Pantalla completa",
@@ -265,7 +265,7 @@
     "interrupted_baby": "La escucha se detuvo inesperadamente a las %1$s",
     "interrupted_body": "La app se cerró o el teléfono se reinició. Ahora no se está vigilando nada.",
     "interrupted_start": "Empezar de nuevo",
-    "interrupted_dismiss": "Entendido",
+    "interrupted_dismiss": "Descartar",
     "picker_title": "¿Qué teléfono del bebé?",
     "picker_add": "Añadir un teléfono del bebé",
     "home_start": "Empezar",
@@ -376,6 +376,18 @@
     "nursery_keep_awake_body": {
       "kind": "string",
       "common": "Atenúa la pantalla sin bloquearla para que puedas activar Ver en cualquier momento."
-    }
+    },
+    "interrupted_parent_on": "La vigilancia se detuvo inesperadamente · %1$s",
+    "interrupted_baby_on": "La escucha se detuvo inesperadamente · %1$s",
+    "st_stopped_body_on": "Alguien lo detuvo en el teléfono del bebé · %1$s. Sin alarma.",
+    "video_timeout": "No se pudo iniciar el video. Revisa la conexión de ambos teléfonos.",
+    "video_zoom_reset": "Restablecer vista",
+    "video_zoom_1x": "1×",
+    "turn_on": "Encender",
+    "code_pair_cta": "Vincular",
+    "dur_sec": "%1$d s",
+    "dur_min": "%1$d min",
+    "dur_hr": "%1$d h",
+    "dur_hr_min": "%1$d h %2$d min"
   }
 }

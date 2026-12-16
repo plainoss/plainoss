@@ -263,7 +263,7 @@
     <string name="interrupted_baby">கேட்பது %1$s மணிக்கு எதிர்பாராமல் நின்றது</string>
     <string name="interrupted_body">ஆப் மூடப்பட்டது அல்லது ஃபோன் மீண்டும் தொடங்கியது. இப்போது எதுவும் கண்காணிக்கப்படவில்லை.</string>
     <string name="interrupted_start">மீண்டும் தொடங்கு</string>
-    <string name="interrupted_dismiss">சரி</string>
+    <string name="interrupted_dismiss">நிராகரி</string>
     <string name="picker_title">எந்தக் குழந்தை ஃபோன்?</string>
     <string name="picker_add">குழந்தை ஃபோனைச் சேர்</string>
     <string name="home_start">தொடங்கு</string>
@@ -338,4 +338,16 @@
     <string name="set_phone_name_label">ஃபோனின் பெயர்</string>
     <string name="set_night_mode_body">இரவில் கண்காணிக்கும்போது மங்கலான சிவப்பு-கருப்பு திரை.</string>
     <string name="set_fullscreen_limited">பூட்டுத் திரை அலாரங்கள் முடக்கப்பட்டுள்ளன</string>
+    <string name="interrupted_parent_on">கண்காணிப்பு எதிர்பாராமல் நின்றது · %1$s</string>
+    <string name="interrupted_baby_on">கேட்பது எதிர்பாராமல் நின்றது · %1$s</string>
+    <string name="st_stopped_body_on">யாரோ குழந்தை ஃபோனில் அதை நிறுத்தினார்கள் · %1$s. அலாரம் இல்லை.</string>
+    <string name="video_timeout">வீடியோவைத் தொடங்க முடியவில்லை. இரு ஃபோன்களின் இணைப்பையும் சரிபார்க்கவும்.</string>
+    <string name="video_zoom_reset">காட்சியை மீட்டமை</string>
+    <string name="video_zoom_1x">1×</string>
+    <string name="turn_on">இயக்கு</string>
+    <string name="code_pair_cta">இணை</string>
+    <string name="dur_sec">%1$d வி</string>
+    <string name="dur_min">%1$d நிமி.</string>
+    <string name="dur_hr">%1$d ம</string>
+    <string name="dur_hr_min">%1$d ம %2$d நிமி.</string>
 </resources>

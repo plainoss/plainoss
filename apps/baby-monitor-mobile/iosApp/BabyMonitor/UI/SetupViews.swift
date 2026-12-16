@@ -5,6 +5,7 @@ import SwiftUI
 
 struct ModeView: View {
     @Environment(\.bmColors) private var c
+    @Environment(\.windowWidthClass) private var widthClass
     let interrupted: RunningSession?
     let nowMs: Int64
     let onBaby: () -> Void
@@ -43,19 +44,36 @@ struct ModeView: View {
                 .foregroundStyle(c.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
-            ModeChoiceCard(
-                systemName: "bed.double.fill",
-                title: L10n.string("mode_baby"),
-                subtitle: L10n.string("role_nursery_hint"),
-                action: onBaby
-            )
+            if widthClass != .compact {
+                HStack(alignment: .top, spacing: 14) {
+                    ModeChoiceCard(
+                        systemName: "bed.double.fill",
+                        title: L10n.string("mode_baby"),
+                        subtitle: L10n.string("role_nursery_hint"),
+                        action: onBaby
+                    )
+                    ModeChoiceCard(
+                        systemName: "ear.fill",
+                        title: L10n.string("mode_parent"),
+                        subtitle: L10n.string("role_parent_hint"),
+                        action: onParent
+                    )
+                }
+            } else {
+                ModeChoiceCard(
+                    systemName: "bed.double.fill",
+                    title: L10n.string("mode_baby"),
+                    subtitle: L10n.string("role_nursery_hint"),
+                    action: onBaby
+                )
 
-            ModeChoiceCard(
-                systemName: "ear.fill",
-                title: L10n.string("mode_parent"),
-                subtitle: L10n.string("role_parent_hint"),
-                action: onParent
-            )
+                ModeChoiceCard(
+                    systemName: "ear.fill",
+                    title: L10n.string("mode_parent"),
+                    subtitle: L10n.string("role_parent_hint"),
+                    action: onParent
+                )
+            }
 
             Spacer(minLength: 16)
 
@@ -64,6 +82,7 @@ struct ModeView: View {
                 .foregroundStyle(c.muted)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
+                .padding(.bottom, 4)
         }
     }
 }
@@ -114,8 +133,14 @@ private struct InterruptedCard: View {
     let onDismiss: () -> Void
 
     var body: some View {
-        let key = session.mode == .parent ? "interrupted_parent" : "interrupted_baby"
-        let at = BmFormat.since(session.aliveAt, now: nowMs)
+        let sameDay = BmFormat.isSameDay(session.aliveAt, now: nowMs)
+        let key: String = switch (session.mode, sameDay) {
+        case (.parent, true): "interrupted_parent"
+        case (.parent, false): "interrupted_parent_on"
+        case (_, true): "interrupted_baby"
+        case (_, false): "interrupted_baby_on"
+        }
+        let at = sameDay ? BmFormat.timeOfDay(session.aliveAt) : BmFormat.since(session.aliveAt, now: nowMs)
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 12) {
                 Image(systemName: "bell.badge.fill")
@@ -124,6 +149,7 @@ private struct InterruptedCard: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(L10n.format(key, at))
                         .font(.subheadline.weight(.semibold))
+                        .monospacedDigit()
                     Text(L10n.string("interrupted_body"))
                         .font(.caption)
                         .foregroundStyle(c.muted)
@@ -133,10 +159,14 @@ private struct InterruptedCard: View {
                 Button(L10n.string("interrupted_start"), action: onStartAgain)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(c.accent)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
                 Spacer()
                 Button(L10n.string("interrupted_dismiss"), action: onDismiss)
                     .font(.subheadline)
                     .foregroundStyle(c.muted)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
             }
         }
         .padding(14)
@@ -344,6 +374,11 @@ struct NurseryPairView: View {
 
     var body: some View {
         BmScreen(alignment: .center) {
+            HStack {
+                BmRoundIconButton(systemName: "chevron.backward", label: L10n.string("back"), action: onBack)
+                Spacer()
+            }
+
             if !reqObs.value.isEmpty {
                 Spacer()
                 ForEach(reqObs.value, id: \.id) { req in
@@ -354,9 +389,6 @@ struct NurseryPairView: View {
                     )
                 }
                 Spacer()
-                Button(L10n.string("back"), action: onBack)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(c.muted)
             } else {
                 Text(L10n.string("pair_show_title"))
                     .font(.title.weight(.bold))
@@ -368,10 +400,7 @@ struct NurseryPairView: View {
 
                 pairContent
 
-                Spacer()
-                Button(L10n.string("back"), action: onBack)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(c.muted)
+                Spacer(minLength: 12)
             }
         }
         .onAppear {
@@ -423,6 +452,7 @@ struct NurseryPairView: View {
                 Button(L10n.string("pair_show_code")) { flow?.showCode(refresh: false) }
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(c.accent)
+                    .frame(minHeight: 44)
             case .loading:
                 Text(L10n.string("pair_preparing"))
                     .font(.subheadline)
@@ -433,10 +463,12 @@ struct NurseryPairView: View {
                     .foregroundStyle(c.muted)
                 Text(Pairing.shared.formatCode(code: shown.code))
                     .font(.system(size: 34, weight: .bold, design: .monospaced))
+                    .monospacedDigit()
                     .tracking(4)
                 Button(L10n.string("pair_new_code")) { flow?.showCode(refresh: true) }
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(c.muted)
+                    .frame(minHeight: 44)
             case .failed:
                 Text(L10n.string("pair_code_failed"))
                     .font(.caption)
@@ -445,6 +477,7 @@ struct NurseryPairView: View {
                 Button(L10n.string("pair_retry")) { flow?.showCode(refresh: true) }
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(c.accent)
+                    .frame(minHeight: 44)
             }
         } else if let failed = stateObs.value as? NurseryPairingStateFailed {
             Text(L10n.string(failed.error == .network ? "pair_failed_network" : "pair_failed_generic"))
@@ -480,7 +513,7 @@ struct NurseryPairedView: View {
     @State private var sentTest = false
 
     var body: some View {
-        BmScreen {
+        BmScreen(scroll: false) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack(spacing: 10) {
@@ -525,7 +558,8 @@ struct NurseryPairedView: View {
             Button(L10n.string("done"), action: onDone)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(c.muted)
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
         }
     }
 }
@@ -538,12 +572,19 @@ struct ParentScanView: View {
     let onBack: () -> Void
 
     @State private var cameraAllowed = false
+    @State private var askedCamera = false
+    @State private var canRetryCamera = true
     @State private var checkCode: String?
     @State private var errorMsg: String?
     @State private var joining = false
 
     var body: some View {
         BmScreen {
+            HStack {
+                BmRoundIconButton(systemName: "chevron.backward", label: L10n.string("back"), action: onBack)
+                Spacer()
+            }
+
             if let checkCode {
                 Spacer()
                 WaitingApprovalCard(checkCode: checkCode)
@@ -561,11 +602,25 @@ struct ParentScanView: View {
                     } else {
                         ZStack {
                             RoundedRectangle(cornerRadius: 24, style: .continuous).fill(c.surface)
-                            Text(L10n.string("scan_need_camera"))
-                                .font(.subheadline)
-                                .foregroundStyle(c.muted)
-                                .multilineTextAlignment(.center)
-                                .padding()
+                            VStack(spacing: 14) {
+                                Image(systemName: "camera.fill")
+                                    .font(.title)
+                                    .foregroundStyle(c.accent)
+                                Text(L10n.string("scan_need_camera"))
+                                    .font(.subheadline)
+                                    .foregroundStyle(c.muted)
+                                    .multilineTextAlignment(.center)
+                                if !askedCamera {
+                                    BmPrimaryButton(title: L10n.string("perm_allow")) { requestCamera() }
+                                } else if canRetryCamera {
+                                    BmPrimaryButton(title: L10n.string("pair_retry")) { requestCamera() }
+                                } else {
+                                    BmPrimaryButton(title: L10n.string("perm_open_settings")) {
+                                        controller.platform.permissions.openAppSettings()
+                                    }
+                                }
+                            }
+                            .padding(20)
                         }
                     }
                 }
@@ -584,25 +639,26 @@ struct ParentScanView: View {
                 }
                 Spacer()
                 BmPrimaryButton(title: L10n.string("scan_type_code"), action: onTypeCode)
-                Button(L10n.string("back"), action: onBack)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(c.muted)
-                    .frame(maxWidth: .infinity)
             }
         }
         .onAppear {
             let perms = controller.platform.permissions
-            if perms.has(permission: .camera) {
-                cameraAllowed = true
-            } else if perms.canAskAgain(permission: .camera) {
-                perms.request(permission: .camera) { ok in
-                    cameraAllowed = ok.boolValue
-                }
-            }
+            cameraAllowed = perms.has(permission: .camera)
+            canRetryCamera = perms.canAskAgain(permission: .camera)
+            if !cameraAllowed && !canRetryCamera { askedCamera = true }
             if let pendingLink = controller.pairingLink.value as? String {
                 controller.consumePairingLink()
                 joinScan(pendingLink)
             }
+        }
+    }
+
+    private func requestCamera() {
+        let perms = controller.platform.permissions
+        perms.request(permission: .camera) { ok in
+            cameraAllowed = ok.boolValue
+            askedCamera = true
+            canRetryCamera = perms.canAskAgain(permission: .camera)
         }
     }
 
@@ -646,6 +702,11 @@ struct ParentCodeView: View {
 
     var body: some View {
         BmScreen {
+            HStack {
+                BmRoundIconButton(systemName: "chevron.backward", label: L10n.string("back"), action: onBack)
+                Spacer()
+            }
+
             if let checkCode {
                 Spacer()
                 WaitingApprovalCard(checkCode: checkCode)
@@ -657,13 +718,16 @@ struct ParentCodeView: View {
                 TextField("000 000", text: $code)
                     .keyboardType(.numberPad)
                     .font(.system(size: 32, weight: .bold, design: .monospaced))
+                    .monospacedDigit()
                     .multilineTextAlignment(.center)
                     .padding(18)
                     .plainGlassSurface(cornerRadius: 20, fallbackFill: c.surface)
                     .onChange(of: code) { _, newValue in
                         let digits = String(newValue.filter(\.isNumber).prefix(6))
-                        if digits != code { code = digits }
-                        if digits.count == 6 && !joining { submitCode(digits) }
+                        let changed = digits != code
+                        if changed { code = digits }
+                        errorMsg = nil
+                        if changed && digits.count == 6 && !joining { submitCode(digits) }
                     }
 
                 if joining {
@@ -676,11 +740,13 @@ struct ParentCodeView: View {
                     Text(errorMsg).font(.subheadline).foregroundStyle(c.alert)
                 }
                 Spacer()
+                BmPrimaryButton(
+                    title: L10n.string("code_pair_cta"),
+                    enabled: code.count == 6 && !joining
+                ) {
+                    submitCode(code)
+                }
                 BmSecondaryButton(title: L10n.string("code_scan_instead"), action: onScanInstead)
-                Button(L10n.string("back"), action: onBack)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(c.muted)
-                    .frame(maxWidth: .infinity)
             }
         }
     }
@@ -755,7 +821,8 @@ struct ParentPairedView: View {
             Button(L10n.string("done"), action: onDone)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(c.muted)
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
         }
     }
 }

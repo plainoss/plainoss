@@ -265,7 +265,7 @@
     "interrupted_baby": "聞き取りが %1$s に予期せず止まりました",
     "interrupted_body": "アプリが終了したか、スマホが再起動しました。今は何も見守っていません。",
     "interrupted_start": "もう一度始める",
-    "interrupted_dismiss": "OK",
+    "interrupted_dismiss": "閉じる",
     "picker_title": "どの赤ちゃん側のスマホ？",
     "picker_add": "赤ちゃん側のスマホを追加",
     "home_start": "開始",
@@ -376,6 +376,18 @@
     "nursery_keep_awake_body": {
       "kind": "string",
       "common": "画面をロックせずに暗く保ち、見守る側が映像を見られるようにします。"
-    }
+    },
+    "interrupted_parent_on": "見守りが予期せず止まりました · %1$s",
+    "interrupted_baby_on": "聴取が予期せず止まりました · %1$s",
+    "st_stopped_body_on": "赤ちゃん側のスマホで停止されました · %1$s。アラームは鳴りません。",
+    "video_timeout": "映像を開始できませんでした。両方のスマホの接続を確認してください。",
+    "video_zoom_reset": "表示をリセット",
+    "video_zoom_1x": "1×",
+    "turn_on": "オンにする",
+    "code_pair_cta": "ペアリング",
+    "dur_sec": "%1$d秒",
+    "dur_min": "%1$d分",
+    "dur_hr": "%1$d時間",
+    "dur_hr_min": "%1$d時間%2$d分"
   }
 }

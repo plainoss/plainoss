@@ -265,7 +265,7 @@
     "interrupted_baby": "सुनना %1$s पर अचानक रुक गया",
     "interrupted_body": "ऐप बंद हो गया या फ़ोन रीस्टार्ट हुआ। अभी किसी की निगरानी नहीं हो रही।",
     "interrupted_start": "फिर से शुरू करें",
-    "interrupted_dismiss": "ठीक है",
+    "interrupted_dismiss": "ख़ारिज करें",
     "picker_title": "बच्चे के कमरे वाला कौन-सा फ़ोन?",
     "picker_add": "बच्चे के कमरे वाला फ़ोन जोड़ें",
     "home_start": "शुरू करें",
@@ -376,6 +376,18 @@
     "nursery_keep_awake_body": {
       "kind": "string",
       "common": "लॉक किए बिना स्क्रीन को धीमा रखता है ताकि माता-पिता Watch चालू कर सकें।"
-    }
+    },
+    "interrupted_parent_on": "निगरानी अचानक रुक गई · %1$s",
+    "interrupted_baby_on": "सुनना अचानक रुक गया · %1$s",
+    "st_stopped_body_on": "किसी ने इसे बच्चे के फ़ोन पर रोक दिया · %1$s। कोई अलार्म नहीं।",
+    "video_timeout": "वीडियो शुरू नहीं हो सका। दोनों फ़ोन का कनेक्शन जांचें।",
+    "video_zoom_reset": "दृश्य रीसेट करें",
+    "video_zoom_1x": "1×",
+    "turn_on": "चालू करें",
+    "code_pair_cta": "जोड़ें",
+    "dur_sec": "%1$d सेकंड",
+    "dur_min": "%1$d मिनट",
+    "dur_hr": "%1$d घंटे",
+    "dur_hr_min": "%1$d घंटे %2$d मिनट"
   }
 }

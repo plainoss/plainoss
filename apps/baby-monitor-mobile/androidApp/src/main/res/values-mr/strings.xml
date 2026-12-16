@@ -263,7 +263,7 @@
     <string name="interrupted_baby">ऐकणे %1$s वाजता अचानक थांबले</string>
     <string name="interrupted_body">अ‍ॅप बंद झाले किंवा फोन रीस्टार्ट झाला. आत्ता कशावरही देखरेख होत नाही.</string>
     <string name="interrupted_start">पुन्हा सुरू करा</string>
-    <string name="interrupted_dismiss">ठीक आहे</string>
+    <string name="interrupted_dismiss">दुर्लक्ष करा</string>
     <string name="picker_title">कोणता बाळाचा फोन?</string>
     <string name="picker_add">बाळाचा फोन जोडा</string>
     <string name="home_start">सुरू करा</string>
@@ -338,4 +338,16 @@
     <string name="set_phone_name_label">फोनचे नाव</string>
     <string name="set_night_mode_body">रात्री देखरेखीदरम्यान मंद लाल-काळी स्क्रीन.</string>
     <string name="set_fullscreen_limited">लॉक-स्क्रीन अलार्म बंद आहेत</string>
+    <string name="interrupted_parent_on">देखरेख अचानक थांबली · %1$s</string>
+    <string name="interrupted_baby_on">ऐकणे अचानक थांबले · %1$s</string>
+    <string name="st_stopped_body_on">कोणीतरी बाळाच्या फोनवर ते थांबवले · %1$s. अलार्म नाही.</string>
+    <string name="video_timeout">व्हिडिओ सुरू होऊ शकला नाही. दोन्ही फोनचे कनेक्शन तपासा.</string>
+    <string name="video_zoom_reset">दृश्य रीसेट करा</string>
+    <string name="video_zoom_1x">1×</string>
+    <string name="turn_on">चालू करा</string>
+    <string name="code_pair_cta">जोडा</string>
+    <string name="dur_sec">%1$d से.</string>
+    <string name="dur_min">%1$d मि.</string>
+    <string name="dur_hr">%1$d ता.</string>
+    <string name="dur_hr_min">%1$d ता. %2$d मि.</string>
 </resources>

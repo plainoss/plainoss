@@ -126,7 +126,6 @@ struct RootRouterView: View {
     @StateObject private var linkObs = FlowObserver<String?>(initial: nil)
     @State private var path: [RouteKind] = []
     @State private var nowMs: Int64
-    @State private var showParentNotificationGate = false
 
     init(runtime: AppRuntime) {
         self.runtime = runtime
@@ -150,26 +149,17 @@ struct RootRouterView: View {
                 onDismissInterrupted: { runtime.controller.dismissInterrupted() }
             )
             .navigationBarBackButtonHidden(true)
+            .enableInteractivePopGesture(true)
             .navigationDestination(for: RouteKind.self) { route in
                 destination(for: route, app: app)
                     .navigationBarBackButtonHidden(true)
+                    .enableInteractivePopGesture(route != .nurserySession && route != .parentSession)
             }
         }
+        .observeReduceMotion()
+        .adaptiveWindowWidthClass()
         .environment(\.bmColors, palette)
         .preferredColorScheme(.dark)
-        .sheet(isPresented: $showParentNotificationGate) {
-            PermissionGateView(
-                permissions: runtime.platform.permissions,
-                permission: .notifications,
-                systemName: "bell.badge.fill",
-                title: L10n.string("perm_notifications_title"),
-                bodyText: L10n.string("perm_notifications_body"),
-                required: false
-            ) {
-                showParentNotificationGate = false
-            }
-            .environment(\.bmColors, palette)
-        }
         .onAppear {
             let c = runtime.controller
             appObs.bind {
@@ -239,9 +229,15 @@ struct RootRouterView: View {
     private func nurseryDestination(for route: RouteKind, app: AppState) -> some View {
         switch route {
         case .nurserySetup:
-            NurserySetupView(controller: runtime.controller) {
-                path = [.nurseryPair]
-            }
+            NurseryPairView(
+                controller: runtime.controller,
+                onPaired: { parentName in
+                    path = [.nurseryPaired(parentName: parentName)]
+                },
+                onBack: {
+                    if path.count > 1 { path.removeLast() } else { path = [] }
+                }
+            )
         case .nurseryPair:
             NurseryPairView(
                 controller: runtime.controller,
@@ -258,8 +254,7 @@ struct RootRouterView: View {
                 nurseryRoomId: app.pairings.nursery?.roomId ?? "",
                 parentName: parentName,
                 onStartListening: {
-                    runtime.controller.startNursery()
-                    path = [.nurserySession]
+                    startNurseryWithMicPermission()
                 },
                 onDone: { path = [.nurseryHome] }
             )
@@ -268,8 +263,7 @@ struct RootRouterView: View {
                 controller: runtime.controller,
                 app: app,
                 onStart: {
-                    runtime.controller.startNursery()
-                    path = [.nurserySession]
+                    startNurseryWithMicPermission()
                 },
                 onAddParent: { path.append(.nurseryPair) },
                 onSettings: { path.append(.settings) },
@@ -379,7 +373,7 @@ struct RootRouterView: View {
         path = sharedStack.compactMap { route -> RouteKind? in
             switch onEnum(of: route) {
             case .mode: return nil
-            case .nurserySetup: return .nurserySetup
+            case .nurserySetup: return .nurseryPair
             case .nurseryPair: return .nurseryPair
             case .nurseryHome: return .nurseryHome
             case .parentScan: return .parentScan
@@ -389,13 +383,25 @@ struct RootRouterView: View {
         }
     }
 
+    private func startNurseryWithMicPermission() {
+        let perms = runtime.platform.permissions
+        if perms.has(permission: .microphone) {
+            runtime.controller.startNursery()
+            path = [.nurserySession]
+        } else {
+            perms.request(permission: .microphone) { _ in
+                runtime.controller.startNursery()
+                path = [.nurserySession]
+            }
+        }
+    }
+
     private func restartInterrupted(_ session: RunningSession?) {
         guard let session else { return }
         runtime.controller.dismissInterrupted()
         runtime.controller.setMode(mode: session.mode)
         if session.mode == .baby {
-            runtime.controller.startNursery()
-            path = [.nurserySession]
+            startNurseryWithMicPermission()
         } else {
             promptNotificationsIfNeeded()
             runtime.controller.startParent(roomId: session.roomId)
@@ -406,7 +412,7 @@ struct RootRouterView: View {
     private func promptNotificationsIfNeeded() {
         let perms = runtime.platform.permissions
         if !perms.has(permission: .notifications) && perms.canAskAgain(permission: .notifications) {
-            showParentNotificationGate = true
+            perms.request(permission: .notifications) { _ in }
         }
     }
 

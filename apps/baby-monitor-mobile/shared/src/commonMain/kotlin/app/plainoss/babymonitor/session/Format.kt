@@ -54,15 +54,27 @@ fun nextNightSwitch(epochMs: Long): Long {
 /** The short weekday of a moment in the phone's language ("Tue", "Di."). */
 expect fun formatWeekday(epochMs: Long): String
 
-/** When something happened, as short as it can be said: "22:14" today, "Tue 22:14" this week, else just "Tue". */
-fun formatSince(epochMs: Long, now: Long): String {
+/** Short localized month and day ("Dec 10", "10 Dec") without trailing abbreviation dots. */
+expect fun formatShortDate(epochMs: Long): String
+
+/** True when [epochMs] falls on the same local calendar day as [now]. */
+fun isSameDay(epochMs: Long, now: Long): Boolean {
     val zone = TimeZone.currentSystemDefault()
     val day = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(zone).date
     val today = Instant.fromEpochMilliseconds(now).toLocalDateTime(zone).date
+    return day == today
+}
+
+/**
+ * When something happened, as short as it can be said without losing the time:
+ * "22:14" today, "Tue 22:14" this week, else "Dec 10, 22:14".
+ */
+fun formatSince(epochMs: Long, now: Long): String {
+    val time = formatTimeOfDay(epochMs)
     return when {
-        day == today -> formatTimeOfDay(epochMs)
-        now - epochMs < 6L * 24 * 3_600_000 -> formatWeekday(epochMs) + " " + formatTimeOfDay(epochMs)
-        else -> formatWeekday(epochMs)
+        isSameDay(epochMs, now) -> time
+        now - epochMs in 0L until 6L * 24 * 3_600_000 -> "${formatWeekday(epochMs)} $time"
+        else -> "${formatShortDate(epochMs)}, $time"
     }
 }
 

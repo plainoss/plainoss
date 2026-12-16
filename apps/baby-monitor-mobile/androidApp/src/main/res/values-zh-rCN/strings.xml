@@ -263,7 +263,7 @@
     <string name="interrupted_baby">聆听在 %1$s 意外停止</string>
     <string name="interrupted_body">应用已被关闭或手机已重启。现在没有在监护。</string>
     <string name="interrupted_start">重新开始</string>
-    <string name="interrupted_dismiss">好</string>
+    <string name="interrupted_dismiss">关闭</string>
     <string name="picker_title">选择哪台宝宝端手机？</string>
     <string name="picker_add">添加宝宝端手机</string>
     <string name="home_start">开始</string>
@@ -338,4 +338,16 @@
     <string name="set_phone_name_label">手机名称</string>
     <string name="set_night_mode_body">夜间看护时使用柔和的黑红低亮界面。</string>
     <string name="set_fullscreen_limited">锁屏警报已关闭</string>
+    <string name="interrupted_parent_on">监护意外停止 · %1$s</string>
+    <string name="interrupted_baby_on">聆听意外停止 · %1$s</string>
+    <string name="st_stopped_body_on">有人在宝宝端手机上停止了它 · %1$s。不会响警报。</string>
+    <string name="video_timeout">无法开启视频。请检查两台手机的网络连接。</string>
+    <string name="video_zoom_reset">重置视图</string>
+    <string name="video_zoom_1x">1×</string>
+    <string name="turn_on">开启</string>
+    <string name="code_pair_cta">配对</string>
+    <string name="dur_sec">%1$d 秒</string>
+    <string name="dur_min">%1$d 分钟</string>
+    <string name="dur_hr">%1$d 小时</string>
+    <string name="dur_hr_min">%1$d 小时 %2$d 分钟</string>
 </resources>

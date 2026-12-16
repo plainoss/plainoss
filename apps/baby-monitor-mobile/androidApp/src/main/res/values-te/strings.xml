@@ -263,7 +263,7 @@
     <string name="interrupted_baby">వినడం %1$sకి అనుకోకుండా ఆగిపోయింది</string>
     <string name="interrupted_body">యాప్ మూసివేయబడింది లేదా ఫోన్ రీస్టార్ట్ అయ్యింది. ఇప్పుడు ఏదీ పర్యవేక్షించబడటం లేదు.</string>
     <string name="interrupted_start">మళ్లీ ప్రారంభించండి</string>
-    <string name="interrupted_dismiss">సరే</string>
+    <string name="interrupted_dismiss">విస్మరించు</string>
     <string name="picker_title">ఏ బేబీ ఫోన్?</string>
     <string name="picker_add">బేబీ ఫోన్ జోడించండి</string>
     <string name="home_start">ప్రారంభించండి</string>
@@ -338,4 +338,16 @@
     <string name="set_phone_name_label">ఫోన్ పేరు</string>
     <string name="set_night_mode_body">రాత్రి పర్యవేక్షణలో మసకబారిన ఎరుపు-నలుపు స్క్రీన్.</string>
     <string name="set_fullscreen_limited">లాక్-స్క్రీన్ అలారాలు ఆఫ్‌లో ఉన్నాయి</string>
+    <string name="interrupted_parent_on">పర్యవేక్షణ అనుకోకుండా ఆగిపోయింది · %1$s</string>
+    <string name="interrupted_baby_on">వినడం అనుకోకుండా ఆగిపోయింది · %1$s</string>
+    <string name="st_stopped_body_on">ఎవరో బేబీ ఫోన్‌లో దాన్ని ఆపారు · %1$s. అలారం లేదు.</string>
+    <string name="video_timeout">వీడియోను ప్రారంభించలేకపోయాము. రెండు ఫోన్ల కనెక్షన్ చూడండి.</string>
+    <string name="video_zoom_reset">వీక్షణను రీసెట్ చేయి</string>
+    <string name="video_zoom_1x">1×</string>
+    <string name="turn_on">ఆన్ చేయి</string>
+    <string name="code_pair_cta">జత చేయి</string>
+    <string name="dur_sec">%1$d సె</string>
+    <string name="dur_min">%1$d నిమి.</string>
+    <string name="dur_hr">%1$d గం</string>
+    <string name="dur_hr_min">%1$d గం %2$d నిమి.</string>
 </resources>

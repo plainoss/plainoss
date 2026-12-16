@@ -125,7 +125,7 @@
     <string name="security_problem">Die Identität des Kinderzimmer-Handys konnte nicht bestätigt werden, deshalb hat sich dieses Handy nicht verbunden. Entkopple die Handys und kopple sie neu.</string>
     <string name="unpaired_body">Das Kinderzimmer-Handy wurde entkoppelt. Kopple es neu, um weiter zu überwachen.</string>
     <string name="pair_again">Neu koppeln</string>
-    <string name="video_live">LIVE</string>
+    <string name="video_live">Live</string>
     <string name="video_starting">Kamera wird eingeschaltet…</string>
     <string name="video_no_camera">Das Kinderzimmer-Handy hat keinen Kamerazugriff.</string>
     <string name="video_full">Vollbild</string>
@@ -263,7 +263,7 @@
     <string name="interrupted_baby">Zuhören um %1$s unerwartet beendet</string>
     <string name="interrupted_body">Die App wurde geschlossen oder das Handy neu gestartet. Gerade wird nichts überwacht.</string>
     <string name="interrupted_start">Neu starten</string>
-    <string name="interrupted_dismiss">OK</string>
+    <string name="interrupted_dismiss">Schließen</string>
     <string name="picker_title">Welches Kinderzimmer-Handy?</string>
     <string name="picker_add">Kinderzimmer-Handy hinzufügen</string>
     <string name="home_start">Starten</string>
@@ -338,4 +338,16 @@
     <string name="set_phone_name_label">Name des Handys</string>
     <string name="set_night_mode_body">Gedimmter rot-schwarzer Bildschirm beim nächtlichen Überwachen.</string>
     <string name="set_fullscreen_limited">Alarme auf dem Sperrbildschirm sind aus</string>
+    <string name="interrupted_parent_on">Überwachung unerwartet beendet · %1$s</string>
+    <string name="interrupted_baby_on">Zuhören unerwartet beendet · %1$s</string>
+    <string name="st_stopped_body_on">Jemand hat es auf dem Kinderzimmer-Handy beendet · %1$s. Kein Alarm.</string>
+    <string name="video_timeout">Video konnte nicht gestartet werden. Verbindung beider Handys prüfen.</string>
+    <string name="video_zoom_reset">Ansicht zurücksetzen</string>
+    <string name="video_zoom_1x">1×</string>
+    <string name="turn_on">Einschalten</string>
+    <string name="code_pair_cta">Koppeln</string>
+    <string name="dur_sec">%1$d s</string>
+    <string name="dur_min">%1$d min</string>
+    <string name="dur_hr">%1$d h</string>
+    <string name="dur_hr_min">%1$d h %2$d min</string>
 </resources>

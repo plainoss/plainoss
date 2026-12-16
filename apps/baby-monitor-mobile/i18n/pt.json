@@ -127,7 +127,7 @@
     "security_problem": "Não foi possível verificar a identidade do celular do bebê, então este celular não se conectou. Desfaça o pareamento e pareie de novo.",
     "unpaired_body": "O celular do bebê foi despareado. Pareie de novo para continuar monitorando.",
     "pair_again": "Parear de novo",
-    "video_live": "AO VIVO",
+    "video_live": "Ao vivo",
     "video_starting": "Ligando a câmera…",
     "video_no_camera": "O celular do bebê não tem acesso à câmera.",
     "video_full": "Tela cheia",
@@ -265,7 +265,7 @@
     "interrupted_baby": "A escuta parou inesperadamente às %1$s",
     "interrupted_body": "O app foi fechado ou o celular reiniciou. Nada está sendo monitorado agora.",
     "interrupted_start": "Começar de novo",
-    "interrupted_dismiss": "OK",
+    "interrupted_dismiss": "Dispensar",
     "picker_title": "Qual celular do bebê?",
     "picker_add": "Adicionar um celular do bebê",
     "home_start": "Começar",
@@ -376,6 +376,18 @@
     "nursery_keep_awake_body": {
       "kind": "string",
       "common": "Escurece o ecrã sem bloquear para que possa ativar Ver."
-    }
+    },
+    "interrupted_parent_on": "O monitoramento parou inesperadamente · %1$s",
+    "interrupted_baby_on": "A escuta parou inesperadamente · %1$s",
+    "st_stopped_body_on": "Alguém o parou no celular do bebê · %1$s. Sem alarme.",
+    "video_timeout": "Não foi possível iniciar o vídeo. Verifique a conexão dos dois celulares.",
+    "video_zoom_reset": "Redefinir visualização",
+    "video_zoom_1x": "1×",
+    "turn_on": "Ligar",
+    "code_pair_cta": "Parear",
+    "dur_sec": "%1$d s",
+    "dur_min": "%1$d min",
+    "dur_hr": "%1$d h",
+    "dur_hr_min": "%1$d h %2$d min"
   }
 }

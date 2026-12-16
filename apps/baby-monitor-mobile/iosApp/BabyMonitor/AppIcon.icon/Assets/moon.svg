@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <mask id="crescent">
+      <rect width="1024" height="1024" fill="white"/>
+      <circle cx="620.1" cy="311.3" r="189.2" fill="black"/>
+    </mask>
+  </defs>
+  <circle cx="512" cy="378.9" r="225.3" fill="#F4B968" mask="url(#crescent)"/>
+</svg>

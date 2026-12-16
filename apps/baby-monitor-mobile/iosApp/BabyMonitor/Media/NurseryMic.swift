@@ -1,5 +1,5 @@
 import AVFoundation
-import BabyMonitorKit
+import BabyMonitorShared
 
 /** Converts captured audio (any rate, any channel count, float) to 16 kHz mono 16-bit PCM. */
 final class PcmResampler {

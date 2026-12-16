@@ -154,10 +154,12 @@ On 3 December 2026, an Android emulator parent with this tone talking to an iOS 
 - **Android 14+ restart:** kill the app from Recents while monitoring. The foreground service keeps running, or the "Monitoring stopped — tap to resume" notification appears; opening the app then shows the choice screen with "Monitoring stopped unexpectedly at … · Start again" (nothing starts by itself).
 - **No auto-connect:** with a baby phone listening, force-stop and reopen the parent app: it opens on the choice screen and connects nothing until Start. Reopen the baby phone's app on the choice screen: the parent's list shows it Off, not Listening, within 45 s of the old session's end.
 
-## iOS (for testing; App Store release is separate)
+## iOS & App Store compliance
 
-- Build for the simulator with `scripts/build-ios.sh --run "iPhone 17"`.
-- For a device: open the generated Xcode project, set a signing team and run.
-- Release builds use the production server.
-- **Pairing links:** QR links that open the app need Associated Domains (`applinks:babymonitor.plainoss.app`) and an `apple-app-site-association` file. The Worker can serve that file once the Team ID is known.
-- **Background alerts:** these rely on the `audio` background mode (using an inaudible keep-alive loop while quiet in "Alerts only", opening WebRTC on demand for alerts or "Hear everything"). App Review may ask about it. The alternative is APNs from the Worker.
+- Build for the simulator with `xcodegen generate && xcodebuild build -project BabyMonitor.xcodeproj -scheme BabyMonitor -destination 'generic/platform=iOS Simulator'` (or `tools/verify-prod-ready.sh baby-monitor`).
+- Release builds use `https://babymonitor.plainoss.app` (`BMServerURL`).
+- **Pairing links (Universal Links):** `apps/baby-monitor-signal` serves `/.well-known/apple-app-site-association` for `app.plainoss.babymonitor`, matching `applinks:babymonitor.plainoss.app` in `BabyMonitor.entitlements`. Configure `APNS_TEAM_ID` (Apple Team ID) in the Worker environment.
+- **Background alerts (APNs — no silent audio keep-alive):** `UIBackgroundModes` retains `audio` strictly for genuine live nursery capture and live `Hear everything` monitoring. Backgrounded `Alerts only` parent sessions receive zero-PII localized APNs pushes (`loc-key` + `alarm.caf`, `interruption-level: time-sensitive`) plus Durable Object liveness-alarm `connection_lost` pushes. Configure Worker secrets `APNS_PRIVATE_KEY`, `APNS_KEY_ID`, `APNS_TEAM_ID`, and `APNS_BUNDLE_ID`.
+- **Export compliance (BIS 15 CFR § 742.15(b) TSU exemption):** `Info.plist` sets `ITSAppUsesNonExemptEncryption = false`. The sealed messaging encryption (`libsodium` ChaCha20+HMAC / XChaCha20-Poly1305) and WebRTC DTLS-SRTP are publicly available open-source encryption code exempt under BIS 15 CFR § 742.15(b) (TSU).
+- **App Privacy (`PrivacyInfo.xcprivacy`):** Declares `NSPrivacyCollectedDataTypeDeviceID` (`Linked: false`, `Tracking: false`, `AppFunctionality`) for random device identifiers and optional APNs device tokens.
+- **Live Activity extension (Stage 3 integration note):** `BabyMonitorLiveActivity.appex` (`app.plainoss.babymonitor.LiveActivity`) is embedded alongside `WebRTC.framework`. Stage 3 updates `tools/release/apps.py` to allow the Live Activity extension and `tools/release/check-store-compliance.py` for Baby Monitor's `Device ID` privacy rule.

@@ -1,0 +1,42 @@
+{
+  "locale": "pt-BR",
+  "entries": {
+    "NSMicrophoneUsageDescription": {
+      "ios": "O celular do bebê escuta seu bebê para poder alertar você. No celular dos pais, o microfone só é usado enquanto você segura “Falar”."
+    },
+    "NSCameraUsageDescription": {
+      "ios": "A câmera escaneia o QR code de pareamento e, no celular do bebê, mostra seu bebê enquanto um responsável assiste."
+    },
+    "NSLocalNetworkUsageDescription": {
+      "ios": "O Baby Monitor conecta os dois celulares diretamente quando estão na mesma rede Wi‑Fi."
+    },
+    "qr.simulator": {
+      "ios": "A câmera não está disponível no simulador.\nUse o código de 6 dígitos."
+    },
+    "qr.denied": {
+      "ios": "O acesso à câmera está desativado.\nPermita nos Ajustes ou use o código de 6 dígitos."
+    },
+    "qr.no_camera": {
+      "ios": "Nenhuma câmera encontrada.\nUse o código de 6 dígitos."
+    },
+    "qr.busy": {
+      "ios": "A câmera está ocupada.\nUse o código de 6 dígitos."
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "Permitir alertas"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "O Baby Monitor envia notificações na tela bloqueada quando o bebê chora ou o celular do bebê perde a conexão."
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "Manter tela escurecida para vídeo"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "Escurece a tela sem bloquear para que você possa ativar Assistir."
+    }
+  }
+}

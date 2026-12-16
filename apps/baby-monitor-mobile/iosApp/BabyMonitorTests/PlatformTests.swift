@@ -1,5 +1,5 @@
 import AVFoundation
-import BabyMonitorKit
+import BabyMonitorShared
 import LiveKitWebRTC
 import Security
 import XCTest
@@ -9,7 +9,20 @@ import XCTest
 final class PlatformTests: XCTestCase {
     // MARK: keys and storage
 
+    private func requireKeychainEntitlement() throws {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: "app.plainoss.babymonitor.tests.probe",
+            kSecAttrAccount as String: "probe",
+        ]
+        let status = SecItemCopyMatching(query as CFDictionary, nil)
+        if status == errSecMissingEntitlement {
+            throw XCTSkip("Simulator test build with CODE_SIGNING_ALLOWED=NO lacks Keychain entitlement (-34018)")
+        }
+    }
+
     func testDeviceKeySignaturesVerifyWithThePublishedKey() throws {
+        try requireKeychainEntitlement()
         let store = KeychainDeviceKeyStore(tag: "app.plainoss.babymonitor.tests.devicekey")
         store.delete()
         defer { store.delete() }
@@ -42,7 +55,8 @@ final class PlatformTests: XCTestCase {
         XCTAssertNotEqual(KeychainDeviceKeyStore(tag: "app.plainoss.babymonitor.tests.devicekey").getOrCreate().publicKey, key.publicKey)
     }
 
-    func testKeyValueStores() {
+    func testKeyValueStores() throws {
+        try requireKeychainEntitlement()
         let defaults = UserDefaults(suiteName: "app.plainoss.babymonitor.tests")!
         defaults.removePersistentDomain(forName: "app.plainoss.babymonitor.tests")
         let stores: [KeyValueStore] = [
@@ -541,10 +555,10 @@ final class PlatformTests: XCTestCase {
         let started = Date()
         for _ in 0..<5 {
             host.startNursery(babyName: "Test")
+            host.updateNursery(cameraOn: true)
+            host.setBedsideKeepAwake(true)
             host.stop()
             host.startParent(babyName: "Test")
-            host.setInBackground(true)
-            host.setInBackground(false)
             host.stop()
         }
         XCTAssertLessThan(Date().timeIntervalSince(started), 0.1, "SessionHost calls must return at once")

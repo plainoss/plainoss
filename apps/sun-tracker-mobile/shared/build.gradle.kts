@@ -1,5 +1,5 @@
 plugins {
-    id("plainoss.kmp.shared")
+    id("plainoss.kmp.apple.framework")
 }
 
 kotlin {
@@ -10,6 +10,10 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(libs.kotlinx.datetime)
+            implementation(libs.androidx.datastore.preferences.core)
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlinx.coroutines.test)
         }
     }
 }

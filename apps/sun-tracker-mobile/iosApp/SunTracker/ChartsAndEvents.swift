@@ -1,0 +1,384 @@
+import PlainOssUI
+import SunTrackerShared
+import SwiftUI
+
+struct YearCardView: View {
+    let sun: SunState
+    let onSelectDate: (LocalDate) -> Void
+
+    @State private var graph: YearGraph?
+
+    init(
+        sun: SunState,
+        precomputedGraph: YearGraph? = nil,
+        onSelectDate: @escaping (LocalDate) -> Void
+    ) {
+        self.sun = sun
+        self.onSelectDate = onSelectDate
+        self._graph = State(initialValue: precomputedGraph)
+    }
+
+    private var year: Int32 { sun.date.year }
+
+    private var subtitle: String {
+        guard let graph else {
+            return SunStrings.localized("chart_year_computing")
+        }
+        return SunStrings.formatted(
+            "chart_year_subtitle",
+            DateFormatter.shared.dayMonthLabel(date: graph.shortest.date),
+            Format.shared.duration(millis: graph.shortest.dayLengthMillis),
+            DateFormatter.shared.dayMonthLabel(date: graph.longest.date),
+            Format.shared.duration(millis: graph.longest.dayLengthMillis)
+        )
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(SunStrings.formatted("chart_year_title", String(year)))
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .accessibilityAddTraits(.isHeader)
+                Text(subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(.white.opacity(0.72))
+            }
+
+            if let graph {
+                YearGraphCanvas(graph: graph, sun: sun, onSelectDate: onSelectDate)
+                    .frame(height: 230)
+                    .transition(.opacity)
+            } else {
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(SunThemeColors.inkContainer)
+                    .frame(height: 230)
+                    .overlay {
+                        Text(SunStrings.localized("chart_year_calculating"))
+                            .font(.subheadline)
+                            .foregroundStyle(.white.opacity(0.72))
+                    }
+            }
+
+            legendView
+            seasonChipsView
+        }
+        .padding(18)
+        .background(
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .fill(SunThemeColors.inkSurface)
+        )
+        .task(id: "\(sun.place.key)-\(sun.zoneId)-\(year)") {
+            let lat = sun.latitude
+            let lon = sun.longitude
+            let zone = sun.zoneId
+            let y = year
+            let computed = await Task.detached(priority: .userInitiated) {
+                YearBands.shared.compute(year: y, latitude: lat, longitude: lon, zoneId: zone)
+            }.value
+            if !Task.isCancelled {
+                withAnimation(.easeInOut(duration: 0.35)) {
+                    graph = computed
+                }
+            }
+        }
+    }
+
+    private var legendView: some View {
+        let items: [(String.LocalizationValue, Color)] = [
+            ("chart_legend_night", PhasePalette.night),
+            ("chart_legend_astronomical", PhasePalette.astronomical),
+            ("chart_legend_nautical", PhasePalette.nautical),
+            ("chart_legend_civil", PhasePalette.blue),
+            ("chart_legend_daylight", PhasePalette.day),
+        ]
+        return LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), alignment: .leading)], alignment: .leading, spacing: 8) {
+            ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                HStack(spacing: 6) {
+                    RoundedRectangle(cornerRadius: 3, style: .continuous)
+                        .fill(item.1)
+                        .frame(width: 10, height: 10)
+                    Text(SunStrings.localized(item.0))
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.72))
+                }
+            }
+        }
+    }
+
+    private var seasonChipsView: some View {
+        let seasons = Seasons.shared.forYear(year: year)
+            .sorted { $0.value.int64Value < $1.value.int64Value }
+        return ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(seasons, id: \.key) { season, millis in
+                    let date = SunCalendar.shared.localDate(epochMillis: millis.int64Value, zoneId: sun.zoneId)
+                    let selected = sun.date == date
+                    Button {
+                        onSelectDate(date)
+                    } label: {
+                        Text(
+                            SunStrings.formatted(
+                                "chart_season_chip",
+                                SunStrings.seasonName(season),
+                                DateFormatter.shared.dayMonthLabel(date: date)
+                            )
+                        )
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(selected ? SunThemeColors.amberTextOnSun : .white.opacity(0.9))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .background(
+                            Capsule(style: .continuous)
+                                .fill(selected ? PhasePalette.sun : SunThemeColors.inkContainer)
+                        )
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+}
+
+private struct YearGraphCanvas: View {
+    let graph: YearGraph
+    let sun: SunState
+    let onSelectDate: (LocalDate) -> Void
+
+    private let levelColors: [Color] = [
+        PhasePalette.astronomical,
+        PhasePalette.nautical,
+        PhasePalette.blue,
+        PhasePalette.day,
+    ]
+
+    var body: some View {
+        let today = SunCalendar.shared.localDate(
+            epochMillis: Int64(Date().timeIntervalSince1970 * 1000.0),
+            zoneId: sun.zoneId
+        )
+        GeometryReader { geo in
+            let leftMargin: CGFloat = 30
+            let bottomMargin: CGFloat = 18
+            Canvas { context, size in
+                let chartW = max(1, size.width - leftMargin)
+                let chartH = max(1, size.height - bottomMargin)
+                let n = max(graph.days.count, 1)
+                let colW = chartW / CGFloat(n)
+
+                func xOf(_ dayIndex: Int) -> CGFloat { leftMargin + chartW * CGFloat(dayIndex) / CGFloat(n) }
+                func yOf(_ minute: Float) -> CGFloat { chartH * CGFloat(minute / DayClockKt.MINUTES_PER_DAY) }
+
+                context.fill(Path(CGRect(x: leftMargin, y: 0, width: chartW, height: chartH)), with: .color(PhasePalette.night))
+
+                for levelIdx in 0..<YearBands.shared.levels.count {
+                    var path = Path()
+                    for (i, day) in graph.days.enumerated() {
+                        for range in day.levels[levelIdx] {
+                            let x = xOf(i)
+                            let y1 = yOf(range.start)
+                            let y2 = yOf(range.end)
+                            path.addRect(CGRect(x: x, y: y1, width: colW + 0.6, height: max(0.5, y2 - y1)))
+                        }
+                    }
+                    context.fill(path, with: .color(levelColors[levelIdx]))
+                }
+
+                // Hour lines and labels (00, 06, 12, 18, 24)
+                for hour in stride(from: 0, through: 24, by: 6) {
+                    let y = yOf(Float(hour) * 60)
+                    var line = Path()
+                    line.move(to: CGPoint(x: leftMargin, y: y))
+                    line.addLine(to: CGPoint(x: size.width, y: y))
+                    context.stroke(line, with: .color(.white.opacity(0.12)), lineWidth: 1)
+
+                    let clampedY = min(max(y, 6), chartH - 6)
+                    context.draw(
+                        Text(String(format: "%02d", hour))
+                            .font(.system(size: 11).monospacedDigit())
+                            .foregroundColor(.white.opacity(0.65)),
+                        at: CGPoint(x: leftMargin - 6, y: clampedY),
+                        anchor: .trailing
+                    )
+                }
+
+                // Month dividers and initials
+                let monthStarts = graph.days.enumerated().compactMap { idx, day in
+                    day.date.dayOfMonth == 1 ? idx : nil
+                }
+                for (m, startIdx) in monthStarts.enumerated() {
+                    let x = xOf(startIdx)
+                    if m > 0 {
+                        var div = Path()
+                        div.move(to: CGPoint(x: x, y: 0))
+                        div.addLine(to: CGPoint(x: x, y: chartH))
+                        context.stroke(div, with: .color(.white.opacity(0.12)), lineWidth: 1)
+                    }
+                    let nextIdx = (m + 1 < monthStarts.count) ? monthStarts[m + 1] : n
+                    let midX = (x + xOf(nextIdx)) / 2
+                    let initial = DateFormatter.shared.monthInitial(month: Int32(m + 1))
+                    context.draw(
+                        Text(initial).font(.system(size: 11)).foregroundColor(.white.opacity(0.65)),
+                        at: CGPoint(x: midX, y: chartH + 9),
+                        anchor: .center
+                    )
+                }
+
+                // Today dashed marker
+                if today.year == graph.year {
+                    let tx = xOf(Int(today.dayOfYear) - 1) + colW / 2
+                    var line = Path()
+                    line.move(to: CGPoint(x: tx, y: 0))
+                    line.addLine(to: CGPoint(x: tx, y: chartH))
+                    context.stroke(line, with: .color(.white.opacity(0.7)), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                }
+
+                // Selected date line & sun dot
+                let sx = xOf(Int(sun.date.dayOfYear) - 1) + colW / 2
+                let clock = DayClock(date: sun.date, zoneId: sun.zoneId)
+                let sy = yOf(clock.minuteOf(epochMillis: sun.epochMillis))
+                var selLine = Path()
+                selLine.move(to: CGPoint(x: sx, y: 0))
+                selLine.addLine(to: CGPoint(x: sx, y: chartH))
+                context.stroke(selLine, with: .color(SunThemeColors.amber), lineWidth: 2)
+
+                let dotRect = CGRect(x: sx - 6, y: sy - 6, width: 12, height: 12)
+                context.fill(Path(ellipseIn: dotRect), with: .color(PhasePalette.sun))
+                context.stroke(Path(ellipseIn: dotRect), with: .color(.white), lineWidth: 2)
+            }
+            .contentShape(Rectangle())
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { value in
+                        let chartW = Float(max(1, geo.size.width - leftMargin))
+                        let idx = Int(graph.dayIndexAt(x: Float(value.location.x - leftMargin), width: chartW))
+                        if idx >= 0 && idx < graph.days.count {
+                            let picked = graph.days[idx].date
+                            if picked != sun.date {
+                                onSelectDate(picked)
+                            }
+                        }
+                    }
+            )
+        }
+    }
+}
+
+struct EventListView: View {
+    let model: DayModel
+    let sun: SunState
+    let onScrub: (Int64) -> Void
+
+    var body: some View {
+        let nextIdx = Int(EventRows.shared.nextIndex(rows: model.rows, epochMillis: sun.epochMillis))
+        VStack(spacing: 2) {
+            ForEach(Array(model.rows.enumerated()), id: \.element.key) { index, row in
+                let isFirst = index == 0
+                let isLast = index == model.rows.count - 1
+                let isNext = index == nextIdx
+                let rowMillis = row.timeMillis?.int64Value
+                let isPast = rowMillis.map { $0 <= sun.epochMillis } ?? false
+                let relative = (isNext && rowMillis != nil)
+                    ? SunStrings.relativeEventLabel(deltaMillis: rowMillis! - sun.epochMillis)
+                    : nil
+                let swatch = row.event.map { PhasePalette.ofEvent($0) } ?? PhasePalette.sun
+                let timeString = rowMillis.map { SunCalendar.shared.formatTime(epochMillis: $0, zoneId: model.place.zoneId) } ?? "—"
+
+                let shape = UnevenRoundedRectangle(
+                    topLeadingRadius: isFirst ? 22 : 6,
+                    bottomLeadingRadius: isLast ? 22 : 6,
+                    bottomTrailingRadius: isLast ? 22 : 6,
+                    topTrailingRadius: isFirst ? 22 : 6,
+                    style: .continuous
+                )
+
+                Button {
+                    if let t = rowMillis {
+                        onScrub(t)
+                    }
+                } label: {
+                    HStack(spacing: 14) {
+                        Circle()
+                            .fill(swatch)
+                            .overlay(Circle().strokeBorder(.white.opacity(0.18), lineWidth: 1))
+                            .frame(width: 14, height: 14)
+
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(SunStrings.eventRowName(row))
+                                .font(.body.weight(isNext ? .semibold : .regular))
+                                .foregroundStyle(.white)
+                            Text(SunStrings.eventDetailText(row.detail))
+                                .font(.caption)
+                                .foregroundStyle(.white.opacity(0.68))
+                        }
+
+                        Spacer(minLength: 10)
+
+                        VStack(alignment: .trailing, spacing: 2) {
+                            Text(timeString)
+                                .font(.body.weight(.medium).monospacedDigit())
+                                .foregroundStyle(isNext ? SunThemeColors.amber : .white)
+                            if let relative {
+                                Text(relative)
+                                    .font(.caption.weight(.medium))
+                                    .foregroundStyle(SunThemeColors.amber)
+                            }
+                        }
+                    }
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 12)
+                    .frame(minHeight: 62)
+                    .background(shape.fill(isNext ? SunThemeColors.amber.opacity(0.18) : SunThemeColors.inkSurface))
+                    .opacity(isPast ? 0.55 : 1.0)
+                }
+                .buttonStyle(.plain)
+                .disabled(rowMillis == nil)
+            }
+        }
+    }
+}
+
+struct AboutFooterView: View {
+    private let privacyURL = URL(string: "https://github.com/plainoss/plainoss/blob/main/docs/sun-tracker-privacy.md")!
+    private let sourceURL = URL(string: "https://github.com/plainoss/plainoss/tree/main/apps/sun-tracker-mobile")!
+    private let issuesURL = URL(string: "https://github.com/plainoss/plainoss/issues")!
+
+    private var appName: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
+            ?? Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String
+            ?? "Sun Tracker"
+    }
+
+    private var versionName: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0"
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Divider()
+                .overlay(.white.opacity(0.16))
+
+            Text(SunStrings.formatted("about_version", appName, versionName))
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.white)
+
+            Text(SunStrings.localized("about_summary"))
+                .font(.caption)
+                .foregroundStyle(.white.opacity(0.7))
+
+            Text(SunStrings.localized("about_credits"))
+                .font(.caption)
+                .foregroundStyle(.white.opacity(0.7))
+
+            HStack(spacing: 14) {
+                Link(SunStrings.localized("about_privacy_policy"), destination: privacyURL)
+                Link(SunStrings.localized("about_source_code"), destination: sourceURL)
+                Link(SunStrings.localized("about_report_issue"), destination: issuesURL)
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(SunThemeColors.amber)
+            .padding(.top, 4)
+        }
+        .padding(.top, 12)
+    }
+}

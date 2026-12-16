@@ -17,13 +17,13 @@
     <string name="summary_keep">Sakla</string>
     <string name="summary_discard_title">Bu yolculuk kaydedilmesin mi?</string>
     <string name="summary_delete_title">Bu yolculuk silinsin mi?</string>
-    <string name="summary_confirm_body">Bu telefondan silinecek. Bu işlem geri alınamaz.</string>
+    <string name="summary_confirm_body">Bu aygıttan silinecek. Bu işlem geri alınamaz.</string>
     <string name="summary_saved">Kaydedildi</string>
     <string name="summary_trivial_title">Çok kısa yolculuk</string>
     <string name="summary_trivial_body">50 m veya 10 saniyelik hareketten kısa. Muhtemelen saklamanız gerekmez.</string>
     <string name="summary_history_off">Yolculuk geçmişi kapalı, bu yüzden bu yolculuk saklanmayacak.</string>
-    <string name="summary_on_device">Yalnızca bu telefonda saklanır</string>
-    <string name="trip_not_found">Bu yolculuk artık bu telefonda değil.</string>
+    <string name="summary_on_device">Yalnızca bu aygıtta saklanır</string>
+    <string name="trip_not_found">Bu yolculuk artık bu aygıtta değil.</string>
     <string name="chart_legend_speed">Hız</string>
     <string name="chart_legend_range">Aralık</string>
     <string name="chart_legend_over">Sınırın üzerinde</string>
@@ -34,9 +34,9 @@
     <string name="chart_description_over">%1$s boyunca sınırın üzerinde.</string>
     <string name="chart_empty">Hız kaydedilmedi</string>
     <string name="history_title">Geçmiş</string>
-    <string name="history_subtitle">Yalnızca bu telefonda · hesap yok, bulut yok</string>
+    <string name="history_subtitle">Yalnızca bu aygıtta · hesap yok, bulut yok</string>
     <string name="history_empty_title">Henüz yolculuk yok</string>
-    <string name="history_empty_body">Biten yolculuklar burada görünür. Bu telefonda kalırlar.</string>
+    <string name="history_empty_body">Biten yolculuklar burada görünür. Bu aygıtta kalırlar.</string>
     <string name="history_off">Yolculuk geçmişi kapalı. Yeni yolculuklar kaydedilmez.</string>
     <string name="history_delete_all">Tümünü sil</string>
     <plurals name="history_delete_all_title">
@@ -53,4 +53,5 @@
     <string name="duration_minutes">%1$s dk</string>
     <string name="duration_hours_minutes">%1$s sa %2$s dk</string>
     <string name="duration_seconds">%1$s sn</string>
+    <string name="over_limit_badge">Aşım</string>
 </resources>

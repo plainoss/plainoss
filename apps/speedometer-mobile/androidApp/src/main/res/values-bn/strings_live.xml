@@ -76,11 +76,11 @@
     <string name="alert_vibrate_summary">সীমা ছাড়ালে দুটি ছোট কম্পন</string>
     <string name="alert_chime">চাইম</string>
     <string name="alert_chime_summary">মৃদু শব্দ, গানের উপরেও বাজে</string>
-    <string name="location_intro">আপনার গতি, GPS থেকে।\nকিছুই আপনার ফোন থেকে বাইরে যায় না।</string>
+    <string name="location_intro">আপনার গতি, GPS থেকে।\nকিছুই আপনার ডিভাইস থেকে বাইরে যায় না।</string>
     <string name="location_allow">লোকেশনের অনুমতি দিন</string>
     <string name="location_fine_print">ফ্রি ও ওপেন সোর্স · কোনো বিজ্ঞাপন নেই · কোনো অ্যাকাউন্ট নেই</string>
     <string name="location_denied_title">গতির জন্য আপনার লোকেশন দরকার</string>
-    <string name="location_denied_text">Speedometer GPS থেকে গতি পড়ে, তাই লোকেশন ছাড়া দেখানোর কিছু থাকে না। আপনার অবস্থান কখনো এই ফোন থেকে বাইরে যায় না।</string>
+    <string name="location_denied_text">Speedometer GPS থেকে গতি পড়ে, তাই লোকেশন ছাড়া দেখানোর কিছু থাকে না। আপনার অবস্থান কখনো এই ডিভাইস থেকে বাইরে যায় না।</string>
     <string name="location_approximate_title">গতির জন্য সুনির্দিষ্ট লোকেশন দরকার</string>
     <string name="location_approximate_text">আনুমানিক লোকেশন শুধু কয়েক কিলোমিটার পর্যন্ত নির্ভুল, যা গতি মাপার জন্য খুবই মোটা দাগের। Android জিজ্ঞেস করলে “সুনির্দিষ্ট” বেছে নিন।</string>
     <string name="tape_in_10_s">১০ সেঃ পরে</string>
@@ -101,4 +101,6 @@
     <string name="trip_resume">আবার শুরু</string>
     <string name="trip_end">শেষ</string>
     <string name="trip_resume_description">ট্রিপ আবার শুরু করুন, %1$s রেকর্ড হয়েছে</string>
+    <string name="stats_max_reset_done">সর্বোচ্চ গতি রিসেট হয়েছে</string>
+    <string name="speed_only_exit">নিয়ন্ত্রণ দেখান</string>
 </resources>

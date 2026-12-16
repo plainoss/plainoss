@@ -32,6 +32,7 @@ interface SpeedUiActions {
     fun setAutoTrip(on: Boolean)
     fun setAutoPause(on: Boolean)
     fun resetMax()
+    fun restoreMax(maxMps: Double, maxAtOffsetMs: Long?) {}
     fun setSpeedOnly(on: Boolean)
 
     fun startTrip()
@@ -86,6 +87,7 @@ class SpeedViewModel(
     override fun setAutoTrip(on: Boolean) = store.dispatch(SpeedUiAction.SetAutoTrip(on))
     override fun setAutoPause(on: Boolean) = store.dispatch(SpeedUiAction.SetAutoPause(on))
     override fun resetMax() = store.dispatch(SpeedUiAction.ResetMax)
+    override fun restoreMax(maxMps: Double, maxAtOffsetMs: Long?) = store.dispatch(SpeedUiAction.RestoreMax(maxMps, maxAtOffsetMs))
     override fun setSpeedOnly(on: Boolean) = store.dispatch(SpeedUiAction.SetSpeedOnly(on))
     override fun startTrip() = store.dispatch(SpeedUiAction.StartTrip)
     override fun resumeTrip() = store.dispatch(SpeedUiAction.ResumeTrip)

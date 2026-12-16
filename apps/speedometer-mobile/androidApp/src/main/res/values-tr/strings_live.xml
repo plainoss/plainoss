@@ -20,7 +20,7 @@
     <string name="gauge_tape">Şerit</string>
     <string name="gauge_ambient">Ortam</string>
     <string name="gauge_dot_description">%1$s göstergesi</string>
-    <string name="limit_label">SINIR %1$s</string>
+    <string name="limit_label">Sınır %1$s</string>
     <string name="over_by">+%1$s fazla</string>
     <string name="limit_bar_off_description">Hız uyarısı kapalı. Hız uyarısını ayarla.</string>
     <string name="limit_bar_description">Hız uyarısı %1$s. Hız uyarısını değiştir.</string>
@@ -76,11 +76,11 @@
     <string name="alert_vibrate_summary">Sınırı aştığınızda iki kısa titreşim</string>
     <string name="alert_chime">Zil sesi</string>
     <string name="alert_chime_summary">Yumuşak bir ton, müziğin üzerinde çalar</string>
-    <string name="location_intro">Hızınız, GPS\'ten.\nHiçbir şey telefonunuzdan çıkmaz.</string>
+    <string name="location_intro">Hızınız, GPS\'ten.\nHiçbir şey aygıtınızdan çıkmaz.</string>
     <string name="location_allow">Konuma izin ver</string>
     <string name="location_fine_print">Ücretsiz ve açık kaynak · Reklam yok · Hesap yok</string>
     <string name="location_denied_title">Hız için konumunuz gerekli</string>
-    <string name="location_denied_text">Speedometer hızı GPS\'ten okur, bu yüzden konum olmadan gösterecek bir şeyi yoktur. Konumunuz bu telefondan asla çıkmaz.</string>
+    <string name="location_denied_text">Speedometer hızı GPS\'ten okur, bu yüzden konum olmadan gösterecek bir şeyi yoktur. Konumunuz bu aygıttan asla çıkmaz.</string>
     <string name="location_approximate_title">Hız için hassas konum gerekli</string>
     <string name="location_approximate_text">Yaklaşık konum yalnızca birkaç kilometre doğrulukta olduğundan hızı ölçmek için fazla kabadır. Android sorduğunda “Hassas” seçeneğini seçin.</string>
     <string name="tape_in_10_s">10 sn sonra</string>
@@ -101,4 +101,6 @@
     <string name="trip_resume">Sürdür</string>
     <string name="trip_end">Bitir</string>
     <string name="trip_resume_description">Yolculuğa devam et, %1$s kaydedildi</string>
+    <string name="stats_max_reset_done">Maks. hız sıfırlandı</string>
+    <string name="speed_only_exit">Kontrolleri göster</string>
 </resources>

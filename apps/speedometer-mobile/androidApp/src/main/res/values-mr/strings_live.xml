@@ -76,11 +76,11 @@
     <string name="alert_vibrate_summary">मर्यादा ओलांडल्यावर दोन लहान कंपने</string>
     <string name="alert_chime">आवाज</string>
     <string name="alert_chime_summary">सौम्य आवाज, संगीतावरही ऐकू येतो</string>
-    <string name="location_intro">तुमचा वेग, GPS वरून.\nकाहीही तुमच्या फोनबाहेर जात नाही.</string>
+    <string name="location_intro">तुमचा वेग, GPS वरून.\nकाहीही तुमच्या डिव्हाइसबाहेर जात नाही.</string>
     <string name="location_allow">स्थानाला अनुमती द्या</string>
     <string name="location_fine_print">विनामूल्य आणि ओपन सोर्स · जाहिराती नाहीत · खाते नाही</string>
     <string name="location_denied_title">वेगासाठी तुमचे स्थान आवश्यक आहे</string>
-    <string name="location_denied_text">Speedometer वेग GPS वरून वाचते, त्यामुळे स्थानाशिवाय दाखवण्यासाठी काहीच नसते. तुमचे स्थान कधीही या फोनबाहेर जात नाही.</string>
+    <string name="location_denied_text">Speedometer वेग GPS वरून वाचते, त्यामुळे स्थानाशिवाय दाखवण्यासाठी काहीच नसते. तुमचे स्थान कधीही या डिव्हाइसबाहेर जात नाही.</string>
     <string name="location_approximate_title">वेगासाठी अचूक स्थान आवश्यक आहे</string>
     <string name="location_approximate_text">अंदाजे स्थान फक्त काही किलोमीटरपर्यंत अचूक असते, जे वेग मोजण्यासाठी पुरेसे नाही. Android विचारेल तेव्हा “अचूक” निवडा.</string>
     <string name="tape_in_10_s">10 से. नंतर</string>
@@ -101,4 +101,6 @@
     <string name="trip_resume">पुन्हा सुरू</string>
     <string name="trip_end">थांबवा</string>
     <string name="trip_resume_description">ट्रिप पुन्हा सुरू करा, %1$s नोंदवले</string>
+    <string name="stats_max_reset_done">कमाल वेग रीसेट केला</string>
+    <string name="speed_only_exit">नियंत्रणे दाखवा</string>
 </resources>

@@ -5,10 +5,10 @@ struct SpeedFormatHelper {
     let format: SpeedFormat
     let locale: Locale
 
-    init(locale: Locale = .current) {
+    init(locale: Locale = .current, isRtl: Bool = false) {
         self.locale = locale
         let tag = locale.identifier.replacingOccurrences(of: "_", with: "-")
-        self.format = SpeedFormat(strings: SpeedStrings.formatStrings(), languageTag: tag)
+        self.format = SpeedFormat(strings: SpeedStrings.formatStrings(), languageTag: tag, rtl: isRtl)
     }
 
     func int(_ value: Int) -> String {
@@ -33,6 +33,10 @@ struct SpeedFormatHelper {
 
     func lengthSymbol(_ unit: LengthUnit) -> String {
         format.lengthSymbol(unit: unit)
+    }
+
+    func withUnit(number: String, symbol: String) -> String {
+        format.withUnit(number: number, symbol: symbol)
     }
 
     func speed(_ value: Int?, unit: SpeedUnit) -> String {
@@ -71,7 +75,12 @@ struct SpeedFormatHelper {
         let formatter = DateFormatter()
         formatter.locale = locale
         formatter.setLocalizedDateFormatFromTemplate("EEEdMMM")
-        return formatter.string(from: Date(timeIntervalSince1970: Double(epochMs) / 1000.0))
+        var text = formatter.string(from: Date(timeIntervalSince1970: Double(epochMs) / 1000.0))
+        if locale.language.languageCode?.identifier == "en" {
+            // Strip stray ordinal period after day number (e.g. "Sun 1. Dec" -> "Sun 1 Dec").
+            text = text.replacingOccurrences(of: #"(?<=\b\d{1,2})\.(?=\s|$)"#, with: "", options: .regularExpression)
+        }
+        return text
     }
 
     func time(_ epochMs: Int64) -> String {

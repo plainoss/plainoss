@@ -26,7 +26,7 @@
     <string name="settings_auto_pause">Jeda otomatis</string>
     <string name="settings_auto_pause_summary">Hentikan waktu di lampu merah dan saat macet</string>
     <string name="settings_save_history">Simpan riwayat perjalanan</string>
-    <string name="settings_save_history_summary">Simpan perjalanan yang selesai di ponsel ini</string>
+    <string name="settings_save_history_summary">Simpan perjalanan yang selesai di perangkat ini</string>
     <string name="settings_float">Float</string>
     <string name="settings_float_battery_title">Biarkan Float tetap berjalan</string>
     <string name="settings_float_battery_body">Beberapa ponsel menutup aplikasi di latar belakang untuk menghemat baterai, yang bisa menghentikan Float dan perekaman perjalanan. Jika itu terjadi, buka setelan baterai Speedometer dan pilih Tidak dibatasi (di beberapa ponsel: Jangan optimalkan).</string>
@@ -35,8 +35,8 @@
     <string name="settings_float_battery_open">Buka setelan baterai</string>
     <string name="settings_about">Tentang</string>
     <string name="settings_about_privacy">Tentang &amp; privasi</string>
-    <string name="settings_about_summary">Tanpa iklan, tanpa akun, tidak ada yang keluar dari ponsel Anda</string>
-    <string name="settings_privacy">Lokasi dibaca dari GPS dan diproses di ponsel ini. Tidak ada yang diunggah, sama sekali. Tanpa iklan, tanpa pelacakan, tanpa akun. Perjalanan tetap di penyimpanan perangkat sampai Anda menghapusnya.</string>
+    <string name="settings_about_summary">Tanpa iklan, tanpa akun, tidak ada yang keluar dari perangkat Anda</string>
+    <string name="settings_privacy">Lokasi dibaca dari GPS dan diproses di perangkat ini. Tidak ada yang diunggah, sama sekali. Tanpa iklan, tanpa pelacakan, tanpa akun. Perjalanan tetap di penyimpanan perangkat sampai Anda menghapusnya.</string>
     <string name="settings_version">Versi %1$s</string>
     <string name="settings_license">Lisensi</string>
     <string name="settings_source">Kode sumber</string>

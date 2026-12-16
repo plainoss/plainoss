@@ -76,11 +76,11 @@
     <string name="alert_vibrate_summary">نبضتان قصيرتان عند تجاوز الحد</string>
     <string name="alert_chime">نغمة</string>
     <string name="alert_chime_summary">نغمة هادئة تُسمع فوق الموسيقى</string>
-    <string name="location_intro">سرعتك من GPS.\nلا يغادر أي شيء هاتفك.</string>
+    <string name="location_intro">سرعتك من GPS.\nلا يغادر أي شيء جهازك.</string>
     <string name="location_allow">السماح بالوصول إلى الموقع</string>
     <string name="location_fine_print">مجاني ومفتوح المصدر · بلا إعلانات · بلا حساب</string>
     <string name="location_denied_title">السرعة تحتاج إلى موقعك</string>
-    <string name="location_denied_text">يقرأ Speedometer السرعة من GPS، لذا لا يمكنه عرض شيء بدون الموقع. لا يغادر موقعك هذا الهاتف أبدًا.</string>
+    <string name="location_denied_text">يقرأ Speedometer السرعة من GPS، لذا لا يمكنه عرض شيء بدون الموقع. لا يغادر موقعك هذا الجهاز أبدًا.</string>
     <string name="location_approximate_title">السرعة تحتاج إلى الموقع الدقيق</string>
     <string name="location_approximate_text">الموقع التقريبي دقيق فقط لبضعة كيلومترات، وهذا غير كافٍ لقياس السرعة. اختر «دقيق» عندما يسألك Android.</string>
     <string name="tape_in_10_s">بعد 10 ث</string>
@@ -109,4 +109,6 @@
     <string name="trip_resume">استئناف</string>
     <string name="trip_end">إنهاء</string>
     <string name="trip_resume_description">استئناف الرحلة، تم تسجيل %1$s</string>
+    <string name="stats_max_reset_done">تمت إعادة تعيين السرعة القصوى</string>
+    <string name="speed_only_exit">إظهار عناصر التحكم</string>
 </resources>

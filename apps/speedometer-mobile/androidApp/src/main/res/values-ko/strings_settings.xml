@@ -26,7 +26,7 @@
     <string name="settings_auto_pause">자동 일시중지</string>
     <string name="settings_auto_pause_summary">신호 대기와 정체 중에는 시간을 멈춤</string>
     <string name="settings_save_history">주행 기록 저장</string>
-    <string name="settings_save_history_summary">끝난 주행을 이 휴대전화에 보관</string>
+    <string name="settings_save_history_summary">끝난 주행을 이 기기에 보관</string>
     <string name="settings_float">Float</string>
     <string name="settings_float_battery_title">Float 계속 실행하기</string>
     <string name="settings_float_battery_body">일부 휴대전화는 배터리를 아끼려고 백그라운드 앱을 종료하며, 이 때문에 Float와 주행 기록이 멈출 수 있습니다. 이런 경우 Speedometer의 배터리 설정을 열고 ‘제한 없음’(일부 휴대전화에서는 ‘최적화 안 함’)을 선택하세요.</string>
@@ -35,8 +35,8 @@
     <string name="settings_float_battery_open">배터리 설정 열기</string>
     <string name="settings_about">정보</string>
     <string name="settings_about_privacy">정보 및 개인정보 보호</string>
-    <string name="settings_about_summary">광고 없음, 계정 없음, 어떤 데이터도 휴대전화 밖으로 나가지 않음</string>
-    <string name="settings_privacy">위치는 GPS에서 읽어 이 휴대전화에서 처리합니다. 어떤 것도 업로드하지 않습니다. 광고, 추적, 계정이 없습니다. 주행 기록은 삭제할 때까지 기기 저장공간에만 남습니다.</string>
+    <string name="settings_about_summary">광고 없음, 계정 없음, 어떤 데이터도 기기 밖으로 나가지 않음</string>
+    <string name="settings_privacy">위치는 GPS에서 읽어 이 기기에서 처리합니다. 어떤 것도 업로드하지 않습니다. 광고, 추적, 계정이 없습니다. 주행 기록은 삭제할 때까지 기기 저장공간에만 남습니다.</string>
     <string name="settings_version">버전 %1$s</string>
     <string name="settings_license">라이선스</string>
     <string name="settings_source">소스 코드</string>

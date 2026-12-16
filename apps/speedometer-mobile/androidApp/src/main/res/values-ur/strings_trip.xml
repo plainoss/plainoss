@@ -17,13 +17,13 @@
     <string name="summary_keep">رکھیں</string>
     <string name="summary_discard_title">یہ ٹرپ رد کریں؟</string>
     <string name="summary_delete_title">یہ ٹرپ حذف کریں؟</string>
-    <string name="summary_confirm_body">یہ اس فون سے ہٹ جائے گا۔ اسے واپس نہیں لایا جا سکتا۔</string>
+    <string name="summary_confirm_body">یہ اس آلے سے ہٹ جائے گا۔ اسے واپس نہیں لایا جا سکتا۔</string>
     <string name="summary_saved">محفوظ شدہ</string>
     <string name="summary_trivial_title">بہت مختصر ٹرپ</string>
     <string name="summary_trivial_body">50 m یا 10 سیکنڈ سے کم حرکت۔ شاید اسے رکھنے کی ضرورت نہیں۔</string>
     <string name="summary_history_off">ٹرپ ہسٹری آف ہے، اس لیے یہ ٹرپ نہیں رکھا جائے گا۔</string>
-    <string name="summary_on_device">صرف اس فون پر محفوظ</string>
-    <string name="trip_not_found">یہ ٹرپ اب اس فون پر موجود نہیں۔</string>
+    <string name="summary_on_device">صرف اس آلے پر محفوظ</string>
+    <string name="trip_not_found">یہ ٹرپ اب اس آلے پر موجود نہیں۔</string>
     <string name="chart_legend_speed">رفتار</string>
     <string name="chart_legend_range">حدود</string>
     <string name="chart_legend_over">حد سے زیادہ</string>
@@ -34,9 +34,9 @@
     <string name="chart_description_over">%1$s تک حد سے زیادہ۔</string>
     <string name="chart_empty">کوئی رفتار ریکارڈ نہیں ہوئی</string>
     <string name="history_title">ہسٹری</string>
-    <string name="history_subtitle">صرف اس فون پر · کوئی اکاؤنٹ نہیں، کوئی کلاؤڈ نہیں</string>
+    <string name="history_subtitle">صرف اس آلے پر · کوئی اکاؤنٹ نہیں، کوئی کلاؤڈ نہیں</string>
     <string name="history_empty_title">ابھی کوئی ٹرپ نہیں</string>
-    <string name="history_empty_body">مکمل ٹرپس یہاں نظر آتے ہیں۔ یہ اسی فون پر رہتے ہیں۔</string>
+    <string name="history_empty_body">مکمل ٹرپس یہاں نظر آتے ہیں۔ یہ اسی آلے پر رہتے ہیں۔</string>
     <string name="history_off">ٹرپ ہسٹری آف ہے۔ نئے ٹرپس محفوظ نہیں ہوتے۔</string>
     <string name="history_delete_all">سب حذف کریں</string>
     <plurals name="history_delete_all_title">
@@ -53,4 +53,5 @@
     <string name="duration_minutes">%1$s منٹ</string>
     <string name="duration_hours_minutes">%1$s گھنٹے %2$s منٹ</string>
     <string name="duration_seconds">%1$s سیکنڈ</string>
+    <string name="over_limit_badge">زائد</string>
 </resources>

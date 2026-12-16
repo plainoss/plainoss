@@ -20,7 +20,7 @@
     <string name="gauge_tape">Pita</string>
     <string name="gauge_ambient">Ambien</string>
     <string name="gauge_dot_description">Pengukur %1$s</string>
-    <string name="limit_label">BATAS %1$s</string>
+    <string name="limit_label">Batas %1$s</string>
     <string name="over_by">+%1$s lebih</string>
     <string name="limit_bar_off_description">Peringatan kecepatan nonaktif. Atur peringatan kecepatan.</string>
     <string name="limit_bar_description">Peringatan kecepatan di %1$s. Ubah peringatan kecepatan.</string>
@@ -76,11 +76,11 @@
     <string name="alert_vibrate_summary">Dua getaran singkat saat Anda melebihi batas</string>
     <string name="alert_chime">Bunyi</string>
     <string name="alert_chime_summary">Nada lembut, terdengar di atas musik</string>
-    <string name="location_intro">Kecepatan Anda, dari GPS.\nTidak ada yang keluar dari ponsel Anda.</string>
+    <string name="location_intro">Kecepatan Anda, dari GPS.\nTidak ada yang keluar dari perangkat Anda.</string>
     <string name="location_allow">Izinkan lokasi</string>
     <string name="location_fine_print">Gratis dan open source · Tanpa iklan · Tanpa akun</string>
     <string name="location_denied_title">Kecepatan memerlukan lokasi Anda</string>
-    <string name="location_denied_text">Speedometer membaca kecepatan dari GPS, jadi tanpa lokasi tidak ada yang bisa ditampilkan. Posisi Anda tidak pernah keluar dari ponsel ini.</string>
+    <string name="location_denied_text">Speedometer membaca kecepatan dari GPS, jadi tanpa lokasi tidak ada yang bisa ditampilkan. Posisi Anda tidak pernah keluar dari perangkat ini.</string>
     <string name="location_approximate_title">Kecepatan memerlukan lokasi akurat</string>
     <string name="location_approximate_text">Lokasi perkiraan hanya akurat hingga beberapa kilometer, terlalu kasar untuk mengukur kecepatan. Pilih “Akurat” saat Android bertanya.</string>
     <string name="tape_in_10_s">Dlm 10 dtk</string>
@@ -99,4 +99,6 @@
     <string name="trip_resume">Lanjutkan</string>
     <string name="trip_end">Akhiri</string>
     <string name="trip_resume_description">Lanjutkan perjalanan, %1$s terekam</string>
+    <string name="stats_max_reset_done">Maks direset</string>
+    <string name="speed_only_exit">Tampilkan kontrol</string>
 </resources>

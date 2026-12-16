@@ -26,7 +26,7 @@
     <string name="settings_auto_pause">Otomatik duraklatma</string>
     <string name="settings_auto_pause_summary">Işıklarda ve trafikte saati durdurur</string>
     <string name="settings_save_history">Yolculuk geçmişini kaydet</string>
-    <string name="settings_save_history_summary">Biten yolculukları bu telefonda sakla</string>
+    <string name="settings_save_history_summary">Biten yolculukları bu aygıtta sakla</string>
     <string name="settings_float">Float</string>
     <string name="settings_float_battery_title">Float\'u çalışır tutun</string>
     <string name="settings_float_battery_body">Bazı telefonlar pil tasarrufu için arka plandaki uygulamaları kapatır; bu da Float\'u ve yolculuk kaydını durdurabilir. Böyle olursa Speedometer\'ın pil ayarlarını açıp Kısıtlanmamış seçeneğini seçin (bazı telefonlarda: Optimize etme).</string>
@@ -35,8 +35,8 @@
     <string name="settings_float_battery_open">Pil ayarlarını aç</string>
     <string name="settings_about">Hakkında</string>
     <string name="settings_about_privacy">Hakkında ve gizlilik</string>
-    <string name="settings_about_summary">Reklam yok, hesap yok, hiçbir şey telefonunuzdan çıkmaz</string>
-    <string name="settings_privacy">Konum GPS\'ten okunur ve bu telefonda işlenir. Hiçbir şey asla yüklenmez. Reklam yok, izleme yok, hesap yok. Yolculuklar siz silene kadar cihaz depolamasında kalır.</string>
+    <string name="settings_about_summary">Reklam yok, hesap yok, hiçbir şey aygıtınızdan çıkmaz</string>
+    <string name="settings_privacy">Konum GPS\'ten okunur ve bu aygıtta işlenir. Hiçbir şey asla yüklenmez. Reklam yok, izleme yok, hesap yok. Yolculuklar siz silene kadar cihaz depolamasında kalır.</string>
     <string name="settings_version">Sürüm %1$s</string>
     <string name="settings_license">Lisans</string>
     <string name="settings_source">Kaynak kodu</string>

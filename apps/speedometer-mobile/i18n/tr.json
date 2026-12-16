@@ -81,10 +81,7 @@
     "action_open_settings": "Ayarları aç",
     "action_try_again": "Tekrar dene",
     "hud_hint_title": "Rakamlar camda doğru okunsun diye ters çevrildi",
-    "hud_hint_text": {
-      "android": "Telefonu ön camın altına düz yatırın · aynalamayı kapatmak için iki kez dokunun",
-      "ios": "Aygıtı ön camın altına düz yatırın · aynalamayı kapatmak için iki kez dokunun"
-    },
+    "hud_hint_text": "Aygıtı ön camın altına düz yatırın · kapatmak için aşağıdan Ayna'ya dokunun",
     "hud_mirror_on": "Ayna: açık",
     "hud_mirror_off": "Ayna: kapalı",
     "hud_mirror": "Rakamları aynala",
@@ -113,7 +110,7 @@
     "gauge_tape": "Şerit",
     "gauge_ambient": "Ortam",
     "gauge_dot_description": "%1$s göstergesi",
-    "limit_label": "SINIR %1$s",
+    "limit_label": "Sınır %1$s",
     "over_by": "+%1$s fazla",
     "limit_bar_off_description": "Hız uyarısı kapalı. Hız uyarısını ayarla.",
     "limit_bar_description": "Hız uyarısı %1$s. Hız uyarısını değiştir.",
@@ -169,17 +166,11 @@
     "alert_vibrate_summary": "Sınırı aştığınızda iki kısa titreşim",
     "alert_chime": "Zil sesi",
     "alert_chime_summary": "Yumuşak bir ton, müziğin üzerinde çalar",
-    "location_intro": {
-      "android": "Hızınız, GPS'ten.\nHiçbir şey telefonunuzdan çıkmaz.",
-      "ios": "Hızınız, GPS'ten.\nHiçbir şey aygıtınızdan çıkmaz."
-    },
+    "location_intro": "Hızınız, GPS'ten.\nHiçbir şey aygıtınızdan çıkmaz.",
     "location_allow": "Konuma izin ver",
     "location_fine_print": "Ücretsiz ve açık kaynak · Reklam yok · Hesap yok",
     "location_denied_title": "Hız için konumunuz gerekli",
-    "location_denied_text": {
-      "android": "Speedometer hızı GPS'ten okur, bu yüzden konum olmadan gösterecek bir şeyi yoktur. Konumunuz bu telefondan asla çıkmaz.",
-      "ios": "Speedometer hızı GPS'ten okur, bu yüzden konum olmadan gösterecek bir şeyi yoktur. Konumunuz bu aygıttan asla çıkmaz."
-    },
+    "location_denied_text": "Speedometer hızı GPS'ten okur, bu yüzden konum olmadan gösterecek bir şeyi yoktur. Konumunuz bu aygıttan asla çıkmaz.",
     "location_approximate_title": "Hız için hassas konum gerekli",
     "location_approximate_text": {
       "android": "Yaklaşık konum yalnızca birkaç kilometre doğrulukta olduğundan hızı ölçmek için fazla kabadır. Android sorduğunda “Hassas” seçeneğini seçin.",
@@ -203,7 +194,10 @@
     "settings_title": "Ayarlar",
     "settings_display": "Görünüm",
     "settings_units": "Birimler",
-    "settings_unit_knots": "knot",
+    "settings_unit_knots": {
+      "android": "knot",
+      "ios": "kn"
+    },
     "settings_gps_note": "GPS hızı genellikle aracınızın hız göstergesinden biraz düşüktür; araç göstergeleri tasarım gereği yüksek gösterir.",
     "settings_gauge_style": "Gösterge stili",
     "settings_gauge_style_description": "%1$s gösterge stili",
@@ -228,10 +222,7 @@
     "settings_auto_pause": "Otomatik duraklatma",
     "settings_auto_pause_summary": "Işıklarda ve trafikte saati durdurur",
     "settings_save_history": "Yolculuk geçmişini kaydet",
-    "settings_save_history_summary": {
-      "android": "Biten yolculukları bu telefonda sakla",
-      "ios": "Biten yolculukları bu aygıtta sakla"
-    },
+    "settings_save_history_summary": "Biten yolculukları bu aygıtta sakla",
     "settings_float": "Float",
     "settings_float_battery_title": "Float'u çalışır tutun",
     "settings_float_battery_body": "Bazı telefonlar pil tasarrufu için arka plandaki uygulamaları kapatır; bu da Float'u ve yolculuk kaydını durdurabilir. Böyle olursa Speedometer'ın pil ayarlarını açıp Kısıtlanmamış seçeneğini seçin (bazı telefonlarda: Optimize etme).",
@@ -240,14 +231,8 @@
     "settings_float_battery_open": "Pil ayarlarını aç",
     "settings_about": "Hakkında",
     "settings_about_privacy": "Hakkında ve gizlilik",
-    "settings_about_summary": {
-      "android": "Reklam yok, hesap yok, hiçbir şey telefonunuzdan çıkmaz",
-      "ios": "Reklam yok, hesap yok, hiçbir şey aygıtınızdan çıkmaz"
-    },
-    "settings_privacy": {
-      "android": "Konum GPS'ten okunur ve bu telefonda işlenir. Hiçbir şey asla yüklenmez. Reklam yok, izleme yok, hesap yok. Yolculuklar siz silene kadar cihaz depolamasında kalır.",
-      "ios": "Konum GPS'ten okunur ve bu aygıtta işlenir. Hiçbir şey asla yüklenmez. Reklam yok, izleme yok, hesap yok. Yolculuklar siz silene kadar cihaz depolamasında kalır."
-    },
+    "settings_about_summary": "Reklam yok, hesap yok, hiçbir şey aygıtınızdan çıkmaz",
+    "settings_privacy": "Konum GPS'ten okunur ve bu aygıtta işlenir. Hiçbir şey asla yüklenmez. Reklam yok, izleme yok, hesap yok. Yolculuklar siz silene kadar cihaz depolamasında kalır.",
     "settings_version": "Sürüm %1$s",
     "settings_license": "Lisans",
     "settings_source": "Kaynak kodu",
@@ -269,22 +254,13 @@
     "summary_keep": "Sakla",
     "summary_discard_title": "Bu yolculuk kaydedilmesin mi?",
     "summary_delete_title": "Bu yolculuk silinsin mi?",
-    "summary_confirm_body": {
-      "android": "Bu telefondan silinecek. Bu işlem geri alınamaz.",
-      "ios": "Bu aygıttan silinecek. Bu işlem geri alınamaz."
-    },
+    "summary_confirm_body": "Bu aygıttan silinecek. Bu işlem geri alınamaz.",
     "summary_saved": "Kaydedildi",
     "summary_trivial_title": "Çok kısa yolculuk",
     "summary_trivial_body": "50 m veya 10 saniyelik hareketten kısa. Muhtemelen saklamanız gerekmez.",
     "summary_history_off": "Yolculuk geçmişi kapalı, bu yüzden bu yolculuk saklanmayacak.",
-    "summary_on_device": {
-      "android": "Yalnızca bu telefonda saklanır",
-      "ios": "Yalnızca bu aygıtta saklanır"
-    },
-    "trip_not_found": {
-      "android": "Bu yolculuk artık bu telefonda değil.",
-      "ios": "Bu yolculuk artık bu aygıtta değil."
-    },
+    "summary_on_device": "Yalnızca bu aygıtta saklanır",
+    "trip_not_found": "Bu yolculuk artık bu aygıtta değil.",
     "chart_legend_speed": "Hız",
     "chart_legend_range": "Aralık",
     "chart_legend_over": "Sınırın üzerinde",
@@ -295,15 +271,9 @@
     "chart_description_over": "%1$s boyunca sınırın üzerinde.",
     "chart_empty": "Hız kaydedilmedi",
     "history_title": "Geçmiş",
-    "history_subtitle": {
-      "android": "Yalnızca bu telefonda · hesap yok, bulut yok",
-      "ios": "Yalnızca bu aygıtta · hesap yok, bulut yok"
-    },
+    "history_subtitle": "Yalnızca bu aygıtta · hesap yok, bulut yok",
     "history_empty_title": "Henüz yolculuk yok",
-    "history_empty_body": {
-      "android": "Biten yolculuklar burada görünür. Bu telefonda kalırlar.",
-      "ios": "Biten yolculuklar burada görünür. Bu aygıtta kalırlar."
-    },
+    "history_empty_body": "Biten yolculuklar burada görünür. Bu aygıtta kalırlar.",
     "history_off": "Yolculuk geçmişi kapalı. Yeni yolculuklar kaydedilmez.",
     "history_delete_all": "Tümünü sil",
     "history_delete_all_title": {
@@ -328,6 +298,10 @@
     },
     "trip_resume": "Sürdür",
     "trip_end": "Bitir",
-    "trip_resume_description": "Yolculuğa devam et, %1$s kaydedildi"
+    "trip_resume_description": "Yolculuğa devam et, %1$s kaydedildi",
+    "action_undo": "Geri al",
+    "stats_max_reset_done": "Maks. hız sıfırlandı",
+    "speed_only_exit": "Kontrolleri göster",
+    "over_limit_badge": "Aşım"
   }
 }

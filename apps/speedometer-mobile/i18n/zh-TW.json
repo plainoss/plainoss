@@ -87,10 +87,7 @@
     "action_open_settings": "開啟設定",
     "action_try_again": "再試一次",
     "hud_hint_title": "數字已鏡像，從玻璃上看時方向正確",
-    "hud_hint_text": {
-      "android": "將手機平放在擋風玻璃下方 · 輕觸兩下取消鏡像",
-      "ios": "將裝置平放在擋風玻璃下方 · 輕觸兩下取消鏡像"
-    },
+    "hud_hint_text": "將裝置平放在擋風玻璃下 · 點一下下方「鏡像」可取消",
     "hud_mirror_on": "鏡像：開啟",
     "hud_mirror_off": "鏡像：關閉",
     "hud_mirror": "鏡像數字",
@@ -175,17 +172,11 @@
     "alert_vibrate_summary": "超速時短震兩下",
     "alert_chime": "提示音",
     "alert_chime_summary": "柔和的提示音，可在播放音樂時響起",
-    "location_intro": {
-      "android": "你的速度，來自 GPS。\n任何資料都不會離開你的手機。",
-      "ios": "你的速度，來自 GPS。\n任何資料都不會離開你的裝置。"
-    },
+    "location_intro": "你的速度，來自 GPS。\n任何資料都不會離開你的裝置。",
     "location_allow": "允許存取位置資訊",
     "location_fine_print": "免費開源 · 無廣告 · 不需要帳號",
     "location_denied_title": "顯示速度需要位置資訊",
-    "location_denied_text": {
-      "android": "Speedometer 透過 GPS 讀取速度，沒有位置資訊就無法顯示任何內容。你的位置永遠不會離開這支手機。",
-      "ios": "Speedometer 透過 GPS 讀取速度，沒有位置資訊就無法顯示任何內容。你的位置永遠不會離開這部裝置。"
-    },
+    "location_denied_text": "Speedometer 透過 GPS 讀取速度，沒有位置資訊就無法顯示任何內容。你的位置永遠不會離開這部裝置。",
     "location_approximate_title": "顯示速度需要精確位置",
     "location_approximate_text": {
       "android": "概略位置只精確到幾公里，不足以測量速度。Android 詢問時請選擇「精確」。",
@@ -207,7 +198,10 @@
     "settings_title": "設定",
     "settings_display": "顯示",
     "settings_units": "單位",
-    "settings_unit_knots": "節",
+    "settings_unit_knots": {
+      "android": "節",
+      "ios": "節"
+    },
     "settings_gps_note": "GPS 速度通常比汽車儀表板上的速度略低，因為汽車速度表本來就設計得偏高。",
     "settings_gauge_style": "速度表樣式",
     "settings_gauge_style_description": "%1$s樣式",
@@ -232,10 +226,7 @@
     "settings_auto_pause": "自動暫停",
     "settings_auto_pause_summary": "等紅燈和塞車時暫停計時",
     "settings_save_history": "儲存行程歷史記錄",
-    "settings_save_history_summary": {
-      "android": "將已結束的行程保存在這支手機上",
-      "ios": "將已結束的行程保存在這部裝置上"
-    },
+    "settings_save_history_summary": "將已結束的行程保存在這部裝置上",
     "settings_float": "Float",
     "settings_float_battery_title": "讓 Float 持續執行",
     "settings_float_battery_body": "有些手機為了節省電力會關閉背景應用程式，這可能會停止 Float 和行程記錄。如果發生這種情況，請開啟 Speedometer 的電池設定，選擇「無限制」（部分手機為「不最佳化」）。",
@@ -244,14 +235,8 @@
     "settings_float_battery_open": "開啟電池設定",
     "settings_about": "關於",
     "settings_about_privacy": "關於與隱私權",
-    "settings_about_summary": {
-      "android": "無廣告，不需要帳號，任何資料都不會離開你的手機",
-      "ios": "無廣告，不需要帳號，任何資料都不會離開你的裝置"
-    },
-    "settings_privacy": {
-      "android": "位置資訊透過 GPS 讀取，並在這支手機上處理。絕不上傳任何資料。無廣告，無追蹤，不需要帳號。行程會保存在裝置儲存空間中，直到你將其刪除。",
-      "ios": "位置資訊透過 GPS 讀取，並在這部裝置上處理。絕不上傳任何資料。無廣告，無追蹤，不需要帳號。行程會保存在裝置儲存空間中，直到你將其刪除。"
-    },
+    "settings_about_summary": "無廣告，不需要帳號，任何資料都不會離開你的裝置",
+    "settings_privacy": "位置資訊透過 GPS 讀取，並在這部裝置上處理。絕不上傳任何資料。無廣告，無追蹤，不需要帳號。行程會保存在裝置儲存空間中，直到你將其刪除。",
     "settings_version": "版本 %1$s",
     "settings_license": "授權",
     "settings_source": "原始碼",
@@ -273,22 +258,13 @@
     "summary_keep": "保留",
     "summary_discard_title": "要捨棄這個行程嗎？",
     "summary_delete_title": "要刪除這個行程嗎？",
-    "summary_confirm_body": {
-      "android": "它將從這支手機上消失，而且無法復原。",
-      "ios": "它將從這部裝置上消失，而且無法復原。"
-    },
+    "summary_confirm_body": "它將從這部裝置上消失，而且無法復原。",
     "summary_saved": "已儲存",
     "summary_trivial_title": "行程很短",
     "summary_trivial_body": "行駛不到 50 m 或 10 秒，可能不需要保留。",
     "summary_history_off": "行程歷史記錄已關閉，因此不會保留這個行程。",
-    "summary_on_device": {
-      "android": "僅儲存在這支手機上",
-      "ios": "僅儲存在這部裝置上"
-    },
-    "trip_not_found": {
-      "android": "這個行程已不在這支手機上。",
-      "ios": "這個行程已不在這部裝置上。"
-    },
+    "summary_on_device": "僅儲存在這部裝置上",
+    "trip_not_found": "這個行程已不在這部裝置上。",
     "chart_legend_speed": "速度",
     "chart_legend_range": "範圍",
     "chart_legend_over": "超速",
@@ -299,15 +275,9 @@
     "chart_description_over": "超速時長 %1$s。",
     "chart_empty": "未記錄到速度",
     "history_title": "歷史記錄",
-    "history_subtitle": {
-      "android": "僅在這支手機上 · 無帳號，無雲端",
-      "ios": "僅在這部裝置上 · 無帳號，無雲端"
-    },
+    "history_subtitle": "僅在這部裝置上 · 無帳號，無雲端",
     "history_empty_title": "還沒有行程",
-    "history_empty_body": {
-      "android": "已結束的行程會顯示在這裡，並保留在這支手機上。",
-      "ios": "已結束的行程會顯示在這裡，並保留在這部裝置上。"
-    },
+    "history_empty_body": "已結束的行程會顯示在這裡，並保留在這部裝置上。",
     "history_off": "行程歷史記錄已關閉。新行程不會被儲存。",
     "history_delete_all": "全部刪除",
     "history_delete_all_title": {
@@ -331,6 +301,10 @@
     },
     "trip_resume": "繼續",
     "trip_end": "結束",
-    "trip_resume_description": "繼續行程，已記錄 %1$s"
+    "trip_resume_description": "繼續行程，已記錄 %1$s",
+    "action_undo": "復原",
+    "stats_max_reset_done": "已重設最高速度",
+    "speed_only_exit": "顯示控制項",
+    "over_limit_badge": "超速"
   }
 }

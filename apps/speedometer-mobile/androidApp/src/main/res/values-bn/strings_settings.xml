@@ -26,7 +26,7 @@
     <string name="settings_auto_pause">অটো-পজ</string>
     <string name="settings_auto_pause_summary">সিগন্যালে ও যানজটে ঘড়ি থামায়</string>
     <string name="settings_save_history">ট্রিপের ইতিহাস সেভ করুন</string>
-    <string name="settings_save_history_summary">শেষ হওয়া ট্রিপ এই ফোনে রাখুন</string>
+    <string name="settings_save_history_summary">শেষ হওয়া ট্রিপ এই ডিভাইসে রাখুন</string>
     <string name="settings_float">Float</string>
     <string name="settings_float_battery_title">Float চালু রাখুন</string>
     <string name="settings_float_battery_body">কিছু ফোন ব্যাটারি বাঁচাতে ব্যাকগ্রাউন্ডে অ্যাপ বন্ধ করে দেয়, এতে Float ও ট্রিপ রেকর্ডিং থেমে যেতে পারে। এমন হলে Speedometer-এর ব্যাটারি সেটিংস খুলে “বিধিনিষেধহীন” বেছে নিন (কিছু ফোনে: “অপ্টিমাইজ করবেন না”)।</string>
@@ -35,8 +35,8 @@
     <string name="settings_float_battery_open">ব্যাটারি সেটিংস খুলুন</string>
     <string name="settings_about">সম্পর্কে</string>
     <string name="settings_about_privacy">সম্পর্কে ও গোপনীয়তা</string>
-    <string name="settings_about_summary">কোনো বিজ্ঞাপন নেই, অ্যাকাউন্ট নেই, কিছুই ফোনের বাইরে যায় না</string>
-    <string name="settings_privacy">লোকেশন GPS থেকে পড়া হয় এবং এই ফোনেই প্রসেস করা হয়। কখনো কিছুই আপলোড করা হয় না। কোনো বিজ্ঞাপন নেই, ট্র্যাকিং নেই, অ্যাকাউন্ট নেই। আপনি মুছে না ফেলা পর্যন্ত ট্রিপগুলো ডিভাইসের স্টোরেজেই থাকে।</string>
+    <string name="settings_about_summary">কোনো বিজ্ঞাপন নেই, অ্যাকাউন্ট নেই, কিছুই ডিভাইসের বাইরে যায় না</string>
+    <string name="settings_privacy">লোকেশন GPS থেকে পড়া হয় এবং এই ডিভাইসেই প্রসেস করা হয়। কখনো কিছুই আপলোড করা হয় না। কোনো বিজ্ঞাপন নেই, ট্র্যাকিং নেই, অ্যাকাউন্ট নেই। আপনি মুছে না ফেলা পর্যন্ত ট্রিপগুলো ডিভাইসের স্টোরেজেই থাকে।</string>
     <string name="settings_version">ভার্সন %1$s</string>
     <string name="settings_license">লাইসেন্স</string>
     <string name="settings_source">সোর্স কোড</string>

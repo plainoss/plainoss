@@ -17,13 +17,13 @@
     <string name="summary_keep">வைத்திரு</string>
     <string name="summary_discard_title">இந்தப் பயணத்தை நிராகரிக்கவா?</string>
     <string name="summary_delete_title">இந்தப் பயணத்தை நீக்கவா?</string>
-    <string name="summary_confirm_body">இது இந்த மொபைலிலிருந்து நீக்கப்படும். இதைச் செயல்தவிர்க்க முடியாது.</string>
+    <string name="summary_confirm_body">இது இந்தச் சாதனத்திலிருந்து நீக்கப்படும். இதைச் செயல்தவிர்க்க முடியாது.</string>
     <string name="summary_saved">சேமிக்கப்பட்டது</string>
     <string name="summary_trivial_title">மிகக் குறுகிய பயணம்</string>
     <string name="summary_trivial_body">50 மீ அல்லது 10 வினாடி நகர்வுக்கும் குறைவு. இதை வைத்திருக்கத் தேவையில்லை.</string>
     <string name="summary_history_off">பயண வரலாறு ஆஃப், எனவே இந்தப் பயணம் வைக்கப்படாது.</string>
-    <string name="summary_on_device">இந்த மொபைலில் மட்டுமே சேமிக்கப்பட்டது</string>
-    <string name="trip_not_found">இந்தப் பயணம் இனி இந்த மொபைலில் இல்லை.</string>
+    <string name="summary_on_device">இந்தச் சாதனத்தில் மட்டுமே சேமிக்கப்பட்டது</string>
+    <string name="trip_not_found">இந்தப் பயணம் இனி இந்தச் சாதனத்தில் இல்லை.</string>
     <string name="chart_legend_speed">வேகம்</string>
     <string name="chart_legend_range">வரம்பெல்லை</string>
     <string name="chart_legend_over">வரம்பை மீறியது</string>
@@ -34,9 +34,9 @@
     <string name="chart_description_over">%1$s நேரம் வரம்பை மீறியது.</string>
     <string name="chart_empty">வேகம் எதுவும் பதிவாகவில்லை</string>
     <string name="history_title">வரலாறு</string>
-    <string name="history_subtitle">இந்த மொபைலில் மட்டும் · கணக்கு இல்லை, கிளவுட் இல்லை</string>
+    <string name="history_subtitle">இந்தச் சாதனத்தில் மட்டும் · கணக்கு இல்லை, கிளவுட் இல்லை</string>
     <string name="history_empty_title">இன்னும் பயணங்கள் இல்லை</string>
-    <string name="history_empty_body">முடிந்த பயணங்கள் இங்கே தோன்றும். அவை இந்த மொபைலிலேயே இருக்கும்.</string>
+    <string name="history_empty_body">முடிந்த பயணங்கள் இங்கே தோன்றும். அவை இந்தச் சாதனத்திலேயே இருக்கும்.</string>
     <string name="history_off">பயண வரலாறு ஆஃப். புதிய பயணங்கள் சேமிக்கப்படாது.</string>
     <string name="history_delete_all">அனைத்தையும் நீக்கு</string>
     <plurals name="history_delete_all_title">
@@ -53,4 +53,5 @@
     <string name="duration_minutes">%1$s நிமி</string>
     <string name="duration_hours_minutes">%1$s ம %2$s நிமி</string>
     <string name="duration_seconds">%1$s வி</string>
+    <string name="over_limit_badge">மிகை</string>
 </resources>

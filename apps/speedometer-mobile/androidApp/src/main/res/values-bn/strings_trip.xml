@@ -17,13 +17,13 @@
     <string name="summary_keep">রাখুন</string>
     <string name="summary_discard_title">এই ট্রিপটি বাদ দেবেন?</string>
     <string name="summary_delete_title">এই ট্রিপটি মুছবেন?</string>
-    <string name="summary_confirm_body">এটি এই ফোন থেকে মুছে যাবে। এটি আর ফেরানো যাবে না।</string>
+    <string name="summary_confirm_body">এটি এই ডিভাইস থেকে মুছে যাবে। এটি আর ফেরানো যাবে না।</string>
     <string name="summary_saved">সেভ হয়েছে</string>
     <string name="summary_trivial_title">খুব ছোট ট্রিপ</string>
     <string name="summary_trivial_body">৫০ মিটার বা ১০ সেকেন্ডের কম চলা। সম্ভবত এটি রাখার দরকার নেই।</string>
     <string name="summary_history_off">ট্রিপের ইতিহাস বন্ধ, তাই এই ট্রিপটি রাখা হবে না।</string>
-    <string name="summary_on_device">শুধু এই ফোনে সংরক্ষিত</string>
-    <string name="trip_not_found">এই ট্রিপটি আর এই ফোনে নেই।</string>
+    <string name="summary_on_device">শুধু এই ডিভাইসে সংরক্ষিত</string>
+    <string name="trip_not_found">এই ট্রিপটি আর এই ডিভাইসে নেই।</string>
     <string name="chart_legend_speed">গতি</string>
     <string name="chart_legend_range">পরিসর</string>
     <string name="chart_legend_over">সীমার উপরে</string>
@@ -34,9 +34,9 @@
     <string name="chart_description_over">সীমার উপরে ছিলেন %1$s।</string>
     <string name="chart_empty">কোনো গতি রেকর্ড হয়নি</string>
     <string name="history_title">ইতিহাস</string>
-    <string name="history_subtitle">শুধু এই ফোনে · কোনো অ্যাকাউন্ট নেই, ক্লাউড নেই</string>
+    <string name="history_subtitle">শুধু এই ডিভাইসে · কোনো অ্যাকাউন্ট নেই, ক্লাউড নেই</string>
     <string name="history_empty_title">এখনো কোনো ট্রিপ নেই</string>
-    <string name="history_empty_body">শেষ হওয়া ট্রিপ এখানে দেখা যাবে। সেগুলো এই ফোনেই থাকে।</string>
+    <string name="history_empty_body">শেষ হওয়া ট্রিপ এখানে দেখা যাবে। সেগুলো এই ডিভাইসেই থাকে।</string>
     <string name="history_off">ট্রিপের ইতিহাস বন্ধ। নতুন ট্রিপ সেভ হবে না।</string>
     <string name="history_delete_all">সব মুছুন</string>
     <plurals name="history_delete_all_title">
@@ -53,4 +53,5 @@
     <string name="duration_minutes">%1$s মিঃ</string>
     <string name="duration_hours_minutes">%1$s ঘঃ %2$s মিঃ</string>
     <string name="duration_seconds">%1$s সেঃ</string>
+    <string name="over_limit_badge">বেশি</string>
 </resources>

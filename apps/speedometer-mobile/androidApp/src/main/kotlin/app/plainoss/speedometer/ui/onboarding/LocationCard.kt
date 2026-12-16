@@ -7,10 +7,12 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -39,6 +41,7 @@ import app.plainoss.speedometer.gauge.GaugeScale
 import app.plainoss.speedometer.state.LocationGate
 import app.plainoss.speedometer.ui.gauge.DigitsGauge
 import app.plainoss.speedometer.ui.gauge.LimitBar
+import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
 import kotlin.math.roundToInt
@@ -56,8 +59,14 @@ fun SpeedPreview(unit: SpeedUnit, modifier: Modifier = Modifier) {
         SpeedUnit.MPH -> 50
         SpeedUnit.KNOTS -> 40
     }
-    val transition = rememberInfiniteTransition(label = "preview")
-    val wobble by transition.animateFloat(-1f, 1f, infiniteRepeatable(tween(2600), RepeatMode.Reverse), label = "preview-speed")
+    val reduced = rememberReducedMotion()
+    val wobble = if (reduced) {
+        0f
+    } else {
+        val transition = rememberInfiniteTransition(label = "preview")
+        val animated by transition.animateFloat(-1f, 1f, infiniteRepeatable(tween(2600), RepeatMode.Reverse), label = "preview-speed")
+        animated
+    }
     val speed = (limit * (0.6f + 0.06f * wobble)).roundToInt()
     val model = GaugeModel(
         speed = speed,
@@ -111,12 +120,16 @@ fun LocationCard(gate: LocationGate, actions: LocationCardActions, modifier: Mod
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(bottom = 8.dp),
                 )
-                PrimaryButton(stringResource(R.string.action_try_again), actions.requestPermission)
-                OutlinedButton(
-                    onClick = actions.openAppSettings,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                ) {
-                    Text(stringResource(R.string.action_open_settings), color = colors.ink, style = LabelStyle.copy(fontSize = 16.sp))
+                if (approximate) {
+                    PrimaryButton(stringResource(R.string.action_try_again), actions.requestPermission)
+                    OutlinedButton(
+                        onClick = actions.openAppSettings,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                    ) {
+                        Text(stringResource(R.string.action_open_settings), color = colors.ink, style = LabelStyle.copy(fontSize = 16.sp))
+                    }
+                } else {
+                    PrimaryButton(stringResource(R.string.action_open_settings), actions.openAppSettings)
                 }
             }
             else -> {
@@ -165,9 +178,18 @@ fun LocationGateLayout(
             Box(Modifier.weight(1f).verticalScroll(rememberScrollState()), contentAlignment = Alignment.Center) { LocationCard(gate, actions) }
         }
     } else {
-        Column(modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 24.dp)) {
-            SpeedPreview(unit, Modifier.weight(1f).fillMaxWidth())
-            LocationCard(gate, actions, Modifier.padding(top = 24.dp))
+        BoxWithConstraints(modifier.fillMaxSize()) {
+            val previewHeight = (maxHeight * 0.42f).coerceIn(140.dp, 360.dp)
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 28.dp, vertical = 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                SpeedPreview(unit, Modifier.fillMaxWidth().height(previewHeight))
+                LocationCard(gate, actions, Modifier.widthIn(max = 520.dp).padding(top = 24.dp))
+            }
         }
     }
 }

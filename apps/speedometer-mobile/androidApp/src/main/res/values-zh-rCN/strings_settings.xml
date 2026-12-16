@@ -26,7 +26,7 @@
     <string name="settings_auto_pause">自动暂停</string>
     <string name="settings_auto_pause_summary">等红灯和堵车时暂停计时</string>
     <string name="settings_save_history">保存行程历史记录</string>
-    <string name="settings_save_history_summary">将已结束的行程保存在这部手机上</string>
+    <string name="settings_save_history_summary">将已结束的行程保存在这台设备上</string>
     <string name="settings_float">Float</string>
     <string name="settings_float_battery_title">让 Float 保持运行</string>
     <string name="settings_float_battery_body">有些手机会为了省电关闭后台应用，这可能会停止 Float 和行程记录。如果出现这种情况，请打开 Speedometer 的电池设置，选择“无限制”（部分手机为“不优化”）。</string>
@@ -35,8 +35,8 @@
     <string name="settings_float_battery_open">打开电池设置</string>
     <string name="settings_about">关于</string>
     <string name="settings_about_privacy">关于和隐私</string>
-    <string name="settings_about_summary">无广告，无需账号，任何数据都不会离开你的手机</string>
-    <string name="settings_privacy">位置信息通过 GPS 读取，并在这部手机上处理。绝不上传任何数据。无广告，无跟踪，无需账号。行程保存在设备存储中，直到你将其删除。</string>
+    <string name="settings_about_summary">无广告，无需账号，任何数据都不会离开你的设备</string>
+    <string name="settings_privacy">位置信息通过 GPS 读取，并在这台设备上处理。绝不上传任何数据。无广告，无跟踪，无需账号。行程保存在设备存储中，直到你将其删除。</string>
     <string name="settings_version">版本 %1$s</string>
     <string name="settings_license">许可证</string>
     <string name="settings_source">源代码</string>

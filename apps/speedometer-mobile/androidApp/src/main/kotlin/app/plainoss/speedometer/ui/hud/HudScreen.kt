@@ -2,8 +2,11 @@ package app.plainoss.speedometer.ui.hud
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -61,6 +64,7 @@ import app.plainoss.speedometer.gauge.GaugeModel
 import app.plainoss.speedometer.state.SpeedState
 import app.plainoss.speedometer.ui.gauge.DigitsGauge
 import app.plainoss.speedometer.ui.gauge.SpeedBar
+import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.theme.LocalSpeedColors
 import app.plainoss.speedometer.ui.theme.SpeedTheme
 import kotlinx.coroutines.delay
@@ -77,8 +81,8 @@ private const val CONTROLS_MS = 3_000L
 private const val HINT_MS = 5_500L
 private const val TOAST_MS = 1_800L
 
-/** Controls stay faintly visible at rest so the way out is always findable. */
-private const val CONTROLS_REST_ALPHA = 0.28f
+/** Controls stay legible at rest so the way out is always findable. */
+private const val CONTROLS_REST_ALPHA = 0.80f
 
 /**
  * The windshield HUD: a huge, mirrored speed on pure black so the glass reflects only the
@@ -98,14 +102,15 @@ fun HudScreen(
     val base = SpeedTheme.colors
     val colors = if (boost) base.copy(ink = Color.White) else base
     val model = GaugeModel.from(state)
+    val reduced = rememberReducedMotion()
     var mirrored by rememberSaveable { mutableStateOf(true) }
     val flip by animateFloatAsState(
         if (mirrored) -1f else 1f,
-        spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow),
+        if (reduced) snap() else spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow),
         label = "hud-flip",
     )
 
-    // Controls: a tap brightens them; they dim again after a few seconds (longer with TalkBack).
+    // Controls: single tap toggles brightness immediately; bright state dims again after a few seconds.
     var reveal by remember { mutableIntStateOf(0) }
     var controlsBright by remember { mutableStateOf(false) }
     val a11y = LocalAccessibilityManager.current
@@ -115,7 +120,11 @@ fun HudScreen(
         delay(a11y?.calculateRecommendedTimeoutMillis(CONTROLS_MS, containsText = true, containsControls = true) ?: CONTROLS_MS)
         controlsBright = false
     }
-    val controlsAlpha by animateFloatAsState(if (controlsBright) 1f else CONTROLS_REST_ALPHA, tween(350), label = "hud-controls")
+    val controlsAlpha by animateFloatAsState(
+        if (controlsBright) 1f else CONTROLS_REST_ALPHA,
+        if (reduced) snap() else tween(350),
+        label = "hud-controls",
+    )
 
     // One-time hint.
     var hintStarted by rememberSaveable { mutableStateOf(false) }
@@ -160,8 +169,13 @@ fun HudScreen(
                 .background(Color.Black)
                 .pointerInput(Unit) {
                     detectTapGestures(
-                        onTap = { reveal++ },
-                        onDoubleTap = { flipMirror() },
+                        onTap = {
+                            if (controlsBright) {
+                                controlsBright = false
+                            } else {
+                                reveal++
+                            }
+                        },
                     )
                 }
                 .semantics {
@@ -204,8 +218,8 @@ fun HudScreen(
                 AnimatedVisibility(
                     visible = hintVisible,
                     modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 16.dp),
-                    enter = fadeIn(tween(400)),
-                    exit = fadeOut(tween(800)),
+                    enter = if (reduced) EnterTransition.None else fadeIn(tween(400)),
+                    exit = if (reduced) ExitTransition.None else fadeOut(tween(800)),
                 ) {
                     Column(
                         Modifier
@@ -230,7 +244,11 @@ fun HudScreen(
                         )
                     }
                 }
-                AnimatedVisibility(visible = toast != null, enter = fadeIn(), exit = fadeOut()) {
+                AnimatedVisibility(
+                    visible = toast != null,
+                    enter = if (reduced) EnterTransition.None else fadeIn(),
+                    exit = if (reduced) ExitTransition.None else fadeOut(),
+                ) {
                     ToastPill(toast)
                 }
                 Row(

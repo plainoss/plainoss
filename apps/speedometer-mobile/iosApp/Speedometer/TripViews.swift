@@ -12,11 +12,12 @@ struct HistoryView: View {
 
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
+    @Environment(\.layoutDirection) private var layoutDirection
     @State private var confirmAll = false
 
     var body: some View {
         let list = trips ?? []
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
 
         VStack(spacing: 8) {
             if confirmAll && !list.isEmpty {
@@ -144,10 +145,17 @@ private struct HistoryRowView: View {
             Spacer(minLength: 4)
 
             VStack(alignment: .trailing, spacing: 1) {
-                Text(formatter.int(Int(unit.display(mps: s.maxMps))))
-                    .font(SpeedTypography.numeral(size: 22, weight: .bold))
-                    .foregroundStyle(over ? colors.red : colors.ink)
-                Text(SpeedStrings.formatted("history_max_label", formatter.speedSymbol(unit)).uppercased(with: locale))
+                HStack(spacing: 4) {
+                    if over {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .font(.caption)
+                            .foregroundStyle(colors.red)
+                    }
+                    Text(formatter.int(Int(unit.display(mps: s.maxMps))))
+                        .font(SpeedTypography.numeral(size: 22, weight: .bold))
+                        .foregroundStyle(over ? colors.red : colors.ink)
+                }
+                Text(SpeedStrings.formatted("history_max_label", formatter.speedSymbol(unit)))
                     .font(SpeedTypography.label(size: 10, weight: .semibold))
                     .foregroundStyle(colors.muted)
             }
@@ -168,10 +176,11 @@ struct TripSummaryView: View {
 
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
+    @Environment(\.layoutDirection) private var layoutDirection
     @State private var confirm = false
 
     var body: some View {
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
         let trip = finished.summary
         let saved = finished.savedId != nil
         let suggestDiscard = !saved && saveHistory && trip.isTrivial
@@ -255,10 +264,11 @@ struct TripDetailView: View {
 
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
+    @Environment(\.layoutDirection) private var layoutDirection
     @State private var confirm = false
 
     var body: some View {
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
         let trip = trips?.first { $0.id == tripId }
 
         ScrollView {
@@ -313,9 +323,10 @@ struct TripReportView: View {
 
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
+    @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
         let sym = formatter.speedSymbol(unit)
 
         VStack(alignment: .leading, spacing: 10) {
@@ -421,11 +432,12 @@ struct SpeedChartView: View {
 
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.plainReduceMotion) private var reduceMotion
     @State private var reveal: CGFloat = 1.0
 
     var body: some View {
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
         let spanMs = ChartScale.shared.spanMs(summary: trip)
         let limit = trip.limitMps.map { unit.fromMps(mps: $0.doubleValue) }
         let maxValue = unit.fromMps(mps: trip.maxMps)
@@ -574,14 +586,7 @@ struct SpeedChartView: View {
             }
         }
         .onAppear {
-            guard !reduceMotion else {
-                reveal = 1.0
-                return
-            }
-            reveal = 0.0
-            withAnimation(.easeInOut(duration: 0.7)) {
-                reveal = 1.0
-            }
+            reveal = 1.0
         }
     }
 }

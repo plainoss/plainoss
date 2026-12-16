@@ -29,7 +29,9 @@ struct LiveView: View {
 
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.plainReduceMotion) private var reduceMotion
+    @Environment(\.windowWidthClass) private var widthClass
 
     @State private var sheet: LiveSheetKind?
     @State private var toastText: String?
@@ -119,6 +121,9 @@ struct LiveView: View {
                     state: ui.speed,
                     speedOnly: ui.app.speedOnly,
                     onResetMax: { onAction(SpeedUiActionResetMax()) },
+                    onRestoreMax: { maxMps, maxAtOffsetMs in
+                        onAction(SpeedUiActionRestoreMax(maxMps: maxMps, maxAtOffsetMs: maxAtOffsetMs))
+                    },
                     onSpeedOnly: { on in
                         onAction(SpeedUiActionSetSpeedOnly(on: on))
                         if on {
@@ -195,6 +200,8 @@ struct LiveView: View {
                 .padding(.top, 4)
 
                 statsHandle
+            } else {
+                speedOnlyControlsBar
             }
         }
         .padding(.bottom, 4)
@@ -245,11 +252,44 @@ struct LiveView: View {
                         )
                         statsHandle
                     }
-                    .frame(maxWidth: 420)
+                    .frame(maxWidth: widthClass == .expanded ? 460 : 420)
                     .padding(.trailing, 14)
                 }
             }
+
+            if speedOnly {
+                speedOnlyControlsBar
+            }
         }
+    }
+
+    private var speedOnlyControlsBar: some View {
+        HStack(spacing: 10) {
+            Button {
+                sheet = .stats
+            } label: {
+                Text(SpeedStrings.localized("stats_handle"))
+                    .font(SpeedTypography.label(size: 13, weight: .semibold))
+                    .foregroundStyle(colors.ink)
+                    .padding(.horizontal, 18)
+                    .frame(minHeight: 44)
+                    .plainGlassPill(interactive: true, fallbackFill: colors.surface1.opacity(0.88))
+            }
+            .buttonStyle(.plain)
+
+            Button {
+                onAction(SpeedUiActionSetSpeedOnly(on: false))
+            } label: {
+                Text(SpeedStrings.localized("speed_only_exit"))
+                    .font(SpeedTypography.label(size: 13, weight: .semibold))
+                    .foregroundStyle(colors.amber)
+                    .padding(.horizontal, 18)
+                    .frame(minHeight: 44)
+                    .plainGlassPill(interactive: true, fallbackFill: colors.surface1.opacity(0.88))
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.bottom, 8)
     }
 
     private func gaugePager(model: GaugeModel) -> some View {
@@ -269,7 +309,7 @@ struct LiveView: View {
         .contentShape(Rectangle())
         .onTapGesture {
             if ui.app.speedOnly {
-                showToast(SpeedStrings.localized("speed_only_hint"))
+                sheet = .stats
             }
         }
         .onLongPressGesture {
@@ -294,7 +334,7 @@ struct LiveView: View {
 
     @ViewBuilder
     private var statusLine: some View {
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
         Group {
             if ui.location == .off {
                 Button(action: onOpenLocationSettings) {
@@ -325,16 +365,17 @@ struct LiveView: View {
     }
 
     private var pageDots: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 4) {
             ForEach(SharedGaugeStyle.allCases, id: \.self) { style in
                 let selected = style == ui.app.gaugeStyle
                 Button {
                     onAction(SpeedUiActionSetGaugeStyle(style: style))
                 } label: {
                     Capsule()
-                        .fill(selected ? colors.amber : colors.surface3)
+                        .fill(selected ? colors.amber : colors.dim)
                         .frame(width: selected ? 18 : 6, height: 6)
-                        .frame(width: 32, height: 32)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(SpeedStrings.formatted("gauge_dot_description", SpeedStrings.gaugeLabel(style)))
@@ -386,11 +427,12 @@ struct LiveTopBarView: View {
 
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
+    @Environment(\.layoutDirection) private var layoutDirection
     @State private var flashGreen = false
     @State private var wasSearching = true
 
     var body: some View {
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
         let (gpsLabel, toneColor, isSearching) = gpsPillInfo(formatter: formatter)
         let showVibrateIcon = UIDevice.current.userInterfaceIdiom != .pad
 
@@ -427,14 +469,14 @@ struct LiveTopBarView: View {
                 HStack(spacing: 6) {
                     if showVibrateIcon {
                         Image(systemName: "iphone.radiowaves.left.and.right")
-                            .font(.caption)
-                            .foregroundStyle(colors.muted)
-                            .opacity(state.settings.alertVibrate ? 1.0 : 0.25)
+                            .font(.subheadline)
+                            .foregroundStyle(state.settings.alertVibrate ? colors.ink : colors.dim)
+                            .opacity(state.settings.alertVibrate ? 1.0 : 0.78)
                     }
                     Image(systemName: "bell.fill")
-                        .font(.caption)
-                        .foregroundStyle(colors.muted)
-                        .opacity(state.settings.alertChime ? 1.0 : 0.25)
+                        .font(.subheadline)
+                        .foregroundStyle(state.settings.alertChime ? colors.ink : colors.dim)
+                        .opacity(state.settings.alertChime ? 1.0 : 0.78)
                 }
             }
 
@@ -488,9 +530,10 @@ struct LiveActionDockView: View {
 
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
+    @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
         let status = state.trip.status
         let distance = formatter.distance(state.tripStats.distanceM, unit: state.settings.unit.distanceUnit)
 
@@ -600,7 +643,7 @@ private struct RecordDotView: View {
     let recording: Bool
     let live: Bool
     @Environment(\.speedColors) private var colors
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.plainReduceMotion) private var reduceMotion
     @State private var blink = false
 
     var body: some View {
@@ -624,9 +667,10 @@ private struct RecordDotView: View {
 struct SideStatsGrid: View {
     let state: SpeedState
     @Environment(\.locale) private var locale
+    @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
         let unit = state.settings.unit
         let stats = state.tripStats
         let sym = formatter.speedSymbol(unit)
@@ -656,24 +700,27 @@ struct StatTileView: View {
     var dimmed: Bool = false
 
     @Environment(\.speedColors) private var colors
+    @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
+        let hasLatinUnit = unit?.unicodeScalars.contains(where: { ($0.value >= 65 && $0.value <= 90) || ($0.value >= 97 && $0.value <= 122) }) ?? false
+        let rtlLatinIsolation = layoutDirection == .rightToLeft && hasLatinUnit
         VStack(alignment: .leading, spacing: 3) {
             Text(label)
                 .font(.caption)
                 .foregroundStyle(colors.muted)
-                .lineLimit(1)
+                .fixedSize(horizontal: false, vertical: true)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(value)
                     .font(SpeedTypography.numeral(size: 24, weight: .bold))
                     .foregroundStyle(dimmed ? colors.muted : colors.ink)
-                    .lineLimit(1)
                 if let unit {
                     Text(unit)
                         .font(.caption.weight(.medium))
                         .foregroundStyle(colors.muted)
                 }
             }
+            .environment(\.layoutDirection, rtlLatinIsolation ? .leftToRight : layoutDirection)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 12)
@@ -684,7 +731,7 @@ struct StatTileView: View {
 
 struct OverLimitEdgeView: View {
     @Environment(\.speedColors) private var colors
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.plainReduceMotion) private var reduceMotion
     @State private var pulse = false
 
     var body: some View {
@@ -722,6 +769,7 @@ struct StatsSheetView: View {
     let state: SpeedState
     let speedOnly: Bool
     let onResetMax: () -> Void
+    var onRestoreMax: ((Double, KotlinLong?) -> Void)? = nil
     let onSpeedOnly: (Bool) -> Void
     let onHistory: () -> Void
     let onSettings: () -> Void
@@ -729,9 +777,12 @@ struct StatsSheetView: View {
 
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
+    @Environment(\.layoutDirection) private var layoutDirection
+    @State private var pendingUndo: (maxMps: Double, maxAtOffsetMs: KotlinLong?)?
+    @State private var undoTask: Task<Void, Never>?
 
     var body: some View {
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
         let unit = state.settings.unit
         let sym = formatter.speedSymbol(unit)
         let stats = state.tripStats
@@ -759,6 +810,26 @@ struct StatsSheetView: View {
                         Spacer()
                     }
 
+                    if let pending = pendingUndo {
+                        HStack {
+                            Text(SpeedStrings.localized("stats_max_reset_done"))
+                                .font(.subheadline)
+                                .foregroundStyle(colors.ink)
+                            Spacer()
+                            Button(SpeedStrings.localized("action_undo")) {
+                                undoTask?.cancel()
+                                onRestoreMax?(pending.maxMps, pending.maxAtOffsetMs)
+                                pendingUndo = nil
+                            }
+                            .font(SpeedTypography.label(size: 14, weight: .semibold))
+                            .foregroundStyle(colors.amber)
+                            .frame(minHeight: 44)
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 4)
+                        .background(colors.surface2, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    }
+
                     HStack {
                         Text(SpeedStrings.localized("stats_last_90s"))
                             .font(.caption)
@@ -766,7 +837,7 @@ struct StatsSheetView: View {
                         Spacer()
                         if let limit = state.settings.limitInUnit?.intValue {
                             Text(SpeedStrings.formatted("stats_limit", formatter.speed(limit, unit: unit)))
-                                .font(.caption)
+                                .font(.caption.monospacedDigit())
                                 .foregroundStyle(colors.muted)
                         }
                     }
@@ -777,18 +848,20 @@ struct StatsSheetView: View {
                     Grid(horizontalSpacing: 8, verticalSpacing: 8) {
                         GridRow {
                             StatTileView(
-                                label: SpeedStrings.localized("stats_max_hold"),
+                                label: "\(SpeedStrings.localized("stats_max")) · \(SpeedStrings.localized("stats_reset_max"))",
                                 value: formatter.int(Int(unit.display(mps: stats.maxMps))),
                                 unit: sym
                             )
                             .contentShape(Rectangle())
-                            .onLongPressGesture {
-                                let gen = UIImpactFeedbackGenerator(style: .medium)
-                                gen.impactOccurred()
-                                onResetMax()
+                            .onTapGesture {
+                                triggerMaxReset(stats: stats)
                             }
+                            .onLongPressGesture {
+                                triggerMaxReset(stats: stats)
+                            }
+                            .accessibilityAddTraits(.isButton)
                             .accessibilityAction(named: SpeedStrings.localized("stats_reset_max")) {
-                                onResetMax()
+                                triggerMaxReset(stats: stats)
                             }
 
                             StatTileView(
@@ -841,11 +914,14 @@ struct StatsSheetView: View {
                                 .foregroundStyle(colors.muted)
                         }
                     }
-                    .tint(colors.amber)
+                    .toggleStyle(CrispSwitchToggleStyle())
                     .padding(14)
                     .background(colors.surface1, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
                 .padding(18)
+            }
+            .onDisappear {
+                undoTask?.cancel()
             }
             .background(colors.sheet.ignoresSafeArea())
             .toolbar {
@@ -863,6 +939,21 @@ struct StatsSheetView: View {
                 }
             }
         }
+    }
+
+    private func triggerMaxReset(stats: TripStats) {
+        let gen = UIImpactFeedbackGenerator(style: .medium)
+        gen.impactOccurred()
+        if stats.maxMps > 0 {
+            pendingUndo = (stats.maxMps, stats.maxAtOffsetMs)
+            undoTask?.cancel()
+            undoTask = Task { @MainActor in
+                try? await Task.sleep(for: .seconds(6.0))
+                guard !Task.isCancelled else { return }
+                pendingUndo = nil
+            }
+        }
+        onResetMax()
     }
 }
 
@@ -938,9 +1029,10 @@ struct AlertSheetView: View {
 
     @Environment(\.speedColors) private var colors
     @Environment(\.locale) private var locale
+    @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
-        let formatter = SpeedFormatHelper(locale: locale)
+        let formatter = SpeedFormatHelper(locale: locale, isRtl: layoutDirection == .rightToLeft)
         let unit = settings.unit
         let limit = settings.limitInUnit?.intValue
         let on = limit != nil
@@ -948,22 +1040,19 @@ struct AlertSheetView: View {
 
         ScrollView {
             VStack(spacing: 12) {
-                HStack {
+                Toggle(isOn: Binding(get: { on }, set: { if $0 { onStepLimit(0) } else { onSetLimit(nil) } })) {
                     Text(SpeedStrings.localized("alert_title"))
                         .font(.title2.weight(.bold))
                         .foregroundStyle(colors.ink)
-                    Spacer()
-                    Toggle("", isOn: Binding(get: { on }, set: { if $0 { onStepLimit(0) } else { onSetLimit(nil) } }))
-                        .labelsHidden()
-                        .tint(colors.amber)
                 }
+                .toggleStyle(CrispSwitchToggleStyle())
 
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(limit.map { formatter.int($0) } ?? SpeedStrings.localized("alert_off"))
                         .font(SpeedTypography.numeral(size: 62, weight: .bold))
                         .foregroundStyle(on ? colors.ink : colors.muted)
                     if on {
-                        Text(formatter.speedSymbol(unit).uppercased(with: locale))
+                        Text(formatter.speedSymbol(unit))
                             .font(SpeedTypography.label(size: 15, weight: .semibold))
                             .foregroundStyle(colors.muted)
                     }
@@ -1017,7 +1106,7 @@ struct AlertSheetView: View {
                                 .foregroundStyle(colors.muted)
                         }
                     }
-                    .tint(colors.amber)
+                    .toggleStyle(CrispSwitchToggleStyle())
                     .padding(12)
                     .background(colors.surface1, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
@@ -1031,19 +1120,9 @@ struct AlertSheetView: View {
                             .foregroundStyle(colors.muted)
                     }
                 }
-                .tint(colors.amber)
+                .toggleStyle(CrispSwitchToggleStyle())
                 .padding(12)
                 .background(colors.surface1, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-
-                Button(action: onDismiss) {
-                    Text(SpeedStrings.localized("action_done"))
-                        .font(SpeedTypography.label(size: 16, weight: .semibold))
-                        .foregroundStyle(colors.onAmber)
-                        .frame(maxWidth: .infinity, minHeight: 52)
-                        .background(colors.amber, in: Capsule())
-                }
-                .buttonStyle(.plain)
-                .padding(.top, 4)
             }
             .padding(18)
         }

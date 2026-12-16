@@ -2,16 +2,20 @@ package app.plainoss.speedometer.ui.trip
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -21,16 +25,21 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.plainoss.foundation.WindowWidthClass
+import app.plainoss.foundation.compose.rememberWindowWidthClass
 import app.plainoss.speedometer.R
 import app.plainoss.speedometer.core.SpeedUnit
 import app.plainoss.speedometer.session.FinishedTrip
 import app.plainoss.speedometer.ui.components.ScreenScaffold
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
+import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
 
@@ -58,6 +67,9 @@ fun TripSummaryScreen(
 ) {
     val format = rememberSpeedFormat()
     val text = rememberTripText(format)
+    val reduced = rememberReducedMotion()
+    val widthClass = rememberWindowWidthClass()
+    val maxContentWidth = if (widthClass == WindowWidthClass.Compact) Dp.Unspecified else 680.dp
     val trip = finished.summary
     val saved = finished.savedId != null
     var confirm by rememberSaveable { mutableStateOf(false) }
@@ -74,31 +86,36 @@ fun TripSummaryScreen(
         modifier = Modifier.testTag(TRIP_SUMMARY_TAG),
         subtitle = subtitle,
     ) {
-        Column(
-            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 18.dp).padding(top = 4.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            val suggestDiscard = !saved && saveHistory && trip.isTrivial
-            if (suggestDiscard) TrivialHint()
-            TripReport(trip, unit)
-            AnimatedContent(
-                targetState = confirm,
-                transitionSpec = { (fadeIn() + scaleIn(initialScale = 0.96f)) togetherWith fadeOut() },
-                label = "summary-actions",
-                modifier = Modifier.padding(top = 8.dp),
-            ) { confirming ->
-                if (confirming) {
-                    ConfirmCard(
-                        title = stringResource(if (saved) R.string.summary_delete_title else R.string.summary_discard_title),
-                        confirmLabel = stringResource(if (saved) R.string.summary_delete else R.string.summary_discard),
-                        onKeep = { confirm = false },
-                        onConfirm = onDiscard,
-                    )
-                } else {
-                    SummaryActions(saved, saveHistory, suggestDiscard, onSave, onDone, onAskDiscard = { confirm = true })
+        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            Column(
+                Modifier.widthIn(max = maxContentWidth).verticalScroll(rememberScrollState()).padding(horizontal = 18.dp).padding(top = 4.dp, bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                val suggestDiscard = !saved && saveHistory && trip.isTrivial
+                if (suggestDiscard) TrivialHint()
+                TripReport(trip, unit)
+                AnimatedContent(
+                    targetState = confirm,
+                    transitionSpec = {
+                        if (reduced) EnterTransition.None togetherWith ExitTransition.None
+                        else (fadeIn() + scaleIn(initialScale = 0.96f)) togetherWith fadeOut()
+                    },
+                    label = "summary-actions",
+                    modifier = Modifier.padding(top = 8.dp),
+                ) { confirming ->
+                    if (confirming) {
+                        ConfirmCard(
+                            title = stringResource(if (saved) R.string.summary_delete_title else R.string.summary_discard_title),
+                            confirmLabel = stringResource(if (saved) R.string.summary_delete else R.string.summary_discard),
+                            onKeep = { confirm = false },
+                            onConfirm = onDiscard,
+                        )
+                    } else {
+                        SummaryActions(saved, saveHistory, suggestDiscard, onSave, onDone, onAskDiscard = { confirm = true })
+                    }
                 }
+                if (saveHistory || saved) OnDeviceNote(Modifier.padding(top = 10.dp))
             }
-            if (saveHistory || saved) OnDeviceNote(Modifier.padding(top = 10.dp))
         }
     }
 }

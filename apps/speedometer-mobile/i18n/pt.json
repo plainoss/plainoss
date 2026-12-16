@@ -84,10 +84,7 @@
     "action_open_settings": "Abrir configurações",
     "action_try_again": "Tentar de novo",
     "hud_hint_title": "Os números ficam espelhados para aparecer certos no vidro",
-    "hud_hint_text": {
-      "android": "Deite o celular sob o para-brisa · toque duas vezes para desespelhar",
-      "ios": "Deite o aparelho sob o para-brisa · toque duas vezes para desespelhar"
-    },
+    "hud_hint_text": "Deite o dispositivo sob o para-brisa · toque em Espelhar abaixo",
     "hud_mirror_on": "Espelho: ativado",
     "hud_mirror_off": "Espelho: desativado",
     "hud_mirror": "Espelhar números",
@@ -116,7 +113,7 @@
     "gauge_tape": "Fita",
     "gauge_ambient": "Ambiente",
     "gauge_dot_description": "Mostrador %1$s",
-    "limit_label": "LIMITE %1$s",
+    "limit_label": "Limite %1$s",
     "over_by": "+%1$s acima",
     "limit_bar_off_description": "Alerta de velocidade desativado. Definir alerta de velocidade.",
     "limit_bar_description": "Alerta de velocidade em %1$s. Mudar alerta de velocidade.",
@@ -172,17 +169,11 @@
     "alert_vibrate_summary": "Duas vibrações curtas quando você passar do limite",
     "alert_chime": "Som",
     "alert_chime_summary": "Um tom suave, toca por cima da música",
-    "location_intro": {
-      "android": "Sua velocidade, pelo GPS.\nNada sai do seu celular.",
-      "ios": "Sua velocidade, pelo GPS.\nNada sai do seu aparelho."
-    },
+    "location_intro": "Sua velocidade, pelo GPS.\nNada sai do seu aparelho.",
     "location_allow": "Permitir localização",
     "location_fine_print": "Gratuito e de código aberto · Sem anúncios · Sem conta",
     "location_denied_title": "A velocidade precisa da sua localização",
-    "location_denied_text": {
-      "android": "O Speedometer lê a velocidade do GPS, então sem localização não há nada para mostrar. Sua posição nunca sai deste celular.",
-      "ios": "O Speedometer lê a velocidade do GPS, então sem localização não há nada para mostrar. Sua posição nunca sai deste aparelho."
-    },
+    "location_denied_text": "O Speedometer lê a velocidade do GPS, então sem localização não há nada para mostrar. Sua posição nunca sai deste aparelho.",
     "location_approximate_title": "A velocidade precisa da localização exata",
     "location_approximate_text": {
       "android": "A localização aproximada só tem precisão de alguns quilômetros, o que é impreciso demais para medir a velocidade. Escolha “Exata” quando o Android perguntar.",
@@ -208,7 +199,10 @@
     "settings_title": "Configurações",
     "settings_display": "Tela",
     "settings_units": "Unidades",
-    "settings_unit_knots": "nós",
+    "settings_unit_knots": {
+      "android": "nós",
+      "ios": "nós"
+    },
     "settings_gps_note": "A velocidade do GPS costuma ser um pouco menor que a do velocímetro do carro, que por padrão marca a mais.",
     "settings_gauge_style": "Estilo do mostrador",
     "settings_gauge_style_description": "Estilo de mostrador %1$s",
@@ -233,10 +227,7 @@
     "settings_auto_pause": "Pausa automática",
     "settings_auto_pause_summary": "Para o relógio em semáforos e no trânsito",
     "settings_save_history": "Salvar histórico de viagens",
-    "settings_save_history_summary": {
-      "android": "Guardar as viagens concluídas neste celular",
-      "ios": "Guardar as viagens concluídas neste aparelho"
-    },
+    "settings_save_history_summary": "Guardar as viagens concluídas neste aparelho",
     "settings_float": "Float",
     "settings_float_battery_title": "Manter o Float ativo",
     "settings_float_battery_body": "Alguns celulares fecham apps em segundo plano para economizar bateria, o que pode parar o Float e a gravação de viagens. Se isso acontecer, abra as configurações de bateria do Speedometer e escolha Sem restrições (em alguns celulares: Não otimizar).",
@@ -245,14 +236,8 @@
     "settings_float_battery_open": "Abrir configurações de bateria",
     "settings_about": "Sobre",
     "settings_about_privacy": "Sobre e privacidade",
-    "settings_about_summary": {
-      "android": "Sem anúncios, sem conta, nada sai do seu celular",
-      "ios": "Sem anúncios, sem conta, nada sai do seu aparelho"
-    },
-    "settings_privacy": {
-      "android": "A localização vem do GPS e é processada neste celular. Nada é enviado, nunca. Sem anúncios, sem rastreamento, sem conta. As viagens ficam no armazenamento do aparelho até você excluí-las.",
-      "ios": "A localização vem do GPS e é processada neste aparelho. Nada é enviado, nunca. Sem anúncios, sem rastreamento, sem conta. As viagens ficam no armazenamento do aparelho até você excluí-las."
-    },
+    "settings_about_summary": "Sem anúncios, sem conta, nada sai do seu aparelho",
+    "settings_privacy": "A localização vem do GPS e é processada neste aparelho. Nada é enviado, nunca. Sem anúncios, sem rastreamento, sem conta. As viagens ficam no armazenamento do aparelho até você excluí-las.",
     "settings_version": "Versão %1$s",
     "settings_license": "Licença",
     "settings_source": "Código-fonte",
@@ -274,22 +259,13 @@
     "summary_keep": "Manter",
     "summary_discard_title": "Descartar esta viagem?",
     "summary_delete_title": "Excluir esta viagem?",
-    "summary_confirm_body": {
-      "android": "Ela será apagada deste celular. Não é possível desfazer.",
-      "ios": "Ela será apagada deste aparelho. Não é possível desfazer."
-    },
+    "summary_confirm_body": "Ela será apagada deste aparelho. Não é possível desfazer.",
     "summary_saved": "Salva",
     "summary_trivial_title": "Viagem muito curta",
     "summary_trivial_body": "Menos de 50 m ou 10 segundos em movimento. Provavelmente não vale a pena guardar.",
     "summary_history_off": "O histórico de viagens está desativado, então esta viagem não será guardada.",
-    "summary_on_device": {
-      "android": "Guardada só neste celular",
-      "ios": "Guardada só neste aparelho"
-    },
-    "trip_not_found": {
-      "android": "Esta viagem não está mais neste celular.",
-      "ios": "Esta viagem não está mais neste aparelho."
-    },
+    "summary_on_device": "Guardada só neste aparelho",
+    "trip_not_found": "Esta viagem não está mais neste aparelho.",
     "chart_legend_speed": "Velocidade",
     "chart_legend_range": "Faixa",
     "chart_legend_over": "Acima do limite",
@@ -300,15 +276,9 @@
     "chart_description_over": "Acima do limite por %1$s.",
     "chart_empty": "Nenhuma velocidade registrada",
     "history_title": "Histórico",
-    "history_subtitle": {
-      "android": "Só neste celular · sem conta, sem nuvem",
-      "ios": "Só neste aparelho · sem conta, sem nuvem"
-    },
+    "history_subtitle": "Só neste aparelho · sem conta, sem nuvem",
     "history_empty_title": "Nenhuma viagem ainda",
-    "history_empty_body": {
-      "android": "As viagens concluídas aparecem aqui. Elas ficam neste celular.",
-      "ios": "As viagens concluídas aparecem aqui. Elas ficam neste aparelho."
-    },
+    "history_empty_body": "As viagens concluídas aparecem aqui. Elas ficam neste aparelho.",
     "history_off": "O histórico de viagens está desativado. Novas viagens não são salvas.",
     "history_delete_all": "Excluir tudo",
     "history_delete_all_title": {
@@ -334,6 +304,10 @@
     },
     "trip_resume": "Retomar",
     "trip_end": "Encerrar",
-    "trip_resume_description": "Retomar viagem, %1$s registrados"
+    "trip_resume_description": "Retomar viagem, %1$s registrados",
+    "action_undo": "Desfazer",
+    "stats_max_reset_done": "Máxima redefinida",
+    "speed_only_exit": "Mostrar controles",
+    "over_limit_badge": "Acima"
   }
 }

@@ -5,9 +5,9 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -49,8 +49,10 @@ import app.plainoss.speedometer.state.LocationGate
 import app.plainoss.speedometer.state.SpeedState
 import app.plainoss.speedometer.ui.components.AppIcons
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
+import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
+import app.plainoss.speedometer.ui.theme.TabularNumbers
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 
@@ -91,12 +93,12 @@ fun GpsPill(state: SpeedState, gate: LocationGate, modifier: Modifier = Modifier
             flash = false
         }
     }
+    val reduced = rememberReducedMotion()
     val background by animateColorAsState(
         if (flash) colors.green else colors.surface1,
-        tween(if (flash) 160 else 900),
+        if (reduced) snap() else tween(if (flash) 160 else 900),
         label = "gps-pill-flash",
     )
-    val border by animateColorAsState(if (flash) colors.green else colors.line, tween(if (flash) 160 else 900), label = "gps-pill-border")
     val textColor = when {
         flash -> ON_GREEN
         tone == PillTone.Warn && gate == LocationGate.Off -> colors.amber
@@ -107,17 +109,16 @@ fun GpsPill(state: SpeedState, gate: LocationGate, modifier: Modifier = Modifier
             .testTag(GPS_PILL_TAG)
             .heightIn(min = 32.dp)
             .background(background, RoundedCornerShape(16.dp))
-            .border(1.dp, border, RoundedCornerShape(16.dp))
             .padding(start = 10.dp, end = 12.dp)
             .semantics(mergeDescendants = true) { },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp),
     ) {
-        PillDot(tone, flash)
+        PillDot(tone, flash, reduced)
         Text(
             text = text,
+            style = TabularNumbers.copy(fontSize = 13.sp),
             color = textColor,
-            fontSize = 13.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -149,9 +150,9 @@ private val ON_GREEN = Color(0xFF06130D)
 private const val LOCK_FLASH_MS = 1_200L
 
 @Composable
-private fun PillDot(tone: PillTone, flash: Boolean = false) {
+private fun PillDot(tone: PillTone, flash: Boolean = false, reduced: Boolean = false) {
     val colors = SpeedTheme.colors
-    val alpha = if (tone == PillTone.Searching) {
+    val alpha = if (tone == PillTone.Searching && !reduced) {
         val transition = rememberInfiniteTransition(label = "gps-blink")
         val value by transition.animateFloat(1f, 0.2f, infiniteRepeatable(tween(600), RepeatMode.Reverse), label = "gps-blink-alpha")
         value
@@ -181,8 +182,18 @@ private fun AlertIndicators(state: SpeedState) {
         modifier = Modifier.clearAndSetSemantics { if (description.isNotEmpty()) contentDescription = description },
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Icon(AppIcons.Vibrate, null, Modifier.size(16.dp).alpha(if (settings.alertVibrate) 1f else 0.25f), tint = colors.muted)
-        Icon(AppIcons.Bell, null, Modifier.size(16.dp).alpha(if (settings.alertChime) 1f else 0.25f), tint = colors.muted)
+        Icon(
+            AppIcons.Vibrate,
+            null,
+            Modifier.size(18.dp).alpha(if (settings.alertVibrate) 1f else 0.78f),
+            tint = if (settings.alertVibrate) colors.ink else colors.dim,
+        )
+        Icon(
+            AppIcons.Bell,
+            null,
+            Modifier.size(18.dp).alpha(if (settings.alertChime) 1f else 0.78f),
+            tint = if (settings.alertChime) colors.ink else colors.dim,
+        )
     }
 }
 
@@ -209,7 +220,6 @@ private fun UnitChip(state: SpeedState, onClick: () -> Unit) {
                 .heightIn(min = 32.dp)
                 .widthIn(min = 32.dp)
                 .background(colors.surface1, RoundedCornerShape(16.dp))
-                .border(1.dp, colors.line, RoundedCornerShape(16.dp))
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),

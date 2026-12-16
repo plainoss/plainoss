@@ -17,13 +17,13 @@
     <string name="summary_keep">Keep</string>
     <string name="summary_discard_title">Discard this trip?</string>
     <string name="summary_delete_title">Delete this trip?</string>
-    <string name="summary_confirm_body">It will be gone from this phone. This can\'t be undone.</string>
+    <string name="summary_confirm_body">It will be gone from this device. This can\'t be undone.</string>
     <string name="summary_saved">Saved</string>
     <string name="summary_trivial_title">Very short trip</string>
     <string name="summary_trivial_body">Under 50 m or 10 seconds of moving. You probably don\'t need to keep it.</string>
     <string name="summary_history_off">Trip history is off, so this trip won\'t be kept.</string>
-    <string name="summary_on_device">Stored only on this phone</string>
-    <string name="trip_not_found">This trip is no longer on this phone.</string>
+    <string name="summary_on_device">Stored only on this device</string>
+    <string name="trip_not_found">This trip is no longer on this device.</string>
     <string name="chart_legend_speed">Speed</string>
     <string name="chart_legend_range">Range</string>
     <string name="chart_legend_over">Over the limit</string>
@@ -34,9 +34,9 @@
     <string name="chart_description_over">Over the limit for %1$s.</string>
     <string name="chart_empty">No speed recorded</string>
     <string name="history_title">History</string>
-    <string name="history_subtitle">On this phone only · no account, no cloud</string>
+    <string name="history_subtitle">On this device only · no account, no cloud</string>
     <string name="history_empty_title">No trips yet</string>
-    <string name="history_empty_body">Finished trips appear here. They stay on this phone.</string>
+    <string name="history_empty_body">Finished trips appear here. They stay on this device.</string>
     <string name="history_off">Trip history is off. New trips are not saved.</string>
     <string name="history_delete_all">Delete all</string>
     <plurals name="history_delete_all_title">
@@ -53,4 +53,5 @@
     <string name="duration_minutes">%1$s min</string>
     <string name="duration_hours_minutes">%1$s h %2$s min</string>
     <string name="duration_seconds">%1$s s</string>
+    <string name="over_limit_badge">Over</string>
 </resources>

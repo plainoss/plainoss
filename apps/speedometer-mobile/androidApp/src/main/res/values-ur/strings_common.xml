@@ -37,4 +37,5 @@
     <string name="action_done">ہو گیا</string>
     <string name="action_open_settings">ترتیبات کھولیں</string>
     <string name="action_try_again">دوبارہ کوشش کریں</string>
+    <string name="action_undo">واپس لیں</string>
 </resources>

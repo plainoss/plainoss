@@ -26,7 +26,7 @@
     <string name="settings_auto_pause">Pause auto</string>
     <string name="settings_auto_pause_summary">Arrêter le chrono aux feux et dans les bouchons</string>
     <string name="settings_save_history">Enregistrer l\'historique des trajets</string>
-    <string name="settings_save_history_summary">Garder les trajets terminés sur ce téléphone</string>
+    <string name="settings_save_history_summary">Garder les trajets terminés sur cet appareil</string>
     <string name="settings_float">Float</string>
     <string name="settings_float_battery_title">Garder Float actif</string>
     <string name="settings_float_battery_body">Certains téléphones ferment les applis en arrière-plan pour économiser la batterie, ce qui peut arrêter Float et l\'enregistrement des trajets. Dans ce cas, ouvrez les paramètres de batterie de Speedometer et choisissez « Non restreinte » (sur certains téléphones : « Ne pas optimiser »).</string>
@@ -35,8 +35,8 @@
     <string name="settings_float_battery_open">Ouvrir les paramètres de batterie</string>
     <string name="settings_about">À propos</string>
     <string name="settings_about_privacy">À propos et confidentialité</string>
-    <string name="settings_about_summary">Sans pub, sans compte, rien ne quitte votre téléphone</string>
-    <string name="settings_privacy">La position est lue par GPS et traitée sur ce téléphone. Rien n\'est jamais envoyé. Sans pub, sans suivi, sans compte. Les trajets restent dans le stockage de l\'appareil jusqu\'à ce que vous les supprimiez.</string>
+    <string name="settings_about_summary">Sans pub, sans compte, rien ne quitte votre appareil</string>
+    <string name="settings_privacy">La position est lue par GPS et traitée sur cet appareil. Rien n\'est jamais envoyé. Sans pub, sans suivi, sans compte. Les trajets restent dans le stockage de l\'appareil jusqu\'à ce que vous les supprimiez.</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_license">Licence</string>
     <string name="settings_source">Code source</string>

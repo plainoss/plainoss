@@ -17,13 +17,13 @@
     <string name="summary_keep">Behalten</string>
     <string name="summary_discard_title">Diese Fahrt verwerfen?</string>
     <string name="summary_delete_title">Diese Fahrt löschen?</string>
-    <string name="summary_confirm_body">Sie wird von diesem Handy entfernt. Das lässt sich nicht rückgängig machen.</string>
+    <string name="summary_confirm_body">Sie wird von diesem Gerät entfernt. Das lässt sich nicht rückgängig machen.</string>
     <string name="summary_saved">Gespeichert</string>
     <string name="summary_trivial_title">Sehr kurze Fahrt</string>
     <string name="summary_trivial_body">Unter 50 m oder 10 Sekunden in Bewegung. Die brauchst du wohl nicht.</string>
     <string name="summary_history_off">Der Fahrtverlauf ist aus, diese Fahrt wird nicht behalten.</string>
-    <string name="summary_on_device">Nur auf diesem Handy gespeichert</string>
-    <string name="trip_not_found">Diese Fahrt ist nicht mehr auf diesem Handy.</string>
+    <string name="summary_on_device">Nur auf diesem Gerät gespeichert</string>
+    <string name="trip_not_found">Diese Fahrt ist nicht mehr auf diesem Gerät.</string>
     <string name="chart_legend_speed">Tempo</string>
     <string name="chart_legend_range">Bereich</string>
     <string name="chart_legend_over">Über dem Limit</string>
@@ -34,9 +34,9 @@
     <string name="chart_description_over">%1$s über dem Limit.</string>
     <string name="chart_empty">Kein Tempo aufgezeichnet</string>
     <string name="history_title">Verlauf</string>
-    <string name="history_subtitle">Nur auf diesem Handy · kein Konto, keine Cloud</string>
+    <string name="history_subtitle">Nur auf diesem Gerät · kein Konto, keine Cloud</string>
     <string name="history_empty_title">Noch keine Fahrten</string>
-    <string name="history_empty_body">Beendete Fahrten erscheinen hier. Sie bleiben auf diesem Handy.</string>
+    <string name="history_empty_body">Beendete Fahrten erscheinen hier. Sie bleiben auf diesem Gerät.</string>
     <string name="history_off">Der Fahrtverlauf ist aus. Neue Fahrten werden nicht gespeichert.</string>
     <string name="history_delete_all">Alle löschen</string>
     <plurals name="history_delete_all_title">
@@ -53,4 +53,5 @@
     <string name="duration_minutes">%1$s min</string>
     <string name="duration_hours_minutes">%1$s h %2$s min</string>
     <string name="duration_seconds">%1$s s</string>
+    <string name="over_limit_badge">Drüber</string>
 </resources>

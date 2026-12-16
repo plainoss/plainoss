@@ -1,6 +1,10 @@
 package app.plainoss.speedometer.ui.gauge
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -55,8 +59,9 @@ fun LimitBar(model: GaugeModel, modifier: Modifier = Modifier) {
     val blank = model.speedMps == null || model.dimmed
     val fillTarget = if (blank) 0f else (minOf(value, limit?.toDouble() ?: value) / range).toFloat().coerceIn(0f, 1f)
     val overTarget = if (blank || limit == null) 0f else ((value.coerceAtMost(range) - limit) / range).toFloat().coerceAtLeast(0f)
-    val fill by animateFloatAsState(fillTarget, tween(SPEED_TWEEN_MS), label = "bar-fill")
-    val over by animateFloatAsState(overTarget, tween(SPEED_TWEEN_MS), label = "bar-over")
+    val reduced = rememberReducedMotion()
+    val fill by animateFloatAsState(fillTarget, if (reduced) snap() else tween(SPEED_TWEEN_MS), label = "bar-fill")
+    val over by animateFloatAsState(overTarget, if (reduced) snap() else tween(SPEED_TWEEN_MS), label = "bar-over")
 
     Column(modifier) {
         // The label sits over the limit mark; the "+N over" tag at the end. When both are shown
@@ -79,8 +84,8 @@ fun LimitBar(model: GaugeModel, modifier: Modifier = Modifier) {
                 Box(Modifier.layoutId(TAG_ID)) {
                     androidx.compose.animation.AnimatedVisibility(
                         visible = model.over && !blank,
-                        enter = fadeIn() + slideInVertically { it / 4 },
-                        exit = fadeOut() + slideOutVertically { it / 4 },
+                        enter = if (reduced) EnterTransition.None else fadeIn() + slideInVertically { it / 4 },
+                        exit = if (reduced) ExitTransition.None else fadeOut() + slideOutVertically { it / 4 },
                     ) {
                         Text(
                             text = stringResource(R.string.over_by, format.int(model.overBy)),

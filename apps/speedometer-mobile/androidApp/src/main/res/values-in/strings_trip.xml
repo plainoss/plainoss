@@ -17,13 +17,13 @@
     <string name="summary_keep">Simpan saja</string>
     <string name="summary_discard_title">Buang perjalanan ini?</string>
     <string name="summary_delete_title">Hapus perjalanan ini?</string>
-    <string name="summary_confirm_body">Perjalanan akan hilang dari ponsel ini. Tindakan ini tidak dapat diurungkan.</string>
+    <string name="summary_confirm_body">Perjalanan akan hilang dari perangkat ini. Tindakan ini tidak dapat diurungkan.</string>
     <string name="summary_saved">Disimpan</string>
     <string name="summary_trivial_title">Perjalanan sangat singkat</string>
     <string name="summary_trivial_body">Kurang dari 50 m atau 10 detik bergerak. Mungkin tidak perlu disimpan.</string>
     <string name="summary_history_off">Riwayat perjalanan nonaktif, jadi perjalanan ini tidak akan disimpan.</string>
-    <string name="summary_on_device">Hanya disimpan di ponsel ini</string>
-    <string name="trip_not_found">Perjalanan ini sudah tidak ada di ponsel ini.</string>
+    <string name="summary_on_device">Hanya disimpan di perangkat ini</string>
+    <string name="trip_not_found">Perjalanan ini sudah tidak ada di perangkat ini.</string>
     <string name="chart_legend_speed">Kecepatan</string>
     <string name="chart_legend_range">Rentang</string>
     <string name="chart_legend_over">Melebihi batas</string>
@@ -34,9 +34,9 @@
     <string name="chart_description_over">Melebihi batas selama %1$s.</string>
     <string name="chart_empty">Tidak ada kecepatan yang terekam</string>
     <string name="history_title">Riwayat</string>
-    <string name="history_subtitle">Hanya di ponsel ini · tanpa akun, tanpa cloud</string>
+    <string name="history_subtitle">Hanya di perangkat ini · tanpa akun, tanpa cloud</string>
     <string name="history_empty_title">Belum ada perjalanan</string>
-    <string name="history_empty_body">Perjalanan yang selesai muncul di sini. Semuanya tetap di ponsel ini.</string>
+    <string name="history_empty_body">Perjalanan yang selesai muncul di sini. Semuanya tetap di perangkat ini.</string>
     <string name="history_off">Riwayat perjalanan nonaktif. Perjalanan baru tidak disimpan.</string>
     <string name="history_delete_all">Hapus semua</string>
     <plurals name="history_delete_all_title">
@@ -52,4 +52,5 @@
     <string name="duration_minutes">%1$s mnt</string>
     <string name="duration_hours_minutes">%1$s j %2$s mnt</string>
     <string name="duration_seconds">%1$s dtk</string>
+    <string name="over_limit_badge">Lebih</string>
 </resources>

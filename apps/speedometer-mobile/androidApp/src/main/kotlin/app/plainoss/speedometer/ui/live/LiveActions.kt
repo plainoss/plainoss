@@ -52,6 +52,7 @@ import app.plainoss.speedometer.ui.components.AppIcons
 import app.plainoss.speedometer.ui.components.Badge
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
 import app.plainoss.speedometer.ui.format.uppercase
+import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
 
@@ -257,7 +258,7 @@ private fun tripWidths(state: SpeedState): TripWidths {
 
 private const val SAMPLE_DISTANCE_M = 888_800.0
 private val TitleStyle = LabelStyle.copy(fontSize = 16.sp)
-private val SubtitleStyle = TextStyle(fontSize = 12.sp)
+private val SubtitleStyle = TextStyle(fontSize = 12.sp, fontFeatureSettings = "tnum")
 private val BadgeStyle = LabelStyle.copy(fontSize = 11.sp, letterSpacing = 0.9.sp)
 private val CompactStyle = LabelStyle.copy(fontSize = 13.sp)
 
@@ -277,8 +278,7 @@ private fun ActionButton(
         modifier = modifier
             .heightIn(min = minHeight)
             .clip(shape)
-            .background(colors.surface1)
-            .border(1.dp, if (primary) colors.amber.copy(alpha = 0.45f) else colors.line, shape)
+            .background(if (primary) colors.surface2 else colors.surface1)
             .clickable(onClick = onClick)
             .clearAndSetSemantics {
                 contentDescription = description
@@ -366,7 +366,8 @@ private fun CompactTripButton(state: SpeedState, onClick: () -> Unit, modifier: 
 @Composable
 private fun RecordDot(recording: Boolean, live: Boolean, padStart: Boolean = true) {
     val colors = SpeedTheme.colors
-    val alpha = if (live) {
+    val reduced = rememberReducedMotion()
+    val alpha = if (live && !reduced) {
         val transition = rememberInfiniteTransition(label = "rec-blink")
         val value by transition.animateFloat(1f, 0.25f, infiniteRepeatable(tween(800), RepeatMode.Reverse), label = "rec-alpha")
         value

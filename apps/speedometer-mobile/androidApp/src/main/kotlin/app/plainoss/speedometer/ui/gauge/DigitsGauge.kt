@@ -7,6 +7,7 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -29,7 +30,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -40,7 +40,6 @@ import app.plainoss.speedometer.format.SpeedFormat
 import app.plainoss.speedometer.gauge.GaugeModel
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
 import app.plainoss.speedometer.ui.format.spokenSpeed
-import app.plainoss.speedometer.ui.format.uppercase
 import app.plainoss.speedometer.ui.theme.DigitAdvanceEm
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.NumeralStyle
@@ -125,10 +124,10 @@ fun DigitsGauge(
             }
             if (showUnit) {
                 Text(
-                    text = format.speedSymbol(model.unit).uppercase(Locale.current),
+                    text = format.speedSymbol(model.unit),
                     modifier = Modifier.clearAndSetSemantics { },
                     color = if (model.dimmed || model.speed == null) colors.dim else colors.muted,
-                    style = LabelStyle.copy(fontSize = unitFont, letterSpacing = 1.6.sp),
+                    style = LabelStyle.copy(fontSize = unitFont, letterSpacing = 0.6.sp),
                     maxLines = 1,
                 )
             }
@@ -142,7 +141,7 @@ fun animatedSpeed(target: Int?): Int {
     val anim = remember { Animatable(target?.toFloat() ?: 0f) }
     var hadValue by remember { mutableStateOf(target != null) }
     val reduced = rememberReducedMotion()
-    LaunchedEffect(target) {
+    LaunchedEffect(target, reduced) {
         if (target == null) {
             hadValue = false
             return@LaunchedEffect
@@ -159,8 +158,11 @@ fun animatedSpeed(target: Int?): Int {
 
 @Composable
 internal fun animatedColor(target: Color): Color {
+    val reduced = rememberReducedMotion()
     val anim = remember { Animatable(target) }
-    LaunchedEffect(target) { anim.animateTo(target, tween(SPEED_TWEEN_MS)) }
+    LaunchedEffect(target, reduced) {
+        if (reduced) anim.snapTo(target) else anim.animateTo(target, tween(SPEED_TWEEN_MS))
+    }
     return anim.value
 }
 

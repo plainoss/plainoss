@@ -37,4 +37,5 @@
     <string name="action_done">হয়ে গেছে</string>
     <string name="action_open_settings">সেটিংস খুলুন</string>
     <string name="action_try_again">আবার চেষ্টা করুন</string>
+    <string name="action_undo">আনডু</string>
 </resources>

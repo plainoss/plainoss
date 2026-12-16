@@ -48,6 +48,7 @@ import app.plainoss.speedometer.ui.components.StatTile
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
+import app.plainoss.speedometer.ui.theme.TabularNumbers
 
 /** The chart, its legend and the stats of [trip]; shared by the summary and trip detail. */
 @Composable
@@ -108,7 +109,7 @@ fun TripReport(trip: TripSummary, unit: SpeedUnit, modifier: Modifier = Modifier
             Text(
                 stringResource(R.string.summary_over_limit_time, format.duration(trip.overLimitMs)),
                 color = colors.red,
-                fontSize = 14.sp,
+                style = TabularNumbers.copy(fontSize = 14.sp),
                 modifier = Modifier.padding(start = 4.dp, top = 2.dp),
             )
         }

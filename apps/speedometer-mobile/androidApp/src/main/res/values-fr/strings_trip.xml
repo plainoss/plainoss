@@ -17,13 +17,13 @@
     <string name="summary_keep">Garder</string>
     <string name="summary_discard_title">Ne pas garder ce trajet ?</string>
     <string name="summary_delete_title">Supprimer ce trajet ?</string>
-    <string name="summary_confirm_body">Il sera effacé de ce téléphone. Cette action est irréversible.</string>
+    <string name="summary_confirm_body">Il sera effacé de cet appareil. Cette action est irréversible.</string>
     <string name="summary_saved">Enregistré</string>
     <string name="summary_trivial_title">Trajet très court</string>
     <string name="summary_trivial_body">Moins de 50 m ou de 10 secondes en mouvement. Inutile de le garder, sans doute.</string>
     <string name="summary_history_off">L\'historique des trajets est désactivé : ce trajet ne sera pas conservé.</string>
-    <string name="summary_on_device">Stocké uniquement sur ce téléphone</string>
-    <string name="trip_not_found">Ce trajet n\'est plus sur ce téléphone.</string>
+    <string name="summary_on_device">Stocké uniquement sur cet appareil</string>
+    <string name="trip_not_found">Ce trajet n\'est plus sur cet appareil.</string>
     <string name="chart_legend_speed">Vitesse</string>
     <string name="chart_legend_range">Plage</string>
     <string name="chart_legend_over">Au-dessus de la limite</string>
@@ -34,9 +34,9 @@
     <string name="chart_description_over">Au-dessus de la limite pendant %1$s.</string>
     <string name="chart_empty">Aucune vitesse enregistrée</string>
     <string name="history_title">Historique</string>
-    <string name="history_subtitle">Sur ce téléphone uniquement · sans compte, sans cloud</string>
+    <string name="history_subtitle">Sur cet appareil uniquement · sans compte, sans cloud</string>
     <string name="history_empty_title">Aucun trajet pour l\'instant</string>
-    <string name="history_empty_body">Les trajets terminés s\'affichent ici. Ils restent sur ce téléphone.</string>
+    <string name="history_empty_body">Les trajets terminés s\'affichent ici. Ils restent sur cet appareil.</string>
     <string name="history_off">L\'historique des trajets est désactivé. Les nouveaux trajets ne sont pas enregistrés.</string>
     <string name="history_delete_all">Tout supprimer</string>
     <plurals name="history_delete_all_title">
@@ -54,4 +54,5 @@
     <string name="duration_minutes">%1$s min</string>
     <string name="duration_hours_minutes">%1$s h %2$s min</string>
     <string name="duration_seconds">%1$s s</string>
+    <string name="over_limit_badge">Excès</string>
 </resources>

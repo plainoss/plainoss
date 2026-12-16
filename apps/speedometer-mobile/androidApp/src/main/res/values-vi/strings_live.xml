@@ -20,7 +20,7 @@
     <string name="gauge_tape">Băng</string>
     <string name="gauge_ambient">Ánh màu</string>
     <string name="gauge_dot_description">Đồng hồ %1$s</string>
-    <string name="limit_label">GIỚI HẠN %1$s</string>
+    <string name="limit_label">Giới hạn %1$s</string>
     <string name="over_by">Vượt +%1$s</string>
     <string name="limit_bar_off_description">Cảnh báo tốc độ đang tắt. Đặt cảnh báo tốc độ.</string>
     <string name="limit_bar_description">Cảnh báo tốc độ ở %1$s. Đổi cảnh báo tốc độ.</string>
@@ -76,11 +76,11 @@
     <string name="alert_vibrate_summary">Hai lần rung ngắn khi bạn vượt giới hạn</string>
     <string name="alert_chime">Âm báo</string>
     <string name="alert_chime_summary">Một âm nhẹ, phát đè lên nhạc</string>
-    <string name="location_intro">Tốc độ của bạn, từ GPS.\nKhông có gì rời khỏi điện thoại.</string>
+    <string name="location_intro">Tốc độ của bạn, từ GPS.\nKhông có gì rời khỏi thiết bị.</string>
     <string name="location_allow">Cho phép truy cập vị trí</string>
     <string name="location_fine_print">Miễn phí và mã nguồn mở · Không quảng cáo · Không cần tài khoản</string>
     <string name="location_denied_title">Cần vị trí để đo tốc độ</string>
-    <string name="location_denied_text">Speedometer đọc tốc độ từ GPS, nên không có vị trí thì không có gì để hiển thị. Vị trí của bạn không bao giờ rời khỏi điện thoại này.</string>
+    <string name="location_denied_text">Speedometer đọc tốc độ từ GPS, nên không có vị trí thì không có gì để hiển thị. Vị trí của bạn không bao giờ rời khỏi thiết bị này.</string>
     <string name="location_approximate_title">Cần vị trí chính xác để đo tốc độ</string>
     <string name="location_approximate_text">Vị trí gần đúng chỉ chính xác trong vài ki-lô-mét, quá thô để đo tốc độ. Hãy chọn “Chính xác” khi Android hỏi.</string>
     <string name="tape_in_10_s">Sau 10 giây</string>
@@ -99,4 +99,6 @@
     <string name="trip_resume">Tiếp tục</string>
     <string name="trip_end">Kết thúc</string>
     <string name="trip_resume_description">Tiếp tục chuyến đi, đã ghi %1$s</string>
+    <string name="stats_max_reset_done">Đã đặt lại tốc độ tối đa</string>
+    <string name="speed_only_exit">Hiện điều khiển</string>
 </resources>

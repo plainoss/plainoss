@@ -37,4 +37,5 @@
     <string name="action_done">Bitti</string>
     <string name="action_open_settings">Ayarları aç</string>
     <string name="action_try_again">Tekrar dene</string>
+    <string name="action_undo">Geri al</string>
 </resources>

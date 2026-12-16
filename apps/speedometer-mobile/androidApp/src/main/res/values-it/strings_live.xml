@@ -20,7 +20,7 @@
     <string name="gauge_tape">Nastro</string>
     <string name="gauge_ambient">Ambiente</string>
     <string name="gauge_dot_description">Indicatore %1$s</string>
-    <string name="limit_label">LIMITE %1$s</string>
+    <string name="limit_label">Limite %1$s</string>
     <string name="over_by">+%1$s oltre</string>
     <string name="limit_bar_off_description">Avviso di velocità disattivato. Imposta avviso di velocità.</string>
     <string name="limit_bar_description">Avviso di velocità a %1$s. Cambia avviso di velocità.</string>
@@ -76,11 +76,11 @@
     <string name="alert_vibrate_summary">Due brevi impulsi quando superi il limite</string>
     <string name="alert_chime">Segnale acustico</string>
     <string name="alert_chime_summary">Un suono leggero, anche sopra la musica</string>
-    <string name="location_intro">La tua velocità, dal GPS.\nNiente lascia il tuo telefono.</string>
+    <string name="location_intro">La tua velocità, dal GPS.\nNiente lascia il tuo dispositivo.</string>
     <string name="location_allow">Consenti posizione</string>
     <string name="location_fine_print">Gratis e open source · Niente pubblicità · Nessun account</string>
     <string name="location_denied_title">Per la velocità serve la posizione</string>
-    <string name="location_denied_text">Speedometer legge la velocità dal GPS, quindi senza posizione non ha nulla da mostrare. La tua posizione non lascia mai questo telefono.</string>
+    <string name="location_denied_text">Speedometer legge la velocità dal GPS, quindi senza posizione non ha nulla da mostrare. La tua posizione non lascia mai questo dispositivo.</string>
     <string name="location_approximate_title">Per la velocità serve la posizione esatta</string>
     <string name="location_approximate_text">La posizione approssimativa è precisa solo a qualche chilometro, troppo poco per misurare la velocità. Scegli “Precisa” quando Android te lo chiede.</string>
     <string name="tape_in_10_s">Fra 10 s</string>
@@ -103,4 +103,6 @@
     <string name="trip_resume">Riprendi</string>
     <string name="trip_end">Termina</string>
     <string name="trip_resume_description">Riprendi il viaggio, %1$s registrati</string>
+    <string name="stats_max_reset_done">Velocità max azzerata</string>
+    <string name="speed_only_exit">Mostra controlli</string>
 </resources>

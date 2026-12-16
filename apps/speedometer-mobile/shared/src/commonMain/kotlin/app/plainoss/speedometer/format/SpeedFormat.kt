@@ -31,7 +31,7 @@ data class FormatStrings(
  * Turns engine values into display text in the device language: localized unit symbols and
  * digits from [languageTag] (e.g. Arabic-Indic digits in Arabic). Not thread-safe: use on one thread.
  */
-class SpeedFormat(private val strings: FormatStrings, val languageTag: String) {
+class SpeedFormat(private val strings: FormatStrings, val languageTag: String, val rtl: Boolean = false) {
     private val numbers = LocaleNumbers(languageTag)
 
     /** A whole number without grouping, e.g. the speed digits. */
@@ -97,10 +97,16 @@ class SpeedFormat(private val strings: FormatStrings, val languageTag: String) {
     /** "284° W". */
     fun heading(degrees: Double): String {
         val name = strings.compass.getOrElse(Geo.compassIndex(degrees, 8)) { "" }
-        return fill(strings.heading, int(Geo.normalizeDeg(degrees).roundToInt() % 360), name)
+        val formatted = fill(strings.heading, int(Geo.normalizeDeg(degrees).roundToInt() % 360), name)
+        return if (rtl && name.hasLatin()) "\u2066$formatted\u2069" else formatted
     }
 
-    fun withUnit(number: String, symbol: String): String = fill(strings.valueUnit, number, symbol)
+    fun withUnit(number: String, symbol: String): String {
+        val formatted = fill(strings.valueUnit, number, symbol)
+        return if (rtl && symbol.hasLatin()) "\u2066$formatted\u2069" else formatted
+    }
+
+    private fun String.hasLatin(): Boolean = any { it in 'A'..'Z' || it in 'a'..'z' }
 
     companion object {
         /** Shown instead of digits when there is no speed. */

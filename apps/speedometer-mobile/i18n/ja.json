@@ -87,10 +87,7 @@
     "action_open_settings": "設定を開く",
     "action_try_again": "再試行",
     "hud_hint_title": "ガラスに映ったときに正しく読めるよう、数字は反転しています",
-    "hud_hint_text": {
-      "android": "フロントガラスの下にスマホを平らに置く · ダブルタップで反転を解除",
-      "ios": "フロントガラスの下に端末を平らに置く · ダブルタップで反転を解除"
-    },
+    "hud_hint_text": "フロントガラスの下に端末を水平に置きます · 反転解除は下の「ミラー」をタップ",
     "hud_mirror_on": "反転: オン",
     "hud_mirror_off": "反転: オフ",
     "hud_mirror": "数字を反転",
@@ -175,17 +172,11 @@
     "alert_vibrate_summary": "超過すると短く 2 回振動",
     "alert_chime": "チャイム",
     "alert_chime_summary": "音楽の上に流れる控えめな音",
-    "location_intro": {
-      "android": "GPS で測るあなたの速度。\nデータはスマホの外に出ません。",
-      "ios": "GPS で測るあなたの速度。\nデータは端末の外に出ません。"
-    },
+    "location_intro": "GPS で測るあなたの速度。\nデータは端末の外に出ません。",
     "location_allow": "位置情報を許可",
     "location_fine_print": "無料・オープンソース · 広告なし · アカウント不要",
     "location_denied_title": "速度の表示には位置情報が必要です",
-    "location_denied_text": {
-      "android": "Speedometer は GPS から速度を読み取るため、位置情報がないと何も表示できません。位置情報がこのスマホの外に出ることはありません。",
-      "ios": "Speedometer は GPS から速度を読み取るため、位置情報がないと何も表示できません。位置情報がこの端末の外に出ることはありません。"
-    },
+    "location_denied_text": "Speedometer は GPS から速度を読み取るため、位置情報がないと何も表示できません。位置情報がこの端末の外に出ることはありません。",
     "location_approximate_title": "速度の表示には正確な位置情報が必要です",
     "location_approximate_text": {
       "android": "おおよその位置情報は数キロ単位の精度しかなく、速度の測定には粗すぎます。Android で確認されたら「正確」を選んでください。",
@@ -207,7 +198,10 @@
     "settings_title": "設定",
     "settings_display": "表示",
     "settings_units": "単位",
-    "settings_unit_knots": "ノット",
+    "settings_unit_knots": {
+      "android": "ノット",
+      "ios": "kn"
+    },
     "settings_gps_note": "GPS の速度は通常、車のスピードメーターより少し低く表示されます。車のメーターは高めに表示されるよう設計されているためです。",
     "settings_gauge_style": "メーターのスタイル",
     "settings_gauge_style_description": "%1$s スタイル",
@@ -232,10 +226,7 @@
     "settings_auto_pause": "自動一時停止",
     "settings_auto_pause_summary": "信号待ちや渋滞では時間を止める",
     "settings_save_history": "走行履歴を保存",
-    "settings_save_history_summary": {
-      "android": "終了した走行をこのスマホに保存",
-      "ios": "終了した走行をこの端末に保存"
-    },
+    "settings_save_history_summary": "終了した走行をこの端末に保存",
     "settings_float": "Float",
     "settings_float_battery_title": "Float を動作させ続ける",
     "settings_float_battery_body": "一部のスマホでは、電池を節約するためにバックグラウンドのアプリが終了され、Float や走行の記録が止まることがあります。その場合は Speedometer の電池設定を開き、「制限なし」(機種によっては「最適化しない」)を選んでください。",
@@ -244,14 +235,8 @@
     "settings_float_battery_open": "電池の設定を開く",
     "settings_about": "情報",
     "settings_about_privacy": "情報とプライバシー",
-    "settings_about_summary": {
-      "android": "広告なし、アカウント不要、データはスマホの外に出ません",
-      "ios": "広告なし、アカウント不要、データは端末の外に出ません"
-    },
-    "settings_privacy": {
-      "android": "位置情報は GPS から読み取り、このスマホ内で処理されます。何かがアップロードされることは一切ありません。広告なし、トラッキングなし、アカウント不要。走行記録は削除するまで端末内に保存されます。",
-      "ios": "位置情報は GPS から読み取り、この端末内で処理されます。何かがアップロードされることは一切ありません。広告なし、トラッキングなし、アカウント不要。走行記録は削除するまで端末内に保存されます。"
-    },
+    "settings_about_summary": "広告なし、アカウント不要、データは端末の外に出ません",
+    "settings_privacy": "位置情報は GPS から読み取り、この端末内で処理されます。何かがアップロードされることは一切ありません。広告なし、トラッキングなし、アカウント不要。走行記録は削除するまで端末内に保存されます。",
     "settings_version": "バージョン %1$s",
     "settings_license": "ライセンス",
     "settings_source": "ソースコード",
@@ -273,22 +258,13 @@
     "summary_keep": "残す",
     "summary_discard_title": "この走行を破棄しますか？",
     "summary_delete_title": "この走行を削除しますか？",
-    "summary_confirm_body": {
-      "android": "このスマホから削除されます。元に戻すことはできません。",
-      "ios": "この端末から削除されます。元に戻すことはできません。"
-    },
+    "summary_confirm_body": "この端末から削除されます。元に戻すことはできません。",
     "summary_saved": "保存済み",
     "summary_trivial_title": "とても短い走行",
     "summary_trivial_body": "走行が 50 m 未満または 10 秒未満です。保存する必要はなさそうです。",
     "summary_history_off": "走行履歴がオフのため、この走行は保存されません。",
-    "summary_on_device": {
-      "android": "このスマホにのみ保存",
-      "ios": "この端末にのみ保存"
-    },
-    "trip_not_found": {
-      "android": "この走行はもうこのスマホにありません。",
-      "ios": "この走行はもうこの端末にありません。"
-    },
+    "summary_on_device": "この端末にのみ保存",
+    "trip_not_found": "この走行はもうこの端末にありません。",
     "chart_legend_speed": "速度",
     "chart_legend_range": "範囲",
     "chart_legend_over": "制限超過",
@@ -299,15 +275,9 @@
     "chart_description_over": "制限超過 %1$s。",
     "chart_empty": "速度の記録なし",
     "history_title": "履歴",
-    "history_subtitle": {
-      "android": "このスマホのみ · アカウントもクラウドもなし",
-      "ios": "この端末のみ · アカウントもクラウドもなし"
-    },
+    "history_subtitle": "この端末のみ · アカウントもクラウドもなし",
     "history_empty_title": "まだ走行記録はありません",
-    "history_empty_body": {
-      "android": "終了した走行がここに表示されます。データはこのスマホに残ります。",
-      "ios": "終了した走行がここに表示されます。データはこの端末に残ります。"
-    },
+    "history_empty_body": "終了した走行がここに表示されます。データはこの端末に残ります。",
     "history_off": "走行履歴はオフです。新しい走行は保存されません。",
     "history_delete_all": "すべて削除",
     "history_delete_all_title": {
@@ -331,6 +301,10 @@
     },
     "trip_resume": "再開",
     "trip_end": "終了",
-    "trip_resume_description": "記録を再開、%1$s を記録済み"
+    "trip_resume_description": "記録を再開、%1$s を記録済み",
+    "action_undo": "元に戻す",
+    "stats_max_reset_done": "最高速度をリセットしました",
+    "speed_only_exit": "コントロールを表示",
+    "over_limit_badge": "超過"
   }
 }

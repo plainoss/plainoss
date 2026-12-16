@@ -1,6 +1,8 @@
 package app.plainoss.speedometer.ui.live
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
@@ -35,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -55,6 +58,8 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.plainoss.foundation.WindowWidthClass
+import app.plainoss.foundation.compose.rememberWindowWidthClass
 import app.plainoss.speedometer.R
 import app.plainoss.speedometer.SpeedUi
 import app.plainoss.speedometer.SpeedUiActions
@@ -71,10 +76,13 @@ import app.plainoss.speedometer.ui.gauge.Gauge
 import app.plainoss.speedometer.ui.gauge.LimitBar
 import app.plainoss.speedometer.ui.gauge.SPEED_DIGITS_TAG
 import app.plainoss.speedometer.ui.gauge.labelRes
+import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.gauge.usesLimitBar
 import app.plainoss.speedometer.ui.onboarding.LocationCardActions
 import app.plainoss.speedometer.ui.onboarding.LocationGateLayout
+import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
+import app.plainoss.speedometer.ui.theme.TabularNumbers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 
@@ -115,6 +123,7 @@ fun LiveScreen(
     hudAvailable: Boolean = true,
 ) {
     val colors = SpeedTheme.colors
+    val widthClass = rememberWindowWidthClass()
     var sheet by rememberSaveable { mutableStateOf(LiveSheet.None) }
     var toast by remember { mutableStateOf<String?>(null) }
     val speedOnlyHint = stringResource(R.string.speed_only_hint)
@@ -123,7 +132,7 @@ fun LiveScreen(
     KeepScreenOn(ui.app.keepScreenOn)
 
     BoxWithConstraints(modifier.fillMaxSize().background(colors.background).testTag(LIVE_SCREEN_TAG)) {
-        val landscape = maxWidth > maxHeight
+        val landscape = maxWidth > maxHeight || widthClass != WindowWidthClass.Compact && maxWidth >= maxHeight
         if (gated) {
             LocationGateLayout(
                 gate = ui.location,
@@ -139,7 +148,7 @@ fun LiveScreen(
                 onStyle = actions::setGaugeStyle,
                 onLongPress = { sheet = LiveSheet.Alert },
                 onSwipeUp = { sheet = LiveSheet.Stats },
-                onTap = { if (ui.app.speedOnly) toast = speedOnlyHint },
+                onTap = { if (ui.app.speedOnly) sheet = LiveSheet.Stats },
             )
             val onTrip = {
                 if (ui.speed.trip.status == TripStatus.Idle) toast = tripStarted
@@ -163,6 +172,7 @@ fun LiveScreen(
             state = ui.speed,
             speedOnly = ui.app.speedOnly,
             onResetMax = actions::resetMax,
+            onRestoreMax = actions::restoreMax,
             onSpeedOnly = { on ->
                 actions.setSpeedOnly(on)
                 if (on) {
@@ -233,6 +243,11 @@ private fun PortraitLive(c: LiveContent) {
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
             )
             StatsHandle(c.onStats)
+        } else {
+            SpeedOnlyControlsBar(
+                onStats = c.onStats,
+                onShowControls = { c.actions.setSpeedOnly(false) },
+            )
         }
     }
 }
@@ -272,8 +287,50 @@ private fun LandscapeLive(c: LiveContent) {
                         minHeight = 52.dp,
                         singleRow = true,
                     )
+                    StatsHandle(c.onStats)
                 }
             }
+        }
+        if (speedOnly) {
+            SpeedOnlyControlsBar(
+                onStats = c.onStats,
+                onShowControls = { c.actions.setSpeedOnly(false) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun SpeedOnlyControlsBar(onStats: () -> Unit, onShowControls: () -> Unit) {
+    val colors = SpeedTheme.colors
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .background(colors.surface1.copy(alpha = 0.85f))
+                .clickable(onClick = onStats)
+                .padding(horizontal = 18.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(stringResource(R.string.stats_handle), style = LabelStyle.copy(fontSize = 13.sp), color = colors.ink)
+        }
+        Box(
+            Modifier
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .background(colors.surface1.copy(alpha = 0.85f))
+                .clickable(onClick = onShowControls)
+                .padding(horizontal = 18.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(stringResource(R.string.speed_only_exit), style = LabelStyle.copy(fontSize = 13.sp), color = colors.amber)
         }
     }
 }
@@ -291,8 +348,11 @@ private fun GaugeArea(c: LiveContent, modifier: Modifier) {
     val handlers by rememberUpdatedState(c.gauge)
     val swipeUpPx = with(LocalDensity.current) { 48.dp.toPx() }
 
-    LaunchedEffect(style) {
-        if (pager.currentPage != style.ordinal && !pager.isScrollInProgress) pager.animateScrollToPage(style.ordinal)
+    val reduced = rememberReducedMotion()
+    LaunchedEffect(style, reduced) {
+        if (pager.currentPage != style.ordinal && !pager.isScrollInProgress) {
+            if (reduced) pager.scrollToPage(style.ordinal) else pager.animateScrollToPage(style.ordinal)
+        }
     }
     LaunchedEffect(pager) {
         snapshotFlow { pager.settledPage }.drop(1).collect { page -> onStyle(styles[page]) }
@@ -356,7 +416,7 @@ private fun PageDots(current: GaugeStyle, onSelect: (GaugeStyle) -> Unit) {
             val label = stringResource(R.string.gauge_dot_description, stringResource(style.labelRes()))
             Box(
                 Modifier
-                    .size(width = 36.dp, height = 48.dp)
+                    .size(48.dp)
                     .clickable { onSelect(style) }
                     .semantics {
                         contentDescription = label
@@ -367,7 +427,7 @@ private fun PageDots(current: GaugeStyle, onSelect: (GaugeStyle) -> Unit) {
                         val h = 6.dp.toPx()
                         val w = if (selected) 18.dp.toPx() else h
                         drawRoundRect(
-                            if (selected) colors.amber else colors.surface3,
+                            if (selected) colors.amber else colors.dim,
                             Offset((size.width - w) / 2, (size.height - h) / 2),
                             Size(w, h),
                             CornerRadius(h / 2),
@@ -397,7 +457,7 @@ private fun StatusLine(ui: SpeedUi, onOpenLocationSettings: () -> Unit) {
                 } else {
                     stringResource(R.string.gps_finding)
                 }
-                Text(text, color = colors.muted, fontSize = 13.sp)
+                Text(text, style = TabularNumbers.copy(fontSize = 13.sp), color = colors.muted)
             }
             state.dimmed -> Text(stringResource(R.string.gps_signal_lost), color = colors.amber, fontSize = 13.sp)
         }
@@ -482,7 +542,13 @@ private fun LiveToast(text: String?, onDone: () -> Unit, modifier: Modifier = Mo
             done()
         }
     }
-    AnimatedVisibility(visible = text != null, modifier = modifier, enter = fadeIn(), exit = fadeOut()) {
+    val reduced = rememberReducedMotion()
+    AnimatedVisibility(
+        visible = text != null,
+        modifier = modifier,
+        enter = if (reduced) EnterTransition.None else fadeIn(),
+        exit = if (reduced) ExitTransition.None else fadeOut(),
+    ) {
         Text(
             text = text.orEmpty(),
             modifier = Modifier

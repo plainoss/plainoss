@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import app.plainoss.foundation.compose.rememberReducedMotion as observePlatformReducedMotion
 import app.plainoss.speedometer.BuildConfig
 import app.plainoss.speedometer.R
 import app.plainoss.speedometer.ui.settings.SETTINGS_BATTERY_TAG
@@ -49,12 +50,7 @@ object AndroidSpeedPlatform : SpeedPlatform {
     override val floatSettings: (@Composable () -> Unit) = { BatteryCard() }
 
     @Composable
-    override fun reducedMotion(): Boolean {
-        val context = LocalContext.current
-        return remember(context) {
-            Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
-        }
-    }
+    override fun reducedMotion(): Boolean = observePlatformReducedMotion()
 
     @Composable
     override fun KeepScreenOn(enabled: Boolean) = app.plainoss.speedometer.ui.components.KeepScreenOn(enabled)

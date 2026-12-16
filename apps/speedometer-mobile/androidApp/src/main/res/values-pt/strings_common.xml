@@ -40,4 +40,5 @@
     <string name="action_done">Concluído</string>
     <string name="action_open_settings">Abrir configurações</string>
     <string name="action_try_again">Tentar de novo</string>
+    <string name="action_undo">Desfazer</string>
 </resources>

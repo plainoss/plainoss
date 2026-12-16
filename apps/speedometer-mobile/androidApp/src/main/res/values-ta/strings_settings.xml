@@ -26,7 +26,7 @@
     <string name="settings_auto_pause">தானியங்கு இடைநிறுத்தம்</string>
     <string name="settings_auto_pause_summary">சிக்னல்களிலும் நெரிசலிலும் நேரத்தை நிறுத்தும்</string>
     <string name="settings_save_history">பயண வரலாற்றைச் சேமி</string>
-    <string name="settings_save_history_summary">முடிந்த பயணங்களை இந்த மொபைலில் வைத்திரு</string>
+    <string name="settings_save_history_summary">முடிந்த பயணங்களை இந்தச் சாதனத்தில் வைத்திரு</string>
     <string name="settings_float">Float</string>
     <string name="settings_float_battery_title">Float-ஐ இயங்க வை</string>
     <string name="settings_float_battery_body">சில மொபைல்கள் பேட்டரியைச் சேமிக்கப் பின்னணியில் உள்ள ஆப்ஸை மூடுகின்றன, இதனால் Float மற்றும் பயணப் பதிவு நின்றுவிடலாம். அப்படி நடந்தால், Speedometer-இன் பேட்டரி அமைப்புகளைத் திறந்து “கட்டுப்பாடற்றது” என்பதைத் தேர்ந்தெடுக்கவும் (சில மொபைல்களில்: “மேம்படுத்த வேண்டாம்”).</string>
@@ -35,8 +35,8 @@
     <string name="settings_float_battery_open">பேட்டரி அமைப்புகளைத் திற</string>
     <string name="settings_about">அறிமுகம்</string>
     <string name="settings_about_privacy">அறிமுகம் &amp; தனியுரிமை</string>
-    <string name="settings_about_summary">விளம்பரங்கள் இல்லை, கணக்கு இல்லை, எதுவும் மொபைலை விட்டு வெளியேறாது</string>
-    <string name="settings_privacy">இருப்பிடம் GPS-இலிருந்து படிக்கப்பட்டு இந்த மொபைலிலேயே செயலாக்கப்படுகிறது. எதுவும் ஒருபோதும் பதிவேற்றப்படுவதில்லை. விளம்பரங்கள் இல்லை, கண்காணிப்பு இல்லை, கணக்கு இல்லை. நீங்கள் நீக்கும் வரை பயணங்கள் சாதனச் சேமிப்பகத்திலேயே இருக்கும்.</string>
+    <string name="settings_about_summary">விளம்பரங்கள் இல்லை, கணக்கு இல்லை, எதுவும் சாதனத்தை விட்டு வெளியேறாது</string>
+    <string name="settings_privacy">இருப்பிடம் GPS-இலிருந்து படிக்கப்பட்டு இந்தச் சாதனத்திலேயே செயலாக்கப்படுகிறது. எதுவும் ஒருபோதும் பதிவேற்றப்படுவதில்லை. விளம்பரங்கள் இல்லை, கண்காணிப்பு இல்லை, கணக்கு இல்லை. நீங்கள் நீக்கும் வரை பயணங்கள் சாதனச் சேமிப்பகத்திலேயே இருக்கும்.</string>
     <string name="settings_version">பதிப்பு %1$s</string>
     <string name="settings_license">உரிமம்</string>
     <string name="settings_source">மூலக் குறியீடு</string>

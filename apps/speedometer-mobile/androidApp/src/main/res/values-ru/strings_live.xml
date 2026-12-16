@@ -20,7 +20,7 @@
     <string name="gauge_tape">Лента</string>
     <string name="gauge_ambient">Фон</string>
     <string name="gauge_dot_description">Вид «%1$s»</string>
-    <string name="limit_label">ЛИМИТ %1$s</string>
+    <string name="limit_label">Лимит %1$s</string>
     <string name="over_by">+%1$s сверх</string>
     <string name="limit_bar_off_description">Оповещение о скорости выключено. Задать оповещение.</string>
     <string name="limit_bar_description">Оповещение о скорости: %1$s. Изменить оповещение.</string>
@@ -76,11 +76,11 @@
     <string name="alert_vibrate_summary">Два коротких импульса при превышении</string>
     <string name="alert_chime">Звук</string>
     <string name="alert_chime_summary">Мягкий сигнал, слышен поверх музыки</string>
-    <string name="location_intro">Ваша скорость по GPS.\nДанные не покидают телефон.</string>
+    <string name="location_intro">Ваша скорость по GPS.\nДанные не покидают устройство.</string>
     <string name="location_allow">Разрешить геолокацию</string>
     <string name="location_fine_print">Бесплатно и с открытым кодом · Без рекламы · Без аккаунта</string>
     <string name="location_denied_title">Для скорости нужна геолокация</string>
-    <string name="location_denied_text">Speedometer определяет скорость по GPS, поэтому без геолокации ему нечего показать. Ваше местоположение никогда не покидает этот телефон.</string>
+    <string name="location_denied_text">Speedometer определяет скорость по GPS, поэтому без геолокации ему нечего показать. Ваше местоположение никогда не покидает это устройство.</string>
     <string name="location_approximate_title">Нужна точная геолокация</string>
     <string name="location_approximate_text">Приблизительное местоположение точно лишь до нескольких километров, этого мало для измерения скорости. Выберите «Точное», когда Android спросит.</string>
     <string name="tape_in_10_s">Через 10 с</string>
@@ -105,4 +105,6 @@
     <string name="trip_resume">Продолжить</string>
     <string name="trip_end">Завершить</string>
     <string name="trip_resume_description">Продолжить поездку, записано %1$s</string>
+    <string name="stats_max_reset_done">Максимум сброшен</string>
+    <string name="speed_only_exit">Показать элементы</string>
 </resources>

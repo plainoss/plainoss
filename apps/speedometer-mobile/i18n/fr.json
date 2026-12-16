@@ -84,10 +84,7 @@
     "action_open_settings": "Ouvrir les paramètres",
     "action_try_again": "Réessayer",
     "hud_hint_title": "Les chiffres sont inversés pour se lire correctement dans le pare-brise",
-    "hud_hint_text": {
-      "android": "Posez le téléphone à plat sous le pare-brise · appuyez deux fois pour désinverser",
-      "ios": "Posez l'appareil à plat sous le pare-brise · appuyez deux fois pour désinverser"
-    },
+    "hud_hint_text": "Posez l'appareil à plat sous le pare-brise · touchez Miroir ci-dessous",
     "hud_mirror_on": "Miroir : activé",
     "hud_mirror_off": "Miroir : désactivé",
     "hud_mirror": "Inverser les chiffres",
@@ -116,7 +113,7 @@
     "gauge_tape": "Bande",
     "gauge_ambient": "Ambiance",
     "gauge_dot_description": "Compteur %1$s",
-    "limit_label": "LIMITE %1$s",
+    "limit_label": "Limite %1$s",
     "over_by": "+%1$s au-dessus",
     "limit_bar_off_description": "Alerte de vitesse désactivée. Régler l'alerte de vitesse.",
     "limit_bar_description": "Alerte de vitesse à %1$s. Modifier l'alerte de vitesse.",
@@ -172,17 +169,11 @@
     "alert_vibrate_summary": "Deux impulsions brèves en cas de dépassement",
     "alert_chime": "Signal sonore",
     "alert_chime_summary": "Un son doux, audible par-dessus la musique",
-    "location_intro": {
-      "android": "Votre vitesse, par GPS.\nRien ne quitte votre téléphone.",
-      "ios": "Votre vitesse, par GPS.\nRien ne quitte votre appareil."
-    },
+    "location_intro": "Votre vitesse, par GPS.\nRien ne quitte votre appareil.",
     "location_allow": "Autoriser la localisation",
     "location_fine_print": "Gratuit et open source · Sans pub · Sans compte",
     "location_denied_title": "La vitesse a besoin de votre position",
-    "location_denied_text": {
-      "android": "Speedometer lit la vitesse grâce au GPS : sans localisation, il n'a rien à afficher. Votre position ne quitte jamais ce téléphone.",
-      "ios": "Speedometer lit la vitesse grâce au GPS : sans localisation, il n'a rien à afficher. Votre position ne quitte jamais cet appareil."
-    },
+    "location_denied_text": "Speedometer lit la vitesse grâce au GPS : sans localisation, il n'a rien à afficher. Votre position ne quitte jamais cet appareil.",
     "location_approximate_title": "La vitesse a besoin de la position exacte",
     "location_approximate_text": {
       "android": "La position approximative n'est précise qu'à quelques kilomètres près, trop peu pour mesurer la vitesse. Choisissez « Précise » quand Android vous le demande.",
@@ -208,7 +199,10 @@
     "settings_title": "Paramètres",
     "settings_display": "Affichage",
     "settings_units": "Unités",
-    "settings_unit_knots": "nœuds",
+    "settings_unit_knots": {
+      "android": "nœuds",
+      "ios": "nd"
+    },
     "settings_gps_note": "La vitesse GPS est en général un peu inférieure à celle du compteur de la voiture : les compteurs surestiment volontairement.",
     "settings_gauge_style": "Style du compteur",
     "settings_gauge_style_description": "Style de compteur %1$s",
@@ -233,10 +227,7 @@
     "settings_auto_pause": "Pause auto",
     "settings_auto_pause_summary": "Arrêter le chrono aux feux et dans les bouchons",
     "settings_save_history": "Enregistrer l'historique des trajets",
-    "settings_save_history_summary": {
-      "android": "Garder les trajets terminés sur ce téléphone",
-      "ios": "Garder les trajets terminés sur cet appareil"
-    },
+    "settings_save_history_summary": "Garder les trajets terminés sur cet appareil",
     "settings_float": "Float",
     "settings_float_battery_title": "Garder Float actif",
     "settings_float_battery_body": "Certains téléphones ferment les applis en arrière-plan pour économiser la batterie, ce qui peut arrêter Float et l'enregistrement des trajets. Dans ce cas, ouvrez les paramètres de batterie de Speedometer et choisissez « Non restreinte » (sur certains téléphones : « Ne pas optimiser »).",
@@ -245,14 +236,8 @@
     "settings_float_battery_open": "Ouvrir les paramètres de batterie",
     "settings_about": "À propos",
     "settings_about_privacy": "À propos et confidentialité",
-    "settings_about_summary": {
-      "android": "Sans pub, sans compte, rien ne quitte votre téléphone",
-      "ios": "Sans pub, sans compte, rien ne quitte votre appareil"
-    },
-    "settings_privacy": {
-      "android": "La position est lue par GPS et traitée sur ce téléphone. Rien n'est jamais envoyé. Sans pub, sans suivi, sans compte. Les trajets restent dans le stockage de l'appareil jusqu'à ce que vous les supprimiez.",
-      "ios": "La position est lue par GPS et traitée sur cet appareil. Rien n'est jamais envoyé. Sans pub, sans suivi, sans compte. Les trajets restent dans le stockage de l'appareil jusqu'à ce que vous les supprimiez."
-    },
+    "settings_about_summary": "Sans pub, sans compte, rien ne quitte votre appareil",
+    "settings_privacy": "La position est lue par GPS et traitée sur cet appareil. Rien n'est jamais envoyé. Sans pub, sans suivi, sans compte. Les trajets restent dans le stockage de l'appareil jusqu'à ce que vous les supprimiez.",
     "settings_version": "Version %1$s",
     "settings_license": "Licence",
     "settings_source": "Code source",
@@ -274,22 +259,13 @@
     "summary_keep": "Garder",
     "summary_discard_title": "Ne pas garder ce trajet ?",
     "summary_delete_title": "Supprimer ce trajet ?",
-    "summary_confirm_body": {
-      "android": "Il sera effacé de ce téléphone. Cette action est irréversible.",
-      "ios": "Il sera effacé de cet appareil. Cette action est irréversible."
-    },
+    "summary_confirm_body": "Il sera effacé de cet appareil. Cette action est irréversible.",
     "summary_saved": "Enregistré",
     "summary_trivial_title": "Trajet très court",
     "summary_trivial_body": "Moins de 50 m ou de 10 secondes en mouvement. Inutile de le garder, sans doute.",
     "summary_history_off": "L'historique des trajets est désactivé : ce trajet ne sera pas conservé.",
-    "summary_on_device": {
-      "android": "Stocké uniquement sur ce téléphone",
-      "ios": "Stocké uniquement sur cet appareil"
-    },
-    "trip_not_found": {
-      "android": "Ce trajet n'est plus sur ce téléphone.",
-      "ios": "Ce trajet n'est plus sur cet appareil."
-    },
+    "summary_on_device": "Stocké uniquement sur cet appareil",
+    "trip_not_found": "Ce trajet n'est plus sur cet appareil.",
     "chart_legend_speed": "Vitesse",
     "chart_legend_range": "Plage",
     "chart_legend_over": "Au-dessus de la limite",
@@ -300,15 +276,9 @@
     "chart_description_over": "Au-dessus de la limite pendant %1$s.",
     "chart_empty": "Aucune vitesse enregistrée",
     "history_title": "Historique",
-    "history_subtitle": {
-      "android": "Sur ce téléphone uniquement · sans compte, sans cloud",
-      "ios": "Sur cet appareil uniquement · sans compte, sans cloud"
-    },
+    "history_subtitle": "Sur cet appareil uniquement · sans compte, sans cloud",
     "history_empty_title": "Aucun trajet pour l'instant",
-    "history_empty_body": {
-      "android": "Les trajets terminés s'affichent ici. Ils restent sur ce téléphone.",
-      "ios": "Les trajets terminés s'affichent ici. Ils restent sur cet appareil."
-    },
+    "history_empty_body": "Les trajets terminés s'affichent ici. Ils restent sur cet appareil.",
     "history_off": "L'historique des trajets est désactivé. Les nouveaux trajets ne sont pas enregistrés.",
     "history_delete_all": "Tout supprimer",
     "history_delete_all_title": {
@@ -334,6 +304,10 @@
     },
     "trip_resume": "Reprendre",
     "trip_end": "Terminer",
-    "trip_resume_description": "Reprendre le trajet, %1$s enregistrés"
+    "trip_resume_description": "Reprendre le trajet, %1$s enregistrés",
+    "action_undo": "Défaire",
+    "stats_max_reset_done": "Max réinitialisé",
+    "speed_only_exit": "Afficher les commandes",
+    "over_limit_badge": "Excès"
   }
 }

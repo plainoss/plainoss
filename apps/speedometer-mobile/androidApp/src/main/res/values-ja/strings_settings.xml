@@ -26,7 +26,7 @@
     <string name="settings_auto_pause">自動一時停止</string>
     <string name="settings_auto_pause_summary">信号待ちや渋滞では時間を止める</string>
     <string name="settings_save_history">走行履歴を保存</string>
-    <string name="settings_save_history_summary">終了した走行をこのスマホに保存</string>
+    <string name="settings_save_history_summary">終了した走行をこの端末に保存</string>
     <string name="settings_float">Float</string>
     <string name="settings_float_battery_title">Float を動作させ続ける</string>
     <string name="settings_float_battery_body">一部のスマホでは、電池を節約するためにバックグラウンドのアプリが終了され、Float や走行の記録が止まることがあります。その場合は Speedometer の電池設定を開き、「制限なし」(機種によっては「最適化しない」)を選んでください。</string>
@@ -35,8 +35,8 @@
     <string name="settings_float_battery_open">電池の設定を開く</string>
     <string name="settings_about">情報</string>
     <string name="settings_about_privacy">情報とプライバシー</string>
-    <string name="settings_about_summary">広告なし、アカウント不要、データはスマホの外に出ません</string>
-    <string name="settings_privacy">位置情報は GPS から読み取り、このスマホ内で処理されます。何かがアップロードされることは一切ありません。広告なし、トラッキングなし、アカウント不要。走行記録は削除するまで端末内に保存されます。</string>
+    <string name="settings_about_summary">広告なし、アカウント不要、データは端末の外に出ません</string>
+    <string name="settings_privacy">位置情報は GPS から読み取り、この端末内で処理されます。何かがアップロードされることは一切ありません。広告なし、トラッキングなし、アカウント不要。走行記録は削除するまで端末内に保存されます。</string>
     <string name="settings_version">バージョン %1$s</string>
     <string name="settings_license">ライセンス</string>
     <string name="settings_source">ソースコード</string>

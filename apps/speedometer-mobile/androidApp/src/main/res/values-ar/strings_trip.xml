@@ -17,13 +17,13 @@
     <string name="summary_keep">الاحتفاظ</string>
     <string name="summary_discard_title">هل تريد تجاهل هذه الرحلة؟</string>
     <string name="summary_delete_title">هل تريد حذف هذه الرحلة؟</string>
-    <string name="summary_confirm_body">ستُزال من هذا الهاتف. لا يمكن التراجع عن ذلك.</string>
+    <string name="summary_confirm_body">ستُزال من هذا الجهاز. لا يمكن التراجع عن ذلك.</string>
     <string name="summary_saved">محفوظة</string>
     <string name="summary_trivial_title">رحلة قصيرة جدًا</string>
     <string name="summary_trivial_body">أقل من 50 م أو 10 ثوانٍ من الحركة. على الأرجح لا تحتاج إلى الاحتفاظ بها.</string>
     <string name="summary_history_off">سجل الرحلات متوقف، لذا لن يتم الاحتفاظ بهذه الرحلة.</string>
-    <string name="summary_on_device">محفوظة على هذا الهاتف فقط</string>
-    <string name="trip_not_found">لم تعد هذه الرحلة موجودة على هذا الهاتف.</string>
+    <string name="summary_on_device">محفوظة على هذا الجهاز فقط</string>
+    <string name="trip_not_found">لم تعد هذه الرحلة موجودة على هذا الجهاز.</string>
     <string name="chart_legend_speed">السرعة</string>
     <string name="chart_legend_range">النطاق</string>
     <string name="chart_legend_over">فوق الحد</string>
@@ -34,9 +34,9 @@
     <string name="chart_description_over">فوق الحد لمدة %1$s.</string>
     <string name="chart_empty">لم تُسجَّل أي سرعة</string>
     <string name="history_title">السجل</string>
-    <string name="history_subtitle">على هذا الهاتف فقط · بلا حساب، بلا سحابة</string>
+    <string name="history_subtitle">على هذا الجهاز فقط · بلا حساب، بلا سحابة</string>
     <string name="history_empty_title">لا توجد رحلات بعد</string>
-    <string name="history_empty_body">تظهر الرحلات المكتملة هنا، وتبقى على هذا الهاتف.</string>
+    <string name="history_empty_body">تظهر الرحلات المكتملة هنا، وتبقى على هذا الجهاز.</string>
     <string name="history_off">سجل الرحلات متوقف. لن تُحفظ الرحلات الجديدة.</string>
     <string name="history_delete_all">حذف الكل</string>
     <plurals name="history_delete_all_title">
@@ -57,4 +57,5 @@
     <string name="duration_minutes">%1$s د</string>
     <string name="duration_hours_minutes">%1$s س %2$s د</string>
     <string name="duration_seconds">%1$s ث</string>
+    <string name="over_limit_badge">تجاوز</string>
 </resources>

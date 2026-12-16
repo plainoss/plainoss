@@ -44,7 +44,7 @@ data class SpeedColors(
 )
 
 private val Ink = Color(0xFFEEF1EE)
-private val Muted = Color(0xFF8A938F)
+private val Muted = Color(0xFF969F9B)
 private val Amber = Color(0xFFFFB547)
 private val Red = Color(0xFFFF5A4E)
 private val Green = Color(0xFF5FD39A)
@@ -59,7 +59,7 @@ val TrueBlackColors = SpeedColors(
     line = Color(0xFF262C31),
     ink = Ink,
     muted = Muted,
-    dim = Color(0xFF4A524E),
+    dim = Color(0xFF828B87),
     track = Color(0xFF22282C),
     amber = Amber,
     onAmber = Color(0xFF1A1206),

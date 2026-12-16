@@ -20,7 +20,7 @@
     <string name="gauge_tape">Band</string>
     <string name="gauge_ambient">Ambient</string>
     <string name="gauge_dot_description">Anzeige %1$s</string>
-    <string name="limit_label">LIMIT %1$s</string>
+    <string name="limit_label">Limit %1$s</string>
     <string name="over_by">+%1$s drüber</string>
     <string name="limit_bar_off_description">Tempo-Alarm aus. Tempo-Alarm einstellen.</string>
     <string name="limit_bar_description">Tempo-Alarm bei %1$s. Tempo-Alarm ändern.</string>
@@ -76,11 +76,11 @@
     <string name="alert_vibrate_summary">Zwei kurze Impulse beim Überschreiten</string>
     <string name="alert_chime">Signalton</string>
     <string name="alert_chime_summary">Ein sanfter Ton, auch über Musik</string>
-    <string name="location_intro">Dein Tempo, per GPS.\nNichts verlässt dein Handy.</string>
+    <string name="location_intro">Dein Tempo, per GPS.\nNichts verlässt dein Gerät.</string>
     <string name="location_allow">Standort erlauben</string>
     <string name="location_fine_print">Kostenlos und Open Source · Keine Werbung · Kein Konto</string>
     <string name="location_denied_title">Für das Tempo braucht es deinen Standort</string>
-    <string name="location_denied_text">Speedometer liest das Tempo per GPS. Ohne Standort gibt es nichts anzuzeigen. Deine Position verlässt nie dieses Handy.</string>
+    <string name="location_denied_text">Speedometer liest das Tempo per GPS. Ohne Standort gibt es nichts anzuzeigen. Deine Position verlässt nie dieses Gerät.</string>
     <string name="location_approximate_title">Für das Tempo braucht es den genauen Standort</string>
     <string name="location_approximate_text">Der ungefähre Standort ist nur auf einige Kilometer genau, zu grob, um das Tempo zu messen. Wähle „Genau“, wenn Android fragt.</string>
     <string name="tape_in_10_s">In 10 s</string>
@@ -101,4 +101,6 @@
     <string name="trip_resume">Fortsetzen</string>
     <string name="trip_end">Beenden</string>
     <string name="trip_resume_description">Fahrt fortsetzen, %1$s aufgezeichnet</string>
+    <string name="stats_max_reset_done">Höchstwert zurückgesetzt</string>
+    <string name="speed_only_exit">Steuerung einblenden</string>
 </resources>

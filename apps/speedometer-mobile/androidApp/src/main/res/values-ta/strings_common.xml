@@ -37,4 +37,5 @@
     <string name="action_done">முடிந்தது</string>
     <string name="action_open_settings">அமைப்புகளைத் திற</string>
     <string name="action_try_again">மீண்டும் முயல்க</string>
+    <string name="action_undo">செயல்தவிர்</string>
 </resources>

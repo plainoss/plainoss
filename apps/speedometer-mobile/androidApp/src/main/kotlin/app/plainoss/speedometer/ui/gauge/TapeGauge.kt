@@ -36,7 +36,6 @@ import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
@@ -50,7 +49,6 @@ import app.plainoss.speedometer.gauge.GaugeModel
 import app.plainoss.speedometer.gauge.GaugeScale
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
 import app.plainoss.speedometer.ui.format.spokenSpeed
-import app.plainoss.speedometer.ui.format.uppercase
 import app.plainoss.speedometer.ui.theme.NumeralStyle
 import app.plainoss.speedometer.ui.theme.SpeedColors
 import app.plainoss.speedometer.ui.theme.SpeedTheme
@@ -105,11 +103,10 @@ fun TapeGauge(model: GaugeModel, modifier: Modifier = Modifier, digitsTag: Strin
     )
     val boxStroke = animatedColor(if (model.over && !model.dimmed && !blank) colors.red else colors.ink)
     val spoken = model.speed?.let { format.spokenSpeed(it, model.unit) } ?: stringResource(R.string.speak_no_speed)
-    val locale = Locale.current
-    val unitLabel = format.speedSymbol(model.unit).uppercase(locale)
-    val altLabel = stringResource(R.string.tape_altitude, format.lengthSymbol(altUnit)).uppercase(locale)
-    val in10Label = stringResource(R.string.tape_in_10_s).uppercase(locale)
-    val limitLabel = stringResource(R.string.tape_limit).uppercase(locale)
+    val unitLabel = format.speedSymbol(model.unit)
+    val altLabel = stringResource(R.string.tape_altitude, format.lengthSymbol(altUnit))
+    val in10Label = stringResource(R.string.tape_in_10_s)
+    val limitLabel = stringResource(R.string.tape_limit)
     val compass = stringArrayResource(R.array.compass_points_8).toList()
     val base = remember(model.unit) { GaugeScale.of(model.unit, GaugeScale.fullScales(model.unit).first()) }
     val accel = model.accelMps2?.let { model.unit.fromMps(it) }

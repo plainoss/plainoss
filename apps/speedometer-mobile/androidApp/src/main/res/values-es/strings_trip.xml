@@ -17,13 +17,13 @@
     <string name="summary_keep">Conservar</string>
     <string name="summary_discard_title">¿Descartar este viaje?</string>
     <string name="summary_delete_title">¿Eliminar este viaje?</string>
-    <string name="summary_confirm_body">Desaparecerá de este teléfono. No se puede deshacer.</string>
+    <string name="summary_confirm_body">Desaparecerá de este dispositivo. No se puede deshacer.</string>
     <string name="summary_saved">Guardado</string>
     <string name="summary_trivial_title">Viaje muy corto</string>
     <string name="summary_trivial_body">Menos de 50 m o 10 segundos en movimiento. Probablemente no necesites conservarlo.</string>
     <string name="summary_history_off">El historial de viajes está desactivado, así que este viaje no se conservará.</string>
-    <string name="summary_on_device">Guardado solo en este teléfono</string>
-    <string name="trip_not_found">Este viaje ya no está en este teléfono.</string>
+    <string name="summary_on_device">Guardado solo en este dispositivo</string>
+    <string name="trip_not_found">Este viaje ya no está en este dispositivo.</string>
     <string name="chart_legend_speed">Velocidad</string>
     <string name="chart_legend_range">Rango</string>
     <string name="chart_legend_over">Por encima del límite</string>
@@ -34,9 +34,9 @@
     <string name="chart_description_over">Por encima del límite durante %1$s.</string>
     <string name="chart_empty">No se registró velocidad</string>
     <string name="history_title">Historial</string>
-    <string name="history_subtitle">Solo en este teléfono · sin cuenta, sin nube</string>
+    <string name="history_subtitle">Solo en este dispositivo · sin cuenta, sin nube</string>
     <string name="history_empty_title">Aún no hay viajes</string>
-    <string name="history_empty_body">Los viajes terminados aparecen aquí. Se quedan en este teléfono.</string>
+    <string name="history_empty_body">Los viajes terminados aparecen aquí. Se quedan en este dispositivo.</string>
     <string name="history_off">El historial de viajes está desactivado. Los viajes nuevos no se guardan.</string>
     <string name="history_delete_all">Eliminar todo</string>
     <plurals name="history_delete_all_title">
@@ -54,4 +54,5 @@
     <string name="duration_minutes">%1$s min</string>
     <string name="duration_hours_minutes">%1$s h %2$s min</string>
     <string name="duration_seconds">%1$s s</string>
+    <string name="over_limit_badge">Exceso</string>
 </resources>

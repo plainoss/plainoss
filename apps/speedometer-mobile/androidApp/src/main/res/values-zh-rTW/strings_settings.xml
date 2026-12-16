@@ -26,7 +26,7 @@
     <string name="settings_auto_pause">自動暫停</string>
     <string name="settings_auto_pause_summary">等紅燈和塞車時暫停計時</string>
     <string name="settings_save_history">儲存行程歷史記錄</string>
-    <string name="settings_save_history_summary">將已結束的行程保存在這支手機上</string>
+    <string name="settings_save_history_summary">將已結束的行程保存在這部裝置上</string>
     <string name="settings_float">Float</string>
     <string name="settings_float_battery_title">讓 Float 持續執行</string>
     <string name="settings_float_battery_body">有些手機為了節省電力會關閉背景應用程式，這可能會停止 Float 和行程記錄。如果發生這種情況，請開啟 Speedometer 的電池設定，選擇「無限制」（部分手機為「不最佳化」）。</string>
@@ -35,8 +35,8 @@
     <string name="settings_float_battery_open">開啟電池設定</string>
     <string name="settings_about">關於</string>
     <string name="settings_about_privacy">關於與隱私權</string>
-    <string name="settings_about_summary">無廣告，不需要帳號，任何資料都不會離開你的手機</string>
-    <string name="settings_privacy">位置資訊透過 GPS 讀取，並在這支手機上處理。絕不上傳任何資料。無廣告，無追蹤，不需要帳號。行程會保存在裝置儲存空間中，直到你將其刪除。</string>
+    <string name="settings_about_summary">無廣告，不需要帳號，任何資料都不會離開你的裝置</string>
+    <string name="settings_privacy">位置資訊透過 GPS 讀取，並在這部裝置上處理。絕不上傳任何資料。無廣告，無追蹤，不需要帳號。行程會保存在裝置儲存空間中，直到你將其刪除。</string>
     <string name="settings_version">版本 %1$s</string>
     <string name="settings_license">授權</string>
     <string name="settings_source">原始碼</string>

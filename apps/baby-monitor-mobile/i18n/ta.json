@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "கேமரா பயன்பாட்டில் உள்ளது.\nபதிலாக 6 இலக்கக் குறியீட்டைப் பயன்படுத்தவும்."
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "அலெர்ட்டுகளை அனுமதிக்கவும்"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "குழந்தை அழும்போது அல்லது குழந்தை ஃபோன் தொடர்பு துண்டிக்கப்படும்போது Baby Monitor பூட்டுத்திரை அறிவிப்புகளை அனுப்பும்."
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "வீடியோவுக்கு திரையை மங்கலாக வைத்திரு"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "பூட்டாமல் திரையை மங்கலாக்கி வைப்பதால் பெற்றோர் Watch இயக்க முடியும்."
     }
   }
 }

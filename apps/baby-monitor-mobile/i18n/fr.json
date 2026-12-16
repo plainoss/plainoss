@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "La caméra est occupée.\nUtilisez plutôt le code à 6 chiffres."
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "Autoriser les alertes"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "Baby Monitor envoie des notifications sur l'écran verrouillé lorsque votre bébé pleure ou que le téléphone bébé est déconnecté."
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "Garder l'écran atténué pour la vidéo"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "Assombrit l'écran sans verrouiller l'appareil pour qu'un parent puisse activer la vidéo."
     }
   }
 }

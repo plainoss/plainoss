@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "కెమెరా బిజీగా ఉంది.\nబదులుగా 6 అంకెల కోడ్‌ను ఉపయోగించండి."
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "అలర్ట్‌లను అనుమతించండి"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "శిశువు ఏడ్చినా లేదా బేబీ ఫోన్ కనెక్షన్ తెగినా Baby Monitor లాక్ స్క్రీన్ నోటిఫికేషన్లు పంపుతుంది."
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "వీడియో కోసం స్క్రీన్ మసకగా ఉంచండి"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "లాక్ చేయకుండా స్క్రీన్ మసకగా ఉంచుతుంది, తద్వారా తల్లిదండ్రులు Watch ఆన్ చేయవచ్చు."
     }
   }
 }

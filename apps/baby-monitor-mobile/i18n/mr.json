@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "कॅमेरा व्यस्त आहे.\nत्याऐवजी 6 अंकी कोड वापरा."
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "अलर्टला परवानगी द्या"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "बाळ रडल्यास किंवा बाळाचा फोन डिस्कनेक्ट झाल्यास Baby Monitor लॉक स्क्रीनवर सूचना पाठवते."
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "व्हिडिओसाठी स्क्रीन मंद ठेवा"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "लॉक न करता स्क्रीन मंद ठेवते, जेणेकरून पालक Watch सुरू करू शकतील."
     }
   }
 }

@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "Kamera sedang digunakan.\nGunakan kode 6 digit saja."
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "Izinkan peringatan"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "Baby Monitor mengirim notifikasi layar kunci saat bayi menangis atau ponsel bayi terputus."
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "Redupkan layar untuk video"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "Meredupkan layar tanpa mengunci agar orang tua dapat menyalakan Tonton."
     }
   }
 }

@@ -46860,6 +46860,574 @@
           }
         }
       }
+    },
+    "perm_notifications_title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow alerts"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السماح بالتنبيهات"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সতর্কতার অনুমতি দিন"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen erlauben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir avisos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser les alertes"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अलर्ट की अनुमति दें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izinkan peringatan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consenti gli avvisi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知を許可"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알림 허용"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अलर्टला परवानगी द्या"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir alertas"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir alertas"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir alertas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешить уведомления"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "அலெர்ட்டுகளை அனுமதிக்கவும்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అలర్ట్‌లను అనుమతించండి"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimlere izin ver"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرٹس کی اجازت دیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép thông báo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许通知"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允許通知"
+          }
+        }
+      }
+    },
+    "perm_notifications_body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baby Monitor sends lock-screen notifications when your baby cries or the baby phone disconnects."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يرسل Baby Monitor إشعارات على شاشة القفل عندما يبكي طفلك أو ينقطع اتصال هاتف الطفل."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার শিশু কাঁদলে বা শিশুর ফোনের সংযোগ বিচ্ছিন্ন হলে Baby Monitor লক-স্ক্রিন নোটিফিকেশন পাঠায়।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baby Monitor sendet Sperrbildschirm-Mitteilungen, wenn dein Baby weint oder das Kinderzimmer-Handy getrennt wird."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baby Monitor envía notificaciones en la pantalla de bloqueo cuando tu bebé llora o el móvil del bebé se desconecta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baby Monitor envoie des notifications sur l'écran verrouillé lorsque votre bébé pleure ou que le téléphone bébé est déconnecté."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जब आपका बच्चा रोता है या बेबी फ़ोन का संपर्क टूटता है, तो Baby Monitor लॉक स्क्रीन पर सूचना भेजता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baby Monitor mengirim notifikasi layar kunci saat bayi menangis atau ponsel bayi terputus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baby Monitor invia notifiche sulla schermata di blocco quando il tuo bambino piange o il telefono nella cameretta si disconnette."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "赤ちゃんが泣いたときやベビー側スマホとの接続が切れたときに、ロック画面へ通知します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아기가 울거나 아기 쪽 휴대폰 연결이 끊기면 잠금 화면 알림을 보냅니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बाळ रडल्यास किंवा बाळाचा फोन डिस्कनेक्ट झाल्यास Baby Monitor लॉक स्क्रीनवर सूचना पाठवते."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Baby Monitor envia notificações no ecrã bloqueado quando o bebé chora ou o telemóvel do bebé fica sem ligação."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Baby Monitor envia notificações na tela bloqueada quando o bebê chora ou o celular do bebê perde a conexão."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Baby Monitor envia notificações no ecrã bloqueado quando o bebé chora ou o telemóvel do bebé fica sem ligação."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baby Monitor присылает уведомления на экран блокировки, когда малыш плачет или пропадает связь с детским телефоном."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "குழந்தை அழும்போது அல்லது குழந்தை ஃபோன் தொடர்பு துண்டிக்கப்படும்போது Baby Monitor பூட்டுத்திரை அறிவிப்புகளை அனுப்பும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "శిశువు ఏడ్చినా లేదా బేబీ ఫోన్ కనెక్షన్ తెగినా Baby Monitor లాక్ స్క్రీన్ నోటిఫికేషన్లు పంపుతుంది."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baby Monitor, bebeğiniz ağladığında veya bebek telefonu bağlantısı koptuğunda kilit ekranına bildirim gönderir."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بچے کے رونے یا بیبی فون کا رابطہ ٹوٹنے پر Baby Monitor لاک اسکرین پر اطلاع بھیجتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baby Monitor gửi thông báo trên màn hình khóa khi bé khóc hoặc điện thoại phòng bé mất kết nối."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当宝宝哭闹或宝宝端手机断开连接时，Baby Monitor 会在锁屏上发送通知。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當寶寶哭鬧或寶寶端手機斷線時，Baby Monitor 會在鎖定畫面上發送通知。"
+          }
+        }
+      }
+    },
+    "nursery_keep_awake_title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep screen dimmed for video"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إبقاء الشاشة معتمة للفيديو"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ভিডিওর জন্য স্ক্রিন আবছা রাখুন"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildschirm für Video gedimmt lassen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantener pantalla atenuada para vídeo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder l'écran atténué pour la vidéo"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वीडियो के लिए स्क्रीन धीमी रखें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redupkan layar untuk video"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantieni schermo oscurato per video"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ビデオ用に画面を暗く保つ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영상을 위해 화면을 어둡게 유지"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "व्हिडिओसाठी स्क्रीन मंद ठेवा"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manter ecrã escurecido para vídeo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manter tela escurecida para vídeo"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manter ecrã escurecido para vídeo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Затемнять экран для видео"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வீடியோவுக்கு திரையை மங்கலாக வைத்திரு"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "వీడియో కోసం స్క్రీన్ మసకగా ఉంచండి"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video için ekranı karartıp açık tut"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ویڈیو کے لیے اسکرین مدھم رکھیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giữ màn hình tối để xem video"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持暗屏以便观看视频"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持暗螢幕以便觀看影片"
+          }
+        }
+      }
+    },
+    "nursery_keep_awake_body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dims the screen without locking so a parent can turn on Watch."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يخفت الشاشة دون قفلها حتى يتمكن الوالد من تشغيل المشاهدة عن بُعد."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ফোন লক না করেই স্ক্রিন আবছা রাখে, যাতে অভিভাবক Watch চালু করতে পারেন।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimmt den Bildschirm ohne zu sperren, damit Eltern die Videoansicht einschalten können."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atenúa la pantalla sin bloquearla para que puedas activar Ver en cualquier momento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assombrit l'écran sans verrouiller l'appareil pour qu'un parent puisse activer la vidéo."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉक किए बिना स्क्रीन को धीमा रखता है ताकि माता-पिता Watch चालू कर सकें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meredupkan layar tanpa mengunci agar orang tua dapat menyalakan Tonton."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oscura lo schermo senza bloccarlo così il genitore può attivare Guarda."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面をロックせずに暗く保ち、見守る側が映像を見られるようにします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면을 잠그지 않고 어둡게 유지하여 부모가 보기를 켤 수 있게 합니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉक न करता स्क्रीन मंद ठेवते, जेणेकरून पालक Watch सुरू करू शकतील."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escurece o ecrã sem bloquear para que possa ativar Ver."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escurece a tela sem bloquear para que você possa ativar Assistir."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escurece o ecrã sem bloquear para que possa ativar Ver."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Затемняет экран без блокировки, чтобы можно было включить видео с родительского телефона."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பூட்டாமல் திரையை மங்கலாக்கி வைப்பதால் பெற்றோர் Watch இயக்க முடியும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "లాక్ చేయకుండా స్క్రీన్ మసకగా ఉంచుతుంది, తద్వారా తల్లిదండ్రులు Watch ఆన్ చేయవచ్చు."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilitlemeden ekranı karartır; böylece ebeveyn İzle'yi açabilir."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لاک کیے بغیر اسکرین مدھم رکھتا ہے تاکہ والدین دیکھنے کا آپشن آن کر سکیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Làm tối màn hình mà không khóa máy để phụ huynh có thể bật Xem."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持屏幕调暗而不锁屏，方便家长随时开启查看画面。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "調暗螢幕而不鎖定，方便家長隨時開啟觀看畫面。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

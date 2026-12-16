@@ -107,9 +107,9 @@ struct NurserySessionView: View {
                         }
                     )) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(L10n.string("video_pin"))
+                            Text(L10n.string("nursery_keep_awake_title"))
                                 .font(.subheadline.weight(.semibold))
-                            Text(L10n.string("camera_check_hint"))
+                            Text(L10n.string("nursery_keep_awake_body"))
                                 .font(.caption)
                                 .foregroundStyle(c.muted)
                         }

@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "摄像头正忙。\n请改用 6 位代码。"
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "允许通知"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "当宝宝哭闹或宝宝端手机断开连接时，Baby Monitor 会在锁屏上发送通知。"
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "保持暗屏以便观看视频"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "保持屏幕调暗而不锁屏，方便家长随时开启查看画面。"
     }
   }
 }

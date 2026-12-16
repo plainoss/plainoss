@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "카메라가 사용 중입니다.\n대신 6자리 코드를 사용하세요."
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "알림 허용"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "아기가 울거나 아기 쪽 휴대폰 연결이 끊기면 잠금 화면 알림을 보냅니다."
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "영상을 위해 화면을 어둡게 유지"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "화면을 잠그지 않고 어둡게 유지하여 부모가 보기를 켤 수 있게 합니다."
     }
   }
 }

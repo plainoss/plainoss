@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "कैमरा व्यस्त है।\nइसके बजाय 6 अंकों का कोड उपयोग करें।"
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "अलर्ट की अनुमति दें"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "जब आपका बच्चा रोता है या बेबी फ़ोन का संपर्क टूटता है, तो Baby Monitor लॉक स्क्रीन पर सूचना भेजता है।"
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "वीडियो के लिए स्क्रीन धीमी रखें"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "लॉक किए बिना स्क्रीन को धीमा रखता है ताकि माता-पिता Watch चालू कर सकें।"
     }
   }
 }

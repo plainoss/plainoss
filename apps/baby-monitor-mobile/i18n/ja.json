@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "カメラは使用中です。\n代わりに6桁のコードを使用してください。"
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "通知を許可"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "赤ちゃんが泣いたときやベビー側スマホとの接続が切れたときに、ロック画面へ通知します。"
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "ビデオ用に画面を暗く保つ"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "画面をロックせずに暗く保ち、見守る側が映像を見られるようにします。"
     }
   }
 }

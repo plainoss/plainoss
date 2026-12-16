@@ -2064,6 +2064,26 @@
       "ios": "The camera is busy.\nUse the 6-digit code instead.",
       "platforms": ["ios"],
       "table": "Localizable"
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "Allow alerts",
+      "platforms": ["ios"]
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "Baby Monitor sends lock-screen notifications when your baby cries or the baby phone disconnects.",
+      "platforms": ["ios"]
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "Keep screen dimmed for video",
+      "platforms": ["ios"]
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "Dims the screen without locking so a parent can turn on Watch.",
+      "platforms": ["ios"]
     }
   }
 }

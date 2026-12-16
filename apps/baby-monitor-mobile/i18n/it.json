@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "La fotocamera è occupata.\nUsa invece il codice di 6 cifre."
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "Consenti gli avvisi"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "Baby Monitor invia notifiche sulla schermata di blocco quando il tuo bambino piange o il telefono nella cameretta si disconnette."
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "Mantieni schermo oscurato per video"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "Oscura lo schermo senza bloccarlo così il genitore può attivare Guarda."
     }
   }
 }

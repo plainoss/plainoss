@@ -21,6 +21,22 @@
     },
     "qr.busy": {
       "ios": "A câmara está ocupada.\nUse o código de 6 dígitos."
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "Permitir alertas"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "O Baby Monitor envia notificações no ecrã bloqueado quando o bebé chora ou o telemóvel do bebé fica sem ligação."
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "Manter ecrã escurecido para vídeo"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "Escurece o ecrã sem bloquear para que possa ativar Ver."
     }
   }
 }

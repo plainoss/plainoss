@@ -162,8 +162,8 @@ struct RootRouterView: View {
                 permissions: runtime.platform.permissions,
                 permission: .notifications,
                 systemName: "bell.badge.fill",
-                title: L10n.string("perm_battery_title"),
-                bodyText: L10n.string("alert_body"),
+                title: L10n.string("perm_notifications_title"),
+                bodyText: L10n.string("perm_notifications_body"),
                 required: false
             ) {
                 showParentNotificationGate = false

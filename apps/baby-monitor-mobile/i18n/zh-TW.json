@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "相機忙碌中。\n請改用 6 位數代碼。"
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "允許通知"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "當寶寶哭鬧或寶寶端手機斷線時，Baby Monitor 會在鎖定畫面上發送通知。"
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "保持暗螢幕以便觀看影片"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "調暗螢幕而不鎖定，方便家長隨時開啟觀看畫面。"
     }
   }
 }

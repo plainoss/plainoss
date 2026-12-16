@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "Камера занята.\nИспользуйте 6-значный код."
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "Разрешить уведомления"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "Baby Monitor присылает уведомления на экран блокировки, когда малыш плачет или пропадает связь с детским телефоном."
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "Затемнять экран для видео"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "Затемняет экран без блокировки, чтобы можно было включить видео с родительского телефона."
     }
   }
 }

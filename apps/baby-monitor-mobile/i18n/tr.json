@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "Kamera meşgul.\nBunun yerine 6 haneli kodu kullanın."
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "Bildirimlere izin ver"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "Baby Monitor, bebeğiniz ağladığında veya bebek telefonu bağlantısı koptuğunda kilit ekranına bildirim gönderir."
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "Video için ekranı karartıp açık tut"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "Kilitlemeden ekranı karartır; böylece ebeveyn İzle'yi açabilir."
     }
   }
 }

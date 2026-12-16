@@ -145,6 +145,10 @@ final class SnapshotTests: XCTestCase {
         XCTAssertTrue(L10n.format("st_dropped_body", 15).contains("15"))
         XCTAssertTrue(L10n.format("alert_crying", "Mila").contains("Mila"))
         XCTAssertEqual(L10n.babyDisplayName(""), L10n.string("baby_default"))
+        XCTAssertNotEqual(L10n.string("perm_notifications_title"), "perm_notifications_title")
+        XCTAssertNotEqual(L10n.string("perm_notifications_body"), "perm_notifications_body")
+        XCTAssertNotEqual(L10n.string("nursery_keep_awake_title"), "nursery_keep_awake_title")
+        XCTAssertNotEqual(L10n.string("nursery_keep_awake_body"), "nursery_keep_awake_body")
 
         let notifier = LocalNotifier()
         notifier.showAlert(title: "Test", body: "Body", kind: .warning)
@@ -166,53 +170,47 @@ private struct MonitoringPreviewCard: View {
     let alerting: Bool
 
     var body: some View {
-        ZStack {
-            if alerting {
-                LinearGradient(colors: [c.alert.opacity(0.32), c.bg, c.bg], startPoint: .top, endPoint: .bottom)
-                    .ignoresSafeArea()
+        BmScreen(topGlow: alerting ? c.alert : nil) {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(babyName).font(.headline.weight(.bold))
+                    Text(phoneName).font(.caption).foregroundStyle(c.muted)
+                }
+                Spacer()
+                BmRoundIconButton(systemName: c.night ? "moon.fill" : "moon", label: L10n.string("night_colours"), active: c.night) {}
+                BmRoundIconButton(systemName: "gearshape.fill", label: L10n.string("settings")) {}
             }
-            BmScreen {
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(babyName).font(.headline.weight(.bold))
-                        Text(phoneName).font(.caption).foregroundStyle(c.muted)
-                    }
-                    Spacer()
-                    BmRoundIconButton(systemName: c.night ? "moon.fill" : "moon", label: L10n.string("night_colours"), active: c.night) {}
-                    BmRoundIconButton(systemName: "gearshape.fill", label: L10n.string("settings")) {}
+
+            Spacer()
+
+            VStack(spacing: 12) {
+                BabyIllustration(state: state, level: level, animate: false)
+                    .frame(width: 210, height: 210)
+                Text(headline).font(.largeTitle.weight(.bold))
+                HStack(spacing: 6) {
+                    BreathingDot(color: c.ok, size: 8)
+                    Text(L10n.string("conn_live")).font(.subheadline.weight(.semibold))
                 }
+                Text(L10n.format(charging ? "nursery_battery_charging" : "nursery_battery_short", battery))
+                    .font(.caption.weight(.medium))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .plainGlassPill(fallbackFill: c.surface)
+            }
+            .frame(maxWidth: .infinity)
 
-                Spacer()
+            Spacer()
 
-                VStack(spacing: 12) {
-                    BabyIllustration(state: state, level: level, animate: false)
-                        .frame(width: 210, height: 210)
-                    Text(headline).font(.largeTitle.weight(.bold))
-                    HStack(spacing: 6) {
-                        BreathingDot(color: c.ok, size: 8)
-                        Text(L10n.string("conn_live")).font(.subheadline.weight(.semibold))
-                    }
-                    Text(L10n.format(charging ? "nursery_battery_charging" : "nursery_battery_short", battery))
-                        .font(.caption.weight(.medium))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .plainGlassPill(fallbackFill: c.surface)
+            if alerting {
+                HStack(spacing: 10) {
+                    BmActionTile(systemName: "bell.slash.fill", title: L10n.string("alert_snooze"), subtitle: L10n.string("alert_snooze_sub")) {}
+                    BmActionTile(systemName: "figure.walk", title: L10n.string("alert_going"), subtitle: L10n.string("alert_going_sub"), active: true, tint: c.alert) {}
                 }
-                .frame(maxWidth: .infinity)
-
-                Spacer()
-
-                if alerting {
-                    HStack(spacing: 10) {
-                        BmActionTile(systemName: "bell.slash.fill", title: L10n.string("alert_snooze"), subtitle: L10n.string("alert_snooze_sub")) {}
-                        BmActionTile(systemName: "figure.walk", title: L10n.string("alert_going"), subtitle: L10n.string("alert_going_sub"), active: true, tint: c.alert) {}
-                    }
-                } else {
-                    HStack(spacing: 10) {
-                        BmActionTile(systemName: "video", title: L10n.string("act_watch")) {}
-                        BmHoldTile(systemName: "mic.fill", title: L10n.string("act_talk"), subtitle: L10n.string("light_hold"), holding: false) { _ in }
-                        BmActionTile(systemName: "lightbulb.fill", title: L10n.string("act_glow")) {}
-                    }
+            } else {
+                HStack(spacing: 10) {
+                    BmActionTile(systemName: "video", title: L10n.string("act_watch")) {}
+                    BmHoldTile(systemName: "mic.fill", title: L10n.string("act_talk"), subtitle: L10n.string("light_hold"), holding: false) { _ in }
+                    BmActionTile(systemName: "lightbulb.fill", title: L10n.string("act_glow")) {}
                 }
             }
         }

@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "Die Kamera ist belegt.\nVerwende stattdessen den 6-stelligen Code."
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "Mitteilungen erlauben"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "Baby Monitor sendet Sperrbildschirm-Mitteilungen, wenn dein Baby weint oder das Kinderzimmer-Handy getrennt wird."
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "Bildschirm für Video gedimmt lassen"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "Dimmt den Bildschirm ohne zu sperren, damit Eltern die Videoansicht einschalten können."
     }
   }
 }

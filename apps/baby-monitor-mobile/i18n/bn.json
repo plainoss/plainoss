@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "ক্যামেরা ব্যস্ত আছে।\nপরিবর্তে 6 সংখ্যার কোডটি ব্যবহার করুন।"
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "সতর্কতার অনুমতি দিন"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "আপনার শিশু কাঁদলে বা শিশুর ফোনের সংযোগ বিচ্ছিন্ন হলে Baby Monitor লক-স্ক্রিন নোটিফিকেশন পাঠায়।"
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "ভিডিওর জন্য স্ক্রিন আবছা রাখুন"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "ফোন লক না করেই স্ক্রিন আবছা রাখে, যাতে অভিভাবক Watch চালু করতে পারেন।"
     }
   }
 }

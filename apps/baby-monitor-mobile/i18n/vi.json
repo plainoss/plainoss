@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "Camera đang bận.\nHãy dùng mã 6 chữ số."
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "Cho phép thông báo"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "Baby Monitor gửi thông báo trên màn hình khóa khi bé khóc hoặc điện thoại phòng bé mất kết nối."
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "Giữ màn hình tối để xem video"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "Làm tối màn hình mà không khóa máy để phụ huynh có thể bật Xem."
     }
   }
 }

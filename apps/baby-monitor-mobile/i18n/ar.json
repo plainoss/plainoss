@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "الكاميرا مشغولة.\nاستخدم الرمز المكوّن من 6 أرقام بدلًا من ذلك."
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "السماح بالتنبيهات"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "يرسل Baby Monitor إشعارات على شاشة القفل عندما يبكي طفلك أو ينقطع اتصال هاتف الطفل."
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "إبقاء الشاشة معتمة للفيديو"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "يخفت الشاشة دون قفلها حتى يتمكن الوالد من تشغيل المشاهدة عن بُعد."
     }
   }
 }

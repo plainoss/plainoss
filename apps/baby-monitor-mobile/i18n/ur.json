@@ -360,6 +360,22 @@
     },
     "qr.busy": {
       "ios": "کیمرا مصروف ہے۔\nاس کے بجائے 6 ہندسوں کا کوڈ استعمال کریں۔"
+    },
+    "perm_notifications_title": {
+      "kind": "string",
+      "common": "الرٹس کی اجازت دیں"
+    },
+    "perm_notifications_body": {
+      "kind": "string",
+      "common": "بچے کے رونے یا بیبی فون کا رابطہ ٹوٹنے پر Baby Monitor لاک اسکرین پر اطلاع بھیجتا ہے۔"
+    },
+    "nursery_keep_awake_title": {
+      "kind": "string",
+      "common": "ویڈیو کے لیے اسکرین مدھم رکھیں"
+    },
+    "nursery_keep_awake_body": {
+      "kind": "string",
+      "common": "لاک کیے بغیر اسکرین مدھم رکھتا ہے تاکہ والدین دیکھنے کا آپشن آن کر سکیں۔"
     }
   }
 }

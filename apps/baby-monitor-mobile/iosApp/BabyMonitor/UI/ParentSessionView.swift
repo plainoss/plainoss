@@ -81,47 +81,36 @@ struct ParentSessionView: View {
     @ViewBuilder
     private func monitoringBody(ui: ParentUi, babyName: String) -> some View {
         let alerting = ui.alert != nil
-        ZStack {
-            if alerting {
-                LinearGradient(
-                    colors: [c.alert.opacity(0.32), c.bg, c.bg],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-                .ignoresSafeArea()
+        BmScreen(topGlow: alerting ? c.alert : nil) {
+            topBar(ui: ui, babyName: babyName)
+
+            if ui.watching {
+                embeddedVideoCard(ui: ui)
+            } else {
+                heroArea(ui: ui, babyName: babyName)
             }
 
-            BmScreen {
-                topBar(ui: ui, babyName: babyName)
+            Spacer(minLength: 4)
 
-                if ui.watching {
-                    embeddedVideoCard(ui: ui)
-                } else {
-                    heroArea(ui: ui, babyName: babyName)
+            if alerting {
+                alertActionsRow(ui: ui)
+            } else {
+                modeToggle(ui: ui)
+                volumeRow(ui: ui)
+            }
+
+            controlsRow(ui: ui)
+
+            if alerting {
+                Button(L10n.string("stop_monitoring")) {
+                    controller.stopSession()
                 }
-
-                Spacer(minLength: 4)
-
-                if alerting {
-                    alertActionsRow(ui: ui)
-                } else {
-                    modeToggle(ui: ui)
-                    volumeRow(ui: ui)
-                }
-
-                controlsRow(ui: ui)
-
-                if alerting {
-                    Button(L10n.string("stop_monitoring")) {
-                        controller.stopSession()
-                    }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(c.muted)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 4)
-                } else {
-                    tonightBar(ui: ui)
-                }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(c.muted)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 4)
+            } else {
+                tonightBar(ui: ui)
             }
         }
     }

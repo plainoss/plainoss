@@ -6,21 +6,32 @@ struct BmScreen<Content: View>: View {
     @Environment(\.bmColors) private var c
     let alignment: HorizontalAlignment
     let padding: CGFloat
+    let topGlow: Color?
     @ViewBuilder let content: () -> Content
 
     init(
         alignment: HorizontalAlignment = .leading,
         padding: CGFloat = 20,
+        topGlow: Color? = nil,
         @ViewBuilder content: @escaping () -> Content
     ) {
         self.alignment = alignment
         self.padding = padding
+        self.topGlow = topGlow
         self.content = content
     }
 
     var body: some View {
         ZStack {
             c.bg.ignoresSafeArea()
+            if let topGlow {
+                LinearGradient(
+                    colors: [topGlow.opacity(0.32), .clear, .clear],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .ignoresSafeArea()
+            }
             VStack(alignment: alignment, spacing: 14, content: content)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: Alignment(horizontal: alignment, vertical: .top))
                 .padding(.horizontal, padding)

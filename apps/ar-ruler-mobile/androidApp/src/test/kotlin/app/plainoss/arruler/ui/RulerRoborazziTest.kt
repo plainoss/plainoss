@@ -341,7 +341,7 @@ class RulerRoborazziTest {
                 MaterialTheme(colorScheme = RulerColors) {
                     Surface(
                         Modifier.fillMaxSize(),
-                        color = Panel,
+                        color = Ink,
                         contentColor = MaterialTheme.colorScheme.onSurface,
                     ) {
                         Box(Modifier.fillMaxWidth().padding(top = 24.dp)) {
@@ -373,7 +373,7 @@ class RulerRoborazziTest {
             MaterialTheme(colorScheme = RulerColors) {
                 Surface(
                     Modifier.fillMaxSize(),
-                    color = Panel,
+                    color = Ink,
                     contentColor = MaterialTheme.colorScheme.onSurface,
                 ) {
                     Column(Modifier.fillMaxWidth().padding(top = 24.dp)) {

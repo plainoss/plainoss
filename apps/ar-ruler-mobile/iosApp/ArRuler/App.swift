@@ -11,6 +11,7 @@ struct ArRulerApp: App {
     @State private var observer: StoreObserver<RulerUiState>
     @State private var toastMessage: String?
     @State private var toastTask: Task<Void, Never>?
+    @State private var reduceMotionMonitor = ReduceMotionMonitor()
 
     private let store: RulerStore
     private let storage: IosMeasurementStore
@@ -55,6 +56,8 @@ struct ArRulerApp: App {
                 )
                 .keepScreenOn(scenePhase != .background)
                 .preferredColorScheme(.dark)
+                .observeReduceMotion()
+                .adaptiveWindowWidthClass()
                 .task {
                     // Rebind effect observer with live self access for SwiftUI/UIKit coordination.
                     for await effect in store.effects {
@@ -63,9 +66,6 @@ struct ArRulerApp: App {
                 }
                 .onAppear {
                     refreshCameraAndSync(state: state)
-                    if !state.cameraGranted && !state.permissionAsked {
-                        store.dispatch(action: RulerUiActionRequestCameraPermission())
-                    }
                 }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .background {
@@ -300,11 +300,19 @@ struct ArRulerApp: App {
     @MainActor
     private func showToast(_ message: String) {
         toastTask?.cancel()
-        withAnimation { toastMessage = message }
+        if reduceMotionMonitor.isReduceMotionEnabled {
+            toastMessage = message
+        } else {
+            withAnimation { toastMessage = message }
+        }
         toastTask = Task { @MainActor in
             try? await Task.sleep(for: .seconds(2.5))
             if !Task.isCancelled {
-                withAnimation { toastMessage = nil }
+                if reduceMotionMonitor.isReduceMotionEnabled {
+                    toastMessage = nil
+                } else {
+                    withAnimation { toastMessage = nil }
+                }
             }
         }
     }

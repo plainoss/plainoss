@@ -3,7 +3,8 @@
 <resources>
     <string name="common_cancel">İptal</string>
     <string name="common_copy">Kopyala</string>
-    <string name="common_ok">Tamam</string>
+    <string name="common_ok">Kapat</string>
+    <string name="common_close">Kapat</string>
     <string name="mode_distance">Mesafe</string>
     <string name="mode_path">Yol</string>
     <string name="mode_area">Alan</string>
@@ -28,7 +29,7 @@
     <string name="camera_unavailable_title">AR kamera kullanılamıyor</string>
     <string name="camera_permission_title">Kameranızla ölçün</string>
     <string name="camera_permission_body">Gerçek yüzeylere nokta yerleştirmek için kamera erişimine izin verin. Kamera görüntüsü bu cihazdan çıkmaz.</string>
-    <string name="camera_retry">Yeniden dene</string>
+    <string name="camera_retry">Tekrar dene</string>
     <string name="camera_allow">Kameraya izin ver</string>
     <string name="camera_open_settings">Uygulama ayarlarını aç</string>
     <string name="measure_details_expanded">Genişletildi</string>
@@ -55,7 +56,7 @@
         <item quantity="other">%1$s nokta</item>
     </plurals>
     <string name="measure_copy_description">Ölçümü kopyala</string>
-    <string name="measure_area_closed_detail">Alan kapatıldı · yenisi için + düğmesine basın</string>
+    <string name="measure_area_closed_detail">Alan kapatıldı · yenisi için + düğmesine dokunun</string>
     <string name="measure_with_next_point">Sonraki noktayla  %1$s</string>
     <string name="measure_perimeter">Çevre  %1$s</string>
     <string name="measure_perimeter_placed">Şu ana kadarki çevre  %1$s</string>
@@ -84,16 +85,16 @@
     <string name="measure_notice_overlap">Bu noktalar üst üste · bir noktayı taşıyın</string>
     <string name="measure_notice_edge_on">Ölçüm çizgisini görmek için yana doğru hareket edin</string>
     <string name="measure_guide_move_point">%1$s numaralı noktayı taşıyın: doğrultun, ardından Taşı düğmesine dokunun</string>
-    <string name="measure_guide_area_closed">Alan kapatıldı · Kaydedin veya yenisi için + düğmesine basın</string>
+    <string name="measure_guide_area_closed">Alan kapatıldı · kaydedin veya yenisi için + düğmesine dokunun</string>
     <string name="measure_guide_find_surface">Telefonu dokulu bir yüzey üzerinde yavaşça gezdirin</string>
-    <string name="measure_guide_distances_done">Tüm mesafeleri kaydedin veya yenisi için + düğmesine basın</string>
+    <string name="measure_guide_distances_done">Tüm mesafeleri kaydedin veya başka biri için + düğmesine dokunun</string>
     <string name="measure_guide_distance_end">%1$s. mesafenin bitiş noktasını yerleştirin</string>
     <string name="measure_guide_ready">Ölçüm hazır. Kaydedin veya yeni bir ölçüme başlayın.</string>
-    <string name="measure_guide_start">Başlangıç noktanıza doğrultun, ardından + düğmesine basın</string>
+    <string name="measure_guide_start">Başlangıç noktanıza doğrultun, ardından + düğmesine dokunun</string>
     <string name="measure_guide_angle_vertex">Açınızın köşe noktasını yerleştirin</string>
     <string name="measure_guide_angle_arm">İkinci kolun ucunu yerleştirin</string>
     <string name="measure_guide_area_corner">Sonraki köşeyi aynı düz yüzeye yerleştirin</string>
-    <string name="measure_guide_next">Sonraki noktaya doğrultun, ardından + düğmesine basın</string>
+    <string name="measure_guide_next">Sonraki noktaya doğrultun, ardından + düğmesine dokunun</string>
     <string name="measure_default_name">AR ölçümü</string>
     <string name="measure_saved">Kaydedildi: %1$s</string>
     <string name="measure_save_failed">Ölçüm ve fotoğraf kaydedilemedi. Telefonu sabit tutup tekrar deneyin.</string>
@@ -118,6 +119,7 @@
         <item quantity="other">%1$s · %2$s nokta</item>
     </plurals>
     <string name="history_delete_description">%1$s ölçümünü sil</string>
+    <string name="history_deleted_message">%1$s silindi</string>
     <string name="history_photo_description">%1$s: %2$s</string>
     <string name="history_photo_unavailable">Fotoğraf kullanılamıyor</string>
     <string name="history_no_photo">Fotoğraf kaydedilmedi</string>
@@ -152,7 +154,7 @@
         <item quantity="other">%1$s kayıtlı ölçümünüz var. Yeniden kaydetmeden önce bir sınır seçin.</item>
     </plurals>
     <plurals name="settings_history_limit_body">
-        <item quantity="one">Son %1$s ölçüm ve fotoğrafları saklanır. Sınır dolunca eski kayıtlar kaldırılır.</item>
+        <item quantity="one">Son %1$s ölçüm ve fotoğrafı saklanır. Sınır dolunca eski kayıtlar kaldırılır.</item>
         <item quantity="other">Son %1$s ölçüm ve fotoğrafları saklanır. Sınır dolunca eski kayıtlar kaldırılır.</item>
     </plurals>
     <plurals name="settings_limit_confirm_title">
@@ -166,5 +168,5 @@
     <string name="settings_limit_confirm_action">Eski kayıtları sil</string>
     <string name="settings_angle_units">Açı birimleri</string>
     <string name="settings_guidance_title">Kısa bir rehber</string>
-    <string name="settings_guidance_body">Telefonunuzu iyi aydınlatılmış, dokulu bir zemin, masa veya duvar üzerinde yavaşça gezdirin. Hedef yeşile döndüğünde başlangıç noktanıza doğrultun ve + düğmesine basın. Sonraki noktaya geçip aynı adımı tekrarlayın.\n\nMesafe nokta çiftleriyle çalışır: bir mesafeyi tamamladıktan sonra ilkini silmeden yenisini eklemek için + düğmesine iki kez basın. Kaydet, tamamlanan tüm mesafeleri tek bir fotoğrafta birlikte saklar. Kaydetmeden önce mevcut çifti tamamlayın veya başlangıç noktasını Geri al ile kaldırın. Yol, her biri uzunluğuyla etiketlenen bağlı parçalar ekler; sonuç panelinde toplam gösterilir. Alan için tek bir düz yüzeye sırayla en az üç köşe yerleştirin, ardından ilk noktaya veya Alanı kapat düğmesine dokunun. Yüzeyi görebilmeniz için doldurulan şekil yarı saydam kalır. Kapattıktan sonra yeni bir alan başlatmak için + düğmesine basın. Açı üç nokta kullanır; ikinci nokta açının köşesidir.\n\nYerleştirilmiş bir noktayı seçmek için noktaya veya Noktayı taşı bölümündeki numarasına dokunun. Yeni konumuna doğrultun ve Taşı düğmesine dokunun. Vazgeçmek için İptal düğmesine veya seçili noktaya tekrar dokunun. Geri al, köşeleri kaldırmadan önce kapalı bir alanı yeniden açar. Aksi halde son noktayı kaldırır. Temizle ile baştan başlarsınız. Kaydet, ölçümü geçmişte saklar. Birimler, noktalarınızı değiştirmeden yalnızca gösterimi değiştirir.\n\nAR yalnızca tahmini bir değer verir. Yansıtıcı veya düz renkli yüzeyler ve izlemenin kaybolması doğruluğu azaltabilir.\n\nTüm ölçümler cihazınızda kalır. Hesap, reklam veya analiz yok. Geçmiş varsayılan olarak son 20 kaydı saklar; ayarlardan daha yüksek bir sınır seçebilirsiniz. Bir kamera ölçümü kaydedildiğinde, ölçüm çizimini içeren bir fotoğraf da bu cihaza kaydedilir. Geçmişteki veya büyütülmüş görünümdeki Fotoğrafı paylaş, kaydedilen görüntüyü ölçüm çizimiyle birlikte Android\'in paylaşım araçlarıyla gönderir. Metni paylaş ise yalnızca sonucu gönderir. Bir kaydın fotoğrafını kaldırmak için kaydı silin veya geçmişi temizleyin.</string>
+    <string name="settings_guidance_body">• İyi aydınlatılmış, dokulu bir yüzeye tutun; hedef yeşile dönünce + düğmesine dokunun.\n• Modlar: Mesafe (çiftler), Yol (bölümler), Alan (3+ köşe, 1\'e veya Alanı kapat\'a dokunun), Açı (2. nokta köşedir).\n• Düzenleme: Konum değiştirmek için bir noktaya veya Noktayı taşı çipine dokunun; Geri al son adımı geri alır.\n• Gizlilik: Ölçümler ve fotoğraflar bu cihazda kalır. Fotoğrafları Android paylaşım menüsüyle paylaşın.</string>
 </resources>

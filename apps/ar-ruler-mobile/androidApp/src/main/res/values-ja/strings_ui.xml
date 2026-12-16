@@ -3,7 +3,8 @@
 <resources>
     <string name="common_cancel">キャンセル</string>
     <string name="common_copy">コピー</string>
-    <string name="common_ok">OK</string>
+    <string name="common_ok">閉じる</string>
+    <string name="common_close">閉じる</string>
     <string name="mode_distance">距離</string>
     <string name="mode_path">経路</string>
     <string name="mode_area">面積</string>
@@ -28,7 +29,7 @@
     <string name="camera_unavailable_title">カメラ AR を使用できません</string>
     <string name="camera_permission_title">カメラで測定</string>
     <string name="camera_permission_body">実際の面にポイントを置くには、カメラへのアクセスを許可してください。カメラの映像が端末の外に送られることはありません。</string>
-    <string name="camera_retry">再試行</string>
+    <string name="camera_retry">もう一度試す</string>
     <string name="camera_allow">カメラを許可</string>
     <string name="camera_open_settings">アプリの設定を開く</string>
     <string name="measure_details_expanded">展開</string>
@@ -53,7 +54,7 @@
         <item quantity="other">%1$s ポイント</item>
     </plurals>
     <string name="measure_copy_description">測定結果をコピー</string>
-    <string name="measure_area_closed_detail">面積を確定 · + で次の面積を開始</string>
+    <string name="measure_area_closed_detail">面積を確定 · + をタップして次の面積を開始</string>
     <string name="measure_with_next_point">次のポイントを含めると  %1$s</string>
     <string name="measure_perimeter">周囲長  %1$s</string>
     <string name="measure_perimeter_placed">ここまでの周囲長  %1$s</string>
@@ -81,16 +82,16 @@
     <string name="measure_notice_overlap">ポイントが重なっています · どちらかを移動してください</string>
     <string name="measure_notice_edge_on">横に移動すると測定線が見えます</string>
     <string name="measure_guide_move_point">ポイント %1$s を移動：照準を合わせて「移動」をタップ</string>
-    <string name="measure_guide_area_closed">面積を確定 · 保存するか、+ で次の面積を開始</string>
+    <string name="measure_guide_area_closed">面積を確定 · 保存するか + をタップして新しく開始</string>
     <string name="measure_guide_find_surface">模様のある面の上でゆっくり動かしてください</string>
-    <string name="measure_guide_distances_done">すべての距離を保存するか、+ で次の距離を開始</string>
+    <string name="measure_guide_distances_done">すべての距離を保存するか、+ をタップして別の測定を開始</string>
     <string name="measure_guide_distance_end">距離 %1$s の終点を置いてください</string>
     <string name="measure_guide_ready">測定完了。保存するか、新しく測定を始めてください。</string>
-    <string name="measure_guide_start">始点に照準を合わせて + を押してください</string>
+    <string name="measure_guide_start">始点に照準を合わせて + をタップしてください</string>
     <string name="measure_guide_angle_vertex">角度の頂点を置いてください</string>
     <string name="measure_guide_angle_arm">2 本目の辺の終点を置いてください</string>
     <string name="measure_guide_area_corner">同じ平らな面に次の角を置いてください</string>
-    <string name="measure_guide_next">次のポイントに照準を合わせて + を押してください</string>
+    <string name="measure_guide_next">次のポイントに照準を合わせて + をタップしてください</string>
     <string name="measure_default_name">AR 測定</string>
     <string name="measure_saved">%1$s を保存しました</string>
     <string name="measure_save_failed">測定結果と写真を保存できませんでした。端末を動かさずにもう一度お試しください。</string>
@@ -114,6 +115,7 @@
         <item quantity="other">%1$s · %2$s ポイント</item>
     </plurals>
     <string name="history_delete_description">%1$s を削除</string>
+    <string name="history_deleted_message">%1$s を削除しました</string>
     <string name="history_photo_description">%1$s：%2$s</string>
     <string name="history_photo_unavailable">写真を表示できません</string>
     <string name="history_no_photo">写真は保存されていません</string>
@@ -157,5 +159,5 @@
     <string name="settings_limit_confirm_action">古い記録を削除</string>
     <string name="settings_angle_units">角度の単位</string>
     <string name="settings_guidance_title">使い方のヒント</string>
-    <string name="settings_guidance_body">明るく、模様や質感のある床、テーブル、壁の上でスマートフォンをゆっくり動かします。照準が緑色になったら始点に合わせて + を押し、次のポイントに移動して同じ操作を繰り返します。\n\n距離は 2 点ずつで測ります。1 つの距離を測り終えたら、+ を 2 回押すと、最初の距離を残したまま別の距離を追加できます。保存すると、完成したすべての距離が 1 枚の写真にまとめて記録されます。保存する前に、測定中の 2 点を完成させるか、その始点を元に戻してください。経路ではつながった線分を追加でき、各線分に長さが表示され、結果パネルに合計が表示されます。面積では、1 つの平らな面に 3 つ以上の角を順に置き、最初のポイントか「図形を閉じる」をタップします。塗りつぶした図形は半透明なので、下の面が見えます。閉じた後に + を押すと新しい面積を始められます。角度は 3 点で測り、2 つ目のポイントが頂点になります。\n\n置いたポイントか、「ポイントを移動」にあるその番号をタップすると選択できます。新しい位置に照準を合わせて「移動」をタップします。取り消すには「キャンセル」か、選択したポイントをもう一度タップします。「元に戻す」は、閉じた図形がある場合はまず図形を再び開き、それ以外は最後のポイントを削除します。「クリア」で最初からやり直せます。「保存」で測定結果を履歴に残せます。単位を変えても表示が変わるだけで、ポイントは変わりません。\n\nAR による測定はあくまで目安です。反射する面や模様のない面、トラッキングが途切れた場合は精度が下がることがあります。\n\n測定結果はすべてお使いの端末に保存されます。アカウント、広告、分析はありません。履歴には標準で最新 20 件が保存され、設定でより大きな上限を選べます。カメラでの測定を保存すると、測定結果を重ねた写真もこの端末に保存されます。履歴や拡大表示で「写真を共有」をタップすると、測定結果を重ねた保存済みの画像を Android の共有機能で送れます。「テキストを共有」では結果をテキストで送ります。記録を削除するか履歴を消去すると、その写真も削除されます。</string>
+    <string name="settings_guidance_body">• 明るく模様のある面に向け、ターゲットが緑色になったら + をタップします。\n• モード: 距離（2点組）、経路（連続線分）、面積（3点以上、1点目か「面積を閉じる」をタップ）、角度（2点目が頂点）。\n• 編集: 点または「点を移動」チップをタップして位置を修正、元に戻すで直前の操作を取り消せます。\n• プライバシー: 測定結果と写真は端末内に保存されます。Android の共有機能で写真を共有できます。</string>
 </resources>

@@ -3,7 +3,8 @@
 <resources>
     <string name="common_cancel">Отмена</string>
     <string name="common_copy">Копировать</string>
-    <string name="common_ok">ОК</string>
+    <string name="common_ok">Закрыть</string>
+    <string name="common_close">Закрыть</string>
     <string name="mode_distance">Расстояние</string>
     <string name="mode_path">Путь</string>
     <string name="mode_area">Площадь</string>
@@ -59,7 +60,7 @@
         <item quantity="other">%1$s точки</item>
     </plurals>
     <string name="measure_copy_description">Копировать измерение</string>
-    <string name="measure_area_closed_detail">Контур замкнут · нажмите +, чтобы начать новый</string>
+    <string name="measure_area_closed_detail">Контур замкнут · коснитесь +, чтобы начать новый</string>
     <string name="measure_with_next_point">Со следующей точкой  %1$s</string>
     <string name="measure_perimeter">Периметр  %1$s</string>
     <string name="measure_perimeter_placed">Текущий периметр  %1$s</string>
@@ -90,16 +91,16 @@
     <string name="measure_notice_overlap">Точки совпадают · сдвиньте одну из них</string>
     <string name="measure_notice_edge_on">Сместитесь в сторону, чтобы увидеть линию измерения</string>
     <string name="measure_guide_move_point">Точка %1$s: наведите и нажмите «Сдвинуть»</string>
-    <string name="measure_guide_area_closed">Контур замкнут · сохраните или нажмите +, чтобы начать новый</string>
+    <string name="measure_guide_area_closed">Контур замкнут · сохраните или коснитесь +, чтобы начать новый</string>
     <string name="measure_guide_find_surface">Медленно ведите телефоном над текстурированной поверхностью</string>
-    <string name="measure_guide_distances_done">Сохраните все расстояния или нажмите +, чтобы начать новое</string>
+    <string name="measure_guide_distances_done">Сохраните все отрезки или коснитесь +, чтобы начать ещё один</string>
     <string name="measure_guide_distance_end">Поставьте конец расстояния %1$s</string>
     <string name="measure_guide_ready">Измерение готово. Сохраните его или начните новое.</string>
-    <string name="measure_guide_start">Наведите на начальную точку и нажмите +</string>
+    <string name="measure_guide_start">Наведите на начальную точку и коснитесь +</string>
     <string name="measure_guide_angle_vertex">Поставьте вершину угла</string>
     <string name="measure_guide_angle_arm">Поставьте конец второй стороны угла</string>
     <string name="measure_guide_area_corner">Поставьте следующий угол на той же плоской поверхности</string>
-    <string name="measure_guide_next">Наведите на следующую точку и нажмите +</string>
+    <string name="measure_guide_next">Наведите на следующую точку и коснитесь +</string>
     <string name="measure_default_name">AR-измерение</string>
     <string name="measure_saved">Сохранено: %1$s</string>
     <string name="measure_save_failed">Не удалось сохранить измерение и фото. Держите телефон неподвижно и повторите попытку.</string>
@@ -126,6 +127,7 @@
         <item quantity="other">%1$s · %2$s точки</item>
     </plurals>
     <string name="history_delete_description">Удалить %1$s</string>
+    <string name="history_deleted_message">Удалено: %1$s</string>
     <string name="history_photo_description">%1$s: %2$s</string>
     <string name="history_photo_unavailable">Фото недоступно</string>
     <string name="history_no_photo">Фото не сохранено</string>
@@ -184,5 +186,5 @@
     <string name="settings_limit_confirm_action">Удалить старые записи</string>
     <string name="settings_angle_units">Единицы углов</string>
     <string name="settings_guidance_title">Немного подсказок</string>
-    <string name="settings_guidance_body">Медленно ведите телефоном над хорошо освещённым текстурированным полом, столом или стеной. Когда прицел станет зелёным, наведите его на начальную точку и нажмите +. Перейдите к следующей точке и повторите.\n\nВ режиме «Расстояние» точки ставятся парами: завершив одно расстояние, дважды нажмите +, чтобы добавить ещё одно, не очищая первое. «Сохранить» сохраняет все завершённые расстояния вместе на одном фото. Перед сохранением завершите текущую пару или уберите её начальную точку кнопкой «Отменить». В режиме «Путь» добавляются соединённые отрезки с подписью длины у каждого; на панели результата показана общая длина. В режиме «Площадь» поставьте по порядку не менее трёх углов на одной плоской поверхности, затем нажмите на первую точку или «Замкнуть контур». Заливка фигуры остаётся полупрозрачной, чтобы была видна поверхность. После замыкания нажмите +, чтобы начать новую площадь. В режиме «Угол» используются три точки, вторая из них — вершина.\n\nЧтобы выбрать поставленную точку, нажмите на неё или на её номер в строке «Сдвинуть точку». Наведите на новое место и нажмите «Сдвинуть». Чтобы отменить перемещение, нажмите «Отмена» или ещё раз на выбранную точку. «Отменить» сначала размыкает замкнутый контур и только потом удаляет углы. В остальных случаях кнопка удаляет последнюю точку. «Очистить» позволяет начать заново. «Сохранить» добавляет измерение в историю. Смена единиц меняет только отображение, ваши точки остаются на месте.\n\nAR даёт приблизительный результат. Отражающие или однотонные поверхности и потеря отслеживания могут снизить точность.\n\nВсе измерения остаются на вашем устройстве. Без аккаунта, рекламы и аналитики. По умолчанию история хранит 20 последних сохранений; в настройках можно выбрать лимит побольше. При сохранении измерения с камеры на устройстве также сохраняется фото с нанесённой разметкой. «Отправить фото» в истории или в увеличенном просмотре отправляет сохранённое изображение с разметкой через стандартные средства Android. «Отправить текст» отправляет только результат. Чтобы удалить фото, удалите запись или очистите историю.</string>
+    <string name="settings_guidance_body">• Наведите камеру на хорошо освещённую фактурную поверхность; когда цель станет зелёной, коснитесь +.\n• Режимы: Расстояние (пары), Путь (отрезки), Площадь (3+ угла, коснитесь 1 или Замкнуть), Угол (2-я точка — вершина).\n• Правка: Коснитесь точки или чипа «Переместить точку»; «Отменить» убирает последний шаг.\n• Приватность: Измерения и фото хранятся на устройстве. Делитесь фото через меню Android.</string>
 </resources>

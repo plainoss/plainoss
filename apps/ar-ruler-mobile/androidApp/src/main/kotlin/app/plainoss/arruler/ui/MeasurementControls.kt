@@ -1,5 +1,6 @@
 package app.plainoss.arruler.ui
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -7,10 +8,13 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -20,6 +24,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
@@ -37,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -44,7 +50,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -55,6 +63,7 @@ import app.plainoss.arruler.core.MeasurementMode
 import app.plainoss.arruler.core.MeasurementSnapshot
 import app.plainoss.arruler.core.formatDistance
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun MetricCard(
     snapshot: MeasurementSnapshot,
@@ -64,6 +73,8 @@ internal fun MetricCard(
     hasPreview: Boolean,
     tracking: Boolean,
     editing: Boolean,
+    saving: Boolean = false,
+    reducedMotion: Boolean = false,
     copy: () -> Unit,
     save: () -> Unit,
     closeArea: () -> Unit,
@@ -77,7 +88,7 @@ internal fun MetricCard(
     toggleExpanded: () -> Unit,
     onModeChange: (MeasurementMode) -> Unit,
     guidance: String? = null,
-    detailsMaxHeight: Dp = 240.dp,
+    detailsMaxHeight: Dp = 280.dp,
 ) {
     val drawingArea = snapshot.mode == MeasurementMode.AREA && !snapshot.areaClosed
     val drawingDistance = snapshot.mode == MeasurementMode.DISTANCE && snapshot.points.size % 2 == 1
@@ -85,12 +96,17 @@ internal fun MetricCard(
     val modeLabel = stringResource(snapshot.mode.labelRes)
     val expandedState = stringResource(R.string.measure_details_expanded)
     val collapsedState = stringResource(R.string.measure_details_collapsed)
+    val tnumCaption = TextStyle(fontSize = 12.sp, fontFeatureSettings = "tnum")
     Surface(
         modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
-        color = Panel.copy(alpha = .8f),
+        color = Panel.copy(alpha = .94f),
     ) {
-        Column(Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
+        Column(
+            Modifier
+                .then(if (reducedMotion) Modifier else Modifier.animateContentSize())
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+        ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(
                     Modifier.weight(1f)
@@ -134,9 +150,12 @@ internal fun MetricCard(
                                 }
                             else -> (if (showPreview) preview else snapshot).formatted(unit, angleUnit)
                         },
-                        fontSize = 26.sp,
-                        lineHeight = 32.sp,
-                        fontWeight = FontWeight.Medium,
+                        style = TextStyle(
+                            fontSize = 26.sp,
+                            lineHeight = 32.sp,
+                            fontWeight = FontWeight.Medium,
+                            fontFeatureSettings = "tnum",
+                        ),
                         color = if (tracking) Lime else Muted,
                         modifier = Modifier.horizontalScroll(rememberScrollState()),
                         maxLines = 1,
@@ -145,12 +164,19 @@ internal fun MetricCard(
                 FilledTonalButton(
                     onClick = if (drawingArea) closeArea else save,
                     enabled =
-                        (if (drawingArea) snapshot.canCloseArea else snapshot.canSave) &&
+                        !saving &&
+                            (if (drawingArea) snapshot.canCloseArea else snapshot.canSave) &&
                             tracking &&
                             !editing,
                     contentPadding = PaddingValues(horizontal = 16.dp),
                 ) {
-                    Text(stringResource(if (drawingArea) R.string.measure_close_area else R.string.measure_save))
+                    if (saving) {
+                        CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = Lime)
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.measure_saving))
+                    } else {
+                        Text(stringResource(if (drawingArea) R.string.measure_close_area else R.string.measure_save))
+                    }
                 }
             }
             val hint = notice ?: when {
@@ -174,11 +200,13 @@ internal fun MetricCard(
                     if (editing) TextButton(onClick = cancelMove) { Text(stringResource(R.string.common_cancel)) }
                 }
             }
+            Spacer(Modifier.height(6.dp))
+            ModeSelector(snapshot.mode, onModeChange)
             if (expanded) Column(
-                Modifier.heightIn(max = detailsMaxHeight).verticalScroll(rememberScrollState())
+                Modifier.heightIn(max = detailsMaxHeight).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                HorizontalDivider(Modifier.padding(vertical = 8.dp), color = Muted.copy(alpha = .2f))
-                ModeSelector(snapshot.mode, onModeChange)
+                HorizontalDivider(Modifier.padding(vertical = 6.dp), color = Muted.copy(alpha = .2f))
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         pluralStringResource(
@@ -186,7 +214,7 @@ internal fun MetricCard(
                             snapshot.points.size,
                             snapshot.points.size.toString(),
                         ),
-                        fontSize = 12.sp,
+                        style = tnumCaption,
                         color = Muted,
                         modifier = Modifier.weight(1f),
                     )
@@ -194,6 +222,7 @@ internal fun MetricCard(
                     TextButton(
                         onClick = copy,
                         enabled = snapshot.canSave && !editing,
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                         modifier = Modifier.semantics { contentDescription = copyDescription },
                     ) {
                         Glyph(
@@ -210,7 +239,7 @@ internal fun MetricCard(
                 } else if (hasPreview && snapshot.isReady && !editing) {
                     Text(
                         stringResource(R.string.measure_with_next_point, preview.formatted(unit, angleUnit)),
-                        fontSize = 12.sp,
+                        style = tnumCaption,
                         color = Muted,
                     )
                 }
@@ -221,7 +250,7 @@ internal fun MetricCard(
                             else R.string.measure_perimeter_placed,
                             formatDistance(snapshot.perimeter, unit),
                         ),
-                        fontSize = 12.sp,
+                        style = tnumCaption,
                         color = Muted,
                     )
                 } else if (snapshot.mode == MeasurementMode.PATH && snapshot.points.size >= 2) {
@@ -231,7 +260,7 @@ internal fun MetricCard(
                             snapshot.points.size - 1,
                             (snapshot.points.size - 1).toString(),
                         ),
-                        fontSize = 12.sp,
+                        style = tnumCaption,
                         color = Muted,
                     )
                 } else if (snapshot.mode == MeasurementMode.ANGLE) {
@@ -245,31 +274,40 @@ internal fun MetricCard(
                             "${segment.endIndex + 1}",
                             formatDistance(segment.length, unit),
                         ),
-                        fontSize = 12.sp,
+                        style = tnumCaption,
                         color = Muted,
                     )
                 }
                 if (snapshot.points.isNotEmpty()) {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text(stringResource(R.string.measure_move_point_label), fontSize = 12.sp, color = Muted)
-                        Spacer(Modifier.width(8.dp))
-                        Row(
-                            Modifier.weight(1f).horizontalScroll(rememberScrollState()),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            snapshot.points.indices.forEach { index ->
-                                val chipDescription =
-                                    stringResource(R.string.measure_move_point_description, "${index + 1}")
-                                FilterChip(
-                                    selected = selectedPoint == index,
-                                    onClick = { selectPoint(index) },
-                                    label = { Text("${index + 1}") },
-                                    modifier =
-                                        Modifier.semantics {
-                                            contentDescription = chipDescription
-                                        },
-                                )
-                            }
+                    FlowRow(
+                        Modifier.fillMaxWidth().padding(top = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Text(
+                            stringResource(R.string.measure_move_point_label),
+                            fontSize = 12.sp,
+                            color = Muted,
+                            modifier = Modifier.align(Alignment.CenterVertically),
+                        )
+                        snapshot.points.indices.forEach { index ->
+                            val chipDescription =
+                                stringResource(R.string.measure_move_point_description, "${index + 1}")
+                            FilterChip(
+                                selected = selectedPoint == index,
+                                onClick = { selectPoint(index) },
+                                label = {
+                                    Text(
+                                        "${index + 1}",
+                                        style = MaterialTheme.typography.labelLarge.copy(
+                                            fontFeatureSettings = "tnum",
+                                        ),
+                                    )
+                                },
+                                modifier = Modifier.semantics {
+                                    contentDescription = chipDescription
+                                },
+                            )
                         }
                     }
                 }
@@ -278,20 +316,31 @@ internal fun MetricCard(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ModeSelector(mode: MeasurementMode, onSelect: (MeasurementMode) -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().clip(CircleShape).background(Panel.copy(alpha = .35f)).padding(4.dp)
+    val wrapRows = LocalDensity.current.fontScale >= 1.35f
+    FlowRow(
+        Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(22.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .padding(4.dp),
+        maxItemsInEachRow = if (wrapRows) 2 else 4,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         MeasurementMode.entries.forEach { candidate ->
             Box(
                 Modifier.weight(1f)
-                    .clip(CircleShape)
-                    .background(if (candidate == mode) Lime.copy(alpha = .2f) else Color.Transparent)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(
+                        if (candidate == mode) MaterialTheme.colorScheme.primaryContainer
+                        else Color.Transparent,
+                    )
                     .semantics { selected = candidate == mode }
                     .clickable(role = Role.RadioButton) { onSelect(candidate) }
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = 4.dp, vertical = 8.dp),
+                    .heightIn(min = 44.dp)
+                    .padding(horizontal = 6.dp, vertical = 8.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -299,7 +348,8 @@ internal fun ModeSelector(mode: MeasurementMode, onSelect: (MeasurementMode) -> 
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = if (candidate == mode) Lime else Muted,
-                    maxLines = 1,
+                    maxLines = if (wrapRows) 2 else 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -379,7 +429,7 @@ internal fun SmallAction(description: String, icon: String, onClick: () -> Unit)
     IconButton(
         onClick,
         modifier =
-            Modifier.background(Panel.copy(alpha = .88f), CircleShape).semantics {
+            Modifier.background(Panel.copy(alpha = .94f), CircleShape).semantics {
                 contentDescription = description
             },
     ) {

@@ -7,7 +7,7 @@ enum RulerColors {
     static let lime = Color(red: 0xD3 / 255, green: 0xF8 / 255, blue: 0x8B / 255)
     static let onSurface = Color(red: 0xF4 / 255, green: 0xF7 / 255, blue: 0xF1 / 255)
     static let muted = Color(red: 0xB2 / 255, green: 0xBD / 255, blue: 0xB5 / 255)
-    static let outline = Color(red: 0x4C / 255, green: 0x5B / 255, blue: 0x50 / 255)
+    static let outline = Color(red: 0x6E / 255, green: 0x80 / 255, blue: 0x73 / 255)
 
     static let uiInk = UIColor(red: 0x10 / 255, green: 0x15 / 255, blue: 0x12 / 255, alpha: 1.0)
     static let uiLime = UIColor(red: 0xD3 / 255, green: 0xF8 / 255, blue: 0x8B / 255, alpha: 1.0)

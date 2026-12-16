@@ -31,7 +31,7 @@ struct UnitsSheetView: View {
                                 }
                             }
                         }
-                        .listRowBackground(RulerColors.ink)
+                        .listRowBackground(RulerColors.panel)
                     }
                 } header: {
                     Text(RulerStrings.localized("unit_sheet_subtitle"))
@@ -39,7 +39,7 @@ struct UnitsSheetView: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(RulerColors.panel.ignoresSafeArea())
+            .background(RulerColors.ink.ignoresSafeArea())
             .navigationTitle(RulerStrings.localized("unit_sheet_title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -49,6 +49,7 @@ struct UnitsSheetView: View {
                     } label: {
                         Image(systemName: "xmark")
                     }
+                    .accessibilityLabel(RulerStrings.localized("common_close"))
                 }
             }
         }
@@ -63,11 +64,20 @@ struct SettingsSheetView: View {
     let onAction: (RulerUiAction) -> Void
     let onDismiss: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     private var historySubtitle: String {
         if state.needsHistoryLimitChoice {
             return RulerStrings.pluralStringArg("settings_history_limit_choose", count: state.history.count)
         }
         return RulerStrings.pluralStringArg("settings_history_limit_body", count: Int(state.historyLimit))
+    }
+
+    private var guidanceLines: [String] {
+        RulerStrings.localized("settings_guidance_body")
+            .split(separator: "\n")
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
     }
 
     var body: some View {
@@ -88,63 +98,139 @@ struct SettingsSheetView: View {
                     Text(RulerStrings.localized("settings_subtitle"))
                         .foregroundStyle(RulerColors.muted)
                 }
-                .listRowBackground(RulerColors.ink)
+                .listRowBackground(RulerColors.panel)
 
                 Section {
-                    Picker(
-                        RulerStrings.localized("settings_history_limit"),
-                        selection: Binding(
-                            get: { state.needsHistoryLimitChoice ? -1 : Int(state.historyLimit) },
-                            set: { newValue in
-                                if newValue > 0 {
-                                    onAction(RulerUiActionSelectHistoryLimit(limit: Int32(newValue)))
+                    if dynamicTypeSize.isAccessibilitySize {
+                        WrappingFlowLayout(spacing: 8) {
+                            ForEach(HistoryLimit.shared.CHOICES, id: \.self) { choice in
+                                let val = choice.intValue
+                                let isSelected = !state.needsHistoryLimitChoice && Int(state.historyLimit) == val
+                                Button {
+                                    onAction(RulerUiActionSelectHistoryLimit(limit: Int32(val)))
+                                } label: {
+                                    Text("\(val)")
+                                        .font(.subheadline.weight(.semibold))
+                                        .monospacedDigit()
+                                        .foregroundStyle(isSelected ? RulerColors.ink : RulerColors.onSurface)
+                                        .padding(.horizontal, 14)
+                                        .padding(.vertical, 8)
+                                        .background(
+                                            Capsule().fill(isSelected ? RulerColors.lime : RulerColors.surfaceContainer)
+                                        )
                                 }
+                                .buttonStyle(.plain)
                             }
-                        )
-                    ) {
-                        ForEach(HistoryLimit.shared.CHOICES, id: \.self) { choice in
-                            Text("\(choice.intValue)").tag(choice.intValue)
                         }
+                    } else {
+                        Picker(
+                            RulerStrings.localized("settings_history_limit"),
+                            selection: Binding(
+                                get: { state.needsHistoryLimitChoice ? -1 : Int(state.historyLimit) },
+                                set: { newValue in
+                                    if newValue > 0 {
+                                        onAction(RulerUiActionSelectHistoryLimit(limit: Int32(newValue)))
+                                    }
+                                }
+                            )
+                        ) {
+                            ForEach(HistoryLimit.shared.CHOICES, id: \.self) { choice in
+                                Text("\(choice.intValue)").tag(choice.intValue)
+                            }
+                        }
+                        .pickerStyle(.segmented)
                     }
-                    .pickerStyle(.segmented)
                     Text(historySubtitle)
                         .font(.caption)
+                        .monospacedDigit()
                         .foregroundStyle(RulerColors.muted)
+
+                    if let pending = state.pendingLimit?.intValue {
+                        let deleted = max(0, state.history.count - pending)
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(RulerStrings.pluralStringArg("settings_limit_confirm_title", count: pending))
+                                .font(.subheadline.weight(.semibold))
+                                .monospacedDigit()
+                                .foregroundStyle(RulerColors.onSurface)
+                            Text(RulerStrings.pluralStringArg("settings_limit_confirm_body", count: deleted))
+                                .font(.caption)
+                                .monospacedDigit()
+                                .foregroundStyle(RulerColors.muted)
+                            WrappingFlowLayout(spacing: 16) {
+                                Button(RulerStrings.localized("settings_limit_confirm_action"), role: .destructive) {
+                                    onAction(RulerUiActionConfirmHistoryLimit())
+                                }
+                                .disabled(state.saving)
+                                Button(RulerStrings.localized("common_cancel")) {
+                                    onAction(RulerUiActionDismissHistoryLimit())
+                                }
+                                .foregroundStyle(RulerColors.lime)
+                            }
+                            .font(.subheadline.weight(.medium))
+                        }
+                        .padding(.vertical, 4)
+                    }
                 } header: {
                     Text(RulerStrings.localized("settings_history_limit"))
                 }
-                .listRowBackground(RulerColors.ink)
+                .listRowBackground(RulerColors.panel)
 
                 Section {
-                    Picker(
-                        RulerStrings.localized("settings_angle_units"),
-                        selection: Binding(
-                            get: { state.angleUnit },
-                            set: { onAction(RulerUiActionSelectAngleUnit(angleUnit: $0)) }
-                        )
-                    ) {
-                        ForEach(AngleUnit.allCases, id: \.self) { unit in
-                            Text(RulerStrings.angleUnitName(unit)).tag(unit)
+                    if dynamicTypeSize.isAccessibilitySize {
+                        WrappingFlowLayout(spacing: 8) {
+                            ForEach(AngleUnit.allCases, id: \.self) { unit in
+                                let isSelected = state.angleUnit == unit
+                                Button {
+                                    onAction(RulerUiActionSelectAngleUnit(angleUnit: unit))
+                                } label: {
+                                    Text(RulerStrings.angleUnitName(unit))
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(isSelected ? RulerColors.ink : RulerColors.onSurface)
+                                        .padding(.horizontal, 14)
+                                        .padding(.vertical, 8)
+                                        .background(
+                                            Capsule().fill(isSelected ? RulerColors.lime : RulerColors.surfaceContainer)
+                                        )
+                                }
+                                .buttonStyle(.plain)
+                            }
                         }
+                    } else {
+                        Picker(
+                            RulerStrings.localized("settings_angle_units"),
+                            selection: Binding(
+                                get: { state.angleUnit },
+                                set: { onAction(RulerUiActionSelectAngleUnit(angleUnit: $0)) }
+                            )
+                        ) {
+                            ForEach(AngleUnit.allCases, id: \.self) { unit in
+                                Text(RulerStrings.angleUnitName(unit)).tag(unit)
+                            }
+                        }
+                        .pickerStyle(.segmented)
                     }
-                    .pickerStyle(.segmented)
                 } header: {
                     Text(RulerStrings.localized("settings_angle_units"))
                 }
-                .listRowBackground(RulerColors.ink)
+                .listRowBackground(RulerColors.panel)
 
                 Section {
-                    Text(RulerStrings.localized("settings_guidance_body"))
-                        .font(.subheadline)
-                        .foregroundStyle(RulerColors.muted)
-                        .fixedSize(horizontal: false, vertical: true)
+                    VStack(alignment: .leading, spacing: 8) {
+                        ForEach(Array(guidanceLines.enumerated()), id: \.offset) { _, line in
+                            Text(line)
+                                .font(.subheadline)
+                                .foregroundStyle(RulerColors.muted)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .padding(.vertical, 2)
                 } header: {
                     Text(RulerStrings.localized("settings_guidance_title"))
                 }
-                .listRowBackground(RulerColors.ink)
+                .listRowBackground(RulerColors.panel)
             }
             .scrollContentBackground(.hidden)
-            .background(RulerColors.panel.ignoresSafeArea())
+            .background(RulerColors.ink.ignoresSafeArea())
             .navigationTitle(RulerStrings.localized("settings_title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -154,6 +240,7 @@ struct SettingsSheetView: View {
                     } label: {
                         Image(systemName: "xmark")
                     }
+                    .accessibilityLabel(RulerStrings.localized("common_close"))
                 }
             }
         }

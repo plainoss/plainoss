@@ -11,12 +11,12 @@
     <string name="ar_status_aim_textured">ఆకృతి ఉన్న ఉపరితలం వైపు గురిపెట్టి నెమ్మదిగా కదపండి.</string>
     <string name="ar_status_point_selected">పాయింట్ %1$s ఎంచుకోబడింది · గురిపెట్టి “జరపండి” ట్యాప్ చేయండి</string>
     <string name="ar_status_surface_found">ఉపరితలం కనుగొనబడింది · పాయింట్ ఉంచడానికి + ట్యాప్ చేయండి</string>
-    <string name="ar_error_unsupported">ఈ పరికరం ARCoreను సపోర్ట్ చేయదు. మీరు ఇప్పటికీ నమూనా కొలతలను చూడవచ్చు.</string>
+    <string name="ar_error_unsupported">ఈ పరికరం ARCoreను సపోర్ట్ చేయదు.</string>
     <string name="ar_error_check_failed">AR సపోర్ట్‌ను తనిఖీ చేయలేకపోయింది. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</string>
     <string name="ar_error_install_declined">Google Play Services for AR అవసరం. దాన్ని ఇన్‌స్టాల్ చేయడానికి “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి.</string>
     <string name="ar_error_install_update">Google Play Services for ARను ఇన్‌స్టాల్ లేదా అప్‌డేట్ చేసి, ఆపై మళ్లీ ప్రయత్నించండి.</string>
     <string name="ar_error_app_too_old">Google Play Services for ARతో పనిచేయడానికి ఈ యాప్‌ను అప్‌డేట్ చేయాలి.</string>
-    <string name="ar_error_camera_unavailable">కెమెరా అందుబాటులో లేదు. ఇతర కెమెరా యాప్‌లను మూసివేసి “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి.</string>
+    <string name="ar_error_camera_unavailable">ఇతర కెమెరా యాప్‌లను మూసివేసి “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి.</string>
     <string name="ar_error_camera_disabled">కెమెరా యాక్సెస్ నిలిపివేయబడింది. Android సెట్టింగ్‌లలో కెమెరా యాక్సెస్‌ను అనుమతించి, ఆపై మళ్లీ ప్రయత్నించండి.</string>
     <string name="ar_error_start_failed">ARను ప్రారంభించలేకపోయింది. “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి.</string>
     <string name="ar_error_display_failed">కెమెరా డిస్‌ప్లేను ప్రారంభించలేకపోయింది. “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి.</string>

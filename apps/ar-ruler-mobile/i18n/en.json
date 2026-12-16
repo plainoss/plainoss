@@ -72,31 +72,31 @@
       "kind": "string",
       "platforms": ["android"],
       "androidFile": "strings_ar.xml",
-      "android": "This device does not support ARCore. You can still explore the sample measurements."
+      "android": "This device does not support ARCore."
     },
     "ar_error_unsupported_arkit": {
       "kind": "string",
       "platforms": ["ios"],
       "androidFile": "strings_ar.xml",
-      "ios": "This device does not support ARKit world tracking, so it cannot measure with the camera."
+      "ios": "This device does not support ARKit world tracking."
     },
     "ar_error_check_failed": {
       "kind": "string",
       "platforms": ["android"],
       "androidFile": "strings_ar.xml",
-      "android": "Could not check AR support. Check your connection and retry."
+      "android": "Could not check AR support. Check your connection and try again."
     },
     "ar_error_install_declined": {
       "kind": "string",
       "platforms": ["android"],
       "androidFile": "strings_ar.xml",
-      "android": "Google Play Services for AR is required. Tap Retry to install it."
+      "android": "Google Play Services for AR is required. Tap Try again to install it."
     },
     "ar_error_install_update": {
       "kind": "string",
       "platforms": ["android"],
       "androidFile": "strings_ar.xml",
-      "android": "Install or update Google Play Services for AR, then retry."
+      "android": "Install or update Google Play Services for AR, then try again."
     },
     "ar_error_app_too_old": {
       "kind": "string",
@@ -106,7 +106,7 @@
     },
     "ar_error_camera_unavailable": {
       "kind": "string",
-      "common": "The camera is unavailable. Close other camera apps and tap Retry.",
+      "common": "Close other camera apps and tap Try again.",
       "platforms": ["android", "ios"],
       "androidFile": "strings_ar.xml"
     },
@@ -114,12 +114,12 @@
       "kind": "string",
       "platforms": ["android", "ios"],
       "androidFile": "strings_ar.xml",
-      "android": "Camera access is disabled. Allow camera access in Android settings, then retry.",
-      "ios": "Camera access is disabled. Allow camera access in iOS Settings, then retry."
+      "android": "Camera access is disabled. Allow it in Android settings, then try again.",
+      "ios": "Camera access is disabled. Allow it in iOS Settings, then try again."
     },
     "ar_error_start_failed": {
       "kind": "string",
-      "common": "Could not start AR. Tap Retry to try again.",
+      "common": "Could not start AR. Tap Try again.",
       "platforms": ["android", "ios"],
       "androidFile": "strings_ar.xml"
     },
@@ -127,19 +127,19 @@
       "kind": "string",
       "platforms": ["android"],
       "androidFile": "strings_ar.xml",
-      "android": "Could not initialize the camera display. Tap Retry to try again."
+      "android": "Could not initialize the camera display. Tap Try again."
     },
     "ar_error_tracking_unrecoverable": {
       "kind": "string",
       "platforms": ["android"],
       "androidFile": "strings_ar.xml",
-      "android": "Tracking could not recover. Tap Retry to start a new measurement."
+      "android": "Tracking could not recover. Tap Try again to start a new measurement."
     },
     "ar_error_tracking_interrupted": {
       "kind": "string",
       "platforms": ["android"],
       "androidFile": "strings_ar.xml",
-      "android": "AR tracking was interrupted. Tap Retry to start a new measurement."
+      "android": "AR tracking was interrupted. Tap Try again to start a new measurement."
     },
     "ar_place_wait_tracking": {
       "kind": "string",
@@ -206,7 +206,7 @@
       "kind": "string",
       "platforms": ["android"],
       "androidFile": "strings_ar.xml",
-      "android": "Tracking was lost. Tap Retry to restart AR."
+      "android": "Tracking was lost. Tap Try again to restart AR."
     },
     "ar_camera_description": {
       "kind": "string",
@@ -235,7 +235,13 @@
     },
     "common_ok": {
       "kind": "string",
-      "common": "OK",
+      "common": "Dismiss",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "common_close": {
+      "kind": "string",
+      "common": "Close",
       "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
@@ -385,7 +391,7 @@
     },
     "camera_retry": {
       "kind": "string",
-      "common": "Retry",
+      "common": "Try again",
       "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
@@ -520,7 +526,7 @@
     },
     "measure_area_closed_detail": {
       "kind": "string",
-      "common": "Area closed · press + to start another",
+      "common": "Area closed · tap + to start another",
       "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
@@ -680,7 +686,7 @@
     },
     "measure_guide_area_closed": {
       "kind": "string",
-      "common": "Area closed · Save it or press + to start another",
+      "common": "Area closed · Save it or tap + to start another",
       "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
@@ -692,7 +698,7 @@
     },
     "measure_guide_distances_done": {
       "kind": "string",
-      "common": "Save all distances, or press + to start another",
+      "common": "Save all distances, or tap + to start another",
       "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
@@ -710,7 +716,7 @@
     },
     "measure_guide_start": {
       "kind": "string",
-      "common": "Aim at your starting point, then press +",
+      "common": "Aim at your starting point, then tap +",
       "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
@@ -734,7 +740,7 @@
     },
     "measure_guide_next": {
       "kind": "string",
-      "common": "Aim at the next point, then press +",
+      "common": "Aim at the next point, then tap +",
       "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
@@ -865,6 +871,12 @@
     "history_delete_description": {
       "kind": "string",
       "common": "Delete %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_deleted_message": {
+      "kind": "string",
+      "common": "Deleted %1$s",
       "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
@@ -1031,7 +1043,7 @@
     "settings_history_limit_choose": {
       "kind": "plural",
       "common": {
-        "one": "You have %1$s saved measurements. Choose a limit before saving again.",
+        "one": "You have %1$s saved measurement. Choose a limit before saving again.",
         "other": "You have %1$s saved measurements. Choose a limit before saving again."
       },
       "platforms": ["android", "ios"],
@@ -1041,7 +1053,7 @@
     "settings_history_limit_body": {
       "kind": "plural",
       "common": {
-        "one": "Keep the latest %1$s measurements and their photos. Older saves are removed when full.",
+        "one": "Keep the latest %1$s measurement and its photo. Older saves are removed when full.",
         "other": "Keep the latest %1$s measurements and their photos. Older saves are removed when full."
       },
       "platforms": ["android", "ios"],
@@ -1051,7 +1063,7 @@
     "settings_limit_confirm_title": {
       "kind": "plural",
       "common": {
-        "one": "Keep the latest %1$s measurements?",
+        "one": "Keep the latest %1$s measurement?",
         "other": "Keep the latest %1$s measurements?"
       },
       "platforms": ["android", "ios"],
@@ -1090,8 +1102,8 @@
       "kind": "string",
       "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml",
-      "android": "Move your phone slowly over a well-lit, textured floor, table or wall. When the target turns green, aim at your starting point and press +. Move to the next point and repeat.\n\nDistance uses pairs of points: after completing one distance, press + twice to add another without clearing the first. Save keeps all completed distances together in one photo. Finish the current pair or Undo its starting point before saving. Path adds connected segments, each labelled with its length; the result panel shows the total. For Area, place at least three corners in order on one flat surface, then tap the first point or Close area. The filled shape remains translucent so you can see the surface. Press + after closing to start a new area. Angle uses three points, with the second as the vertex.\n\nTap a placed point or its number in Move point to select it. Aim at its new position and tap Move. Tap Cancel or the selected point again to cancel. Undo reopens a closed area before removing corners. Otherwise it removes the last point. Clear starts again. Save keeps a measurement in history. Units change the display without changing your points.\n\nAR provides an estimate. Reflective or plain surfaces and lost tracking can reduce accuracy.\n\nAll measurements stay on your device. No account, ads or analytics. History keeps the latest 20 saves by default; choose a larger limit in settings. Saving a camera measurement also saves a photo with its measurement overlay on this device. Share photo in history or the enlarged viewer sends the saved image with its overlay through Android’s sharing tools. Share text sends the result instead. Delete a record or clear history to remove its photo.",
-      "ios": "Move your device slowly over a well-lit, textured floor, table or wall. When the target turns green, aim at your starting point and press +. Move to the next point and repeat.\n\nDistance uses pairs of points: after completing one distance, press + twice to add another without clearing the first. Save keeps all completed distances together in one photo. Finish the current pair or Undo its starting point before saving. Path adds connected segments, each labelled with its length; the result panel shows the total. For Area, place at least three corners in order on one flat surface, then tap the first point or Close area. The filled shape remains translucent so you can see the surface. Press + after closing to start a new area. Angle uses three points, with the second as the vertex.\n\nTap a placed point or its number in Move point to select it. Aim at its new position and tap Move. Tap Cancel or the selected point again to cancel. Undo reopens a closed area before removing corners. Otherwise it removes the last point. Clear starts again. Save keeps a measurement in history. Units change the display without changing your points.\n\nAR provides an estimate. Reflective or plain surfaces and lost tracking can reduce accuracy.\n\nAll measurements stay on your device. No account, ads or analytics. History keeps the latest 20 saves by default; choose a larger limit in settings. Saving a camera measurement also saves a photo with its measurement overlay on this device. Share photo in history or the enlarged viewer sends the saved image with its overlay through iOS’s Share sheet. Share text sends the result instead. Delete a record or clear history to remove its photo."
+      "android": "• Aim at a well-lit, textured surface until the target turns green, then tap +.\n• Modes: Distance (pairs), Path (segments), Area (3+ corners, tap 1 or Close area), Angle (2nd point is vertex).\n• Edit: Tap a point or Move point chip to reposition; Undo reverses the last step.\n• Privacy: Measurements and photos stay on this device. Share photos via Android’s sharing tools.",
+      "ios": "• Aim at a well-lit, textured surface until the target turns green, then tap +.\n• Modes: Distance (pairs), Path (segments), Area (3+ corners, tap 1 or Close area), Angle (2nd point is vertex).\n• Edit: Tap a point or Move point chip to reposition; Undo reverses the last step.\n• Privacy: Measurements and photos stay on this device. Share photos via iOS’s Share sheet."
     },
     "dev_practice_canvas": {
       "kind": "string",

@@ -22,10 +22,10 @@
     "ar_status_point_selected": "Punto %1$s selezionato · punta e tocca Sposta",
     "ar_status_surface_found": "Superficie trovata · tocca + per posizionare un punto",
     "ar_error_unsupported": {
-      "android": "Questo dispositivo non supporta ARCore. Puoi comunque esplorare le misure di esempio."
+      "android": "Questo dispositivo non supporta ARCore."
     },
     "ar_error_unsupported_arkit": {
-      "ios": "Questo dispositivo non supporta il tracciamento dell'ambiente di ARKit, quindi non può misurare con la fotocamera."
+      "ios": "Questo dispositivo non supporta il tracciamento ambientale di ARKit."
     },
     "ar_error_check_failed": {
       "android": "Impossibile verificare il supporto AR. Controlla la connessione e riprova."
@@ -39,7 +39,7 @@
     "ar_error_app_too_old": {
       "android": "Questa app deve essere aggiornata per funzionare con Google Play Services for AR."
     },
-    "ar_error_camera_unavailable": "La fotocamera non è disponibile. Chiudi le altre app che usano la fotocamera e tocca Riprova.",
+    "ar_error_camera_unavailable": "Chiudi le altre app che usano la fotocamera e tocca Riprova.",
     "ar_error_camera_disabled": {
       "android": "L'accesso alla fotocamera è disattivato. Consentilo nelle impostazioni di Android, poi riprova.",
       "ios": "L'accesso alla fotocamera è disattivato. Consentilo nelle impostazioni di iOS, poi riprova."
@@ -79,7 +79,7 @@
     "ar_camera_description": "Fotocamera AR dal vivo",
     "common_cancel": "Annulla",
     "common_copy": "Copia",
-    "common_ok": "OK",
+    "common_ok": "Chiudi",
     "mode_distance": "Distanza",
     "mode_path": "Percorso",
     "mode_area": "Area",
@@ -136,7 +136,7 @@
       "many": "%1$s punti"
     },
     "measure_copy_description": "Copia misura",
-    "measure_area_closed_detail": "Area chiusa · premi + per iniziarne un'altra",
+    "measure_area_closed_detail": "Area chiusa · tocca + per iniziarne un'altra",
     "measure_with_next_point": "Con il prossimo punto  %1$s",
     "measure_perimeter": "Perimetro  %1$s",
     "measure_perimeter_placed": "Perimetro attuale  %1$s",
@@ -166,16 +166,16 @@
     "measure_notice_overlap": "Questi punti si sovrappongono · sposta un punto",
     "measure_notice_edge_on": "Spostati di lato per vedere la linea di misura",
     "measure_guide_move_point": "Sposta il punto %1$s: punta, poi tocca Sposta",
-    "measure_guide_area_closed": "Area chiusa · Salvala o premi + per iniziarne un'altra",
+    "measure_guide_area_closed": "Area chiusa · salvala o tocca + per iniziarne un'altra",
     "measure_guide_find_surface": "Muoviti lentamente su una superficie con texture",
-    "measure_guide_distances_done": "Salva tutte le distanze o premi + per iniziarne un'altra",
+    "measure_guide_distances_done": "Salva tutte le distanze o tocca + per iniziarne un'altra",
     "measure_guide_distance_end": "Posiziona il punto finale della distanza %1$s",
     "measure_guide_ready": "Misura pronta. Salvala o iniziane una nuova.",
-    "measure_guide_start": "Punta sul punto di partenza, poi premi +",
+    "measure_guide_start": "Punta sul punto di partenza, poi tocca +",
     "measure_guide_angle_vertex": "Posiziona il vertice dell'angolo",
     "measure_guide_angle_arm": "Posiziona l'estremità del secondo lato",
     "measure_guide_area_corner": "Posiziona il vertice successivo sulla stessa superficie piana",
-    "measure_guide_next": "Punta sul punto successivo, poi premi +",
+    "measure_guide_next": "Punta sul punto successivo, poi tocca +",
     "measure_default_name": "Misura AR",
     "measure_saved": "Salvato: %1$s",
     "measure_save_failed": "Impossibile salvare misura e foto. Tieni fermo il telefono e riprova.",
@@ -236,17 +236,17 @@
     "settings_app_privacy": "Informativa sulla privacy di AR Ruler",
     "settings_history_limit": "Limite cronologia",
     "settings_history_limit_choose": {
-      "one": "Hai %1$s misure salvate. Scegli un limite prima di salvare di nuovo.",
+      "one": "Hai %1$s misura salvata. Scegli un limite prima di salvare di nuovo.",
       "other": "Hai %1$s misure salvate. Scegli un limite prima di salvare di nuovo.",
       "many": "Hai %1$s misure salvate. Scegli un limite prima di salvare di nuovo."
     },
     "settings_history_limit_body": {
-      "one": "Conserva le ultime %1$s misure e le relative foto. Quando la cronologia è piena, i salvataggi più vecchi vengono rimossi.",
+      "one": "Conserva l'ultima %1$s misura e la relativa foto. Quando la cronologia è piena, i salvataggi più vecchi vengono rimossi.",
       "other": "Conserva le ultime %1$s misure e le relative foto. Quando la cronologia è piena, i salvataggi più vecchi vengono rimossi.",
       "many": "Conserva le ultime %1$s misure e le relative foto. Quando la cronologia è piena, i salvataggi più vecchi vengono rimossi."
     },
     "settings_limit_confirm_title": {
-      "one": "Conservare le ultime %1$s misure?",
+      "one": "Conservare solo l'ultima %1$s misura?",
       "other": "Conservare le ultime %1$s misure?",
       "many": "Conservare le ultime %1$s misure?"
     },
@@ -259,8 +259,8 @@
     "settings_angle_units": "Unità degli angoli",
     "settings_guidance_title": "Qualche consiglio",
     "settings_guidance_body": {
-      "android": "Muovi lentamente il telefono su un pavimento, un tavolo o una parete ben illuminati e con texture. Quando il mirino diventa verde, punta sul punto di partenza e premi +. Punta sul punto successivo e ripeti.\n\nDistanza usa coppie di punti: dopo aver completato una distanza, premi + due volte per aggiungerne un'altra senza cancellare la prima. Salva conserva tutte le distanze completate insieme in un'unica foto. Prima di salvare, completa la coppia attuale o rimuovine il punto iniziale con Indietro. Percorso aggiunge segmenti collegati, ognuno etichettato con la sua lunghezza; il pannello dei risultati mostra il totale. Per Area, posiziona in ordine almeno tre vertici su un'unica superficie piana, poi tocca il primo punto o Chiudi area. La forma riempita resta semitrasparente, così vedi la superficie. Dopo la chiusura, premi + per iniziare una nuova area. Angolo usa tre punti, con il secondo come vertice.\n\nTocca un punto posizionato o il suo numero in Sposta punto per selezionarlo. Punta sulla nuova posizione e tocca Sposta. Tocca Annulla o di nuovo il punto selezionato per annullare. Indietro riapre un'area chiusa prima di rimuovere i vertici, altrimenti rimuove l'ultimo punto. Cancella ricomincia da capo. Salva conserva una misura nella cronologia. Le unità cambiano la visualizzazione senza modificare i tuoi punti.\n\nL'AR fornisce una stima. Superfici riflettenti o uniformi e la perdita del tracciamento possono ridurre la precisione.\n\nTutte le misure restano sul tuo dispositivo. Nessun account, nessuna pubblicità, nessuna analisi. Per impostazione predefinita la cronologia conserva gli ultimi 20 salvataggi; nelle impostazioni puoi scegliere un limite più alto. Quando salvi una misura con la fotocamera, sul dispositivo viene salvata anche una foto con la misura sovrapposta. Condividi foto, nella cronologia o nella foto ingrandita, invia l'immagine salvata con la misura sovrapposta tramite le funzioni di condivisione di Android. Condividi testo invia invece il risultato. Elimina una voce o cancella la cronologia per rimuoverne la foto.",
-      "ios": "Muovi lentamente il dispositivo su un pavimento, un tavolo o una parete ben illuminati e con texture. Quando il mirino diventa verde, punta sul punto di partenza e premi +. Punta sul punto successivo e ripeti.\n\nDistanza usa coppie di punti: dopo aver completato una distanza, premi + due volte per aggiungerne un'altra senza cancellare la prima. Salva conserva tutte le distanze completate insieme in un'unica foto. Prima di salvare, completa la coppia attuale o rimuovine il punto iniziale con Indietro. Percorso aggiunge segmenti collegati, ognuno etichettato con la sua lunghezza; il pannello dei risultati mostra il totale. Per Area, posiziona in ordine almeno tre vertici su un'unica superficie piana, poi tocca il primo punto o Chiudi area. La forma riempita resta semitrasparente, così vedi la superficie. Dopo la chiusura, premi + per iniziare una nuova area. Angolo usa tre punti, con il secondo come vertice.\n\nTocca un punto posizionato o il suo numero in Sposta punto per selezionarlo. Punta sulla nuova posizione e tocca Sposta. Tocca Annulla o di nuovo il punto selezionato per annullare. Indietro riapre un'area chiusa prima di rimuovere i vertici, altrimenti rimuove l'ultimo punto. Cancella ricomincia da capo. Salva conserva una misura nella cronologia. Le unità cambiano la visualizzazione senza modificare i tuoi punti.\n\nL'AR fornisce una stima. Superfici riflettenti o uniformi e la perdita del tracciamento possono ridurre la precisione.\n\nTutte le misure restano sul tuo dispositivo. Nessun account, nessuna pubblicità, nessuna analisi. Per impostazione predefinita la cronologia conserva gli ultimi 20 salvataggi; nelle impostazioni puoi scegliere un limite più alto. Quando salvi una misura con la fotocamera, sul dispositivo viene salvata anche una foto con la misura sovrapposta. Condividi foto, nella cronologia o nella foto ingrandita, invia l'immagine salvata con la misura sovrapposta tramite le schermata di condivisione di iOS. Condividi testo invia invece il risultato. Elimina una voce o cancella la cronologia per rimuoverne la foto."
+      "android": "• Inquadra una superficie ben illuminata e con dettagli finché il mirino diventa verde, poi tocca +.\n• Modalità: Distanza (coppie), Percorso (segmenti), Area (3+ angoli, tocca 1 o Chiudi area), Angolo (il 2° punto è il vertice).\n• Modifica: Tocca un punto o un chip Sposta punto per riposizionarlo; Annulla rimuove l'ultimo passaggio.\n• Privacy: Misure e foto restano su questo dispositivo. Condividi le foto con gli strumenti di Android.",
+      "ios": "• Inquadra una superficie ben illuminata e con dettagli finché il mirino diventa verde, poi tocca +.\n• Modalità: Distanza (coppie), Percorso (segmenti), Area (3+ angoli, tocca 1 o Chiudi area), Angolo (il 2° punto è il vertice).\n• Modifica: Tocca un punto o un chip Sposta punto per riposizionarlo; Annulla rimuove l'ultimo passaggio.\n• Privacy: Misure e foto restano su questo dispositivo. Condividi le foto con il foglio di condivisione di iOS."
     },
     "CFBundleDisplayName": {
       "ios": "AR Ruler"
@@ -270,6 +270,8 @@
     },
     "NSPhotoLibraryAddUsageDescription": {
       "ios": "Salva le foto delle misure nella libreria foto quando scegli Salva immagine."
-    }
+    },
+    "common_close": "Chiudi",
+    "history_deleted_message": "Eliminato: %1$s"
   }
 }

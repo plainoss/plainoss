@@ -13,6 +13,8 @@ struct RulerRootView: View {
     @State private var cameraTop: CGFloat = 0
     @State private var cameraBottom: CGFloat = .greatestFiniteMagnitude
     @Environment(\.displayScale) private var displayScale
+    @Environment(\.plainReduceMotion) private var reduceMotion
+    @Environment(\.windowWidthClass) private var windowWidthClass
 
     var body: some View {
         let frame = state.frame
@@ -46,6 +48,10 @@ struct RulerRootView: View {
                 )
             }
         )
+
+        let arAvailable = state.cameraGranted && state.cameraError == nil
+        let reticleClearance: CGFloat = 26
+        let reticleVisible = arAvailable && (viewportSize.height == 0 || cameraBottom > viewportSize.height / 2 + reticleClearance)
 
         ZStack {
             RulerColors.ink.ignoresSafeArea()
@@ -101,7 +107,7 @@ struct RulerRootView: View {
             .ignoresSafeArea()
             .allowsHitTesting(false)
 
-            if state.cameraGranted && state.cameraError == nil {
+            if reticleVisible {
                 ReticleView(ready: canMeasure && target != nil)
             }
 
@@ -129,67 +135,57 @@ struct RulerRootView: View {
 
                     Spacer(minLength: 8)
 
-                    if !state.cameraGranted || state.cameraError != nil {
+                    if !arAvailable {
                         permissionOrErrorCard
                             .padding(.horizontal, 24)
                         Spacer(minLength: 8)
+                    } else {
+                        bottomHud(
+                            isLandscape: isLandscape,
+                            availableHeight: geo.size.height,
+                            snapshot: snapshot,
+                            preview: preview,
+                            hasPreview: hasPreview,
+                            canMeasure: canMeasure,
+                            selectedPoint: selectedPoint,
+                            noticeText: noticeText,
+                            guidanceText: guidanceText
+                        )
+                        .background(
+                            GeometryReader { hudGeo in
+                                Color.clear.onAppear {
+                                    cameraBottom = hudGeo.frame(in: .named("rulerRoot")).minY
+                                }
+                                .onChange(of: hudGeo.frame(in: .named("rulerRoot")).minY) { _, newVal in
+                                    cameraBottom = newVal
+                                }
+                            }
+                        )
+                        .padding(.bottom, 8)
                     }
-
-                    bottomHud(
-                        isLandscape: isLandscape,
-                        availableHeight: geo.size.height,
-                        snapshot: snapshot,
-                        preview: preview,
-                        hasPreview: hasPreview,
-                        canMeasure: canMeasure,
-                        selectedPoint: selectedPoint,
-                        noticeText: noticeText,
-                        guidanceText: guidanceText
-                    )
-                    .background(
-                        GeometryReader { hudGeo in
-                            Color.clear.onAppear {
-                                cameraBottom = hudGeo.frame(in: .named("rulerRoot")).minY
-                            }
-                            .onChange(of: hudGeo.frame(in: .named("rulerRoot")).minY) { _, newVal in
-                                cameraBottom = newVal
-                            }
-                        }
-                    )
-                    .padding(.bottom, 8)
                 }
-                .onAppear { viewportSize = geo.size }
+                .onAppear {
+                    viewportSize = geo.size
+                    if !arAvailable { cameraBottom = .greatestFiniteMagnitude }
+                }
                 .onChange(of: geo.size) { _, newSize in viewportSize = newSize }
+                .onChange(of: arAvailable) { _, available in
+                    if !available { cameraBottom = .greatestFiniteMagnitude }
+                }
             }
             .coordinateSpace(name: "rulerRoot")
 
-            if let toastMessage {
-                VStack {
-                    Text(toastMessage)
-                        .font(.subheadline.weight(.medium))
-                        .foregroundStyle(RulerColors.onSurface)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 10)
-                        .plainGlassPill()
-                        .padding(.top, 110)
-                    Spacer()
-                }
-                .transition(.opacity.combined(with: .move(edge: .top)))
-                .allowsHitTesting(false)
-            }
-
-            if state.saving {
-                Color.black.opacity(0.45).ignoresSafeArea()
-                HStack(spacing: 14) {
-                    ProgressView()
-                        .tint(RulerColors.lime)
-                    Text(RulerStrings.localized("measure_saving"))
-                        .foregroundStyle(RulerColors.onSurface)
-                }
-                .padding(24)
-                .plainGlassSurface(cornerRadius: 20, fallbackFill: RulerColors.panel)
+            if state.activeSheet == nil {
+                ToastBannerOverlay(
+                    toastMessage: toastMessage,
+                    pendingDelete: state.pendingDelete,
+                    topPadding: 110,
+                    onUndoDelete: { onAction(RulerUiActionUndoDeleteRecord()) }
+                )
             }
         }
+        .observeReduceMotion()
+        .adaptiveWindowWidthClass()
         .environment(\.colorScheme, .dark)
         .tint(RulerColors.lime)
         .sheet(
@@ -198,81 +194,51 @@ struct RulerRootView: View {
                 set: { if !$0 { onAction(RulerUiActionOpenSheet(sheet: nil)) } }
             )
         ) {
-            switch state.activeSheet {
-            case .history:
-                HistorySheetView(
-                    records: state.history,
-                    limit: state.needsHistoryLimitChoice ? nil : Int(state.historyLimit),
-                    onRename: { id, name in onAction(RulerUiActionRenameRecord(id: id, name: name)) },
-                    onCopy: { onAction(RulerUiActionCopyText(text: $0)) },
-                    onShareText: { onAction(RulerUiActionShareText(text: $0)) },
-                    onSharePhoto: { onAction(RulerUiActionSharePhoto(record: $0)) },
-                    onDelete: { onAction(RulerUiActionDeleteRecord(id: $0)) },
-                    onClear: { onAction(RulerUiActionRequestClearHistory()) },
-                    loadPhotoData: loadPhotoData,
-                    onDismiss: { onAction(RulerUiActionOpenSheet(sheet: nil)) }
+            ZStack {
+                switch state.activeSheet {
+                case .history:
+                    HistorySheetView(
+                        records: state.history,
+                        limit: state.needsHistoryLimitChoice ? nil : Int(state.historyLimit),
+                        confirmingClear: state.showClearHistoryConfirm,
+                        photoShareError: state.photoShareError,
+                        onRename: { id, name in onAction(RulerUiActionRenameRecord(id: id, name: name)) },
+                        onCopy: { onAction(RulerUiActionCopyText(text: $0)) },
+                        onShareText: { onAction(RulerUiActionShareText(text: $0)) },
+                        onSharePhoto: { onAction(RulerUiActionSharePhoto(record: $0)) },
+                        onDelete: { onAction(RulerUiActionDeleteRecord(id: $0)) },
+                        onClear: { onAction(RulerUiActionRequestClearHistory()) },
+                        onConfirmClear: { onAction(RulerUiActionConfirmClearHistory()) },
+                        onDismissClear: { onAction(RulerUiActionDismissClearHistory()) },
+                        onDismissPhotoShareError: { onAction(RulerUiActionDismissPhotoShareError()) },
+                        loadPhotoData: loadPhotoData,
+                        onDismiss: { onAction(RulerUiActionOpenSheet(sheet: nil)) }
+                    )
+                case .units:
+                    UnitsSheetView(
+                        selectedUnit: state.unit,
+                        onSelect: { onAction(RulerUiActionSelectUnit(unit: $0)) },
+                        onDismiss: { onAction(RulerUiActionOpenSheet(sheet: nil)) }
+                    )
+                case .settings:
+                    SettingsSheetView(
+                        state: state,
+                        onAction: onAction,
+                        onDismiss: { onAction(RulerUiActionOpenSheet(sheet: nil)) }
+                    )
+                case .none:
+                    EmptyView()
+                }
+
+                ToastBannerOverlay(
+                    toastMessage: toastMessage,
+                    pendingDelete: state.pendingDelete,
+                    topPadding: 16,
+                    onUndoDelete: { onAction(RulerUiActionUndoDeleteRecord()) }
                 )
-            case .units:
-                UnitsSheetView(
-                    selectedUnit: state.unit,
-                    onSelect: { onAction(RulerUiActionSelectUnit(unit: $0)) },
-                    onDismiss: { onAction(RulerUiActionOpenSheet(sheet: nil)) }
-                )
-            case .settings:
-                SettingsSheetView(
-                    state: state,
-                    onAction: onAction,
-                    onDismiss: { onAction(RulerUiActionOpenSheet(sheet: nil)) }
-                )
-            case .none:
-                EmptyView()
             }
-        }
-        .alert(
-            RulerStrings.pluralStringArg("settings_limit_confirm_title", count: state.pendingLimit?.intValue ?? 20),
-            isPresented: Binding(
-                get: { state.pendingLimit != nil },
-                set: { if !$0 { onAction(RulerUiActionDismissHistoryLimit()) } }
-            )
-        ) {
-            Button(RulerStrings.localized("settings_limit_confirm_action"), role: .destructive) {
-                onAction(RulerUiActionConfirmHistoryLimit())
-            }
-            Button(RulerStrings.localized("common_cancel"), role: .cancel) {
-                onAction(RulerUiActionDismissHistoryLimit())
-            }
-        } message: {
-            let deleted = max(0, state.history.count - (state.pendingLimit?.intValue ?? state.history.count))
-            Text(RulerStrings.pluralStringArg("settings_limit_confirm_body", count: deleted))
-        }
-        .alert(
-            RulerStrings.localized("history_clear_title"),
-            isPresented: Binding(
-                get: { state.showClearHistoryConfirm },
-                set: { if !$0 { onAction(RulerUiActionDismissClearHistory()) } }
-            )
-        ) {
-            Button(RulerStrings.localized("history_clear"), role: .destructive) {
-                onAction(RulerUiActionConfirmClearHistory())
-            }
-            Button(RulerStrings.localized("common_cancel"), role: .cancel) {
-                onAction(RulerUiActionDismissClearHistory())
-            }
-        } message: {
-            Text(RulerStrings.pluralStringArg("history_clear_body", count: state.history.count))
-        }
-        .alert(
-            RulerStrings.localized("share_photo_error_title"),
-            isPresented: Binding(
-                get: { state.photoShareError },
-                set: { if !$0 { onAction(RulerUiActionDismissPhotoShareError()) } }
-            )
-        ) {
-            Button(RulerStrings.localized("common_ok"), role: .cancel) {
-                onAction(RulerUiActionDismissPhotoShareError())
-            }
-        } message: {
-            Text(RulerStrings.localized("share_photo_error_body"))
+            .observeReduceMotion()
+            .adaptiveWindowWidthClass()
         }
     }
 
@@ -425,7 +391,7 @@ struct RulerRootView: View {
         noticeText: String?,
         guidanceText: String?
     ) -> some View {
-        let detailsMaxHeight = min(240, max(48, availableHeight - (isLandscape ? 220 : 300)))
+        let detailsMaxHeight = min(300, max(96, availableHeight - (isLandscape ? 240 : 320)))
         let metricCard = MetricCardView(
             snapshot: snapshot,
             preview: preview,
@@ -434,12 +400,21 @@ struct RulerRootView: View {
             hasPreview: hasPreview,
             tracking: canMeasure,
             editing: selectedPoint != nil,
+            saving: state.saving,
             notice: noticeText,
             selectedPoint: selectedPoint,
             expanded: state.detailsExpanded,
             guidance: guidanceText,
             detailsMaxHeight: detailsMaxHeight,
-            onToggleExpanded: { onAction(RulerUiActionToggleDetails()) },
+            onToggleExpanded: {
+                if reduceMotion {
+                    onAction(RulerUiActionToggleDetails())
+                } else {
+                    withAnimation(.easeOut(duration: 0.2)) {
+                        onAction(RulerUiActionToggleDetails())
+                    }
+                }
+            },
             onSave: { onAction(RulerUiActionRequestSave()) },
             onCloseArea: { onAction(RulerUiActionCloseArea()) },
             onCopy: {
@@ -459,7 +434,7 @@ struct RulerRootView: View {
             onClear: { onAction(RulerUiActionClear()) }
         )
 
-        if isLandscape {
+        if isLandscape && windowWidthClass != .compact {
             HStack(alignment: .center, spacing: 12) {
                 metricCard
                     .frame(maxWidth: .infinity)
@@ -472,9 +447,47 @@ struct RulerRootView: View {
                 metricCard
                 captureRow
             }
-            .frame(maxWidth: 600)
+            .frame(maxWidth: windowWidthClass == .compact ? 600 : 640)
             .padding(.horizontal, 20)
             .frame(maxWidth: .infinity)
+        }
+    }
+}
+
+private struct ToastBannerOverlay: View {
+    let toastMessage: String?
+    let pendingDelete: MeasurementRecord?
+    let topPadding: CGFloat
+    let onUndoDelete: () -> Void
+
+    var body: some View {
+        VStack(spacing: 8) {
+            if let toastMessage {
+                Text(toastMessage)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(RulerColors.onSurface)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .plainGlassPill(fallbackFill: RulerColors.panel)
+                    .padding(.top, topPadding)
+                    .allowsHitTesting(false)
+            }
+            Spacer()
+            if let pendingDelete {
+                HStack(spacing: 14) {
+                    Text(RulerStrings.formatted("history_deleted_message", pendingDelete.formatted))
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(RulerColors.onSurface)
+                        .lineLimit(1)
+                    Button(RulerStrings.localized("measure_undo"), action: onUndoDelete)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(RulerColors.lime)
+                }
+                .padding(.horizontal, 18)
+                .padding(.vertical, 12)
+                .plainGlassPill(interactive: true, fallbackFill: RulerColors.panel)
+                .padding(.bottom, 20)
+            }
         }
     }
 }
@@ -487,6 +500,7 @@ private struct MetricCardView: View {
     let hasPreview: Bool
     let tracking: Bool
     let editing: Bool
+    let saving: Bool
     let notice: String?
     let selectedPoint: Int?
     let expanded: Bool
@@ -533,7 +547,7 @@ private struct MetricCardView: View {
             return guidance
         }()
 
-        let actionEnabled = (drawingArea ? snapshot.canCloseArea : snapshot.canSave) && tracking && !editing
+        let actionEnabled = !saving && (drawingArea ? snapshot.canCloseArea : snapshot.canSave) && tracking && !editing
 
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .center, spacing: 10) {
@@ -551,6 +565,7 @@ private struct MetricCardView: View {
                         ScrollView(.horizontal, showsIndicators: false) {
                             Text(valueText)
                                 .font(.system(size: 26, weight: .medium))
+                                .monospacedDigit()
                                 .foregroundStyle(tracking ? RulerColors.lime : RulerColors.muted)
                                 .lineLimit(1)
                         }
@@ -563,14 +578,23 @@ private struct MetricCardView: View {
                 )
 
                 Button(action: drawingArea ? onCloseArea : onSave) {
-                    Text(RulerStrings.localized(drawingArea ? "measure_close_area" : "measure_save"))
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(actionEnabled ? RulerColors.lime : RulerColors.muted)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 10)
-                        .background(
-                            Capsule().fill(actionEnabled ? RulerColors.surfaceContainer : RulerColors.surfaceContainer.opacity(0.45))
-                        )
+                    HStack(spacing: 6) {
+                        if saving {
+                            ProgressView()
+                                .controlSize(.small)
+                                .tint(RulerColors.lime)
+                            Text(RulerStrings.localized("measure_saving"))
+                        } else {
+                            Text(RulerStrings.localized(drawingArea ? "measure_close_area" : "measure_save"))
+                        }
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(actionEnabled || saving ? RulerColors.lime : RulerColors.muted)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(
+                        Capsule().fill(actionEnabled ? RulerColors.surfaceContainer : RulerColors.surfaceContainer.opacity(0.45))
+                    )
                 }
                 .disabled(!actionEnabled)
             }
@@ -591,113 +615,133 @@ private struct MetricCardView: View {
                 }
             }
 
+            ModeSelectorView(mode: snapshot.mode, onSelect: onModeChange)
+
             if expanded {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Divider().overlay(RulerColors.muted.opacity(0.2))
+                let detailsContent = VStack(alignment: .leading, spacing: 6) {
+                    Divider().overlay(RulerColors.muted.opacity(0.2))
 
-                        ModeSelectorView(mode: snapshot.mode, onSelect: onModeChange)
-
-                        HStack {
-                            Text(RulerStrings.pluralStringArg("measure_point_count", count: snapshot.points.count))
-                                .font(.caption)
-                                .foregroundStyle(RulerColors.muted)
-                            Spacer()
-                            Button(action: onCopy) {
-                                Label(RulerStrings.localized("common_copy"), systemImage: "doc.on.doc")
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle((!snapshot.canSave || editing) ? RulerColors.muted : RulerColors.lime)
-                            }
-                            .disabled(!snapshot.canSave || editing)
-                            .accessibilityLabel(RulerStrings.localized("measure_copy_description"))
+                    HStack {
+                        Text(RulerStrings.pluralStringArg("measure_point_count", count: snapshot.points.count))
+                            .font(.caption)
+                            .monospacedDigit()
+                            .foregroundStyle(RulerColors.muted)
+                        Spacer()
+                        Button(action: onCopy) {
+                            Label(RulerStrings.localized("common_copy"), systemImage: "doc.on.doc")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle((!snapshot.canSave || editing) ? RulerColors.muted : RulerColors.lime)
                         }
+                        .disabled(!snapshot.canSave || editing)
+                        .accessibilityLabel(RulerStrings.localized("measure_copy_description"))
+                    }
 
-                        if snapshot.mode == .area && snapshot.areaClosed {
-                            Text(RulerStrings.localized("measure_area_closed_detail"))
-                                .font(.caption)
-                                .foregroundStyle(RulerColors.muted)
-                        } else if hasPreview && snapshot.isReady && !editing {
-                            Text(RulerStrings.formatted("measure_with_next_point", preview.formatted(unit: unit, angleUnit: angleUnit)))
-                                .font(.caption)
-                                .foregroundStyle(RulerColors.muted)
-                        }
-
-                        if snapshot.mode == .area && snapshot.points.count >= 3 {
-                            Text(
-                                RulerStrings.formatted(
-                                    snapshot.areaClosed ? "measure_perimeter" : "measure_perimeter_placed",
-                                    UnitsKt.formatDistance(meters: snapshot.perimeter, unit: unit, decimals: 2)
-                                )
-                            )
+                    if snapshot.mode == .area && snapshot.areaClosed {
+                        Text(RulerStrings.localized("measure_area_closed_detail"))
                             .font(.caption)
                             .foregroundStyle(RulerColors.muted)
-                        } else if snapshot.mode == .path && snapshot.points.count >= 2 {
-                            Text(RulerStrings.pluralStringArg("measure_segment_count", count: snapshot.points.count - 1))
-                                .font(.caption)
-                                .foregroundStyle(RulerColors.muted)
-                        } else if snapshot.mode == .angle {
-                            Text(RulerStrings.localized("measure_angle_vertex_hint"))
-                                .font(.caption)
-                                .foregroundStyle(RulerColors.muted)
-                        }
+                    } else if hasPreview && snapshot.isReady && !editing {
+                        Text(RulerStrings.formatted("measure_with_next_point", preview.formatted(unit: unit, angleUnit: angleUnit)))
+                            .font(.caption)
+                            .monospacedDigit()
+                            .foregroundStyle(RulerColors.muted)
+                    }
 
-                        ForEach(snapshot.segments, id: \.startIndex) { segment in
-                            Text(
-                                RulerStrings.formatted(
-                                    "measure_segment_row",
-                                    "\(segment.startIndex + 1)",
-                                    "\(segment.endIndex + 1)",
-                                    UnitsKt.formatDistance(meters: segment.length, unit: unit, decimals: 2)
-                                )
+                    if snapshot.mode == .area && snapshot.points.count >= 3 {
+                        Text(
+                            RulerStrings.formatted(
+                                snapshot.areaClosed ? "measure_perimeter" : "measure_perimeter_placed",
+                                UnitsKt.formatDistance(meters: snapshot.perimeter, unit: unit, decimals: 2)
                             )
+                        )
+                        .font(.caption)
+                        .monospacedDigit()
+                        .foregroundStyle(RulerColors.muted)
+                    } else if snapshot.mode == .path && snapshot.points.count >= 2 {
+                        Text(RulerStrings.pluralStringArg("measure_segment_count", count: snapshot.points.count - 1))
+                            .font(.caption)
+                            .monospacedDigit()
+                            .foregroundStyle(RulerColors.muted)
+                    } else if snapshot.mode == .angle {
+                        Text(RulerStrings.localized("measure_angle_vertex_hint"))
                             .font(.caption)
                             .foregroundStyle(RulerColors.muted)
-                        }
+                    }
 
-                        if !snapshot.points.isEmpty {
-                            HStack(spacing: 8) {
-                                Text(RulerStrings.localized("measure_move_point_label"))
-                                    .font(.caption)
-                                    .foregroundStyle(RulerColors.muted)
-                                ScrollView(.horizontal, showsIndicators: false) {
-                                    HStack(spacing: 6) {
-                                        ForEach(snapshot.points.indices, id: \.self) { index in
-                                            let isSelected = selectedPoint == index
-                                            Button {
-                                                onSelectPoint(index)
-                                            } label: {
-                                                Text("\(index + 1)")
-                                                    .font(.caption.weight(.semibold))
-                                                    .foregroundStyle(isSelected ? RulerColors.ink : RulerColors.onSurface)
-                                                    .padding(.horizontal, 12)
-                                                    .padding(.vertical, 6)
-                                                    .background(
-                                                        Capsule().fill(isSelected ? RulerColors.lime : RulerColors.surfaceContainer)
-                                                    )
-                                            }
-                                            .accessibilityLabel(RulerStrings.formatted("measure_move_point_description", "\(index + 1)"))
-                                        }
-                                    }
+                    ForEach(snapshot.segments, id: \.startIndex) { segment in
+                        Text(
+                            RulerStrings.formatted(
+                                "measure_segment_row",
+                                "\(segment.startIndex + 1)",
+                                "\(segment.endIndex + 1)",
+                                UnitsKt.formatDistance(meters: segment.length, unit: unit, decimals: 2)
+                            )
+                        )
+                        .font(.caption)
+                        .monospacedDigit()
+                        .foregroundStyle(RulerColors.muted)
+                    }
+
+                    if !snapshot.points.isEmpty {
+                        WrappingFlowLayout(spacing: 6) {
+                            Text(RulerStrings.localized("measure_move_point_label"))
+                                .font(.caption)
+                                .foregroundStyle(RulerColors.muted)
+                            ForEach(snapshot.points.indices, id: \.self) { index in
+                                let isSelected = selectedPoint == index
+                                Button {
+                                    onSelectPoint(index)
+                                } label: {
+                                    Text("\(index + 1)")
+                                        .font(.caption.weight(.semibold))
+                                        .monospacedDigit()
+                                        .foregroundStyle(isSelected ? RulerColors.ink : RulerColors.onSurface)
+                                        .padding(.horizontal, 12)
+                                        .padding(.vertical, 6)
+                                        .background(
+                                            Capsule().fill(isSelected ? RulerColors.lime : RulerColors.surfaceContainer)
+                                        )
                                 }
+                                .accessibilityLabel(RulerStrings.formatted("measure_move_point_description", "\(index + 1)"))
                             }
                         }
                     }
                 }
-                .frame(maxHeight: detailsMaxHeight)
+                ViewThatFits(in: .vertical) {
+                    detailsContent
+                    ScrollView {
+                        detailsContent
+                    }
+                    .frame(maxHeight: detailsMaxHeight)
+                }
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .plainGlassSurface(cornerRadius: 24, fallbackFill: RulerColors.panel)
+        // High-opacity AR HUD surface avoids optical refraction ghosting behind card edges.
+        .background(
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .fill(RulerColors.panel.opacity(0.94))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .strokeBorder(RulerColors.outline.opacity(0.45), lineWidth: 1)
+                )
+        )
     }
 }
 
 private struct ModeSelectorView: View {
     let mode: MeasurementMode
     let onSelect: (MeasurementMode) -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        HStack(spacing: 4) {
+        let wrapRows = dynamicTypeSize.isAccessibilitySize
+        let columns = Array(
+            repeating: GridItem(.flexible(), spacing: 4),
+            count: wrapRows ? 2 : 4
+        )
+        LazyVGrid(columns: columns, spacing: 4) {
             ForEach(MeasurementMode.allCases, id: \.self) { candidate in
                 let selected = candidate == mode
                 Button {
@@ -706,18 +750,67 @@ private struct ModeSelectorView: View {
                     Text(RulerStrings.modeLabel(candidate))
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(selected ? RulerColors.lime : RulerColors.muted)
-                        .lineLimit(1)
+                        .lineLimit(wrapRows ? 2 : 1)
                         .minimumScaleFactor(0.8)
                         .frame(maxWidth: .infinity, minHeight: 40)
                         .background(
-                            Capsule().fill(selected ? RulerColors.lime.opacity(0.2) : .clear)
+                            Capsule().fill(selected ? RulerColors.lime.opacity(0.22) : .clear)
                         )
                 }
                 .buttonStyle(.plain)
             }
         }
         .padding(4)
-        .background(Capsule().fill(RulerColors.panel.opacity(0.45)))
+        .background(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(RulerColors.surfaceContainer)
+        )
+    }
+}
+
+struct WrappingFlowLayout: Layout {
+    var spacing: CGFloat = 8
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let maxWidth = proposal.width ?? .infinity
+        var rowWidth: CGFloat = 0
+        var rowHeight: CGFloat = 0
+        var totalHeight: CGFloat = 0
+        var usedWidth: CGFloat = 0
+
+        for subview in subviews {
+            let size = subview.sizeThatFits(.unspecified)
+            if rowWidth > 0 && rowWidth + spacing + size.width > maxWidth {
+                totalHeight += rowHeight + spacing
+                usedWidth = max(usedWidth, rowWidth)
+                rowWidth = size.width
+                rowHeight = size.height
+            } else {
+                rowWidth = rowWidth == 0 ? size.width : rowWidth + spacing + size.width
+                rowHeight = max(rowHeight, size.height)
+            }
+        }
+        usedWidth = max(usedWidth, rowWidth)
+        totalHeight += rowHeight
+        return CGSize(width: proposal.width ?? usedWidth, height: totalHeight)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x = bounds.minX
+        var y = bounds.minY
+        var rowHeight: CGFloat = 0
+
+        for subview in subviews {
+            let size = subview.sizeThatFits(.unspecified)
+            if x > bounds.minX && x + size.width > bounds.maxX {
+                x = bounds.minX
+                y += rowHeight + spacing
+                rowHeight = 0
+            }
+            subview.place(at: CGPoint(x: x, y: y), anchor: .topLeading, proposal: ProposedViewSize(size))
+            x += size.width + spacing
+            rowHeight = max(rowHeight, size.height)
+        }
     }
 }
 

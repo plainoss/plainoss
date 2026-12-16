@@ -22,7 +22,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -64,6 +66,7 @@ data class RulerUiState(
     val activeSheet: RulerSheet? = null,
     val detailsExpanded: Boolean = false,
     val showClearHistoryConfirm: Boolean = false,
+    val pendingDelete: MeasurementRecord? = null,
 ) {
     val isPractice: Boolean
         get() = developerTools && practiceEnabled
@@ -198,6 +201,7 @@ sealed interface RulerUiAction {
     data object DismissPhotoShareError : RulerUiAction
     data class RenameRecord(val id: String, val name: String) : RulerUiAction
     data class DeleteRecord(val id: String) : RulerUiAction
+    data object UndoDeleteRecord : RulerUiAction
     data object RequestClearHistory : RulerUiAction
     data object ConfirmClearHistory : RulerUiAction
     data object DismissClearHistory : RulerUiAction
@@ -252,6 +256,14 @@ class RulerStore(
     ),
     scope = scope,
 ) {
+    private data class PendingDeletion(
+        val record: MeasurementRecord,
+        val index: Int,
+        val job: Job,
+    )
+
+    private var pendingDeletion: PendingDeletion? = null
+
     override fun handle(action: RulerUiAction) {
         when (action) {
             is RulerUiAction.SelectMode -> {
@@ -285,6 +297,9 @@ class RulerStore(
                 updateState { it.copy(detailsExpanded = action.expanded) }
             }
             is RulerUiAction.OpenSheet -> {
+                if (action.sheet != RulerSheet.HISTORY) {
+                    flushPendingDeletion()
+                }
                 updateState { it.copy(activeSheet = action.sheet) }
             }
             is RulerUiAction.SetPracticeEnabled -> {
@@ -437,7 +452,8 @@ class RulerStore(
                     updateState { it.copy(activeSheet = RulerSheet.SETTINGS) }
                     sendEffect(RulerUiEffect.ShowMessage(ArText.HistoryChooseLimitFirst))
                 } else if (!state.saving && state.snapshot.canSave && state.canMeasure && state.selectedPoint == null) {
-                    updateState { it.copy(saving = true) }
+                    cancelPendingDeletion()
+                    updateState { it.copy(saving = true, pendingDelete = null) }
                     sendEffect(RulerUiEffect.CaptureAndSave)
                 }
             }
@@ -475,21 +491,46 @@ class RulerStore(
             is RulerUiAction.RenameRecord -> {
                 val trimmed = action.name.trim()
                 if (trimmed.isNotEmpty()) {
+                    cancelPendingDeletion()
                     val updated = currentState.history.map {
                         if (it.id == action.id) it.copy(label = trimmed) else it
                     }
+                    updateState { it.copy(pendingDelete = null) }
                     persistHistory(updated, limit = null)
                 }
             }
             is RulerUiAction.DeleteRecord -> {
+                val index = currentState.history.indexOfFirst { it.id == action.id }
+                if (index < 0) return
+                flushPendingDeletion()
+                val target = currentState.history[index]
                 val updated = currentState.history.filterNot { it.id == action.id }
-                persistHistory(updated, limit = null)
+                lateinit var job: Job
+                job = scope.launch {
+                    delay(UNDO_WINDOW_MS)
+                    if (pendingDeletion?.job === job) {
+                        flushPendingDeletion()
+                    }
+                }
+                pendingDeletion = PendingDeletion(target, index, job)
+                updateState { it.copy(history = updated, pendingDelete = target) }
+            }
+            RulerUiAction.UndoDeleteRecord -> {
+                val pending = pendingDeletion ?: return
+                pending.job.cancel()
+                pendingDeletion = null
+                updateState { state ->
+                    val restored = state.history.toMutableList()
+                    restored.add(pending.index.coerceIn(0, restored.size), pending.record)
+                    state.copy(history = restored, pendingDelete = null)
+                }
             }
             RulerUiAction.RequestClearHistory -> {
                 updateState { it.copy(showClearHistoryConfirm = true) }
             }
             RulerUiAction.ConfirmClearHistory -> {
-                updateState { it.copy(showClearHistoryConfirm = false) }
+                cancelPendingDeletion()
+                updateState { it.copy(showClearHistoryConfirm = false, pendingDelete = null) }
                 persistHistory(emptyList(), limit = null)
             }
             RulerUiAction.DismissClearHistory -> {
@@ -500,12 +541,16 @@ class RulerStore(
                     if (currentState.history.size > action.limit) {
                         updateState { it.copy(pendingLimit = action.limit) }
                     } else {
+                        cancelPendingDeletion()
+                        updateState { it.copy(pendingDelete = null) }
                         persistHistory(currentState.history, limit = action.limit)
                     }
                 }
             }
             RulerUiAction.ConfirmHistoryLimit -> {
                 val limit = currentState.pendingLimit ?: return
+                cancelPendingDeletion()
+                updateState { it.copy(pendingDelete = null) }
                 persistHistory(currentState.history, limit = limit)
             }
             RulerUiAction.DismissHistoryLimit -> {
@@ -556,6 +601,7 @@ class RulerStore(
                 sendEffect(RulerUiEffect.OpenAppSettings)
             }
             RulerUiAction.ReloadStorage -> {
+                cancelPendingDeletion()
                 updateState {
                     it.copy(
                         unit = storage.unit,
@@ -564,10 +610,29 @@ class RulerStore(
                         historyLimit = storage.historyLimit,
                         needsHistoryLimitChoice = storage.needsHistoryLimitChoice,
                         permissionAsked = storage.permissionAsked,
+                        pendingDelete = null,
                     )
                 }
             }
         }
+    }
+
+    private fun cancelPendingDeletion() {
+        pendingDeletion?.job?.cancel()
+        pendingDeletion = null
+    }
+
+    private fun flushPendingDeletion() {
+        val pending = pendingDeletion ?: return
+        pending.job.cancel()
+        pendingDeletion = null
+        val snapshot = currentState.history
+        updateState { it.copy(pendingDelete = null) }
+        persistHistory(snapshot, limit = null)
+    }
+
+    companion object {
+        const val UNDO_WINDOW_MS: Long = 6_000L
     }
 
     private fun persistHistory(records: List<MeasurementRecord>, limit: Int?) {

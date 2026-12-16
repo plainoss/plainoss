@@ -87,7 +87,8 @@ final class SnapshotTests: XCTestCase {
             snapToGrid: true,
             activeSheet: nil,
             detailsExpanded: detailsExpanded,
-            showClearHistoryConfirm: false
+            showClearHistoryConfirm: false,
+            pendingDelete: nil
         )
     }
 

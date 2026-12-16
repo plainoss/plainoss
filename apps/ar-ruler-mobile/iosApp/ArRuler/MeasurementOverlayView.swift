@@ -104,9 +104,16 @@ struct MeasurementOverlayView: View {
                     context.stroke(line, with: .color(strokeColor), style: style)
                 }
 
-                for (index, maybePoint) in projection.points.enumerated() {
-                    guard let point = maybePoint as? ViewportPoint else { continue }
-                    let p = pos(point)
+                let projectedPositions: [CGPoint?] = projection.points.map { maybePoint in
+                    (maybePoint as? ViewportPoint).map(pos)
+                }
+                let validPositions = projectedPositions.compactMap { $0 }
+                let badgeOffset: CGFloat = 22
+                let minY = viewingArea.isValid ? top + 4 : 4
+                let maxY = viewingArea.isValid ? bottom - 4 : size.height - 4
+
+                for (index, maybePos) in projectedPositions.enumerated() {
+                    guard let p = maybePos else { continue }
                     context.fill(
                         Path(ellipseIn: CGRect(x: p.x - 8, y: p.y - 8, width: 16, height: 16)),
                         with: .color(RulerColors.ink)
@@ -129,14 +136,19 @@ struct MeasurementOverlayView: View {
                             lineWidth: 2
                         )
                     }
-                    drawLabel(
+                    let badgeCenter = pointBadgeCenter(for: p, in: validPositions, radius: badgeOffset)
+                    drawScrimmedLabel(
                         "\(index + 1)",
                         in: &context,
-                        centerX: p.x,
-                        y: p.y - 22,
+                        centerX: badgeCenter.x,
+                        centerY: badgeCenter.y,
                         fontSize: 12,
                         weight: .medium,
-                        maxWidth: size.width
+                        padX: 6,
+                        padY: 2,
+                        maxWidth: size.width,
+                        minY: 4,
+                        maxY: size.height - 4
                     )
                 }
 
@@ -146,15 +158,18 @@ struct MeasurementOverlayView: View {
                         let a = pos(segment.start)
                         let b = pos(segment.end)
                         let mid = CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
-                        let clampedY = min(bottom - 14, max(top + 14, mid.y - 24))
-                        drawLabel(
+                        drawScrimmedLabel(
                             text,
                             in: &context,
                             centerX: mid.x,
-                            y: clampedY,
-                            fontSize: 16,
+                            centerY: mid.y - 22,
+                            fontSize: 15,
                             weight: .medium,
-                            maxWidth: size.width
+                            padX: 10,
+                            padY: 3,
+                            maxWidth: size.width,
+                            minY: minY,
+                            maxY: maxY
                         )
                     }
                 }
@@ -186,25 +201,55 @@ struct MeasurementOverlayView: View {
         }
     }
 
-    private func drawLabel(
+    private func pointBadgeCenter(for point: CGPoint, in allPoints: [CGPoint], radius: CGFloat) -> CGPoint {
+        guard allPoints.count >= 2 else {
+            return CGPoint(x: point.x, y: point.y - radius)
+        }
+        if allPoints.count == 2 && abs(allPoints[0].y - allPoints[1].y) < radius {
+            return CGPoint(x: point.x, y: point.y - radius)
+        }
+        let cx = allPoints.reduce(0) { $0 + $1.x } / CGFloat(allPoints.count)
+        let cy = allPoints.reduce(0) { $0 + $1.y } / CGFloat(allPoints.count)
+        let dx = point.x - cx
+        let dy = point.y - cy
+        let dist = hypot(dx, dy)
+        guard dist >= 1 else {
+            return CGPoint(x: point.x, y: point.y - radius)
+        }
+        return CGPoint(x: point.x + dx / dist * radius, y: point.y + dy / dist * radius)
+    }
+
+    private func drawScrimmedLabel(
         _ string: String,
         in context: inout GraphicsContext,
         centerX: CGFloat,
-        y: CGFloat,
+        centerY: CGFloat,
         fontSize: CGFloat,
         weight: Font.Weight,
-        maxWidth: CGFloat
+        padX: CGFloat,
+        padY: CGFloat,
+        maxWidth: CGFloat,
+        minY: CGFloat,
+        maxY: CGFloat
     ) {
         let resolved = context.resolve(
             Text(string)
                 .font(.system(size: fontSize, weight: weight))
+                .monospacedDigit()
                 .foregroundStyle(.white)
         )
         let measured = resolved.measure(in: CGSize(width: maxWidth, height: 60))
-        let halfW = min(measured.width, maxWidth) / 2
-        let clampedX = min(maxWidth - halfW, max(halfW, centerX))
-        var shadowContext = context
-        shadowContext.addFilter(.shadow(color: .black.opacity(0.9), radius: 3, x: 0, y: 1))
-        shadowContext.draw(resolved, at: CGPoint(x: clampedX, y: y), anchor: .center)
+        let pillW = min(maxWidth, measured.width + padX * 2)
+        let pillH = measured.height + padY * 2
+        let halfW = pillW / 2
+        let halfH = pillH / 2
+        let clampedX = maxWidth >= pillW ? min(maxWidth - halfW - 2, max(halfW + 2, centerX)) : maxWidth / 2
+        let clampedY = (maxY - minY >= pillH) ? min(maxY - halfH, max(minY + halfH, centerY)) : centerY
+        let pillRect = CGRect(x: clampedX - halfW, y: clampedY - halfH, width: pillW, height: pillH)
+        context.fill(
+            Path(roundedRect: pillRect, cornerRadius: halfH),
+            with: .color(RulerColors.ink.opacity(0.88))
+        )
+        context.draw(resolved, at: CGPoint(x: clampedX, y: clampedY), anchor: .center)
     }
 }

@@ -4,4 +4,4 @@ import java.text.DateFormat
 import java.util.Date
 
 internal fun formatDateTime(epochMillis: Long): String =
-    DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(epochMillis))
+    DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(epochMillis))

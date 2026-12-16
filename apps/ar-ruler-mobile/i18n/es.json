@@ -22,10 +22,10 @@
     "ar_status_point_selected": "Punto %1$s seleccionado · apunta y toca Mover",
     "ar_status_surface_found": "Superficie detectada · toca + para colocar un punto",
     "ar_error_unsupported": {
-      "android": "Este dispositivo no es compatible con ARCore. Aún puedes explorar las mediciones de ejemplo."
+      "android": "Este dispositivo no es compatible con ARCore."
     },
     "ar_error_unsupported_arkit": {
-      "ios": "Este dispositivo no es compatible con el seguimiento del entorno de ARKit, así que no puede medir con la cámara."
+      "ios": "Este dispositivo no es compatible con el seguimiento del entorno de ARKit."
     },
     "ar_error_check_failed": {
       "android": "No se pudo comprobar la compatibilidad con RA. Revisa tu conexión y vuelve a intentarlo."
@@ -39,7 +39,7 @@
     "ar_error_app_too_old": {
       "android": "Esta app necesita una actualización para funcionar con los Servicios de Google Play para RA."
     },
-    "ar_error_camera_unavailable": "La cámara no está disponible. Cierra otras apps de cámara y toca Reintentar.",
+    "ar_error_camera_unavailable": "Cierra otras apps de cámara y toca Intentar de nuevo.",
     "ar_error_camera_disabled": {
       "android": "El acceso a la cámara está desactivado. Permítelo en la configuración de Android y vuelve a intentarlo.",
       "ios": "El acceso a la cámara está desactivado. Permítelo en Ajustes de iOS y vuelve a intentarlo."
@@ -79,7 +79,7 @@
     "ar_camera_description": "Cámara de RA en vivo",
     "common_cancel": "Cancelar",
     "common_copy": "Copiar",
-    "common_ok": "Aceptar",
+    "common_ok": "Cerrar",
     "mode_distance": "Distancia",
     "mode_path": "Recorrido",
     "mode_area": "Área",
@@ -104,7 +104,7 @@
     "camera_unavailable_title": "La RA con cámara no está disponible",
     "camera_permission_title": "Mide con tu cámara",
     "camera_permission_body": "Permite el acceso a la cámara para colocar puntos sobre superficies reales. Las imágenes de la cámara se quedan en este dispositivo.",
-    "camera_retry": "Reintentar",
+    "camera_retry": "Intentar de nuevo",
     "camera_allow": "Permitir cámara",
     "camera_open_settings": {
       "android": "Abrir configuración de la app",
@@ -136,7 +136,7 @@
       "other": "%1$s puntos"
     },
     "measure_copy_description": "Copiar medición",
-    "measure_area_closed_detail": "Área cerrada · pulsa + para empezar otra",
+    "measure_area_closed_detail": "Área cerrada · toca + para empezar otra",
     "measure_with_next_point": "Con el siguiente punto  %1$s",
     "measure_perimeter": "Perímetro  %1$s",
     "measure_perimeter_placed": "Perímetro parcial  %1$s",
@@ -166,16 +166,16 @@
     "measure_notice_overlap": "Estos puntos se superponen · mueve uno",
     "measure_notice_edge_on": "Muévete hacia un lado para ver la línea de medición",
     "measure_guide_move_point": "Mover punto %1$s: apunta y toca Mover",
-    "measure_guide_area_closed": "Área cerrada · guárdala o pulsa + para empezar otra",
+    "measure_guide_area_closed": "Área cerrada · guárdala o toca + para empezar otra",
     "measure_guide_find_surface": "Mueve el teléfono despacio sobre una superficie con textura",
-    "measure_guide_distances_done": "Guarda todas las distancias o pulsa + para empezar otra",
+    "measure_guide_distances_done": "Guarda todas las distancias o toca + para empezar otra",
     "measure_guide_distance_end": "Coloca el final de la distancia %1$s",
     "measure_guide_ready": "Medición lista. Guárdala o empieza una nueva.",
-    "measure_guide_start": "Apunta a tu punto de partida y pulsa +",
+    "measure_guide_start": "Apunta a tu punto de partida y toca +",
     "measure_guide_angle_vertex": "Coloca el vértice de tu ángulo",
     "measure_guide_angle_arm": "Coloca el extremo del segundo lado",
     "measure_guide_area_corner": "Coloca la siguiente esquina sobre la misma superficie plana",
-    "measure_guide_next": "Apunta al siguiente punto y pulsa +",
+    "measure_guide_next": "Apunta al siguiente punto y toca +",
     "measure_default_name": "Medición de RA",
     "measure_saved": "Guardado: %1$s",
     "measure_save_failed": "No se pudieron guardar la medición y la foto. Mantén el teléfono quieto e inténtalo de nuevo.",
@@ -236,17 +236,17 @@
     "settings_app_privacy": "Política de privacidad de AR Ruler",
     "settings_history_limit": "Límite del historial",
     "settings_history_limit_choose": {
-      "one": "Tienes %1$s mediciones guardadas. Elige un límite antes de volver a guardar.",
+      "one": "Tienes %1$s medición guardada. Elige un límite antes de volver a guardar.",
       "many": "Tienes %1$s de mediciones guardadas. Elige un límite antes de volver a guardar.",
       "other": "Tienes %1$s mediciones guardadas. Elige un límite antes de volver a guardar."
     },
     "settings_history_limit_body": {
-      "one": "Conserva las %1$s mediciones más recientes y sus fotos. Las más antiguas se eliminan cuando se llena.",
+      "one": "Conserva la %1$s medición más reciente y su foto. Las más antiguas se eliminan cuando se llena.",
       "many": "Conserva los %1$s de mediciones más recientes y sus fotos. Las más antiguas se eliminan cuando se llena.",
       "other": "Conserva las %1$s mediciones más recientes y sus fotos. Las más antiguas se eliminan cuando se llena."
     },
     "settings_limit_confirm_title": {
-      "one": "¿Conservar las %1$s mediciones más recientes?",
+      "one": "¿Conservar solo la %1$s medición más reciente?",
       "many": "¿Conservar los %1$s de mediciones más recientes?",
       "other": "¿Conservar las %1$s mediciones más recientes?"
     },
@@ -259,8 +259,8 @@
     "settings_angle_units": "Unidades de ángulo",
     "settings_guidance_title": "Unos consejos",
     "settings_guidance_body": {
-      "android": "Mueve el teléfono despacio sobre un suelo, una mesa o una pared con buena luz y con textura. Cuando el objetivo se ponga verde, apunta a tu punto de partida y pulsa +. Ve al siguiente punto y repite.\n\nDistancia usa pares de puntos: después de completar una distancia, pulsa + dos veces para añadir otra sin borrar la primera. Guardar conserva todas las distancias completadas juntas en una sola foto. Antes de guardar, termina el par actual o quita su punto de partida con Deshacer. Recorrido añade segmentos conectados, cada uno con su longitud; el panel de resultados muestra el total. En Área, coloca al menos tres esquinas en orden sobre una misma superficie plana y toca el primer punto o Cerrar área. La forma rellena sigue siendo translúcida para que veas la superficie. Pulsa + después de cerrarla para empezar una nueva área. Ángulo usa tres puntos, y el segundo es el vértice.\n\nToca un punto colocado o su número en Mover punto para seleccionarlo. Apunta a su nueva posición y toca Mover. Toca Cancelar o vuelve a tocar el punto seleccionado para cancelar. Deshacer reabre un área cerrada antes de quitar esquinas. Si no, quita el último punto. Borrar empieza de nuevo. Guardar conserva una medición en el historial. Las unidades cambian lo que se muestra sin cambiar tus puntos.\n\nLa RA ofrece una estimación. Las superficies reflectantes o sin textura y la pérdida del seguimiento pueden reducir la precisión.\n\nTodas las mediciones se quedan en tu dispositivo. Sin cuenta, anuncios ni analíticas. De forma predeterminada, el historial conserva las 20 últimas mediciones guardadas; elige un límite mayor en los ajustes. Al guardar una medición con la cámara, también se guarda en este dispositivo una foto con la medición superpuesta. Compartir foto, en el historial o en el visor ampliado, envía la imagen guardada con su superposición mediante las opciones para compartir de Android. Compartir texto envía el resultado en su lugar. Elimina un registro o borra el historial para quitar su foto.",
-      "ios": "Mueve el dispositivo despacio sobre un suelo, una mesa o una pared con buena luz y con textura. Cuando el objetivo se ponga verde, apunta a tu punto de partida y pulsa +. Ve al siguiente punto y repite.\n\nDistancia usa pares de puntos: después de completar una distancia, pulsa + dos veces para añadir otra sin borrar la primera. Guardar conserva todas las distancias completadas juntas en una sola foto. Antes de guardar, termina el par actual o quita su punto de partida con Deshacer. Recorrido añade segmentos conectados, cada uno con su longitud; el panel de resultados muestra el total. En Área, coloca al menos tres esquinas en orden sobre una misma superficie plana y toca el primer punto o Cerrar área. La forma rellena sigue siendo translúcida para que veas la superficie. Pulsa + después de cerrarla para empezar una nueva área. Ángulo usa tres puntos, y el segundo es el vértice.\n\nToca un punto colocado o su número en Mover punto para seleccionarlo. Apunta a su nueva posición y toca Mover. Toca Cancelar o vuelve a tocar el punto seleccionado para cancelar. Deshacer reabre un área cerrada antes de quitar esquinas. Si no, quita el último punto. Borrar empieza de nuevo. Guardar conserva una medición en el historial. Las unidades cambian lo que se muestra sin cambiar tus puntos.\n\nLa RA ofrece una estimación. Las superficies reflectantes o sin textura y la pérdida del seguimiento pueden reducir la precisión.\n\nTodas las mediciones se quedan en tu dispositivo. Sin cuenta, anuncios ni analíticas. De forma predeterminada, el historial conserva las 20 últimas mediciones guardadas; elige un límite mayor en los ajustes. Al guardar una medición con la cámara, también se guarda en este dispositivo una foto con la medición superpuesta. Compartir foto, en el historial o en el visor ampliado, envía la imagen guardada con su superposición mediante las hoja para compartir de iOS. Compartir texto envía el resultado en su lugar. Elimina un registro o borra el historial para quitar su foto."
+      "android": "• Apunta a una superficie bien iluminada y con textura hasta que el objetivo esté verde, luego toca +.\n• Modos: Distancia (pares), Ruta (segmentos), Área (3+ esquinas, toca 1 o Cerrar área), Ángulo (el 2.º punto es el vértice).\n• Editar: Toca un punto o un chip de Mover punto para reubicarlo; Deshacer revierte el último paso.\n• Privacidad: Mediciones y fotos permanecen en este dispositivo. Comparte fotos con las opciones de Android.",
+      "ios": "• Apunta a una superficie bien iluminada y con textura hasta que el objetivo esté verde, luego toca +.\n• Modos: Distancia (pares), Ruta (segmentos), Área (3+ esquinas, toca 1 o Cerrar área), Ángulo (el 2.º punto es el vértice).\n• Editar: Toca un punto o un chip de Mover punto para reubicarlo; Deshacer revierte el último paso.\n• Privacidad: Mediciones y fotos permanecen en este dispositivo. Comparte fotos con la hoja de compartir de iOS."
     },
     "CFBundleDisplayName": {
       "ios": "AR Ruler"
@@ -270,6 +270,8 @@
     },
     "NSPhotoLibraryAddUsageDescription": {
       "ios": "Guarda las fotos de mediciones en tu fototeca cuando eliges Guardar imagen."
-    }
+    },
+    "common_close": "Cerrar",
+    "history_deleted_message": "Se eliminó %1$s"
   }
 }

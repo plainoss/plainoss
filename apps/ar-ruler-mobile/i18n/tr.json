@@ -22,10 +22,10 @@
     "ar_status_point_selected": "%1$s numaralı nokta seçildi · doğrultun ve Taşı düğmesine dokunun",
     "ar_status_surface_found": "Yüzey bulundu · nokta yerleştirmek için + düğmesine dokunun",
     "ar_error_unsupported": {
-      "android": "Bu cihaz ARCore'u desteklemiyor. Yine de örnek ölçümleri inceleyebilirsiniz."
+      "android": "Bu cihaz ARCore'u desteklemiyor."
     },
     "ar_error_unsupported_arkit": {
-      "ios": "Bu cihaz ARKit dünya izlemeyi desteklemiyor, bu nedenle kamerayla ölçüm yapamaz."
+      "ios": "Bu cihaz ARKit dünya izlemeyi desteklemiyor."
     },
     "ar_error_check_failed": {
       "android": "AR desteği kontrol edilemedi. Bağlantınızı kontrol edip yeniden deneyin."
@@ -39,7 +39,7 @@
     "ar_error_app_too_old": {
       "android": "Bu uygulamanın Google Play Services for AR ile çalışabilmesi için güncellenmesi gerekiyor."
     },
-    "ar_error_camera_unavailable": "Kamera kullanılamıyor. Diğer kamera uygulamalarını kapatıp Yeniden dene düğmesine dokunun.",
+    "ar_error_camera_unavailable": "Diğer kamera uygulamalarını kapatıp Tekrar dene düğmesine dokunun.",
     "ar_error_camera_disabled": {
       "android": "Kamera erişimi kapalı. Android ayarlarından kamera erişimine izin verin, ardından yeniden deneyin.",
       "ios": "Kamera erişimi kapalı. iOS ayarlarından kamera erişimine izin verin, ardından yeniden deneyin."
@@ -79,7 +79,7 @@
     "ar_camera_description": "Canlı AR kamerası",
     "common_cancel": "İptal",
     "common_copy": "Kopyala",
-    "common_ok": "Tamam",
+    "common_ok": "Kapat",
     "mode_distance": "Mesafe",
     "mode_path": "Yol",
     "mode_area": "Alan",
@@ -104,7 +104,7 @@
     "camera_unavailable_title": "AR kamera kullanılamıyor",
     "camera_permission_title": "Kameranızla ölçün",
     "camera_permission_body": "Gerçek yüzeylere nokta yerleştirmek için kamera erişimine izin verin. Kamera görüntüsü bu cihazdan çıkmaz.",
-    "camera_retry": "Yeniden dene",
+    "camera_retry": "Tekrar dene",
     "camera_allow": "Kameraya izin ver",
     "camera_open_settings": {
       "android": "Uygulama ayarlarını aç",
@@ -134,7 +134,7 @@
       "other": "%1$s nokta"
     },
     "measure_copy_description": "Ölçümü kopyala",
-    "measure_area_closed_detail": "Alan kapatıldı · yenisi için + düğmesine basın",
+    "measure_area_closed_detail": "Alan kapatıldı · yenisi için + düğmesine dokunun",
     "measure_with_next_point": "Sonraki noktayla  %1$s",
     "measure_perimeter": "Çevre  %1$s",
     "measure_perimeter_placed": "Şu ana kadarki çevre  %1$s",
@@ -163,16 +163,16 @@
     "measure_notice_overlap": "Bu noktalar üst üste · bir noktayı taşıyın",
     "measure_notice_edge_on": "Ölçüm çizgisini görmek için yana doğru hareket edin",
     "measure_guide_move_point": "%1$s numaralı noktayı taşıyın: doğrultun, ardından Taşı düğmesine dokunun",
-    "measure_guide_area_closed": "Alan kapatıldı · Kaydedin veya yenisi için + düğmesine basın",
+    "measure_guide_area_closed": "Alan kapatıldı · kaydedin veya yenisi için + düğmesine dokunun",
     "measure_guide_find_surface": "Telefonu dokulu bir yüzey üzerinde yavaşça gezdirin",
-    "measure_guide_distances_done": "Tüm mesafeleri kaydedin veya yenisi için + düğmesine basın",
+    "measure_guide_distances_done": "Tüm mesafeleri kaydedin veya başka biri için + düğmesine dokunun",
     "measure_guide_distance_end": "%1$s. mesafenin bitiş noktasını yerleştirin",
     "measure_guide_ready": "Ölçüm hazır. Kaydedin veya yeni bir ölçüme başlayın.",
-    "measure_guide_start": "Başlangıç noktanıza doğrultun, ardından + düğmesine basın",
+    "measure_guide_start": "Başlangıç noktanıza doğrultun, ardından + düğmesine dokunun",
     "measure_guide_angle_vertex": "Açınızın köşe noktasını yerleştirin",
     "measure_guide_angle_arm": "İkinci kolun ucunu yerleştirin",
     "measure_guide_area_corner": "Sonraki köşeyi aynı düz yüzeye yerleştirin",
-    "measure_guide_next": "Sonraki noktaya doğrultun, ardından + düğmesine basın",
+    "measure_guide_next": "Sonraki noktaya doğrultun, ardından + düğmesine dokunun",
     "measure_default_name": "AR ölçümü",
     "measure_saved": "Kaydedildi: %1$s",
     "measure_save_failed": "Ölçüm ve fotoğraf kaydedilemedi. Telefonu sabit tutup tekrar deneyin.",
@@ -235,7 +235,7 @@
       "other": "%1$s kayıtlı ölçümünüz var. Yeniden kaydetmeden önce bir sınır seçin."
     },
     "settings_history_limit_body": {
-      "one": "Son %1$s ölçüm ve fotoğrafları saklanır. Sınır dolunca eski kayıtlar kaldırılır.",
+      "one": "Son %1$s ölçüm ve fotoğrafı saklanır. Sınır dolunca eski kayıtlar kaldırılır.",
       "other": "Son %1$s ölçüm ve fotoğrafları saklanır. Sınır dolunca eski kayıtlar kaldırılır."
     },
     "settings_limit_confirm_title": {
@@ -250,8 +250,8 @@
     "settings_angle_units": "Açı birimleri",
     "settings_guidance_title": "Kısa bir rehber",
     "settings_guidance_body": {
-      "android": "Telefonunuzu iyi aydınlatılmış, dokulu bir zemin, masa veya duvar üzerinde yavaşça gezdirin. Hedef yeşile döndüğünde başlangıç noktanıza doğrultun ve + düğmesine basın. Sonraki noktaya geçip aynı adımı tekrarlayın.\n\nMesafe nokta çiftleriyle çalışır: bir mesafeyi tamamladıktan sonra ilkini silmeden yenisini eklemek için + düğmesine iki kez basın. Kaydet, tamamlanan tüm mesafeleri tek bir fotoğrafta birlikte saklar. Kaydetmeden önce mevcut çifti tamamlayın veya başlangıç noktasını Geri al ile kaldırın. Yol, her biri uzunluğuyla etiketlenen bağlı parçalar ekler; sonuç panelinde toplam gösterilir. Alan için tek bir düz yüzeye sırayla en az üç köşe yerleştirin, ardından ilk noktaya veya Alanı kapat düğmesine dokunun. Yüzeyi görebilmeniz için doldurulan şekil yarı saydam kalır. Kapattıktan sonra yeni bir alan başlatmak için + düğmesine basın. Açı üç nokta kullanır; ikinci nokta açının köşesidir.\n\nYerleştirilmiş bir noktayı seçmek için noktaya veya Noktayı taşı bölümündeki numarasına dokunun. Yeni konumuna doğrultun ve Taşı düğmesine dokunun. Vazgeçmek için İptal düğmesine veya seçili noktaya tekrar dokunun. Geri al, köşeleri kaldırmadan önce kapalı bir alanı yeniden açar. Aksi halde son noktayı kaldırır. Temizle ile baştan başlarsınız. Kaydet, ölçümü geçmişte saklar. Birimler, noktalarınızı değiştirmeden yalnızca gösterimi değiştirir.\n\nAR yalnızca tahmini bir değer verir. Yansıtıcı veya düz renkli yüzeyler ve izlemenin kaybolması doğruluğu azaltabilir.\n\nTüm ölçümler cihazınızda kalır. Hesap, reklam veya analiz yok. Geçmiş varsayılan olarak son 20 kaydı saklar; ayarlardan daha yüksek bir sınır seçebilirsiniz. Bir kamera ölçümü kaydedildiğinde, ölçüm çizimini içeren bir fotoğraf da bu cihaza kaydedilir. Geçmişteki veya büyütülmüş görünümdeki Fotoğrafı paylaş, kaydedilen görüntüyü ölçüm çizimiyle birlikte Android'in paylaşım araçlarıyla gönderir. Metni paylaş ise yalnızca sonucu gönderir. Bir kaydın fotoğrafını kaldırmak için kaydı silin veya geçmişi temizleyin.",
-      "ios": "Aygıtınızı iyi aydınlatılmış, dokulu bir zemin, masa veya duvar üzerinde yavaşça gezdirin. Hedef yeşile döndüğünde başlangıç noktanıza doğrultun ve + düğmesine basın. Sonraki noktaya geçip aynı adımı tekrarlayın.\n\nMesafe nokta çiftleriyle çalışır: bir mesafeyi tamamladıktan sonra ilkini silmeden yenisini eklemek için + düğmesine iki kez basın. Kaydet, tamamlanan tüm mesafeleri tek bir fotoğrafta birlikte saklar. Kaydetmeden önce mevcut çifti tamamlayın veya başlangıç noktasını Geri al ile kaldırın. Yol, her biri uzunluğuyla etiketlenen bağlı parçalar ekler; sonuç panelinde toplam gösterilir. Alan için tek bir düz yüzeye sırayla en az üç köşe yerleştirin, ardından ilk noktaya veya Alanı kapat düğmesine dokunun. Yüzeyi görebilmeniz için doldurulan şekil yarı saydam kalır. Kapattıktan sonra yeni bir alan başlatmak için + düğmesine basın. Açı üç nokta kullanır; ikinci nokta açının köşesidir.\n\nYerleştirilmiş bir noktayı seçmek için noktaya veya Noktayı taşı bölümündeki numarasına dokunun. Yeni konumuna doğrultun ve Taşı düğmesine dokunun. Vazgeçmek için İptal düğmesine veya seçili noktaya tekrar dokunun. Geri al, köşeleri kaldırmadan önce kapalı bir alanı yeniden açar. Aksi halde son noktayı kaldırır. Temizle ile baştan başlarsınız. Kaydet, ölçümü geçmişte saklar. Birimler, noktalarınızı değiştirmeden yalnızca gösterimi değiştirir.\n\nAR yalnızca tahmini bir değer verir. Yansıtıcı veya düz renkli yüzeyler ve izlemenin kaybolması doğruluğu azaltabilir.\n\nTüm ölçümler cihazınızda kalır. Hesap, reklam veya analiz yok. Geçmiş varsayılan olarak son 20 kaydı saklar; ayarlardan daha yüksek bir sınır seçebilirsiniz. Bir kamera ölçümü kaydedildiğinde, ölçüm çizimini içeren bir fotoğraf da bu cihaza kaydedilir. Geçmişteki veya büyütülmüş görünümdeki Fotoğrafı paylaş, kaydedilen görüntüyü ölçüm çizimiyle birlikte iOS'in Paylaşım sayfasıyla gönderir. Metni paylaş ise yalnızca sonucu gönderir. Bir kaydın fotoğrafını kaldırmak için kaydı silin veya geçmişi temizleyin."
+      "android": "• İyi aydınlatılmış, dokulu bir yüzeye tutun; hedef yeşile dönünce + düğmesine dokunun.\n• Modlar: Mesafe (çiftler), Yol (bölümler), Alan (3+ köşe, 1'e veya Alanı kapat'a dokunun), Açı (2. nokta köşedir).\n• Düzenleme: Konum değiştirmek için bir noktaya veya Noktayı taşı çipine dokunun; Geri al son adımı geri alır.\n• Gizlilik: Ölçümler ve fotoğraflar bu cihazda kalır. Fotoğrafları Android paylaşım menüsüyle paylaşın.",
+      "ios": "• İyi aydınlatılmış, dokulu bir yüzeye tutun; hedef yeşile dönünce + düğmesine dokunun.\n• Modlar: Mesafe (çiftler), Yol (bölümler), Alan (3+ köşe, 1'e veya Alanı kapat'a dokunun), Açı (2. nokta köşedir).\n• Düzenleme: Konum değiştirmek için bir noktaya veya Noktayı taşı çipine dokunun; Geri al son adımı geri alır.\n• Gizlilik: Ölçümler ve fotoğraflar bu cihazda kalır. Fotoğrafları iOS Paylaşım sayfasıyla paylaşın."
     },
     "CFBundleDisplayName": {
       "ios": "AR Ruler"
@@ -261,6 +261,8 @@
     },
     "NSPhotoLibraryAddUsageDescription": {
       "ios": "Görüntüyü Kaydet'i seçtiğinizde ölçüm fotoğraflarını fotoğraf arşivinize kaydeder."
-    }
+    },
+    "common_close": "Kapat",
+    "history_deleted_message": "%1$s silindi"
   }
 }

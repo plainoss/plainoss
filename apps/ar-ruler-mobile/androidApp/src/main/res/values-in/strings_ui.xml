@@ -3,7 +3,8 @@
 <resources>
     <string name="common_cancel">Batal</string>
     <string name="common_copy">Salin</string>
-    <string name="common_ok">OK</string>
+    <string name="common_ok">Tutup</string>
+    <string name="common_close">Tutup</string>
     <string name="mode_distance">Jarak</string>
     <string name="mode_path">Jalur</string>
     <string name="mode_area">Luas</string>
@@ -53,7 +54,7 @@
         <item quantity="other">%1$s titik</item>
     </plurals>
     <string name="measure_copy_description">Salin pengukuran</string>
-    <string name="measure_area_closed_detail">Area tertutup · tekan + untuk memulai yang baru</string>
+    <string name="measure_area_closed_detail">Area tertutup · ketuk + untuk memulai yang baru</string>
     <string name="measure_with_next_point">Dengan titik berikutnya  %1$s</string>
     <string name="measure_perimeter">Keliling  %1$s</string>
     <string name="measure_perimeter_placed">Keliling sejauh ini  %1$s</string>
@@ -81,16 +82,16 @@
     <string name="measure_notice_overlap">Titik-titik ini bertumpuk · pindahkan salah satunya</string>
     <string name="measure_notice_edge_on">Bergeserlah ke samping untuk melihat garis ukur</string>
     <string name="measure_guide_move_point">Pindahkan titik %1$s: bidik, lalu ketuk Pindahkan</string>
-    <string name="measure_guide_area_closed">Area tertutup · Simpan atau tekan + untuk memulai yang baru</string>
+    <string name="measure_guide_area_closed">Area tertutup · simpan atau ketuk + untuk memulai yang baru</string>
     <string name="measure_guide_find_surface">Gerakkan perlahan di atas permukaan bertekstur</string>
-    <string name="measure_guide_distances_done">Simpan semua jarak, atau tekan + untuk memulai yang baru</string>
+    <string name="measure_guide_distances_done">Simpan semua jarak, atau ketuk + untuk memulai yang lain</string>
     <string name="measure_guide_distance_end">Letakkan ujung jarak %1$s</string>
     <string name="measure_guide_ready">Pengukuran siap. Simpan atau mulai yang baru.</string>
-    <string name="measure_guide_start">Bidik titik awal Anda, lalu tekan +</string>
+    <string name="measure_guide_start">Bidik titik awal Anda, lalu ketuk +</string>
     <string name="measure_guide_angle_vertex">Letakkan titik sudutnya</string>
     <string name="measure_guide_angle_arm">Letakkan ujung kaki sudut kedua</string>
     <string name="measure_guide_area_corner">Letakkan sudut berikutnya pada permukaan datar yang sama</string>
-    <string name="measure_guide_next">Bidik titik berikutnya, lalu tekan +</string>
+    <string name="measure_guide_next">Bidik titik berikutnya, lalu ketuk +</string>
     <string name="measure_default_name">Pengukuran AR</string>
     <string name="measure_saved">%1$s disimpan</string>
     <string name="measure_save_failed">Tidak dapat menyimpan pengukuran dan foto. Tahan perangkat dengan stabil, lalu coba lagi.</string>
@@ -114,6 +115,7 @@
         <item quantity="other">%1$s · %2$s titik</item>
     </plurals>
     <string name="history_delete_description">Hapus %1$s</string>
+    <string name="history_deleted_message">%1$s dihapus</string>
     <string name="history_photo_description">%1$s: %2$s</string>
     <string name="history_photo_unavailable">Foto tidak tersedia</string>
     <string name="history_no_photo">Tidak ada foto yang disimpan</string>
@@ -157,5 +159,5 @@
     <string name="settings_limit_confirm_action">Hapus catatan lama</string>
     <string name="settings_angle_units">Satuan sudut</string>
     <string name="settings_guidance_title">Sedikit panduan</string>
-    <string name="settings_guidance_body">Gerakkan ponsel perlahan di atas lantai, meja, atau dinding yang terang dan bertekstur. Saat target berubah hijau, bidik titik awal Anda lalu tekan +. Pindah ke titik berikutnya dan ulangi.\n\nJarak menggunakan pasangan titik: setelah menyelesaikan satu jarak, tekan + dua kali untuk menambahkan jarak lain tanpa menghapus yang pertama. Simpan menyimpan semua jarak yang sudah selesai bersama dalam satu foto. Selesaikan pasangan yang sedang dibuat atau Urungkan titik awalnya sebelum menyimpan. Jalur menambahkan segmen yang saling terhubung, masing-masing diberi label panjangnya; panel hasil menampilkan totalnya. Untuk Luas, letakkan minimal tiga sudut secara berurutan pada satu permukaan datar, lalu ketuk titik pertama atau Tutup area. Bentuk yang terisi tetap transparan sehingga permukaannya tetap terlihat. Tekan + setelah menutup area untuk memulai area baru. Sudut menggunakan tiga titik, dengan titik kedua sebagai titik sudutnya.\n\nKetuk titik yang sudah diletakkan atau nomornya di Pindahkan titik untuk memilihnya. Bidik posisi barunya dan ketuk Pindahkan. Ketuk Batal atau ketuk lagi titik yang dipilih untuk membatalkan. Urungkan membuka kembali area yang sudah tertutup sebelum menghapus sudut. Jika tidak, Urungkan menghapus titik terakhir. Hapus memulai dari awal. Simpan menyimpan pengukuran ke riwayat. Satuan hanya mengubah tampilan tanpa mengubah titik Anda.\n\nAR memberikan perkiraan. Permukaan yang memantulkan cahaya atau polos dan pelacakan yang hilang dapat mengurangi akurasi.\n\nSemua pengukuran tetap berada di perangkat Anda. Tanpa akun, iklan, atau analitik. Secara default, riwayat menyimpan 20 simpanan terbaru; pilih batas yang lebih besar di setelan. Menyimpan pengukuran kamera juga menyimpan foto beserta hasil ukurnya di perangkat ini. Bagikan foto di riwayat atau tampilan foto yang diperbesar mengirim gambar tersimpan beserta hasil ukurnya melalui fitur berbagi Android. Bagikan teks mengirim hasilnya saja. Hapus catatan atau hapus riwayat untuk menghapus fotonya.</string>
+    <string name="settings_guidance_body">• Arahkan ke permukaan bertekstur yang terang hingga target hijau, lalu ketuk +.\n• Mode: Jarak (pasangan), Jalur (segmen), Area (3+ sudut, ketuk 1 atau Tutup area), Sudut (titik ke-2 adalah puncak).\n• Edit: Ketuk titik atau chip Pindah titik untuk memindahkan; Urungkan membatalkan langkah terakhir.\n• Privasi: Pengukuran dan foto tetap di perangkat ini. Bagikan foto lewat menu berbagi Android.</string>
 </resources>

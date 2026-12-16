@@ -4,7 +4,8 @@
     <string name="brand_name" translatable="false">PLAINOSS</string>
     <string name="common_cancel">Cancel</string>
     <string name="common_copy">Copy</string>
-    <string name="common_ok">OK</string>
+    <string name="common_ok">Dismiss</string>
+    <string name="common_close">Close</string>
     <string name="mode_distance">Distance</string>
     <string name="mode_path">Path</string>
     <string name="mode_area">Area</string>
@@ -29,7 +30,7 @@
     <string name="camera_unavailable_title">Camera AR is unavailable</string>
     <string name="camera_permission_title">Measure with your camera</string>
     <string name="camera_permission_body">Allow camera access to place points on real surfaces. Your camera stays on this device.</string>
-    <string name="camera_retry">Retry</string>
+    <string name="camera_retry">Try again</string>
     <string name="camera_allow">Allow camera</string>
     <string name="camera_open_settings">Open app settings</string>
     <string name="measure_details_expanded">Expanded</string>
@@ -56,7 +57,7 @@
         <item quantity="other">%1$s points</item>
     </plurals>
     <string name="measure_copy_description">Copy measurement</string>
-    <string name="measure_area_closed_detail">Area closed · press + to start another</string>
+    <string name="measure_area_closed_detail">Area closed · tap + to start another</string>
     <string name="measure_with_next_point">With next point  %1$s</string>
     <string name="measure_perimeter">Perimeter  %1$s</string>
     <string name="measure_perimeter_placed">Placed perimeter  %1$s</string>
@@ -85,16 +86,16 @@
     <string name="measure_notice_overlap">These points overlap · move one point</string>
     <string name="measure_notice_edge_on">Move sideways to see the measurement line</string>
     <string name="measure_guide_move_point">Move point %1$s: aim, then tap Move</string>
-    <string name="measure_guide_area_closed">Area closed · Save it or press + to start another</string>
+    <string name="measure_guide_area_closed">Area closed · Save it or tap + to start another</string>
     <string name="measure_guide_find_surface">Move slowly over a textured surface</string>
-    <string name="measure_guide_distances_done">Save all distances, or press + to start another</string>
+    <string name="measure_guide_distances_done">Save all distances, or tap + to start another</string>
     <string name="measure_guide_distance_end">Place the end of distance %1$s</string>
     <string name="measure_guide_ready">Measurement ready. Save it or start a new one.</string>
-    <string name="measure_guide_start">Aim at your starting point, then press +</string>
+    <string name="measure_guide_start">Aim at your starting point, then tap +</string>
     <string name="measure_guide_angle_vertex">Place the vertex of your angle</string>
     <string name="measure_guide_angle_arm">Place the end of the second arm</string>
     <string name="measure_guide_area_corner">Place the next corner on the same flat surface</string>
-    <string name="measure_guide_next">Aim at the next point, then press +</string>
+    <string name="measure_guide_next">Aim at the next point, then tap +</string>
     <string name="measure_default_name">AR measurement</string>
     <string name="measure_saved">Saved %1$s</string>
     <string name="measure_save_failed">Could not save measurement and photo. Hold steady and try again.</string>
@@ -119,6 +120,7 @@
         <item quantity="other">%1$s · %2$s points</item>
     </plurals>
     <string name="history_delete_description">Delete %1$s</string>
+    <string name="history_deleted_message">Deleted %1$s</string>
     <string name="history_photo_description">%1$s: %2$s</string>
     <string name="history_photo_unavailable">Photo unavailable</string>
     <string name="history_no_photo">No photo saved</string>
@@ -149,15 +151,15 @@
     <string name="settings_app_privacy">AR Ruler privacy policy</string>
     <string name="settings_history_limit">History limit</string>
     <plurals name="settings_history_limit_choose">
-        <item quantity="one">You have %1$s saved measurements. Choose a limit before saving again.</item>
+        <item quantity="one">You have %1$s saved measurement. Choose a limit before saving again.</item>
         <item quantity="other">You have %1$s saved measurements. Choose a limit before saving again.</item>
     </plurals>
     <plurals name="settings_history_limit_body">
-        <item quantity="one">Keep the latest %1$s measurements and their photos. Older saves are removed when full.</item>
+        <item quantity="one">Keep the latest %1$s measurement and its photo. Older saves are removed when full.</item>
         <item quantity="other">Keep the latest %1$s measurements and their photos. Older saves are removed when full.</item>
     </plurals>
     <plurals name="settings_limit_confirm_title">
-        <item quantity="one">Keep the latest %1$s measurements?</item>
+        <item quantity="one">Keep the latest %1$s measurement?</item>
         <item quantity="other">Keep the latest %1$s measurements?</item>
     </plurals>
     <plurals name="settings_limit_confirm_body">
@@ -167,7 +169,7 @@
     <string name="settings_limit_confirm_action">Delete older records</string>
     <string name="settings_angle_units">Angle units</string>
     <string name="settings_guidance_title">A little guidance</string>
-    <string name="settings_guidance_body">Move your phone slowly over a well-lit, textured floor, table or wall. When the target turns green, aim at your starting point and press +. Move to the next point and repeat.\n\nDistance uses pairs of points: after completing one distance, press + twice to add another without clearing the first. Save keeps all completed distances together in one photo. Finish the current pair or Undo its starting point before saving. Path adds connected segments, each labelled with its length; the result panel shows the total. For Area, place at least three corners in order on one flat surface, then tap the first point or Close area. The filled shape remains translucent so you can see the surface. Press + after closing to start a new area. Angle uses three points, with the second as the vertex.\n\nTap a placed point or its number in Move point to select it. Aim at its new position and tap Move. Tap Cancel or the selected point again to cancel. Undo reopens a closed area before removing corners. Otherwise it removes the last point. Clear starts again. Save keeps a measurement in history. Units change the display without changing your points.\n\nAR provides an estimate. Reflective or plain surfaces and lost tracking can reduce accuracy.\n\nAll measurements stay on your device. No account, ads or analytics. History keeps the latest 20 saves by default; choose a larger limit in settings. Saving a camera measurement also saves a photo with its measurement overlay on this device. Share photo in history or the enlarged viewer sends the saved image with its overlay through Android’s sharing tools. Share text sends the result instead. Delete a record or clear history to remove its photo.</string>
+    <string name="settings_guidance_body">• Aim at a well-lit, textured surface until the target turns green, then tap +.\n• Modes: Distance (pairs), Path (segments), Area (3+ corners, tap 1 or Close area), Angle (2nd point is vertex).\n• Edit: Tap a point or Move point chip to reposition; Undo reverses the last step.\n• Privacy: Measurements and photos stay on this device. Share photos via Android’s sharing tools.</string>
     <string name="dev_practice_canvas" translatable="false">Practice canvas</string>
     <string name="dev_practice_canvas_title" translatable="false">Developer practice canvas</string>
     <string name="dev_practice_canvas_description" translatable="false">Practice measurement canvas</string>

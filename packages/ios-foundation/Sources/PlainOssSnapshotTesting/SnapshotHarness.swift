@@ -1,4 +1,4 @@
-import PlainOssUI
+import Darwin
 import SwiftUI
 import UIKit
 import XCTest
@@ -88,11 +88,20 @@ public enum SnapshotHarness {
             .appendingPathComponent(device.rawValue, isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
 
+        let previousReduceTransparency = getenv("PLAINOSS_REDUCE_TRANSPARENCY").map { String(cString: $0) }
+        setenv("PLAINOSS_REDUCE_TRANSPARENCY", preset.reduceTransparency ? "1" : "0", 1)
+        defer {
+            if let previousReduceTransparency {
+                setenv("PLAINOSS_REDUCE_TRANSPARENCY", previousReduceTransparency, 1)
+            } else {
+                unsetenv("PLAINOSS_REDUCE_TRANSPARENCY")
+            }
+        }
+
         let configuredView = content()
             .environment(\.colorScheme, preset.colorScheme)
             .environment(\.layoutDirection, preset.layoutDirection)
             .environment(\.dynamicTypeSize, preset.dynamicTypeSize)
-            .environment(\.plainReduceTransparencyOverride, preset.reduceTransparency)
 
         let image = render(view: configuredView, device: device, colorScheme: preset.colorScheme)
         assertValidSnapshot(image, expectedDevice: device, name: "\(name)-\(preset.name)")

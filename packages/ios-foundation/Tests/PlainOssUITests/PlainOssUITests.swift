@@ -44,7 +44,16 @@ final class PlainOssUITests: XCTestCase {
             .appendingPathComponent("plainoss-ui-tests-\(UUID().uuidString)", isDirectory: true)
         defer { try? FileManager.default.removeItem(at: outDir) }
 
-        let url = try SnapshotHarness.capture(
+        let lightURL = try SnapshotHarness.capture(
+            name: "sample",
+            device: .iphone69,
+            preset: .light,
+            outputDirectory: outDir,
+            testCase: self
+        ) {
+            SampleGlassView()
+        }
+        let rtURL = try SnapshotHarness.capture(
             name: "sample",
             device: .iphone69,
             preset: .reduceTransparency,
@@ -53,6 +62,8 @@ final class PlainOssUITests: XCTestCase {
         ) {
             SampleGlassView()
         }
-        XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: lightURL.path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: rtURL.path))
+        XCTAssertNotEqual(try Data(contentsOf: lightURL), try Data(contentsOf: rtURL))
     }
 }

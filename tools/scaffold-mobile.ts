@@ -568,7 +568,7 @@ graphicsMode=NATIVE
     `androidApp/src/test/kotlin/${packagePath}/SnapshotTest.kt`,
     `package ${packageName}
 
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Rule
@@ -697,8 +697,6 @@ targets:
       - path: ${toolPascal}Tests
     dependencies:
       - target: ${toolPascal}
-      - package: PlainOssUI
-        product: PlainOssUI
       - package: PlainOssUI
         product: PlainOssSnapshotTesting
     settings:
@@ -946,7 +944,6 @@ struct ContentView: View {
   write(
     `iosApp/${toolPascal}Tests/SnapshotTests.swift`,
     `import PlainOssSnapshotTesting
-import PlainOssUI
 import SwiftUI
 import XCTest
 @testable import ${toolPascal}

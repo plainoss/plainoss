@@ -1,3 +1,4 @@
+import Darwin
 import SwiftUI
 
 private struct PlainReduceTransparencyOverrideKey: EnvironmentKey {
@@ -21,8 +22,13 @@ private struct PlainGlassModifier<S: InsettableShape>: ViewModifier {
     @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
     @Environment(\.plainReduceTransparencyOverride) private var overrideReduceTransparency
 
+    private var processReduceTransparencyOverride: Bool? {
+        guard let raw = getenv("PLAINOSS_REDUCE_TRANSPARENCY") else { return nil }
+        return String(cString: raw) == "1"
+    }
+
     private var reduceTransparency: Bool {
-        overrideReduceTransparency ?? systemReduceTransparency
+        overrideReduceTransparency ?? processReduceTransparencyOverride ?? systemReduceTransparency
     }
 
     func body(content: Content) -> some View {

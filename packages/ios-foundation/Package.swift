@@ -23,7 +23,6 @@ let package = Package(
         ),
         .target(
             name: "PlainOssSnapshotTesting",
-            dependencies: ["PlainOssUI"],
             path: "Sources/PlainOssSnapshotTesting"
         ),
         .testTarget(

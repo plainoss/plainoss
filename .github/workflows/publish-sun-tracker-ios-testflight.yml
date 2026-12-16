@@ -7,6 +7,7 @@ on:
       - "apps/sun-tracker-mobile/**"
       - "mobile-build-logic/**"
       - "packages/kmp-foundation/**"
+      - "packages/ios-foundation/**"
       - "tools/release/**"
       - ".github/workflows/publish-sun-tracker-ios-testflight.yml"
       - ".github/workflows/ios-testflight.yml"

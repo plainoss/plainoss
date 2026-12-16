@@ -21,11 +21,12 @@
 
 ## 4. Native Mobile (Kotlin Multiplatform) Guidelines
 
-- Create native projects in `apps/<tool>-mobile`, with portable logic in `shared/src/commonMain` and common Kotlin tests in `shared/src/commonTest`. Common code must not import Android or Apple APIs.
-- Implement Android first. Keep permissions, camera/sensors, session lifecycle, rendering, persistence, and Jetpack Compose UI in `androidApp` using native platform APIs.
-- Use Material 3 components, accessible labels, system insets, and responsive layouts. Start platform features directly when their permissions and availability checks allow it; provide actionable recovery states when unavailable.
-- Add iOS targets and native iOS platform adapters when needed, sharing the Kotlin domain logic. Do not require Apple tooling for Android-only development and CI.
-- Each native Gradle project builds independently of pnpm/Turbo. Run its shared JVM tests, Android lint, and debug assembly with the checked-in wrapper. The root `pnpm run android:check` shortcut checks AR Ruler.
+- Create native projects in `apps/<tool>-mobile`, with portable MVI stores (`BaseStore`) and logic in `shared/src/commonMain` and common Kotlin tests in `shared/src/commonTest`. Common code must not import Android or Apple APIs.
+- Implement Android UI in Jetpack Compose Material 3 (`androidApp`) with Roborazzi + Robolectric snapshot tests (`sdk=35`, `graphicsMode=NATIVE` via `plainoss.android.roborazzi`). Keep permissions, camera/sensors, session lifecycle, rendering, and persistence in platform modules.
+- Implement iOS UI natively in SwiftUI (`iosApp`) targeting iOS 17+ with iOS 26 Liquid Glass chrome (`packages/ios-foundation` `PlainOssUI` `StoreObserver`, `GlassChrome`, `DeviceModifiers`) and `SnapshotHarness` XCTests (`PlainOssSnapshotTesting`). Export the static Kotlin framework via `plainoss.kmp.apple.framework` (SKIE).
+- Author all user-facing copy in canonical `apps/<tool>-mobile/i18n/*.json` and generate Android XML + Apple `.xcstrings` via `tools/i18n/generate_strings.py`. Never use `UIScreen.mainScreen` (use `UIWindowScene.screen`) or `SilentKeepAlive` audio hacks.
+- Use Material 3 / Apple Human Interface Guidelines components, accessible labels, system insets, Reduce Transparency / Dynamic Type / RTL support, and responsive layouts. Start platform features directly when permissions allow; provide actionable recovery states when unavailable.
+- Each native Gradle project builds independently of pnpm/Turbo. Run `bash tools/verify-prod-ready.sh <tool>` for end-to-end verification before release.
 - Verify hardware-dependent behavior on a suitable physical device. For AR Ruler, this includes tracking, camera lifecycle, and measurement accuracy on an ARCore-supported device.
 
 ## 5. Web and Native Behavior Parity

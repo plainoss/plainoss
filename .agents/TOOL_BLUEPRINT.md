@@ -27,7 +27,7 @@ This is the standard, repeatable recipe for building any new utility tool in Pla
 
 ## Step-by-Step Instructions
 
-Native apps use Kotlin Multiplatform and Compose Multiplatform projects in `apps/<tool>-mobile`. Keep portable Kotlin logic in `shared/src/commonMain` and shared UI in `ui/src/commonMain`; wire platform APIs in `androidApp` and `iosApp`. [AR Ruler Mobile](../apps/ar-ruler-mobile/README.md) is an existing example.
+Native apps use Kotlin Multiplatform (`shared` with `BaseStore` MVI + SKIE static framework) and native platform UI (`androidApp` Jetpack Compose M3 + Roborazzi, `iosApp` SwiftUI + `PlainOssUI` + XcodeGen). Author strings once in `i18n/en.json` and generate platform resources via `tools/i18n/generate_strings.py`.
 
 ### Step 1: Scaffold the Tool
 
@@ -67,12 +67,14 @@ This creates the TypeScript core, web app, and Kotlin Multiplatform mobile proje
 ### Step 4: Implement Native Mobile App (`apps/<tool>-mobile`)
 
 1. Open the generated Gradle project in Android Studio. Use JDK 17 or 21 and Android SDK Platform 37.
-2. Connect the shared Kotlin engine to a Compose Material 3 UI (`androidApp` initially, or a shared Compose Multiplatform `:ui` module when supporting iOS). Keep permissions, camera/sensors, lifecycle, persistence, and platform rendering in platform modules (`androidApp`, `iosApp`).
-3. Use native Android APIs for platform capabilities. Start camera or sensor workflows directly when permission and availability checks allow it, with accessible recovery states when unavailable.
-4. Verify the native app independently of pnpm/Turbo:
+2. Connect the shared `BaseStore` to Jetpack Compose Material 3 (`androidApp`, with Roborazzi snapshot tests in `SnapshotTest.kt`) and native SwiftUI (`iosApp`, observing `store.state` via `PlainOssUI` `StoreObserver`, styled with `plainGlassSurface()`, `AppIcon.icon`, and `SnapshotHarness` XCTests).
+3. Use native platform APIs for hardware capabilities (CameraX / ARCore on Android; AVFoundation / ARKit on iOS). Start workflows directly when permissions allow, with accessible recovery states when unavailable.
+4. Keep strings synchronized from canonical `i18n/*.json`:
    ```bash
-   cd apps/<tool>-mobile
-   ./gradlew :shared:jvmTest :androidApp:lintDebug :androidApp:assembleDebug
+   python3 tools/i18n/generate_strings.py --app apps/<tool>-mobile
    ```
-5. Test hardware-dependent behavior and lifecycle on a suitable physical device. For existing mobile apps, `pnpm run android:check` / `pnpm exec tsx tools/android.ts check --app <name>` runs the Gradle checks; each app's README lists device verification scenarios.
-6. Add Apple targets (`iosArm64`, `iosSimulatorArm64`) to `shared` and `ui` and a native `iosApp` host/adapter when targeting iOS; see [docs/ios-releases.md](../docs/ios-releases.md) and `tools/release/apps.py`.
+5. Verify the native app end-to-end:
+   ```bash
+   bash tools/verify-prod-ready.sh <tool-name>
+   ```
+6. Register the app in `tools/release/apps.py` when ready for Play / App Store Connect release pipelines.

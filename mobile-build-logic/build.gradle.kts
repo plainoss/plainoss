@@ -9,4 +9,6 @@ dependencies {
     implementation(libs.compose.multiplatform.gradle.plugin)
     implementation(libs.play.android.publisher)
     implementation(libs.play.publisher.gradle.plugin)
+    implementation(libs.skie.gradle.plugin)
+    implementation(libs.roborazzi.gradle.plugin)
 }

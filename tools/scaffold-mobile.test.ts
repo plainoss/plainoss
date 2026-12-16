@@ -21,20 +21,10 @@ function copyTemplateRoot(): string {
     path.join(root, "apps/ar-ruler-mobile/gradle"),
     { recursive: true },
   );
-  for (const file of [
-    "settings.gradle.kts",
-    "build.gradle.kts",
-    "gradle.properties",
-    "gradlew",
-    "gradlew.bat",
-    "shared/build.gradle.kts",
-    "androidApp/build.gradle.kts",
-    "androidApp/proguard-rules.pro",
-  ]) {
+  for (const file of ["gradlew", "gradlew.bat"]) {
     cpSync(
       path.join(repoRoot, "apps/ar-ruler-mobile", file),
       path.join(root, "apps/ar-ruler-mobile", file),
-      { recursive: true },
     );
   }
   cpSync(
@@ -45,6 +35,11 @@ function copyTemplateRoot(): string {
   cpSync(
     path.join(repoRoot, "packages/kmp-foundation"),
     path.join(root, "packages/kmp-foundation"),
+    { recursive: true },
+  );
+  cpSync(
+    path.join(repoRoot, "packages/ios-foundation"),
+    path.join(root, "packages/ios-foundation"),
     { recursive: true },
   );
   return root;
@@ -67,7 +62,7 @@ test("validateMobileTemplate fails when shared Gradle references are missing", (
   }
 });
 
-test("scaffoldMobile wires mobile-build-logic and kmp-foundation without AR or :ui artifacts", () => {
+test("scaffoldMobile generates clean agent-native KMP, Compose+Roborazzi, i18n, and SwiftUI+XcodeGen templates", () => {
   const root = copyTemplateRoot();
   try {
     validateMobileTemplate(root);
@@ -113,7 +108,7 @@ test("scaffoldMobile wires mobile-build-logic and kmp-foundation without AR or :
       path.join(mobileDir, "shared/build.gradle.kts"),
       "utf8",
     );
-    assert.match(sharedBuild, /id\("plainoss\.kmp\.shared"\)/);
+    assert.match(sharedBuild, /id\("plainoss\.kmp\.apple\.framework"\)/);
     assert.match(
       sharedBuild,
       /namespace = "app\.plainoss\.unitconverter\.shared"/,
@@ -124,16 +119,13 @@ test("scaffoldMobile wires mobile-build-logic and kmp-foundation without AR or :
       "utf8",
     );
     assert.match(androidBuild, /id\("plainoss\.android\.app"\)/);
+    assert.match(androidBuild, /id\("plainoss\.android\.roborazzi"\)/);
     assert.match(androidBuild, /namespace = "app\.plainoss\.unitconverter"/);
     assert.match(
       androidBuild,
       /applicationId = "app\.plainoss\.unitconverter"/,
     );
     assert.match(androidBuild, /implementation\(project\(":shared"\)\)/);
-    assert.doesNotMatch(
-      androidBuild,
-      /project\(":ui"\)|arCore|google\.arcore|arruler|buildTypes/,
-    );
 
     const catalog = readFileSync(
       path.join(root, "mobile-build-logic/gradle/libs.versions.toml"),
@@ -149,32 +141,49 @@ test("scaffoldMobile wires mobile-build-logic and kmp-foundation without AR or :
       );
     }
 
-    const sharedSource = readFileSync(
-      path.join(
-        mobileDir,
-        "shared/src/commonMain/kotlin/app/plainoss/unitconverter/core/UnitConverter.kt",
-      ),
-      "utf8",
-    );
-    assert.match(sharedSource, /fun computeUnitConverter\(input: Double\)/);
-
-    const mainActivity = readFileSync(
-      path.join(
-        mobileDir,
-        "androidApp/src/main/kotlin/app/plainoss/unitconverter/MainActivity.kt",
-      ),
-      "utf8",
-    );
-    assert.match(
-      mainActivity,
-      /import app\.plainoss\.unitconverter\.core\.computeUnitConverter/,
+    assert.ok(
+      existsSync(path.join(mobileDir, "i18n/en.json")),
+      "Expected canonical i18n/en.json",
     );
     assert.ok(
       existsSync(
         path.join(
           mobileDir,
-          "androidApp/src/main/res/xml/data_extraction_rules.xml",
+          "androidApp/src/test/resources/robolectric.properties",
         ),
+      ),
+    );
+    assert.ok(
+      existsSync(
+        path.join(
+          mobileDir,
+          "androidApp/src/test/kotlin/app/plainoss/unitconverter/SnapshotTest.kt",
+        ),
+      ),
+    );
+
+    const projectYml = readFileSync(
+      path.join(mobileDir, "iosApp/project.yml"),
+      "utf8",
+    );
+    assert.match(projectYml, /PlainOssUI/);
+    assert.match(projectYml, /PlainOssSnapshotTesting/);
+    assert.match(projectYml, /UnitConverterKit/);
+    assert.match(projectYml, /fileTypes:\n\s+icon:\n\s+file: true/);
+
+    assert.ok(
+      existsSync(
+        path.join(mobileDir, "iosApp/UnitConverter/Localizable.xcstrings"),
+      ),
+    );
+    assert.ok(
+      existsSync(
+        path.join(mobileDir, "iosApp/UnitConverter/AppIcon.icon/icon.json"),
+      ),
+    );
+    assert.ok(
+      existsSync(
+        path.join(mobileDir, "iosApp/UnitConverterTests/SnapshotTests.swift"),
       ),
     );
   } finally {

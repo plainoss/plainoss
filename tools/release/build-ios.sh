@@ -58,13 +58,22 @@ output="$(cd "$output" && pwd)"
 work="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/build-ios.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 
-# 1. The app's iOS tests on the simulator (shared engine and shared Compose UI).
+# 1. The app's iOS tests on the simulator (shared engine, and shared Compose UI if :ui exists).
 gradle_args=(--no-daemon --no-configuration-cache)
 if [[ -n "$gradle_flags_raw" ]]; then
   read -r -a extra_gradle_flags <<< "$gradle_flags_raw"
   gradle_args+=("${extra_gradle_flags[@]}")
 fi
-(cd "$project" && ./gradlew "${gradle_args[@]}" :shared:iosSimulatorArm64Test :ui:iosSimulatorArm64Test)
+ios_checks_raw="$(python3 -c 'import sys; sys.path.insert(0, "'"$root"'/tools/release"); import apps; print(apps.ios_current().get("iosGradleChecks", ""))')"
+if [[ -n "$ios_checks_raw" ]]; then
+  read -r -a ios_checks <<< "$ios_checks_raw"
+else
+  ios_checks=(:shared:iosSimulatorArm64Test)
+  if [[ -d "$project/ui" ]]; then
+    ios_checks+=(:ui:iosSimulatorArm64Test)
+  fi
+fi
+(cd "$project" && ./gradlew "${gradle_args[@]}" "${ios_checks[@]}")
 
 # 2. Archive. Versions are build settings, so project.yml never changes per build.
 settings=(MARKETING_VERSION="$IOS_VERSION" CURRENT_PROJECT_VERSION="$IOS_BUILD_NUMBER")
@@ -112,7 +121,21 @@ else
   fi
 fi
 ipa="$work/export/$scheme.ipa"
-[[ -f "$ipa" ]] || { echo "Export did not produce $scheme.ipa:" >&2; ls -la "$work/export" >&2; exit 1; }
+if [[ ! -f "$ipa" ]]; then
+  ipas=("$work/export"/*.ipa)
+  if (( ${#ipas[@]} == 1 )) && [[ -f "${ipas[0]}" ]]; then
+    ipa="${ipas[0]}"
+  else
+    echo "Export did not produce $scheme.ipa (or unique .ipa):" >&2
+    ls -la "$work/export" >&2
+    exit 1
+  fi
+fi
+if [[ -n "${IOS_KEEP_ARCHIVE_DIR:-}" ]]; then
+  mkdir -p "$IOS_KEEP_ARCHIVE_DIR"
+  rm -rf "$IOS_KEEP_ARCHIVE_DIR/$scheme.xcarchive"
+  cp -R "$archive" "$IOS_KEEP_ARCHIVE_DIR/$scheme.xcarchive"
+fi
 
 # 4. Verify what will be uploaded, from the .ipa itself.
 check="$work/check"

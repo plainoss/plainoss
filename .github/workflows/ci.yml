@@ -68,7 +68,7 @@ jobs:
           )
           ios_shared = re.compile(
               r"^(all|tools/release/(build-ios\.sh|apps\.py)|\.github/workflows/ci\.yml|"
-              r"mobile-build-logic/.*|packages/kmp-foundation/.*)$"
+              r"mobile-build-logic/.*|packages/kmp-foundation/.*|packages/ios-foundation/.*)$"
           )
 
           def touches_android(app):
@@ -86,7 +86,7 @@ jobs:
 
           def touches_ios(app):
               app_ios = re.compile(
-                  rf"^apps/{app}-mobile/(iosApp|ui|shared|gradle|androidApp/src/main/assets)/|"
+                  rf"^apps/{app}-mobile/(iosApp|ui|shared|i18n|gradle|androidApp/src/main/assets)/|"
                   rf"^apps/{app}-mobile/(gradlew|[^/]+\.(kts|properties|toml))$"
               )
               for f in files:
@@ -155,8 +155,10 @@ jobs:
           pip install -r tools/release/requirements-asc.txt
           python3 -m unittest discover -s tools/release -p 'test_*.py'
 
-      - name: Check Android translations and store listings
+      - name: Check Android translations, canonical i18n, and store listings
         run: |
+          python3 -m unittest discover -s tools/i18n -p 'test_*.py'
+          python3 tools/i18n/generate_strings.py --check --all
           python3 tools/check_android_translations.py apps/ar-ruler-mobile --check-ios-lproj
           python3 tools/check_android_translations.py apps/sun-tracker-mobile --check-ios-lproj
           python3 tools/check_android_translations.py apps/guitar-tuner-mobile --check-ios-lproj
@@ -715,15 +717,14 @@ jobs:
           restore-keys: |
             konan-klib-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.konan-meta.outputs.kotlin }}-
 
-      - name: Restore SwiftPM packages (Baby Monitor)
-        if: matrix.app == 'baby-monitor'
+      - name: Restore SwiftPM packages
         id: spm-cache
         uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/SourcePackages
-          key: spm-baby-monitor-${{ hashFiles('apps/baby-monitor-mobile/iosApp/project.yml') }}
+          key: spm-${{ matrix.app }}-${{ hashFiles(format('apps/{0}-mobile/iosApp/project.yml', matrix.app), 'packages/ios-foundation/Package.swift') }}
           restore-keys: |
-            spm-baby-monitor-
+            spm-${{ matrix.app }}-
 
       - name: Run iOS-specific tests on the simulator
         shell: bash
@@ -750,19 +751,28 @@ jobs:
           cd "$project"
           ./gradlew ${args[@]+"${args[@]}"} "${test_tasks[@]}"
 
-      - name: Build the app for the simulator, unsigned
+      - name: Build and test the app on iOS Simulator, unsigned
         shell: bash
         run: |
           project="$(python3 tools/release/apps.py --ios project)"
-          spm_args=()
-          if [[ "$RELEASE_APP" == baby-monitor ]]; then
-            spm_args=(-clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages")
-          fi
-          xcodebuild build -project "$project/$(python3 tools/release/apps.py --ios xcodeProject)" \
-            -scheme "$(python3 tools/release/apps.py --ios scheme)" -configuration Debug \
+          xcodeproj="$project/$(python3 tools/release/apps.py --ios xcodeProject)"
+          scheme="$(python3 tools/release/apps.py --ios scheme)"
+          spm_args=(-clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages")
+          xcodebuild build -project "$xcodeproj" \
+            -scheme "$scheme" -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/DerivedData" \
             ${spm_args[@]+"${spm_args[@]}"} \
             -packageAuthorizationProvider netrc ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
+          if xcodebuild -project "$xcodeproj" -list | grep -qE 'Tests$'; then
+            sim_id="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; devs=[d for r in json.load(sys.stdin)["devices"].values() for d in r if "iPhone" in d["name"]]; pref=[d for d in devs if "17 Pro Max" in d["name"]] or devs; print(pref[0]["udid"] if pref else "")')"
+            if [[ -n "$sim_id" ]]; then
+              TEST_RUNNER_PLAINOSS_SNAPSHOT_DIR="$RUNNER_TEMP/ios-snapshots" xcodebuild test -project "$xcodeproj" \
+                -scheme "$scheme" -destination "platform=iOS Simulator,id=$sim_id" \
+                -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+                ${spm_args[@]+"${spm_args[@]}"} \
+                -packageAuthorizationProvider netrc ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
+            fi
+          fi
 
       - name: Save Kotlin/Native klib cache (main only)
         if: github.ref == 'refs/heads/main' && steps.konan-cache.outputs.cache-hit != 'true'
@@ -771,8 +781,8 @@ jobs:
           path: ${{ steps.konan-meta.outputs.cache_path }}
           key: ${{ steps.konan-cache.outputs.cache-primary-key }}
 
-      - name: Save SwiftPM packages (Baby Monitor, main only)
-        if: matrix.app == 'baby-monitor' && github.ref == 'refs/heads/main' && steps.spm-cache.outputs.cache-hit != 'true'
+      - name: Save SwiftPM packages (main only)
+        if: github.ref == 'refs/heads/main' && steps.spm-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/SourcePackages

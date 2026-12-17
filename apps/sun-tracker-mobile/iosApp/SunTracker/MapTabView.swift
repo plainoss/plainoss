@@ -1510,18 +1510,21 @@ struct ShadowPanelView: View {
 
                 Spacer()
 
-                OptimisticSegmentedPicker(
-                    title: SunStrings.localized("map_pole_height"),
-                    externalSelection: state.unit,
-                    onSelect: { newUnit in
-                        onUnitChange(newUnit)
-                        heightText = PoleHeight.shared.format(meters: state.poleHeightMeters, unit: newUnit)
-                        heightError = nil
-                    }
+                Picker(
+                    SunStrings.localized("map_pole_height"),
+                    selection: Binding(
+                        get: { state.unit },
+                        set: { newUnit in
+                            onUnitChange(newUnit)
+                            heightText = PoleHeight.shared.format(meters: state.poleHeightMeters, unit: newUnit)
+                            heightError = nil
+                        }
+                    )
                 ) {
                     Text("m").tag(LengthUnit.meters)
                     Text("ft").tag(LengthUnit.feet)
                 }
+                .pickerStyle(.segmented)
                 .frame(width: 110)
             }
 

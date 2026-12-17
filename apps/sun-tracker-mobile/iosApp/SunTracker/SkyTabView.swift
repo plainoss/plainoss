@@ -1,4 +1,5 @@
 import PlainOssUI
+import QuartzCore
 import SunTrackerShared
 import SwiftUI
 
@@ -71,6 +72,10 @@ struct SkyTabView: View {
                 laterEvent = found
             }
         }
+        .onDisappear {
+            glideTask?.cancel()
+            glideTask = nil
+        }
     }
 
     @ViewBuilder
@@ -122,8 +127,16 @@ struct SkyTabView: View {
                         state: state,
                         skyDay: skyDay,
                         nextEvent: nextEvent,
-                        onScrub: { controller.dispatch(action: SunUiActionScrubTo(epochMillis: $0)) },
-                        onSelectDate: { controller.dispatch(action: SunUiActionSelectDate(date: $0)) },
+                        onScrub: {
+                            glideTask?.cancel()
+                            glideTask = nil
+                            controller.dispatch(action: SunUiActionScrubTo(epochMillis: $0))
+                        },
+                        onSelectDate: {
+                            glideTask?.cancel()
+                            glideTask = nil
+                            controller.dispatch(action: SunUiActionSelectDate(date: $0))
+                        },
                         onSummaryHeight: { summaryHeight = $0 }
                     )
                     .offset(y: -28)
@@ -136,9 +149,21 @@ struct SkyTabView: View {
             SkyControlDock(
                 state: state,
                 bottomInset: geo.safeAreaInsets.bottom,
-                onScrub: { controller.dispatch(action: SunUiActionScrubTo(epochMillis: $0)) },
-                onSelectDate: { controller.dispatch(action: SunUiActionSelectDate(date: $0)) },
-                onNow: { controller.dispatch(action: SunUiActionBackToNow()) }
+                onScrub: {
+                    glideTask?.cancel()
+                    glideTask = nil
+                    controller.dispatch(action: SunUiActionScrubTo(epochMillis: $0))
+                },
+                onSelectDate: {
+                    glideTask?.cancel()
+                    glideTask = nil
+                    controller.dispatch(action: SunUiActionSelectDate(date: $0))
+                },
+                onNow: {
+                    glideTask?.cancel()
+                    glideTask = nil
+                    controller.dispatch(action: SunUiActionBackToNow())
+                }
             )
             .background(
                 GeometryReader { dockGeo in
@@ -208,8 +233,16 @@ struct SkyTabView: View {
                             state: state,
                             skyDay: skyDay,
                             nextEvent: nextEvent,
-                            onScrub: { controller.dispatch(action: SunUiActionScrubTo(epochMillis: $0)) },
-                            onSelectDate: { controller.dispatch(action: SunUiActionSelectDate(date: $0)) },
+                            onScrub: {
+                                glideTask?.cancel()
+                                glideTask = nil
+                                controller.dispatch(action: SunUiActionScrubTo(epochMillis: $0))
+                            },
+                            onSelectDate: {
+                                glideTask?.cancel()
+                                glideTask = nil
+                                controller.dispatch(action: SunUiActionSelectDate(date: $0))
+                            },
                             onSummaryHeight: { _ in }
                         )
                     }
@@ -220,9 +253,21 @@ struct SkyTabView: View {
                 SkyControlDock(
                     state: state,
                     bottomInset: geo.safeAreaInsets.bottom,
-                    onScrub: { controller.dispatch(action: SunUiActionScrubTo(epochMillis: $0)) },
-                    onSelectDate: { controller.dispatch(action: SunUiActionSelectDate(date: $0)) },
-                    onNow: { controller.dispatch(action: SunUiActionBackToNow()) }
+                    onScrub: {
+                        glideTask?.cancel()
+                        glideTask = nil
+                        controller.dispatch(action: SunUiActionScrubTo(epochMillis: $0))
+                    },
+                    onSelectDate: {
+                        glideTask?.cancel()
+                        glideTask = nil
+                        controller.dispatch(action: SunUiActionSelectDate(date: $0))
+                    },
+                    onNow: {
+                        glideTask?.cancel()
+                        glideTask = nil
+                        controller.dispatch(action: SunUiActionBackToNow())
+                    }
                 )
             }
             .frame(width: panelWidth)
@@ -289,17 +334,17 @@ struct SkyTabView: View {
             return
         }
         glideTask = Task { @MainActor in
-            let steps = 32
-            let durationNs: UInt64 = 600_000_000 / UInt64(steps)
-            for step in 1...steps {
-                if Task.isCancelled { return }
-                let t = Double(step) / Double(steps)
+            let startTime = CACurrentMediaTime()
+            let duration = 0.45
+            while !Task.isCancelled {
+                let elapsed = CACurrentMediaTime() - startTime
+                let t = min(max(elapsed / duration, 0.0), 1.0)
                 let eased = 1 - pow(1 - t, 3)
                 let millis = start + Int64((Double(target - start) * eased).rounded())
                 controller.dispatch(action: SunUiActionScrubTo(epochMillis: millis))
-                try? await Task.sleep(nanoseconds: durationNs)
+                if t >= 1.0 { break }
+                try? await Task.sleep(nanoseconds: 8_000_000)
             }
-            controller.dispatch(action: SunUiActionScrubTo(epochMillis: target))
         }
     }
 
@@ -351,6 +396,91 @@ private struct SkyHeroView: View {
     }
 }
 
+private final class LandscapePathCache {
+    struct CachedWindow {
+        let layer: Int
+        let point: CGPoint
+    }
+
+    private var lastWidth: CGFloat = -1
+    private var lastHeight: CGFloat = -1
+    private var lastHorizon: CGFloat = -1
+    private var lastBand: Float = -1
+    private(set) var hills: [Path] = []
+    private(set) var windows: [CachedWindow] = []
+
+    private weak var lastSkyDay: SkyDay?
+    private var lastArcWidth: Float = -1
+    private var lastArcTop: Float = -1
+    private var lastArcHorizon: Float = -1
+    private(set) var segments: [ArcSegment] = []
+
+    func arcSegments(
+        skyDay: SkyDay,
+        latitude: Double,
+        sceneWidth: Float,
+        arcTop: Float,
+        horizonY: Float
+    ) -> (frame: SkyFrame, segments: [ArcSegment]) {
+        let frame = SkyFrame.companion.forTrack(
+            track: skyDay.track,
+            latitude: latitude,
+            width: sceneWidth,
+            top: min(arcTop, horizonY - 36),
+            horizon: horizonY
+        )
+        if lastSkyDay !== skyDay || sceneWidth != lastArcWidth || arcTop != lastArcTop || horizonY != lastArcHorizon {
+            lastSkyDay = skyDay
+            lastArcWidth = sceneWidth
+            lastArcTop = arcTop
+            lastArcHorizon = horizonY
+            segments = SkyGeometryKt.arcSegments(track: skyDay.track, frame: frame)
+        }
+        return (frame, segments)
+    }
+
+    func updateHills(width: CGFloat, height: CGFloat, horizon: CGFloat, band: Float) {
+        if width == lastWidth && height == lastHeight && horizon == lastHorizon && band == lastBand {
+            return
+        }
+        lastWidth = width
+        lastHeight = height
+        lastHorizon = horizon
+        lastBand = band
+
+        let step: CGFloat = 6
+        var builtHills: [Path] = []
+        var builtWindows: [CachedWindow] = []
+        let safeW = max(width, 1)
+
+        for (idx, layer) in LandscapeMath.shared.layers.enumerated() {
+            let base = horizon + CGFloat(band * layer.baseFraction)
+            let amp = CGFloat(layer.amplitudeDp)
+            func ridgeY(_ x: CGFloat) -> CGFloat {
+                base - amp * CGFloat(LandscapeMath.shared.ridge(x: Float(x / safeW), seed: layer.seed))
+            }
+            var hill = Path()
+            hill.move(to: CGPoint(x: 0, y: height))
+            var x: CGFloat = 0
+            while x < width + step {
+                hill.addLine(to: CGPoint(x: x, y: ridgeY(x)))
+                x += step
+            }
+            hill.addLine(to: CGPoint(x: width, y: height))
+            hill.closeSubpath()
+            builtHills.append(hill)
+
+            for w in LandscapeMath.shared.windows where Int(w.layer) == idx {
+                let wx = CGFloat(w.x) * width
+                let wy = ridgeY(wx) + CGFloat(w.depthDp)
+                builtWindows.append(CachedWindow(layer: idx, point: CGPoint(x: wx, y: wy)))
+            }
+        }
+        hills = builtHills
+        windows = builtWindows
+    }
+}
+
 private struct SkySceneView: View {
     let place: Place
     let sun: SunPosition
@@ -361,6 +491,8 @@ private struct SkySceneView: View {
     let hasHeroBelow: Bool
     var skyWidthOverride: CGFloat? = nil
     let onArcTap: (Int64) -> Void
+
+    @State private var cache = LandscapePathCache()
 
     var body: some View {
         let zenithColor = Color(argb: palette.zenith)
@@ -391,17 +523,19 @@ private struct SkySceneView: View {
                 let arcTop = Float(topSafeInset + (hasHeroBelow ? 220 : 88))
                 let band = Float(min(max((geo.size.height - CGFloat(arcTop)) * 0.22, 44), 88))
                 let horizonY = Float(geo.size.height) - band - 24
-                let frame = SkyFrame.companion.forTrack(
-                    track: skyDay.track,
+                let arc = cache.arcSegments(
+                    skyDay: skyDay,
                     latitude: place.point.latitude,
-                    width: sceneWidth,
-                    top: min(arcTop, horizonY - 36),
-                    horizon: horizonY
+                    sceneWidth: sceneWidth,
+                    arcTop: arcTop,
+                    horizonY: horizonY
                 )
-                let segments = SkyGeometryKt.arcSegments(track: skyDay.track, frame: frame)
+                let frame = arc.frame
+                let segments = arc.segments
 
                 Canvas { context, size in
                     let h = CGFloat(horizonY)
+                    cache.updateHills(width: size.width, height: size.height, horizon: h, band: band)
                     // Sky gradient
                     context.fill(
                         Path(CGRect(x: 0, y: 0, width: size.width, height: h)),
@@ -512,38 +646,22 @@ private struct SkySceneView: View {
                     let hillInk = Color(red: 0x04 / 255.0, green: 0x06 / 255.0, blue: 0x0D / 255.0)
                     let windowWarm = Color(red: 1.0, green: 0xC6 / 255.0, blue: 0x6E / 255.0)
                     let nightness = min(max((starAlpha - 0.2) / 0.6, 0.0), 1.0)
-                    let step: CGFloat = 6
 
-                    for (idx, layer) in LandscapeMath.shared.layers.enumerated() {
-                        let base = h + CGFloat(band * layer.baseFraction)
-                        let amp = CGFloat(layer.amplitudeDp)
-                        func ridgeY(_ x: CGFloat) -> CGFloat {
-                            base - amp * CGFloat(LandscapeMath.shared.ridge(x: Float(x / max(size.width, 1)), seed: layer.seed))
-                        }
-                        var hill = Path()
-                        hill.move(to: CGPoint(x: 0, y: size.height))
-                        var x: CGFloat = 0
-                        while x < size.width + step {
-                            hill.addLine(to: CGPoint(x: x, y: ridgeY(x)))
-                            x += step
-                        }
-                        hill.addLine(to: CGPoint(x: size.width, y: size.height))
-                        hill.closeSubpath()
-                        context.fill(hill, with: .color(Color.lerp(horizonColor, hillInk, t: Double(layer.darkness))))
-
-                        if nightness > 0 {
-                            for w in LandscapeMath.shared.windows where Int(w.layer) == idx {
-                                let wx = CGFloat(w.x) * size.width
-                                let wy = ridgeY(wx) + CGFloat(w.depthDp)
-                                context.fill(
-                                    Path(ellipseIn: CGRect(x: wx - 4, y: wy - 4, width: 8, height: 8)),
-                                    with: .color(windowWarm.opacity(0.18 * nightness))
-                                )
-                                context.fill(
-                                    Path(CGRect(x: wx - 0.8, y: wy - 1.1, width: 1.6, height: 2.2)),
-                                    with: .color(windowWarm.opacity(0.9 * nightness))
-                                )
-                            }
+                    for (idx, layer) in LandscapeMath.shared.layers.enumerated() where idx < cache.hills.count {
+                        context.fill(cache.hills[idx], with: .color(Color.lerp(horizonColor, hillInk, t: Double(layer.darkness))))
+                    }
+                    if nightness > 0 {
+                        let glowColor = windowWarm.opacity(0.18 * nightness)
+                        let coreColor = windowWarm.opacity(0.9 * nightness)
+                        for w in cache.windows {
+                            context.fill(
+                                Path(ellipseIn: CGRect(x: w.point.x - 4, y: w.point.y - 4, width: 8, height: 8)),
+                                with: .color(glowColor)
+                            )
+                            context.fill(
+                                Path(CGRect(x: w.point.x - 0.8, y: w.point.y - 1.1, width: 1.6, height: 2.2)),
+                                with: .color(coreColor)
+                            )
                         }
                     }
 

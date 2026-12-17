@@ -5,11 +5,14 @@ import app.plainoss.suntracker.core.PhaseTimeline
 import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.core.SunDay
 import app.plainoss.suntracker.core.SunPhase
+import app.plainoss.suntracker.core.getOrPutBounded
 import app.plainoss.suntracker.state.Place
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
+import kotlin.concurrent.atomics.AtomicReference
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
 private const val MINUTE = 60_000L
 private const val DAY = 86_400_000L
@@ -45,19 +48,28 @@ class SkyDay(
 
     val dayLengthChangeMillis: Long get() = today.dayLengthMillis - previous.dayLengthMillis
 
+    @OptIn(ExperimentalAtomicApi::class)
     companion object {
+        private const val MAX_CACHE = 8
+        private const val RETAIN_CACHE = 4
+        private data class Key(val placeKey: String, val zoneId: String, val epochDays: Long)
+        private val cache = AtomicReference<Map<Key, SkyDay>>(emptyMap())
+
         fun compute(place: Place, date: LocalDate): SkyDay {
-            val lat = place.point.latitude
-            val lon = place.point.longitude
-            fun day(d: LocalDate) = SunCalendar.sunDay(d, lat, lon, place.zoneId)
-            val today = day(date)
-            return SkyDay(
-                previous = day(date.minus(DatePeriod(days = 1))),
-                today = today,
-                next = day(date.plus(DatePeriod(days = 1))),
-                track = SunTrack.forDay(today, lat, lon),
-                spans = PhaseTimeline.spans(today, lat, lon),
-            )
+            val key = Key(place.key, place.zoneId, date.toEpochDays())
+            return cache.getOrPutBounded(key, MAX_CACHE, RETAIN_CACHE) {
+                val lat = place.point.latitude
+                val lon = place.point.longitude
+                fun day(d: LocalDate) = SunCalendar.sunDay(d, lat, lon, place.zoneId)
+                val today = day(date)
+                SkyDay(
+                    previous = day(date.minus(DatePeriod(days = 1))),
+                    today = today,
+                    next = day(date.plus(DatePeriod(days = 1))),
+                    track = SunTrack.forDay(today, lat, lon),
+                    spans = PhaseTimeline.spans(today, lat, lon),
+                )
+            }
         }
     }
 }

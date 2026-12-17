@@ -3,6 +3,7 @@ package app.plainoss.suntracker.ui.ar
 import app.plainoss.suntracker.sky.CameraPose
 import app.plainoss.suntracker.sky.Vec3
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -28,10 +29,10 @@ fun wrap360(degrees: Double): Double = (degrees % 360.0 + 360.0) % 360.0
  */
 object PoseMath {
     /**
-     * Converts Core Motion's attitude matrix into the row-major ENU rotation matrix that
-     * [cameraPose] expects (device axes as columns in East-North-Up).
+     * Converts Core Motion's attitude matrix (reference-frame-to-device convention) into the
+     * row-major ENU rotation matrix that [cameraPose] expects (device axes as columns in East-North-Up).
      */
-    fun coreMotionEnuRotation(
+    fun enuFromRefToDevice(
         m11: Double, m12: Double, m13: Double,
         m21: Double, m22: Double, m23: Double,
         m31: Double, m32: Double, m33: Double,
@@ -40,6 +41,45 @@ object PoseMath {
         m11, m21, m31,
         m13, m23, m33,
     )
+
+    /**
+     * Converts a device-to-reference attitude matrix into the row-major ENU rotation matrix that
+     * [cameraPose] expects.
+     */
+    fun enuFromDeviceToRef(
+        m11: Double, m12: Double, m13: Double,
+        m21: Double, m22: Double, m23: Double,
+        m31: Double, m32: Double, m33: Double,
+    ): DoubleArray = doubleArrayOf(
+        -m21, -m22, -m23,
+        m11, m12, m13,
+        m31, m32, m33,
+    )
+
+    /** Alias kept for compatibility with [enuFromRefToDevice]. */
+    fun coreMotionEnuRotation(
+        m11: Double, m12: Double, m13: Double,
+        m21: Double, m22: Double, m23: Double,
+        m31: Double, m32: Double, m33: Double,
+    ): DoubleArray = enuFromRefToDevice(m11, m12, m13, m21, m22, m23, m31, m32, m33)
+
+    /**
+     * Verifies against Core Motion's gravity vector (which points down in the device frame)
+     * whether [CMRotationMatrix] maps device->reference (`true`) or reference->device (`false`).
+     * Returns null when the device is too flat to distinguish the two conventions.
+     */
+    fun detectDeviceToRef(
+        m13: Double, m23: Double,
+        m31: Double, m32: Double, m33: Double,
+        gx: Double, gy: Double, gz: Double,
+    ): Boolean? {
+        if (gx * gx + gy * gy <= 0.04) return null
+        val row3DotUp = -(m31 * gx + m32 * gy + m33 * gz)
+        val col3DotUp = -(m13 * gx + m23 * gy + m33 * gz)
+        if (maxOf(row3DotUp, col3DotUp) <= 0.9) return null
+        if (abs(row3DotUp - col3DotUp) <= 0.2) return null
+        return row3DotUp > col3DotUp
+    }
 
     /**
      * Camera pose for the device rotation [r] (row-major 3×3) on a display turned by

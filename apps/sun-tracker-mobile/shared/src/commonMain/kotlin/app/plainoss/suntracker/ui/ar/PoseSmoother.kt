@@ -18,14 +18,29 @@ class PoseSmoother(
     private var current: Quaternion? = null
 
     /** Feeds a row-major rotation matrix and returns the smoothed one. */
-    fun update(matrix: DoubleArray): DoubleArray {
+    fun update(matrix: DoubleArray): DoubleArray = update(matrix, null)
+
+    /**
+     * Feeds a row-major rotation matrix and returns the smoothed one. When [maxPhysicalStepDegrees]
+     * is provided (from integrated gyroscope rotation rate × dt), sudden magnetometer jumps that
+     * far exceed physical device rotation are damped at [minFraction] instead of snapping.
+     */
+    fun update(matrix: DoubleArray, maxPhysicalStepDegrees: Double?): DoubleArray {
         val target = Quaternion.fromMatrix(matrix)
         val previous = current
         val next = if (previous == null) {
             target
         } else {
             val angle = previous.angleTo(target)
-            val fraction = (minFraction + (1 - minFraction) * angle / fastAngleDegrees).coerceIn(minFraction, 1.0)
+            val fraction = if (
+                maxPhysicalStepDegrees != null &&
+                maxPhysicalStepDegrees.isFinite() &&
+                angle > maxOf(maxPhysicalStepDegrees * 2.5 + 3.0, 6.0)
+            ) {
+                minFraction
+            } else {
+                (minFraction + (1 - minFraction) * angle / fastAngleDegrees).coerceIn(minFraction, 1.0)
+            }
             previous.slerp(target, fraction)
         }
         current = next

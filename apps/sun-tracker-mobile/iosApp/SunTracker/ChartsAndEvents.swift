@@ -235,12 +235,7 @@ private struct YearGraphCanvas: View {
     let scaledLabelSize: CGFloat
     let onSelectDate: (LocalDate) -> Void
 
-    private let levelColors: [Color] = [
-        PhasePalette.astronomical,
-        PhasePalette.nautical,
-        PhasePalette.blue,
-        PhasePalette.day,
-    ]
+    @Environment(\.locale) private var locale
 
     var body: some View {
         let today = SunCalendar.shared.localDate(
@@ -250,91 +245,39 @@ private struct YearGraphCanvas: View {
         GeometryReader { geo in
             let leftMargin = max(30, scaledLabelSize * 2.8)
             let bottomMargin = max(18, scaledLabelSize * 1.7)
-            Canvas { context, size in
-                let chartW = max(1, size.width - leftMargin)
-                let chartH = max(1, size.height - bottomMargin)
-                let n = max(graph.days.count, 1)
-                let colW = chartW / CGFloat(n)
+            ZStack {
+                YearGraphBackdropView(
+                    graph: graph,
+                    today: today,
+                    labelColor: labelColor,
+                    leftMargin: leftMargin,
+                    bottomMargin: bottomMargin,
+                    scaledLabelSize: scaledLabelSize,
+                    locale: locale,
+                    localeIdentifier: Locale.current.identifier
+                )
+                .equatable()
 
-                func xOf(_ dayIndex: Int) -> CGFloat { leftMargin + chartW * CGFloat(dayIndex) / CGFloat(n) }
-                func yOf(_ minute: Float) -> CGFloat { chartH * CGFloat(minute / DayClockKt.MINUTES_PER_DAY) }
+                Canvas { context, size in
+                    let chartW = max(1, size.width - leftMargin)
+                    let chartH = max(1, size.height - bottomMargin)
+                    let n = max(graph.days.count, 1)
+                    let colW = chartW / CGFloat(n)
 
-                context.fill(Path(CGRect(x: leftMargin, y: 0, width: chartW, height: chartH)), with: .color(PhasePalette.night))
+                    let sx = leftMargin + chartW * CGFloat(Int(sun.date.dayOfYear) - 1) / CGFloat(n) + colW / 2
+                    let clock = DayClock(date: sun.date, zoneId: sun.zoneId)
+                    let sy = chartH * CGFloat(clock.minuteOf(epochMillis: sun.epochMillis) / DayClockKt.MINUTES_PER_DAY)
 
-                for levelIdx in 0..<YearBands.shared.levels.count {
-                    var path = Path()
-                    for (i, day) in graph.days.enumerated() {
-                        for range in day.levels[levelIdx] {
-                            let x = xOf(i)
-                            let y1 = yOf(range.start)
-                            let y2 = yOf(range.end)
-                            path.addRect(CGRect(x: x, y: y1, width: colW + 0.6, height: max(0.5, y2 - y1)))
-                        }
-                    }
-                    context.fill(path, with: .color(levelColors[levelIdx]))
+                    var selLine = Path()
+                    selLine.move(to: CGPoint(x: sx, y: 0))
+                    selLine.addLine(to: CGPoint(x: sx, y: chartH))
+                    context.stroke(selLine, with: .color(accentColor), lineWidth: 2)
+
+                    let dotRect = CGRect(x: sx - 6, y: sy - 6, width: 12, height: 12)
+                    context.fill(Path(ellipseIn: dotRect), with: .color(PhasePalette.sun))
+                    context.stroke(Path(ellipseIn: dotRect), with: .color(.white), lineWidth: 2)
                 }
-
-                // Hour lines and labels (00, 06, 12, 18, 24)
-                for hour in stride(from: 0, through: 24, by: 6) {
-                    let y = yOf(Float(hour) * 60)
-                    var line = Path()
-                    line.move(to: CGPoint(x: leftMargin, y: y))
-                    line.addLine(to: CGPoint(x: size.width, y: y))
-                    context.stroke(line, with: .color(.white.opacity(0.12)), lineWidth: 1)
-
-                    let clampedY = min(max(y, scaledLabelSize * 0.55), chartH - scaledLabelSize * 0.55)
-                    context.draw(
-                        Text(String(format: "%02d", hour))
-                            .font(.caption2.monospacedDigit())
-                            .foregroundColor(labelColor),
-                        at: CGPoint(x: leftMargin - 6, y: clampedY),
-                        anchor: .trailing
-                    )
-                }
-
-                // Month dividers and initials
-                let monthStarts = graph.days.enumerated().compactMap { idx, day in
-                    day.date.dayOfMonth == 1 ? idx : nil
-                }
-                for (m, startIdx) in monthStarts.enumerated() {
-                    let x = xOf(startIdx)
-                    if m > 0 {
-                        var div = Path()
-                        div.move(to: CGPoint(x: x, y: 0))
-                        div.addLine(to: CGPoint(x: x, y: chartH))
-                        context.stroke(div, with: .color(.white.opacity(0.12)), lineWidth: 1)
-                    }
-                    let nextIdx = (m + 1 < monthStarts.count) ? monthStarts[m + 1] : n
-                    let midX = (x + xOf(nextIdx)) / 2
-                    let initial = DateFormatter.shared.monthInitial(month: Int32(m + 1))
-                    context.draw(
-                        Text(initial).font(.caption2).foregroundColor(labelColor),
-                        at: CGPoint(x: midX, y: chartH + bottomMargin / 2),
-                        anchor: .center
-                    )
-                }
-
-                // Today dashed marker
-                if today.year == graph.year {
-                    let tx = xOf(Int(today.dayOfYear) - 1) + colW / 2
-                    var line = Path()
-                    line.move(to: CGPoint(x: tx, y: 0))
-                    line.addLine(to: CGPoint(x: tx, y: chartH))
-                    context.stroke(line, with: .color(.white.opacity(0.7)), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
-                }
-
-                // Selected date line & sun dot
-                let sx = xOf(Int(sun.date.dayOfYear) - 1) + colW / 2
-                let clock = DayClock(date: sun.date, zoneId: sun.zoneId)
-                let sy = yOf(clock.minuteOf(epochMillis: sun.epochMillis))
-                var selLine = Path()
-                selLine.move(to: CGPoint(x: sx, y: 0))
-                selLine.addLine(to: CGPoint(x: sx, y: chartH))
-                context.stroke(selLine, with: .color(accentColor), lineWidth: 2)
-
-                let dotRect = CGRect(x: sx - 6, y: sy - 6, width: 12, height: 12)
-                context.fill(Path(ellipseIn: dotRect), with: .color(PhasePalette.sun))
-                context.stroke(Path(ellipseIn: dotRect), with: .color(.white), lineWidth: 2)
+                .allowsHitTesting(false)
             }
             .contentShape(Rectangle())
             .gesture(
@@ -350,6 +293,111 @@ private struct YearGraphCanvas: View {
                         }
                     }
             )
+        }
+    }
+}
+
+private struct YearGraphBackdropView: View, Equatable {
+    let graph: YearGraph
+    let today: LocalDate
+    let labelColor: Color
+    let leftMargin: CGFloat
+    let bottomMargin: CGFloat
+    let scaledLabelSize: CGFloat
+    let locale: Locale
+    let localeIdentifier: String
+
+    private let levelColors: [Color] = [
+        PhasePalette.astronomical,
+        PhasePalette.nautical,
+        PhasePalette.blue,
+        PhasePalette.day,
+    ]
+
+    static func == (lhs: YearGraphBackdropView, rhs: YearGraphBackdropView) -> Bool {
+        lhs.graph === rhs.graph &&
+            lhs.today == rhs.today &&
+            lhs.labelColor == rhs.labelColor &&
+            lhs.leftMargin == rhs.leftMargin &&
+            lhs.bottomMargin == rhs.bottomMargin &&
+            lhs.scaledLabelSize == rhs.scaledLabelSize &&
+            lhs.locale == rhs.locale &&
+            lhs.localeIdentifier == rhs.localeIdentifier
+    }
+
+    var body: some View {
+        Canvas { context, size in
+            let chartW = max(1, size.width - leftMargin)
+            let chartH = max(1, size.height - bottomMargin)
+            let n = max(graph.days.count, 1)
+            let colW = chartW / CGFloat(n)
+
+            func xOf(_ dayIndex: Int) -> CGFloat { leftMargin + chartW * CGFloat(dayIndex) / CGFloat(n) }
+            func yOf(_ minute: Float) -> CGFloat { chartH * CGFloat(minute / DayClockKt.MINUTES_PER_DAY) }
+
+            context.fill(Path(CGRect(x: leftMargin, y: 0, width: chartW, height: chartH)), with: .color(PhasePalette.night))
+
+            for levelIdx in 0..<YearBands.shared.levels.count {
+                var path = Path()
+                for (i, day) in graph.days.enumerated() {
+                    for range in day.levels[levelIdx] {
+                        let x = xOf(i)
+                        let y1 = yOf(range.start)
+                        let y2 = yOf(range.end)
+                        path.addRect(CGRect(x: x, y: y1, width: colW + 0.6, height: max(0.5, y2 - y1)))
+                    }
+                }
+                context.fill(path, with: .color(levelColors[levelIdx]))
+            }
+
+            // Hour lines and labels (00, 06, 12, 18, 24)
+            for hour in stride(from: 0, through: 24, by: 6) {
+                let y = yOf(Float(hour) * 60)
+                var line = Path()
+                line.move(to: CGPoint(x: leftMargin, y: y))
+                line.addLine(to: CGPoint(x: size.width, y: y))
+                context.stroke(line, with: .color(.white.opacity(0.12)), lineWidth: 1)
+
+                let clampedY = min(max(y, scaledLabelSize * 0.55), chartH - scaledLabelSize * 0.55)
+                context.draw(
+                    Text(String(format: "%02d", hour))
+                        .font(.caption2.monospacedDigit())
+                        .foregroundColor(labelColor),
+                    at: CGPoint(x: leftMargin - 6, y: clampedY),
+                    anchor: .trailing
+                )
+            }
+
+            // Month dividers and initials
+            let monthStarts = graph.days.enumerated().compactMap { idx, day in
+                day.date.dayOfMonth == 1 ? idx : nil
+            }
+            for (m, startIdx) in monthStarts.enumerated() {
+                let x = xOf(startIdx)
+                if m > 0 {
+                    var div = Path()
+                    div.move(to: CGPoint(x: x, y: 0))
+                    div.addLine(to: CGPoint(x: x, y: chartH))
+                    context.stroke(div, with: .color(.white.opacity(0.12)), lineWidth: 1)
+                }
+                let nextIdx = (m + 1 < monthStarts.count) ? monthStarts[m + 1] : n
+                let midX = (x + xOf(nextIdx)) / 2
+                let initial = DateFormatter.shared.monthInitial(month: Int32(m + 1))
+                context.draw(
+                    Text(initial).font(.caption2).foregroundColor(labelColor),
+                    at: CGPoint(x: midX, y: chartH + bottomMargin / 2),
+                    anchor: .center
+                )
+            }
+
+            // Today dashed marker
+            if today.year == graph.year {
+                let tx = xOf(Int(today.dayOfYear) - 1) + colW / 2
+                var line = Path()
+                line.move(to: CGPoint(x: tx, y: 0))
+                line.addLine(to: CGPoint(x: tx, y: chartH))
+                context.stroke(line, with: .color(.white.opacity(0.7)), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
+            }
         }
     }
 }

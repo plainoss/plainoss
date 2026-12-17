@@ -1,4 +1,5 @@
 import PlainOssUI
+import QuartzCore
 import SunTrackerShared
 import SwiftUI
 import UIKit
@@ -60,8 +61,217 @@ private struct LocationChipSurfaceModifier: ViewModifier {
     }
 }
 
+private final class TimeRibbonDisplayLinkProxy: NSObject {
+    weak var owner: TimeRibbonFlingDriver?
+
+    @objc func onDisplayLink(_ link: CADisplayLink) {
+        MainActor.assumeIsolated {
+            guard let owner else {
+                link.invalidate()
+                return
+            }
+            owner.step(link)
+        }
+    }
+}
+
+@MainActor
+private final class TimeRibbonFlingDriver: ObservableObject {
+    private var displayLink: CADisplayLink?
+    private var proxy: TimeRibbonDisplayLinkProxy?
+    private var lastTimestamp: CFTimeInterval?
+    private var currentMillis: Int64 = 0
+    private var velocityPtPerSec: Double = 0
+    private var millisPerPt: Double = 1
+    private var targets: [Int64] = []
+    private var snapMinutes: Int64 = 5
+    private var onStep: ((Int64) -> Void)?
+    private var onFinish: ((Int64) -> Void)?
+
+    private let selectionHaptic = UISelectionFeedbackGenerator()
+    private let successHaptic = UINotificationFeedbackGenerator()
+
+    var isRunning: Bool { displayLink != nil }
+
+    func prepareHaptics() {
+        selectionHaptic.prepare()
+        successHaptic.prepare()
+    }
+
+    func triggerSelectionHaptic() {
+        selectionHaptic.selectionChanged()
+    }
+
+    func triggerSuccessHaptic() {
+        successHaptic.notificationOccurred(.success)
+    }
+
+    func start(
+        from startMillis: Int64,
+        velocityWidth: Double,
+        millisPerPt: Double,
+        targets: [Int64],
+        snapMinutes: Int64,
+        onStep: @escaping (Int64) -> Void,
+        onFinish: @escaping (Int64) -> Void
+    ) {
+        stop()
+        self.currentMillis = startMillis
+        self.velocityPtPerSec = min(max(velocityWidth, -4500.0), 4500.0)
+        self.millisPerPt = millisPerPt
+        self.targets = targets
+        self.snapMinutes = snapMinutes
+        self.lastTimestamp = nil
+        self.onStep = onStep
+        self.onFinish = onFinish
+        prepareHaptics()
+
+        let proxy = TimeRibbonDisplayLinkProxy()
+        proxy.owner = self
+        self.proxy = proxy
+        let link = CADisplayLink(target: proxy, selector: #selector(TimeRibbonDisplayLinkProxy.onDisplayLink(_:)))
+        link.preferredFrameRateRange = CAFrameRateRange(minimum: 60, maximum: 120, preferred: 120)
+        link.add(to: .main, forMode: .common)
+        self.displayLink = link
+    }
+
+    func step(_ link: CADisplayLink) {
+        let dt: Double
+        if let last = lastTimestamp {
+            dt = min(max(link.timestamp - last, 1.0 / 240.0), 1.0 / 20.0)
+        } else {
+            dt = 1.0 / 120.0
+        }
+        lastTimestamp = link.timestamp
+
+        let stepMillis = Int64((velocityPtPerSec * dt * millisPerPt).rounded())
+        let next = currentMillis - stepMillis
+        if Self.crossedTarget(from: currentMillis, to: next, targets: targets) {
+            selectionHaptic.selectionChanged()
+        }
+        currentMillis = next
+        onStep?(next)
+
+        velocityPtPerSec *= exp(-4.8 * dt)
+        if abs(velocityPtPerSec) < 22.0 {
+            let settled = currentMillis
+            let targetsCopy = targets
+            let snapThreshold = snapMinutes * 60_000
+            let finish = onFinish
+            stop()
+            if let snap = targetsCopy.min(by: { abs($0 - settled) < abs($1 - settled) }),
+               abs(snap - settled) <= snapThreshold {
+                successHaptic.notificationOccurred(.success)
+                finish?(snap)
+            } else {
+                finish?(settled)
+            }
+        }
+    }
+
+    func stop() {
+        displayLink?.invalidate()
+        displayLink = nil
+        proxy = nil
+        lastTimestamp = nil
+        onStep = nil
+        onFinish = nil
+    }
+
+    static func crossedTarget(from prev: Int64, to next: Int64, targets: [Int64]) -> Bool {
+        if prev == next { return false }
+        return targets.contains { target in
+            (prev < target && next >= target) || (prev > target && next <= target)
+        }
+    }
+}
+
+private final class TimeRibbonSpanCache {
+    private struct DayKey: Hashable {
+        let placeKey: String
+        let zoneId: String
+        let epochDays: Int64
+    }
+
+    private struct DayData {
+        let spans: [PhaseSpan]
+        let targets: [Int64]
+    }
+
+    private var days: [DayKey: DayData] = [:]
+    private var lastWindowKey: DayKey?
+    private var lastSpans: [PhaseSpan] = []
+    private var lastTargets: [Int64] = []
+
+    func window(
+        date: LocalDate,
+        placeKey: String,
+        latitude: Double,
+        longitude: Double,
+        zoneId: String
+    ) -> (spans: [PhaseSpan], targets: [Int64]) {
+        let centerKey = DayKey(placeKey: placeKey, zoneId: zoneId, epochDays: date.toEpochDays())
+        if centerKey == lastWindowKey {
+            return (lastSpans, lastTargets)
+        }
+
+        let dates = [
+            Self.shiftCalendarDay(date, by: -1),
+            date,
+            Self.shiftCalendarDay(date, by: 1),
+        ]
+        var allSpans: [PhaseSpan] = []
+        var allTargets: [Int64] = []
+        for d in dates {
+            let entry = dayData(date: d, placeKey: placeKey, latitude: latitude, longitude: longitude, zoneId: zoneId)
+            allSpans.append(contentsOf: entry.spans)
+            allTargets.append(contentsOf: entry.targets)
+        }
+        allTargets.sort()
+        lastWindowKey = centerKey
+        lastSpans = allSpans
+        lastTargets = allTargets
+        return (allSpans, allTargets)
+    }
+
+    private static func shiftCalendarDay(_ date: LocalDate, by days: Int) -> LocalDate {
+        let cal = Calendar(identifier: .gregorian)
+        var comps = DateComponents()
+        comps.year = Int(date.year)
+        comps.month = Int(date.monthNumber)
+        comps.day = Int(date.dayOfMonth) + days
+        guard let d = cal.date(from: comps) else { return date }
+        let out = cal.dateComponents([.year, .month, .day], from: d)
+        return LocalDate(year: Int32(out.year!), month: Int32(out.month!), day: Int32(out.day!))
+    }
+
+    private func dayData(
+        date: LocalDate,
+        placeKey: String,
+        latitude: Double,
+        longitude: Double,
+        zoneId: String
+    ) -> DayData {
+        let key = DayKey(placeKey: placeKey, zoneId: zoneId, epochDays: date.toEpochDays())
+        if let cached = days[key] {
+            return cached
+        }
+        let day = SunCalendar.shared.sunDay(date: date, latitude: latitude, longitude: longitude, zoneId: zoneId)
+        let spans = PhaseTimeline.shared.spans(day: day, latitude: latitude, longitude: longitude, stepMinutes: 5)
+        var list: [Int64] = [day.solarNoonMillis]
+        if let r = day.sunrise?.int64Value { list.append(r) }
+        if let s = day.sunset?.int64Value { list.append(s) }
+        let entry = DayData(spans: spans, targets: list)
+        if days.count >= 16 {
+            days.removeAll(keepingCapacity: true)
+        }
+        days[key] = entry
+        return entry
+    }
+}
+
 /// Interactive phase-colored time tape sliding under a fixed center sun knob.
-/// Supports drag, inertial fling, magnetic snap to sunrise/noon/sunset with haptics,
+/// Supports drag, inertial 120 Hz fling, magnetic snap to sunrise/noon/sunset with haptics,
 /// and VoiceOver step adjustments.
 struct TimeRibbonView: View {
     let state: SunState
@@ -69,10 +279,15 @@ struct TimeRibbonView: View {
     let onScrub: (Int64) -> Void
 
     @Environment(\.plainReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
     @ScaledMetric(relativeTo: .caption2) private var labelAreaHeight: CGFloat = 20
+    @StateObject private var fling = TimeRibbonFlingDriver()
+    @State private var spanCache = TimeRibbonSpanCache()
     @State private var dragBaseMillis: Int64?
     @State private var lastStepMillis: Int64?
-    @State private var flingTask: Task<Void, Never>?
+    @State private var activeScrubMillis: Int64?
+    @State private var isDragging = false
+    @GestureState private var isGestureActive = false
     @State private var widthPt: CGFloat = 320
 
     private let visibleHours: Double = 10.0
@@ -84,28 +299,24 @@ struct TimeRibbonView: View {
         visibleHours * Double(hourMillis) / Double(max(widthPt, 1))
     }
 
-    private var snapTargets: [Int64] {
-        let dates = [
-            SunCalendar.shared.localDate(epochMillis: state.epochMillis - 86_400_000, zoneId: state.zoneId),
-            state.date,
-            SunCalendar.shared.localDate(epochMillis: state.epochMillis + 86_400_000, zoneId: state.zoneId),
-        ]
-        return dates
-            .map { SunCalendar.shared.sunDay(date: $0, latitude: state.latitude, longitude: state.longitude, zoneId: state.zoneId) }
-            .flatMap { day -> [Int64] in
-                var list: [Int64] = [day.solarNoonMillis]
-                if let r = day.sunrise?.int64Value { list.append(r) }
-                if let s = day.sunset?.int64Value { list.append(s) }
-                return list
-            }
-            .sorted()
-    }
-
     var body: some View {
-        let targets = snapTargets
+        let displayMillis = activeScrubMillis ?? state.epochMillis
+        let displayDate = activeScrubMillis.map {
+            SunCalendar.shared.localDate(epochMillis: $0, zoneId: state.zoneId)
+        } ?? state.date
+        let window = spanCache.window(
+            date: displayDate,
+            placeKey: state.place.key,
+            latitude: state.latitude,
+            longitude: state.longitude,
+            zoneId: state.zoneId
+        )
+        let spans = window.spans
+        let targets = window.targets
+
         HStack(alignment: .top, spacing: 2) {
             Button {
-                seek(to: state.epochMillis - stepMillis, targets: targets)
+                seek(to: displayMillis - stepMillis, targets: targets)
             } label: {
                 Image(systemName: "chevron.left")
                     .font(.system(size: 13, weight: .semibold))
@@ -123,10 +334,11 @@ struct TimeRibbonView: View {
                 let radius = bandHeight / 2
                 let center = size.width / 2
                 let mpp = visibleHours * Double(hourMillis) / Double(max(size.width, 1))
-                let startMillis = state.epochMillis - Int64(Double(center) * mpp)
+                let startMillis = displayMillis - Int64(Double(center) * mpp)
+                let endMillis = startMillis + Int64(Double(size.width) * mpp)
 
                 func xOf(_ t: Int64) -> CGFloat {
-                    center + CGFloat(Double(t - state.epochMillis) / mpp)
+                    center + CGFloat(Double(t - displayMillis) / mpp)
                 }
 
                 let bandRect = CGRect(x: 0, y: bandTop, width: size.width, height: bandHeight)
@@ -134,17 +346,16 @@ struct TimeRibbonView: View {
                 do {
                     var ctx = context
                     ctx.clip(to: bandPath)
-                    let step: CGFloat = 3
-                    var x: CGFloat = 0
-                    while x < size.width {
-                        let t = startMillis + Int64(Double(x) * mpp)
-                        let alt = SolarCalculator.shared.position(epochMillis: t, latitude: state.latitude, longitude: state.longitude).geometricAltitude
-                        let phase = SunPhase.companion.of(altitude: alt)
-                        ctx.fill(
-                            Path(CGRect(x: x, y: bandTop, width: step + 0.6, height: bandHeight)),
-                            with: .color(PhasePalette.of(phase))
-                        )
-                        x += step
+                    for span in spans {
+                        if span.endMillis <= startMillis || span.startMillis >= endMillis { continue }
+                        let x0 = max(0, xOf(span.startMillis))
+                        let x1 = min(size.width, xOf(span.endMillis))
+                        if x1 > x0 {
+                            ctx.fill(
+                                Path(CGRect(x: x0, y: bandTop, width: (x1 - x0) + 0.5, height: bandHeight)),
+                                with: .color(PhasePalette.of(span.phase))
+                            )
+                        }
                     }
                 }
 
@@ -153,7 +364,6 @@ struct TimeRibbonView: View {
                 let localStart = startMillis + offsetMin * 60_000
                 let modVal = ((localStart % hourMillis) + hourMillis) % hourMillis
                 var tick = startMillis - modVal + hourMillis
-                let endMillis = startMillis + Int64(Double(size.width) * mpp)
                 while tick < endMillis {
                     let local = SunCalendar.shared.localDateTime(epochMillis: tick, zoneId: state.zoneId)
                     let x = xOf(tick)
@@ -217,35 +427,41 @@ struct TimeRibbonView: View {
                 SpatialTapGesture()
                     .onEnded { value in
                         let deltaPt = Double(value.location.x - widthPt / 2)
-                        let target = state.epochMillis + Int64((deltaPt * millisPerPt).rounded())
+                        let target = displayMillis + Int64((deltaPt * millisPerPt).rounded())
                         seek(to: target, targets: targets)
                     }
             )
             .gesture(
-                DragGesture(minimumDistance: 4)
+                DragGesture(minimumDistance: 2)
+                    .updating($isGestureActive) { _, state, _ in
+                        state = true
+                    }
                     .onChanged { value in
-                        flingTask?.cancel()
-                        flingTask = nil
+                        fling.stop()
+                        isDragging = true
                         if dragBaseMillis == nil {
-                            dragBaseMillis = state.epochMillis
-                            lastStepMillis = state.epochMillis
+                            let anchor = activeScrubMillis ?? state.epochMillis
+                            dragBaseMillis = anchor
+                            lastStepMillis = anchor
+                            fling.prepareHaptics()
                         }
                         guard let base = dragBaseMillis else { return }
                         let next = base - Int64((Double(value.translation.width) * millisPerPt).rounded())
-                        if let prev = lastStepMillis {
-                            if targets.contains(where: { ($0 - prev) * ($0 - next) < 0 }) {
-                                UISelectionFeedbackGenerator().selectionChanged()
-                            }
+                        if let prev = lastStepMillis,
+                           TimeRibbonFlingDriver.crossedTarget(from: prev, to: next, targets: targets) {
+                            fling.triggerSelectionHaptic()
                         }
                         lastStepMillis = next
+                        activeScrubMillis = next
                         onScrub(next)
                     }
                     .onEnded { value in
-                        let base = dragBaseMillis ?? state.epochMillis
+                        let base = dragBaseMillis ?? activeScrubMillis ?? state.epochMillis
                         let current = base - Int64((Double(value.translation.width) * millisPerPt).rounded())
                         dragBaseMillis = nil
                         lastStepMillis = nil
-                        startFling(from: current, velocityWidth: value.velocity.width, targets: targets)
+                        isDragging = false
+                        startFling(from: current, velocityWidth: Double(value.velocity.width), targets: targets)
                     }
             )
             .accessibilityElement()
@@ -269,7 +485,7 @@ struct TimeRibbonView: View {
             }
 
             Button {
-                seek(to: state.epochMillis + stepMillis, targets: targets)
+                seek(to: displayMillis + stepMillis, targets: targets)
             } label: {
                 Image(systemName: "chevron.right")
                     .font(.system(size: 13, weight: .semibold))
@@ -281,55 +497,94 @@ struct TimeRibbonView: View {
             .accessibilityLabel(SunStrings.localized("ribbon_forward_ten_minutes"))
         }
         .environment(\.layoutDirection, .leftToRight)
-    }
-
-    private func seek(to targetMillis: Int64, targets: [Int64]) {
-        flingTask?.cancel()
-        flingTask = nil
-        dragBaseMillis = nil
-        lastStepMillis = nil
-        if let snap = targets.min(by: { abs($0 - targetMillis) < abs($1 - targetMillis) }),
-           abs(snap - targetMillis) <= snapMinutes * 60_000 {
-            onScrub(snap)
-            UINotificationFeedbackGenerator().notificationOccurred(.success)
-        } else {
-            onScrub(targetMillis)
-            UISelectionFeedbackGenerator().selectionChanged()
+        .onChange(of: state.epochMillis) { _, _ in
+            if !isDragging && !isGestureActive && !fling.isRunning {
+                activeScrubMillis = nil
+            }
+        }
+        .onChange(of: isGestureActive) { _, active in
+            if !active && isDragging {
+                dragBaseMillis = nil
+                lastStepMillis = nil
+                isDragging = false
+                if !fling.isRunning {
+                    activeScrubMillis = nil
+                }
+            }
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase != .active {
+                fling.stop()
+                dragBaseMillis = nil
+                lastStepMillis = nil
+                isDragging = false
+                activeScrubMillis = nil
+            }
+        }
+        .onChange(of: state.place.key) { _, _ in
+            fling.stop()
+            dragBaseMillis = nil
+            lastStepMillis = nil
+            isDragging = false
+            activeScrubMillis = nil
+        }
+        .onDisappear {
+            fling.stop()
+            dragBaseMillis = nil
+            lastStepMillis = nil
+            isDragging = false
+            activeScrubMillis = nil
         }
     }
 
-    private func startFling(from startMillis: Int64, velocityWidth: CGFloat, targets: [Int64]) {
-        if reduceMotion {
+    private func seek(to targetMillis: Int64, targets: [Int64]) {
+        fling.stop()
+        dragBaseMillis = nil
+        lastStepMillis = nil
+        isDragging = false
+        fling.prepareHaptics()
+        if let snap = targets.min(by: { abs($0 - targetMillis) < abs($1 - targetMillis) }),
+           abs(snap - targetMillis) <= snapMinutes * 60_000 {
+            activeScrubMillis = (state.epochMillis == snap) ? nil : snap
+            onScrub(snap)
+            fling.triggerSuccessHaptic()
+        } else {
+            activeScrubMillis = (state.epochMillis == targetMillis) ? nil : targetMillis
+            onScrub(targetMillis)
+            fling.triggerSelectionHaptic()
+        }
+    }
+
+    private func startFling(from startMillis: Int64, velocityWidth: Double, targets: [Int64]) {
+        if reduceMotion || abs(velocityWidth) <= 22.0 {
             if let snap = targets.min(by: { abs($0 - startMillis) < abs($1 - startMillis) }),
                abs(snap - startMillis) <= snapMinutes * 60_000 {
+                activeScrubMillis = (state.epochMillis == snap) ? nil : snap
                 onScrub(snap)
-                UINotificationFeedbackGenerator().notificationOccurred(.success)
+                fling.triggerSuccessHaptic()
+            } else {
+                activeScrubMillis = (state.epochMillis == startMillis) ? nil : startMillis
+                onScrub(startMillis)
             }
             return
         }
         let mpp = millisPerPt
-        flingTask = Task { @MainActor in
-            var current = startMillis
-            var vx = Double(velocityWidth)
-            let dt = 1.0 / 60.0
-            while abs(vx) > 25.0 && !Task.isCancelled {
-                let step = Int64((vx * dt * mpp).rounded())
-                let next = current - step
-                if targets.contains(where: { ($0 - current) * ($0 - next) < 0 }) {
-                    UISelectionFeedbackGenerator().selectionChanged()
-                }
-                current = next
-                onScrub(current)
-                vx *= pow(0.05, dt)
-                try? await Task.sleep(nanoseconds: 16_000_000)
+        activeScrubMillis = startMillis
+        fling.start(
+            from: startMillis,
+            velocityWidth: velocityWidth,
+            millisPerPt: mpp,
+            targets: targets,
+            snapMinutes: snapMinutes,
+            onStep: { next in
+                activeScrubMillis = next
+                onScrub(next)
+            },
+            onFinish: { settled in
+                activeScrubMillis = (state.epochMillis == settled) ? nil : settled
+                onScrub(settled)
             }
-            guard !Task.isCancelled else { return }
-            if let snap = targets.min(by: { abs($0 - current) < abs($1 - current) }),
-               abs(snap - current) <= snapMinutes * 60_000 {
-                onScrub(snap)
-                UINotificationFeedbackGenerator().notificationOccurred(.success)
-            }
-        }
+        )
     }
 }
 

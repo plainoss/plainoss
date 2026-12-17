@@ -76,4 +76,21 @@ class PoseSmootherTest {
         val mid = a.slerp(b, 0.5).toMatrix()
         assertEquals(0.0, angleBetween(rotation(180.0), mid), 1e-6)
     }
+
+    @Test
+    fun suddenMagnetometerJumpExceedingPhysicalGyroStepIsDamped() {
+        val smoother = PoseSmoother()
+        smoother.update(rotation(10.0), maxPhysicalStepDegrees = 0.2)
+        val damped = smoother.update(rotation(55.0), maxPhysicalStepDegrees = 0.2)
+        val moved = angleBetween(rotation(10.0), damped)
+        assertTrue(moved < 10.0, "expected jump to be damped near minFraction, moved $moved°")
+    }
+
+    @Test
+    fun genuineFastTurnConsistentWithGyroFollowsImmediately() {
+        val smoother = PoseSmoother()
+        smoother.update(rotation(10.0), maxPhysicalStepDegrees = 30.0)
+        val followed = smoother.update(rotation(40.0), maxPhysicalStepDegrees = 30.0)
+        assertEquals(0.0, angleBetween(rotation(40.0), followed), 1e-6)
+    }
 }

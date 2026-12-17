@@ -1,6 +1,7 @@
 import AVFoundation
 import CoreLocation
 import CoreMotion
+import Observation
 import PlainOssUI
 import QuartzCore
 import SunTrackerShared
@@ -18,31 +19,39 @@ enum ArCameraAccess: Equatable {
     case drawnSkyOnly
 }
 
-// MARK: - 60 Hz CoreMotion Pose Manager
+// MARK: - 120 Hz CoreMotion Pose Manager
 
+@Observable
 @MainActor
-final class MotionPoseManager: ObservableObject {
-    private let manager = CMMotionManager()
-    private let smoother = PoseSmoother(minFraction: 0.12, fastAngleDegrees: 15.0)
-    private let locationManager = CLLocationManager()
+final class MotionPoseManager {
+    @ObservationIgnored private let manager = CMMotionManager()
+    @ObservationIgnored private let smoother = PoseSmoother(minFraction: 0.12, fastAngleDegrees: 15.0)
+    @ObservationIgnored private let locationManager = CLLocationManager()
+    @ObservationIgnored private let hardwareAvailable: Bool
 
-    let available: Bool
-
-    @Published private(set) var pose: CameraPose?
-    @Published private(set) var compassUnreliable: Bool = false
-    @Published private(set) var headingOffset: Double = 0.0
-
+    private(set) var pose: CameraPose?
+    private(set) var compassUnreliable: Bool = false
+    private(set) var headingOffset: Double = 0.0
+    private(set) var motionFailed: Bool = false
     var displayQuarterTurns: Int32 = 0
-    private var latitude: Double = 0.0
-    private var longitude: Double = 0.0
-    private var declinationDegrees: Double = 0.0
-    private var usingMagneticNorth: Bool = false
-    private var activeFrame: CMAttitudeReferenceFrame?
+
+    var available: Bool { hardwareAvailable && !motionFailed }
+
+    @ObservationIgnored private var latitude: Double = 0.0
+    @ObservationIgnored private var longitude: Double = 0.0
+    @ObservationIgnored private var declinationDegrees: Double = 0.0
+    @ObservationIgnored private var usingMagneticNorth: Bool = false
+    @ObservationIgnored private var fellBackToMagneticNorth: Bool = false
+    @ObservationIgnored private var activeFrame: CMAttitudeReferenceFrame?
+    @ObservationIgnored private var orientationObserver: NSObjectProtocol?
+    @ObservationIgnored private var lastTimestamp: Double?
+    @ObservationIgnored private var detectedDeviceToRef: Bool?
+    @ObservationIgnored private var hasPublishedFrame: Bool = false
 
     init() {
         let frames = CMMotionManager.availableAttitudeReferenceFrames()
         let hasCompassFrame = frames.contains(.xTrueNorthZVertical) || frames.contains(.xMagneticNorthZVertical)
-        self.available = manager.isDeviceMotionAvailable && manager.isMagnetometerAvailable && hasCompassFrame
+        self.hardwareAvailable = manager.isDeviceMotionAvailable && manager.isMagnetometerAvailable && hasCompassFrame
     }
 
     func updateLocation(latitude: Double, longitude: Double) {
@@ -66,7 +75,7 @@ final class MotionPoseManager: ObservableObject {
         let frames = CMMotionManager.availableAttitudeReferenceFrames()
         let auth = locationManager.authorizationStatus
         let locationAuthorized = (auth == .authorizedWhenInUse || auth == .authorizedAlways)
-        if locationAuthorized && frames.contains(.xTrueNorthZVertical) {
+        if !fellBackToMagneticNorth && locationAuthorized && frames.contains(.xTrueNorthZVertical) {
             return (.xTrueNorthZVertical, false)
         }
         if frames.contains(.xMagneticNorthZVertical) {
@@ -84,33 +93,146 @@ final class MotionPoseManager: ObservableObject {
     }
 
     func start() {
+        motionFailed = false
+        observeInterfaceOrientation()
+        refreshInterfaceOrientation()
         guard available, !manager.isDeviceMotionActive else { return }
         guard let (frame, magneticFallback) = desiredReferenceFrame() else { return }
         usingMagneticNorth = magneticFallback
-        activeFrame = frame
+        startWithFrame(frame)
+    }
 
-        manager.deviceMotionUpdateInterval = 1.0 / 60.0
-        manager.showsDeviceMovementDisplay = true
-        manager.startDeviceMotionUpdates(using: frame, to: .main) { [weak self] motion, _ in
-            guard let self, let motion else { return }
+    func refreshInterfaceOrientation() {
+        let scenes = UIApplication.shared.connectedScenes
+        let windowScene = scenes.first(where: { $0 is UIWindowScene }) as? UIWindowScene
+        guard let orientation = windowScene?.effectiveGeometry.interfaceOrientation ?? windowScene?.interfaceOrientation else { return }
+        updateInterfaceOrientation(orientation)
+    }
+
+    func updateInterfaceOrientation(_ orientation: UIInterfaceOrientation) {
+        let turns: Int32
+        switch orientation {
+        case .landscapeRight: turns = 1
+        case .portraitUpsideDown: turns = 2
+        case .landscapeLeft: turns = 3
+        default: turns = 0
+        }
+        if turns != displayQuarterTurns {
+            displayQuarterTurns = turns
+        }
+    }
+
+    private func observeInterfaceOrientation() {
+        guard orientationObserver == nil else { return }
+        UIDevice.current.beginGeneratingDeviceOrientationNotifications()
+        orientationObserver = NotificationCenter.default.addObserver(
+            forName: UIDevice.orientationDidChangeNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.refreshInterfaceOrientation()
+            }
+        }
+    }
+
+    private func startWithFrame(_ frame: CMAttitudeReferenceFrame) {
+        activeFrame = frame
+        manager.deviceMotionUpdateInterval = 1.0 / 120.0
+        // The app provides its own compass hint and sun-alignment UI.
+        manager.showsDeviceMovementDisplay = false
+        manager.startDeviceMotionUpdates(using: frame, to: .main) { [weak self] motion, error in
+            guard let self else { return }
+            if let _ = error {
+                let frames = CMMotionManager.availableAttitudeReferenceFrames()
+                if !self.usingMagneticNorth && !self.fellBackToMagneticNorth && frames.contains(.xMagneticNorthZVertical) {
+                    self.fellBackToMagneticNorth = true
+                    self.usingMagneticNorth = true
+                    self.manager.stopDeviceMotionUpdates()
+                    self.smoother.reset()
+                    self.lastTimestamp = nil
+                    self.detectedDeviceToRef = nil
+                    self.hasPublishedFrame = false
+                    self.startWithFrame(.xMagneticNorthZVertical)
+                    return
+                }
+                self.manager.stopDeviceMotionUpdates()
+                self.smoother.reset()
+                self.activeFrame = nil
+                self.pose = nil
+                self.motionFailed = true
+                return
+            }
+            guard let motion else { return }
             self.publish(motion)
         }
     }
 
     func stop() {
+        if let token = orientationObserver {
+            NotificationCenter.default.removeObserver(token)
+            orientationObserver = nil
+            UIDevice.current.endGeneratingDeviceOrientationNotifications()
+        }
         manager.stopDeviceMotionUpdates()
         smoother.reset()
+        fellBackToMagneticNorth = false
         activeFrame = nil
+        lastTimestamp = nil
+        detectedDeviceToRef = nil
+        hasPublishedFrame = false
     }
 
     private func publish(_ motion: CMDeviceMotion) {
         let m = motion.attitude.rotationMatrix
-        let raw = PoseMath.shared.coreMotionEnuRotation(
-            m11: m.m11, m12: m.m12, m13: m.m13,
-            m21: m.m21, m22: m.m22, m23: m.m23,
-            m31: m.m31, m32: m.m32, m33: m.m33
-        )
-        let smoothed = smoother.update(matrix: raw)
+        let values = [m.m11, m.m12, m.m13, m.m21, m.m22, m.m23, m.m31, m.m32, m.m33]
+        guard values.allSatisfy({ $0.isFinite }) else { return }
+        let normSq = m.m11 * m.m11 + m.m12 * m.m12 + m.m13 * m.m13
+        guard normSq >= 0.5 else { return }
+
+        let g = motion.gravity
+        if detectedDeviceToRef == nil && g.x.isFinite && g.y.isFinite && g.z.isFinite {
+            if let detected = PoseMath.shared.detectDeviceToRef(
+                m13: m.m13, m23: m.m23,
+                m31: m.m31, m32: m.m32, m33: m.m33,
+                gx: g.x, gy: g.y, gz: g.z
+            )?.boolValue {
+                if hasPublishedFrame && detected {
+                    smoother.reset()
+                }
+                detectedDeviceToRef = detected
+            }
+        }
+
+        let raw: KotlinDoubleArray
+        if detectedDeviceToRef == true {
+            raw = PoseMath.shared.enuFromDeviceToRef(
+                m11: m.m11, m12: m.m12, m13: m.m13,
+                m21: m.m21, m22: m.m22, m23: m.m23,
+                m31: m.m31, m32: m.m32, m33: m.m33
+            )
+        } else {
+            raw = PoseMath.shared.enuFromRefToDevice(
+                m11: m.m11, m12: m.m12, m13: m.m13,
+                m21: m.m21, m22: m.m22, m23: m.m23,
+                m31: m.m31, m32: m.m32, m33: m.m33
+            )
+        }
+
+        let w = motion.rotationRate
+        let timestamp = motion.timestamp
+        let rawDt = lastTimestamp.map { timestamp - $0 } ?? (1.0 / 60.0)
+        let dt = min(max(rawDt, 0.001), 0.2)
+        lastTimestamp = timestamp
+        let maxPhysicalStep: KotlinDouble?
+        if w.x.isFinite && w.y.isFinite && w.z.isFinite {
+            let speedRad = sqrt(w.x * w.x + w.y * w.y + w.z * w.z)
+            maxPhysicalStep = KotlinDouble(double: speedRad * (180.0 / .pi) * dt)
+        } else {
+            maxPhysicalStep = nil
+        }
+
+        let smoothed = smoother.update(matrix: raw, maxPhysicalStepDegrees: maxPhysicalStep)
         let unreliable = motion.magneticField.accuracy.rawValue <= CMMagneticFieldCalibrationAccuracy.low.rawValue
         if unreliable != compassUnreliable {
             compassUnreliable = unreliable
@@ -121,6 +243,7 @@ final class MotionPoseManager: ObservableObject {
             displayRotation: displayQuarterTurns,
             declinationDegrees: declination + headingOffset
         )
+        hasPublishedFrame = true
     }
 }
 
@@ -225,9 +348,10 @@ struct ArCameraPreviewView: UIViewRepresentable {
                 return
             }
             if let session {
-                if !interrupted && !session.isRunning {
+                if !interrupted {
                     Self.sessionQueue.async { [weak session] in
-                        session?.startRunning()
+                        guard let session, !session.isRunning else { return }
+                        session.startRunning()
                     }
                 }
                 return
@@ -256,7 +380,10 @@ struct ArCameraPreviewView: UIViewRepresentable {
             session.addInput(input)
             session.commitConfiguration()
 
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
             view.previewLayer.session = session
+            CATransaction.commit()
             self.session = session
 
             let coordinator = AVCaptureDevice.RotationCoordinator(device: device, previewLayer: view.previewLayer)
@@ -281,7 +408,8 @@ struct ArCameraPreviewView: UIViewRepresentable {
             registerNotifications(for: session)
 
             Self.sessionQueue.async { [weak session] in
-                session?.startRunning()
+                guard let session, !session.isRunning else { return }
+                session.startRunning()
             }
         }
 
@@ -309,9 +437,10 @@ struct ArCameraPreviewView: UIViewRepresentable {
                     guard let self else { return }
                     self.interrupted = false
                     self.parent.onRecovered()
-                    if self.parent.isActive, let session = self.session, !session.isRunning {
+                    if self.parent.isActive, let session = self.session {
                         Self.sessionQueue.async { [weak session] in
-                            session?.startRunning()
+                            guard let session, !session.isRunning else { return }
+                            session.startRunning()
                         }
                     }
                 }
@@ -340,9 +469,10 @@ struct ArCameraPreviewView: UIViewRepresentable {
         }
 
         private func stopRunning() {
-            guard let session, session.isRunning else { return }
+            guard let session else { return }
             Self.sessionQueue.async { [weak session] in
-                session?.stopRunning()
+                guard let session, session.isRunning else { return }
+                session.stopRunning()
             }
         }
 
@@ -352,7 +482,10 @@ struct ArCameraPreviewView: UIViewRepresentable {
             rotationCoordinator = nil
             notificationTokens.forEach { NotificationCenter.default.removeObserver($0) }
             notificationTokens.removeAll()
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
             view?.previewLayer.session = nil
+            CATransaction.commit()
             let s = session
             session = nil
             if let s {
@@ -398,10 +531,9 @@ struct ArTabView: View {
     var poseOverride: CameraPose? = nil
     var cameraAccessOverride: ArCameraAccess? = nil
 
-    @StateObject private var motion = MotionPoseManager()
+    @State private var motion = MotionPoseManager()
     @State private var cameraAccess: ArCameraAccess = .needsExplanation
     @State private var cameraFrame = CameraFrame(optics: nil, streamAspect: 4.0 / 3.0)
-    @State private var displayQuarterTurns: Int32 = 0
     @State private var alignOpen = false
     @State private var findPulse = false
     @State private var hintDismissed = false
@@ -414,10 +546,8 @@ struct ArTabView: View {
     @Environment(\.windowWidthClass) private var widthClass
     @Environment(\.plainReduceMotion) private var reduceMotion
 
-    var body: some View {
-        let state = ui.sun
-        let effectiveAccess = cameraAccessOverride ?? cameraAccess
-        let effectivePose: CameraPose? = poseOverride ?? (
+    private func resolvePose(for state: SunState) -> CameraPose? {
+        poseOverride ?? (
             motion.available
                 ? motion.pose
                 : CameraPose.companion.fromHeadingPitch(
@@ -426,6 +556,11 @@ struct ArTabView: View {
                     roll: 0.0
                 )
         )
+    }
+
+    var body: some View {
+        let state = ui.sun
+        let effectiveAccess = cameraAccessOverride ?? cameraAccess
         let showCamera = effectiveAccess == .granted && poseOverride == nil
 
         GeometryReader { geo in
@@ -439,36 +574,35 @@ struct ArTabView: View {
                         isActive: scenePhase == .active,
                         onFrame: { cameraFrame = $0 },
                         onOrientationQuarterTurns: { turns in
-                            displayQuarterTurns = turns
-                            motion.displayQuarterTurns = turns
+                            if motion.displayQuarterTurns != turns {
+                                motion.displayQuarterTurns = turns
+                            }
                         },
                         onUnavailable: { cameraAccess = .unavailable },
                         onRecovered: { cameraAccess = .granted }
                     )
                     .ignoresSafeArea()
                 } else {
-                    PaintedSkyBackdropView(
-                        pose: effectivePose,
+                    ArLiveBackdropView(
                         sunAltitude: state.sun.altitude,
-                        verticalFovDegrees: fov
+                        verticalFovDegrees: fov,
+                        poseProvider: { resolvePose(for: state) }
                     )
                     .ignoresSafeArea()
                 }
 
-                if let effectivePose {
-                    ArOverlayCanvasView(
-                        state: state,
-                        pose: effectivePose,
-                        verticalFovDegrees: fov,
-                        findPulse: findPulse,
-                        scrubberExclusionRect: scrubberExclusionRect
-                    )
-                    .ignoresSafeArea()
-                    .onGeometryChange(for: CGRect.self) { proxy in
-                        proxy.frame(in: .global)
-                    } action: { frame in
-                        canvasGlobalFrame = frame
-                    }
+                ArLiveOverlayView(
+                    state: state,
+                    verticalFovDegrees: fov,
+                    findPulse: findPulse,
+                    scrubberExclusionRect: scrubberExclusionRect,
+                    poseProvider: { resolvePose(for: state) }
+                )
+                .ignoresSafeArea()
+                .onGeometryChange(for: CGRect.self) { proxy in
+                    proxy.frame(in: .global)
+                } action: { frame in
+                    canvasGlobalFrame = frame
                 }
 
                 if alignOpen {
@@ -479,11 +613,14 @@ struct ArTabView: View {
                 chromeOverlay(
                     geo: geo,
                     state: state,
-                    pose: effectivePose,
                     verticalFov: fov,
                     access: effectiveAccess,
                     useSplit: useSplit
                 )
+            }
+            .onChange(of: geo.size) { _, _ in
+                guard poseOverride == nil else { return }
+                motion.refreshInterfaceOrientation()
             }
         }
         .onAppear {
@@ -519,7 +656,6 @@ struct ArTabView: View {
     private func chromeOverlay(
         geo: GeometryProxy,
         state: SunState,
-        pose: CameraPose?,
         verticalFov: Double,
         access: ArCameraAccess,
         useSplit: Bool
@@ -532,9 +668,7 @@ struct ArTabView: View {
 
                 Spacer(minLength: 6)
 
-                if let pose {
-                    ArHudPillView(pose: pose, sun: state.sun)
-                }
+                ArLiveHudPillView(sun: state.sun, poseProvider: { resolvePose(for: state) })
             }
             .readableWidth()
 
@@ -557,49 +691,29 @@ struct ArTabView: View {
                 )
             }
 
-            if !motion.available && poseOverride == nil {
-                ArBannerNoticeView(text: SunStrings.localized("ar_no_compass"))
-            } else if motion.compassUnreliable && !hintDismissed && poseOverride == nil {
-                ArBannerNoticeView(
-                    text: SunStrings.localized("ar_compass_hint"),
-                    onDismiss: { hintDismissed = true }
+            if poseOverride == nil {
+                ArLiveCompassStatusView(
+                    motion: motion,
+                    hintDismissed: hintDismissed,
+                    onDismissHint: { hintDismissed = true }
                 )
-            }
-
-            if let pose, poseOverride == nil {
-                ArDirectionHintView(
-                    pose: pose,
+                ArLiveDirectionHintView(
                     sun: state.sun,
                     verticalFov: verticalFov,
-                    viewSize: geo.size
+                    viewSize: geo.size,
+                    poseProvider: { resolvePose(for: state) }
                 )
             }
 
             Spacer()
 
             if alignOpen {
-                ArAlignPanelView(
-                    sunUp: state.sun.isUp,
-                    headingOffset: motion.headingOffset,
+                ArLiveAlignPanelView(
+                    motion: motion,
+                    sun: state.sun,
                     feedback: alignFeedback,
-                    onSet: {
-                        guard state.sun.isUp, let pose else {
-                            alignFeedback = SunStrings.localized("ar_align_needs_sun")
-                            return
-                        }
-                        let heading = PoseMath.shared.heading(pose: pose)
-                        let nextOffset = HeadingAlignment.shared.offsetFor(
-                            currentHeading: heading,
-                            sunAzimuth: state.sun.azimuth,
-                            currentOffset: motion.headingOffset
-                        )
-                        motion.applyHeadingOffset(nextOffset)
-                        alignFeedback = SunStrings.localized("ar_aligned")
-                    },
-                    onReset: {
-                        motion.applyHeadingOffset(0.0)
-                        alignFeedback = nil
-                    },
+                    poseProvider: { resolvePose(for: state) },
+                    onSetFeedback: { alignFeedback = $0 },
                     onClose: {
                         alignOpen = false
                         alignFeedback = nil
@@ -661,21 +775,7 @@ struct ArTabView: View {
                     }
                 }
             } label: {
-                let isAligned = abs(motion.headingOffset) > 0.5
-                Label(
-                    SunStrings.localized(isAligned ? "ar_aligned" : "ar_align"),
-                    systemImage: "scope"
-                )
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(alignOpen ? SunThemeColors.amberTextOnSun : .white)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
-                .frame(minHeight: 44)
-                .background(
-                    Capsule(style: .continuous)
-                        .fill(alignOpen ? PhasePalette.sun : SunThemeColors.ink.opacity(0.86))
-                        .overlay(Capsule(style: .continuous).strokeBorder(Color.white.opacity(alignOpen ? 0 : 0.18), lineWidth: 0.75))
-                )
+                ArAlignButtonLabel(motion: motion, alignOpen: alignOpen)
             }
             .buttonStyle(.plain)
         }
@@ -729,7 +829,7 @@ struct ArTabView: View {
             return CameraFov.shared.verticalDegrees(
                 optics: optics,
                 streamAspect: cameraFrame.streamAspect,
-                displayRotationDegrees: displayQuarterTurns * 90,
+                displayRotationDegrees: motion.displayQuarterTurns * 90,
                 viewWidth: Double(size.width),
                 viewHeight: Double(size.height)
             )
@@ -760,7 +860,146 @@ struct ArTabView: View {
     }
 }
 
-// MARK: - Drawn Sky Backdrop (Fallback & Simulator Snapshots)
+// MARK: - Live Pose Isolation Wrappers & Drawn Sky Backdrop
+
+private struct ArLiveBackdropView: View {
+    let sunAltitude: Double
+    let verticalFovDegrees: Double
+    let poseProvider: () -> CameraPose?
+
+    var body: some View {
+        PaintedSkyBackdropView(
+            pose: poseProvider(),
+            sunAltitude: sunAltitude,
+            verticalFovDegrees: verticalFovDegrees
+        )
+    }
+}
+
+private struct ArLiveOverlayView: View {
+    let state: SunState
+    let verticalFovDegrees: Double
+    let findPulse: Bool
+    let scrubberExclusionRect: CGRect?
+    let poseProvider: () -> CameraPose?
+
+    var body: some View {
+        if let pose = poseProvider() {
+            ArOverlayCanvasView(
+                state: state,
+                pose: pose,
+                verticalFovDegrees: verticalFovDegrees,
+                findPulse: findPulse,
+                scrubberExclusionRect: scrubberExclusionRect
+            )
+        }
+    }
+}
+
+private struct ArLiveHudPillView: View {
+    let sun: SunPosition
+    let poseProvider: () -> CameraPose?
+
+    var body: some View {
+        if let pose = poseProvider() {
+            ArHudPillView(pose: pose, sun: sun)
+        }
+    }
+}
+
+private struct ArLiveCompassStatusView: View {
+    let motion: MotionPoseManager
+    let hintDismissed: Bool
+    let onDismissHint: () -> Void
+
+    var body: some View {
+        if !motion.available {
+            ArBannerNoticeView(text: SunStrings.localized("ar_no_compass"))
+        } else if motion.compassUnreliable && !hintDismissed {
+            ArBannerNoticeView(
+                text: SunStrings.localized("ar_compass_hint"),
+                onDismiss: onDismissHint
+            )
+        }
+    }
+}
+
+private struct ArLiveDirectionHintView: View {
+    let sun: SunPosition
+    let verticalFov: Double
+    let viewSize: CGSize
+    let poseProvider: () -> CameraPose?
+
+    var body: some View {
+        if let pose = poseProvider() {
+            ArDirectionHintView(
+                pose: pose,
+                sun: sun,
+                verticalFov: verticalFov,
+                viewSize: viewSize
+            )
+        }
+    }
+}
+
+private struct ArLiveAlignPanelView: View {
+    let motion: MotionPoseManager
+    let sun: SunPosition
+    let feedback: String?
+    let poseProvider: () -> CameraPose?
+    let onSetFeedback: (String?) -> Void
+    let onClose: () -> Void
+
+    var body: some View {
+        ArAlignPanelView(
+            sunUp: sun.isUp,
+            headingOffset: motion.headingOffset,
+            feedback: feedback,
+            onSet: {
+                guard sun.isUp, let pose = poseProvider() else {
+                    onSetFeedback(SunStrings.localized("ar_align_needs_sun"))
+                    return
+                }
+                let heading = PoseMath.shared.heading(pose: pose)
+                let nextOffset = HeadingAlignment.shared.offsetFor(
+                    currentHeading: heading,
+                    sunAzimuth: sun.azimuth,
+                    currentOffset: motion.headingOffset
+                )
+                motion.applyHeadingOffset(nextOffset)
+                onSetFeedback(SunStrings.localized("ar_aligned"))
+            },
+            onReset: {
+                motion.applyHeadingOffset(0.0)
+                onSetFeedback(nil)
+            },
+            onClose: onClose
+        )
+    }
+}
+
+private struct ArAlignButtonLabel: View {
+    let motion: MotionPoseManager
+    let alignOpen: Bool
+
+    var body: some View {
+        let isAligned = abs(motion.headingOffset) > 0.5
+        Label(
+            SunStrings.localized(isAligned ? "ar_aligned" : "ar_align"),
+            systemImage: "scope"
+        )
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(alignOpen ? SunThemeColors.amberTextOnSun : .white)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .frame(minHeight: 44)
+        .background(
+            Capsule(style: .continuous)
+                .fill(alignOpen ? PhasePalette.sun : SunThemeColors.ink.opacity(0.86))
+                .overlay(Capsule(style: .continuous).strokeBorder(Color.white.opacity(alignOpen ? 0 : 0.18), lineWidth: 0.75))
+        )
+    }
+}
 
 private struct PaintedSkyBackdropView: View {
     let pose: CameraPose?
@@ -801,6 +1040,7 @@ private struct PaintedSkyBackdropView: View {
                     with: .color(groundColor)
                 )
             }
+            .transaction { $0.animation = nil }
         }
     }
 }
@@ -873,30 +1113,60 @@ private struct ArOverlayCanvasView: View {
                 }
             }
 
-            // Sun path curve
+            // Sun path curve: 3D near-plane clipped then 2D Liang-Barsky viewport clipped.
             let count = Int(dayPath.size)
             if count >= 2 {
-                var path = Path()
-                var penDown = false
-                for i in 0..<count {
-                    let az = dayPath.azimuths.get(index: Int32(i))
-                    let alt = dayPath.altitudes.get(index: Int32(i))
-                    let pt = projection.project(pose: pose, azimuth: az, altitude: alt)
-                    let onScreen = pt.inFront && pt.x > -w * 0.5 && pt.x < w * 1.5 && pt.y > -h * 0.5 && pt.y < h * 1.5
-                    if onScreen {
-                        let cg = CGPoint(x: pt.x, y: pt.y)
-                        if !penDown {
-                            path.move(to: cg)
-                            penDown = true
+                let margin: CGFloat = 64
+                var abovePath = Path()
+                var belowPath = Path()
+                var lastAboveEnd: CGPoint?
+                var lastBelowEnd: CGPoint?
+
+                for i in 1..<count {
+                    let az0 = dayPath.azimuths.get(index: Int32(i - 1))
+                    let alt0 = dayPath.altitudes.get(index: Int32(i - 1))
+                    let az1 = dayPath.azimuths.get(index: Int32(i))
+                    let alt1 = dayPath.altitudes.get(index: Int32(i))
+                    guard let seg = projection.projectSegment(
+                        pose: pose,
+                        az0: az0, alt0: alt0,
+                        az1: az1, alt1: alt1,
+                        nearZ: 0.05
+                    ) else { continue }
+                    let rawA = CGPoint(x: seg.start.x, y: seg.start.y)
+                    let rawB = CGPoint(x: seg.end.x, y: seg.end.y)
+                    guard rawA.x.isFinite && rawA.y.isFinite && rawB.x.isFinite && rawB.y.isFinite else { continue }
+                    guard let (a, b) = clipSegmentToRect(
+                        rawA, rawB,
+                        left: -margin, top: -margin,
+                        right: size.width + margin, bottom: size.height + margin
+                    ) else { continue }
+
+                    if alt0 + alt1 >= 0 {
+                        if let prev = lastAboveEnd, abs(prev.x - a.x) <= 0.5 && abs(prev.y - a.y) <= 0.5 {
+                            abovePath.addLine(to: b)
                         } else {
-                            path.addLine(to: cg)
+                            abovePath.move(to: a)
+                            abovePath.addLine(to: b)
                         }
+                        lastAboveEnd = b
                     } else {
-                        penDown = false
+                        if let prev = lastBelowEnd, abs(prev.x - a.x) <= 0.5 && abs(prev.y - a.y) <= 0.5 {
+                            belowPath.addLine(to: b)
+                        } else {
+                            belowPath.move(to: a)
+                            belowPath.addLine(to: b)
+                        }
+                        lastBelowEnd = b
                     }
                 }
-                context.stroke(path, with: .color(.black.opacity(0.3)), style: StrokeStyle(lineWidth: 5, lineCap: .round))
-                context.stroke(path, with: .color(PhasePalette.sun.opacity(0.9)), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                if !abovePath.isEmpty {
+                    context.stroke(abovePath, with: .color(PhasePalette.sun.opacity(0.28)), style: StrokeStyle(lineWidth: 9, lineCap: .round, lineJoin: .round))
+                    context.stroke(abovePath, with: .color(PhasePalette.sun), style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
+                }
+                if !belowPath.isEmpty {
+                    context.stroke(belowPath, with: .color(.white.opacity(0.5)), style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [8, 7]))
+                }
             }
 
             // Hour tick marks along path
@@ -986,8 +1256,48 @@ private struct ArOverlayCanvasView: View {
                 context.fill(arrow, with: .color(SunThemeColors.amber))
             }
         }
+        .transaction { $0.animation = nil }
         .accessibilityHidden(true)
     }
+}
+
+/// Liang-Barsky 2D segment clipping against an axis-aligned rectangle.
+private func clipSegmentToRect(
+    _ a: CGPoint,
+    _ b: CGPoint,
+    left: CGFloat,
+    top: CGFloat,
+    right: CGFloat,
+    bottom: CGFloat
+) -> (CGPoint, CGPoint)? {
+    let dx = b.x - a.x
+    let dy = b.y - a.y
+    var t0: CGFloat = 0
+    var t1: CGFloat = 1
+
+    func clipEdge(_ p: CGFloat, _ q: CGFloat) -> Bool {
+        if p == 0 { return q >= 0 }
+        let r = q / p
+        if p < 0 {
+            if r > t1 { return false }
+            if r > t0 { t0 = r }
+        } else {
+            if r < t0 { return false }
+            if r < t1 { t1 = r }
+        }
+        return true
+    }
+
+    guard clipEdge(-dx, a.x - left),
+          clipEdge(dx, right - a.x),
+          clipEdge(-dy, a.y - top),
+          clipEdge(dy, bottom - a.y) else {
+        return nil
+    }
+    return (
+        CGPoint(x: a.x + t0 * dx, y: a.y + t0 * dy),
+        CGPoint(x: a.x + t1 * dx, y: a.y + t1 * dy)
+    )
 }
 
 // MARK: - AR Subviews (HUD, Notices, Guidance, Alignment, Scrim)

@@ -2,6 +2,7 @@ package app.plainoss.suntracker.ui.ar
 
 import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.sky.CameraPose
+import app.plainoss.suntracker.sky.SkyProjection
 import kotlinx.datetime.LocalDate
 import kotlin.math.tan
 import kotlin.test.Test
@@ -79,5 +80,23 @@ class HorizonAndPathTest {
         assertTrue(CompassAccuracy.isUnreliable(status = 1, headingErrorRadians = 0.1f))
         assertTrue(CompassAccuracy.isUnreliable(status = 0, headingErrorRadians = -1f))
         assertTrue(CompassAccuracy.isUnreliable(status = 3, headingErrorRadians = 0.6f))
+    }
+
+    @Test
+    fun projectSegmentClipsAcrossNearPlaneWithoutExplosion() {
+        val projection = SkyProjection(1000.0, 2000.0, verticalFovDegrees = 60.0)
+        val pose = CameraPose.fromHeadingPitch(heading = 0.0, pitch = 0.0)
+        // Endpoint 1 at azimuth 0 (straight ahead), endpoint 2 at azimuth 110° (behind camera).
+        val seg = projection.projectSegment(pose, 0.0, 10.0, 110.0, 10.0)
+        assertNotNull(seg)
+        assertTrue(seg.start.inFront && seg.end.inFront)
+        assertTrue(seg.start.x.isFinite() && seg.end.x.isFinite())
+        assertTrue(seg.end.x > seg.start.x)
+        // Segment wholly behind the camera returns null.
+        assertNull(projection.projectSegment(pose, 160.0, 0.0, 200.0, 0.0))
+        // Segment fully in front stays finite inside viewport bounds.
+        val front = projection.projectSegment(pose, -10.0, 5.0, 10.0, 5.0)
+        assertNotNull(front)
+        assertTrue(front.start.x < front.end.x)
     }
 }

@@ -7,7 +7,7 @@ enum AppConfig {
     static let serverURL: String = {
         let raw = Bundle.main.object(forInfoDictionaryKey: "BMServerURL") as? String ?? ""
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? "https://signal.babymonitor.plainoss.app" : trimmed
+        return trimmed.isEmpty ? "https://babymonitor.plainoss.app" : trimmed
     }()
 }
 

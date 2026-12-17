@@ -97,8 +97,10 @@ targets:
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
       configs:
         Debug:
-          # The simulator reaches `wrangler dev` on the host machine.
-          BM_SERVER_URL: "http://localhost:8787"
+          # Physical device Debug builds reach production (localhost on an iPhone is the phone itself);
+          # simulator Debug builds default to `wrangler dev` on the host Mac.
+          BM_SERVER_URL: "https://babymonitor.plainoss.app"
+          "BM_SERVER_URL[sdk=iphonesimulator*]": "http://localhost:8787"
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG"
         Release:
           BM_SERVER_URL: "https://babymonitor.plainoss.app"

@@ -424,6 +424,15 @@ struct InSessionPairSheet: View {
                         .foregroundStyle(c.accent)
                         .frame(minHeight: 44)
                 }
+            } else if let failed = stateObs.value as? NurseryPairingStateFailed {
+                Spacer()
+                Text(L10n.string(failed.error == .network ? "pair_failed_network" : "pair_failed_generic"))
+                    .font(.body)
+                    .multilineTextAlignment(.center)
+                    .padding(16)
+                    .plainGlassSurface(cornerRadius: 18, fallbackFill: c.surface)
+                BmPrimaryButton(title: L10n.string("pair_retry")) { flow?.start() }
+                Spacer()
             } else {
                 Spacer()
                 ProgressView().tint(c.accent)

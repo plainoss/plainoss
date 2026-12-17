@@ -919,7 +919,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				BM_SERVER_URL = "http://localhost:8787";
+				BM_SERVER_URL = "https://babymonitor.plainoss.app";
+				"BM_SERVER_URL[sdk=iphonesimulator*]" = "http://localhost:8787";
 				CODE_SIGN_ENTITLEMENTS = BabyMonitor/BabyMonitor.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;

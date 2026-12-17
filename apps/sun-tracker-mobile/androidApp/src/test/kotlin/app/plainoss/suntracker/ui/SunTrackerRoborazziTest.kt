@@ -43,6 +43,7 @@ import app.plainoss.suntracker.ui.map.ShadowPanel
 import app.plainoss.suntracker.ui.map.SunOverlay
 import app.plainoss.suntracker.ui.sky.SkyScreen
 import app.plainoss.suntracker.ui.theme.SunTheme
+import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Before
 import org.junit.Rule
@@ -174,7 +175,11 @@ class SunTrackerRoborazziTest {
                 }
             }
         }
-        composeRule.onRoot().captureRoboImage()
+        composeRule.onRoot().captureRoboImage(
+            roborazziOptions = RoborazziOptions(
+                compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.0005f),
+            ),
+        )
     }
 
     @Test

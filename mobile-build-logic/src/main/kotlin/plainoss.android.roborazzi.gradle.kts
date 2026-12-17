@@ -25,6 +25,9 @@ roborazzi {
 
 tasks.withType<Test>().configureEach {
     maxHeapSize = "2g"
+    systemProperty("user.language", "en")
+    systemProperty("user.country", "US")
+    systemProperty("user.timezone", "UTC")
     jvmArgs(
         "--add-opens=java.base/java.lang=ALL-UNNAMED",
         "--add-opens=java.base/java.util=ALL-UNNAMED",

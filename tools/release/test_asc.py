@@ -76,6 +76,8 @@ class FakeASC:
         self.version_localizations = []
         self.sets = {}
         self.screenshots = {}
+        self.bundle_ids = {}
+        self.bundle_capabilities = {}
         self.calls = []
         self.uploads = []
 
@@ -110,6 +112,16 @@ class FakeASC:
         if method == "POST":
             kind = body["data"]["type"] if isinstance(body.get("data"), dict) else "linkage"
             attributes = dict(body["data"].get("attributes") or {}) if kind != "linkage" else {}
+            if kind == "bundleIds":
+                bid = f"bid-{len(self.bundle_ids) + 1}"
+                self.bundle_ids[attributes["identifier"]] = {"type": "bundleIds", "id": bid, "attributes": attributes}
+                return Response({"data": self.bundle_ids[attributes["identifier"]]})
+            if kind == "bundleIdCapabilities":
+                bid_rel = body["data"]["relationships"]["bundleId"]["data"]["id"]
+                cap = {"type": "bundleIdCapabilities", "id": f"cap-{len(self.bundle_capabilities.get(bid_rel, [])) + 1}",
+                       "attributes": attributes}
+                self.bundle_capabilities.setdefault(bid_rel, []).append(cap)
+                return Response({"data": cap})
             if kind == "appScreenshots":
                 attributes["uploadOperations"] = [
                     {"method": "PUT", "url": "https://upload.example/part1", "offset": 0, "length": 3,
@@ -163,7 +175,13 @@ class FakeASC:
         if parts[0] == "appScreenshotSets" and parts[-1] == "appScreenshots":
             return {"data": self.screenshots.get(parts[1], [])}
         if parts == ["bundleIds"]:
-            return {"data": []}
+            identifier = query.get("filter[identifier]")
+            if identifier:
+                item = self.bundle_ids.get(identifier)
+                return {"data": [item] if item else []}
+            return {"data": list(self.bundle_ids.values())}
+        if len(parts) == 3 and parts[0] == "bundleIds" and parts[2] == "bundleIdCapabilities":
+            return {"data": self.bundle_capabilities.get(parts[1], [])}
         raise AssertionError(f"unexpected GET {path}")
 
 
@@ -667,14 +685,33 @@ class IosConfigTest(unittest.TestCase):
 
 
 class BundleIdsTest(unittest.TestCase):
-    def test_registers_missing_ios_bundle_ids(self):
+    def test_registers_missing_ios_bundle_ids_and_capabilities(self):
         fake = FakeASC()
         with patch.object(asc.urllib.request, "urlopen", fake):
             created = bundle_ids.register(client=asc.Client(lambda: "test-token"))
-        self.assertEqual(sorted(created), sorted(apps.IOS))
-        bodies = [b["data"]["attributes"] for m, p, b in fake.writes()]
-        self.assertEqual({b["identifier"] for b in bodies}, {a["bundleId"] for a in apps.IOS.values()})
-        self.assertTrue(all(b["platform"] == "IOS" for b in bodies))
+        self.assertEqual(
+            set(created),
+            set(apps.IOS) | {"app.plainoss.babymonitor.LiveActivity"},
+        )
+        bid_posts = [b["data"]["attributes"] for m, p, b in fake.writes("POST") if p == "/v1/bundleIds"]
+        expected_ids = {a["bundleId"] for a in apps.IOS.values()} | {"app.plainoss.babymonitor.LiveActivity"}
+        self.assertEqual({b["identifier"] for b in bid_posts}, expected_ids)
+        self.assertTrue(all(b["platform"] == "IOS" for b in bid_posts))
+
+        cap_posts = [b for m, p, b in fake.writes("POST") if p == "/v1/bundleIdCapabilities"]
+        bm_id = fake.bundle_ids["app.plainoss.babymonitor"]["id"]
+        self.assertEqual(
+            {c["data"]["attributes"]["capabilityType"] for c in cap_posts},
+            {"PUSH_NOTIFICATIONS", "ASSOCIATED_DOMAINS", "USERNOTIFICATIONS_TIMESENSITIVE"},
+        )
+        self.assertTrue(all(c["data"]["relationships"]["bundleId"]["data"]["id"] == bm_id for c in cap_posts))
+
+        # Second run is an idempotent no-op.
+        before = len(fake.writes())
+        with patch.object(asc.urllib.request, "urlopen", fake):
+            again = bundle_ids.register(client=asc.Client(lambda: "test-token"))
+        self.assertEqual(again, [])
+        self.assertEqual(len(fake.writes()), before)
 
     def test_dry_run_registers_nothing(self):
         fake = FakeASC()

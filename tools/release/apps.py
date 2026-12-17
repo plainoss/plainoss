@@ -110,6 +110,17 @@ IOS = {
         "gradleFlags": "-Pbm.ios=true",
         "embeddedFrameworks": ["LiveKitWebRTC.framework"],
         "embeddedExtensions": ["BabyMonitorLiveActivity.appex"],
+        "extraBundleIds": [
+            {
+                "bundleId": "app.plainoss.babymonitor.LiveActivity",
+                "name": "PlainOSS Baby Monitor Live Activity",
+            }
+        ],
+        "capabilities": [
+            "PUSH_NOTIFICATIONS",
+            "ASSOCIATED_DOMAINS",
+            "USERNOTIFICATIONS_TIMESENSITIVE",
+        ],
         "needsXcodegen": False,
         "preBuildScript": "iosApp/scripts/fetch-tflite.sh",
         "hasAppstoreListing": True,

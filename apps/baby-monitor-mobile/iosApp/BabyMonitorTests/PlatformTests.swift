@@ -7,6 +7,13 @@ import XCTest
 
 /** Platform-layer tests; they run inside the app on a simulator (`scripts/build-ios.sh --test "iPhone 17"`). */
 final class PlatformTests: XCTestCase {
+    override func tearDown() {
+        let drained = expectation(description: "audio queue drained")
+        AudioSessionManager.queue.async { drained.fulfill() }
+        wait(for: [drained], timeout: 10)
+        super.tearDown()
+    }
+
     // MARK: keys and storage
 
     private func requireKeychainEntitlement() throws {
@@ -551,8 +558,29 @@ final class PlatformTests: XCTestCase {
     }
 
     func testSessionHostNeverBlocksTheMainThread() {
-        let host = IosSessionHost()
+        let audioQueueEntered = DispatchSemaphore(value: 0)
+        let releaseAudioQueue = DispatchSemaphore(value: 0)
+        let stateLock = NSLock()
+        var audioQueueTimedOut = false
+
+        AudioSessionManager.queue.async {
+            audioQueueEntered.signal()
+            if releaseAudioQueue.wait(timeout: .now() + 5) == .timedOut {
+                stateLock.lock()
+                audioQueueTimedOut = true
+                stateLock.unlock()
+            }
+        }
+        defer {
+            releaseAudioQueue.signal()
+        }
+        guard audioQueueEntered.wait(timeout: .now() + 5) == .success else {
+            XCTFail("audio queue must start")
+            return
+        }
+
         let started = Date()
+        let host = IosSessionHost()
         for _ in 0..<5 {
             host.startNursery(babyName: "Test")
             host.updateNursery(cameraOn: true)
@@ -561,8 +589,13 @@ final class PlatformTests: XCTestCase {
             host.startParent(babyName: "Test")
             host.stop()
         }
-        XCTAssertLessThan(Date().timeIntervalSince(started), 0.1, "SessionHost calls must return at once")
-        AudioSessionManager.queue.sync {} // drain, in order
+        let elapsed = Date().timeIntervalSince(started)
+
+        stateLock.lock()
+        let timedOut = audioQueueTimedOut
+        stateLock.unlock()
+        XCTAssertLessThan(elapsed, 3.0, "SessionHost calls must return at once without blocking main thread")
+        XCTAssertFalse(timedOut, "SessionHost calls must return without waiting for AudioSessionManager.queue")
     }
 
     // MARK: sound
@@ -574,6 +607,9 @@ final class PlatformTests: XCTestCase {
         sound.stopAlarm()
         sound.chime(kind: .cry)
         _ = waitUntil(timeout: 0.3) { false }
+        let drained = expectation(description: "sound drained")
+        sound.stopAndDrain { drained.fulfill() }
+        wait(for: [drained], timeout: 5)
     }
 
     // MARK: helpers

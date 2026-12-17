@@ -406,6 +406,8 @@ struct ArTabView: View {
     @State private var findPulse = false
     @State private var hintDismissed = false
     @State private var alignFeedback: String?
+    @State private var canvasGlobalFrame: CGRect = .zero
+    @State private var scrubberGlobalFrame: CGRect = .zero
 
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
@@ -458,9 +460,15 @@ struct ArTabView: View {
                         state: state,
                         pose: effectivePose,
                         verticalFovDegrees: fov,
-                        findPulse: findPulse
+                        findPulse: findPulse,
+                        scrubberExclusionRect: scrubberExclusionRect
                     )
                     .ignoresSafeArea()
+                    .onGeometryChange(for: CGRect.self) { proxy in
+                        proxy.frame(in: .global)
+                    } action: { frame in
+                        canvasGlobalFrame = frame
+                    }
                 }
 
                 if alignOpen {
@@ -673,6 +681,18 @@ struct ArTabView: View {
         }
     }
 
+    private var scrubberExclusionRect: CGRect? {
+        guard canvasGlobalFrame.width > 0, scrubberGlobalFrame.width > 0 else { return nil }
+        let minX = scrubberGlobalFrame.minX - canvasGlobalFrame.minX - 6
+        let minY = scrubberGlobalFrame.minY - canvasGlobalFrame.minY - 4
+        return CGRect(
+            x: minX,
+            y: minY,
+            width: scrubberGlobalFrame.width + 12,
+            height: max(0, canvasGlobalFrame.height - minY)
+        )
+    }
+
     private func timeAndDateBar(state: SunState, contentColor: Color) -> some View {
         VStack(spacing: 6) {
             TimeRibbonView(
@@ -696,6 +716,11 @@ struct ArTabView: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .arHudScrim(cornerRadius: 22)
+        .onGeometryChange(for: CGRect.self) { proxy in
+            proxy.frame(in: .global)
+        } action: { frame in
+            scrubberGlobalFrame = frame
+        }
     }
 
     private func verticalFov(for size: CGSize) -> Double {
@@ -787,6 +812,7 @@ private struct ArOverlayCanvasView: View {
     let pose: CameraPose
     let verticalFovDegrees: Double
     let findPulse: Bool
+    let scrubberExclusionRect: CGRect?
 
     var body: some View {
         let dayPath = SunPath.companion.of(
@@ -830,11 +856,18 @@ private struct ArOverlayCanvasView: View {
                 let pt = projection.project(pose: pose, azimuth: az, altitude: 0.0)
                 if pt.inFront {
                     let isNorth = az == 0.0
+                    let center = CGPoint(x: pt.x, y: pt.y - 14)
+                    if let scrubberExclusionRect {
+                        let labelBounds = CGRect(x: center.x - 16, y: center.y - 10, width: 32, height: 20)
+                        if scrubberExclusionRect.intersects(labelBounds) {
+                            continue
+                        }
+                    }
                     context.draw(
                         Text(label)
                             .font(.caption.weight(isNorth ? .bold : .semibold))
                             .foregroundColor(isNorth ? SunThemeColors.amber : .white.opacity(0.85)),
-                        at: CGPoint(x: pt.x, y: pt.y - 14),
+                        at: center,
                         anchor: .center
                     )
                 }

@@ -111,6 +111,7 @@ struct YearCardView: View {
                 Text(subtitle)
                     .font(.subheadline)
                     .foregroundStyle(secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             if let graph {

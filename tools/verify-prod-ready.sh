@@ -82,13 +82,20 @@ gate_2_kmp_and_ios_compile() {
   local gradle_tasks=(:shared:jvmTest :shared:iosSimulatorArm64Test)
   local flags=()
   local raw_flags=""
+  local pre_build_script=""
   if python3 -c 'import sys; sys.path.insert(0, "'"$root"'/tools/release"); import apps; sys.exit(0 if "'"$app_name"'" in apps.IOS else 1)'; then
     raw_flags="$(RELEASE_APP="$app_name" python3 "$root/tools/release/apps.py" --ios gradleFlags)"
+    pre_build_script="$(RELEASE_APP="$app_name" python3 "$root/tools/release/apps.py" --ios preBuildScript)"
   fi
   if [[ -n "$raw_flags" ]]; then
     read -r -a flags <<< "$raw_flags"
   fi
   (cd "$project" && ./gradlew --no-daemon ${flags[@]+"${flags[@]}"} "${gradle_tasks[@]}")
+
+  if [[ -n "$pre_build_script" ]]; then
+    [[ -f "$project/$pre_build_script" ]] || { echo "Missing preBuildScript: $project/$pre_build_script" >&2; return 1; }
+    (cd "$project" && bash "$pre_build_script")
+  fi
 
   local ios_dir="$project/iosApp"
   if [[ -f "$ios_dir/project.yml" ]]; then
@@ -138,9 +145,19 @@ gate_4_ios_simulator_tests() {
   xcodeproj="$(find "$ios_dir" -maxdepth 1 -name '*.xcodeproj' | head -n 1)"
   scheme="$(basename "$xcodeproj" .xcodeproj)"
 
-  local iphone_id ipad_id
-  iphone_id="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; devs=[d for r in json.load(sys.stdin)["devices"].values() for d in r if d["name"]=="iPhone 17 Pro Max"]; print(devs[0]["udid"] if devs else "")')"
-  ipad_id="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; devs=[d for r in json.load(sys.stdin)["devices"].values() for d in r if d["name"]=="iPad Pro 13-inch (M5)"]; print(devs[0]["udid"] if devs else "")')"
+  local sim_json iphone_id ipad_id
+  sim_json="$(xcrun simctl list devices available -j)"
+  read -r iphone_id ipad_id < <(python3 -c '
+import json, sys
+devices = json.load(sys.stdin)["devices"]
+def pick(family, preferred):
+    devs = [d for rt, ds in devices.items() if "SimRuntime.iOS" in rt for d in ds if family in d["name"]]
+    pref = [d for d in devs if d["name"] == preferred] or devs
+    return pref[0]["udid"] if pref else "-"
+print(pick("iPhone", "iPhone 17 Pro Max"), pick("iPad", "iPad Pro 13-inch (M5)"))
+' <<< "$sim_json")
+  [[ "$iphone_id" == "-" ]] && iphone_id=""
+  [[ "$ipad_id" == "-" ]] && ipad_id=""
 
   local snapshot_dir="$project/build/ios-snapshots"
   mkdir -p "$snapshot_dir"
@@ -153,6 +170,10 @@ gate_4_ios_simulator_tests() {
   if [[ "$has_tests" != true ]]; then
     echo "No XCTest target in $xcodeproj; skipping simulator test run."
     return 0
+  fi
+  if [[ -z "$iphone_id" && -z "$ipad_id" ]]; then
+    echo "No available iOS simulator (iPhone or iPad) found via xcrun simctl." >&2
+    return 1
   fi
   if [[ -n "$iphone_id" ]]; then
     xcodebuild test -project "$xcodeproj" -scheme "$scheme" \

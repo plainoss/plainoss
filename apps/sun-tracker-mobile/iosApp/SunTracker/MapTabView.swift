@@ -1397,40 +1397,46 @@ struct MapBottomCardView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .center, spacing: 8) {
-                VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(alignment: .center, spacing: 8) {
                     Text(state.timeText())
                         .font(.title3.weight(.semibold).monospacedDigit())
-                    Text(SunStrings.formatted(
-                        "map_sun_position",
-                        Format.shared.degrees(value: state.sun.altitude, decimals: 0),
-                        Format.shared.degrees(value: state.sun.azimuth, decimals: 0),
-                        Format.shared.compass(azimuth: state.sun.azimuth)
-                    ))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                }
+                        .lineLimit(1)
+                        .layoutPriority(1)
 
-                Spacer(minLength: 6)
+                    Spacer(minLength: 6)
 
-                Button(action: onToggleShadow) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "figure.stand")
-                            .font(.caption.weight(.semibold))
-                        Text(shadowButtonLabel)
-                            .font(.caption.weight(.semibold).monospacedDigit())
-                        Image(systemName: shadowOpen ? "chevron.down" : "chevron.up")
-                            .font(.caption2.weight(.semibold))
+                    Button(action: onToggleShadow) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "figure.stand")
+                                .font(.caption.weight(.semibold))
+                            Text(shadowButtonLabel)
+                                .font(.caption.weight(.semibold).monospacedDigit())
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.85)
+                            Image(systemName: shadowOpen ? "chevron.down" : "chevron.up")
+                                .font(.caption2.weight(.semibold))
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 7)
+                        .background(
+                            Capsule().fill(Color.primary.opacity(shadowOpen ? 0.14 : 0.08))
+                        )
                     }
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 7)
-                    .background(
-                        Capsule().fill(Color.primary.opacity(shadowOpen ? 0.14 : 0.08))
-                    )
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(SunStrings.localized(shadowOpen ? "map_hide_shadow_details" : "map_show_shadow_details"))
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(SunStrings.localized(shadowOpen ? "map_hide_shadow_details" : "map_show_shadow_details"))
+
+                Text(SunStrings.formatted(
+                    "map_sun_position",
+                    Format.shared.degrees(value: state.sun.altitude, decimals: 0),
+                    Format.shared.degrees(value: state.sun.azimuth, decimals: 0),
+                    Format.shared.compass(azimuth: state.sun.azimuth)
+                ))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
             }
 
             TimeRibbonView(
@@ -1504,21 +1510,18 @@ struct ShadowPanelView: View {
 
                 Spacer()
 
-                Picker(
-                    SunStrings.localized("map_pole_height"),
-                    selection: Binding(
-                        get: { state.unit },
-                        set: { newUnit in
-                            onUnitChange(newUnit)
-                            heightText = PoleHeight.shared.format(meters: state.poleHeightMeters, unit: newUnit)
-                            heightError = nil
-                        }
-                    )
+                OptimisticSegmentedPicker(
+                    title: SunStrings.localized("map_pole_height"),
+                    externalSelection: state.unit,
+                    onSelect: { newUnit in
+                        onUnitChange(newUnit)
+                        heightText = PoleHeight.shared.format(meters: state.poleHeightMeters, unit: newUnit)
+                        heightError = nil
+                    }
                 ) {
                     Text("m").tag(LengthUnit.meters)
                     Text("ft").tag(LengthUnit.feet)
                 }
-                .pickerStyle(.segmented)
                 .frame(width: 110)
             }
 

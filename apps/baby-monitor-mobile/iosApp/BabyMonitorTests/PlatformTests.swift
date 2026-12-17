@@ -85,6 +85,9 @@ final class PlatformTests: XCTestCase {
     // MARK: WebRTC
 
     func testLoopbackCallConnectsWithVideoAndTalkBack() throws {
+        #if !targetEnvironment(simulator)
+        try XCTSkipUnless(AVCaptureDevice.authorizationStatus(for: .video) == .authorized, "Camera not authorised")
+        #endif
         let media = WebRtcMedia()
         let parentListener = Listener(name: "parent")
         let nurseryListener = Listener(name: "nursery")

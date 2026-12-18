@@ -19,6 +19,7 @@ Usage: python3 tools/check_android_translations.py [--check-ios-lproj] <app dir>
 Exit code 1 on any problem.
 """
 import argparse
+import json
 import plistlib
 import re
 import sys
@@ -151,6 +152,39 @@ def parse_ios_strings(path: Path) -> tuple[dict[str, str], list[str]]:
     return entries, problems
 
 
+def _check_xcstrings_file(xc_path: Path, app: Path, cf_locales: list[str], locales_filter: list[str]) -> list[str]:
+    problems = []
+    try:
+        doc = json.loads(xc_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"{xc_path.relative_to(app)}: invalid xcstrings JSON ({exc})"]
+    strings = doc.get("strings") or {}
+    if not isinstance(strings, dict):
+        return [f"{xc_path.relative_to(app)}: missing 'strings' object"]
+    target_locales = [loc for loc in cf_locales if not locales_filter or loc in locales_filter]
+    where = xc_path.relative_to(app)
+    for key, entry in sorted(strings.items()):
+        if not isinstance(entry, dict):
+            continue
+        if entry.get("shouldTranslate") is False:
+            continue
+        locs = entry.get("localizations") or {}
+        if "en" not in locs:
+            problems.append(f"{where}: {key} missing 'en' localization")
+            continue
+        for loc in target_locales:
+            if loc not in locs:
+                problems.append(f"{where}: {key} missing localization for {loc!r}")
+                continue
+            loc_obj = locs[loc]
+            unit_val = ((loc_obj.get("stringUnit") or {}).get("value") or "").strip()
+            variations = (loc_obj.get("variations") or {}).get("plural") or {}
+            substitutions = loc_obj.get("substitutions") or {}
+            if not unit_val and not variations and not substitutions:
+                problems.append(f"{where}: {key}[{loc}] is empty")
+    return problems
+
+
 def check_ios_lproj(app: Path, locales_filter: list[str]) -> list:
     problems = []
     ios_dir = app / "iosApp"
@@ -169,6 +203,16 @@ def check_ios_lproj(app: Path, locales_filter: list[str]) -> list:
         if not cf_locales:
             problems.append(f"{plist_path.relative_to(app)}: missing CFBundleLocalizations")
             continue
+
+        info_xc = target_dir / "InfoPlist.xcstrings"
+        localizable_xc = target_dir / "Localizable.xcstrings"
+        if info_xc.is_file() or localizable_xc.is_file():
+            if info_xc.is_file():
+                problems += _check_xcstrings_file(info_xc, app, cf_locales, locales_filter)
+            if localizable_xc.is_file():
+                problems += _check_xcstrings_file(localizable_xc, app, cf_locales, locales_filter)
+            continue
+
         lproj_dirs = {p.name[:-6]: p for p in target_dir.glob("*.lproj") if p.is_dir()}
         if not locales_filter:
             for extra in sorted(lproj_dirs.keys() - set(cf_locales)):
@@ -249,6 +293,15 @@ def main(argv=None) -> int:
         total += len(problems)
         print(f"ios InfoPlist.strings: {'ok' if not problems else f'{len(problems)} problem(s)'}")
         for p in problems:
+            print("  " + p)
+    if (app / "i18n/en.json").is_file() and not locales_filter:
+        i18n_dir = Path(__file__).resolve().parent / "i18n"
+        sys.path.insert(0, str(i18n_dir))
+        import generate_strings as gen  # noqa: E402
+        i18n_problems = gen.process_app(app, check=True)
+        total += len(i18n_problems)
+        print(f"i18n canonical sync: {'ok' if not i18n_problems else f'{len(i18n_problems)} problem(s)'}")
+        for p in i18n_problems:
             print("  " + p)
     return 1 if total else 0
 

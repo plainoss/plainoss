@@ -1,0 +1,1225 @@
+{
+  "locale": "en",
+  "entries": {
+    "app_name": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml",
+      "android": "AR Ruler"
+    },
+    "ar_status_starting": {
+      "kind": "string",
+      "common": "Starting camera…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml"
+    },
+    "ar_status_updating": {
+      "kind": "string",
+      "common": "Updating measurement…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml"
+    },
+    "ar_status_permission_needed": {
+      "kind": "string",
+      "common": "Camera permission is needed to measure in AR.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml"
+    },
+    "ar_status_checking_support": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ar.xml",
+      "android": "Checking AR support…"
+    },
+    "ar_status_install_services": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ar.xml",
+      "android": "Install Google Play Services for AR to start measuring."
+    },
+    "ar_status_find_surface": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml",
+      "android": "Move your phone slowly to find a surface.",
+      "ios": "Move your device slowly to find a surface."
+    },
+    "ar_status_anchor_lost": {
+      "kind": "string",
+      "common": "Tracking a placed point was lost. Move back toward it, or undo it.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml"
+    },
+    "ar_status_aim_textured": {
+      "kind": "string",
+      "common": "Aim at a textured surface and move slowly.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml"
+    },
+    "ar_status_point_selected": {
+      "kind": "string",
+      "common": "Point %1$s selected · aim and tap Move",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml"
+    },
+    "ar_status_surface_found": {
+      "kind": "string",
+      "common": "Surface found · tap + to place a point",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml"
+    },
+    "ar_error_unsupported": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ar.xml",
+      "android": "This device does not support ARCore."
+    },
+    "ar_error_unsupported_arkit": {
+      "kind": "string",
+      "platforms": ["ios"],
+      "androidFile": "strings_ar.xml",
+      "ios": "This device does not support ARKit world tracking."
+    },
+    "ar_error_check_failed": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ar.xml",
+      "android": "Could not check AR support. Check your connection and try again."
+    },
+    "ar_error_install_declined": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ar.xml",
+      "android": "Google Play Services for AR is required. Tap Try again to install it."
+    },
+    "ar_error_install_update": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ar.xml",
+      "android": "Install or update Google Play Services for AR, then try again."
+    },
+    "ar_error_app_too_old": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ar.xml",
+      "android": "This app needs an update to work with Google Play Services for AR."
+    },
+    "ar_error_camera_unavailable": {
+      "kind": "string",
+      "common": "Close other camera apps and tap Try again.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml"
+    },
+    "ar_error_camera_disabled": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml",
+      "android": "Camera access is disabled. Allow it in Android settings, then try again.",
+      "ios": "Camera access is disabled. Allow it in iOS Settings, then try again."
+    },
+    "ar_error_start_failed": {
+      "kind": "string",
+      "common": "Could not start AR. Tap Try again.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml"
+    },
+    "ar_error_display_failed": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ar.xml",
+      "android": "Could not initialize the camera display. Tap Try again."
+    },
+    "ar_error_tracking_unrecoverable": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ar.xml",
+      "android": "Tracking could not recover. Tap Try again to start a new measurement."
+    },
+    "ar_error_tracking_interrupted": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ar.xml",
+      "android": "AR tracking was interrupted. Tap Try again to start a new measurement."
+    },
+    "ar_place_wait_tracking": {
+      "kind": "string",
+      "common": "Wait for tracking to recover before placing a point.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml"
+    },
+    "ar_place_no_surface": {
+      "kind": "string",
+      "common": "No surface here yet. Move slowly and try again.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml"
+    },
+    "ar_place_surface_lost": {
+      "kind": "string",
+      "common": "The surface moved out of tracking. Hold steady and try again.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml"
+    },
+    "ar_place_limit_reached": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ar.xml",
+      "android": "AR has reached its point limit. Save this measurement, then clear it."
+    },
+    "ar_place_surface_changed": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ar.xml",
+      "android": "The surface changed. Hold steady and try again."
+    },
+    "ar_place_max_points": {
+      "kind": "string",
+      "common": "This measurement has %1$s points. Save it, then start a new one.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml"
+    },
+    "ar_tracking_light": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ar.xml",
+      "android": "More light is needed. Check that camera access is enabled."
+    },
+    "ar_tracking_motion": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml",
+      "android": "Move your phone more slowly.",
+      "ios": "Move your device more slowly."
+    },
+    "ar_tracking_features": {
+      "kind": "string",
+      "common": "Aim at a surface with more texture or detail.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml"
+    },
+    "ar_tracking_camera_busy": {
+      "kind": "string",
+      "common": "Another app is using the camera. Return here to continue.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml"
+    },
+    "ar_tracking_bad_state": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ar.xml",
+      "android": "Tracking was lost. Tap Try again to restart AR."
+    },
+    "ar_camera_description": {
+      "kind": "string",
+      "common": "Live AR camera",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ar.xml"
+    },
+    "brand_name": {
+      "kind": "string",
+      "common": "PLAINOSS",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml",
+      "translatable": false
+    },
+    "common_cancel": {
+      "kind": "string",
+      "common": "Cancel",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "common_copy": {
+      "kind": "string",
+      "common": "Copy",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "common_ok": {
+      "kind": "string",
+      "common": "Dismiss",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "common_close": {
+      "kind": "string",
+      "common": "Close",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "mode_distance": {
+      "kind": "string",
+      "common": "Distance",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "mode_path": {
+      "kind": "string",
+      "common": "Path",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "mode_area": {
+      "kind": "string",
+      "common": "Area",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "mode_angle": {
+      "kind": "string",
+      "common": "Angle",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "unit_meters": {
+      "kind": "string",
+      "common": "Meters",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "unit_centimeters": {
+      "kind": "string",
+      "common": "Centimeters",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "unit_millimeters": {
+      "kind": "string",
+      "common": "Millimeters",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "unit_inches": {
+      "kind": "string",
+      "common": "Inches",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "unit_feet": {
+      "kind": "string",
+      "common": "Feet",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "unit_yards": {
+      "kind": "string",
+      "common": "Yards",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "unit_degrees": {
+      "kind": "string",
+      "common": "Degrees °",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "unit_radians": {
+      "kind": "string",
+      "common": "Radians",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "unit_sheet_title": {
+      "kind": "string",
+      "common": "Measurement units",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "unit_sheet_subtitle": {
+      "kind": "string",
+      "common": "Your choice is saved for next time.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "main_history_description": {
+      "kind": "string",
+      "common": "Saved measurements",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "main_settings_description": {
+      "kind": "string",
+      "common": "Settings and help",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "main_status_camera_needed": {
+      "kind": "string",
+      "common": "Camera access needed",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "main_status_camera_unavailable": {
+      "kind": "string",
+      "common": "Camera unavailable",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "main_status_tracking_paused": {
+      "kind": "string",
+      "common": "Tracking paused",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "main_status_surface_found": {
+      "kind": "string",
+      "common": "Surface found",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "main_status_finding_surface": {
+      "kind": "string",
+      "common": "Finding a surface",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "camera_unavailable_title": {
+      "kind": "string",
+      "common": "Camera AR is unavailable",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "camera_permission_title": {
+      "kind": "string",
+      "common": "Measure with your camera",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "camera_permission_body": {
+      "kind": "string",
+      "common": "Allow camera access to place points on real surfaces. Your camera stays on this device.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "camera_retry": {
+      "kind": "string",
+      "common": "Try again",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "camera_allow": {
+      "kind": "string",
+      "common": "Allow camera",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "camera_open_settings": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml",
+      "android": "Open app settings",
+      "ios": "Open Settings"
+    },
+    "measure_details_expanded": {
+      "kind": "string",
+      "common": "Expanded",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_details_collapsed": {
+      "kind": "string",
+      "common": "Collapsed",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_details_collapse": {
+      "kind": "string",
+      "common": "Collapse measurement details",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_details_expand": {
+      "kind": "string",
+      "common": "Expand measurement details",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_header_preview": {
+      "kind": "string",
+      "common": "%1$s · preview",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_header_area_closed": {
+      "kind": "string",
+      "common": "Area · closed",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_header_area_drawing": {
+      "kind": "string",
+      "common": "Area · drawing",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_header_path_total": {
+      "kind": "string",
+      "common": "Path · total",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_header_collapsed": {
+      "kind": "string",
+      "common": "%1$s · Details ▾",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_header_expanded": {
+      "kind": "string",
+      "common": "%1$s · Hide details ▴",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_distance_count": {
+      "kind": "plural",
+      "common": {
+        "one": "%1$s distance",
+        "other": "%1$s distances"
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml",
+      "countArg": 1
+    },
+    "measure_close_area": {
+      "kind": "string",
+      "common": "Close area",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_save": {
+      "kind": "string",
+      "common": "Save",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_hint_move": {
+      "kind": "string",
+      "common": "Aim at the new position, then tap Move",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_hint_close_area": {
+      "kind": "string",
+      "common": "Tap the first point or Close area to finish",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_hint_area_min": {
+      "kind": "string",
+      "common": "Place at least 3 corners to close an area",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_point_count": {
+      "kind": "plural",
+      "common": {
+        "one": "%1$s point",
+        "other": "%1$s points"
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml",
+      "countArg": 1
+    },
+    "measure_copy_description": {
+      "kind": "string",
+      "common": "Copy measurement",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_area_closed_detail": {
+      "kind": "string",
+      "common": "Area closed · tap + to start another",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_with_next_point": {
+      "kind": "string",
+      "common": "With next point  %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_perimeter": {
+      "kind": "string",
+      "common": "Perimeter  %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_perimeter_placed": {
+      "kind": "string",
+      "common": "Placed perimeter  %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_segment_count": {
+      "kind": "plural",
+      "common": {
+        "one": "%1$s connected segment",
+        "other": "%1$s connected segments"
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml",
+      "countArg": 1
+    },
+    "measure_angle_vertex_hint": {
+      "kind": "string",
+      "common": "The second point is the vertex",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_segment_row": {
+      "kind": "string",
+      "common": "%1$s–%2$s  %3$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_segment_label": {
+      "kind": "string",
+      "common": "%1$s–%2$s: %3$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_move_point_label": {
+      "kind": "string",
+      "common": "Move point",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_move_point_description": {
+      "kind": "string",
+      "common": "Move point %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_reopen_area": {
+      "kind": "string",
+      "common": "Reopen area",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_undo_description": {
+      "kind": "string",
+      "common": "Undo last point",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_undo": {
+      "kind": "string",
+      "common": "Undo",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_move_to_target": {
+      "kind": "string",
+      "common": "Move selected point to target",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_new_area_at_target": {
+      "kind": "string",
+      "common": "Start a new area at target",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_place_at_target": {
+      "kind": "string",
+      "common": "Place point at target",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_move": {
+      "kind": "string",
+      "common": "Move",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_clear_description": {
+      "kind": "string",
+      "common": "Clear measurement",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_clear": {
+      "kind": "string",
+      "common": "Clear",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_notice_paused_ready": {
+      "kind": "string",
+      "common": "Tracking paused · showing last measurement",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_notice_paused_aim": {
+      "kind": "string",
+      "common": "Tracking paused · aim back at the point",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_notice_outside_view": {
+      "kind": "string",
+      "common": "Line outside view · aim back at your points",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_notice_behind_controls": {
+      "kind": "string",
+      "common": "Line behind controls · aim back at your points",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_notice_overlap": {
+      "kind": "string",
+      "common": "These points overlap · move one point",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_notice_edge_on": {
+      "kind": "string",
+      "common": "Move sideways to see the measurement line",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_guide_move_point": {
+      "kind": "string",
+      "common": "Move point %1$s: aim, then tap Move",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_guide_area_closed": {
+      "kind": "string",
+      "common": "Area closed · Save it or tap + to start another",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_guide_find_surface": {
+      "kind": "string",
+      "common": "Move slowly over a textured surface",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_guide_distances_done": {
+      "kind": "string",
+      "common": "Save all distances, or tap + to start another",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_guide_distance_end": {
+      "kind": "string",
+      "common": "Place the end of distance %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_guide_ready": {
+      "kind": "string",
+      "common": "Measurement ready. Save it or start a new one.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_guide_start": {
+      "kind": "string",
+      "common": "Aim at your starting point, then tap +",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_guide_angle_vertex": {
+      "kind": "string",
+      "common": "Place the vertex of your angle",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_guide_angle_arm": {
+      "kind": "string",
+      "common": "Place the end of the second arm",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_guide_area_corner": {
+      "kind": "string",
+      "common": "Place the next corner on the same flat surface",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_guide_next": {
+      "kind": "string",
+      "common": "Aim at the next point, then tap +",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_default_name": {
+      "kind": "string",
+      "common": "AR measurement",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_saved": {
+      "kind": "string",
+      "common": "Saved %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_save_failed": {
+      "kind": "string",
+      "common": "Could not save measurement and photo. Hold steady and try again.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_saving": {
+      "kind": "string",
+      "common": "Saving…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_photo_path_total": {
+      "kind": "string",
+      "common": "Path total: %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "measure_photo_summary": {
+      "kind": "string",
+      "common": "%1$s: %2$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_title": {
+      "kind": "string",
+      "common": "Your measurements",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_subtitle_no_limit": {
+      "kind": "string",
+      "common": "Saved on this device · %1$s · choose a limit in settings",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_subtitle": {
+      "kind": "string",
+      "common": "Saved on this device · %1$s of %2$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_empty_title": {
+      "kind": "string",
+      "common": "A clean slate",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_empty_body": {
+      "kind": "string",
+      "common": "Save a measurement and you’ll find it here.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_share_all": {
+      "kind": "string",
+      "common": "Share all text",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_copy_all": {
+      "kind": "string",
+      "common": "Copy all",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_clear": {
+      "kind": "string",
+      "common": "Clear history",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_open_photo": {
+      "kind": "string",
+      "common": "Open measurement photo",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_rename": {
+      "kind": "string",
+      "common": "Rename",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_rename_title": {
+      "kind": "string",
+      "common": "Rename measurement",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_rename_label": {
+      "kind": "string",
+      "common": "Name",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_rename_save": {
+      "kind": "string",
+      "common": "Save name",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_record_summary": {
+      "kind": "plural",
+      "common": {
+        "one": "%1$s · %2$s point",
+        "other": "%1$s · %2$s points"
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml",
+      "countArg": 2
+    },
+    "history_delete_description": {
+      "kind": "string",
+      "common": "Delete %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_deleted_message": {
+      "kind": "string",
+      "common": "Deleted %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_photo_description": {
+      "kind": "string",
+      "common": "%1$s: %2$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_photo_unavailable": {
+      "kind": "string",
+      "common": "Photo unavailable",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_no_photo": {
+      "kind": "string",
+      "common": "No photo saved",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_photo_subtitle": {
+      "kind": "string",
+      "common": "%1$s · %2$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_close_photo": {
+      "kind": "string",
+      "common": "Close photo",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_clear_title": {
+      "kind": "string",
+      "common": "Clear saved measurements?",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_clear_body": {
+      "kind": "plural",
+      "common": {
+        "one": "This removes %1$s saved measurement and its photo from this device.",
+        "other": "This removes all %1$s saved measurements and their photos from this device."
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml",
+      "countArg": 1
+    },
+    "history_update_failed": {
+      "kind": "string",
+      "common": "Could not update history. Please try again.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "history_choose_limit_first": {
+      "kind": "string",
+      "common": "Choose your history limit before saving",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "share_copied": {
+      "kind": "string",
+      "common": "Copied to clipboard",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "share_clip_label": {
+      "kind": "string",
+      "common": "AR Ruler measurement",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "share_text_chooser": {
+      "kind": "string",
+      "common": "Share measurements",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "share_photo_chooser": {
+      "kind": "string",
+      "common": "Share measurement photo",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "share_photo": {
+      "kind": "string",
+      "common": "Share photo",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "share_text": {
+      "kind": "string",
+      "common": "Share text",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "share_record_text": {
+      "kind": "string",
+      "common": "%1$s: %2$s (%3$s)",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "share_photo_text": {
+      "kind": "string",
+      "common": "%1$s · %2$s: %3$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "share_photo_clip_label": {
+      "kind": "string",
+      "common": "Measurement photo",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "share_photo_error_title": {
+      "kind": "string",
+      "common": "Could not share photo",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "share_photo_error_body": {
+      "kind": "string",
+      "common": "The photo is unavailable or could not be prepared. You can still share the measurement as text.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "settings_title": {
+      "kind": "string",
+      "common": "Make it yours",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "settings_subtitle": {
+      "kind": "string",
+      "common": "Simple tools. Nothing extra.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "settings_arcore_notice": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ui.xml",
+      "android": "Camera measurements use Google Play Services for AR (ARCore), provided by Google. Google's Privacy Policy governs that service."
+    },
+    "settings_google_privacy": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ui.xml",
+      "android": "Google Privacy Policy"
+    },
+    "settings_app_privacy": {
+      "kind": "string",
+      "common": "AR Ruler privacy policy",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "settings_history_limit": {
+      "kind": "string",
+      "common": "History limit",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "settings_history_limit_choose": {
+      "kind": "plural",
+      "common": {
+        "one": "You have %1$s saved measurement. Choose a limit before saving again.",
+        "other": "You have %1$s saved measurements. Choose a limit before saving again."
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml",
+      "countArg": 1
+    },
+    "settings_history_limit_body": {
+      "kind": "plural",
+      "common": {
+        "one": "Keep the latest %1$s measurement and its photo. Older saves are removed when full.",
+        "other": "Keep the latest %1$s measurements and their photos. Older saves are removed when full."
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml",
+      "countArg": 1
+    },
+    "settings_limit_confirm_title": {
+      "kind": "plural",
+      "common": {
+        "one": "Keep the latest %1$s measurement?",
+        "other": "Keep the latest %1$s measurements?"
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml",
+      "countArg": 1
+    },
+    "settings_limit_confirm_body": {
+      "kind": "plural",
+      "common": {
+        "one": "This deletes %1$s older measurement and its photo.",
+        "other": "This deletes %1$s older measurements and their photos."
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml",
+      "countArg": 1
+    },
+    "settings_limit_confirm_action": {
+      "kind": "string",
+      "common": "Delete older records",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "settings_angle_units": {
+      "kind": "string",
+      "common": "Angle units",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "settings_guidance_title": {
+      "kind": "string",
+      "common": "A little guidance",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml"
+    },
+    "settings_guidance_body": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_ui.xml",
+      "android": "• Aim at a well-lit, textured surface until the target turns green, then tap +.\n• Modes: Distance (pairs), Path (segments), Area (3+ corners, tap 1 or Close area), Angle (2nd point is vertex).\n• Edit: Tap a point or Move point chip to reposition; Undo reverses the last step.\n• Privacy: Measurements and photos stay on this device. Share photos via Android’s sharing tools.",
+      "ios": "• Aim at a well-lit, textured surface until the target turns green, then tap +.\n• Modes: Distance (pairs), Path (segments), Area (3+ corners, tap 1 or Close area), Angle (2nd point is vertex).\n• Edit: Tap a point or Move point chip to reposition; Undo reverses the last step.\n• Privacy: Measurements and photos stay on this device. Share photos via iOS’s Share sheet."
+    },
+    "dev_practice_canvas": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ui.xml",
+      "translatable": false,
+      "android": "Practice canvas"
+    },
+    "dev_practice_canvas_title": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ui.xml",
+      "translatable": false,
+      "android": "Developer practice canvas"
+    },
+    "dev_practice_canvas_description": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ui.xml",
+      "translatable": false,
+      "android": "Practice measurement canvas"
+    },
+    "dev_debug_only": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ui.xml",
+      "translatable": false,
+      "android": "Debug builds only"
+    },
+    "dev_practice_place": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ui.xml",
+      "translatable": false,
+      "android": "Tap the grid to place a point"
+    },
+    "dev_practice_move": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ui.xml",
+      "translatable": false,
+      "android": "Tap the grid to move point %1$s"
+    },
+    "dev_practice_place_at_target": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ui.xml",
+      "translatable": false,
+      "android": "Place practice point at target"
+    },
+    "dev_practice_name": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ui.xml",
+      "translatable": false,
+      "android": "Practice"
+    },
+    "dev_snap_grid": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ui.xml",
+      "translatable": false,
+      "android": "Snap to 0.5 m grid"
+    },
+    "dev_snap_grid_description": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ui.xml",
+      "translatable": false,
+      "android": "Snap to 0.5 meter grid"
+    },
+    "dev_grid_snap_on": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ui.xml",
+      "translatable": false,
+      "android": "Grid: %1$s · snap on"
+    },
+    "dev_grid_snap_off": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ui.xml",
+      "translatable": false,
+      "android": "Grid: %1$s · snap off"
+    },
+    "dev_samples_title": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ui.xml",
+      "translatable": false,
+      "android": "Developer samples"
+    },
+    "dev_samples_body": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_ui.xml",
+      "translatable": false,
+      "android": "Samples open in the practice canvas."
+    },
+    "CFBundleDisplayName": {
+      "kind": "string",
+      "ios": "AR Ruler",
+      "platforms": ["ios"],
+      "table": "InfoPlist"
+    },
+    "NSCameraUsageDescription": {
+      "kind": "string",
+      "ios": "Allow camera access to place points on real surfaces. Your camera stays on this device.",
+      "platforms": ["ios"],
+      "table": "InfoPlist"
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "kind": "string",
+      "ios": "Saves measurement photos to your photo library when you choose Save Image.",
+      "platforms": ["ios"],
+      "table": "InfoPlist"
+    }
+  }
+}

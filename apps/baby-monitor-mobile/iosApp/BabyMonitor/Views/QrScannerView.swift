@@ -1,156 +1,124 @@
 import AVFoundation
+import SwiftUI
 import UIKit
 
 /**
- * Live camera that reports QR codes. Without a camera (the simulator) or without permission it shows a short
- * explanation instead, so the pairing screen can still offer the 6-digit code.
+ * SwiftUI QR scanner backed by `AVCaptureSession` + `AVCaptureDevice.RotationCoordinator`
+ * (fixes rotated QR previews on iPad & landscape orientations).
  */
-final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
-    private let onCode: (String) -> Void
-    private let session = AVCaptureSession()
-    private let sessionQueue = DispatchQueue(label: "app.plainoss.babymonitor.scanner")
-    private var previewLayer: AVCaptureVideoPreviewLayer?
-    private var lastCode: String?
-    private var lastCodeAt = Date.distantPast
-    private var disposed = false
-    private var observers: [NSObjectProtocol] = []
+struct QrScannerView: UIViewRepresentable {
+    let onResult: (String) -> Void
 
-    init(onCode: @escaping (String) -> Void) {
-        self.onCode = onCode
-        super.init(frame: .zero)
-        backgroundColor = .black
-        clipsToBounds = true
-        setUp()
+    func makeCoordinator() -> Coordinator {
+        Coordinator(onResult: onResult)
     }
 
-    @available(*, unavailable)
-    required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
+    func makeUIView(context: Context) -> QrPreviewUIView {
+        let view = QrPreviewUIView()
+        context.coordinator.start(in: view)
+        return view
+    }
 
-    private func setUp() {
-        #if targetEnvironment(simulator)
-        showMessage(NSLocalizedString(
-            "qr.simulator",
-            value: "The camera isn't available in the simulator.\nUse the 6-digit code instead.",
-            comment: ""
-        ))
-        #else
-        switch AVCaptureDevice.authorizationStatus(for: .video) {
-        case .authorized:
-            configure()
-        case .notDetermined:
-            AVCaptureDevice.requestAccess(for: .video) { granted in
+    func updateUIView(_ uiView: QrPreviewUIView, context: Context) {
+        context.coordinator.onResult = onResult
+    }
+
+    static func dismantleUIView(_ uiView: QrPreviewUIView, coordinator: Coordinator) {
+        coordinator.stop()
+    }
+
+    final class Coordinator: NSObject, AVCaptureMetadataOutputObjectsDelegate {
+        var onResult: (String) -> Void
+        private let queue = DispatchQueue(label: "app.plainoss.babymonitor.qr")
+        private var session: AVCaptureSession?
+        private var previewLayer: AVCaptureVideoPreviewLayer?
+        private var rotationCoordinator: AVCaptureDevice.RotationCoordinator?
+        private var rotationObserver: NSKeyValueObservation?
+        private var active = true
+
+        init(onResult: @escaping (String) -> Void) {
+            self.onResult = onResult
+        }
+
+        func start(in view: QrPreviewUIView) {
+            let layer = view.previewLayer
+            previewLayer = layer
+            queue.async { [weak self] in
+                guard let self else { return }
+                let session = AVCaptureSession()
+                guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
+                      let input = try? AVCaptureDeviceInput(device: device),
+                      session.canAddInput(input)
+                else { return }
+                session.addInput(input)
+
+                let output = AVCaptureMetadataOutput()
+                guard session.canAddOutput(output) else { return }
+                session.addOutput(output)
+                output.setMetadataObjectsDelegate(self, queue: .main)
+                if output.availableMetadataObjectTypes.contains(.qr) {
+                    output.metadataObjectTypes = [.qr]
+                }
+                self.session = session
+
                 DispatchQueue.main.async {
-                    guard !self.disposed else { return }
-                    if granted { self.configure() } else { self.showDenied() }
+                    guard self.active else { return }
+                    layer.session = session
+                    layer.videoGravity = .resizeAspectFill
+                    let coordinator = AVCaptureDevice.RotationCoordinator(device: device, previewLayer: layer)
+                    self.rotationCoordinator = coordinator
+                    self.applyRotation(coordinator.videoRotationAngleForHorizonLevelPreview)
+                    self.rotationObserver = coordinator.observe(
+                        \.videoRotationAngleForHorizonLevelPreview,
+                        options: [.new]
+                    ) { [weak self] coord, _ in
+                        DispatchQueue.main.async {
+                            self?.applyRotation(coord.videoRotationAngleForHorizonLevelPreview)
+                        }
+                    }
+                    self.queue.async { session.startRunning() }
                 }
             }
-        default:
-            showDenied()
         }
-        #endif
-    }
 
-    private func showDenied() {
-        showMessage(NSLocalizedString(
-            "qr.denied",
-            value: "Camera access is off.\nAllow it in Settings, or use the 6-digit code.",
-            comment: ""
-        ))
-    }
-
-    private func configure() {
-        guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back)
-            ?? AVCaptureDevice.default(for: .video),
-              let input = try? AVCaptureDeviceInput(device: device) else {
-            showMessage(NSLocalizedString(
-                "qr.no_camera",
-                value: "No camera found.\nUse the 6-digit code instead.",
-                comment: ""
-            ))
-            return
+        private func applyRotation(_ angle: CGFloat) {
+            guard let conn = previewLayer?.connection, conn.isVideoRotationAngleSupported(angle) else { return }
+            conn.videoRotationAngle = angle
         }
-        let output = AVCaptureMetadataOutput()
-        session.beginConfiguration()
-        session.sessionPreset = .high
-        guard session.canAddInput(input), session.canAddOutput(output) else {
-            session.commitConfiguration()
-            showMessage(NSLocalizedString(
-                "qr.busy",
-                value: "The camera is busy.\nUse the 6-digit code instead.",
-                comment: ""
-            ))
-            return
+
+        func stop() {
+            active = false
+            rotationObserver?.invalidate()
+            rotationObserver = nil
+            rotationCoordinator = nil
+            let s = session
+            session = nil
+            queue.async { s?.stopRunning() }
         }
-        session.addInput(input)
-        session.addOutput(output)
-        output.setMetadataObjectsDelegate(self, queue: .main)
-        output.metadataObjectTypes = output.availableMetadataObjectTypes.contains(.qr) ? [.qr] : []
-        session.commitConfiguration()
 
-        let layer = AVCaptureVideoPreviewLayer(session: session)
-        layer.videoGravity = .resizeAspectFill
-        self.layer.insertSublayer(layer, at: 0)
-        previewLayer = layer
-        setNeedsLayout()
-
-        // Pause while the app is in the background (iOS stops the camera anyway) and resume on return.
-        let center = NotificationCenter.default
-        observers.append(center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
-            self?.sessionQueue.async { self?.session.stopRunning() }
-        })
-        observers.append(center.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { [weak self] _ in
-            guard let self, !self.disposed else { return }
-            self.sessionQueue.async { self.session.startRunning() }
-        })
-        sessionQueue.async { [session] in session.startRunning() }
-    }
-
-    private func showMessage(_ text: String) {
-        let label = UILabel()
-        label.text = text
-        label.textColor = UIColor(white: 1, alpha: 0.85)
-        label.font = .preferredFont(forTextStyle: .body)
-        label.adjustsFontForContentSizeCategory = true
-        label.numberOfLines = 0
-        label.textAlignment = .center
-        label.translatesAutoresizingMaskIntoConstraints = false
-        backgroundColor = UIColor(red: 0x1F / 255, green: 0x21 / 255, blue: 0x42 / 255, alpha: 1)
-        addSubview(label)
-        NSLayoutConstraint.activate([
-            label.centerXAnchor.constraint(equalTo: centerXAnchor),
-            label.centerYAnchor.constraint(equalTo: centerYAnchor),
-            label.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor, constant: 24),
-            label.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -24),
-        ])
-    }
-
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        previewLayer?.frame = bounds
-    }
-
-    func metadataOutput(_ output: AVCaptureMetadataOutput, didOutput metadataObjects: [AVMetadataObject], from connection: AVCaptureConnection) {
-        guard !disposed else { return }
-        for case let code as AVMetadataMachineReadableCodeObject in metadataObjects {
-            guard let text = code.stringValue else { continue }
-            // The same code is seen many times a second: report it once (again after a pause).
-            if text == lastCode && Date().timeIntervalSince(lastCodeAt) < 2 { continue }
-            lastCode = text
-            lastCodeAt = Date()
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-            onCode(text)
+        func metadataOutput(
+            _ output: AVCaptureMetadataOutput,
+            didOutput metadataObjects: [AVMetadataObject],
+            from connection: AVCaptureConnection
+        ) {
+            guard active,
+                  let qr = metadataObjects.first as? AVMetadataMachineReadableCodeObject,
+                  let value = qr.stringValue,
+                  !value.isEmpty
+            else { return }
+            onResult(value)
         }
     }
+}
 
-    func dispose() {
-        guard !disposed else { return }
-        disposed = true
-        observers.forEach { NotificationCenter.default.removeObserver($0) }
-        observers.removeAll()
-        sessionQueue.async { [session] in
-            if session.isRunning { session.stopRunning() }
-        }
+final class QrPreviewUIView: UIView {
+    override class var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
+    var previewLayer: AVCaptureVideoPreviewLayer { layer as! AVCaptureVideoPreviewLayer }
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        backgroundColor = UIColor(red: 0x10 / 255.0, green: 0x11 / 255.0, blue: 0x24 / 255.0, alpha: 1)
     }
 
-    deinit { dispose() }
+    required init?(coder: NSCoder) { fatalError() }
 }

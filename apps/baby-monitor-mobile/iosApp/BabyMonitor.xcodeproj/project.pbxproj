@@ -1,0 +1,1029 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00356418FB6B03D3F1FC7AAC /* PlatformTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D254B55ED0E4E5E7FEC65292 /* PlatformTests.swift */; };
+		0450B81E2C3B7D66DC01D161 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 065A718CF72B95EAAF82F6D4 /* Formatters.swift */; };
+		092BCF58082D7375DD949580 /* RtcPeer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 862394542D842999731C414B /* RtcPeer.swift */; };
+		105DA44B82A57F540ABBA9D0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F4F38BB6D34065CC9F9B1D31 /* PrivacyInfo.xcprivacy */; };
+		1200714089A72B7A85DF8BFE /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8FE75F49301AD44EB0D3A81 /* SoundPlayer.swift */; };
+		1653D02546C682A84B7488FB /* SetupViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CA0AC10F269B28947ACD61C /* SetupViews.swift */; };
+		1C6A8CEA9334EEEC41686EE2 /* DeviceKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF3A5DBE417A01A8A5C135A7 /* DeviceKeys.swift */; };
+		1D91607E041FAB064EDB5466 /* NurserySessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC69971D04223AB6D017AFBE /* NurserySessionView.swift */; };
+		267947D131C7D0941281428E /* alarm.caf in Resources */ = {isa = PBXBuildFile; fileRef = 5288AE400B5DCB55C7CB9040 /* alarm.caf */; };
+		2A56514A4943E44BB558A119 /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0084F3C49D389B86DE349916 /* Storage.swift */; };
+		324A88015887C1F37537D8B5 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EAD2AAD4D6C32C801B4DDC54 /* AVFoundation.framework */; };
+		336F54F45B2009F15B2F76F1 /* BabyMonitorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF6F4579E57B6669F4B2FF4 /* BabyMonitorApp.swift */; };
+		39923A167165C7E27D646986 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA0930FF04DD860AB7CDCD78 /* UserNotifications.framework */; };
+		3E9237E157D6ECBA35D3E096 /* Strings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79584AE811B45FB99F365185 /* Strings.swift */; };
+		3F9F8B84AA8540E18A6DF854 /* FlowObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FD0962509E277A04C649E40 /* FlowObserver.swift */; };
+		44DEE626E65FF6EEDFD6B13F /* Permissions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 389AB6B2A4556ED165AF78C7 /* Permissions.swift */; };
+		465DA8F868D9A7D2D926B59F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60469C885C49832FE68E3276 /* Theme.swift */; };
+		500DAB044D53B6C5F0A54A89 /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EA1459122E598A4A80E6D3B /* Log.swift */; };
+		5140C619CFC3B56F99E8DCFB /* TensorFlowLiteC.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = E1B7850B8ABF1B941C3D861F /* TensorFlowLiteC.xcframework */; };
+		58BB112FD47391C54731D89F /* BabyMonitorLiveActivityBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E92C745657547372E3A6C95 /* BabyMonitorLiveActivityBundle.swift */; };
+		5D0F9A3D7840EADF23B47AC5 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = BE18AD92894528A2F39B3912 /* AppIcon.icon */; };
+		671F4741F078087BB229593E /* BabyMonitorActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C7F24E314E1B911CD60B44A /* BabyMonitorActivityAttributes.swift */; };
+		6F2E7B963C1A5628549CA6BB /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D69C02F06E1D331AD12432C /* Notifier.swift */; };
+		77C5A4FFB2D18D717E9A2554 /* ParentSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3582537D3EA698C32B4835C8 /* ParentSessionView.swift */; };
+		7938568ABA086B89F39993B8 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FE0B382B0E365A4E2FEC118 /* Haptics.swift */; };
+		79D10AFB374194D0848E1D27 /* BabyMonitorActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C7F24E314E1B911CD60B44A /* BabyMonitorActivityAttributes.swift */; };
+		7EA1CAE8476540296CC523C4 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51A70CEF6B073DBBA195B841 /* Components.swift */; };
+		8D498801E9BB4A64A21E8736 /* WebRtcMedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9FCD253A0AD78F1632256F6 /* WebRtcMedia.swift */; };
+		8E75DF283F2F6E06BD996FFF /* PlainOssUI in Frameworks */ = {isa = PBXBuildFile; productRef = 3DA533D592E5301E79B4326C /* PlainOssUI */; };
+		8F6B09A16E12F39A1CF4C0B6 /* ActivityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF260513B10C6CB4E7E3F6E5 /* ActivityKit.framework */; };
+		9481116F8C76E33BA5D978E4 /* PlainOssSnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 818680512FEEA5993F1E533E /* PlainOssSnapshotTesting */; };
+		94E0E25D4BFCE9BFE13EC38C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8EDBCBEE69C8F7F5B4AC0EB5 /* Assets.xcassets */; };
+		9BD5FE86E5546E81E60AC1BB /* Network.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0769C710BA46D2C1C4BA3C35 /* Network.framework */; };
+		9DA58920E48771F5758DD139 /* VideoPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C770B7BA2D314BE855C932F9 /* VideoPlayerView.swift */; };
+		9DBD924DD47D142B94AF22CC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 196EDC2519016137E8239853 /* PrivacyInfo.xcprivacy */; };
+		9F4C0DC85D9FA88192274BE0 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 27A846A707807720F49B6480 /* Localizable.xcstrings */; };
+		9F951FD2071561CB4EAA14CB /* AudioSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 730210144C010E67D52CFD4F /* AudioSessionManager.swift */; };
+		A4B01C965B4E20D47A62BEB4 /* IosPlatform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82E805715ED076B1D042D244 /* IosPlatform.swift */; };
+		A9FCCFCF3AB0100792031AF2 /* HomeAndSettingsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 914E482A8C31BDC72BDC0E34 /* HomeAndSettingsViews.swift */; };
+		B3BE74DDD8C781496E57AF3A /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 31F3250FCAB592227A628C10 /* Security.framework */; };
+		B4F074F8F4236C6B2124AC01 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B62D06761075C53BE0D9FDE9 /* LiveActivityManager.swift */; };
+		B7B7C904138474C58C174D30 /* NurseryMic.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1472EB19FD0A698668C89BA /* NurseryMic.swift */; };
+		B82C057CFB70E18B2D5E7494 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E94D36DAA9723EB1460824B7 /* InfoPlist.xcstrings */; };
+		C09931C5744E8C1EA528D682 /* BabyMonitorLiveActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4914DBDF1BE9C7E518C80523 /* BabyMonitorLiveActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C8D4ED54F713C4E3DD938F75 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 69CBF9364DF260ED0611623F /* InfoPlist.xcstrings */; };
+		CA8584FD3CF31B2D46F5D928 /* LiveKitWebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = 277C6F26072698F3A2CF19D1 /* LiveKitWebRTC */; };
+		CE8CCAB62B2B30F6AE29FB27 /* SessionHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C6348A4A69D1A61403ECA1E /* SessionHost.swift */; };
+		E8DDA3DD962F5DCBB176C0DF /* yamnet.tflite in Resources */ = {isa = PBXBuildFile; fileRef = 5911E1B1DFDE35011DEB5FD8 /* yamnet.tflite */; };
+		EAF805B29B04602C753A0C4B /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0583D43193F409194C4009BD /* WidgetKit.framework */; };
+		ECEB1C1C6FE5AF9BE40871DF /* CameraSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B68E79FD1587EFF67928C09 /* CameraSource.swift */; };
+		EE4CD0304A451F4354A06B00 /* YamnetClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3FAF64299CDB609329F0F29 /* YamnetClassifier.swift */; };
+		F4107EC253CECC52DA8C1FFA /* Illustrations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E75B33F34E89E8F4D76C1D8 /* Illustrations.swift */; };
+		FB734E8EDE02CED7B8657742 /* SnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76045B8BDAEBCA9BC89E8774 /* SnapshotTests.swift */; };
+		FCC3F170F5796813293C00E6 /* QrScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A616FCB21ED2420A09D85251 /* QrScannerView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		58D3C58CC4C6CDF6C7F2CC34 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 74A4D09E44DC3F3A9D9DFDB2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A6DD33BEC96AFD4377AC3FF9;
+			remoteInfo = BabyMonitorLiveActivity;
+		};
+		832727B5F376BDA06F9EA36E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 74A4D09E44DC3F3A9D9DFDB2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2B35245CA38D1E76B0B7B3E5;
+			remoteInfo = BabyMonitor;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		BD011D8883554EA669028523 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C09931C5744E8C1EA528D682 /* BabyMonitorLiveActivity.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0084F3C49D389B86DE349916 /* Storage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storage.swift; sourceTree = "<group>"; };
+		0583D43193F409194C4009BD /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		065A718CF72B95EAAF82F6D4 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+		0769C710BA46D2C1C4BA3C35 /* Network.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Network.framework; path = System/Library/Frameworks/Network.framework; sourceTree = SDKROOT; };
+		0C6348A4A69D1A61403ECA1E /* SessionHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionHost.swift; sourceTree = "<group>"; };
+		196EDC2519016137E8239853 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		1E75B33F34E89E8F4D76C1D8 /* Illustrations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Illustrations.swift; sourceTree = "<group>"; };
+		20FEC7FD7716F1FF4B8CA74B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		27A846A707807720F49B6480 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		2FD0962509E277A04C649E40 /* FlowObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowObserver.swift; sourceTree = "<group>"; };
+		31F3250FCAB592227A628C10 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		3498932279A6BB453D857DB8 /* ios-foundation */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "ios-foundation"; path = "../../../packages/ios-foundation"; sourceTree = SOURCE_ROOT; };
+		3582537D3EA698C32B4835C8 /* ParentSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentSessionView.swift; sourceTree = "<group>"; };
+		389AB6B2A4556ED165AF78C7 /* Permissions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Permissions.swift; sourceTree = "<group>"; };
+		3C7F24E314E1B911CD60B44A /* BabyMonitorActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BabyMonitorActivityAttributes.swift; sourceTree = "<group>"; };
+		3FE0B382B0E365A4E2FEC118 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		4914DBDF1BE9C7E518C80523 /* BabyMonitorLiveActivity.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = BabyMonitorLiveActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4E92C745657547372E3A6C95 /* BabyMonitorLiveActivityBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BabyMonitorLiveActivityBundle.swift; sourceTree = "<group>"; };
+		51A70CEF6B073DBBA195B841 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		5288AE400B5DCB55C7CB9040 /* alarm.caf */ = {isa = PBXFileReference; path = alarm.caf; sourceTree = "<group>"; };
+		5911E1B1DFDE35011DEB5FD8 /* yamnet.tflite */ = {isa = PBXFileReference; path = yamnet.tflite; sourceTree = "<group>"; };
+		5EA1459122E598A4A80E6D3B /* Log.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Log.swift; sourceTree = "<group>"; };
+		60469C885C49832FE68E3276 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		69CBF9364DF260ED0611623F /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		6B68E79FD1587EFF67928C09 /* CameraSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraSource.swift; sourceTree = "<group>"; };
+		6CA0AC10F269B28947ACD61C /* SetupViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupViews.swift; sourceTree = "<group>"; };
+		730210144C010E67D52CFD4F /* AudioSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionManager.swift; sourceTree = "<group>"; };
+		76045B8BDAEBCA9BC89E8774 /* SnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotTests.swift; sourceTree = "<group>"; };
+		79584AE811B45FB99F365185 /* Strings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Strings.swift; sourceTree = "<group>"; };
+		82E805715ED076B1D042D244 /* IosPlatform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IosPlatform.swift; sourceTree = "<group>"; };
+		862394542D842999731C414B /* RtcPeer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RtcPeer.swift; sourceTree = "<group>"; };
+		8AF6F4579E57B6669F4B2FF4 /* BabyMonitorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BabyMonitorApp.swift; sourceTree = "<group>"; };
+		8D69C02F06E1D331AD12432C /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
+		8EDBCBEE69C8F7F5B4AC0EB5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		914E482A8C31BDC72BDC0E34 /* HomeAndSettingsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeAndSettingsViews.swift; sourceTree = "<group>"; };
+		A616FCB21ED2420A09D85251 /* QrScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QrScannerView.swift; sourceTree = "<group>"; };
+		AF260513B10C6CB4E7E3F6E5 /* ActivityKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ActivityKit.framework; path = System/Library/Frameworks/ActivityKit.framework; sourceTree = SDKROOT; };
+		B62D06761075C53BE0D9FDE9 /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
+		B9FCD253A0AD78F1632256F6 /* WebRtcMedia.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebRtcMedia.swift; sourceTree = "<group>"; };
+		BE18AD92894528A2F39B3912 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		C1472EB19FD0A698668C89BA /* NurseryMic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NurseryMic.swift; sourceTree = "<group>"; };
+		C2943ABAB758A44DE2BE0A12 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C3FAF64299CDB609329F0F29 /* YamnetClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YamnetClassifier.swift; sourceTree = "<group>"; };
+		C770B7BA2D314BE855C932F9 /* VideoPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlayerView.swift; sourceTree = "<group>"; };
+		D1410D03836DF872B9A36E82 /* BabyMonitor.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BabyMonitor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D254B55ED0E4E5E7FEC65292 /* PlatformTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformTests.swift; sourceTree = "<group>"; };
+		D8FE75F49301AD44EB0D3A81 /* SoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPlayer.swift; sourceTree = "<group>"; };
+		E1B7850B8ABF1B941C3D861F /* TensorFlowLiteC.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = TensorFlowLiteC.xcframework; path = Vendor/TensorFlowLiteC.xcframework; sourceTree = "<group>"; };
+		E94D36DAA9723EB1460824B7 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		EAD2AAD4D6C32C801B4DDC54 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		EF3A5DBE417A01A8A5C135A7 /* DeviceKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceKeys.swift; sourceTree = "<group>"; };
+		F4F38BB6D34065CC9F9B1D31 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F880ACC37F1433CD5B2FD60F /* BabyMonitorTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BabyMonitorTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA0930FF04DD860AB7CDCD78 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
+		FC69971D04223AB6D017AFBE /* NurserySessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NurserySessionView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		07416F71457CD5A0E7A40CA4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F6B09A16E12F39A1CF4C0B6 /* ActivityKit.framework in Frameworks */,
+				EAF805B29B04602C753A0C4B /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D48EB84D7DD3600357D9940E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9481116F8C76E33BA5D978E4 /* PlainOssSnapshotTesting in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F125A795D8408E712D332EA5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E75DF283F2F6E06BD996FFF /* PlainOssUI in Frameworks */,
+				CA8584FD3CF31B2D46F5D928 /* LiveKitWebRTC in Frameworks */,
+				5140C619CFC3B56F99E8DCFB /* TensorFlowLiteC.xcframework in Frameworks */,
+				324A88015887C1F37537D8B5 /* AVFoundation.framework in Frameworks */,
+				9BD5FE86E5546E81E60AC1BB /* Network.framework in Frameworks */,
+				39923A167165C7E27D646986 /* UserNotifications.framework in Frameworks */,
+				B3BE74DDD8C781496E57AF3A /* Security.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		040FBB120B6CB4FDE0E9504A /* main */ = {
+			isa = PBXGroup;
+			children = (
+				E32C759FB81AE125071F607B /* assets */,
+			);
+			path = main;
+			sourceTree = "<group>";
+		};
+		1D779FBDFEA9BCF3F76ADA3E /* BabyMonitorLiveActivity */ = {
+			isa = PBXGroup;
+			children = (
+				4E92C745657547372E3A6C95 /* BabyMonitorLiveActivityBundle.swift */,
+				C2943ABAB758A44DE2BE0A12 /* Info.plist */,
+				E94D36DAA9723EB1460824B7 /* InfoPlist.xcstrings */,
+				196EDC2519016137E8239853 /* PrivacyInfo.xcprivacy */,
+			);
+			path = BabyMonitorLiveActivity;
+			sourceTree = "<group>";
+		};
+		2B5548980551457A98D7CA0E /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A616FCB21ED2420A09D85251 /* QrScannerView.swift */,
+				C770B7BA2D314BE855C932F9 /* VideoPlayerView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		339F2260412F1DE418D753BA /* App */ = {
+			isa = PBXGroup;
+			children = (
+				8AF6F4579E57B6669F4B2FF4 /* BabyMonitorApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		3508C6779A341BDD884D87A0 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				5288AE400B5DCB55C7CB9040 /* alarm.caf */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		483C2846C600431D7F3F0288 /* androidApp */ = {
+			isa = PBXGroup;
+			children = (
+				EC43BAA9ECFAC903D09D0809 /* src */,
+			);
+			path = androidApp;
+			sourceTree = "<group>";
+		};
+		4ED3578335580C9C6C111E74 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				51A70CEF6B073DBBA195B841 /* Components.swift */,
+				2FD0962509E277A04C649E40 /* FlowObserver.swift */,
+				065A718CF72B95EAAF82F6D4 /* Formatters.swift */,
+				914E482A8C31BDC72BDC0E34 /* HomeAndSettingsViews.swift */,
+				1E75B33F34E89E8F4D76C1D8 /* Illustrations.swift */,
+				FC69971D04223AB6D017AFBE /* NurserySessionView.swift */,
+				3582537D3EA698C32B4835C8 /* ParentSessionView.swift */,
+				6CA0AC10F269B28947ACD61C /* SetupViews.swift */,
+				79584AE811B45FB99F365185 /* Strings.swift */,
+				60469C885C49832FE68E3276 /* Theme.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		6BDF87684E7451C6438513D2 /* SharedLiveActivity */ = {
+			isa = PBXGroup;
+			children = (
+				3C7F24E314E1B911CD60B44A /* BabyMonitorActivityAttributes.swift */,
+			);
+			path = SharedLiveActivity;
+			sourceTree = "<group>";
+		};
+		866A34CE5FE1200196EE10AE /* baby-monitor-mobile */ = {
+			isa = PBXGroup;
+			children = (
+				483C2846C600431D7F3F0288 /* androidApp */,
+			);
+			name = "baby-monitor-mobile";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		88E110E0E64BBF94E9F1D3C1 /* Platform */ = {
+			isa = PBXGroup;
+			children = (
+				EF3A5DBE417A01A8A5C135A7 /* DeviceKeys.swift */,
+				3FE0B382B0E365A4E2FEC118 /* Haptics.swift */,
+				82E805715ED076B1D042D244 /* IosPlatform.swift */,
+				B62D06761075C53BE0D9FDE9 /* LiveActivityManager.swift */,
+				5EA1459122E598A4A80E6D3B /* Log.swift */,
+				8D69C02F06E1D331AD12432C /* Notifier.swift */,
+				389AB6B2A4556ED165AF78C7 /* Permissions.swift */,
+				0C6348A4A69D1A61403ECA1E /* SessionHost.swift */,
+				0084F3C49D389B86DE349916 /* Storage.swift */,
+			);
+			path = Platform;
+			sourceTree = "<group>";
+		};
+		8FB1A4ABD0EA2776AD461CED /* Media */ = {
+			isa = PBXGroup;
+			children = (
+				730210144C010E67D52CFD4F /* AudioSessionManager.swift */,
+				6B68E79FD1587EFF67928C09 /* CameraSource.swift */,
+				C1472EB19FD0A698668C89BA /* NurseryMic.swift */,
+				862394542D842999731C414B /* RtcPeer.swift */,
+				D8FE75F49301AD44EB0D3A81 /* SoundPlayer.swift */,
+				B9FCD253A0AD78F1632256F6 /* WebRtcMedia.swift */,
+				C3FAF64299CDB609329F0F29 /* YamnetClassifier.swift */,
+			);
+			path = Media;
+			sourceTree = "<group>";
+		};
+		9020246A3A56E6BF2485FD5C /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				AF260513B10C6CB4E7E3F6E5 /* ActivityKit.framework */,
+				EAD2AAD4D6C32C801B4DDC54 /* AVFoundation.framework */,
+				0769C710BA46D2C1C4BA3C35 /* Network.framework */,
+				31F3250FCAB592227A628C10 /* Security.framework */,
+				E1B7850B8ABF1B941C3D861F /* TensorFlowLiteC.xcframework */,
+				FA0930FF04DD860AB7CDCD78 /* UserNotifications.framework */,
+				0583D43193F409194C4009BD /* WidgetKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		976CCC03DF242A53620E08E8 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				3498932279A6BB453D857DB8 /* ios-foundation */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		A38430D0E7D700E66CA34D32 = {
+			isa = PBXGroup;
+			children = (
+				866A34CE5FE1200196EE10AE /* baby-monitor-mobile */,
+				DCA6579D2D10E69886D8ECFA /* BabyMonitor */,
+				1D779FBDFEA9BCF3F76ADA3E /* BabyMonitorLiveActivity */,
+				E952CFA0FAF1ACE8C649E923 /* BabyMonitorTests */,
+				976CCC03DF242A53620E08E8 /* Packages */,
+				6BDF87684E7451C6438513D2 /* SharedLiveActivity */,
+				9020246A3A56E6BF2485FD5C /* Frameworks */,
+				D4C1248BF0D311EF9DF2731C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D4C1248BF0D311EF9DF2731C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D1410D03836DF872B9A36E82 /* BabyMonitor.app */,
+				4914DBDF1BE9C7E518C80523 /* BabyMonitorLiveActivity.appex */,
+				F880ACC37F1433CD5B2FD60F /* BabyMonitorTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DCA6579D2D10E69886D8ECFA /* BabyMonitor */ = {
+			isa = PBXGroup;
+			children = (
+				BE18AD92894528A2F39B3912 /* AppIcon.icon */,
+				8EDBCBEE69C8F7F5B4AC0EB5 /* Assets.xcassets */,
+				20FEC7FD7716F1FF4B8CA74B /* Info.plist */,
+				69CBF9364DF260ED0611623F /* InfoPlist.xcstrings */,
+				27A846A707807720F49B6480 /* Localizable.xcstrings */,
+				F4F38BB6D34065CC9F9B1D31 /* PrivacyInfo.xcprivacy */,
+				339F2260412F1DE418D753BA /* App */,
+				8FB1A4ABD0EA2776AD461CED /* Media */,
+				88E110E0E64BBF94E9F1D3C1 /* Platform */,
+				3508C6779A341BDD884D87A0 /* Resources */,
+				4ED3578335580C9C6C111E74 /* UI */,
+				2B5548980551457A98D7CA0E /* Views */,
+			);
+			path = BabyMonitor;
+			sourceTree = "<group>";
+		};
+		E32C759FB81AE125071F607B /* assets */ = {
+			isa = PBXGroup;
+			children = (
+				EE05772864AF8B2DAAC9E966 /* yamnet */,
+			);
+			path = assets;
+			sourceTree = "<group>";
+		};
+		E952CFA0FAF1ACE8C649E923 /* BabyMonitorTests */ = {
+			isa = PBXGroup;
+			children = (
+				D254B55ED0E4E5E7FEC65292 /* PlatformTests.swift */,
+				76045B8BDAEBCA9BC89E8774 /* SnapshotTests.swift */,
+			);
+			path = BabyMonitorTests;
+			sourceTree = "<group>";
+		};
+		EC43BAA9ECFAC903D09D0809 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				040FBB120B6CB4FDE0E9504A /* main */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		EE05772864AF8B2DAAC9E966 /* yamnet */ = {
+			isa = PBXGroup;
+			children = (
+				5911E1B1DFDE35011DEB5FD8 /* yamnet.tflite */,
+			);
+			path = yamnet;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0E6ABE758C352CF171790451 /* BabyMonitorTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E97F51B0550FB61F75B632ED /* Build configuration list for PBXNativeTarget "BabyMonitorTests" */;
+			buildPhases = (
+				DB65E24A0DB64899193B0368 /* Sources */,
+				D48EB84D7DD3600357D9940E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F8658E911F83FD8496558631 /* PBXTargetDependency */,
+			);
+			name = BabyMonitorTests;
+			packageProductDependencies = (
+				818680512FEEA5993F1E533E /* PlainOssSnapshotTesting */,
+			);
+			productName = BabyMonitorTests;
+			productReference = F880ACC37F1433CD5B2FD60F /* BabyMonitorTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		2B35245CA38D1E76B0B7B3E5 /* BabyMonitor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D5D441D25EC2942C8A3697E6 /* Build configuration list for PBXNativeTarget "BabyMonitor" */;
+			buildPhases = (
+				1F07EB88746231E86B644E1E /* Build BabyMonitorShared */,
+				01EE633784D760CD4D825D0F /* Sources */,
+				19C90DA23F4979F809C2193E /* Resources */,
+				F125A795D8408E712D332EA5 /* Frameworks */,
+				BD011D8883554EA669028523 /* Embed Foundation Extensions */,
+				F913A80A6C78282E5B624134 /* Debug ATS Local Networking */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				17F58AC7099F01D2332FD128 /* PBXTargetDependency */,
+			);
+			name = BabyMonitor;
+			packageProductDependencies = (
+				3DA533D592E5301E79B4326C /* PlainOssUI */,
+				277C6F26072698F3A2CF19D1 /* LiveKitWebRTC */,
+			);
+			productName = BabyMonitor;
+			productReference = D1410D03836DF872B9A36E82 /* BabyMonitor.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A6DD33BEC96AFD4377AC3FF9 /* BabyMonitorLiveActivity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 19266988465D18FA436E1CED /* Build configuration list for PBXNativeTarget "BabyMonitorLiveActivity" */;
+			buildPhases = (
+				570D2D32957950943FF8F525 /* Sources */,
+				5BF692013D9B3EF388FD533E /* Resources */,
+				07416F71457CD5A0E7A40CA4 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BabyMonitorLiveActivity;
+			packageProductDependencies = (
+			);
+			productName = BabyMonitorLiveActivity;
+			productReference = 4914DBDF1BE9C7E518C80523 /* BabyMonitorLiveActivity.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		74A4D09E44DC3F3A9D9DFDB2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					0E6ABE758C352CF171790451 = {
+						DevelopmentTeam = "";
+					};
+					2B35245CA38D1E76B0B7B3E5 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					A6DD33BEC96AFD4377AC3FF9 = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = 67068225983E5CEF05A188C8 /* Build configuration list for PBXProject "BabyMonitor" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				ar,
+				bn,
+				de,
+				en,
+				es,
+				fr,
+				hi,
+				id,
+				it,
+				ja,
+				ko,
+				mr,
+				pt,
+				"pt-BR",
+				"pt-PT",
+				ru,
+				ta,
+				te,
+				tr,
+				ur,
+				vi,
+				"zh-Hans",
+				"zh-Hant",
+			);
+			mainGroup = A38430D0E7D700E66CA34D32;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D3789F224AA809D14F965B8F /* XCRemoteSwiftPackageReference "webrtc-xcframework" */,
+				9ECDF50469C2EDDB7DD04C64 /* XCLocalSwiftPackageReference "../../../packages/ios-foundation" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D4C1248BF0D311EF9DF2731C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2B35245CA38D1E76B0B7B3E5 /* BabyMonitor */,
+				A6DD33BEC96AFD4377AC3FF9 /* BabyMonitorLiveActivity */,
+				0E6ABE758C352CF171790451 /* BabyMonitorTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		19C90DA23F4979F809C2193E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D0F9A3D7840EADF23B47AC5 /* AppIcon.icon in Resources */,
+				94E0E25D4BFCE9BFE13EC38C /* Assets.xcassets in Resources */,
+				C8D4ED54F713C4E3DD938F75 /* InfoPlist.xcstrings in Resources */,
+				9F4C0DC85D9FA88192274BE0 /* Localizable.xcstrings in Resources */,
+				105DA44B82A57F540ABBA9D0 /* PrivacyInfo.xcprivacy in Resources */,
+				267947D131C7D0941281428E /* alarm.caf in Resources */,
+				E8DDA3DD962F5DCBB176C0DF /* yamnet.tflite in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5BF692013D9B3EF388FD533E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B82C057CFB70E18B2D5E7494 /* InfoPlist.xcstrings in Resources */,
+				9DBD924DD47D142B94AF22CC /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		1F07EB88746231E86B644E1E /* Build BabyMonitorShared */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build BabyMonitorShared";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "\"$SRCROOT/scripts/build-kotlin-framework.sh\"\n";
+		};
+		F913A80A6C78282E5B624134 /* Debug ATS Local Networking */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Debug ATS Local Networking";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "# Plain http to local hosts (wrangler dev) only in Debug; Release ships without ATS exceptions.\nif [ \"$CONFIGURATION\" = \"Debug\" ]; then\n  PLIST=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\n  /usr/libexec/PlistBuddy -c \"Delete :NSAppTransportSecurity\" \"$PLIST\" 2>/dev/null || true\n  /usr/libexec/PlistBuddy -c \"Add :NSAppTransportSecurity dict\" \"$PLIST\"\n  /usr/libexec/PlistBuddy -c \"Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true\" \"$PLIST\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		01EE633784D760CD4D825D0F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9F951FD2071561CB4EAA14CB /* AudioSessionManager.swift in Sources */,
+				671F4741F078087BB229593E /* BabyMonitorActivityAttributes.swift in Sources */,
+				336F54F45B2009F15B2F76F1 /* BabyMonitorApp.swift in Sources */,
+				ECEB1C1C6FE5AF9BE40871DF /* CameraSource.swift in Sources */,
+				7EA1CAE8476540296CC523C4 /* Components.swift in Sources */,
+				1C6A8CEA9334EEEC41686EE2 /* DeviceKeys.swift in Sources */,
+				3F9F8B84AA8540E18A6DF854 /* FlowObserver.swift in Sources */,
+				0450B81E2C3B7D66DC01D161 /* Formatters.swift in Sources */,
+				7938568ABA086B89F39993B8 /* Haptics.swift in Sources */,
+				A9FCCFCF3AB0100792031AF2 /* HomeAndSettingsViews.swift in Sources */,
+				F4107EC253CECC52DA8C1FFA /* Illustrations.swift in Sources */,
+				A4B01C965B4E20D47A62BEB4 /* IosPlatform.swift in Sources */,
+				B4F074F8F4236C6B2124AC01 /* LiveActivityManager.swift in Sources */,
+				500DAB044D53B6C5F0A54A89 /* Log.swift in Sources */,
+				6F2E7B963C1A5628549CA6BB /* Notifier.swift in Sources */,
+				B7B7C904138474C58C174D30 /* NurseryMic.swift in Sources */,
+				1D91607E041FAB064EDB5466 /* NurserySessionView.swift in Sources */,
+				77C5A4FFB2D18D717E9A2554 /* ParentSessionView.swift in Sources */,
+				44DEE626E65FF6EEDFD6B13F /* Permissions.swift in Sources */,
+				FCC3F170F5796813293C00E6 /* QrScannerView.swift in Sources */,
+				092BCF58082D7375DD949580 /* RtcPeer.swift in Sources */,
+				CE8CCAB62B2B30F6AE29FB27 /* SessionHost.swift in Sources */,
+				1653D02546C682A84B7488FB /* SetupViews.swift in Sources */,
+				1200714089A72B7A85DF8BFE /* SoundPlayer.swift in Sources */,
+				2A56514A4943E44BB558A119 /* Storage.swift in Sources */,
+				3E9237E157D6ECBA35D3E096 /* Strings.swift in Sources */,
+				465DA8F868D9A7D2D926B59F /* Theme.swift in Sources */,
+				9DA58920E48771F5758DD139 /* VideoPlayerView.swift in Sources */,
+				8D498801E9BB4A64A21E8736 /* WebRtcMedia.swift in Sources */,
+				EE4CD0304A451F4354A06B00 /* YamnetClassifier.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		570D2D32957950943FF8F525 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				79D10AFB374194D0848E1D27 /* BabyMonitorActivityAttributes.swift in Sources */,
+				58BB112FD47391C54731D89F /* BabyMonitorLiveActivityBundle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB65E24A0DB64899193B0368 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00356418FB6B03D3F1FC7AAC /* PlatformTests.swift in Sources */,
+				FB734E8EDE02CED7B8657742 /* SnapshotTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		17F58AC7099F01D2332FD128 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A6DD33BEC96AFD4377AC3FF9 /* BabyMonitorLiveActivity */;
+			targetProxy = 58D3C58CC4C6CDF6C7F2CC34 /* PBXContainerItemProxy */;
+		};
+		F8658E911F83FD8496558631 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2B35245CA38D1E76B0B7B3E5 /* BabyMonitor */;
+			targetProxy = 832727B5F376BDA06F9EA36E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0A7F15D86D78EB649DE9BB29 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		27BDD2867AEA3560C24167E0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.babymonitor.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BabyMonitor.app/BabyMonitor";
+			};
+			name = Release;
+		};
+		56EEBE84B624B278742420C4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				BM_SERVER_URL = "https://babymonitor.plainoss.app";
+				CODE_SIGN_ENTITLEMENTS = BabyMonitor/BabyMonitor.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+					"\"Vendor\"",
+				);
+				INFOPLIST_FILE = BabyMonitor/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					BabyMonitorShared,
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.babymonitor;
+				PRODUCT_NAME = BabyMonitor;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		5A0BA4930717E40F03A3C3B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = BabyMonitorLiveActivity/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.babymonitor.LiveActivity;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5C7BBD45E1366721EAED4EE9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = BabyMonitorLiveActivity/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.babymonitor.LiveActivity;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		659EFA9B37258489AE6BF5E8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.babymonitor.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BabyMonitor.app/BabyMonitor";
+			};
+			name = Debug;
+		};
+		71EF2785A50BF71507381895 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		99147E5FB331101C578A9FB6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				BM_SERVER_URL = "https://babymonitor.plainoss.app";
+				"BM_SERVER_URL[sdk=iphonesimulator*]" = "http://localhost:8787";
+				CODE_SIGN_ENTITLEMENTS = BabyMonitor/BabyMonitor.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+					"\"Vendor\"",
+				);
+				INFOPLIST_FILE = BabyMonitor/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					BabyMonitorShared,
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.babymonitor;
+				PRODUCT_NAME = BabyMonitor;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		19266988465D18FA436E1CED /* Build configuration list for PBXNativeTarget "BabyMonitorLiveActivity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A0BA4930717E40F03A3C3B4 /* Debug */,
+				5C7BBD45E1366721EAED4EE9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		67068225983E5CEF05A188C8 /* Build configuration list for PBXProject "BabyMonitor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				71EF2785A50BF71507381895 /* Debug */,
+				0A7F15D86D78EB649DE9BB29 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D5D441D25EC2942C8A3697E6 /* Build configuration list for PBXNativeTarget "BabyMonitor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				99147E5FB331101C578A9FB6 /* Debug */,
+				56EEBE84B624B278742420C4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E97F51B0550FB61F75B632ED /* Build configuration list for PBXNativeTarget "BabyMonitorTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				659EFA9B37258489AE6BF5E8 /* Debug */,
+				27BDD2867AEA3560C24167E0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		9ECDF50469C2EDDB7DD04C64 /* XCLocalSwiftPackageReference "../../../packages/ios-foundation" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../../../packages/ios-foundation";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D3789F224AA809D14F965B8F /* XCRemoteSwiftPackageReference "webrtc-xcframework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/livekit/webrtc-xcframework";
+			requirement = {
+				kind = exactVersion;
+				version = 144.7559.15;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		277C6F26072698F3A2CF19D1 /* LiveKitWebRTC */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D3789F224AA809D14F965B8F /* XCRemoteSwiftPackageReference "webrtc-xcframework" */;
+			productName = LiveKitWebRTC;
+		};
+		3DA533D592E5301E79B4326C /* PlainOssUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PlainOssUI;
+		};
+		818680512FEEA5993F1E533E /* PlainOssSnapshotTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PlainOssSnapshotTesting;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 74A4D09E44DC3F3A9D9DFDB2 /* Project object */;
+}

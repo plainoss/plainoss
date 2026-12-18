@@ -2,6 +2,7 @@ package app.plainoss.speedometer.ui.float
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,7 +33,6 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -42,25 +43,23 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import app.plainoss.speedometer.R
 import app.plainoss.speedometer.data.FloatShape
 import app.plainoss.speedometer.data.FloatSize
-import app.plainoss.speedometer.resources.Res
-import app.plainoss.speedometer.resources.speak_no_speed
-import app.plainoss.speedometer.ui.format.SpeedFormat
+import app.plainoss.speedometer.format.SpeedFormat
+import app.plainoss.speedometer.gauge.GaugeModel
+import app.plainoss.speedometer.ui.components.AppIcons
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
-import app.plainoss.speedometer.ui.format.uppercase
-import app.plainoss.speedometer.ui.gauge.GaugeModel
+import app.plainoss.speedometer.ui.format.spokenSpeed
 import app.plainoss.speedometer.ui.gauge.SPEED_TWEEN_MS
 import app.plainoss.speedometer.ui.gauge.SpeedBar
 import app.plainoss.speedometer.ui.gauge.animatedSpeed
+import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.NumeralStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
-import org.jetbrains.compose.resources.stringResource
 
 /** Test tag of the Float widget. */
 const val FLOAT_WIDGET_TAG = "float_widget"
@@ -108,16 +107,22 @@ fun FloatWidget(
     val shown = animatedSpeed(model.speed)
     val text = if (model.speed == null) SpeedFormat.BLANK else format.int(shown)
 
+    val reduced = rememberReducedMotion()
+    val bgOpacity = opacity.coerceIn(0.75f, 1f)
     val background by animateColorAsState(
         when {
-            over && round -> colors.red
-            over -> OverBackground
-            else -> PillBackground
+            over && round -> colors.red.copy(alpha = bgOpacity)
+            over -> OverBackground.copy(alpha = bgOpacity)
+            else -> PillBackground.copy(alpha = bgOpacity)
         },
-        tween(SPEED_TWEEN_MS),
+        if (reduced) snap() else tween(SPEED_TWEEN_MS),
         label = "float-bg",
     )
-    val border by animateColorAsState(if (over) colors.red else colors.amber.copy(alpha = 0.7f), tween(SPEED_TWEEN_MS), label = "float-border")
+    val border by animateColorAsState(
+        if (over) colors.red else colors.amber.copy(alpha = 0.7f),
+        if (reduced) snap() else tween(SPEED_TWEEN_MS),
+        label = "float-border",
+    )
     val digitsColor by animateColorAsState(
         when {
             blank -> colors.dim
@@ -125,7 +130,7 @@ fun FloatWidget(
             over -> colors.red
             else -> colors.ink
         },
-        tween(SPEED_TWEEN_MS),
+        if (reduced) snap() else tween(SPEED_TWEEN_MS),
         label = "float-digits",
     )
     val unitColor = when {
@@ -133,9 +138,9 @@ fun FloatWidget(
         over && round -> RoundOverUnit
         else -> colors.muted
     }
-    val lift by animateFloatAsState(if (lifted) 1.06f else 1f, label = "float-lift")
+    val lift by animateFloatAsState(if (lifted) 1.06f else 1f, if (reduced) snap() else tween(140), label = "float-lift")
 
-    val spoken = model.speed?.let { format.spokenSpeed(it, model.unit) } ?: stringResource(Res.string.speak_no_speed)
+    val spoken = model.speed?.let { format.spokenSpeed(it, model.unit) } ?: stringResource(R.string.speak_no_speed)
     val description = if (over) {
         stringResource(R.string.float_widget_description_over, spoken, format.int(model.overBy))
     } else {
@@ -156,8 +161,7 @@ fun FloatWidget(
             .size(w, h)
             // A soft halo drawn only outside the shape: an elevation shadow would show through
             // the see-through body as a dark polygon.
-            .drawBehind { halo(if (lifted) 8.dp.toPx() else 5.dp.toPx(), opacity) }
-            .graphicsLayer { alpha = opacity }
+            .drawBehind { halo(if (lifted) 8.dp.toPx() else 5.dp.toPx(), bgOpacity) }
             .clip(outline)
             .background(background)
             .border(1.5.dp, border, outline)
@@ -170,18 +174,27 @@ fun FloatWidget(
             },
         contentAlignment = Alignment.Center,
     ) {
-        val unit = format.speedSymbol(model.unit).uppercase(format.locale)
+        val unit = format.speedSymbol(model.unit)
         val digits = maxOf(2, text.length)
         if (round) {
             val unitSize = h * 0.15f
             val digitSize = minOf(h * 0.44f, w * 0.74f / (digits * DIGIT_EM))
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                 FixedText(text, digitSize, digitsColor, numeral = true, modifier = Modifier.testTag(FLOAT_DIGITS_TAG))
-                FixedText(unit, unitSize, unitColor, numeral = false, modifier = Modifier.padding(top = 1.dp))
+                Row(
+                    modifier = Modifier.padding(top = 1.dp),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (over) {
+                        Icon(AppIcons.Warning, null, Modifier.size(unitSize), tint = RoundOverUnit)
+                    }
+                    FixedText(unit, unitSize, unitColor, numeral = false)
+                }
             }
         } else {
             val unitSize = h * 0.2f
-            val unitWidth = unitSize * (unit.length * 0.52f) + 4.dp
+            val unitWidth = unitSize * (unit.length * 0.52f) + (if (over) unitSize + 4.dp else 4.dp)
             val digitSize = minOf(h * 0.62f, (w * 0.84f - unitWidth) / (digits * DIGIT_EM))
             Row(
                 Modifier.padding(bottom = 3.dp),
@@ -189,6 +202,9 @@ fun FloatWidget(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 FixedText(text, digitSize, digitsColor, numeral = true, modifier = Modifier.alignByBaseline().testTag(FLOAT_DIGITS_TAG))
+                if (over) {
+                    Icon(AppIcons.Warning, null, Modifier.size(unitSize).align(Alignment.CenterVertically), tint = colors.red)
+                }
                 FixedText(unit, unitSize, unitColor, numeral = false, modifier = Modifier.alignByBaseline())
             }
             SpeedBar(

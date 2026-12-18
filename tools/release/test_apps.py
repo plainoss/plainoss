@@ -74,12 +74,15 @@ class AppsTest(unittest.TestCase):
     def test_ios_cli_formats_baby_monitor_fields(self):
         checks = [
             ("baby-monitor", "gradleFlags", "-Pbm.ios=true\n"),
-            ("baby-monitor", "embeddedFrameworks", "WebRTC.framework\n"),
-            ("baby-monitor", "needsXcodegen", "true\n"),
+            ("baby-monitor", "embeddedFrameworks", "LiveKitWebRTC.framework\n"),
+            ("baby-monitor", "embeddedExtensions", "BabyMonitorLiveActivity.appex\n"),
+            ("baby-monitor", "needsXcodegen", "false\n"),
+            ("baby-monitor", "hasAppstoreListing", "true\n"),
             ("baby-monitor", "preBuildScript", "iosApp/scripts/fetch-tflite.sh\n"),
             ("guitar-tuner", "gradleFlags", "-Ptuner.ios=true\n"),
             ("ar-ruler", "needsXcodegen", "false\n"),
             ("ar-ruler", "embeddedFrameworks", "\n"),
+            ("ar-ruler", "embeddedExtensions", "\n"),
             ("ar-ruler", "preBuildScript", "\n"),
         ]
         for app_name, field, expected in checks:
@@ -89,6 +92,13 @@ class AppsTest(unittest.TestCase):
                     capture_output=True, text=True, env={**os.environ, "RELEASE_APP": app_name}, check=True,
                 )
                 self.assertEqual(result.stdout, expected)
+
+    def test_gradle_checks_do_not_reference_retired_ui_module(self):
+        for name, app in apps.APPS.items():
+            with self.subTest(app=name):
+                self.assertNotIn(":ui:", app["gradleChecks"])
+                self.assertIn(":shared:jvmTest", app["gradleChecks"])
+                self.assertIn(":androidApp:testDebugUnitTest", app["gradleChecks"])
 
 
 if __name__ == "__main__":

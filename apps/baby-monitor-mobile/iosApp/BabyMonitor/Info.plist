@@ -6,8 +6,7 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
 	<string>Baby Monitor</string>
-	<!-- The Compose UI carries its own translations (composeResources), so list them for iOS too; the usage
-	     descriptions are in <lang>.lproj/InfoPlist.strings. -->
+	<!-- SwiftUI localization tables and InfoPlist strings come from Localizable.xcstrings / InfoPlist.xcstrings. -->
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>en</string>
@@ -22,6 +21,7 @@
 		<string>ja</string>
 		<string>ko</string>
 		<string>mr</string>
+		<string>pt</string>
 		<string>pt-BR</string>
 		<string>pt-PT</string>
 		<string>ru</string>
@@ -47,8 +47,9 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
-	<!-- Compose Multiplatform renders at 120 Hz on ProMotion screens (and checks for this key at start). -->
 	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
@@ -87,6 +88,8 @@
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>

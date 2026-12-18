@@ -1,0 +1,304 @@
+{
+  "locale": "ar",
+  "entries": {
+    "app_name": {
+      "android": "AR Ruler"
+    },
+    "ar_status_starting": "جارٍ تشغيل الكاميرا…",
+    "ar_status_updating": "جارٍ تحديث القياس…",
+    "ar_status_permission_needed": "يلزم إذن الكاميرا للقياس بتقنية AR.",
+    "ar_status_checking_support": {
+      "android": "جارٍ التحقق من دعم AR…"
+    },
+    "ar_status_install_services": {
+      "android": "ثبّت Google Play Services for AR لبدء القياس."
+    },
+    "ar_status_find_surface": {
+      "android": "حرّك هاتفك ببطء للعثور على سطح.",
+      "ios": "حرّك جهازك ببطء للعثور على سطح."
+    },
+    "ar_status_anchor_lost": "فُقد تتبّع نقطة موضوعة. عُد نحوها أو تراجع عنها.",
+    "ar_status_aim_textured": "صوّب نحو سطح ذي ملمس واضح وتحرّك ببطء.",
+    "ar_status_point_selected": "تم تحديد النقطة %1$s · صوّب وانقر على «نقل»",
+    "ar_status_surface_found": "تم العثور على سطح · انقر على + لوضع نقطة",
+    "ar_error_unsupported": {
+      "android": "هذا الجهاز لا يدعم ARCore."
+    },
+    "ar_error_unsupported_arkit": {
+      "ios": "لا يدعم هذا الجهاز تتبّع العالم في ARKit."
+    },
+    "ar_error_check_failed": {
+      "android": "تعذّر التحقق من دعم AR. تحقّق من اتصالك وأعد المحاولة."
+    },
+    "ar_error_install_declined": {
+      "android": "يلزم تثبيت Google Play Services for AR. انقر على «إعادة المحاولة» لتثبيتها."
+    },
+    "ar_error_install_update": {
+      "android": "ثبّت Google Play Services for AR أو حدّثها، ثم أعد المحاولة."
+    },
+    "ar_error_app_too_old": {
+      "android": "يحتاج هذا التطبيق إلى تحديث ليعمل مع Google Play Services for AR."
+    },
+    "ar_error_camera_unavailable": "أغلق تطبيقات الكاميرا الأخرى وانقر على «حاول مرة أخرى».",
+    "ar_error_camera_disabled": {
+      "android": "الوصول إلى الكاميرا معطّل. اسمح بالوصول إلى الكاميرا من إعدادات Android، ثم أعد المحاولة.",
+      "ios": "الوصول إلى الكاميرا معطّل. اسمح بالوصول إلى الكاميرا من إعدادات iOS، ثم أعد المحاولة."
+    },
+    "ar_error_start_failed": "تعذّر تشغيل AR. انقر على «إعادة المحاولة» للمحاولة مجددًا.",
+    "ar_error_display_failed": {
+      "android": "تعذّرت تهيئة عرض الكاميرا. انقر على «إعادة المحاولة» للمحاولة مجددًا."
+    },
+    "ar_error_tracking_unrecoverable": {
+      "android": "تعذّرت استعادة التتبّع. انقر على «إعادة المحاولة» لبدء قياس جديد."
+    },
+    "ar_error_tracking_interrupted": {
+      "android": "انقطع تتبّع AR. انقر على «إعادة المحاولة» لبدء قياس جديد."
+    },
+    "ar_place_wait_tracking": "انتظر حتى يستعيد التتبّع عمله قبل وضع نقطة.",
+    "ar_place_no_surface": "لا يوجد سطح هنا بعد. تحرّك ببطء وحاول مجددًا.",
+    "ar_place_surface_lost": "خرج السطح من نطاق التتبّع. ثبّت الهاتف وحاول مجددًا.",
+    "ar_place_limit_reached": {
+      "android": "بلغت تقنية AR الحد الأقصى للنقاط. احفظ هذا القياس ثم امسحه."
+    },
+    "ar_place_surface_changed": {
+      "android": "تغيّر السطح. ثبّت الهاتف وحاول مجددًا."
+    },
+    "ar_place_max_points": "يحتوي هذا القياس على %1$s نقطة. احفظه ثم ابدأ قياسًا جديدًا.",
+    "ar_tracking_light": {
+      "android": "يلزم مزيد من الضوء. تأكّد من تفعيل الوصول إلى الكاميرا."
+    },
+    "ar_tracking_motion": {
+      "android": "حرّك هاتفك ببطء أكبر.",
+      "ios": "حرّك جهازك ببطء أكبر."
+    },
+    "ar_tracking_features": "صوّب نحو سطح فيه مزيد من الملمس أو التفاصيل.",
+    "ar_tracking_camera_busy": "تطبيق آخر يستخدم الكاميرا. عُد إلى هنا للمتابعة.",
+    "ar_tracking_bad_state": {
+      "android": "فُقد التتبّع. انقر على «إعادة المحاولة» لإعادة تشغيل AR."
+    },
+    "ar_camera_description": "كاميرا AR المباشرة",
+    "common_cancel": "إلغاء",
+    "common_copy": "نسخ",
+    "common_ok": "تجاهل",
+    "mode_distance": "المسافة",
+    "mode_path": "المسار",
+    "mode_area": "المساحة",
+    "mode_angle": "الزاوية",
+    "unit_meters": "متر",
+    "unit_centimeters": "سنتيمتر",
+    "unit_millimeters": "مليمتر",
+    "unit_inches": "بوصة",
+    "unit_feet": "قدم",
+    "unit_yards": "ياردة",
+    "unit_degrees": "درجات °",
+    "unit_radians": "راديان",
+    "unit_sheet_title": "وحدات القياس",
+    "unit_sheet_subtitle": "سيُحفظ اختيارك للمرة القادمة.",
+    "main_history_description": "القياسات المحفوظة",
+    "main_settings_description": "الإعدادات والمساعدة",
+    "main_status_camera_needed": "يلزم الوصول إلى الكاميرا",
+    "main_status_camera_unavailable": "الكاميرا غير متاحة",
+    "main_status_tracking_paused": "التتبّع متوقف مؤقتًا",
+    "main_status_surface_found": "تم العثور على سطح",
+    "main_status_finding_surface": "جارٍ البحث عن سطح",
+    "camera_unavailable_title": "ميزة AR بالكاميرا غير متاحة",
+    "camera_permission_title": "قِس باستخدام الكاميرا",
+    "camera_permission_body": "اسمح بالوصول إلى الكاميرا لوضع نقاط على أسطح حقيقية. تبقى صور الكاميرا على هذا الجهاز.",
+    "camera_retry": "حاول مرة أخرى",
+    "camera_allow": "السماح بالكاميرا",
+    "camera_open_settings": {
+      "android": "فتح إعدادات التطبيق",
+      "ios": "فتح الإعدادات"
+    },
+    "measure_details_expanded": "موسَّعة",
+    "measure_details_collapsed": "مطويّة",
+    "measure_details_collapse": "طيّ تفاصيل القياس",
+    "measure_details_expand": "توسيع تفاصيل القياس",
+    "measure_header_preview": "%1$s · معاينة",
+    "measure_header_area_closed": "المساحة · مغلقة",
+    "measure_header_area_drawing": "المساحة · قيد الرسم",
+    "measure_header_path_total": "المسار · الإجمالي",
+    "measure_header_collapsed": "%1$s · التفاصيل ▾",
+    "measure_header_expanded": "%1$s · إخفاء التفاصيل ▴",
+    "measure_distance_count": {
+      "zero": "%1$s مسافة",
+      "one": "%1$s مسافة",
+      "two": "%1$s مسافتان",
+      "few": "%1$s مسافات",
+      "many": "%1$s مسافةً",
+      "other": "%1$s مسافة"
+    },
+    "measure_close_area": "إغلاق المساحة",
+    "measure_save": "حفظ",
+    "measure_hint_move": "صوّب نحو الموضع الجديد، ثم انقر على «نقل»",
+    "measure_hint_close_area": "انقر على النقطة الأولى أو على «إغلاق المساحة» للإنهاء",
+    "measure_hint_area_min": "ضع 3 أركان على الأقل لإغلاق المساحة",
+    "measure_point_count": {
+      "zero": "%1$s نقطة",
+      "one": "%1$s نقطة",
+      "two": "%1$s نقطتان",
+      "few": "%1$s نقاط",
+      "many": "%1$s نقطةً",
+      "other": "%1$s نقطة"
+    },
+    "measure_copy_description": "نسخ القياس",
+    "measure_area_closed_detail": "تم إغلاق المساحة · انقر على + لبدء مساحة أخرى",
+    "measure_with_next_point": "مع النقطة التالية  %1$s",
+    "measure_perimeter": "المحيط  %1$s",
+    "measure_perimeter_placed": "محيط النقاط الموضوعة  %1$s",
+    "measure_segment_count": {
+      "zero": "%1$s مقطع متصل",
+      "one": "%1$s مقطع متصل",
+      "two": "%1$s مقطعان متصلان",
+      "few": "%1$s مقاطع متصلة",
+      "many": "%1$s مقطعًا متصلًا",
+      "other": "%1$s مقطع متصل"
+    },
+    "measure_angle_vertex_hint": "النقطة الثانية هي رأس الزاوية",
+    "measure_segment_row": "%1$s–%2$s  %3$s",
+    "measure_segment_label": "%1$s–%2$s: %3$s",
+    "measure_move_point_label": "نقل نقطة",
+    "measure_move_point_description": "نقل النقطة %1$s",
+    "measure_reopen_area": "إعادة فتح المساحة",
+    "measure_undo_description": "التراجع عن آخر نقطة",
+    "measure_undo": "تراجع",
+    "measure_move_to_target": "نقل النقطة المحددة إلى الهدف",
+    "measure_new_area_at_target": "بدء مساحة جديدة عند الهدف",
+    "measure_place_at_target": "وضع نقطة عند الهدف",
+    "measure_move": "نقل",
+    "measure_clear_description": "مسح القياس",
+    "measure_clear": "مسح",
+    "measure_notice_paused_ready": "التتبّع متوقف مؤقتًا · يُعرض آخر قياس",
+    "measure_notice_paused_aim": "التتبّع متوقف مؤقتًا · صوّب مجددًا نحو النقطة",
+    "measure_notice_outside_view": "الخط خارج العرض · صوّب مجددًا نحو نقاطك",
+    "measure_notice_behind_controls": "الخط خلف عناصر التحكم · صوّب مجددًا نحو نقاطك",
+    "measure_notice_overlap": "هذه النقاط متداخلة · انقل إحداها",
+    "measure_notice_edge_on": "تحرّك جانبًا لرؤية خط القياس",
+    "measure_guide_move_point": "نقل النقطة %1$s: صوّب ثم انقر على «نقل»",
+    "measure_guide_area_closed": "تم إغلاق المساحة · احفظها أو انقر على + لبدء مساحة أخرى",
+    "measure_guide_find_surface": "حرّك الهاتف ببطء فوق سطح ذي ملمس واضح",
+    "measure_guide_distances_done": "احفظ كل المسافات أو انقر على + لبدء مسافة أخرى",
+    "measure_guide_distance_end": "ضع نهاية المسافة %1$s",
+    "measure_guide_ready": "القياس جاهز. احفظه أو ابدأ قياسًا جديدًا.",
+    "measure_guide_start": "صوّب نحو نقطة البداية، ثم انقر على +",
+    "measure_guide_angle_vertex": "ضع رأس الزاوية",
+    "measure_guide_angle_arm": "ضع نهاية الضلع الثاني",
+    "measure_guide_area_corner": "ضع الركن التالي على السطح المستوي نفسه",
+    "measure_guide_next": "صوّب نحو النقطة التالية، ثم انقر على +",
+    "measure_default_name": "قياس AR",
+    "measure_saved": "تم الحفظ: %1$s",
+    "measure_save_failed": "تعذّر حفظ القياس والصورة. ثبّت الهاتف وحاول مجددًا.",
+    "measure_saving": "جارٍ الحفظ…",
+    "measure_photo_path_total": "إجمالي المسار: %1$s",
+    "measure_photo_summary": "%1$s: %2$s",
+    "history_title": "قياساتك",
+    "history_subtitle_no_limit": "محفوظة على هذا الجهاز · %1$s · اختر حدًا من الإعدادات",
+    "history_subtitle": "محفوظة على هذا الجهاز · %1$s من %2$s",
+    "history_empty_title": "صفحة بيضاء",
+    "history_empty_body": "احفظ قياسًا وستجده هنا.",
+    "history_share_all": "مشاركة كل النصوص",
+    "history_copy_all": "نسخ الكل",
+    "history_clear": "مسح السجل",
+    "history_open_photo": "فتح صورة القياس",
+    "history_rename": "إعادة التسمية",
+    "history_rename_title": "إعادة تسمية القياس",
+    "history_rename_label": "الاسم",
+    "history_rename_save": "حفظ الاسم",
+    "history_record_summary": {
+      "zero": "%1$s · %2$s نقطة",
+      "one": "%1$s · %2$s نقطة",
+      "two": "%1$s · %2$s نقطتان",
+      "few": "%1$s · %2$s نقاط",
+      "many": "%1$s · %2$s نقطةً",
+      "other": "%1$s · %2$s نقطة"
+    },
+    "history_delete_description": "حذف %1$s",
+    "history_photo_description": "%1$s: %2$s",
+    "history_photo_unavailable": "الصورة غير متاحة",
+    "history_no_photo": "لم تُحفظ أي صورة",
+    "history_photo_subtitle": "%1$s · %2$s",
+    "history_close_photo": "إغلاق الصورة",
+    "history_clear_title": "هل تريد مسح القياسات المحفوظة؟",
+    "history_clear_body": {
+      "zero": "سيؤدي هذا إلى إزالة جميع القياسات المحفوظة (%1$s) وصورها من هذا الجهاز.",
+      "one": "سيؤدي هذا إلى إزالة %1$s قياس محفوظ وصورته من هذا الجهاز.",
+      "two": "سيؤدي هذا إلى إزالة القياسين المحفوظين (%1$s) وصورتيهما من هذا الجهاز.",
+      "few": "سيؤدي هذا إلى إزالة جميع القياسات المحفوظة (%1$s) وصورها من هذا الجهاز.",
+      "many": "سيؤدي هذا إلى إزالة جميع القياسات المحفوظة (%1$s) وصورها من هذا الجهاز.",
+      "other": "سيؤدي هذا إلى إزالة جميع القياسات المحفوظة (%1$s) وصورها من هذا الجهاز."
+    },
+    "history_update_failed": "تعذّر تحديث السجل. يُرجى المحاولة مرة أخرى.",
+    "history_choose_limit_first": "اختر حدًا للسجل قبل الحفظ",
+    "share_copied": "تم النسخ إلى الحافظة",
+    "share_clip_label": "قياس AR Ruler",
+    "share_text_chooser": "مشاركة القياسات",
+    "share_photo_chooser": "مشاركة صورة القياس",
+    "share_photo": "مشاركة الصورة",
+    "share_text": "مشاركة النص",
+    "share_record_text": "%1$s: %2$s (%3$s)",
+    "share_photo_text": "%1$s · %2$s: %3$s",
+    "share_photo_clip_label": "صورة القياس",
+    "share_photo_error_title": "تعذّرت مشاركة الصورة",
+    "share_photo_error_body": "الصورة غير متاحة أو تعذّر تجهيزها. لا يزال بإمكانك مشاركة القياس كنص.",
+    "settings_title": "اجعله على ذوقك",
+    "settings_subtitle": "أدوات بسيطة. بلا أي إضافات.",
+    "settings_arcore_notice": {
+      "android": "تستخدم القياسات بالكاميرا خدمة Google Play Services for AR (ARCore) المقدَّمة من Google. وتخضع هذه الخدمة لسياسة خصوصية Google."
+    },
+    "settings_google_privacy": {
+      "android": "سياسة خصوصية Google"
+    },
+    "settings_app_privacy": "سياسة خصوصية AR Ruler",
+    "settings_history_limit": "حد السجل",
+    "settings_history_limit_choose": {
+      "zero": "لديك %1$s من القياسات المحفوظة. اختر حدًا قبل الحفظ مرة أخرى.",
+      "one": "لديك قياس واحد (%1$s) محفوظ. اختر حدًا قبل الحفظ مرة أخرى.",
+      "two": "لديك %1$s من القياسات المحفوظة. اختر حدًا قبل الحفظ مرة أخرى.",
+      "few": "لديك %1$s من القياسات المحفوظة. اختر حدًا قبل الحفظ مرة أخرى.",
+      "many": "لديك %1$s من القياسات المحفوظة. اختر حدًا قبل الحفظ مرة أخرى.",
+      "other": "لديك %1$s من القياسات المحفوظة. اختر حدًا قبل الحفظ مرة أخرى."
+    },
+    "settings_history_limit_body": {
+      "zero": "الاحتفاظ بأحدث %1$s من القياسات وصورها. تُزال القياسات الأقدم عند امتلاء السجل.",
+      "one": "الاحتفاظ بأحدث قياس (%1$s) وصورته. تُزال القياسات الأقدم عند امتلاء السجل.",
+      "two": "الاحتفاظ بأحدث %1$s من القياسات وصورها. تُزال القياسات الأقدم عند امتلاء السجل.",
+      "few": "الاحتفاظ بأحدث %1$s من القياسات وصورها. تُزال القياسات الأقدم عند امتلاء السجل.",
+      "many": "الاحتفاظ بأحدث %1$s من القياسات وصورها. تُزال القياسات الأقدم عند امتلاء السجل.",
+      "other": "الاحتفاظ بأحدث %1$s من القياسات وصورها. تُزال القياسات الأقدم عند امتلاء السجل."
+    },
+    "settings_limit_confirm_title": {
+      "zero": "هل تريد الاحتفاظ بأحدث %1$s من القياسات فقط؟",
+      "one": "هل تريد الاحتفاظ بأحدث قياس (%1$s) فقط؟",
+      "two": "هل تريد الاحتفاظ بأحدث %1$s من القياسات فقط؟",
+      "few": "هل تريد الاحتفاظ بأحدث %1$s من القياسات فقط؟",
+      "many": "هل تريد الاحتفاظ بأحدث %1$s من القياسات فقط؟",
+      "other": "هل تريد الاحتفاظ بأحدث %1$s من القياسات فقط؟"
+    },
+    "settings_limit_confirm_body": {
+      "zero": "سيؤدي هذا إلى حذف %1$s من القياسات الأقدم وصورها.",
+      "one": "سيؤدي هذا إلى حذف %1$s قياس أقدم وصورته.",
+      "two": "سيؤدي هذا إلى حذف القياسين الأقدم (%1$s) وصورتيهما.",
+      "few": "سيؤدي هذا إلى حذف %1$s قياسات أقدم وصورها.",
+      "many": "سيؤدي هذا إلى حذف %1$s من القياسات الأقدم وصورها.",
+      "other": "سيؤدي هذا إلى حذف %1$s من القياسات الأقدم وصورها."
+    },
+    "settings_limit_confirm_action": "حذف السجلات الأقدم",
+    "settings_angle_units": "وحدات الزوايا",
+    "settings_guidance_title": "بعض الإرشادات",
+    "settings_guidance_body": {
+      "android": "• صوّب نحو سطح مضاء وذي ملمس واضح حتى يتحوّل الهدف إلى الأخضر، ثم انقر على +.\n• الأوضاع: المسافة (أزواج)، المسار (مقاطع)، المساحة (3 زوايا فأكثر ثم انقر على 1 أو إغلاق المساحة)، الزاوية (النقطة الثانية هي الرأس).\n• التعديل: انقر على أي نقطة أو زر نقل النقطة لتعديل مكانها؛ التراجع يعكس الخطوة الأخيرة.\n• الخصوصية: تبقى القياسات والصور على هذا الجهاز. شارك الصور عبر أدوات المشاركة في Android.",
+      "ios": "• صوّب نحو سطح مضاء وذي ملمس واضح حتى يتحوّل الهدف إلى الأخضر، ثم انقر على +.\n• الأوضاع: المسافة (أزواج)، المسار (مقاطع)، المساحة (3 زوايا فأكثر ثم انقر على 1 أو إغلاق المساحة)، الزاوية (النقطة الثانية هي الرأس).\n• التعديل: انقر على أي نقطة أو زر نقل النقطة لتعديل مكانها؛ التراجع يعكس الخطوة الأخيرة.\n• الخصوصية: تبقى القياسات والصور على هذا الجهاز. شارك الصور عبر ورقة المشاركة في iOS."
+    },
+    "CFBundleDisplayName": {
+      "ios": "AR Ruler"
+    },
+    "NSCameraUsageDescription": {
+      "ios": "اسمح بالوصول إلى الكاميرا لوضع نقاط على أسطح حقيقية. تبقى صور الكاميرا على هذا الجهاز."
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "ios": "يحفظ صور القياس في مكتبة الصور عند اختيار حفظ الصورة."
+    },
+    "common_close": "إغلاق",
+    "history_deleted_message": "تم حذف %1$s"
+  }
+}

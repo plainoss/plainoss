@@ -11,7 +11,7 @@ AN TOÀN CHO DÂY ĐÀN
 Nốt luôn được hiển thị kèm quãng tám. Nếu một dây bị căng quá cao, ứng dụng sẽ nhắc bạn nới ra, để bạn không làm đứt dây khi chỉnh nhầm quãng tám.
 
 MỌI CÁCH LÊN DÂY, MIỄN PHÍ
-Chuẩn, Drop D, hạ nửa cung, D chuẩn, Drop C, DADGAD, open G, D, E và C, guitar 7 dây, bass 4, 5 và 6 dây, ukulele G cao hoặc G thấp và baritone. Tự tạo cách lên dây riêng và lưu trên điện thoại. Chế độ Chromatic chỉnh được mọi nốt trên mọi nhạc cụ.
+Chuẩn, Drop D, hạ nửa cung, D chuẩn, Drop C, DADGAD, open G, D, E và C, guitar 7 dây, bass 4, 5 và 6 dây, ukulele G cao hoặc G thấp và baritone. Tự tạo cách lên dây riêng và lưu trên thiết bị. Chế độ Chromatic chỉnh được mọi nốt trên mọi nhạc cụ.
 
 BỐN CÁCH XEM CAO ĐỘ
 Đồng hồ cho việc lên dây hằng ngày. Strobe cho căn chỉnh tinh và chỉnh intonation. Toàn màn biến cả màn hình thành tín hiệu, đọc được cả từ chân micrô. Biểu đồ vẽ cao độ theo thời gian, nên khóa đàn bị trôi sẽ lộ ra ngay.
@@ -20,7 +20,7 @@ DÀNH CHO NGƯỜI KỸ TÍNH
 Cao độ chuẩn từ 415 đến 466 Hz. Độ chính xác ±1, ±3 hoặc ±5 cent. Âm chuẩn để nghe, kể cả khi không dùng micrô. Tên nốt kiểu Đức và Do Re Mi, đầu đàn cho người thuận tay trái, giao diện sáng, tối và đen tuyền, giữ màn hình luôn sáng.
 
 RIÊNG TƯ NGAY TỪ THIẾT KẾ
-Không tài khoản, không quảng cáo, không theo dõi. Ứng dụng không bao giờ kết nối internet. Âm thanh từ micrô được phân tích trực tiếp trên điện thoại và không bao giờ bị ghi âm, lưu trữ hay gửi đi.
+Không tài khoản, không quảng cáo, không theo dõi. Ứng dụng không bao giờ kết nối internet. Âm thanh từ micrô được phân tích trực tiếp trên thiết bị và không bao giờ bị ghi âm, lưu trữ hay gửi đi.
 
 MÃ NGUỒN MỞ
 Xem mã nguồn, báo lỗi hoặc đóng góp trên GitHub:

@@ -1,5 +1,5 @@
 plugins {
-    id("plainoss.kmp.shared")
+    id("plainoss.kmp.apple.framework")
 }
 
 kotlin {
@@ -10,6 +10,10 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(libs.kotlinx.coroutines.core)
+        }
+        iosMain.dependencies {
+            // Keep DataStore internal to iosMain so it does not leak into PlainTunerShared's Swift API.
+            implementation(libs.androidx.datastore.preferences.core)
         }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)

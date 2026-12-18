@@ -1,0 +1,277 @@
+{
+  "locale": "pt",
+  "entries": {
+    "app_name": {
+      "android": "AR Ruler"
+    },
+    "ar_status_starting": "Iniciando a câmera…",
+    "ar_status_updating": "Atualizando a medição…",
+    "ar_status_permission_needed": "É necessário permitir o acesso à câmera para medir em AR.",
+    "ar_status_checking_support": {
+      "android": "Verificando a compatibilidade com AR…"
+    },
+    "ar_status_install_services": {
+      "android": "Instale o Google Play Services for AR para começar a medir."
+    },
+    "ar_status_find_surface": {
+      "android": "Mova o celular devagar para encontrar uma superfície.",
+      "ios": "Mova o dispositivo devagar para encontrar uma superfície."
+    },
+    "ar_status_anchor_lost": "O rastreamento de um ponto posicionado foi perdido. Volte até ele ou desfaça-o.",
+    "ar_status_aim_textured": "Mire em uma superfície com textura e mova devagar.",
+    "ar_status_point_selected": "Ponto %1$s selecionado · mire e toque em Mover",
+    "ar_status_surface_found": "Superfície encontrada · toque em + para posicionar um ponto",
+    "ar_error_unsupported": {
+      "android": "Este dispositivo não é compatível com ARCore."
+    },
+    "ar_error_unsupported_arkit": {
+      "ios": "Este dispositivo não é compatível com o rastreamento de mundo do ARKit."
+    },
+    "ar_error_check_failed": {
+      "android": "Não foi possível verificar a compatibilidade com AR. Verifique sua conexão e tente de novo."
+    },
+    "ar_error_install_declined": {
+      "android": "O Google Play Services for AR é necessário. Toque em Tentar de novo para instalá-lo."
+    },
+    "ar_error_install_update": {
+      "android": "Instale ou atualize o Google Play Services for AR e tente de novo."
+    },
+    "ar_error_app_too_old": {
+      "android": "Este app precisa ser atualizado para funcionar com o Google Play Services for AR."
+    },
+    "ar_error_camera_unavailable": "Feche outros apps de câmera e toque em Tentar de novo.",
+    "ar_error_camera_disabled": {
+      "android": "O acesso à câmera está desativado. Permita o acesso à câmera nas configurações do Android e tente de novo.",
+      "ios": "O acesso à câmera está desativado. Permita o acesso à câmera nos Ajustes do iOS e tente de novo."
+    },
+    "ar_error_start_failed": "Não foi possível iniciar o AR. Toque em Tentar de novo.",
+    "ar_error_display_failed": {
+      "android": "Não foi possível inicializar a exibição da câmera. Toque em Tentar de novo."
+    },
+    "ar_error_tracking_unrecoverable": {
+      "android": "Não foi possível recuperar o rastreamento. Toque em Tentar de novo para começar uma nova medição."
+    },
+    "ar_error_tracking_interrupted": {
+      "android": "O rastreamento de AR foi interrompido. Toque em Tentar de novo para começar uma nova medição."
+    },
+    "ar_place_wait_tracking": "Aguarde o rastreamento voltar antes de posicionar um ponto.",
+    "ar_place_no_surface": "Ainda não há uma superfície aqui. Mova devagar e tente de novo.",
+    "ar_place_surface_lost": "A superfície deixou de ser rastreada. Segure firme e tente de novo.",
+    "ar_place_limit_reached": {
+      "android": "O AR atingiu o limite de pontos. Salve esta medição e depois limpe-a."
+    },
+    "ar_place_surface_changed": {
+      "android": "A superfície mudou. Segure firme e tente de novo."
+    },
+    "ar_place_max_points": "Esta medição tem %1$s pontos. Salve-a e comece uma nova.",
+    "ar_tracking_light": {
+      "android": "É preciso mais luz. Verifique se o acesso à câmera está ativado."
+    },
+    "ar_tracking_motion": {
+      "android": "Mova o celular mais devagar.",
+      "ios": "Mova o dispositivo mais devagar."
+    },
+    "ar_tracking_features": "Mire em uma superfície com mais textura ou detalhes.",
+    "ar_tracking_camera_busy": "Outro app está usando a câmera. Volte aqui para continuar.",
+    "ar_tracking_bad_state": {
+      "android": "O rastreamento foi perdido. Toque em Tentar de novo para reiniciar o AR."
+    },
+    "ar_camera_description": "Câmera AR ao vivo",
+    "common_cancel": "Cancelar",
+    "common_copy": "Copiar",
+    "common_ok": "Dispensar",
+    "mode_distance": "Distância",
+    "mode_path": "Trajeto",
+    "mode_area": "Área",
+    "mode_angle": "Ângulo",
+    "unit_meters": "Metros",
+    "unit_centimeters": "Centímetros",
+    "unit_millimeters": "Milímetros",
+    "unit_inches": "Polegadas",
+    "unit_feet": "Pés",
+    "unit_yards": "Jardas",
+    "unit_degrees": "Graus °",
+    "unit_radians": "Radianos",
+    "unit_sheet_title": "Unidades de medida",
+    "unit_sheet_subtitle": "Sua escolha fica salva para a próxima vez.",
+    "main_history_description": "Medições salvas",
+    "main_settings_description": "Configurações e ajuda",
+    "main_status_camera_needed": "Acesso à câmera necessário",
+    "main_status_camera_unavailable": "Câmera indisponível",
+    "main_status_tracking_paused": "Rastreamento pausado",
+    "main_status_surface_found": "Superfície encontrada",
+    "main_status_finding_surface": "Procurando uma superfície",
+    "camera_unavailable_title": "A câmera AR não está disponível",
+    "camera_permission_title": "Meça com a câmera",
+    "camera_permission_body": "Permita o acesso à câmera para posicionar pontos em superfícies reais. As imagens da câmera ficam neste dispositivo.",
+    "camera_retry": "Tentar de novo",
+    "camera_allow": "Permitir câmera",
+    "camera_open_settings": {
+      "android": "Abrir configurações do app",
+      "ios": "Abrir Ajustes"
+    },
+    "measure_details_expanded": "Expandido",
+    "measure_details_collapsed": "Recolhido",
+    "measure_details_collapse": "Recolher detalhes da medição",
+    "measure_details_expand": "Expandir detalhes da medição",
+    "measure_header_preview": "%1$s · prévia",
+    "measure_header_area_closed": "Área · fechada",
+    "measure_header_area_drawing": "Área · desenhando",
+    "measure_header_path_total": "Trajeto · total",
+    "measure_header_collapsed": "%1$s · Detalhes ▾",
+    "measure_header_expanded": "%1$s · Ocultar detalhes ▴",
+    "measure_distance_count": {
+      "one": "%1$s distância",
+      "many": "%1$s distâncias",
+      "other": "%1$s distâncias"
+    },
+    "measure_close_area": "Fechar área",
+    "measure_save": "Salvar",
+    "measure_hint_move": "Mire na nova posição e toque em Mover",
+    "measure_hint_close_area": "Toque no primeiro ponto ou em Fechar área para concluir",
+    "measure_hint_area_min": "Posicione pelo menos 3 cantos para fechar uma área",
+    "measure_point_count": {
+      "one": "%1$s ponto",
+      "many": "%1$s pontos",
+      "other": "%1$s pontos"
+    },
+    "measure_copy_description": "Copiar medição",
+    "measure_area_closed_detail": "Área fechada · toque em + para começar outra",
+    "measure_with_next_point": "Com o próximo ponto  %1$s",
+    "measure_perimeter": "Perímetro  %1$s",
+    "measure_perimeter_placed": "Perímetro até agora  %1$s",
+    "measure_segment_count": {
+      "one": "%1$s segmento conectado",
+      "many": "%1$s segmentos conectados",
+      "other": "%1$s segmentos conectados"
+    },
+    "measure_angle_vertex_hint": "O segundo ponto é o vértice",
+    "measure_segment_row": "%1$s–%2$s  %3$s",
+    "measure_segment_label": "%1$s–%2$s: %3$s",
+    "measure_move_point_label": "Mover ponto",
+    "measure_move_point_description": "Mover ponto %1$s",
+    "measure_reopen_area": "Reabrir área",
+    "measure_undo_description": "Desfazer último ponto",
+    "measure_undo": "Desfazer",
+    "measure_move_to_target": "Mover o ponto selecionado para a mira",
+    "measure_new_area_at_target": "Começar uma nova área na mira",
+    "measure_place_at_target": "Posicionar ponto na mira",
+    "measure_move": "Mover",
+    "measure_clear_description": "Limpar medição",
+    "measure_clear": "Limpar",
+    "measure_notice_paused_ready": "Rastreamento pausado · mostrando a última medição",
+    "measure_notice_paused_aim": "Rastreamento pausado · mire de novo no ponto",
+    "measure_notice_outside_view": "Linha fora da tela · mire de novo nos seus pontos",
+    "measure_notice_behind_controls": "Linha atrás dos controles · mire de novo nos seus pontos",
+    "measure_notice_overlap": "Estes pontos se sobrepõem · mova um deles",
+    "measure_notice_edge_on": "Mova-se para o lado para ver a linha de medição",
+    "measure_guide_move_point": "Mover ponto %1$s: mire e toque em Mover",
+    "measure_guide_area_closed": "Área fechada · salve ou toque em + para começar outra",
+    "measure_guide_find_surface": "Mova devagar sobre uma superfície com textura",
+    "measure_guide_distances_done": "Salve todas as distâncias ou toque em + para começar outra",
+    "measure_guide_distance_end": "Posicione o fim da distância %1$s",
+    "measure_guide_ready": "Medição pronta. Salve ou comece uma nova.",
+    "measure_guide_start": "Mire no ponto inicial e toque em +",
+    "measure_guide_angle_vertex": "Posicione o vértice do ângulo",
+    "measure_guide_angle_arm": "Posicione o fim do segundo lado",
+    "measure_guide_area_corner": "Posicione o próximo canto na mesma superfície plana",
+    "measure_guide_next": "Mire no próximo ponto e toque em +",
+    "measure_default_name": "Medição AR",
+    "measure_saved": "Salvo: %1$s",
+    "measure_save_failed": "Não foi possível salvar a medição e a foto. Segure firme e tente de novo.",
+    "measure_saving": "Salvando…",
+    "measure_photo_path_total": "Trajeto total: %1$s",
+    "measure_photo_summary": "%1$s: %2$s",
+    "history_title": "Suas medições",
+    "history_subtitle_no_limit": "Salvas neste dispositivo · %1$s · escolha um limite nas configurações",
+    "history_subtitle": "Salvas neste dispositivo · %1$s de %2$s",
+    "history_empty_title": "Tudo limpo por aqui",
+    "history_empty_body": "Salve uma medição e ela aparecerá aqui.",
+    "history_share_all": "Compartilhar tudo",
+    "history_copy_all": "Copiar tudo",
+    "history_clear": "Limpar histórico",
+    "history_open_photo": "Abrir foto da medição",
+    "history_rename": "Renomear",
+    "history_rename_title": "Renomear medição",
+    "history_rename_label": "Nome",
+    "history_rename_save": "Salvar nome",
+    "history_record_summary": {
+      "one": "%1$s · %2$s ponto",
+      "many": "%1$s · %2$s pontos",
+      "other": "%1$s · %2$s pontos"
+    },
+    "history_delete_description": "Excluir %1$s",
+    "history_photo_description": "%1$s: %2$s",
+    "history_photo_unavailable": "Foto indisponível",
+    "history_no_photo": "Nenhuma foto salva",
+    "history_photo_subtitle": "%1$s · %2$s",
+    "history_close_photo": "Fechar foto",
+    "history_clear_title": "Limpar medições salvas?",
+    "history_clear_body": {
+      "one": "Isso remove %1$s medição salva e a foto dela deste dispositivo.",
+      "many": "Isso remove todas as %1$s medições salvas e as fotos delas deste dispositivo.",
+      "other": "Isso remove todas as %1$s medições salvas e as fotos delas deste dispositivo."
+    },
+    "history_update_failed": "Não foi possível atualizar o histórico. Tente de novo.",
+    "history_choose_limit_first": "Escolha o limite do histórico antes de salvar",
+    "share_copied": "Copiado para a área de transferência",
+    "share_clip_label": "Medição do AR Ruler",
+    "share_text_chooser": "Compartilhar medições",
+    "share_photo_chooser": "Compartilhar foto da medição",
+    "share_photo": "Compartilhar foto",
+    "share_text": "Compartilhar texto",
+    "share_record_text": "%1$s: %2$s (%3$s)",
+    "share_photo_text": "%1$s · %2$s: %3$s",
+    "share_photo_clip_label": "Foto da medição",
+    "share_photo_error_title": "Não foi possível compartilhar a foto",
+    "share_photo_error_body": "A foto não está disponível ou não pôde ser preparada. Você ainda pode compartilhar a medição como texto.",
+    "settings_title": "Do seu jeito",
+    "settings_subtitle": "Ferramentas simples. Nada de excessos.",
+    "settings_arcore_notice": {
+      "android": "As medições com a câmera usam o Google Play Services for AR (ARCore), fornecido pelo Google. Esse serviço é regido pela Política de Privacidade do Google."
+    },
+    "settings_google_privacy": {
+      "android": "Política de Privacidade do Google"
+    },
+    "settings_app_privacy": "Política de privacidade do AR Ruler",
+    "settings_history_limit": "Limite do histórico",
+    "settings_history_limit_choose": {
+      "one": "Você tem %1$s medição salva. Escolha um limite antes de salvar de novo.",
+      "many": "Você tem %1$s medições salvas. Escolha um limite antes de salvar de novo.",
+      "other": "Você tem %1$s medições salvas. Escolha um limite antes de salvar de novo."
+    },
+    "settings_history_limit_body": {
+      "one": "Mantém só a medição mais recente (%1$s) e a foto dela. Registros mais antigos são removidos quando o limite é atingido.",
+      "many": "Mantém as %1$s medições mais recentes e as fotos delas. Registros mais antigos são removidos quando o limite é atingido.",
+      "other": "Mantém as %1$s medições mais recentes e as fotos delas. Registros mais antigos são removidos quando o limite é atingido."
+    },
+    "settings_limit_confirm_title": {
+      "one": "Manter só a medição mais recente (%1$s)?",
+      "many": "Manter as %1$s medições mais recentes?",
+      "other": "Manter as %1$s medições mais recentes?"
+    },
+    "settings_limit_confirm_body": {
+      "one": "Isso exclui %1$s medição mais antiga e a foto dela.",
+      "many": "Isso exclui %1$s medições mais antigas e as fotos delas.",
+      "other": "Isso exclui %1$s medições mais antigas e as fotos delas."
+    },
+    "settings_limit_confirm_action": "Excluir registros antigos",
+    "settings_angle_units": "Unidades de ângulo",
+    "settings_guidance_title": "Algumas dicas",
+    "settings_guidance_body": {
+      "android": "• Aponte para uma superfície bem iluminada e texturizada até o alvo ficar verde e toque em +.\n• Modos: Distância (pares), Caminho (segmentos), Área (3+ cantos, toque em 1 ou Fechar área), Ângulo (2º ponto é o vértice).\n• Editar: Toque em um ponto ou chip Mover ponto para reposicionar; Desfazer reverte a última etapa.\n• Privacidade: Medições e fotos ficam neste dispositivo. Compartilhe fotos pelos recursos do Android.",
+      "ios": "• Aponte para uma superfície bem iluminada e texturizada até o alvo ficar verde e toque em +.\n• Modos: Distância (pares), Caminho (segmentos), Área (3+ cantos, toque em 1 ou Fechar área), Ângulo (2º ponto é o vértice).\n• Editar: Toque em um ponto ou chip Mover ponto para reposicionar; Desfazer reverte a última etapa.\n• Privacidade: Medições e fotos ficam neste dispositivo. Compartilhe fotos pela folha de compartilhamento do iOS."
+    },
+    "CFBundleDisplayName": {
+      "ios": "AR Ruler"
+    },
+    "NSCameraUsageDescription": {
+      "ios": "Permita o acesso à câmera para posicionar pontos em superfícies reais. As imagens da câmera ficam neste dispositivo."
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "ios": "Salva as fotos de medição na sua fototeca quando você escolhe Salvar Imagem."
+    },
+    "common_close": "Fechar",
+    "history_deleted_message": "%1$s excluído"
+  }
+}

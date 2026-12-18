@@ -1,16 +1,21 @@
 # XcodeGen spec for the iOS host app. Generate with `xcodegen generate` (scripts/build-ios.sh does it).
-# The shared Kotlin code (engines + Compose UI) comes in as the static BabyMonitorKit framework, built by
-# Gradle in the "Build BabyMonitorKit" phase; this app adds the iOS platform layer (WebRTC, audio, keys, views).
+# The shared Kotlin engines and protocol come in as the static BabyMonitorShared framework, built by
+# Gradle in the "Build BabyMonitorShared" phase; this app provides native SwiftUI views, WebRTC, audio, and keys.
 name: BabyMonitor
 options:
   bundleIdPrefix: app.plainoss
   deploymentTarget:
-    iOS: "16.0"
+    iOS: "17.0"
+  fileTypes:
+    icon:
+      file: true
   createIntermediateGroups: true
   developmentLanguage: en
   postGenCommand: ""
 
 packages:
+  PlainOssFoundation:
+    path: ../../../packages/ios-foundation
   LiveKitWebRTC:
     # LiveKit's libwebrtc build, same M144 line as Android (io.github.webrtc-sdk:android 144.7559.15).
     url: https://github.com/livekit/webrtc-xcframework
@@ -20,7 +25,7 @@ settings:
   base:
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
-    SWIFT_VERSION: "5.0"
+    SWIFT_VERSION: "5.9"
     DEVELOPMENT_TEAM: ""
     TARGETED_DEVICE_FAMILY: "1,2"
     ENABLE_USER_SCRIPT_SANDBOXING: NO
@@ -36,10 +41,14 @@ targets:
           - "**/*.md"
           - "BabyMonitor.entitlements"
           - "BabyMonitor-personal.entitlements"
+      - path: SharedLiveActivity
       # The YAMNet model, shared with Android (see the README there).
       - path: ../androidApp/src/main/assets/yamnet/yamnet.tflite
         buildPhase: resources
     dependencies:
+      - target: BabyMonitorLiveActivity
+      - package: PlainOssFoundation
+        product: PlainOssUI
       - package: LiveKitWebRTC
       # TensorFlow Lite C runtime (static, vendored: see Vendor/README.md) for YAMNet, the cry detection.
       - framework: Vendor/TensorFlowLiteC.xcframework
@@ -49,7 +58,7 @@ targets:
       - sdk: UserNotifications.framework
       - sdk: Security.framework
     preBuildScripts:
-      - name: Build BabyMonitorKit
+      - name: Build BabyMonitorShared
         basedOnDependencyAnalysis: false
         shell: /bin/bash
         script: |
@@ -78,29 +87,51 @@ targets:
         # Gradle's embedAndSignAppleFrameworkForXcode puts the framework here per configuration and SDK.
         FRAMEWORK_SEARCH_PATHS:
           - "$(inherited)"
-          - "$(SRCROOT)/../ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+          - "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
         OTHER_LDFLAGS:
           - "$(inherited)"
           - "-framework"
-          - "BabyMonitorKit"
+          - "BabyMonitorShared"
           - "-lc++"
         SUPPORTS_MACCATALYST: NO
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
       configs:
         Debug:
-          # The simulator reaches `wrangler dev` on the host machine.
-          BM_SERVER_URL: "http://localhost:8787"
+          # Physical device Debug builds reach production (localhost on an iPhone is the phone itself);
+          # simulator Debug builds default to `wrangler dev` on the host Mac.
+          BM_SERVER_URL: "https://babymonitor.plainoss.app"
+          "BM_SERVER_URL[sdk=iphonesimulator*]": "http://localhost:8787"
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG"
         Release:
           BM_SERVER_URL: "https://babymonitor.plainoss.app"
+
+  BabyMonitorLiveActivity:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BabyMonitorLiveActivity
+      - path: SharedLiveActivity
+    settings:
+      base:
+        INFOPLIST_FILE: BabyMonitorLiveActivity/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: app.plainoss.babymonitor.LiveActivity
+        SKIP_INSTALL: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - sdk: ActivityKit.framework
+      - sdk: WidgetKit.framework
 
   BabyMonitorTests:
     type: bundle.unit-test
     platform: iOS
     sources:
       - path: BabyMonitorTests
+        excludes:
+          - "**/__Snapshots__/**"
     dependencies:
       - target: BabyMonitor
+      - package: PlainOssFoundation
+        product: PlainOssSnapshotTesting
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.plainoss.babymonitor.tests
@@ -109,7 +140,7 @@ targets:
         BUNDLE_LOADER: "$(TEST_HOST)"
         FRAMEWORK_SEARCH_PATHS:
           - "$(inherited)"
-          - "$(SRCROOT)/../ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+          - "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
 
 schemes:
   BabyMonitor:

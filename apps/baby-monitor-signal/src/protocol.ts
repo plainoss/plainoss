@@ -258,6 +258,23 @@ export function codeField(value: unknown): string {
   return value;
 }
 
+export function pushTokenField(value: unknown, field = "token"): string {
+  if (
+    typeof value !== "string" ||
+    value.length < 16 ||
+    value.length > 512 ||
+    !/^[A-Za-z0-9_-]+$/.test(value)
+  ) {
+    badRequest(`${field} must be a valid push token`);
+  }
+  return value;
+}
+
+export function boolField(value: unknown, field: string): boolean {
+  if (typeof value !== "boolean") badRequest(`${field} must be a boolean`);
+  return value;
+}
+
 export function withinSkew(ts: number, now: number): boolean {
   return Math.abs(now - ts) <= MAX_SKEW_MS;
 }

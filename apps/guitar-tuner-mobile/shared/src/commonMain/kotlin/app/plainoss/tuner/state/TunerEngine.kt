@@ -43,6 +43,16 @@ data class TunerReading(
     val semitonesOff: Int get() = (abs(cents) / 100).roundToInt()
 }
 
+enum class TunerRoute { Tuner, Settings, CustomTuning, Reference }
+
+enum class MicAccess {
+    /** Not asked yet, or asked before and the system can ask again. */
+    CanAsk,
+    Granted,
+    /** Refused permanently; only system settings can change it. */
+    Blocked,
+}
+
 data class TunerUiState(
     val tuning: Tuning = Tunings.default,
     val reading: TunerReading = TunerReading(),
@@ -54,14 +64,24 @@ data class TunerUiState(
     val lockCount: Int = 0,
     /** Recent cents values for the trace display, oldest first; NaN where there was no pitch. */
     val history: FloatArray = FloatArray(0),
+    val settings: TunerSettings = TunerSettings(),
+    val customTunings: List<Tuning> = emptyList(),
+    val loaded: Boolean = false,
+    val problem: InputProblem = InputProblem.None,
+    val screen: TunerRoute = TunerRoute.Tuner,
 ) {
     val allDone: Boolean get() = done.isNotEmpty() && done.all { it }
 
     override fun equals(other: Any?): Boolean = other is TunerUiState && tuning == other.tuning &&
         reading == other.reading && done == other.done && selected == other.selected &&
-        lockCount == other.lockCount && history.contentEquals(other.history)
+        lockCount == other.lockCount && history.contentEquals(other.history) &&
+        settings == other.settings && customTunings == other.customTunings &&
+        loaded == other.loaded && problem == other.problem && screen == other.screen
 
-    override fun hashCode(): Int = listOf(tuning, reading, done, selected, lockCount, history.contentHashCode()).hashCode()
+    override fun hashCode(): Int = listOf(
+        tuning, reading, done, selected, lockCount, history.contentHashCode(),
+        settings, customTunings, loaded, problem, screen,
+    ).hashCode()
 }
 
 /**

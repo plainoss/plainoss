@@ -8,6 +8,8 @@ import platform.UIKit.UIApplicationState
 import platform.UIKit.UIApplicationWillResignActiveNotification
 import platform.UIKit.UIApplicationWillTerminateNotification
 import platform.UIKit.UIScreen
+import platform.UIKit.UISceneActivationStateForegroundActive
+import platform.UIKit.UIWindowScene
 import platform.darwin.NSObjectProtocol
 
 /**
@@ -68,15 +70,28 @@ class IosBrightnessManager(
         }
     }
 
+    private fun activeScreen(): UIScreen? {
+        var fallback: UIScreen? = null
+        for (scene in UIApplication.sharedApplication.connectedScenes) {
+            val windowScene = scene as? UIWindowScene ?: continue
+            if (fallback == null) fallback = windowScene.screen
+            if (windowScene.activationState == UISceneActivationStateForegroundActive) {
+                return windowScene.screen
+            }
+        }
+        return fallback
+    }
+
     private fun apply() {
         val level = wantedBrightness ?: return
-        val screen = UIScreen.mainScreen
+        val screen = activeScreen() ?: return
         if (savedBrightness == null) savedBrightness = screen.brightness
         screen.brightness = level
     }
 
     private fun restore() {
-        savedBrightness?.let { UIScreen.mainScreen.brightness = it }
+        val previous = savedBrightness ?: return
+        activeScreen()?.brightness = previous
         savedBrightness = null
     }
 

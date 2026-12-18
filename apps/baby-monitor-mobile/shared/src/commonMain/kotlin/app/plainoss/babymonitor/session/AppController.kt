@@ -269,6 +269,33 @@ class AppController(
     }
 
     private var aliveJob: Job? = null
+    private var pushToken: String? = null
+    private var pushSandbox = false
+    private var pushSyncJob: Job? = null
+
+    /** Sets the platform APNs device token so backgrounded "Alerts only" parent sessions receive push alerts. */
+    fun setPushToken(token: String?, sandbox: Boolean) {
+        val clean = token?.trim()?.takeIf { it.isNotEmpty() }
+        if (clean == pushToken && sandbox == pushSandbox) return
+        pushToken = clean
+        pushSandbox = sandbox
+        val parent = _state.value.parent ?: return
+        syncPush(parent.pairing, armed = parent.ui.value.mode == ListenMode.ALERTS_ONLY)
+    }
+
+    private fun syncPush(pairing: ParentPairing, armed: Boolean) {
+        val token = pushToken ?: return
+        scope.launch {
+            runCatching { api.registerPushToken(pairing.roomId, key(), pairing.myDeviceId, token, pushSandbox, armed) }
+        }
+    }
+
+    private fun unregisterPush(pairing: ParentPairing) {
+        if (pushToken == null) return
+        scope.launch {
+            runCatching { api.unregisterPushToken(pairing.roomId, key(), pairing.myDeviceId) }
+        }
+    }
 
     /** Remembers the running session (renewed every minute), so a launch after it ended without a Stop can say so. */
     private fun sessionStarted(
@@ -353,6 +380,12 @@ class AppController(
         )
         _state.update { it.copy(parent = engine) }
         sessionStarted(PhoneMode.PARENT, roomId, monitored = wasMonitoring, listenMode = initialMode)
+        pushSyncJob?.cancel()
+        pushSyncJob = scope.launch {
+            engine.ui.map { it.mode }.distinctUntilChanged().collect { mode ->
+                if (_state.value.parent === engine) syncPush(pairing, armed = mode == ListenMode.ALERTS_ONLY)
+            }
+        }
         // A "Stop it too" still under way uses this phone's device id on its own short connection: let it finish
         // first, or the two connections would replace each other and the new session could hang. (Looks at the baby
         // phones open no connection, so they never get in the way.)
@@ -399,6 +432,9 @@ class AppController(
         _state.update { it.copy(nursery = null, parent = null) }
         s.nursery?.stop()
         s.parent?.let {
+            pushSyncJob?.cancel()
+            pushSyncJob = null
+            unregisterPush(it.pairing)
             // Known first-hand: the start screen shows it at once (Start again, if it listens), not "Checking…".
             val baby = it.babyPhoneNow()
             it.stop()

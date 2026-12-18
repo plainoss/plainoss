@@ -1,0 +1,722 @@
+{
+  "locale": "en",
+  "entries": {
+    "app_name": {
+      "kind": "string",
+      "common": "Plain Tuner",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "mic_title": {
+      "kind": "string",
+      "common": "The tuner needs to hear your instrument",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_onboarding.xml"
+    },
+    "mic_allow": {
+      "kind": "string",
+      "common": "Allow microphone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_onboarding.xml"
+    },
+    "mic_open_settings": {
+      "kind": "string",
+      "common": "Open settings",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_onboarding.xml"
+    },
+    "mic_blocked_note": {
+      "kind": "string",
+      "common": "Microphone access is turned off for this app. Turn it on in system settings.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_onboarding.xml"
+    },
+    "mic_unavailable": {
+      "kind": "string",
+      "common": "The microphone is busy or unavailable. Close other apps that use it and try again.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_onboarding.xml"
+    },
+    "retry": {
+      "kind": "string",
+      "common": "Try again",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_onboarding.xml"
+    },
+    "settings": {
+      "kind": "string",
+      "common": "Settings",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "back": {
+      "kind": "string",
+      "common": "Back",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "save": {
+      "kind": "string",
+      "common": "Save",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "done": {
+      "kind": "string",
+      "common": "Done",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "ref_title": {
+      "kind": "string",
+      "common": "Reference tones",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "ref_body": {
+      "kind": "string",
+      "common": "Tap a string to hear its note, then match it by ear.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "ref_use_mic": {
+      "kind": "string",
+      "common": "Use the microphone instead",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "ref_hint": {
+      "kind": "string",
+      "common": "Long-press a string on the tuner to hear its note.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "set_a4": {
+      "kind": "string",
+      "common": "Reference pitch",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "set_a4_value": {
+      "kind": "string",
+      "common": "A4 = %1$d Hz",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "set_a4_lower": {
+      "kind": "string",
+      "common": "Lower reference pitch",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "set_a4_raise": {
+      "kind": "string",
+      "common": "Raise reference pitch",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "set_display": {
+      "kind": "string",
+      "common": "Display",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "style_dial": {
+      "kind": "string",
+      "common": "Dial",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "style_strobe": {
+      "kind": "string",
+      "common": "Strobe",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "style_field": {
+      "kind": "string",
+      "common": "Field",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "style_trace": {
+      "kind": "string",
+      "common": "Trace",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "set_precision": {
+      "kind": "string",
+      "common": "Precision",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "precision_value": {
+      "kind": "string",
+      "common": "±%1$d¢",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "set_advance": {
+      "kind": "string",
+      "common": "Move to the next string when in tune",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "set_advance_desc": {
+      "kind": "string",
+      "common": "In Pick string mode.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "set_haptics": {
+      "kind": "string",
+      "common": "Vibrate when in tune",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "set_lock_sound": {
+      "kind": "string",
+      "common": "Short sound when in tune",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "set_keep_on": {
+      "kind": "string",
+      "common": "Keep screen on while tuning",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "set_tone": {
+      "kind": "string",
+      "common": "Reference tone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "tone_pluck": {
+      "kind": "string",
+      "common": "Plucked",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "tone_sine": {
+      "kind": "string",
+      "common": "Pure",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "set_naming": {
+      "kind": "string",
+      "common": "Note names",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "naming_english": {
+      "kind": "string",
+      "common": "C D E … B",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "naming_german": {
+      "kind": "string",
+      "common": "C D E … H",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "naming_solfege": {
+      "kind": "string",
+      "common": "Do Re Mi",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "set_left": {
+      "kind": "string",
+      "common": "Left-handed headstock",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "set_theme": {
+      "kind": "string",
+      "common": "Theme",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "theme_system": {
+      "kind": "string",
+      "common": "System",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "theme_light": {
+      "kind": "string",
+      "common": "Light",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "theme_dark": {
+      "kind": "string",
+      "common": "Dark",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "theme_black": {
+      "kind": "string",
+      "common": "Black",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "about": {
+      "kind": "string",
+      "common": "Plain Tuner · no ads · no tracking · open source",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "mode_auto": {
+      "kind": "string",
+      "common": "Auto",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "mode_pick": {
+      "kind": "string",
+      "common": "Pick string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "mode_chromatic": {
+      "kind": "string",
+      "common": "Chromatic",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "hint_play_any": {
+      "kind": "string",
+      "common": "Play any string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "hint_play_string": {
+      "kind": "string",
+      "common": "Play string %1$d · %2$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "hint_chromatic": {
+      "kind": "string",
+      "common": "Play any note",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "hint_hold": {
+      "kind": "string",
+      "common": "Hold it…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "hint_in_tune": {
+      "kind": "string",
+      "common": "In tune",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "hint_tune_up": {
+      "kind": "string",
+      "common": "Tune up",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "hint_tune_down": {
+      "kind": "string",
+      "common": "Tune down",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "hint_far_low": {
+      "kind": "plural",
+      "common": {
+        "one": "Tune up · %1$d semitone low",
+        "other": "Tune up · %1$d semitones low"
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "hint_too_high": {
+      "kind": "plural",
+      "common": {
+        "one": "Too high · loosen %1$d semitone",
+        "other": "Too high · loosen %1$d semitones"
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "hint_all_done": {
+      "kind": "string",
+      "common": "All strings in tune",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "hint_not_a_string": {
+      "kind": "string",
+      "common": "Hearing %1$s, not near any string of this tuning. Tap the string you are tuning.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "hint_too_noisy": {
+      "kind": "string",
+      "common": "Too noisy to hear a clear note. Hold this device closer to the instrument.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "hint_other_string": {
+      "kind": "string",
+      "common": "That sounds like string %1$d (%2$s)",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "strobe_left": {
+      "kind": "string",
+      "common": "Stripes drift left · tune up",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "strobe_right": {
+      "kind": "string",
+      "common": "Stripes drift right · tune down",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "strobe_still": {
+      "kind": "string",
+      "common": "Stripes stopped · in tune",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "listening": {
+      "kind": "string",
+      "common": "Listening",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "hearing_sound": {
+      "kind": "string",
+      "common": "Hearing sound",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "a11y_flat": {
+      "kind": "string",
+      "common": "%1$s, %2$d cents flat",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "a11y_sharp": {
+      "kind": "string",
+      "common": "%1$s, %2$d cents sharp",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "a11y_in_tune": {
+      "kind": "string",
+      "common": "%1$s, in tune",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "a11y_no_signal": {
+      "kind": "string",
+      "common": "No sound detected",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "a11y_string": {
+      "kind": "string",
+      "common": "String %1$d, %2$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "a11y_string_done": {
+      "kind": "string",
+      "common": "String %1$d, %2$s, in tune",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "done_title": {
+      "kind": "plural",
+      "common": {
+        "one": "%1$d string in tune",
+        "other": "All %1$d strings in tune"
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "done_subtitle": {
+      "kind": "string",
+      "common": "%1$s · A4 = %2$d Hz",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "tune_again": {
+      "kind": "string",
+      "common": "Tune again",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tuner.xml"
+    },
+    "tuning_title": {
+      "kind": "string",
+      "common": "Tuning",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "instrument_guitar": {
+      "kind": "string",
+      "common": "Guitar",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "instrument_bass": {
+      "kind": "string",
+      "common": "Bass",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "instrument_ukulele": {
+      "kind": "string",
+      "common": "Ukulele",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "your_tunings": {
+      "kind": "string",
+      "common": "Your tunings",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "recent_tunings": {
+      "kind": "string",
+      "common": "Recent",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "new_custom": {
+      "kind": "string",
+      "common": "New custom tuning",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "delete_tuning": {
+      "kind": "string",
+      "common": "Delete %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_std": {
+      "kind": "string",
+      "common": "Standard",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_dropd": {
+      "kind": "string",
+      "common": "Drop D",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_half": {
+      "kind": "string",
+      "common": "Half step down",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_dstd": {
+      "kind": "string",
+      "common": "D standard",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_dropc": {
+      "kind": "string",
+      "common": "Drop C",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_dadgad": {
+      "kind": "string",
+      "common": "DADGAD",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_openg": {
+      "kind": "string",
+      "common": "Open G",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_opend": {
+      "kind": "string",
+      "common": "Open D",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_opene": {
+      "kind": "string",
+      "common": "Open E",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_openc": {
+      "kind": "string",
+      "common": "Open C",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_std7": {
+      "kind": "string",
+      "common": "7-string standard",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_bass4": {
+      "kind": "string",
+      "common": "Standard 4-string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_bass5": {
+      "kind": "string",
+      "common": "Standard 5-string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_bass6": {
+      "kind": "string",
+      "common": "Standard 6-string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_bassdropd": {
+      "kind": "string",
+      "common": "Drop D",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_basshalf": {
+      "kind": "string",
+      "common": "Half step down",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_uke": {
+      "kind": "string",
+      "common": "Standard (high G)",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_ukelow": {
+      "kind": "string",
+      "common": "Low G",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_ukeD": {
+      "kind": "string",
+      "common": "D tuning",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "tuning_ukebari": {
+      "kind": "string",
+      "common": "Baritone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "custom_title": {
+      "kind": "string",
+      "common": "New tuning",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "custom_name": {
+      "kind": "string",
+      "common": "Name",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "custom_name_default": {
+      "kind": "string",
+      "common": "My tuning",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "custom_strings": {
+      "kind": "string",
+      "common": "Strings, low to high",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "custom_string_count": {
+      "kind": "string",
+      "common": "Number of strings",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "custom_fewer": {
+      "kind": "string",
+      "common": "Remove a string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "custom_more": {
+      "kind": "string",
+      "common": "Add a string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "custom_string": {
+      "kind": "string",
+      "common": "String %1$d",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "custom_lower": {
+      "kind": "string",
+      "common": "Lower string %1$d",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "custom_raise": {
+      "kind": "string",
+      "common": "Raise string %1$d",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "custom_play": {
+      "kind": "string",
+      "common": "Play string %1$d",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "CFBundleDisplayName": {
+      "kind": "string",
+      "ios": "Plain Tuner",
+      "platforms": ["ios"],
+      "table": "InfoPlist"
+    },
+    "NSMicrophoneUsageDescription": {
+      "kind": "string",
+      "ios": "Plain Tuner listens to your instrument to measure its pitch. Audio is analysed on the device and never recorded or sent anywhere.",
+      "platforms": ["ios"],
+      "table": "InfoPlist"
+    },
+    "undo": {
+      "kind": "string",
+      "common": "Undo",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    },
+    "deleted_tuning": {
+      "kind": "string",
+      "common": "Deleted %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_tunings.xml"
+    }
+  }
+}

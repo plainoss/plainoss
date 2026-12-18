@@ -1,0 +1,1 @@
+monitor bayi,deteksi tangis,kamera bayi,audio bayi,pengawas bayi,tidur,lampu malam

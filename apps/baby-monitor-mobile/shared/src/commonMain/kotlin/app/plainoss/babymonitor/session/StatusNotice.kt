@@ -26,53 +26,53 @@ data class StatusNotice(
     val actions: List<NoticeAction> = emptyList(),
 )
 
-/** Status notification texts; the UI layer provides translated ones. `%1$s` / `%1$d` are replaced. */
+/** Status notification texts; the platform layer provides translated implementations. */
 open class NoticeStrings {
     open val babyDefault: String = "your baby"
-    open val quietNamed: String = "%1\$s · all quiet"
+    open fun quietNamed(babyName: String): String = "$babyName · all quiet"
     open val quiet: String = "All quiet in the nursery"
     open val stirring: String = "Some sound in the nursery"
-    open val crying: String = "%1\$s is crying"
-    open val babySounds: String = "%1\$s is making sounds"
+    open fun crying(name: String): String = "$name is crying"
+    open fun babySounds(name: String): String = "$name is making sounds"
     open val anySound: String = "Sound in the nursery"
     open val test: String = "Test alert"
     // Where this phone stands with the baby phone (the same words as on the screen).
     open val checking: String = "Looking for the baby phone…"
     open val checkingText: String = "Usually takes a second."
     open val stopped: String = "The baby phone stopped listening"
-    open val stoppedAt: String = "Someone stopped it on the baby phone at %1\$s. No alarm."
+    open fun stoppedAt(time: String): String = "Someone stopped it on the baby phone at $time. No alarm."
     open val offline: String = "This phone is offline"
     open val offlineText: String = "Turn on Wi‑Fi or mobile data. Alerts can't reach you until then."
     open val dropped: String = "Lost the baby phone"
     open val reconnectingText: String = "The alarm sounds when the timer runs out, unless it's back"
     open val lost: String = "Can't reach the baby phone"
-    open val lostSince: String = "Since %1\$s · check its Wi‑Fi and power"
+    open fun lostSince(time: String): String = "Since $time · check its Wi‑Fi and power"
     open val notMonitoring: String = "Not monitoring"
     open val unpaired: String = "The baby phone was unpaired. Pair again to keep monitoring."
     open val alertHearing: String = "You're hearing the nursery"
     open val alertTap: String = "Tap to listen"
-    open val going: String = "On your way · sound off here until %1\$s"
-    open val quietSince: String = "Quiet since %1\$s"
-    open val mutedUntil: String = "Sound muted here until %1\$s"
-    open val pausedUntil: String = "Alerts paused until %1\$s"
+    open fun going(untilTime: String): String = "On your way · sound off here until $untilTime"
+    open fun quietSince(time: String): String = "Quiet since $time"
+    open fun mutedUntil(time: String): String = "Sound muted here until $time"
+    open fun pausedUntil(time: String): String = "Alerts paused until $time"
     open val live: String = "Listening live"
     open val watching: String = "Watching the camera"
-    open val battery: String = "Baby phone %1\$d%"
-    open val batteryCharging: String = "Baby phone %1\$d% · charging"
-    open val batteryLow: String = "Baby phone battery low: %1\$d%"
+    open fun battery(percent: Int): String = "Baby phone $percent%"
+    open fun batteryCharging(percent: Int): String = "Baby phone $percent% · charging"
+    open fun batteryLow(percent: Int): String = "Baby phone battery low: $percent%"
     /** The baby phone reports it can't alert (see [AlertStrings.problemTitle] for the same texts). */
     open val problemMic: String = "The baby phone can't use its microphone"
     open val problemDetection: String = "The baby phone can't detect sounds"
     open val problemMicText: String = "No alerts until it can. Allow the microphone there, then start it again."
     open val problemDetectionText: String = "No alerts until it can. Restart the app on the baby phone."
 
-    open val nurseryTitleNamed: String = "Listening for %1\$s"
+    open fun nurseryTitleNamed(babyName: String): String = "Listening for $babyName"
     open val nurseryTitle: String = "Listening in the nursery"
     open val nurseryConnecting: String = "Connecting to the internet…"
     open val nurseryOffline: String = "No connection · reconnecting…"
     open val nurseryOfflineText: String = "Parent phones can't hear this one until it's back"
     open val nurseryWaiting: String = "No parent phone listening"
-    open val nurseryListenedBy: String = "Listened to by %1\$s"
+    open fun nurseryListenedBy(names: String): String = "Listened to by $names"
     open val parentPhone: String = "Parent phone"
     open val nurseryWatching: String = "Camera on · a parent is watching"
     open val nurseryTalking: String = "Parent is talking"
@@ -94,8 +94,6 @@ open class NoticeStrings {
     }
 }
 
-private fun String.with(value: String) = replace("%1\$s", value)
-private fun String.with(value: Int) = replace("%1\$d", value.toString())
 private fun String.capitalized() = replaceFirstChar { it.uppercaseChar() }
 private const val SEP = " · "
 
@@ -108,11 +106,11 @@ fun parentNotice(u: ParentUi, babyName: String, now: Long, s: NoticeStrings, tim
     val paused = now < u.snoozedUntil
     val muted = u.soundMuted(now)
     val stop = listOf(NoticeAction.STOP)
-    val pausedText = s.pausedUntil.with(time(u.snoozedUntil))
+    val pausedText = s.pausedUntil(time(u.snoozedUntil))
 
     when (val conn = u.conn) {
         ParentConn.Checking -> return StatusNotice(s.checking, s.checkingText, actions = stop)
-        is ParentConn.Stopped -> return StatusNotice(s.stopped, s.stoppedAt.with(time(conn.at)), NoticeTone.ATTENTION, actions = stop)
+        is ParentConn.Stopped -> return StatusNotice(s.stopped, s.stoppedAt(time(conn.at)), NoticeTone.ATTENTION, actions = stop)
         is ParentConn.ThisPhoneOffline -> {
             // Offline in the middle of a night still sounds the alarm when the link has been gone too long.
             val alarming = conn.alarming(now)
@@ -126,7 +124,7 @@ fun parentNotice(u: ParentUi, babyName: String, now: Long, s: NoticeStrings, tim
             return StatusNotice(s.dropped, s.reconnectingText, NoticeTone.ATTENTION, chronometerAt = conn.alarmAt, countDown = true, actions = stop)
         }
         is ParentConn.Lost -> {
-            val text = if (paused) pausedText else s.lostSince.with(time(conn.since))
+            val text = if (paused) pausedText else s.lostSince(time(conn.since))
             return StatusNotice(s.lost, text, NoticeTone.ALARM, actions = if (paused) stop else listOf(NoticeAction.PAUSE, NoticeAction.STOP))
         }
         ParentConn.Unpaired -> return StatusNotice(s.notMonitoring, s.unpaired, NoticeTone.ATTENTION, actions = stop)
@@ -143,14 +141,14 @@ fun parentNotice(u: ParentUi, babyName: String, now: Long, s: NoticeStrings, tim
     if (alert != null) {
         val title = when {
             alert.test -> s.test
-            alert.mode == AlertMode.CRYING -> s.crying.with(name).capitalized()
-            alert.mode == AlertMode.BABY_SOUNDS -> s.babySounds.with(name).capitalized()
+            alert.mode == AlertMode.CRYING -> s.crying(name).capitalized()
+            alert.mode == AlertMode.BABY_SOUNDS -> s.babySounds(name).capitalized()
             else -> s.anySound
         }
         if (alert.acknowledged) {
             val text = when {
-                muted -> s.going.with(time(u.mutedUntil))
-                paused -> s.pausedUntil.with(time(u.snoozedUntil))
+                muted -> s.going(time(u.mutedUntil))
+                paused -> s.pausedUntil(time(u.snoozedUntil))
                 u.hearing -> s.alertHearing
                 else -> s.alertTap
             }
@@ -167,19 +165,19 @@ fun parentNotice(u: ParentUi, babyName: String, now: Long, s: NoticeStrings, tim
     val title = when {
         u.state != SessionState.QUIET -> s.stirring
         babyName.isBlank() -> s.quiet
-        else -> s.quietNamed.with(babyName)
+        else -> s.quietNamed(babyName)
     }
     val parts = buildList {
-        if (paused) add(s.pausedUntil.with(time(u.snoozedUntil)))
-        if (muted) add(s.mutedUntil.with(time(u.mutedUntil)))
+        if (paused) add(s.pausedUntil(time(u.snoozedUntil)))
+        if (muted) add(s.mutedUntil(time(u.mutedUntil)))
         else if (u.watching && u.videoActive) add(s.watching)
         else if (u.hearing) add(s.live)
-        if (u.state == SessionState.QUIET && u.stateSince > 0) add(s.quietSince.with(time(u.stateSince)))
+        if (u.state == SessionState.QUIET && u.stateSince > 0) add(s.quietSince(time(u.stateSince)))
         if (u.battery >= 0) add(
             when {
-                u.lowBattery -> s.batteryLow.with(u.battery)
-                u.charging -> s.batteryCharging.with(u.battery)
-                else -> s.battery.with(u.battery)
+                u.lowBattery -> s.batteryLow(u.battery)
+                u.charging -> s.batteryCharging(u.battery)
+                else -> s.battery(u.battery)
             },
         )
     }
@@ -200,7 +198,7 @@ fun parentNotice(u: ParentUi, babyName: String, now: Long, s: NoticeStrings, tim
  * [everConnected]: the server connection was up at least once this session (no warning while first connecting).
  */
 fun nurseryNotice(u: NurseryUi, babyName: String, s: NoticeStrings, everConnected: Boolean = true): StatusNotice {
-    val title = if (babyName.isBlank()) s.nurseryTitle else s.nurseryTitleNamed.with(babyName)
+    val title = if (babyName.isBlank()) s.nurseryTitle else s.nurseryTitleNamed(babyName)
     val stop = listOf(NoticeAction.STOP)
     when (u.problem) {
         NurseryProblem.MICROPHONE -> return StatusNotice(title, s.nurseryMic, NoticeTone.ALARM, actions = stop)
@@ -213,7 +211,7 @@ fun nurseryNotice(u: NurseryUi, babyName: String, s: NoticeStrings, everConnecte
     val text = when {
         u.parentTalking -> s.nurseryTalking
         u.cameraOn -> s.nurseryWatching
-        else -> s.nurseryListenedBy.with(u.listeners.joinToString(", ") { it.name.ifBlank { s.parentPhone } })
+        else -> s.nurseryListenedBy(u.listeners.joinToString(", ") { it.name.ifBlank { s.parentPhone } })
     }
     return StatusNotice(title, text, actions = stop)
 }

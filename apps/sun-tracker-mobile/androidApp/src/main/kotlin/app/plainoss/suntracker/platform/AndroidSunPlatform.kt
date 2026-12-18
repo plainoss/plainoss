@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
+import app.plainoss.foundation.compose.rememberReducedMotion
 import app.plainoss.suntracker.BuildConfig
 import app.plainoss.suntracker.R
 import app.plainoss.suntracker.data.MapStyle
@@ -51,9 +52,7 @@ class AndroidSunPlatform(private val activity: ComponentActivity) : SunPlatform 
 
     /** True when animations are off (developer options or accessibility "Remove animations"). */
     @Composable
-    override fun reducedMotion(): Boolean = remember {
-        Settings.Global.getFloat(activity.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
-    }
+    override fun reducedMotion(): Boolean = rememberReducedMotion()
 
     @Composable
     override fun StatusBarIcons(darkBehind: Boolean) {
@@ -65,7 +64,13 @@ class AndroidSunPlatform(private val activity: ComponentActivity) : SunPlatform 
     }
 
     @Composable
-    override fun KeepScreenOn() = app.plainoss.foundation.ui.KeepScreenOn()
+    override fun KeepScreenOn() {
+        val view = LocalView.current
+        DisposableEffect(view) {
+            view.keepScreenOn = true
+            onDispose { view.keepScreenOn = false }
+        }
+    }
 
     /** Refreshed via [DisplayManager.DisplayListener] so 180-degree flips also update rotation. */
     @Composable

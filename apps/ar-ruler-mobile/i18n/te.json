@@ -1,0 +1,268 @@
+{
+  "locale": "te",
+  "entries": {
+    "app_name": {
+      "android": "AR Ruler"
+    },
+    "ar_status_starting": "కెమెరాను ప్రారంభిస్తోంది…",
+    "ar_status_updating": "కొలతను అప్‌డేట్ చేస్తోంది…",
+    "ar_status_permission_needed": "ARలో కొలవడానికి కెమెరా అనుమతి అవసరం.",
+    "ar_status_checking_support": {
+      "android": "AR సపోర్ట్‌ను తనిఖీ చేస్తోంది…"
+    },
+    "ar_status_install_services": {
+      "android": "కొలవడం ప్రారంభించడానికి Google Play Services for ARను ఇన్‌స్టాల్ చేయండి."
+    },
+    "ar_status_find_surface": {
+      "android": "ఉపరితలాన్ని కనుగొనడానికి మీ ఫోన్‌ను నెమ్మదిగా కదపండి.",
+      "ios": "ఉపరితలాన్ని కనుగొనడానికి మీ పరికరాన్ని నెమ్మదిగా కదపండి."
+    },
+    "ar_status_anchor_lost": "ఉంచిన పాయింట్ ట్రాకింగ్ కోల్పోయింది. దాని వైపు తిరిగి వెళ్లండి లేదా దాన్ని అన్‌డూ చేయండి.",
+    "ar_status_aim_textured": "ఆకృతి ఉన్న ఉపరితలం వైపు గురిపెట్టి నెమ్మదిగా కదపండి.",
+    "ar_status_point_selected": "పాయింట్ %1$s ఎంచుకోబడింది · గురిపెట్టి “జరపండి” ట్యాప్ చేయండి",
+    "ar_status_surface_found": "ఉపరితలం కనుగొనబడింది · పాయింట్ ఉంచడానికి + ట్యాప్ చేయండి",
+    "ar_error_unsupported": {
+      "android": "ఈ పరికరం ARCoreను సపోర్ట్ చేయదు."
+    },
+    "ar_error_unsupported_arkit": {
+      "ios": "ఈ పరికరం ARKit వరల్డ్ ట్రాకింగ్‌ను సపోర్ట్ చేయదు."
+    },
+    "ar_error_check_failed": {
+      "android": "AR సపోర్ట్‌ను తనిఖీ చేయలేకపోయింది. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి."
+    },
+    "ar_error_install_declined": {
+      "android": "Google Play Services for AR అవసరం. దాన్ని ఇన్‌స్టాల్ చేయడానికి “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి."
+    },
+    "ar_error_install_update": {
+      "android": "Google Play Services for ARను ఇన్‌స్టాల్ లేదా అప్‌డేట్ చేసి, ఆపై మళ్లీ ప్రయత్నించండి."
+    },
+    "ar_error_app_too_old": {
+      "android": "Google Play Services for ARతో పనిచేయడానికి ఈ యాప్‌ను అప్‌డేట్ చేయాలి."
+    },
+    "ar_error_camera_unavailable": "ఇతర కెమెరా యాప్‌లను మూసివేసి “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి.",
+    "ar_error_camera_disabled": {
+      "android": "కెమెరా యాక్సెస్ నిలిపివేయబడింది. Android సెట్టింగ్‌లలో కెమెరా యాక్సెస్‌ను అనుమతించి, ఆపై మళ్లీ ప్రయత్నించండి.",
+      "ios": "కెమెరా యాక్సెస్ నిలిపివేయబడింది. iOS సెట్టింగ్‌లలో కెమెరా యాక్సెస్‌ను అనుమతించి, ఆపై మళ్లీ ప్రయత్నించండి."
+    },
+    "ar_error_start_failed": "ARను ప్రారంభించలేకపోయింది. “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి.",
+    "ar_error_display_failed": {
+      "android": "కెమెరా డిస్‌ప్లేను ప్రారంభించలేకపోయింది. “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి."
+    },
+    "ar_error_tracking_unrecoverable": {
+      "android": "ట్రాకింగ్ కోలుకోలేకపోయింది. కొత్త కొలతను ప్రారంభించడానికి “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి."
+    },
+    "ar_error_tracking_interrupted": {
+      "android": "AR ట్రాకింగ్‌కు అంతరాయం కలిగింది. కొత్త కొలతను ప్రారంభించడానికి “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి."
+    },
+    "ar_place_wait_tracking": "పాయింట్ ఉంచే ముందు ట్రాకింగ్ కోలుకునే వరకు వేచి ఉండండి.",
+    "ar_place_no_surface": "ఇక్కడ ఇంకా ఉపరితలం లేదు. నెమ్మదిగా కదిపి మళ్లీ ప్రయత్నించండి.",
+    "ar_place_surface_lost": "ఉపరితలం ట్రాకింగ్ నుండి బయటికి వెళ్లింది. ఫోన్‌ను స్థిరంగా పట్టుకుని మళ్లీ ప్రయత్నించండి.",
+    "ar_place_limit_reached": {
+      "android": "AR పాయింట్ పరిమితిని చేరుకుంది. ఈ కొలతను సేవ్ చేసి, ఆపై క్లియర్ చేయండి."
+    },
+    "ar_place_surface_changed": {
+      "android": "ఉపరితలం మారింది. ఫోన్‌ను స్థిరంగా పట్టుకుని మళ్లీ ప్రయత్నించండి."
+    },
+    "ar_place_max_points": "ఈ కొలతలో %1$s పాయింట్‌లు ఉన్నాయి. దాన్ని సేవ్ చేసి, కొత్తది ప్రారంభించండి.",
+    "ar_tracking_light": {
+      "android": "మరింత వెలుతురు అవసరం. కెమెరా యాక్సెస్ ఆన్‌లో ఉందో లేదో తనిఖీ చేయండి."
+    },
+    "ar_tracking_motion": {
+      "android": "మీ ఫోన్‌ను మరింత నెమ్మదిగా కదపండి.",
+      "ios": "మీ పరికరాన్ని మరింత నెమ్మదిగా కదపండి."
+    },
+    "ar_tracking_features": "ఎక్కువ ఆకృతి లేదా వివరాలు ఉన్న ఉపరితలం వైపు గురిపెట్టండి.",
+    "ar_tracking_camera_busy": "మరో యాప్ కెమెరాను ఉపయోగిస్తోంది. కొనసాగించడానికి ఇక్కడికి తిరిగి రండి.",
+    "ar_tracking_bad_state": {
+      "android": "ట్రాకింగ్ కోల్పోయింది. ARను పునఃప్రారంభించడానికి “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి."
+    },
+    "ar_camera_description": "లైవ్ AR కెమెరా",
+    "common_cancel": "రద్దు చేయండి",
+    "common_copy": "కాపీ చేయండి",
+    "common_ok": "మూసివేయి",
+    "mode_distance": "దూరం",
+    "mode_path": "మార్గం",
+    "mode_area": "వైశాల్యం",
+    "mode_angle": "కోణం",
+    "unit_meters": "మీటర్లు",
+    "unit_centimeters": "సెంటీమీటర్లు",
+    "unit_millimeters": "మిల్లీమీటర్లు",
+    "unit_inches": "అంగుళాలు",
+    "unit_feet": "అడుగులు",
+    "unit_yards": "గజాలు",
+    "unit_degrees": "డిగ్రీలు °",
+    "unit_radians": "రేడియన్‌లు",
+    "unit_sheet_title": "కొలత యూనిట్‌లు",
+    "unit_sheet_subtitle": "మీ ఎంపిక తదుపరిసారి కోసం గుర్తుంచుకోబడుతుంది.",
+    "main_history_description": "సేవ్ చేసిన కొలతలు",
+    "main_settings_description": "సెట్టింగ్‌లు, సహాయం",
+    "main_status_camera_needed": "కెమెరా యాక్సెస్ అవసరం",
+    "main_status_camera_unavailable": "కెమెరా అందుబాటులో లేదు",
+    "main_status_tracking_paused": "ట్రాకింగ్ పాజ్ అయింది",
+    "main_status_surface_found": "ఉపరితలం కనుగొనబడింది",
+    "main_status_finding_surface": "ఉపరితలం కోసం వెతుకుతోంది",
+    "camera_unavailable_title": "కెమెరా AR అందుబాటులో లేదు",
+    "camera_permission_title": "మీ కెమెరాతో కొలవండి",
+    "camera_permission_body": "నిజమైన ఉపరితలాలపై పాయింట్‌లను ఉంచడానికి కెమెరా యాక్సెస్‌ను అనుమతించండి. కెమెరా చిత్రం ఈ పరికరం నుండి బయటికి వెళ్లదు.",
+    "camera_retry": "మళ్లీ ప్రయత్నించండి",
+    "camera_allow": "కెమెరాను అనుమతించండి",
+    "camera_open_settings": {
+      "android": "యాప్ సెట్టింగ్‌లను తెరవండి",
+      "ios": "సెట్టింగ్‌లను తెరవండి"
+    },
+    "measure_details_expanded": "విస్తరించబడింది",
+    "measure_details_collapsed": "కుదించబడింది",
+    "measure_details_collapse": "కొలత వివరాలను కుదించండి",
+    "measure_details_expand": "కొలత వివరాలను విస్తరించండి",
+    "measure_header_preview": "%1$s · ప్రివ్యూ",
+    "measure_header_area_closed": "వైశాల్యం · మూసివేయబడింది",
+    "measure_header_area_drawing": "వైశాల్యం · గీస్తోంది",
+    "measure_header_path_total": "మార్గం · మొత్తం",
+    "measure_header_collapsed": "%1$s · వివరాలు ▾",
+    "measure_header_expanded": "%1$s · వివరాలు దాచండి ▴",
+    "measure_distance_count": {
+      "one": "%1$s దూరం",
+      "other": "%1$s దూరాలు"
+    },
+    "measure_close_area": "ఆకారాన్ని మూసివేయండి",
+    "measure_save": "సేవ్",
+    "measure_hint_move": "కొత్త స్థానం వైపు గురిపెట్టి, “జరపండి” ట్యాప్ చేయండి",
+    "measure_hint_close_area": "ముగించడానికి మొదటి పాయింట్‌ను లేదా “ఆకారాన్ని మూసివేయండి”ని ట్యాప్ చేయండి",
+    "measure_hint_area_min": "ఆకారాన్ని మూసివేయడానికి కనీసం 3 మూలలను ఉంచండి",
+    "measure_point_count": {
+      "one": "%1$s పాయింట్",
+      "other": "%1$s పాయింట్‌లు"
+    },
+    "measure_copy_description": "కొలతను కాపీ చేయండి",
+    "measure_area_closed_detail": "ఆకారం మూసివేయబడింది · మరొకటి ప్రారంభించడానికి + ట్యాప్ చేయండి",
+    "measure_with_next_point": "తదుపరి పాయింట్‌తో  %1$s",
+    "measure_perimeter": "చుట్టుకొలత  %1$s",
+    "measure_perimeter_placed": "ఇప్పటివరకు చుట్టుకొలత  %1$s",
+    "measure_segment_count": {
+      "one": "%1$s అనుసంధానించిన భాగం",
+      "other": "%1$s అనుసంధానించిన భాగాలు"
+    },
+    "measure_angle_vertex_hint": "రెండో పాయింట్ కోణ శీర్షం",
+    "measure_segment_row": "%1$s–%2$s  %3$s",
+    "measure_segment_label": "%1$s–%2$s: %3$s",
+    "measure_move_point_label": "పాయింట్ జరపండి",
+    "measure_move_point_description": "పాయింట్ %1$s జరపండి",
+    "measure_reopen_area": "ఆకారాన్ని మళ్లీ తెరవండి",
+    "measure_undo_description": "చివరి పాయింట్‌ను అన్‌డూ చేయండి",
+    "measure_undo": "అన్‌డూ",
+    "measure_move_to_target": "ఎంచుకున్న పాయింట్‌ను లక్ష్యానికి జరపండి",
+    "measure_new_area_at_target": "లక్ష్యం వద్ద కొత్త వైశాల్యాన్ని ప్రారంభించండి",
+    "measure_place_at_target": "లక్ష్యం వద్ద పాయింట్ ఉంచండి",
+    "measure_move": "జరపండి",
+    "measure_clear_description": "కొలతను క్లియర్ చేయండి",
+    "measure_clear": "క్లియర్",
+    "measure_notice_paused_ready": "ట్రాకింగ్ పాజ్ అయింది · చివరి కొలత చూపబడుతోంది",
+    "measure_notice_paused_aim": "ట్రాకింగ్ పాజ్ అయింది · మళ్లీ పాయింట్ వైపు గురిపెట్టండి",
+    "measure_notice_outside_view": "రేఖ వీక్షణకు బయట ఉంది · మళ్లీ మీ పాయింట్‌ల వైపు గురిపెట్టండి",
+    "measure_notice_behind_controls": "రేఖ నియంత్రణల వెనుక ఉంది · మళ్లీ మీ పాయింట్‌ల వైపు గురిపెట్టండి",
+    "measure_notice_overlap": "ఈ పాయింట్‌లు ఒకదానిపై ఒకటి ఉన్నాయి · ఒక పాయింట్‌ను జరపండి",
+    "measure_notice_edge_on": "కొలత రేఖను చూడటానికి పక్కకు జరగండి",
+    "measure_guide_move_point": "పాయింట్ %1$s జరపండి: గురిపెట్టి, “జరపండి” ట్యాప్ చేయండి",
+    "measure_guide_area_closed": "ఆకారం మూసివేయబడింది · సేవ్ చేయండి లేదా మరొకటి ప్రారంభించడానికి + ట్యాప్ చేయండి",
+    "measure_guide_find_surface": "ఆకృతి ఉన్న ఉపరితలంపై నెమ్మదిగా కదపండి",
+    "measure_guide_distances_done": "అన్ని దూరాలను సేవ్ చేయండి లేదా మరొకటి ప్రారంభించడానికి + ట్యాప్ చేయండి",
+    "measure_guide_distance_end": "దూరం %1$s చివరి పాయింట్‌ను ఉంచండి",
+    "measure_guide_ready": "కొలత సిద్ధంగా ఉంది. దాన్ని సేవ్ చేయండి లేదా కొత్తది ప్రారంభించండి.",
+    "measure_guide_start": "ప్రారంభ పాయింట్ వైపు గురిపెట్టి, + ట్యాప్ చేయండి",
+    "measure_guide_angle_vertex": "మీ కోణ శీర్షాన్ని ఉంచండి",
+    "measure_guide_angle_arm": "రెండో భుజం చివరను ఉంచండి",
+    "measure_guide_area_corner": "అదే చదునైన ఉపరితలంపై తదుపరి మూలను ఉంచండి",
+    "measure_guide_next": "తదుపరి పాయింట్ వైపు గురిపెట్టి, + ట్యాప్ చేయండి",
+    "measure_default_name": "AR కొలత",
+    "measure_saved": "సేవ్ అయింది: %1$s",
+    "measure_save_failed": "కొలతను, ఫోటోను సేవ్ చేయలేకపోయింది. ఫోన్‌ను స్థిరంగా పట్టుకుని మళ్లీ ప్రయత్నించండి.",
+    "measure_saving": "సేవ్ చేస్తోంది…",
+    "measure_photo_path_total": "మార్గం మొత్తం: %1$s",
+    "measure_photo_summary": "%1$s: %2$s",
+    "history_title": "మీ కొలతలు",
+    "history_subtitle_no_limit": "ఈ పరికరంలో సేవ్ అయ్యాయి · %1$s · సెట్టింగ్‌లలో పరిమితిని ఎంచుకోండి",
+    "history_subtitle": "ఈ పరికరంలో సేవ్ అయ్యాయి · %2$sలో %1$s",
+    "history_empty_title": "ఇంకా ఏమీ లేదు",
+    "history_empty_body": "ఒక కొలతను సేవ్ చేయండి, అది ఇక్కడ కనిపిస్తుంది.",
+    "history_share_all": "మొత్తం టెక్స్ట్ షేర్ చేయండి",
+    "history_copy_all": "అన్నీ కాపీ చేయండి",
+    "history_clear": "హిస్టరీని క్లియర్ చేయండి",
+    "history_open_photo": "కొలత ఫోటోను తెరవండి",
+    "history_rename": "పేరు మార్చండి",
+    "history_rename_title": "కొలత పేరు మార్చండి",
+    "history_rename_label": "పేరు",
+    "history_rename_save": "పేరు సేవ్ చేయండి",
+    "history_record_summary": {
+      "one": "%1$s · %2$s పాయింట్",
+      "other": "%1$s · %2$s పాయింట్‌లు"
+    },
+    "history_delete_description": "%1$s తొలగించండి",
+    "history_photo_description": "%1$s: %2$s",
+    "history_photo_unavailable": "ఫోటో అందుబాటులో లేదు",
+    "history_no_photo": "ఫోటో సేవ్ కాలేదు",
+    "history_photo_subtitle": "%1$s · %2$s",
+    "history_close_photo": "ఫోటోను మూసివేయండి",
+    "history_clear_title": "సేవ్ చేసిన కొలతలను క్లియర్ చేయాలా?",
+    "history_clear_body": {
+      "one": "ఇది సేవ్ చేసిన %1$s కొలతను, దాని ఫోటోను ఈ పరికరం నుండి తీసివేస్తుంది.",
+      "other": "ఇది సేవ్ చేసిన మొత్తం %1$s కొలతలను, వాటి ఫోటోలను ఈ పరికరం నుండి తీసివేస్తుంది."
+    },
+    "history_update_failed": "హిస్టరీని అప్‌డేట్ చేయలేకపోయింది. దయచేసి మళ్లీ ప్రయత్నించండి.",
+    "history_choose_limit_first": "సేవ్ చేయడానికి ముందు హిస్టరీ పరిమితిని ఎంచుకోండి",
+    "share_copied": "క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది",
+    "share_clip_label": "AR Ruler కొలత",
+    "share_text_chooser": "కొలతలను షేర్ చేయండి",
+    "share_photo_chooser": "కొలత ఫోటోను షేర్ చేయండి",
+    "share_photo": "ఫోటో షేర్ చేయండి",
+    "share_text": "టెక్స్ట్ షేర్ చేయండి",
+    "share_record_text": "%1$s: %2$s (%3$s)",
+    "share_photo_text": "%1$s · %2$s: %3$s",
+    "share_photo_clip_label": "కొలత ఫోటో",
+    "share_photo_error_title": "ఫోటోను షేర్ చేయలేకపోయింది",
+    "share_photo_error_body": "ఫోటో అందుబాటులో లేదు లేదా సిద్ధం చేయలేకపోయింది. మీరు ఇప్పటికీ కొలతను టెక్స్ట్‌గా షేర్ చేయవచ్చు.",
+    "settings_title": "మీకు నచ్చినట్లుగా",
+    "settings_subtitle": "సరళమైన సాధనాలు. అదనంగా ఏమీ లేదు.",
+    "settings_arcore_notice": {
+      "android": "కెమెరా కొలతలు Google అందించే Google Play Services for AR (ARCore)ను ఉపయోగిస్తాయి. ఆ సర్వీస్‌కు Google గోప్యతా విధానం వర్తిస్తుంది."
+    },
+    "settings_google_privacy": {
+      "android": "Google గోప్యతా విధానం"
+    },
+    "settings_app_privacy": "AR Ruler గోప్యతా విధానం",
+    "settings_history_limit": "హిస్టరీ పరిమితి",
+    "settings_history_limit_choose": {
+      "one": "మీరు %1$s కొలతను సేవ్ చేశారు. మళ్లీ సేవ్ చేయడానికి ముందు పరిమితిని ఎంచుకోండి.",
+      "other": "మీరు %1$s కొలతలను సేవ్ చేశారు. మళ్లీ సేవ్ చేయడానికి ముందు పరిమితిని ఎంచుకోండి."
+    },
+    "settings_history_limit_body": {
+      "one": "తాజా %1$s కొలత, దాని ఫోటో ఉంచబడతాయి. పరిమితి నిండినప్పుడు పాతవి తీసివేయబడతాయి.",
+      "other": "తాజా %1$s కొలతలు, వాటి ఫోటోలు ఉంచబడతాయి. పరిమితి నిండినప్పుడు పాతవి తీసివేయబడతాయి."
+    },
+    "settings_limit_confirm_title": {
+      "one": "తాజా %1$s కొలతను మాత్రమే ఉంచాలా?",
+      "other": "తాజా %1$s కొలతలను మాత్రమే ఉంచాలా?"
+    },
+    "settings_limit_confirm_body": {
+      "one": "ఇది పాత %1$s కొలతను, దాని ఫోటోను తొలగిస్తుంది.",
+      "other": "ఇది పాత %1$s కొలతలను, వాటి ఫోటోలను తొలగిస్తుంది."
+    },
+    "settings_limit_confirm_action": "పాత రికార్డ్‌లను తొలగించండి",
+    "settings_angle_units": "కోణ యూనిట్‌లు",
+    "settings_guidance_title": "కొద్దిపాటి మార్గదర్శకం",
+    "settings_guidance_body": {
+      "android": "• మంచి వెలుతురు ఉన్న ఉపరితలంపై గురిపెట్టి, లక్ష్యం ఆకుపచ్చగా మారినప్పుడు + ట్యాప్ చేయండి.\n• మోడ్‌లు: దూరం (జతలు), మార్గం (భాగాలు), వైశాల్యం (3+ మూలలు, 1 లేదా ఆకారాన్ని మూసివేయి ట్యాప్ చేయండి), కోణం (2వ పాయింట్ శీర్షం).\n• మార్పు: స్థానాన్ని మార్చడానికి పాయింట్ లేదా పాయింట్ తరలించు చిప్‌ను ట్యాప్ చేయండి; అన్‌డూ చివరి దశను రద్దు చేస్తుంది.\n• గోప్యత: కొలతలు, ఫోటోలు ఈ పరికరంలోనే ఉంటాయి. Android షేర్ సాధనాల ద్వారా ఫోటోలను షేర్ చేయండి.",
+      "ios": "• మంచి వెలుతురు ఉన్న ఉపరితలంపై గురిపెట్టి, లక్ష్యం ఆకుపచ్చగా మారినప్పుడు + ట్యాప్ చేయండి.\n• మోడ్‌లు: దూరం (జతలు), మార్గం (భాగాలు), వైశాల్యం (3+ మూలలు, 1 లేదా ఆకారాన్ని మూసివేయి ట్యాప్ చేయండి), కోణం (2వ పాయింట్ శీర్షం).\n• మార్పు: స్థానాన్ని మార్చడానికి పాయింట్ లేదా పాయింట్ తరలించు చిప్‌ను ట్యాప్ చేయండి; అన్‌డూ చివరి దశను రద్దు చేస్తుంది.\n• గోప్యత: కొలతలు, ఫోటోలు ఈ పరికరంలోనే ఉంటాయి. iOS షేర్ షీట్ ద్వారా ఫోటోలను షేర్ చేయండి."
+    },
+    "CFBundleDisplayName": {
+      "ios": "AR Ruler"
+    },
+    "NSCameraUsageDescription": {
+      "ios": "నిజమైన ఉపరితలాలపై పాయింట్‌లను ఉంచడానికి కెమెరా యాక్సెస్‌ను అనుమతించండి. కెమెరా చిత్రం ఈ పరికరం నుండి బయటికి వెళ్లదు."
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "ios": "మీరు చిత్రాన్ని సేవ్ చేయి ఎంచుకున్నప్పుడు కొలత ఫోటోలను మీ ఫోటో లైబ్రరీలో సేవ్ చేస్తుంది."
+    },
+    "common_close": "మూసివేయి",
+    "history_deleted_message": "%1$s తొలగించబడింది"
+  }
+}

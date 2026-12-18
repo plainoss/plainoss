@@ -4,7 +4,11 @@ import io
 import json
 import os
 from pathlib import Path
+import plistlib
+import shutil
 import struct
+import subprocess
+import sys
 import tempfile
 import unittest
 import urllib.error
@@ -263,6 +267,98 @@ class VerifyBundleHelpersTest(unittest.TestCase):
         """)
         with self.assertRaisesRegex(ValueError, "targetSdkVersion"):
             bundle.check_manifest(wrong_target, apps_mod.APPS["baby-monitor"], 100001, "1.0.0")
+
+
+@unittest.skipUnless(
+    sys.platform == "darwin" and shutil.which("lipo") and Path("/usr/libexec/PlistBuddy").exists(),
+    "macOS Xcode tools required for iOS bundle verification tests",
+)
+class BuildIosVerificationTest(unittest.TestCase):
+    BUILD_IOS = Path(__file__).with_name("build-ios.sh")
+
+    def _make_macho_arm64(self, path: Path, fat_x86_64: bool = False) -> None:
+        # Minimal Mach-O 64-bit arm64 header (or FAT binary with arm64 + x86_64) accepted by lipo -archs.
+        arm64 = struct.pack("<IIIIIII", 0xFEEDFACF, 0x0100000C, 0, 2, 0, 0, 0) + b"\x00" * 4
+        if not fat_x86_64:
+            path.write_bytes(arm64)
+            return
+        x86 = struct.pack("<IIIIIII", 0xFEEDFACF, 0x01000007, 3, 2, 0, 0, 0) + b"\x00" * 4
+        header = struct.pack(">II", 0xCAFEBABE, 2)
+        off1 = 8 + 2 * 20
+        off2 = off1 + len(arm64)
+        arch1 = struct.pack(">IIIII", 0x0100000C, 0, off1, len(arm64), 3)
+        arch2 = struct.pack(">IIIII", 0x01000007, 3, off2, len(x86), 3)
+        path.write_bytes(header + arch1 + arch2 + arm64 + x86)
+
+    def _create_app(self, root: Path, frameworks=(), extensions=(), fat_ext=False) -> Path:
+        app = root / "BabyMonitor.app"
+        app.mkdir(parents=True)
+        (app / "Info.plist").write_bytes(plistlib.dumps({
+            "CFBundleIdentifier": "app.plainoss.babymonitor",
+            "CFBundleShortVersionString": "1.1.0",
+            "CFBundleVersion": "1",
+            "CFBundleExecutable": "BabyMonitor",
+            "ITSAppUsesNonExemptEncryption": False,
+        }))
+        self._make_macho_arm64(app / "BabyMonitor")
+        for fw in frameworks:
+            (app / "Frameworks" / fw).mkdir(parents=True)
+        for ext in extensions:
+            ext_dir = app / "PlugIns" / ext
+            ext_dir.mkdir(parents=True)
+            exe_name = ext.removesuffix(".appex")
+            (ext_dir / "Info.plist").write_bytes(plistlib.dumps({
+                "CFBundleIdentifier": f"app.plainoss.babymonitor.{exe_name}",
+                "CFBundleExecutable": exe_name,
+            }))
+            self._make_macho_arm64(ext_dir / exe_name, fat_x86_64=fat_ext)
+        return app
+
+    def _run_verify(self, app: Path, frameworks: str, extensions: str) -> subprocess.CompletedProcess:
+        script = (
+            f'source "{self.BUILD_IOS}"; '
+            f'work="$(mktemp -d)"; trap \'rm -rf "$work"\' EXIT; '
+            f'verify_ios_app "{app}" "app.plainoss.babymonitor" "1.1.0" "1" '
+            f'"{frameworks}" "{extensions}" "1" "" "$work"'
+        )
+        return subprocess.run(["bash", "-c", script], capture_output=True, text=True)
+
+    def test_accepts_expected_framework_and_appex_extension(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = self._create_app(
+                Path(tmp),
+                frameworks=["LiveKitWebRTC.framework"],
+                extensions=["BabyMonitorLiveActivity.appex"],
+            )
+            res = self._run_verify(app, "LiveKitWebRTC.framework", "BabyMonitorLiveActivity.appex")
+            self.assertEqual(res.returncode, 0, res.stderr)
+
+    def test_rejects_unexpected_or_missing_extension_and_non_arm64_extension(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            app_unexpected = self._create_app(
+                base / "unexpected",
+                frameworks=["LiveKitWebRTC.framework"],
+                extensions=["BabyMonitorLiveActivity.appex"],
+            )
+            res = self._run_verify(app_unexpected, "LiveKitWebRTC.framework", "")
+            self.assertNotEqual(res.returncode, 0)
+            self.assertIn("unexpected embedded code", res.stderr)
+
+            app_missing = self._create_app(base / "missing", frameworks=["LiveKitWebRTC.framework"])
+            res = self._run_verify(app_missing, "LiveKitWebRTC.framework", "BabyMonitorLiveActivity.appex")
+            self.assertNotEqual(res.returncode, 0)
+            self.assertIn("missing expected embedded extension", res.stderr)
+
+            app_fat = self._create_app(
+                base / "fat",
+                frameworks=["LiveKitWebRTC.framework"],
+                extensions=["BabyMonitorLiveActivity.appex"],
+                fat_ext=True,
+            )
+            res = self._run_verify(app_fat, "LiveKitWebRTC.framework", "BabyMonitorLiveActivity.appex")
+            self.assertNotEqual(res.returncode, 0)
+            self.assertIn("extension executable is not arm64-only", res.stderr)
 
 
 if __name__ == "__main__":

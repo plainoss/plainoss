@@ -10,28 +10,35 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import app.plainoss.speedometer.MainActivity
 import app.plainoss.speedometer.R
+import app.plainoss.speedometer.format.FormatStrings
+import app.plainoss.speedometer.format.SpeedFormat
 import app.plainoss.speedometer.location.LocationPermissions
 import app.plainoss.speedometer.session.FinishedTrip
 import app.plainoss.speedometer.state.SpeedState
 import app.plainoss.speedometer.state.TripStatus
-import app.plainoss.speedometer.ui.format.FormatStrings
-import app.plainoss.speedometer.ui.format.SpeedFormat
 import java.util.Locale
-import kotlinx.coroutines.runBlocking
 
 /** The foreground-service notification (speed, limit, trip distance; Stop and Open) and trip messages. */
 class TripNotification(private val context: Context) {
     private val manager = NotificationManagerCompat.from(context)
     private var lastText: String? = null
 
-    /**
-     * Unit symbols come from the shared Compose resources. They are read once, on the main
-     * thread: the first notification must be ready synchronously for startForeground, and the
-     * few strings load in milliseconds.
-     */
     private val format: SpeedFormat by lazy {
         val tag = (context.resources.configuration.locales[0] ?: Locale.getDefault()).toLanguageTag()
-        SpeedFormat(runBlocking { FormatStrings.load() }, tag)
+        val strings = FormatStrings(
+            kmh = context.getString(R.string.unit_kmh),
+            mph = context.getString(R.string.unit_mph),
+            knots = context.getString(R.string.unit_knots),
+            km = context.getString(R.string.unit_km),
+            mi = context.getString(R.string.unit_mi),
+            nmi = context.getString(R.string.unit_nmi),
+            m = context.getString(R.string.unit_m),
+            ft = context.getString(R.string.unit_ft),
+            valueUnit = context.getString(R.string.format_value_unit),
+            heading = context.getString(R.string.format_heading),
+            compass = context.resources.getStringArray(R.array.compass_points_8).toList(),
+        )
+        SpeedFormat(strings, tag)
     }
 
     init {

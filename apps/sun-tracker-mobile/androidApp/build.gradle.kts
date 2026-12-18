@@ -1,5 +1,6 @@
 plugins {
     id("plainoss.android.app")
+    id("plainoss.android.roborazzi")
 }
 
 // Google Maps SDK key for the Map tab. Create it in Google Cloud (Maps SDK for Android enabled,
@@ -28,13 +29,15 @@ android {
 }
 
 dependencies {
-    implementation(project(":ui"))
-    implementation(project(":kmp-foundation-ui"))
+    implementation(project(":shared"))
+    implementation(project(":kmp-foundation-compose"))
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
@@ -47,4 +50,5 @@ dependencies {
     implementation(libs.androidx.fragment)
     implementation(libs.androidx.appcompat)
     testImplementation(kotlin("test-junit"))
+    testImplementation(libs.kotlinx.coroutines.test)
 }

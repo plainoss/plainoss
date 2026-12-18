@@ -1,0 +1,1659 @@
+{
+  "locale": "en",
+  "entries": {
+    "app_name": {
+      "kind": "string",
+      "common": "Speedometer",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "hud_activity_title": {
+      "kind": "string",
+      "common": "HUD",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "notification_channel_live": {
+      "kind": "string",
+      "common": "Live speed",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "notification_channel_live_description": {
+      "kind": "string",
+      "common": "Shows your speed while Float or a trip runs in the background.",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "notification_channel_trips": {
+      "kind": "string",
+      "common": "Trips",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "notification_channel_trips_description": {
+      "kind": "string",
+      "common": "Tells you when a trip ended on its own.",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "notification_float_running": {
+      "kind": "string",
+      "common": "Float is running",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "notification_trip_recording": {
+      "kind": "string",
+      "common": "Recording trip",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "notification_trip_paused": {
+      "kind": "string",
+      "common": "Trip paused",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "notification_text_limit": {
+      "kind": "string",
+      "common": "%1$s · limit %2$s · trip %3$s",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "notification_text": {
+      "kind": "string",
+      "common": "%1$s · trip %2$s",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "notification_stop": {
+      "kind": "string",
+      "common": "Stop",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "notification_open": {
+      "kind": "string",
+      "common": "Open app",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "notification_trip_ended": {
+      "kind": "string",
+      "common": "Trip ended",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "notification_trip_ended_saved": {
+      "kind": "string",
+      "common": "Stopped for 30 minutes, so the trip was saved: %1$s.",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "notification_trip_ended_unsaved": {
+      "kind": "string",
+      "common": "Stopped for 30 minutes, so the trip ended.",
+      "platforms": ["android"],
+      "androidFile": "strings_app.xml"
+    },
+    "float_widget_description": {
+      "kind": "string",
+      "common": "Float speed, %1$s",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_widget_description_over": {
+      "kind": "string",
+      "common": "Float speed, %1$s, %2$s over the limit",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_action_expand": {
+      "kind": "string",
+      "common": "Show details",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_action_style": {
+      "kind": "string",
+      "common": "Change Float style",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_action_close": {
+      "kind": "string",
+      "common": "Close Float",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_close_target": {
+      "kind": "string",
+      "common": "Drop here to close Float",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_window_title": {
+      "kind": "string",
+      "common": "Float",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_card_limit": {
+      "kind": "string",
+      "common": "Limit %1$s",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_card_no_limit": {
+      "kind": "string",
+      "common": "No speed alert",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_card_trip": {
+      "kind": "string",
+      "common": "Trip %1$s",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_card_close": {
+      "kind": "string",
+      "common": "Close",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_card_open": {
+      "kind": "string",
+      "common": "Open app",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_card_description": {
+      "kind": "string",
+      "common": "Float details",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_style_title": {
+      "kind": "string",
+      "common": "Float style",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_style_shape": {
+      "kind": "string",
+      "common": "Shape",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_shape_pill": {
+      "kind": "string",
+      "common": "Pill",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_shape_round": {
+      "kind": "string",
+      "common": "Round",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_style_size": {
+      "kind": "string",
+      "common": "Size",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_size_small": {
+      "kind": "string",
+      "common": "S",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_size_medium": {
+      "kind": "string",
+      "common": "M",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_size_large": {
+      "kind": "string",
+      "common": "L",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_size_small_description": {
+      "kind": "string",
+      "common": "Small",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_size_medium_description": {
+      "kind": "string",
+      "common": "Medium",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_size_large_description": {
+      "kind": "string",
+      "common": "Large",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_style_opacity": {
+      "kind": "string",
+      "common": "Opacity",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_opacity_value": {
+      "kind": "string",
+      "common": "%1$s%",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_explainer_title": {
+      "kind": "string",
+      "common": "Float your speed over any app",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_explainer_text": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml",
+      "android": "Android asks once for “Display over other apps”. Speedometer only draws its small Float speed display. It can’t see or read anything else on screen."
+    },
+    "float_explainer_open": {
+      "kind": "string",
+      "common": "Open setting",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_explainer_pip": {
+      "kind": "string",
+      "common": "Not now · use picture-in-picture",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_explainer_not_now": {
+      "kind": "string",
+      "common": "Not now",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "float_explainer_illustration": {
+      "kind": "string",
+      "common": "A navigation map with the speed floating over it",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "pip_pause_trip": {
+      "kind": "string",
+      "common": "Pause trip",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "pip_resume_trip": {
+      "kind": "string",
+      "common": "Resume trip",
+      "platforms": ["android"],
+      "androidFile": "strings_float.xml"
+    },
+    "unit_kmh": {
+      "kind": "string",
+      "common": "km/h",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "unit_mph": {
+      "kind": "string",
+      "common": "mph",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "unit_knots": {
+      "kind": "string",
+      "common": "kn",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "unit_km": {
+      "kind": "string",
+      "common": "km",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "unit_mi": {
+      "kind": "string",
+      "common": "mi",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "unit_nmi": {
+      "kind": "string",
+      "common": "nmi",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "unit_m": {
+      "kind": "string",
+      "common": "m",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "unit_ft": {
+      "kind": "string",
+      "common": "ft",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "format_value_unit": {
+      "kind": "string",
+      "common": "%1$s %2$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "format_heading": {
+      "kind": "string",
+      "common": "%1$s° %2$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "compass_points_8": {
+      "kind": "array",
+      "common": ["N", "NE", "E", "SE", "S", "SW", "W", "NW"],
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "speak_speed_kmh": {
+      "kind": "plural",
+      "common": {
+        "one": "%1$s kilometre per hour",
+        "other": "%1$s kilometres per hour"
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml",
+      "countArg": 1
+    },
+    "speak_speed_mph": {
+      "kind": "plural",
+      "common": {
+        "one": "%1$s mile per hour",
+        "other": "%1$s miles per hour"
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml",
+      "countArg": 1
+    },
+    "speak_speed_knots": {
+      "kind": "plural",
+      "common": {
+        "one": "%1$s knot",
+        "other": "%1$s knots"
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml",
+      "countArg": 1
+    },
+    "action_back": {
+      "kind": "string",
+      "common": "Back",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "action_done": {
+      "kind": "string",
+      "common": "Done",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "action_open_settings": {
+      "kind": "string",
+      "common": "Open settings",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "action_try_again": {
+      "kind": "string",
+      "common": "Try again",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "hud_hint_title": {
+      "kind": "string",
+      "common": "Digits are mirrored so they read correctly in the glass",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_hud.xml"
+    },
+    "hud_hint_text": {
+      "kind": "string",
+      "common": "Lay the device flat under the windshield · tap Mirror below to un-mirror",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_hud.xml"
+    },
+    "hud_mirror_on": {
+      "kind": "string",
+      "common": "Mirror: on",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_hud.xml"
+    },
+    "hud_mirror_off": {
+      "kind": "string",
+      "common": "Mirror: off",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_hud.xml"
+    },
+    "hud_mirror": {
+      "kind": "string",
+      "common": "Mirror digits",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_hud.xml"
+    },
+    "hud_exit": {
+      "kind": "string",
+      "common": "Exit HUD",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_hud.xml"
+    },
+    "hud_mirrored": {
+      "kind": "string",
+      "common": "Mirrored for the windshield",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_hud.xml"
+    },
+    "hud_unmirrored": {
+      "kind": "string",
+      "common": "Mirror off · for reading directly",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_hud.xml"
+    },
+    "hud_area_description": {
+      "kind": "string",
+      "common": "Windshield HUD. Tap to show controls.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_hud.xml"
+    },
+    "hud_action_controls": {
+      "kind": "string",
+      "common": "Show HUD controls",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_hud.xml"
+    },
+    "hud_action_flip": {
+      "kind": "string",
+      "common": "Flip mirror",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_hud.xml"
+    },
+    "gps_searching": {
+      "kind": "string",
+      "common": "Searching",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gps_searching_sats": {
+      "kind": "string",
+      "common": "Searching · %1$s of %2$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gps_good": {
+      "kind": "string",
+      "common": "GPS ±%1$s m",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gps_weak": {
+      "kind": "string",
+      "common": "Weak GPS ±%1$s m",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gps_off": {
+      "kind": "string",
+      "common": "Location off",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gps_signal_lost": {
+      "kind": "string",
+      "common": "GPS signal lost",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gps_finding": {
+      "kind": "string",
+      "common": "Finding satellites…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gps_turn_on": {
+      "kind": "string",
+      "common": "Turn on location",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "unit_chip_description": {
+      "kind": "string",
+      "common": "Unit %1$s. Change unit.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "alert_indicator_vibrate": {
+      "kind": "string",
+      "common": "Alert vibrates",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "alert_indicator_chime": {
+      "kind": "string",
+      "common": "Alert chimes",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gauge_description": {
+      "kind": "string",
+      "common": "Speed gauge. Swipe sideways for styles, long-press to set the speed alert, swipe up for stats.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gauge_set_alert": {
+      "kind": "string",
+      "common": "Set speed alert",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gauge_show_stats": {
+      "kind": "string",
+      "common": "Show stats",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gauge_numeral": {
+      "kind": "string",
+      "common": "Numeral",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gauge_dial": {
+      "kind": "string",
+      "common": "Dial",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gauge_tape": {
+      "kind": "string",
+      "common": "Tape",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gauge_ambient": {
+      "kind": "string",
+      "common": "Ambient",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gauge_dot_description": {
+      "kind": "string",
+      "common": "%1$s gauge",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "limit_label": {
+      "kind": "string",
+      "common": "Limit %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "over_by": {
+      "kind": "string",
+      "common": "+%1$s over",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "limit_bar_off_description": {
+      "kind": "string",
+      "common": "Speed alert off. Set speed alert.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "limit_bar_description": {
+      "kind": "string",
+      "common": "Speed alert at %1$s. Change speed alert.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "speed_only_hint": {
+      "kind": "string",
+      "common": "Swipe up for stats and controls",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "speak_over_limit": {
+      "kind": "string",
+      "common": "Over the limit. %1$s, limit %2$s.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "speak_no_speed": {
+      "kind": "string",
+      "common": "No GPS speed",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "float_title": {
+      "kind": "string",
+      "common": "Float",
+      "platforms": ["android"],
+      "androidFile": "strings_live.xml"
+    },
+    "float_subtitle": {
+      "kind": "string",
+      "common": "Over apps",
+      "platforms": ["android"],
+      "androidFile": "strings_live.xml"
+    },
+    "float_running": {
+      "kind": "string",
+      "common": "Running",
+      "platforms": ["android"],
+      "androidFile": "strings_live.xml"
+    },
+    "float_description": {
+      "kind": "string",
+      "common": "Float: show speed over other apps",
+      "platforms": ["android"],
+      "androidFile": "strings_live.xml"
+    },
+    "hud_title": {
+      "kind": "string",
+      "common": "HUD",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "hud_description": {
+      "kind": "string",
+      "common": "HUD: mirrored speed for the windshield",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "trip_start": {
+      "kind": "string",
+      "common": "Start trip",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "trip_title": {
+      "kind": "string",
+      "common": "Trip",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "trip_auto_badge": {
+      "kind": "string",
+      "common": "Auto",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "trip_tap_to_record": {
+      "kind": "string",
+      "common": "Tap to record",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "trip_starts_when_moving": {
+      "kind": "string",
+      "common": "Starts when you move",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "trip_paused_distance": {
+      "kind": "string",
+      "common": "Paused · %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "trip_start_description": {
+      "kind": "string",
+      "common": "Start recording a trip",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "trip_stop_description": {
+      "kind": "string",
+      "common": "Stop trip, %1$s recorded",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "trip_started": {
+      "kind": "string",
+      "common": "Trip recording started",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_handle": {
+      "kind": "string",
+      "common": "Stats",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_title": {
+      "kind": "string",
+      "common": "This trip",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_badge_auto": {
+      "kind": "string",
+      "common": "Auto",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_badge_recording": {
+      "kind": "string",
+      "common": "Rec",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_badge_paused": {
+      "kind": "string",
+      "common": "Paused",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_badge_off": {
+      "kind": "string",
+      "common": "Off",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_history": {
+      "kind": "string",
+      "common": "History",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_settings": {
+      "kind": "string",
+      "common": "Settings",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_last_90s": {
+      "kind": "string",
+      "common": "Last 90 seconds",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_limit": {
+      "kind": "string",
+      "common": "limit %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "sparkline_description": {
+      "kind": "string",
+      "common": "Speed over the last 90 seconds, peak %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_max_hold": {
+      "kind": "string",
+      "common": "Max · hold",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_reset_max": {
+      "kind": "string",
+      "common": "Reset max",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_max": {
+      "kind": "string",
+      "common": "Max",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_average": {
+      "kind": "string",
+      "common": "Average",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_avg": {
+      "kind": "string",
+      "common": "Avg",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_distance": {
+      "kind": "string",
+      "common": "Distance",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_moving_time": {
+      "kind": "string",
+      "common": "Moving time",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_moving": {
+      "kind": "string",
+      "common": "Moving",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_altitude": {
+      "kind": "string",
+      "common": "Altitude",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_heading": {
+      "kind": "string",
+      "common": "Heading",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_odometer": {
+      "kind": "string",
+      "common": "Odometer · never resets",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_speed_only": {
+      "kind": "string",
+      "common": "Speed only",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "stats_speed_only_summary": {
+      "kind": "string",
+      "common": "Hide everything but the number",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "alert_title": {
+      "kind": "string",
+      "common": "Speed alert",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "alert_off": {
+      "kind": "string",
+      "common": "Off",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "alert_ruler": {
+      "kind": "string",
+      "common": "Speed limit",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "alert_lower": {
+      "kind": "string",
+      "common": "Lower limit by 1",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "alert_raise": {
+      "kind": "string",
+      "common": "Raise limit by 1",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "alert_hint": {
+      "kind": "string",
+      "common": "Drag the ruler · moves by 1, settles on 5s nearby",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "alert_vibrate": {
+      "kind": "string",
+      "common": "Vibrate",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "alert_vibrate_summary": {
+      "kind": "string",
+      "common": "Two short pulses when you go over",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "alert_chime": {
+      "kind": "string",
+      "common": "Chime",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "alert_chime_summary": {
+      "kind": "string",
+      "common": "A soft tone, plays over music",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "location_intro": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml",
+      "common": "Your speed, from GPS.\nNothing leaves your device."
+    },
+    "location_allow": {
+      "kind": "string",
+      "common": "Allow location",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "location_fine_print": {
+      "kind": "string",
+      "common": "Free and open source · No ads · No account",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "location_denied_title": {
+      "kind": "string",
+      "common": "Speed needs your location",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "location_denied_text": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml",
+      "common": "Speedometer reads speed from GPS, so without location it has nothing to show. Your position never leaves this device."
+    },
+    "location_approximate_title": {
+      "kind": "string",
+      "common": "Speed needs precise location",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "location_approximate_text": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml",
+      "android": "Approximate location is only accurate to a few kilometres, which is too coarse to measure speed. Choose “Precise” when Android asks.",
+      "ios": "Approximate location is only accurate to a few kilometres, which is too coarse to measure speed. Turn on “Precise Location” for Speedometer in Settings."
+    },
+    "tape_in_10_s": {
+      "kind": "string",
+      "common": "In 10 s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "tape_limit": {
+      "kind": "string",
+      "common": "Limit",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "tape_altitude": {
+      "kind": "string",
+      "common": "Alt · %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gauge_heading_description": {
+      "kind": "string",
+      "common": "Heading %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "gauge_altitude_description": {
+      "kind": "string",
+      "common": "Altitude %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "ambient_at_limit": {
+      "kind": "string",
+      "common": "At the limit",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "ambient_under_limit": {
+      "kind": "plural",
+      "common": {
+        "one": "%1$s under limit",
+        "other": "%1$s under limit"
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml",
+      "countArg": 1
+    },
+    "ambient_over_limit": {
+      "kind": "plural",
+      "common": {
+        "one": "%1$s over limit",
+        "other": "%1$s over limit"
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml",
+      "countArg": 1
+    },
+    "gps_finding_sats": {
+      "kind": "string",
+      "common": "Finding satellites · %1$s of %2$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "settings_title": {
+      "kind": "string",
+      "common": "Settings",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_display": {
+      "kind": "string",
+      "common": "Display",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_units": {
+      "kind": "string",
+      "common": "Units",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_unit_knots": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml",
+      "android": "knots",
+      "ios": "kn"
+    },
+    "settings_gps_note": {
+      "kind": "string",
+      "common": "GPS speed is usually a little lower than your car's speedometer — car speedometers read high by design.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_gauge_style": {
+      "kind": "string",
+      "common": "Gauge style",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_gauge_style_description": {
+      "kind": "string",
+      "common": "%1$s gauge style",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_keep_screen_on": {
+      "kind": "string",
+      "common": "Keep screen on",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_keep_screen_on_summary": {
+      "kind": "string",
+      "common": "While Speedometer is open",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_true_black": {
+      "kind": "string",
+      "common": "True black",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_true_black_summary": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml",
+      "android": "Pure black background, easy on AMOLED at night",
+      "ios": "Pure black background, easy on OLED at night"
+    },
+    "settings_hud_boost": {
+      "kind": "string",
+      "common": "HUD brightness boost",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_hud_boost_summary": {
+      "kind": "string",
+      "common": "Full brightness in windshield mode",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_driving": {
+      "kind": "string",
+      "common": "Driving",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_alert": {
+      "kind": "string",
+      "common": "Speed alert",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_alert_off": {
+      "kind": "string",
+      "common": "Off",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_alert_vibrate_chime": {
+      "kind": "string",
+      "common": "%1$s · vibrate and chime",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_alert_vibrate": {
+      "kind": "string",
+      "common": "%1$s · vibrate",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_alert_chime": {
+      "kind": "string",
+      "common": "%1$s · chime",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_alert_silent": {
+      "kind": "string",
+      "common": "%1$s · on screen only",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_auto_trip": {
+      "kind": "string",
+      "common": "Record trips automatically",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_auto_trip_summary": {
+      "kind": "string",
+      "common": "Starts when you move, ends when you stop",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_auto_pause": {
+      "kind": "string",
+      "common": "Auto-pause",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_auto_pause_summary": {
+      "kind": "string",
+      "common": "Stop the clock at lights and in traffic",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_save_history": {
+      "kind": "string",
+      "common": "Save trip history",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_save_history_summary": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml",
+      "common": "Keep finished trips on this device"
+    },
+    "settings_float": {
+      "kind": "string",
+      "common": "Float",
+      "platforms": ["android"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_float_battery_title": {
+      "kind": "string",
+      "common": "Keep Float running",
+      "platforms": ["android"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_float_battery_body": {
+      "kind": "string",
+      "common": "Some phones close apps in the background to save battery, which can stop Float and trip recording. If that happens, open the battery settings for Speedometer and choose Unrestricted (on some phones: Don't optimise).",
+      "platforms": ["android"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_float_battery_optimized": {
+      "kind": "string",
+      "common": "Battery use: optimised",
+      "platforms": ["android"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_float_battery_unrestricted": {
+      "kind": "string",
+      "common": "Battery use: unrestricted",
+      "platforms": ["android"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_float_battery_open": {
+      "kind": "string",
+      "common": "Open battery settings",
+      "platforms": ["android"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_about": {
+      "kind": "string",
+      "common": "About",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_about_privacy": {
+      "kind": "string",
+      "common": "About & privacy",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_about_summary": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml",
+      "common": "No ads, no account, nothing leaves your device"
+    },
+    "settings_privacy": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml",
+      "common": "Location is read from GPS and processed on this device. Nothing is uploaded, ever. No ads, no tracking, no account. Trips stay in on-device storage until you delete them."
+    },
+    "settings_version": {
+      "kind": "string",
+      "common": "Version %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_license": {
+      "kind": "string",
+      "common": "License",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_source": {
+      "kind": "string",
+      "common": "Source code",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_license_name": {
+      "kind": "string",
+      "common": "MIT",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml",
+      "translatable": false
+    },
+    "settings_source_url": {
+      "kind": "string",
+      "common": "github.com/plainoss/plainoss",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml",
+      "translatable": false
+    },
+    "settings_expanded": {
+      "kind": "string",
+      "common": "Expanded",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "settings_collapsed": {
+      "kind": "string",
+      "common": "Collapsed",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
+    },
+    "summary_title_new": {
+      "kind": "string",
+      "common": "Trip finished",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_title": {
+      "kind": "string",
+      "common": "Trip",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_distance": {
+      "kind": "string",
+      "common": "Distance",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_duration": {
+      "kind": "string",
+      "common": "Duration",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_moving": {
+      "kind": "string",
+      "common": "Moving time",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_average": {
+      "kind": "string",
+      "common": "Average",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_max": {
+      "kind": "string",
+      "common": "Max",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_altitude": {
+      "kind": "string",
+      "common": "Altitude",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_altitude_range": {
+      "kind": "string",
+      "common": "%1$s–%2$s %3$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_over_limit_time": {
+      "kind": "string",
+      "common": "Over the limit for %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_save": {
+      "kind": "string",
+      "common": "Save",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_discard": {
+      "kind": "string",
+      "common": "Discard",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_delete": {
+      "kind": "string",
+      "common": "Delete",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_keep": {
+      "kind": "string",
+      "common": "Keep",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_discard_title": {
+      "kind": "string",
+      "common": "Discard this trip?",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_delete_title": {
+      "kind": "string",
+      "common": "Delete this trip?",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_confirm_body": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml",
+      "common": "It will be gone from this device. This can't be undone."
+    },
+    "summary_saved": {
+      "kind": "string",
+      "common": "Saved",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_trivial_title": {
+      "kind": "string",
+      "common": "Very short trip",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_trivial_body": {
+      "kind": "string",
+      "common": "Under 50 m or 10 seconds of moving. You probably don't need to keep it.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_history_off": {
+      "kind": "string",
+      "common": "Trip history is off, so this trip won't be kept.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "summary_on_device": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml",
+      "common": "Stored only on this device"
+    },
+    "trip_not_found": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml",
+      "common": "This trip is no longer on this device."
+    },
+    "chart_legend_speed": {
+      "kind": "string",
+      "common": "Speed",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "chart_legend_range": {
+      "kind": "string",
+      "common": "Range",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "chart_legend_over": {
+      "kind": "string",
+      "common": "Over the limit",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "chart_legend_limit": {
+      "kind": "string",
+      "common": "Limit",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "chart_max": {
+      "kind": "string",
+      "common": "Max %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "chart_limit": {
+      "kind": "string",
+      "common": "limit %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "chart_description": {
+      "kind": "string",
+      "common": "Speed over time. Top speed %1$s, %2$s into the trip.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "chart_description_over": {
+      "kind": "string",
+      "common": "Over the limit for %1$s.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "chart_empty": {
+      "kind": "string",
+      "common": "No speed recorded",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "history_title": {
+      "kind": "string",
+      "common": "History",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "history_subtitle": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml",
+      "common": "On this device only · no account, no cloud"
+    },
+    "history_empty_title": {
+      "kind": "string",
+      "common": "No trips yet",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "history_empty_body": {
+      "kind": "string",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml",
+      "common": "Finished trips appear here. They stay on this device."
+    },
+    "history_off": {
+      "kind": "string",
+      "common": "Trip history is off. New trips are not saved.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "history_delete_all": {
+      "kind": "string",
+      "common": "Delete all",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "history_delete_all_title": {
+      "kind": "plural",
+      "common": {
+        "one": "Delete %1$d trip?",
+        "other": "Delete all %1$d trips?"
+      },
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "history_max_label": {
+      "kind": "string",
+      "common": "Max %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "history_row": {
+      "kind": "string",
+      "common": "%1$s · %2$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "history_row_description": {
+      "kind": "string",
+      "common": "Trip on %1$s, %2$s, %3$s, top speed %4$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "history_row_description_over": {
+      "kind": "string",
+      "common": "Trip on %1$s, %2$s, %3$s, top speed %4$s, over the limit",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "history_open": {
+      "kind": "string",
+      "common": "Open trip",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "trip_date_time": {
+      "kind": "string",
+      "common": "%1$s · %2$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "trip_time_range": {
+      "kind": "string",
+      "common": "%1$s–%2$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "duration_minutes": {
+      "kind": "string",
+      "common": "%1$s min",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "duration_hours_minutes": {
+      "kind": "string",
+      "common": "%1$s h %2$s min",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "duration_seconds": {
+      "kind": "string",
+      "common": "%1$s s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    },
+    "CFBundleDisplayName": {
+      "kind": "string",
+      "ios": "Speedometer",
+      "platforms": ["ios"],
+      "table": "InfoPlist"
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "kind": "string",
+      "ios": "GPS measures your speed while Speedometer is open. Your location never leaves this device.",
+      "platforms": ["ios"],
+      "table": "InfoPlist"
+    },
+    "trip_resume": {
+      "kind": "string",
+      "common": "Resume",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "trip_end": {
+      "kind": "string",
+      "common": "End",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "trip_resume_description": {
+      "kind": "string",
+      "common": "Resume trip, %1$s recorded",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "action_undo": {
+      "kind": "string",
+      "common": "Undo",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_common.xml"
+    },
+    "stats_max_reset_done": {
+      "kind": "string",
+      "common": "Max speed reset",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "speed_only_exit": {
+      "kind": "string",
+      "common": "Show controls",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
+    "over_limit_badge": {
+      "kind": "string",
+      "common": "Over",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_trip.xml"
+    }
+  }
+}

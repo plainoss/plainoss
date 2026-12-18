@@ -19,7 +19,7 @@ struct SkyView: View {
     var body: some View {
         let state = store.sun
         let sun = state.sun
-        let skyDay = SkyDay.compute(place: state.place, date: state.date)
+        let skyDay = store.cachedSkyDay(for: state)
         let palette = SkyPalette.forAltitude(sun.altitude)
         let ink = palette.isDark ? SunPaletteColors.nightInk : SunPaletteColors.dayInk
         let nextEvent = SkyDay.nextHorizonEvent(
@@ -127,7 +127,6 @@ struct SkyView: View {
 
             skyControlDock(state: state)
         }
-        .toolbarColorScheme(palette.isDark ? .dark : .light, for: .navigationBar)
     }
 
     private func landscapeLayout(
@@ -174,10 +173,10 @@ struct SkyView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         if store.isFallbackPlace {
                             fallbackPlaceCard(place: state.place, palette: SkyColors(zenith: 0xFF0B0F1E, horizon: 0xFF0B0F1E, glow: 0xFF0B0F1E, starAlpha: 1, isDark: true), ink: SunPaletteColors.panelContent)
-                        } else {
-                            skyHero(state: state, sun: sun, ink: SunPaletteColors.panelContent)
                                 .padding(.top, 8)
                         }
+                        skyHero(state: state, sun: sun, ink: SunPaletteColors.panelContent)
+                            .padding(.top, store.isFallbackPlace ? 4 : 8)
                         skyDetailsCard(state: state, skyDay: skyDay, nextEvent: nextEvent)
                             .padding(.bottom, 132)
                     }
@@ -384,6 +383,7 @@ struct SkyView: View {
 
             SkyChartsView(
                 state: state,
+                dayModel: store.cachedDayModel(for: state),
                 onSelectDate: { store.selectDate($0) },
                 onScrub: { store.scrubTo($0) }
             )
@@ -440,7 +440,12 @@ struct SkyView: View {
         VStack(spacing: 0) {
             Divider().overlay(.white.opacity(0.08))
             VStack(spacing: 0) {
-                TimeRibbonView(state: state, onScrub: { store.scrubTo($0) }, contentColor: SunPaletteColors.panelContent)
+                TimeRibbonView(
+                    state: state,
+                    onScrub: { store.scrubTo($0) },
+                    contentColor: SunPaletteColors.panelContent,
+                    snapTargets: store.cachedSnapTargets(for: state)
+                )
                     .padding(.top, 4)
                 DateBarView(
                     date: state.date,

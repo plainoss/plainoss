@@ -133,6 +133,51 @@ final class SunTrackerTests: XCTestCase {
         let persisted = placeStore.load()
         XCTAssertEqual(persisted.poleHeightMeters ?? 0, SunState.maxPoleHeightM, accuracy: 1e-6)
         XCTAssertEqual(persisted.unit, .feet)
+
+        // Day caches reuse results within the same day and refresh on date/place/pole changes
+        let skyBefore = store.cachedSkyDay(for: store.sun)
+        let pathBefore = store.cachedSunPath(for: store.sun)
+        let overlayBefore = store.cachedDayOverlay(for: store.sun)
+        let snapsBefore = store.cachedSnapTargets(for: store.sun)
+        XCTAssertFalse(snapsBefore.isEmpty)
+
+        store.scrubTo(store.sun.epochMillis + 15 * 60_000)
+        XCTAssertEqual(store.cachedSkyDay(for: store.sun), skyBefore)
+        XCTAssertEqual(store.cachedSunPath(for: store.sun), pathBefore)
+        XCTAssertEqual(store.cachedDayOverlay(for: store.sun), overlayBefore)
+        XCTAssertEqual(store.cachedSnapTargets(for: store.sun), snapsBefore)
+
+        store.setPoleHeight(5.0)
+        XCTAssertNotEqual(store.cachedDayOverlay(for: store.sun), overlayBefore)
+
+        store.selectPlace(sydney, source: .search)
+        XCTAssertNotEqual(store.cachedSkyDay(for: store.sun), skyBefore)
+        XCTAssertNotEqual(store.cachedSunPath(for: store.sun), pathBefore)
+
+        // Search failures propagate so LocationSearchSheet can show offline Retry UI
+        lookup.shouldFailSearch = true
+        do {
+            _ = try await store.search(query: "Munich")
+            XCTFail("Expected search failure to propagate")
+        } catch {
+            // Expected URLError
+        }
+    }
+
+    func testMapGeometryGrabOffsetHandlesPinAndGripHandle() {
+        let pin = Point2D(x: 200, y: 300)
+        let lift = Double(SunOverlayView.pinHandleOffset)
+
+        // Touching the pin itself lifts the pin above the finger
+        let directOffset = MapGeometry.grabOffset(touch: Point2D(x: 202, y: 304), pin: pin, liftPt: lift)
+        XCTAssertEqual(directOffset.x, 0, accuracy: 1e-9)
+        XCTAssertEqual(directOffset.y, -lift, accuracy: 1e-9)
+
+        // Touching the grip handle below keeps the pin anchored relative to the finger
+        let handleTouch = Point2D(x: 204, y: 300 + lift)
+        let handleOffset = MapGeometry.grabOffset(touch: handleTouch, pin: pin, liftPt: lift)
+        XCTAssertEqual(handleOffset.x, pin.x - handleTouch.x, accuracy: 1e-9)
+        XCTAssertEqual(handleOffset.y, pin.y - handleTouch.y, accuracy: 1e-9)
     }
 
     func testLocalizedStringsAndGeneratedArraysResolveCleanly() {
@@ -197,6 +242,19 @@ final class SunTrackerTests: XCTestCase {
             SkyView(store: store, onOpenSearch: {}, onRequestLocation: {})
         }
         XCTAssertTrue(FileManager.default.fileExists(atPath: ipadSkyUrl.path))
+
+        // Landscape first-launch fallback card + hero together (width > height, >= 560)
+        let fallbackStore = SunStore(store: UserDefaultsPlaceStore(defaults: makeDefaults()), lookup: lookup, clock: { fixedMs }, startTicker: false)
+        let ipadFallbackUrl = try SnapshotHarness.capture(
+            name: "sky-ipad-fallback-landscape",
+            device: .ipad13,
+            preset: .dark,
+            outputDirectory: outDir
+        ) {
+            SkyView(store: fallbackStore, onOpenSearch: {}, onRequestLocation: {})
+                .frame(width: 1032, height: 740)
+        }
+        XCTAssertTrue(FileManager.default.fileExists(atPath: ipadFallbackUrl.path))
 
         let polarStore = SunStore(store: UserDefaultsPlaceStore(defaults: makeDefaults()), lookup: lookup, clock: { 1_797_854_400_000 }, startTicker: false)
         polarStore.selectPlace(tromso, source: .saved)

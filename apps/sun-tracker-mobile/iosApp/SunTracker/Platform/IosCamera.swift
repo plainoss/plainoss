@@ -87,6 +87,10 @@ final class CameraPreviewUIView: UIView {
         return layer
     }()
 
+    var rotationCoordinator: AVCaptureDevice.RotationCoordinator? {
+        didSet { updateOrientation() }
+    }
+
     override init(frame: CGRect) {
         super.init(frame: frame)
         backgroundColor = .black
@@ -108,13 +112,17 @@ final class CameraPreviewUIView: UIView {
 
     func updateOrientation() {
         guard let connection = previewLayer.connection else { return }
-        let orientation = window?.windowScene?.interfaceOrientation
         let angle: CGFloat
-        switch orientation {
-        case .landscapeLeft: angle = 180
-        case .landscapeRight: angle = 0
-        case .portraitUpsideDown: angle = 270
-        default: angle = 90
+        if let coordinator = rotationCoordinator {
+            angle = coordinator.videoRotationAngleForHorizonLevelPreview
+        } else {
+            let orientation = window?.windowScene?.interfaceOrientation
+            switch orientation {
+            case .landscapeLeft: angle = 180
+            case .landscapeRight: angle = 0
+            case .portraitUpsideDown: angle = 270
+            default: angle = 90
+            }
         }
         if connection.isVideoRotationAngleSupported(angle) {
             connection.videoRotationAngle = angle
@@ -125,9 +133,10 @@ final class CameraPreviewUIView: UIView {
 struct CameraPreviewRepresentable: UIViewRepresentable {
     let onFrame: (CameraFrame) -> Void
     let onUnavailable: () -> Void
+    var onInterrupted: (Bool) -> Void = { _ in }
 
     func makeCoordinator() -> Coordinator {
-        Coordinator(onFrame: onFrame, onUnavailable: onUnavailable)
+        Coordinator(onFrame: onFrame, onUnavailable: onUnavailable, onInterrupted: onInterrupted)
     }
 
     func makeUIView(context: Context) -> CameraPreviewUIView {
@@ -139,6 +148,7 @@ struct CameraPreviewRepresentable: UIViewRepresentable {
     func updateUIView(_ uiView: CameraPreviewUIView, context: Context) {
         context.coordinator.onFrame = onFrame
         context.coordinator.onUnavailable = onUnavailable
+        context.coordinator.onInterrupted = onInterrupted
         uiView.updateOrientation()
     }
 
@@ -150,12 +160,19 @@ struct CameraPreviewRepresentable: UIViewRepresentable {
     final class Coordinator {
         var onFrame: (CameraFrame) -> Void
         var onUnavailable: () -> Void
+        var onInterrupted: (Bool) -> Void
         private var session: AVCaptureSession?
         private var observers: [NSObjectProtocol] = []
+        private var rotationObservation: NSKeyValueObservation?
 
-        init(onFrame: @escaping (CameraFrame) -> Void, onUnavailable: @escaping () -> Void) {
+        init(
+            onFrame: @escaping (CameraFrame) -> Void,
+            onUnavailable: @escaping () -> Void,
+            onInterrupted: @escaping (Bool) -> Void
+        ) {
             self.onFrame = onFrame
             self.onUnavailable = onUnavailable
+            self.onInterrupted = onInterrupted
         }
 
         func start(in view: CameraPreviewUIView) {
@@ -178,23 +195,43 @@ struct CameraPreviewRepresentable: UIViewRepresentable {
             session.commitConfiguration()
 
             view.previewLayer.session = session
+            let rotationCoordinator = AVCaptureDevice.RotationCoordinator(device: device, previewLayer: view.previewLayer)
+            view.rotationCoordinator = rotationCoordinator
+            rotationObservation = rotationCoordinator.observe(\.videoRotationAngleForHorizonLevelPreview, options: [.initial, .new]) { [weak view] _, _ in
+                Task { @MainActor in
+                    view?.updateOrientation()
+                }
+            }
             self.session = session
             onFrame(IosCamera.frameFor(device: device))
             IosCamera.startSession(session: session)
 
             let center = NotificationCenter.default
-            let names: [Notification.Name] = [
-                .AVCaptureSessionRuntimeError,
-                .AVCaptureSessionWasInterrupted,
-            ]
-            observers = names.map { name in
-                center.addObserver(forName: name, object: session, queue: .main) { [weak self] _ in
-                    Task { @MainActor in self?.onUnavailable() }
+            let runtimeObserver = center.addObserver(forName: .AVCaptureSessionRuntimeError, object: session, queue: .main) { [weak self] _ in
+                Task { @MainActor in self?.onUnavailable() }
+            }
+            let interruptedObserver = center.addObserver(forName: .AVCaptureSessionWasInterrupted, object: session, queue: .main) { [weak self] note in
+                let rawReason = note.userInfo?[AVCaptureSessionInterruptionReasonKey] as? Int
+                let reason = rawReason.flatMap(AVCaptureSession.InterruptionReason.init(rawValue:))
+                let showFallback = reason == .videoDeviceInUseByAnotherClient
+                    || reason == .videoDeviceNotAvailableWithMultipleForegroundApps
+                    || reason == .videoDeviceNotAvailableDueToSystemPressure
+                Task { @MainActor in
+                    if showFallback {
+                        self?.onInterrupted(true)
+                    }
                 }
             }
+            let endedObserver = center.addObserver(forName: .AVCaptureSessionInterruptionEnded, object: session, queue: .main) { [weak self] _ in
+                Task { @MainActor in self?.onInterrupted(false) }
+            }
+            observers = [runtimeObserver, interruptedObserver, endedObserver]
         }
 
         func stop(in view: CameraPreviewUIView) {
+            rotationObservation?.invalidate()
+            rotationObservation = nil
+            view.rotationCoordinator = nil
             observers.forEach { NotificationCenter.default.removeObserver($0) }
             observers.removeAll()
             view.previewLayer.session = nil

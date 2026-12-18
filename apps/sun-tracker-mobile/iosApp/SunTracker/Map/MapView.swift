@@ -16,6 +16,7 @@ struct MapView: View {
     @State private var resolving = false
     @State private var dragPoint: GeoPoint?
     @State private var activeDragOffset: Point2D?
+    @GestureState private var isPinDragging = false
     @State private var cardHeight: CGFloat = 190
     @State private var viewSize: CGSize = .zero
     @State private var topSafeInset: CGFloat = 0
@@ -23,19 +24,20 @@ struct MapView: View {
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.plainReduceMotion) private var reduceMotion
+    @Environment(\.windowWidthClass) private var widthClass
 
     private static let fitShadowPt: Double = 110.0
 
     var body: some View {
         let sun = store.sun
         let mapStyle = MapStyle.resolve(store.mapStyle)
-        let day = DayOverlay.of(sun)
-        let topPadding = topSafeInset + 72
-        let bottomPadding = bottomSafeInset + cardHeight
+        let day = store.cachedDayOverlay(for: sun)
 
         GeometryReader { geo in
             let fullWidth = geo.size.width + geo.safeAreaInsets.leading + geo.safeAreaInsets.trailing
             let fullHeight = geo.size.height + geo.safeAreaInsets.top + geo.safeAreaInsets.bottom
+            let topPadding = geo.safeAreaInsets.top + 72
+            let bottomPadding = geo.safeAreaInsets.bottom + cardHeight
             let visibleRect = CGRect(
                 x: 0,
                 y: topPadding,
@@ -178,7 +180,13 @@ struct MapView: View {
             recenter()
         }
         .onChange(of: cardHeight) { _, newHeight in
-            controller.setPadding(top: topPadding, bottom: bottomSafeInset + newHeight)
+            controller.setPadding(top: topSafeInset + 72, bottom: bottomSafeInset + newHeight)
+        }
+        .onChange(of: isPinDragging) { _, dragging in
+            if !dragging && !resolving {
+                activeDragOffset = nil
+                dragPoint = nil
+            }
         }
     }
 
@@ -186,13 +194,17 @@ struct MapView: View {
     private func pinDragHandleOverlay(pin: GeoPoint) -> some View {
         let _ = controller.cameraVersion
         if let pinCG = controller.toScreen(dragPoint ?? pin) {
-            let handleCenter = CGPoint(x: pinCG.x, y: pinCG.y + SunOverlayView.pinHandleOffset)
+            let hitHeight = 64 + SunOverlayView.pinHandleOffset
+            let hitCenter = CGPoint(x: pinCG.x, y: pinCG.y + SunOverlayView.pinHandleOffset / 2)
             Color.clear
-                .frame(width: 64, height: 64)
-                .contentShape(Circle())
-                .position(handleCenter)
+                .frame(width: 64, height: hitHeight)
+                .contentShape(Capsule())
+                .position(hitCenter)
                 .gesture(
                     DragGesture(minimumDistance: 2, coordinateSpace: .named("mapOverlay"))
+                        .updating($isPinDragging) { _, state, _ in
+                            state = true
+                        }
                         .onChanged { value in
                             if activeDragOffset == nil {
                                 let startTouch = Point2D(x: Double(value.startLocation.x), y: Double(value.startLocation.y))
@@ -327,6 +339,7 @@ struct MapView: View {
             .padding(.top, 4)
         }
         .padding(18)
+        .frame(maxWidth: widthClass == .compact ? .infinity : 520)
         .plainGlassSurface(cornerRadius: 26, fallbackFill: Color(.secondarySystemBackground).opacity(0.96))
         .padding(.horizontal, 16)
         .padding(.bottom, 12)
@@ -401,7 +414,12 @@ struct MapView: View {
                     .accessibilityLabel(SunStrings.localized(expanded ? "map_hide_shadow_details" : "map_show_shadow_details"))
                 }
 
-                TimeRibbonView(state: sun, onScrub: { store.scrubTo($0) }, contentColor: .primary)
+                TimeRibbonView(
+                    state: sun,
+                    onScrub: { store.scrubTo($0) },
+                    contentColor: .primary,
+                    snapTargets: store.cachedSnapTargets(for: sun)
+                )
                 DateBarView(
                     date: sun.date,
                     showNow: !sun.followNow,
@@ -424,19 +442,20 @@ struct MapView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
         }
-        .frame(maxHeight: expanded ? maxHeight : nil)
+        .frame(maxWidth: widthClass == .compact ? .infinity : 540, maxHeight: expanded ? maxHeight : nil)
         .fixedSize(horizontal: false, vertical: !expanded)
         .background(
             SunPaletteColors.cardSurface(for: colorScheme).opacity(0.95),
             in: UnevenRoundedRectangle(
                 topLeadingRadius: 28,
-                bottomLeadingRadius: 0,
-                bottomTrailingRadius: 0,
+                bottomLeadingRadius: widthClass == .compact ? 0 : 28,
+                bottomTrailingRadius: widthClass == .compact ? 0 : 28,
                 topTrailingRadius: 28,
                 style: .continuous
             )
         )
         .shadow(color: .black.opacity(0.18), radius: 12, y: -2)
+        .padding(.bottom, widthClass == .compact ? 0 : 12)
     }
 
     private func recenter() {

@@ -1,3 +1,4 @@
+import PlainOssUI
 import SunTrackerCore
 import SwiftUI
 import UIKit
@@ -8,20 +9,27 @@ struct TimeRibbonView: View {
     let state: SunState
     let onScrub: (Int64) -> Void
     var contentColor: Color = .white
+    var snapTargets: [Int64]? = nil
 
     private static let visibleHours: Double = 10.0
     private static let snapMinutes: Int64 = 5
     private static let hourMillis: Int64 = 3_600_000
 
+    @Environment(\.plainReduceMotion) private var reduceMotion
+
     @State private var width: CGFloat = 320
     @State private var dragStartMillis: Int64?
     @State private var lastDragMillis: Int64?
     @State private var flingTask: Task<Void, Never>?
-    @State private var snapTargets: [Int64] = []
+    @State private var localSnapTargets: [Int64] = []
     @State private var snapTargetsKey: String = ""
 
     private let tickHaptic = UISelectionFeedbackGenerator()
     private let confirmHaptic = UIImpactFeedbackGenerator(style: .medium)
+
+    private var activeSnapTargets: [Int64] {
+        snapTargets ?? localSnapTargets
+    }
 
     private var millisPerPt: Double {
         Self.visibleHours * Double(Self.hourMillis) / max(Double(width), 1.0)
@@ -46,8 +54,8 @@ struct TimeRibbonView: View {
                     if dragStartMillis == nil {
                         flingTask?.cancel()
                         flingTask = nil
-                        dragStartMillis = lastDragMillis ?? state.epochMillis
-                        lastDragMillis = dragStartMillis
+                        dragStartMillis = state.epochMillis
+                        lastDragMillis = state.epochMillis
                         tickHaptic.prepare()
                     }
                     guard let start = dragStartMillis else { return }
@@ -65,6 +73,7 @@ struct TimeRibbonView: View {
                     let velocityPtPerSec = Double(value.velocity.width)
                     let currentMillis = lastDragMillis ?? state.epochMillis
                     dragStartMillis = nil
+                    lastDragMillis = nil
                     startFlingAndSnap(from: currentMillis, velocityPtPerSec: velocityPtPerSec)
                 }
         )
@@ -100,6 +109,7 @@ struct TimeRibbonView: View {
     }
 
     private func refreshSnapTargets() {
+        guard snapTargets == nil else { return }
         let key = "\(state.place.key)|\(state.date)"
         guard key != snapTargetsKey else { return }
         snapTargetsKey = key
@@ -115,11 +125,11 @@ struct TimeRibbonView: View {
             if let ss = d.sunset { targets.append(ss) }
             targets.append(d.solarNoonMillis)
         }
-        snapTargets = targets.sorted()
+        localSnapTargets = targets.sorted()
     }
 
     private func crossedSnapTarget(from: Int64, to: Int64) -> Bool {
-        snapTargets.contains { t in
+        activeSnapTargets.contains { t in
             (t > from && t <= to) || (t < from && t >= to)
         }
     }
@@ -127,7 +137,8 @@ struct TimeRibbonView: View {
     private func startFlingAndSnap(from startMillis: Int64, velocityPtPerSec: Double) {
         flingTask?.cancel()
         let mpp = millisPerPt
-        let targets = snapTargets
+        let targets = activeSnapTargets
+        let skipAnimation = reduceMotion
         flingTask = Task { @MainActor in
             var current = startMillis
             var velocity = velocityPtPerSec
@@ -135,39 +146,40 @@ struct TimeRibbonView: View {
             let decay = exp(-4.8 * dt)
 
             // Momentum fling
-            while abs(velocity) > 12.0 && !Task.isCancelled {
-                try? await Task.sleep(for: .milliseconds(16))
-                guard !Task.isCancelled else { return }
-                let deltaPt = velocity * dt
-                let next = current - Int64((deltaPt * mpp).rounded())
-                if crossedSnapTarget(from: current, to: next) {
-                    tickHaptic.selectionChanged()
+            if !skipAnimation {
+                while abs(velocity) > 12.0 && !Task.isCancelled {
+                    try? await Task.sleep(for: .milliseconds(16))
+                    guard !Task.isCancelled else { return }
+                    let deltaPt = velocity * dt
+                    let next = current - Int64((deltaPt * mpp).rounded())
+                    if crossedSnapTarget(from: current, to: next) {
+                        tickHaptic.selectionChanged()
+                    }
+                    current = next
+                    onScrub(current)
+                    velocity *= decay
                 }
-                current = next
-                lastDragMillis = current
-                onScrub(current)
-                velocity *= decay
             }
 
             guard !Task.isCancelled else { return }
             // Snap to nearest sunrise / solar noon / sunset within 5 min
             if let target = targets.min(by: { abs($0 - current) < abs($1 - current) }),
                abs(target - current) <= Self.snapMinutes * 60_000 {
-                let steps = 12
-                let fromMs = current
-                for step in 1...steps {
-                    try? await Task.sleep(for: .milliseconds(16))
-                    guard !Task.isCancelled else { return }
-                    let f = Double(step) / Double(steps)
-                    let eased = 1.0 - pow(1.0 - f, 3.0)
-                    let at = fromMs + Int64((Double(target - fromMs) * eased).rounded())
-                    lastDragMillis = at
-                    onScrub(at)
+                if !skipAnimation {
+                    let steps = 12
+                    let fromMs = current
+                    for step in 1...steps {
+                        try? await Task.sleep(for: .milliseconds(16))
+                        guard !Task.isCancelled else { return }
+                        let f = Double(step) / Double(steps)
+                        let eased = 1.0 - pow(1.0 - f, 3.0)
+                        let at = fromMs + Int64((Double(target - fromMs) * eased).rounded())
+                        onScrub(at)
+                    }
                 }
                 onScrub(target)
                 confirmHaptic.impactOccurred()
             }
-            lastDragMillis = nil
             flingTask = nil
         }
     }
@@ -237,7 +249,7 @@ struct TimeRibbonView: View {
 
         // Sunrise, noon, sunset markers on the band
         let knobY = bandTop + bandHeight / 2
-        for t in snapTargets {
+        for t in activeSnapTargets {
             let x = xOf(t)
             if x >= 0 && x <= size.width {
                 let dot = Path(ellipseIn: CGRect(x: x - 2.5, y: knobY - 2.5, width: 5, height: 5))

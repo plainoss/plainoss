@@ -164,6 +164,14 @@ struct ShadowPanelView: View {
         .onChange(of: sun.unit) { _, newUnit in
             syncHeightText(meters: sun.poleHeightMeters, unit: newUnit)
         }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button(SunStrings.localized("date_done")) {
+                    fieldFocused = false
+                }
+            }
+        }
     }
 
     private func syncHeightText(meters: Double, unit: LengthUnit) {

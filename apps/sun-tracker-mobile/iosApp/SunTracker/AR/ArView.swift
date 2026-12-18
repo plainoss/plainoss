@@ -11,6 +11,7 @@ struct ArView: View {
 
     @State private var motionSource = MotionPoseSource()
     @State private var access: CameraAccess = .needsExplanation
+    @State private var cameraInterrupted = false
     @State private var initialized = false
     @State private var cameraFrame: CameraFrame?
     @State private var aligning = false
@@ -38,6 +39,7 @@ struct ArView: View {
         }
         .keepScreenOn(true)
         .onAppear {
+            UIDevice.current.beginGeneratingDeviceOrientationNotifications()
             if !initialized {
                 access = injectedInitialAccess ?? IosCamera.initialAccess()
                 initialized = true
@@ -49,8 +51,10 @@ struct ArView: View {
             }
         }
         .onDisappear {
+            UIDevice.current.endGeneratingDeviceOrientationNotifications()
             guidanceTask?.cancel()
             guidanceTask = nil
+            cameraInterrupted = false
             if injectedPoses == nil {
                 motionSource.stop()
             }
@@ -60,10 +64,12 @@ struct ArView: View {
                 refreshDisplayRotation()
                 if injectedInitialAccess == nil {
                     let hasPerm = IosCamera.hasPermission()
-                    if (access == .declined || access == .blocked) && hasPerm {
+                    if (access == .declined || access == .blocked || access == .failed) && hasPerm {
                         access = .granted
+                        cameraInterrupted = false
                     } else if access == .granted && !hasPerm {
                         access = .needsExplanation
+                        cameraInterrupted = false
                     }
                 }
                 if injectedPoses == nil { motionSource.start() }
@@ -135,7 +141,7 @@ struct ArView: View {
     private var arContent: some View {
         let state = store.sun
         let sun = Direction(azimuth: state.sun.azimuth, altitude: state.sun.altitude)
-        let path = SunPath.of(day: state.day, latitude: state.latitude, longitude: state.longitude, zoneId: state.zoneId)
+        let path = store.cachedSunPath(for: state)
         let nowSun: Direction? = {
             guard !state.followNow else { return nil }
             let p = SolarCalculator.position(epochMillis: store.nowMillis(), latitude: state.latitude, longitude: state.longitude)
@@ -143,7 +149,8 @@ struct ArView: View {
             if abs(wrap180(d.azimuth - sun.azimuth)) < 0.3 && abs(d.altitude - sun.altitude) < 0.3 { return nil }
             return d
         }()
-        let painted = access.showsCamera ? nil : PaintedSkyColors.from(SkyPalette.forAltitude(state.sun.altitude))
+        let showsLiveCamera = access.showsCamera && !cameraInterrupted
+        let painted = showsLiveCamera ? nil : PaintedSkyColors.from(SkyPalette.forAltitude(state.sun.altitude))
         let model = ArOverlayModel(path: path, sun: sun, sunLabel: state.timeText(), nowSun: nowSun, paintedSky: painted)
         let aligned = abs(poses.headingOffset) >= 0.5
 
@@ -154,7 +161,13 @@ struct ArView: View {
                 if access.showsCamera {
                     CameraPreviewRepresentable(
                         onFrame: { cameraFrame = $0 },
-                        onUnavailable: { access = .failed }
+                        onUnavailable: {
+                            cameraInterrupted = false
+                            access = .failed
+                        },
+                        onInterrupted: { interrupted in
+                            cameraInterrupted = interrupted
+                        }
                     )
                     .ignoresSafeArea()
                 }
@@ -163,7 +176,7 @@ struct ArView: View {
                     model: model,
                     pose: poses.pose,
                     cameraFrame: cameraFrame,
-                    showsCamera: access.showsCamera,
+                    showsCamera: showsLiveCamera,
                     displayRotationDegrees: displayRotationDegrees,
                     pulse: pulse
                 )
@@ -233,7 +246,12 @@ struct ArView: View {
                         arActionButtons(aligned: aligned)
                     }
                     VStack(spacing: 0) {
-                        TimeRibbonView(state: state, onScrub: { store.scrubTo($0) }, contentColor: .white)
+                        TimeRibbonView(
+                            state: state,
+                            onScrub: { store.scrubTo($0) },
+                            contentColor: .white,
+                            snapTargets: store.cachedSnapTargets(for: state)
+                        )
                             .padding(.top, 6)
                         HStack(spacing: 8) {
                             DateBarView(
@@ -255,6 +273,9 @@ struct ArView: View {
                     .padding(.horizontal, 8)
                     .background(Color.black.opacity(0.62))
                 }
+            }
+            .onChange(of: geo.size) { _, _ in
+                refreshDisplayRotation()
             }
         }
     }
@@ -353,21 +374,25 @@ struct ArView: View {
 
     @ViewBuilder
     private var drawnSkyNotice: some View {
-        switch access {
-        case .granted:
-            EmptyView()
-        case .declined, .needsExplanation:
-            noticePill(message: SunStrings.localized("ar_camera_off"), actionTitle: SunStrings.localized("ar_camera_use")) {
-                requestCamera()
-            }
-        case .blocked:
-            noticePill(message: SunStrings.localized("ar_camera_blocked"), actionTitle: SunStrings.localized("ar_camera_open_settings")) {
-                IosCamera.openAppSettings()
-            }
-        case .noCamera:
-            noticePill(message: SunStrings.localized("ar_camera_none"), actionTitle: nil, action: nil)
-        case .failed:
+        if access == .granted && cameraInterrupted {
             noticePill(message: SunStrings.localized("ar_camera_failed"), actionTitle: nil, action: nil)
+        } else {
+            switch access {
+            case .granted:
+                EmptyView()
+            case .declined, .needsExplanation:
+                noticePill(message: SunStrings.localized("ar_camera_off"), actionTitle: SunStrings.localized("ar_camera_use")) {
+                    requestCamera()
+                }
+            case .blocked:
+                noticePill(message: SunStrings.localized("ar_camera_blocked"), actionTitle: SunStrings.localized("ar_camera_open_settings")) {
+                    IosCamera.openAppSettings()
+                }
+            case .noCamera:
+                noticePill(message: SunStrings.localized("ar_camera_none"), actionTitle: nil, action: nil)
+            case .failed:
+                noticePill(message: SunStrings.localized("ar_camera_failed"), actionTitle: nil, action: nil)
+            }
         }
     }
 

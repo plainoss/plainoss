@@ -21,7 +21,7 @@ struct LocationSearchSheetView: View {
     @State private var immediate = false
     @State private var waitingForLocationFrom: Place?
     @State private var sawLocating = false
-    @FocusState private var searchFocused: Bool
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         NavigationStack {
@@ -59,6 +59,7 @@ struct LocationSearchSheetView: View {
                 }
             }
         }
+        .tint(SunPaletteColors.primary(for: colorScheme))
         .task(id: "\(query)|\(searchTrigger)") {
             guard let text = SearchModel.searchable(query) else {
                 searchState = .idle
@@ -215,7 +216,9 @@ struct LocationSearchSheetView: View {
                     ProgressView()
                 }
             }
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
         .disabled(busy)
     }
 

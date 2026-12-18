@@ -1,13 +1,14 @@
-import CoreLocation
+@preconcurrency import CoreLocation
 import Foundation
+@preconcurrency import MapKit
 import SunTrackerCore
 
-/// Device location and address lookup via CoreLocation + CLGeocoder + bundled offline `tzmap.bin`.
+/// Device location and address lookup via CoreLocation + MapKit MKLocalSearch + bundled offline `tzmap.bin`.
 @MainActor
 final class IosPlaceLookup: NSObject, PlaceLookingUp {
     private let manager = CLLocationManager()
     private var authContinuations: [CheckedContinuation<Void, Never>] = []
-    private var fixContinuations: [CheckedContinuation<CLLocation?, Never>] = []
+    private var fixContinuations: [(id: UUID, cont: CheckedContinuation<CLLocation?, Never>)] = []
 
     private static let maxResults = 8
     private static let recentFixSeconds: TimeInterval = 10 * 60
@@ -88,13 +89,17 @@ final class IosPlaceLookup: NSObject, PlaceLookingUp {
             return [await placeFor(point: point, placemark: mark)]
         }
 
-        let placemarks = await geocodeAddress(text)
+        let mapItems = try await searchMapItems(text)
         var results: [Place] = []
         var seenKeys = Set<String>()
-        for mark in placemarks.prefix(Self.maxResults) {
+        for item in mapItems.prefix(Self.maxResults) {
+            let mark = item.placemark
             guard let coord = mark.location?.coordinate else { continue }
-            let pt = GeoPoint(latitude: clampDouble(coord.latitude, -90.0, 90.0), longitude: clampDouble(coord.longitude, -180.0, 180.0))
-            let place = await placeFor(point: pt, placemark: mark)
+            let pt = GeoPoint(
+                latitude: clampDouble(coord.latitude, -90.0, 90.0),
+                longitude: clampDouble(coord.longitude, -180.0, 180.0)
+            )
+            let place = await placeFor(point: pt, placemark: mark, fallbackName: item.name)
             if seenKeys.insert(place.key).inserted {
                 results.append(place)
             }
@@ -107,12 +112,14 @@ final class IosPlaceLookup: NSObject, PlaceLookingUp {
         return await placeFor(point: point, placemark: mark)
     }
 
-    private func placeFor(point: GeoPoint, placemark: CLPlacemark?) async -> Place {
+    private func placeFor(point: GeoPoint, placemark: CLPlacemark?, fallbackName: String? = nil) async -> Place {
         let countryCode = placemark?.isoCountryCode
         let zoneId = await Task.detached(priority: .userInitiated) {
             Self.zoneFor(point: point, countryCode: countryCode)
         }.value
-        let name = placemark.map(shortName) ?? SunStrings.localized("place_dropped_pin")
+        let name = placemark.map(shortName)
+            ?? fallbackName?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty
+            ?? SunStrings.localized("place_dropped_pin")
         let detail = placemark.map(detailLine) ?? SunFormat.coordinates(latitude: point.latitude, longitude: point.longitude, labels: SunStrings.formatLabels)
         return Place(name: name, detail: detail, point: point, zoneId: zoneId)
     }
@@ -125,15 +132,16 @@ final class IosPlaceLookup: NSObject, PlaceLookingUp {
     }
 
     private func requestFixWithTimeout() async -> CLLocation? {
-        await withCheckedContinuation { cont in
-            fixContinuations.append(cont)
+        let requestId = UUID()
+        return await withCheckedContinuation { cont in
+            fixContinuations.append((id: requestId, cont: cont))
             manager.requestLocation()
             Task { @MainActor [weak self] in
                 try? await Task.sleep(for: .seconds(Self.fixTimeoutSeconds))
-                guard let self, !self.fixContinuations.isEmpty else { return }
-                let waiters = self.fixContinuations
-                self.fixContinuations.removeAll()
-                waiters.forEach { $0.resume(returning: nil) }
+                guard let self,
+                      let index = self.fixContinuations.firstIndex(where: { $0.id == requestId }) else { return }
+                let waiter = self.fixContinuations.remove(at: index)
+                waiter.cont.resume(returning: nil)
             }
         }
     }
@@ -141,13 +149,30 @@ final class IosPlaceLookup: NSObject, PlaceLookingUp {
     private func reverseGeocode(point: GeoPoint) async -> CLPlacemark? {
         let geocoder = CLGeocoder()
         let loc = CLLocation(latitude: point.latitude, longitude: point.longitude)
-        let marks = try? await geocoder.reverseGeocodeLocation(loc)
-        return marks?.first
+        return await withTaskCancellationHandler {
+            let marks = try? await geocoder.reverseGeocodeLocation(loc)
+            return marks?.first
+        } onCancel: {
+            Task { @MainActor in geocoder.cancelGeocode() }
+        }
     }
 
-    private func geocodeAddress(_ query: String) async -> [CLPlacemark] {
-        let geocoder = CLGeocoder()
-        return (try? await geocoder.geocodeAddressString(query)) ?? []
+    private func searchMapItems(_ query: String) async throws -> [MKMapItem] {
+        let request = MKLocalSearch.Request()
+        request.naturalLanguageQuery = query
+        let localSearch = MKLocalSearch(request: request)
+        return try await withTaskCancellationHandler {
+            do {
+                let response = try await localSearch.start()
+                return response.mapItems
+            } catch let mkError as MKError where mkError.code == .placemarkNotFound {
+                return []
+            } catch let urlError as URLError where urlError.code == .cancelled {
+                throw CancellationError()
+            }
+        } onCancel: {
+            Task { @MainActor in localSearch.cancel() }
+        }
     }
 
     private func shortName(_ p: CLPlacemark) -> String {
@@ -177,6 +202,10 @@ final class IosPlaceLookup: NSObject, PlaceLookingUp {
     }
 }
 
+private extension String {
+    var nilIfEmpty: String? { isEmpty ? nil : self }
+}
+
 extension IosPlaceLookup: CLLocationManagerDelegate {
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         let status = manager.authorizationStatus
@@ -194,7 +223,7 @@ extension IosPlaceLookup: CLLocationManagerDelegate {
             guard let self else { return }
             let waiters = self.fixContinuations
             self.fixContinuations.removeAll()
-            waiters.forEach { $0.resume(returning: latest) }
+            waiters.forEach { $0.cont.resume(returning: latest) }
         }
     }
 
@@ -203,7 +232,7 @@ extension IosPlaceLookup: CLLocationManagerDelegate {
             guard let self else { return }
             let waiters = self.fixContinuations
             self.fixContinuations.removeAll()
-            waiters.forEach { $0.resume(returning: nil) }
+            waiters.forEach { $0.cont.resume(returning: nil) }
         }
     }
 }

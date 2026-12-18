@@ -4,14 +4,11 @@ import SwiftUI
 /// Year Sun Graph card + 13-row Sun Events list + AboutFooter inside the dark Sky details sheet.
 struct SkyChartsView: View {
     let state: SunState
+    let dayModel: DayModel
     let onSelectDate: (CalendarDate) -> Void
     let onScrub: (Int64) -> Void
 
     @State private var yearGraph: YearGraph?
-
-    private var dayModel: DayModel {
-        DayModel(place: state.place, date: state.date)
-    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -255,9 +252,16 @@ private struct YearChartCanvasView: View {
                 }
             }
             .contentShape(Rectangle())
-            .gesture(
-                DragGesture(minimumDistance: 0)
+            .onTapGesture { location in
+                let plotW = Double(geo.size.width - leftAxis)
+                let idx = graph.dayIndexAt(x: Double(location.x - leftAxis), width: plotW)
+                let date = graph.days[idx].date
+                if date != sun.date { onSelectDate(date) }
+            }
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 10)
                     .onChanged { value in
+                        guard abs(value.translation.width) > abs(value.translation.height) * 1.1 else { return }
                         let plotW = Double(geo.size.width - leftAxis)
                         let idx = graph.dayIndexAt(x: Double(value.location.x - leftAxis), width: plotW)
                         let date = graph.days[idx].date
@@ -373,12 +377,13 @@ struct FlowHStack: Layout {
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let maxW = proposal.width ?? .infinity
+        let childProposal = ProposedViewSize(width: maxW.isFinite ? maxW : nil, height: nil)
         var x: CGFloat = 0
         var y: CGFloat = 0
         var rowH: CGFloat = 0
         var usedW: CGFloat = 0
         for sub in subviews {
-            let sz = sub.sizeThatFits(.unspecified)
+            let sz = sub.sizeThatFits(childProposal)
             if x > 0 && x + sz.width > maxW {
                 x = 0
                 y += rowH + rowSpacing
@@ -392,11 +397,12 @@ struct FlowHStack: Layout {
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let childProposal = ProposedViewSize(width: bounds.width, height: nil)
         var x = bounds.minX
         var y = bounds.minY
         var rowH: CGFloat = 0
         for sub in subviews {
-            let sz = sub.sizeThatFits(.unspecified)
+            let sz = sub.sizeThatFits(childProposal)
             if x > bounds.minX && x + sz.width > bounds.maxX {
                 x = bounds.minX
                 y += rowH + rowSpacing

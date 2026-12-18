@@ -138,6 +138,12 @@ public final class SunStore {
     private var poleSaveTask: Task<Void, Never>?
     private var tickTask: Task<Void, Never>?
 
+    @ObservationIgnored private var skyDayCache: (key: String, value: SkyDay)?
+    @ObservationIgnored private var dayModelCache: (key: String, value: DayModel)?
+    @ObservationIgnored private var dayOverlayCache: (key: String, value: DayOverlay)?
+    @ObservationIgnored private var sunPathCache: (key: String, value: SunPath)?
+    @ObservationIgnored private var snapTargetsCache: (key: String, value: [Int64])?
+
     private static let tickMillis: Int64 = 15_000
 
     public init(
@@ -314,5 +320,71 @@ public final class SunStore {
 
     public func nowMillis() -> Int64 {
         clock()
+    }
+
+    private func dayCacheKey(for state: SunState) -> String {
+        "\(state.place.key)|\(state.zoneId)|\(state.date)"
+    }
+
+    public func cachedSkyDay(for state: SunState) -> SkyDay {
+        let key = dayCacheKey(for: state)
+        if let hit = skyDayCache, hit.key == key {
+            return hit.value
+        }
+        let computed = SkyDay.compute(place: state.place, date: state.date)
+        skyDayCache = (key, computed)
+        return computed
+    }
+
+    public func cachedDayModel(for state: SunState) -> DayModel {
+        let key = dayCacheKey(for: state)
+        if let hit = dayModelCache, hit.key == key {
+            return hit.value
+        }
+        let computed = DayModel(place: state.place, date: state.date)
+        dayModelCache = (key, computed)
+        return computed
+    }
+
+    public func cachedDayOverlay(for state: SunState) -> DayOverlay {
+        let key = "\(dayCacheKey(for: state))|\(state.poleHeightMeters)"
+        if let hit = dayOverlayCache, hit.key == key {
+            return hit.value
+        }
+        let computed = DayOverlay.of(state)
+        dayOverlayCache = (key, computed)
+        return computed
+    }
+
+    public func cachedSunPath(for state: SunState) -> SunPath {
+        let key = dayCacheKey(for: state)
+        if let hit = sunPathCache, hit.key == key {
+            return hit.value
+        }
+        let computed = SunPath.of(
+            day: state.day,
+            latitude: state.latitude,
+            longitude: state.longitude,
+            zoneId: state.zoneId
+        )
+        sunPathCache = (key, computed)
+        return computed
+    }
+
+    public func cachedSnapTargets(for state: SunState) -> [Int64] {
+        let key = dayCacheKey(for: state)
+        if let hit = snapTargetsCache, hit.key == key {
+            return hit.value
+        }
+        let skyDay = cachedSkyDay(for: state)
+        var targets: [Int64] = []
+        for d in [skyDay.previous, skyDay.today, skyDay.next] {
+            if let sr = d.sunrise { targets.append(sr) }
+            if let ss = d.sunset { targets.append(ss) }
+            targets.append(d.solarNoonMillis)
+        }
+        let sorted = targets.sorted()
+        snapTargetsCache = (key, sorted)
+        return sorted
     }
 }

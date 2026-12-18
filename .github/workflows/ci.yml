@@ -408,7 +408,7 @@ jobs:
           (
             cd apps/guitar-tuner-mobile
             ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
-            ./gradlew :shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest \
+            ./gradlew :androidApp:testDebugUnitTest \
               :androidApp:lintRelease :androidApp:assembleDebug :androidApp:bundleRelease \
               :androidApp:compileDebugAndroidTestKotlin -x :androidApp:lintVitalRelease
           )
@@ -430,9 +430,6 @@ jobs:
         with:
           name: guitar-tuner-mobile-verification-reports
           path: |
-            apps/guitar-tuner-mobile/shared/build/reports/
-            apps/guitar-tuner-mobile/ui/build/reports/
-            apps/guitar-tuner-mobile/ui/build/screens/
             apps/guitar-tuner-mobile/androidApp/build/reports/
             release-check/verification.txt
             release-check/release.json

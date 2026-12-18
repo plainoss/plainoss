@@ -88,7 +88,7 @@
 - Tapping a string peg (`selectString`) switches to `DetectMode.Pick` **in memory only (not persisted)** so next app launch restores the saved mode.
 - Echo mute window when playing any reference tone or lock blip: `mutedUntilMs = nowMs + round(seconds * 1000) + 350`, returning `hz = null` while muted and calling `tracker.reset()` on the first unmuted hop.
 - Stale progress reset: if stopped for `> 120_000 ms`, `startListening()` clears `done` progress.
-- 1 automatic restart after `500 ms` on audio error/route change before surfacing `InputProblem.MicUnavailable`.
+- Up to `MAX_AUDIO_RESTARTS = 3` automatic restarts (`500 ms` delay) on audio error/route change (handles multi-event Bluetooth HFP/A2DP transitions) before surfacing `InputProblem.MicUnavailable`.
 - `SettingsCodec` defaults: `a4 = 440`, `tuningId = "std"`, `mode = Auto`, `style = Dial`, `toleranceCents = 3` (`[1, 3, 5]`), `autoAdvance = true`, `haptics = true`, `lockSound = false`, `keepScreenOn = true`, `tone = Pluck`, `theme = System`, `naming = English`, `leftHanded = false`, `recentTunings = []` (max 3).
 
 ---

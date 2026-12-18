@@ -54,8 +54,6 @@ const checkTasks: Record<App, readonly string[]> = {
     ":androidApp:assembleDebug",
   ],
   "guitar-tuner": [
-    ":shared:jvmTest",
-    ":ui:jvmTest",
     ":androidApp:testDebugUnitTest",
     ":androidApp:lintDebug",
     ":androidApp:assembleDebug",

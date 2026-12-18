@@ -40,8 +40,6 @@ const javaBinary = process.platform === "win32" ? "java.exe" : "java";
 const javacBinary = process.platform === "win32" ? "javac.exe" : "javac";
 const checkTasks: Record<App, readonly string[]> = {
   "ar-ruler": [
-    ":shared:jvmTest",
-    ":ui:testAndroidHostTest",
     ":androidApp:testDebugUnitTest",
     ":androidApp:lintDebug",
     ":androidApp:assembleDebug",

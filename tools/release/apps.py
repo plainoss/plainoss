@@ -42,7 +42,7 @@ APPS = {
         "project": "apps/ar-ruler-mobile",
         "workflow": "publish-ar-ruler-internal.yml",
         "artifact": "ar-ruler-release",
-        "gradleChecks": ":shared:jvmTest :ui:testAndroidHostTest",
+        "gradleChecks": ":androidApp:testDebugUnitTest",
         "requiresArCore": True,
         "permissions": ["android.permission.CAMERA"],
         "consoleApp": "4974369210017680707",

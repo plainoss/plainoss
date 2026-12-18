@@ -46,17 +46,23 @@ private final class FakeAudioInput: AudioCapturing, @unchecked Sendable {
 
 private final class FakeTonePlayer: TonePlaying, @unchecked Sendable {
     let sampleRate: Int = 48_000
-    private let lock = OSAllocatedUnfairLock<[[Float]]>(initialState: [])
+    private let lock = OSAllocatedUnfairLock<([[Float]], Int)>(initialState: ([], 0))
 
     var playedBuffers: [[Float]] {
-        lock.withLockUnchecked { $0 }
+        lock.withLockUnchecked { $0.0 }
+    }
+
+    var stopCount: Int {
+        lock.withLockUnchecked { $0.1 }
     }
 
     func play(_ samples: [Float]) {
-        lock.withLockUnchecked { $0.append(samples) }
+        lock.withLockUnchecked { $0.0.append(samples) }
     }
 
-    func stop() {}
+    func stop() {
+        lock.withLockUnchecked { $0.1 += 1 }
+    }
 }
 
 final class PlainTunerTests: XCTestCase {
@@ -180,6 +186,7 @@ final class PlainTunerTests: XCTestCase {
         XCTAssertFalse(store.state.done[0], "Stale progress (>120s) should reset when listening resumes")
 
         // Trigger a reference tone (mutes incoming readings for toneDuration + 350ms) and feed E2 audio
+        let mutedHistoryStart = store.state.history.count
         store.playReference(0)
         XCTAssertEqual(fakeTones.playedBuffers.count, 1)
 
@@ -188,17 +195,18 @@ final class PlainTunerTests: XCTestCase {
         for i in 0..<sineE2.count {
             sineE2[i] = Float(0.5 * sin(omega * Double(i)))
         }
-        fakeAudio.push(sineE2)
-        // Wait for DSP loop to process muted chunks and reset reading to no-signal
-        for _ in 0..<40 where store.state.reading.levelDb < -50 || store.state.reading.hasSignal {
+        // Push 8 chunks (5 hops after 4096-sample window fill) while muted and wait for all 5 hops to finish
+        fakeAudio.push(Array(sineE2.prefix(8 * 1024)))
+        for _ in 0..<200 where store.state.history.count < mutedHistoryStart + 5 {
             try await Task.sleep(for: .milliseconds(50))
         }
+        XCTAssertGreaterThanOrEqual(store.state.history.count, mutedHistoryStart + 5)
         XCTAssertFalse(store.state.reading.hasSignal, "Microphone reading must be suppressed during echo mute window")
 
-        // After echo mute expires, feed another E2 burst and confirm tracker resets and detects cleanly
+        // After echo mute expires, feed a full E2 burst and confirm tracker resets and detects cleanly
         clock.now += 4_000
         fakeAudio.push(sineE2)
-        for _ in 0..<60 where !store.state.reading.hasSignal {
+        for _ in 0..<200 where !store.state.reading.hasSignal {
             try await Task.sleep(for: .milliseconds(50))
         }
         XCTAssertTrue(store.state.reading.hasSignal, "Microphone reading should resume after echo mute expires")
@@ -253,10 +261,99 @@ final class PlainTunerTests: XCTestCase {
         XCTAssertFalse(high3.contains("%"))
         XCTAssertTrue(high1.contains("1"))
         XCTAssertTrue(high3.contains("3"))
+        XCTAssertNotEqual(high1, high3)
+
+        let low1 = TunerStrings.plural("hint_far_low", count: 1)
+        let low4 = TunerStrings.plural("hint_far_low", count: 4)
+        XCTAssertFalse(low1.contains("%"))
+        XCTAssertFalse(low4.contains("%"))
+        XCTAssertTrue(low1.contains("1"))
+        XCTAssertTrue(low4.contains("4"))
 
         let done6 = TunerStrings.doneTitle(stringsCount: 6)
         XCTAssertFalse(done6.contains("%"))
         XCTAssertTrue(done6.contains("6"))
+
+        for tuning in Tunings.all {
+            let name = TunerStrings.tuningName(tuning)
+            XCTAssertFalse(name.isEmpty, "Empty localized name for \(tuning.id)")
+            XCTAssertFalse(name.contains("%"), "Unresolved format in \(tuning.id)")
+        }
+    }
+
+    @MainActor
+    func testNavigateBackFromReferenceStopsToneAndCustomTuningSanitizesName() throws {
+        let suiteName = "app.plainoss.tuner.tests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let fakeTones = FakeTonePlayer()
+        let store = TunerStore(
+            audio: FakeAudioInput(),
+            tones: fakeTones,
+            settingsStore: UserDefaultsSettingsStore(defaults: defaults),
+            hapticOnLock: {}
+        )
+
+        store.navigate(to: .reference)
+        store.playReference(0)
+        let stopsBefore = fakeTones.stopCount
+        store.navigateBack()
+        XCTAssertEqual(store.state.screen, .tuner)
+        XCTAssertGreaterThan(fakeTones.stopCount, stopsBefore)
+
+        let dirty = Tuning(
+            id: "dirty1",
+            name: "Open|G\nLine2\rExtraVeryLongNameBeyondThirtyTwoChars",
+            instrument: .guitar,
+            notes: [38, 43, 50, 55, 59, 62],
+            custom: true
+        )
+        store.saveCustomTuning(dirty)
+        let saved = try XCTUnwrap(store.state.customTunings.first)
+        XCTAssertFalse(saved.name.contains("|"))
+        XCTAssertFalse(saved.name.contains("\n"))
+        XCTAssertFalse(saved.name.contains("\r"))
+        XCTAssertLessThanOrEqual(saved.name.count, TunerDisplayMath.maxCustomTuningNameLength)
+
+        let blank = Tuning(id: "blank1", name: "  \n|  ", instrument: .ukulele, notes: [67, 60, 64, 69], custom: true)
+        store.saveCustomTuning(blank)
+        XCTAssertEqual(store.state.customTunings.last?.name, "My tuning")
+    }
+
+    func testRealAudioSessionAndTonePlayerLifecycle() async throws {
+        try await Task.detached {
+            try IosAudioSession.configure()
+        }.value
+        let player = IosTonePlayer()
+        player.play(ToneSynth.sine(hz: 440.0, sampleRate: player.sampleRate, seconds: 0.1))
+        player.play(ToneSynth.pluck(hz: 110.0, sampleRate: player.sampleRate, seconds: 0.1))
+        try await Task.sleep(for: .milliseconds(100))
+        player.stop()
+        IosAudioSession.deactivate()
+        try await Task.sleep(for: .milliseconds(50))
+    }
+
+    func testRealAudioInputStopIsIdempotentAndSafe() async {
+        let input = IosAudioInput()
+        XCTAssertGreaterThan(input.sampleRate, 0)
+        input.stop()
+
+        let task = Task {
+            do {
+                for try await chunk in input.samples(chunkSize: 1024) {
+                    XCTAssertFalse(chunk.isEmpty)
+                    break
+                }
+            } catch {
+                // Simulator or un-permissioned test runner may throw AudioInputError; must not crash.
+            }
+        }
+        try? await Task.sleep(for: .milliseconds(150))
+        input.stop()
+        task.cancel()
+        _ = await task.result
+        IosAudioSession.deactivate()
     }
 
     @MainActor

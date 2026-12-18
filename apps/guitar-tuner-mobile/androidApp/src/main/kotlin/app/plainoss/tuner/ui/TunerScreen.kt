@@ -144,7 +144,7 @@ internal fun TunerScreen(
 
     // A short green flash on every lock, visible from a mic stand where haptics cannot be felt.
     val flash = remember { Animatable(0f) }
-    var lastLock by rememberSaveable { mutableStateOf(state.lockCount) }
+    var lastLock by rememberSaveable { mutableIntStateOf(state.lockCount) }
     LaunchedEffect(state.lockCount, reducedMotion) {
         if (state.lockCount > lastLock && !reducedMotion) {
             flash.snapTo(1f)

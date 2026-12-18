@@ -202,7 +202,9 @@ struct TunerView: View {
                 },
                 onNew: {
                     sheetOpen = false
-                    onAction(.navigate(to: .customTuning))
+                    Task { @MainActor in
+                        onAction(.navigate(to: .customTuning))
+                    }
                 }
             )
             .presentationDetents([.medium, .large])

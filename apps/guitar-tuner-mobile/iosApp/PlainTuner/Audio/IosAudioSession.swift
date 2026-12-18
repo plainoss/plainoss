@@ -3,19 +3,32 @@ import Foundation
 import TunerCore
 
 enum IosAudioSession {
+    private static let queue = DispatchQueue(label: "app.plainoss.tuner.audio-session", qos: .userInitiated)
+
     static func configure() throws {
-        let session = AVAudioSession.sharedInstance()
-        try session.setCategory(
-            .playAndRecord,
-            mode: .measurement,
-            options: [.defaultToSpeaker, .allowBluetoothA2DP]
-        )
-        try session.setPreferredIOBufferDuration(0.02)
-        try session.setActive(true)
+        try queue.sync {
+            let session = AVAudioSession.sharedInstance()
+            if session.category != .playAndRecord ||
+                session.mode != .measurement ||
+                !session.categoryOptions.contains(.defaultToSpeaker) ||
+                !session.categoryOptions.contains(.allowBluetoothA2DP) {
+                try session.setCategory(
+                    .playAndRecord,
+                    mode: .measurement,
+                    options: [.defaultToSpeaker, .allowBluetoothA2DP]
+                )
+            }
+            if abs(session.preferredIOBufferDuration - 0.02) > 0.001 {
+                try session.setPreferredIOBufferDuration(0.02)
+            }
+            try session.setActive(true)
+        }
     }
 
     static func deactivate() {
-        try? AVAudioSession.sharedInstance().setActive(false, options: [.notifyOthersOnDeactivation])
+        queue.async {
+            try? AVAudioSession.sharedInstance().setActive(false, options: [.notifyOthersOnDeactivation])
+        }
     }
 
     @MainActor

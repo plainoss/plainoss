@@ -92,8 +92,8 @@ fun NoteReadout(
     reading: TunerReading,
     naming: NoteNaming,
     color: Color,
-    size: Float = 96f,
     modifier: Modifier = Modifier,
+    size: Float = 96f,
 ) {
     val midi = reading.noteMidi
     val c = LocalTunerColors.current

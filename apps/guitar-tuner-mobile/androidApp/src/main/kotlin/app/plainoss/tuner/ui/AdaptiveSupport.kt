@@ -79,7 +79,10 @@ private fun observeReducedMotion(context: Context): Flow<Boolean> = callbackFlow
 
     awaitClose {
         if (registered) {
-            runCatching { resolver.unregisterContentObserver(observer) }
+            try {
+                resolver.unregisterContentObserver(observer)
+            } catch (_: RuntimeException) {
+            }
         }
     }
 }.distinctUntilChanged()

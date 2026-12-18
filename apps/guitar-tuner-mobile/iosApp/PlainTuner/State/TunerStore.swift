@@ -300,7 +300,10 @@ final class TunerStore {
     }
 
     func saveCustomTuning(_ tuning: Tuning) {
-        let saved = Tuning(id: tuning.id, name: tuning.name, instrument: tuning.instrument, notes: tuning.notes, custom: true)
+        let clean = TunerDisplayMath.sanitizeCustomTuningName(tuning.name)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let finalName = clean.isEmpty ? "My tuning" : clean
+        let saved = Tuning(id: tuning.id, name: finalName, instrument: tuning.instrument, notes: tuning.notes, custom: true)
         customTunings = customTunings.filter { $0.id != saved.id } + [saved]
         settingsStore.saveCustomTunings(customTunings)
         updateSettings { $0.tuningId = saved.id }
@@ -334,6 +337,9 @@ final class TunerStore {
     }
 
     func navigateBack() {
+        if state.screen == .reference {
+            tones.stop()
+        }
         if state.screen != .tuner {
             state.screen = .tuner
         }

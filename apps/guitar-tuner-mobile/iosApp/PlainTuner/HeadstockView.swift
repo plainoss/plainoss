@@ -226,58 +226,62 @@ private struct PegRowHeadstock: View {
         let order = leftHanded ? Array((0..<count).reversed()) : Array(0..<count)
         let pegWidth: CGFloat = count <= 5 ? 54 : 48
 
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(order, id: \.self) { idx in
-                    let midi = tuning.notes[idx]
-                    let number = tuning.stringNumber(idx)
-                    let letter = naming.letter(NoteName.of(midi).pitchClass)
-                    let noteName = naming.name(midi)
-                    let isDone = idx < done.count && done[idx]
-                    let isActive = active == idx
+        GeometryReader { geo in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(order, id: \.self) { idx in
+                        let midi = tuning.notes[idx]
+                        let number = tuning.stringNumber(idx)
+                        let letter = naming.letter(NoteName.of(midi).pitchClass)
+                        let noteName = naming.name(midi)
+                        let isDone = idx < done.count && done[idx]
+                        let isActive = active == idx
 
-                    VStack(spacing: 2) {
-                        Text(letter)
-                            .font(.system(size: 16, weight: .black))
-                            .foregroundStyle(isDone ? colors.tuned : colors.onSurface)
-                        Text("\(number)")
-                            .font(.system(size: 10))
-                            .foregroundStyle(colors.muted)
-                    }
-                    .frame(width: pegWidth, height: 56)
-                    .background(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .fill(colors.surface)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                    .fill(isDone ? colors.tuned.opacity(0.2) : .clear)
-                            )
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .strokeBorder(
-                                isActive ? colors.onSurface : (colors.isDark ? .clear : colors.track.opacity(0.6)),
-                                lineWidth: isActive ? 2 : 1
-                            )
-                    )
-                    .overlay(alignment: .topTrailing) {
-                        if isDone {
-                            Image(systemName: "checkmark")
-                                .font(.system(size: 10, weight: .bold))
-                                .foregroundStyle(colors.tuned)
-                                .padding(5)
+                        VStack(spacing: 2) {
+                            Text(letter)
+                                .font(.system(size: 16, weight: .black))
+                                .foregroundStyle(isDone ? colors.tuned : colors.onSurface)
+                            Text("\(number)")
+                                .font(.system(size: 10))
+                                .foregroundStyle(colors.muted)
                         }
+                        .frame(width: pegWidth, height: 56)
+                        .background(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .fill(colors.surface)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                        .fill(isDone ? colors.tuned.opacity(0.2) : .clear)
+                                )
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .strokeBorder(
+                                    isActive ? colors.onSurface : (colors.isDark ? .clear : colors.track.opacity(0.6)),
+                                    lineWidth: isActive ? 2 : 1
+                                )
+                        )
+                        .overlay(alignment: .topTrailing) {
+                            if isDone {
+                                Image(systemName: "checkmark")
+                                    .font(.system(size: 10, weight: .bold))
+                                    .foregroundStyle(colors.tuned)
+                                    .padding(5)
+                            }
+                        }
+                        .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .onTapGesture { onSelect(idx) }
+                        .onLongPressGesture { onPlay(idx) }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(TunerStrings.stringA11y(number: number, noteName: noteName, done: isDone))
+                        .accessibilityAddTraits(isActive ? [.isButton, .isSelected] : [.isButton])
                     }
-                    .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .onTapGesture { onSelect(idx) }
-                    .onLongPressGesture { onPlay(idx) }
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(TunerStrings.stringA11y(number: number, noteName: noteName, done: isDone))
-                    .accessibilityAddTraits(isActive ? [.isButton, .isSelected] : [.isButton])
                 }
+                .frame(minWidth: geo.size.width)
             }
-            .frame(maxWidth: .infinity)
+            .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
         }
         .frame(maxWidth: 460)
+        .frame(height: 58)
     }
 }

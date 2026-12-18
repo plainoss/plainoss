@@ -235,7 +235,10 @@ class TunerController(
     private fun playMuted(samples: FloatArray, seconds: Double) {
         mutedUntilMs = nowMs() + (seconds * 1000).toLong() + TONE_ECHO_MS
         // A missing or busy audio output must never take the tuner down.
-        runCatching { tones.play(samples) }
+        try {
+            tones.play(samples)
+        } catch (_: Exception) {
+        }
     }
 
     /** Saves a new custom tuning (or replaces one with the same id) and selects it. */

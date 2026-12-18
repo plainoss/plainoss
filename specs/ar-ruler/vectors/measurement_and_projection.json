@@ -1,0 +1,251 @@
+{
+  "eps": 1e-6,
+  "snapshots": [
+    {
+      "name": "distance_single_pair",
+      "mode": "DISTANCE",
+      "points": [
+        [0, 0, 0],
+        [3, 4, 0]
+      ],
+      "areaClosed": false,
+      "isReady": true,
+      "isComplete": true,
+      "canCloseArea": false,
+      "canSave": true,
+      "value": 5.0,
+      "segmentCount": 1,
+      "formattedMeters": "5 m"
+    },
+    {
+      "name": "distance_three_points_odd_pending",
+      "mode": "DISTANCE",
+      "points": [
+        [0, 0, 0],
+        [2, 0, 0],
+        [5, 0, 0]
+      ],
+      "areaClosed": false,
+      "isReady": true,
+      "isComplete": false,
+      "canCloseArea": false,
+      "canSave": false,
+      "value": 2.0,
+      "segmentCount": 1,
+      "formattedMeters": "2 m"
+    },
+    {
+      "name": "distance_two_pairs",
+      "mode": "DISTANCE",
+      "points": [
+        [0, 0, 0],
+        [2, 0, 0],
+        [0, 0, 1],
+        [0, 0, 4]
+      ],
+      "areaClosed": false,
+      "isReady": true,
+      "isComplete": true,
+      "canCloseArea": false,
+      "canSave": true,
+      "value": 3.0,
+      "segmentCount": 2,
+      "formattedMeters": "1: 2 m \u00b7 2: 3 m"
+    },
+    {
+      "name": "path_three_points",
+      "mode": "PATH",
+      "points": [
+        [0, 0, 0],
+        [3, 0, 0],
+        [3, 4, 0]
+      ],
+      "areaClosed": false,
+      "isReady": true,
+      "isComplete": false,
+      "canCloseArea": false,
+      "canSave": true,
+      "value": 7.0,
+      "segmentCount": 2,
+      "formattedMeters": "7 m"
+    },
+    {
+      "name": "area_open_not_saveable",
+      "mode": "AREA",
+      "points": [
+        [0, 0, 0],
+        [4, 0, 0],
+        [4, 0, 3],
+        [0, 0, 3]
+      ],
+      "areaClosed": false,
+      "isReady": true,
+      "isComplete": false,
+      "canCloseArea": true,
+      "canSave": false,
+      "value": 12.0,
+      "segmentCount": 0,
+      "formattedMeters": "12 m\u00b2"
+    },
+    {
+      "name": "area_closed_saveable",
+      "mode": "AREA",
+      "points": [
+        [0, 0, 0],
+        [4, 0, 0],
+        [4, 0, 3],
+        [0, 0, 3]
+      ],
+      "areaClosed": true,
+      "isReady": true,
+      "isComplete": true,
+      "canCloseArea": false,
+      "canSave": true,
+      "value": 12.0,
+      "segmentCount": 0,
+      "formattedMeters": "12 m\u00b2"
+    },
+    {
+      "name": "angle_sloped_45",
+      "mode": "ANGLE",
+      "points": [
+        [3, 0, 0],
+        [0, 0, 0],
+        [3, 3, 0]
+      ],
+      "areaClosed": false,
+      "isReady": true,
+      "isComplete": true,
+      "canCloseArea": false,
+      "canSave": true,
+      "value": 45.0,
+      "segmentCount": 0,
+      "formattedMeters": "45\u00b0"
+    }
+  ],
+  "clipSpacePoint": [
+    {
+      "point": [1.0, 2.0, 3.0],
+      "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 10, 20, 30, 1],
+      "expected": [11.0, 22.0, 33.0, 1.0]
+    },
+    {
+      "point": [0.0, 0.0, -2.0],
+      "matrix": [2, 0, 0, 0, 0, 2, 0, 0, 0, 0, -1, -1, 0, 0, -0.2, 0],
+      "expected": [0.0, 0.0, 1.8, 2.0]
+    }
+  ],
+  "projectToViewport": [
+    {
+      "clip": [0, 0, 0, 1],
+      "width": 1000,
+      "height": 800,
+      "expected": [500.0, 400.0]
+    },
+    {
+      "clip": [-1, 1, 0, 1],
+      "width": 1000,
+      "height": 800,
+      "expected": [0.0, 0.0]
+    },
+    {
+      "clip": [1, -1, 0, 1],
+      "width": 1000,
+      "height": 800,
+      "expected": [1000.0, 800.0]
+    },
+    {
+      "clip": [2, 0, 0, 1],
+      "width": 1000,
+      "height": 800,
+      "expected": null
+    },
+    {
+      "clip": [0, 0, 0, -1],
+      "width": 1000,
+      "height": 800,
+      "expected": null
+    }
+  ],
+  "clipSegmentToViewport": [
+    {
+      "name": "both_outside_crossing_center",
+      "a": [-2, 0, 0, 1],
+      "b": [2, 0, 0, 1],
+      "width": 100,
+      "height": 80,
+      "expectedStart": [0.0, 40.0],
+      "expectedEnd": [100.0, 40.0]
+    },
+    {
+      "name": "both_behind_camera",
+      "a": [0, 0, 0, -1],
+      "b": [0, 0, 0, -2],
+      "width": 100,
+      "height": 80,
+      "expectedStart": null,
+      "expectedEnd": null
+    },
+    {
+      "name": "half_behind_camera",
+      "a": [0, 0, 0, 1],
+      "b": [0, 0, 0, -1],
+      "width": 100,
+      "height": 80,
+      "expectedStart": [50.0, 40.0],
+      "expectedEnd": [50.0, 40.0]
+    }
+  ],
+  "projectMeasurement": [
+    {
+      "name": "edge_on_distance",
+      "mode": "DISTANCE",
+      "points": [
+        [0, 0, 0, 1],
+        [0.02, 0, 0, 1]
+      ],
+      "width": 100,
+      "height": 100,
+      "minimumLengthPixels": 4.0,
+      "areaClosed": false,
+      "expectedSegmentCount": 1,
+      "expectedIsOutsideView": false,
+      "expectedIsEdgeOn": true,
+      "expectedFillCount": 0
+    },
+    {
+      "name": "area_fills_viewport_when_vertices_outside",
+      "mode": "AREA",
+      "points": [
+        [-2, -2, 0, 1],
+        [2, -2, 0, 1],
+        [2, 2, 0, 1],
+        [-2, 2, 0, 1]
+      ],
+      "width": 100,
+      "height": 100,
+      "minimumLengthPixels": 4.0,
+      "areaClosed": true,
+      "expectedSegmentCount": 0,
+      "expectedIsOutsideView": false,
+      "expectedIsEdgeOn": false,
+      "expectedFillCount": 4
+    },
+    {
+      "name": "outside_view_distance",
+      "mode": "DISTANCE",
+      "points": [
+        [2, 2, 0, 1],
+        [3, 2, 0, 1]
+      ],
+      "width": 100,
+      "height": 100,
+      "minimumLengthPixels": 4.0,
+      "areaClosed": false,
+      "expectedSegmentCount": 0,
+      "expectedIsOutsideView": true,
+      "expectedIsEdgeOn": false,
+      "expectedFillCount": 0
+    }
+  ]
+}

@@ -5,6 +5,20 @@ import os
 import TunerCore
 import UIKit
 
+/// High-frequency (~47 Hz) audio telemetry isolated from `TunerStore` so only the active
+/// pitch display and listening indicator re-render on each audio hop.
+@MainActor
+@Observable
+final class LiveAudioModel {
+    var reading: TunerReading
+    var history: [Float]
+
+    init(reading: TunerReading = TunerReading(), history: [Float] = []) {
+        self.reading = reading
+        self.history = history
+    }
+}
+
 struct TunerUiState: Equatable, Sendable {
     var tuning: Tuning
     var reading: TunerReading
@@ -62,23 +76,51 @@ final class TunerStore {
     nonisolated static let maxAudioRestarts = 3
     nonisolated static let staleProgressMs: Int64 = 120_000
 
-    private(set) var state: TunerUiState = .initial()
+    @ObservationIgnored
+    let live = LiveAudioModel()
 
-    private let audio: any AudioCapturing
-    private let tones: any TonePlaying
-    private let settingsStore: any SettingsStoring
-    private let nowMs: @Sendable () -> Int64
-    private let hapticOnLock: @MainActor () -> Void
-    private let enableEchoMute: Bool
+    private(set) var tuning: Tuning = Tunings.default
+    private(set) var done: [Bool] = Array(repeating: false, count: Tunings.default.strings)
+    private(set) var selected: Int = 0
+    private(set) var lockCount: Int = 0
+    private(set) var activeStringIndex: Int?
+    private(set) var settings: TunerSettings = TunerSettings()
+    private(set) var customTunings: [Tuning] = []
+    private(set) var loaded: Bool = false
+    private(set) var problem: InputProblem = .none
+    private(set) var screen: TunerRoute = .tuner
 
-    private let engine = TunerEngine()
-    private let captureConfigLock: OSAllocatedUnfairLock<CaptureConfig>
-    private let mutedUntilLock = OSAllocatedUnfairLock<Int64>(initialState: 0)
+    var allDone: Bool { !done.isEmpty && done.allSatisfy { $0 } }
 
-    private var customTunings: [Tuning] = []
-    private var settings: TunerSettings = TunerSettings()
-    private var listenTask: Task<Void, Never>?
-    private var stoppedAtMs: Int64?
+    var state: TunerUiState {
+        TunerUiState(
+            tuning: tuning,
+            reading: live.reading,
+            done: done,
+            selected: selected,
+            lockCount: lockCount,
+            history: live.history,
+            settings: settings,
+            customTunings: customTunings,
+            loaded: loaded,
+            problem: problem,
+            screen: screen
+        )
+    }
+
+    @ObservationIgnored private let audio: any AudioCapturing
+    @ObservationIgnored private let tones: any TonePlaying
+    @ObservationIgnored private let settingsStore: any SettingsStoring
+    @ObservationIgnored private let nowMs: @Sendable () -> Int64
+    @ObservationIgnored private let hapticOnLock: @MainActor () -> Void
+    @ObservationIgnored private let enableEchoMute: Bool
+
+    @ObservationIgnored private let engine = TunerEngine()
+    @ObservationIgnored private let captureConfigLock: OSAllocatedUnfairLock<CaptureConfig>
+    @ObservationIgnored private let mutedUntilLock = OSAllocatedUnfairLock<Int64>(initialState: 0)
+
+    @ObservationIgnored private var listenTask: Task<Void, Never>?
+    @ObservationIgnored private var stoppedAtMs: Int64?
 
     init(
         audio: any AudioCapturing = IosAudioInput(),
@@ -121,7 +163,9 @@ final class TunerStore {
         if let stopped = stoppedAtMs, nowMs() - stopped > Self.staleProgressMs {
             tuneAgain()
         }
-        state.problem = .none
+        if problem != .none {
+            problem = .none
+        }
 
         let audio = self.audio
         let configLock = self.captureConfigLock
@@ -268,19 +312,20 @@ final class TunerStore {
 
     /// Ephemeral Pick mode on string peg tap: not persisted to disk so next launch restores saved mode.
     func selectString(_ index: Int) {
+        let prevLock = lockCount
         if settings.mode != .pick {
             settings.mode = .pick
-            state.settings = settings
             engine.updateSettings(settings)
         }
         engine.select(index)
         syncConfigLock()
-        publishEngineState(previousLock: state.lockCount)
+        publishEngineState(previousLock: prevLock)
     }
 
     func tuneAgain() {
+        let prevLock = lockCount
         engine.clearProgress()
-        publishEngineState(previousLock: state.lockCount)
+        publishEngineState(previousLock: prevLock)
     }
 
     func playReference(_ index: Int) {
@@ -316,8 +361,6 @@ final class TunerStore {
         settingsStore.saveCustomTunings(customTunings)
         if settings.tuningId == id {
             updateSettings { $0.tuningId = Tunings.default.id }
-        } else {
-            state.customTunings = customTunings
         }
     }
 
@@ -327,23 +370,21 @@ final class TunerStore {
         settingsStore.saveCustomTunings(customTunings)
         if select {
             updateSettings { $0.tuningId = restored.id }
-        } else {
-            state.customTunings = customTunings
         }
     }
 
     func navigate(to route: TunerRoute) {
-        if state.screen != route {
-            state.screen = route
+        if screen != route {
+            screen = route
         }
     }
 
     func navigateBack() {
-        if state.screen == .reference {
+        if screen == .reference {
             tones.stop()
         }
-        if state.screen != .tuner {
-            state.screen = .tuner
+        if screen != .tuner {
+            screen = .tuner
         }
     }
 
@@ -357,17 +398,17 @@ final class TunerStore {
     private func updateSettings(_ transform: (inout TunerSettings) -> Void) {
         var next = settings
         transform(&next)
-        applySettings(next, persist: true, markLoaded: state.loaded)
+        applySettings(next, persist: true, markLoaded: loaded)
     }
 
     private func applySettings(_ proposed: TunerSettings, persist: Bool, markLoaded: Bool) {
         let old = settings
-        let tuning = Tunings.find(proposed.tuningId, custom: customTunings) ?? Tunings.default
+        let resolvedTuning = Tunings.find(proposed.tuningId, custom: customTunings) ?? Tunings.default
         var fixed = proposed
-        if tuning.id != proposed.tuningId {
-            fixed.tuningId = tuning.id
+        if resolvedTuning.id != proposed.tuningId {
+            fixed.tuningId = resolvedTuning.id
         }
-        if fixed.tuningId != old.tuningId && state.loaded {
+        if fixed.tuningId != old.tuningId && loaded {
             let merged = ([old.tuningId] + old.recentTunings).filter { $0 != fixed.tuningId }
             var unique: [String] = []
             for id in merged where !unique.contains(id) {
@@ -377,25 +418,32 @@ final class TunerStore {
             fixed.recentTunings = unique
         }
 
-        engine.setTuning(tuning)
+        engine.setTuning(resolvedTuning)
         engine.updateSettings(fixed)
-        settings = fixed
+        if settings != fixed {
+            settings = fixed
+        }
         syncConfigLock()
 
         let es = engine.state
-        state = TunerUiState(
-            tuning: es.tuning,
+        if tuning != es.tuning { tuning = es.tuning }
+        if done != es.done { done = es.done }
+        if selected != es.selected { selected = es.selected }
+        if lockCount != es.lockCount { lockCount = es.lockCount }
+        let nextActive = TunerDisplayMath.activeStringIndex(
             reading: es.reading,
-            done: es.done,
-            selected: es.selected,
-            lockCount: es.lockCount,
-            history: es.history,
-            settings: fixed,
-            customTunings: customTunings,
-            loaded: markLoaded || state.loaded,
-            problem: state.problem,
-            screen: state.screen
+            mode: fixed.mode,
+            selected: es.selected
         )
+        if activeStringIndex != nextActive {
+            activeStringIndex = nextActive
+        }
+        live.reading = es.reading
+        live.history = es.history
+        if !loaded && markLoaded {
+            loaded = true
+        }
+
         if persist && fixed != old {
             settingsStore.saveSettings(fixed)
         }
@@ -407,19 +455,27 @@ final class TunerStore {
     }
 
     private func receiveReading(_ reading: PitchReading, at timeMs: Int64) {
-        let prevLock = state.lockCount
+        let prevLock = lockCount
         _ = engine.onReading(reading, nowMs: timeMs)
         publishEngineState(previousLock: prevLock)
     }
 
     private func publishEngineState(previousLock: Int) {
         let es = engine.state
-        state.tuning = es.tuning
-        state.reading = es.reading
-        state.done = es.done
-        state.selected = es.selected
-        state.lockCount = es.lockCount
-        state.history = es.history
+        live.reading = es.reading
+        live.history = es.history
+        if tuning != es.tuning { tuning = es.tuning }
+        if done != es.done { done = es.done }
+        if selected != es.selected { selected = es.selected }
+        if lockCount != es.lockCount { lockCount = es.lockCount }
+        let nextActive = TunerDisplayMath.activeStringIndex(
+            reading: es.reading,
+            mode: settings.mode,
+            selected: es.selected
+        )
+        if activeStringIndex != nextActive {
+            activeStringIndex = nextActive
+        }
 
         if es.lockCount > previousLock {
             if settings.haptics {
@@ -434,7 +490,9 @@ final class TunerStore {
 
     private func markMicUnavailable() {
         listenTask = nil
-        state.problem = .micUnavailable
+        if problem != .micUnavailable {
+            problem = .micUnavailable
+        }
     }
 
     private func playMuted(_ samples: [Float], seconds: Double) {

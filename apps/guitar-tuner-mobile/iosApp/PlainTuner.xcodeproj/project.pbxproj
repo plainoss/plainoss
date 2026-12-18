@@ -28,6 +28,7 @@
 		9B3781B7A416A28CCACBBC99 /* IosTonePlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E051FD4461DE92BF874D188 /* IosTonePlayer.swift */; };
 		E9E1E77F85CC5CCD42254626 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA9DEF74124BA21E65B7295 /* Theme.swift */; };
 		F692ACA99C4B65D8F65A050F /* PlainOssUI in Frameworks */ = {isa = PBXBuildFile; productRef = 8FFBB27EFE2ECBB1F9AF92DE /* PlainOssUI */; };
+		F71FDFB5BAFA0C1D4E4E2932 /* SegmentedControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = A67D9D4727AA0ECB31EEFFE5 /* SegmentedControl.swift */; };
 		F9FF47B466DD14ED1855631D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3E75ADBE23601DE6549E39F3 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -60,6 +61,7 @@
 		930F64D1F36D85E977B5467E /* TunerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerView.swift; sourceTree = "<group>"; };
 		9816A555171CA4BC178DA354 /* PlainTunerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PlainTunerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		98671A76F5D8FE340CFA38E6 /* Screens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens.swift; sourceTree = "<group>"; };
+		A67D9D4727AA0ECB31EEFFE5 /* SegmentedControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentedControl.swift; sourceTree = "<group>"; };
 		BB817C6F96D6E3484EC71692 /* IosAudioInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IosAudioInput.swift; sourceTree = "<group>"; };
 		BBC7243C81FD28B093054FFB /* UserDefaultsSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultsSettingsStore.swift; sourceTree = "<group>"; };
 		C602B7C49F3321FAB2B2BCBB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -165,6 +167,7 @@
 				0739CD2BBBD7E70195BC6963 /* PlainTunerApp.swift */,
 				D46203D6C1A3EBA31401EF21 /* PrivacyInfo.xcprivacy */,
 				98671A76F5D8FE340CFA38E6 /* Screens.swift */,
+				A67D9D4727AA0ECB31EEFFE5 /* SegmentedControl.swift */,
 				4BA9DEF74124BA21E65B7295 /* Theme.swift */,
 				930F64D1F36D85E977B5467E /* TunerView.swift */,
 				0995B26C487289E2585E54BB /* Audio */,
@@ -318,6 +321,7 @@
 				16F3AB5A9412773BB64061D9 /* Labels.swift in Sources */,
 				2427DF5E11A4C99725AF47EB /* PlainTunerApp.swift in Sources */,
 				173839BE25AFC5531269B1AC /* Screens.swift in Sources */,
+				F71FDFB5BAFA0C1D4E4E2932 /* SegmentedControl.swift in Sources */,
 				E9E1E77F85CC5CCD42254626 /* Theme.swift in Sources */,
 				8B8F573B19068F183E779134 /* TunerStore.swift in Sources */,
 				5312774EF31B62291B24E7BC /* TunerView.swift in Sources */,

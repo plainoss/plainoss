@@ -531,5 +531,65 @@ final class PlainTunerTests: XCTestCase {
             )
         }
         XCTAssertNotEqual(try Data(contentsOf: lightURL), try Data(contentsOf: rtURL))
+
+        let settingsLightURL = try SnapshotHarness.capture(name: "settings-light", device: .iphone69, preset: .light, testCase: self) {
+            NavigationStack {
+                SettingsView(settings: settings, onAction: { _ in })
+            }
+            .environment(\.tunerColors, .light)
+        }
+        XCTAssertGreaterThan(try Data(contentsOf: settingsLightURL).count, 1024)
+    }
+
+    @MainActor
+    func testLiveAudioUpdatesDoNotInvalidateLowFrequencyStoreProperties() throws {
+        let suiteName = "app.plainoss.tuner.tests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let store = TunerStore(
+            audio: FakeAudioInput(),
+            tones: FakeTonePlayer(),
+            settingsStore: UserDefaultsSettingsStore(defaults: defaults),
+            hapticOnLock: {}
+        )
+
+        let lowFrequencyInvalidated = OSAllocatedUnfairLock(initialState: false)
+        let liveAudioInvalidated = OSAllocatedUnfairLock(initialState: false)
+
+        withObservationTracking {
+            _ = store.tuning
+            _ = store.done
+            _ = store.selected
+            _ = store.lockCount
+            _ = store.activeStringIndex
+            _ = store.settings
+            _ = store.customTunings
+            _ = store.loaded
+            _ = store.problem
+            _ = store.screen
+        } onChange: {
+            lowFrequencyInvalidated.withLockUnchecked { $0 = true }
+        }
+
+        withObservationTracking {
+            _ = store.live.reading
+            _ = store.live.history
+        } onChange: {
+            liveAudioInvalidated.withLockUnchecked { $0 = true }
+        }
+
+        // Inject idle room-noise frames with changing levelDb — must notify `live`, NOT low-frequency properties.
+        store.injectReadingForTesting(PitchReading(hz: nil, clarity: 0, levelDb: -54.2, noisy: false), at: 100)
+        store.injectReadingForTesting(PitchReading(hz: nil, clarity: 0, levelDb: -49.8, noisy: false), at: 121)
+
+        XCTAssertTrue(
+            liveAudioInvalidated.withLockUnchecked { $0 },
+            "LiveAudioModel must fire when live reading/history updates"
+        )
+        XCTAssertFalse(
+            lowFrequencyInvalidated.withLockUnchecked { $0 },
+            "47 Hz live audio fluctuations must not invalidate TunerView/TuningsSheet root properties"
+        )
     }
 }

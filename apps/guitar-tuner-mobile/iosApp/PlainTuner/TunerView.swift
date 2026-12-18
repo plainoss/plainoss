@@ -3,7 +3,15 @@ import SwiftUI
 import TunerCore
 
 struct TunerView: View {
-    let state: TunerUiState
+    let tuning: Tuning
+    let done: [Bool]
+    let selected: Int
+    let lockCount: Int
+    let activeStringIndex: Int?
+    let settings: TunerSettings
+    let customTunings: [Tuning]
+    let problem: InputProblem
+    let live: LiveAudioModel
     let mic: MicAccess
     let onAction: (TunerAction) -> Void
     let onRequestMic: () -> Void
@@ -23,53 +31,82 @@ struct TunerView: View {
     @State private var undoDeleted: (tuning: Tuning, wasSelected: Bool)?
     @State private var undoToken = 0
 
-    private var settings: TunerSettings { state.settings }
+    init(
+        tuning: Tuning,
+        done: [Bool],
+        selected: Int,
+        lockCount: Int,
+        activeStringIndex: Int?,
+        settings: TunerSettings,
+        customTunings: [Tuning],
+        problem: InputProblem,
+        live: LiveAudioModel,
+        mic: MicAccess,
+        onAction: @escaping (TunerAction) -> Void,
+        onRequestMic: @escaping () -> Void,
+        onOpenSettings: @escaping () -> Void
+    ) {
+        self.tuning = tuning
+        self.done = done
+        self.selected = selected
+        self.lockCount = lockCount
+        self.activeStringIndex = activeStringIndex
+        self.settings = settings
+        self.customTunings = customTunings
+        self.problem = problem
+        self.live = live
+        self.mic = mic
+        self.onAction = onAction
+        self.onRequestMic = onRequestMic
+        self.onOpenSettings = onOpenSettings
+    }
+
+    init(
+        state: TunerUiState,
+        mic: MicAccess,
+        onAction: @escaping (TunerAction) -> Void,
+        onRequestMic: @escaping () -> Void,
+        onOpenSettings: @escaping () -> Void
+    ) {
+        self.init(
+            tuning: state.tuning,
+            done: state.done,
+            selected: state.selected,
+            lockCount: state.lockCount,
+            activeStringIndex: TunerDisplayMath.activeStringIndex(
+                reading: state.reading,
+                mode: state.settings.mode,
+                selected: state.selected
+            ),
+            settings: state.settings,
+            customTunings: state.customTunings,
+            problem: state.problem,
+            live: LiveAudioModel(reading: state.reading, history: state.history),
+            mic: mic,
+            onAction: onAction,
+            onRequestMic: onRequestMic,
+            onOpenSettings: onOpenSettings
+        )
+    }
+
+    private var allDone: Bool { !done.isEmpty && done.allSatisfy { $0 } }
     private var micGranted: Bool { mic == .granted }
     private var reduceMotion: Bool { accessibilityReduceMotion || plainReduceMotion }
     private var nonDefaultA4: Bool { settings.a4 != Int(Pitches.defaultA4) }
-    private var showListeningPill: Bool { micGranted && state.problem == .none }
+    private var showListeningPill: Bool { micGranted && problem == .none }
 
     var body: some View {
-        let r = state.reading
-        let active = TunerDisplayMath.activeStringIndex(
-            reading: r,
-            mode: settings.mode,
-            selected: state.selected
-        )
-        let lockedCurrent = r.targetIndex.map { $0 < state.done.count && state.done[$0] } ?? false
-        let hint = TunerDisplayMath.resolveHint(
-            reading: r,
-            tuning: state.tuning,
-            mode: settings.mode,
-            selected: state.selected,
-            lockedCurrent: lockedCurrent,
-            allDone: state.allDone,
-            naming: settings.naming
-        )
-        let strobeHint = TunerDisplayMath.resolveStrobeHint(reading: r, baseHint: hint)
-        let a11y = TunerDisplayMath.resolveReadingA11y(reading: r, naming: settings.naming)
-        let model = DisplayModel(
-            reading: r,
-            hint: TunerStrings.hintText(hint),
-            strobeHint: TunerStrings.strobeHintText(strobeHint),
-            description: TunerStrings.readingA11yText(a11y, hint: hint),
-            toleranceCents: settings.toleranceCents,
-            naming: settings.naming,
-            history: settings.style == .trace ? state.history : nil,
-            compact: false
-        )
-
         ZStack(alignment: .top) {
             colors.background.ignoresSafeArea()
 
             VStack(spacing: 0) {
-                topBar(reading: r)
+                topBar
                     .padding(.top, 8)
 
                 if widthClass == .compact && (showListeningPill || nonDefaultA4) {
                     HStack(spacing: 8) {
                         if showListeningPill {
-                            ListeningStatusPillView(levelDb: r.levelDb, hasSignal: r.hasSignal)
+                            LiveListeningPillSlot(live: live)
                         }
                         if nonDefaultA4 {
                             A4BadgeView(a4: settings.a4) {
@@ -81,7 +118,7 @@ struct TunerView: View {
                     .padding(.top, 6)
                 }
 
-                if state.problem == .micUnavailable {
+                if problem == .micUnavailable {
                     ProblemBannerView(
                         text: TunerStrings.localized("mic_unavailable"),
                         actionTitle: TunerStrings.localized("retry"),
@@ -100,16 +137,6 @@ struct TunerView: View {
                     let geoWidthClass = WindowWidthClass.from(width: geo.size.width)
                     let split = geoWidthClass == .expanded || (geo.size.width > geo.size.height && geo.size.width > 560)
                     let compact = geo.size.height < 460
-                    let sizedModel = DisplayModel(
-                        reading: model.reading,
-                        hint: model.hint,
-                        strobeHint: model.strobeHint,
-                        description: model.description,
-                        toleranceCents: model.toleranceCents,
-                        naming: model.naming,
-                        history: model.history,
-                        compact: compact
-                    )
 
                     ZStack {
                         if lockFlash > 0 {
@@ -119,18 +146,34 @@ struct TunerView: View {
 
                         if split {
                             HStack(spacing: 16) {
-                                displayView(sizedModel)
-                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                                controlsView(active: active)
+                                LiveDisplaySlot(
+                                    live: live,
+                                    tuning: tuning,
+                                    settings: settings,
+                                    done: done,
+                                    selected: selected,
+                                    allDone: allDone,
+                                    compact: compact
+                                )
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                controlsView(active: activeStringIndex)
                                     .frame(maxWidth: .infinity)
                             }
                             .frame(maxWidth: 1040)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                         } else {
                             VStack(spacing: 0) {
-                                displayView(sizedModel)
-                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                                controlsView(active: active)
+                                LiveDisplaySlot(
+                                    live: live,
+                                    tuning: tuning,
+                                    settings: settings,
+                                    done: done,
+                                    selected: selected,
+                                    allDone: allDone,
+                                    compact: compact
+                                )
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                controlsView(active: activeStringIndex)
                             }
                             .frame(maxWidth: geoWidthClass == .medium ? 600 : 520)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -142,7 +185,7 @@ struct TunerView: View {
 
             if showDone {
                 DoneBannerView(
-                    tuning: state.tuning,
+                    tuning: tuning,
                     a4: settings.a4,
                     onAgain: {
                         showDone = false
@@ -177,11 +220,11 @@ struct TunerView: View {
         }
         .sheet(isPresented: $sheetOpen) {
             TuningsSheet(
-                current: state.tuning,
-                custom: state.customTunings,
+                current: tuning,
+                custom: customTunings,
                 naming: settings.naming,
                 recent: settings.recentTunings.compactMap { id in
-                    Tunings.find(id, custom: state.customTunings)
+                    Tunings.find(id, custom: customTunings)
                 },
                 undoTuning: undoDeleted?.tuning,
                 onUndo: {
@@ -196,7 +239,7 @@ struct TunerView: View {
                     sheetOpen = false
                 },
                 onDelete: { t in
-                    undoDeleted = (tuning: t, wasSelected: t.id == state.tuning.id)
+                    undoDeleted = (tuning: t, wasSelected: t.id == tuning.id)
                     undoToken += 1
                     onAction(.deleteCustomTuning(id: t.id))
                 },
@@ -211,11 +254,11 @@ struct TunerView: View {
         }
         .onAppear {
             if !lockBaselineReady {
-                lastLock = state.lockCount
+                lastLock = lockCount
                 lockBaselineReady = true
             }
         }
-        .onChange(of: state.lockCount) { _, newLock in
+        .onChange(of: lockCount) { _, newLock in
             if !lockBaselineReady {
                 lastLock = newLock
                 lockBaselineReady = true
@@ -237,14 +280,14 @@ struct TunerView: View {
             }
             lastLock = newLock
         }
-        .task(id: "\(state.allDone)-\(state.done.allSatisfy { !$0 })") {
-            let nothingDone = state.done.allSatisfy { !$0 }
+        .task(id: "\(allDone)-\(done.allSatisfy { !$0 })") {
+            let nothingDone = done.allSatisfy { !$0 }
             if nothingDone {
                 doneShown = false
                 showDone = false
                 return
             }
-            guard state.allDone, !doneShown else { return }
+            guard allDone, !doneShown else { return }
             doneShown = true
             try? await Task.sleep(for: .milliseconds(400))
             guard !Task.isCancelled else { return }
@@ -264,15 +307,15 @@ struct TunerView: View {
     }
 
     @ViewBuilder
-    private func topBar(reading: TunerReading) -> some View {
+    private var topBar: some View {
         HStack(spacing: 8) {
-            TuningChipView(tuning: state.tuning, naming: settings.naming) {
+            TuningChipView(tuning: tuning, naming: settings.naming) {
                 sheetOpen = true
             }
             Spacer(minLength: 4)
             if widthClass != .compact {
                 if showListeningPill {
-                    ListeningStatusPillView(levelDb: reading.levelDb, hasSignal: reading.hasSignal)
+                    LiveListeningPillSlot(live: live)
                 }
                 if nonDefaultA4 {
                     A4BadgeView(a4: settings.a4) {
@@ -307,7 +350,77 @@ struct TunerView: View {
     }
 
     @ViewBuilder
-    private func displayView(_ model: DisplayModel) -> some View {
+    private func controlsView(active: Int?) -> some View {
+        VStack(spacing: 8) {
+            TunerSegmentedControl(
+                options: [
+                    (.auto, TunerStrings.localized("mode_auto")),
+                    (.pick, TunerStrings.localized("mode_pick")),
+                    (.chromatic, TunerStrings.localized("mode_chromatic")),
+                ],
+                selection: settings.mode,
+                onSelect: { onAction(.setMode($0)) }
+            )
+            .frame(maxWidth: 400)
+            .padding(.vertical, 6)
+
+            HeadstockView(
+                tuning: tuning,
+                naming: settings.naming,
+                active: active,
+                done: done,
+                leftHanded: settings.leftHanded,
+                onSelect: { onAction(.selectString(index: $0)) },
+                onPlay: { onAction(.playReference(index: $0)) }
+            )
+            .environment(\.layoutDirection, .leftToRight)
+            .padding(.bottom, 12)
+        }
+    }
+}
+
+private struct LiveListeningPillSlot: View {
+    let live: LiveAudioModel
+
+    var body: some View {
+        ListeningStatusPillView(levelDb: live.reading.levelDb, hasSignal: live.reading.hasSignal)
+    }
+}
+
+private struct LiveDisplaySlot: View {
+    let live: LiveAudioModel
+    let tuning: Tuning
+    let settings: TunerSettings
+    let done: [Bool]
+    let selected: Int
+    let allDone: Bool
+    let compact: Bool
+
+    var body: some View {
+        let r = live.reading
+        let lockedCurrent = r.targetIndex.map { $0 < done.count && done[$0] } ?? false
+        let hint = TunerDisplayMath.resolveHint(
+            reading: r,
+            tuning: tuning,
+            mode: settings.mode,
+            selected: selected,
+            lockedCurrent: lockedCurrent,
+            allDone: allDone,
+            naming: settings.naming
+        )
+        let strobeHint = TunerDisplayMath.resolveStrobeHint(reading: r, baseHint: hint)
+        let a11y = TunerDisplayMath.resolveReadingA11y(reading: r, naming: settings.naming)
+        let model = DisplayModel(
+            reading: r,
+            hint: TunerStrings.hintText(hint),
+            strobeHint: TunerStrings.strobeHintText(strobeHint),
+            description: TunerStrings.readingA11yText(a11y, hint: hint),
+            toleranceCents: settings.toleranceCents,
+            naming: settings.naming,
+            history: settings.style == .trace ? live.history : nil,
+            compact: compact
+        )
+
         switch settings.style {
         case .dial:
             DialCanvas(model: model)
@@ -318,36 +431,6 @@ struct TunerView: View {
                 .padding(.vertical, 10)
         case .trace:
             TraceCanvas(model: model)
-        }
-    }
-
-    @ViewBuilder
-    private func controlsView(active: Int?) -> some View {
-        VStack(spacing: 8) {
-            Picker("", selection: Binding(
-                get: { settings.mode },
-                set: { onAction(.setMode($0)) }
-            )) {
-                Text(TunerStrings.localized("mode_auto")).tag(DetectMode.auto)
-                Text(TunerStrings.localized("mode_pick")).tag(DetectMode.pick)
-                Text(TunerStrings.localized("mode_chromatic")).tag(DetectMode.chromatic)
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .frame(maxWidth: 400)
-            .padding(.vertical, 6)
-
-            HeadstockView(
-                tuning: state.tuning,
-                naming: settings.naming,
-                active: active,
-                done: state.done,
-                leftHanded: settings.leftHanded,
-                onSelect: { onAction(.selectString(index: $0)) },
-                onPlay: { onAction(.playReference(index: $0)) }
-            )
-            .environment(\.layoutDirection, .leftToRight)
-            .padding(.bottom, 12)
         }
     }
 }
@@ -564,12 +647,15 @@ private struct TuningsSheet: View {
             ZStack(alignment: .bottom) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
-                        Picker("", selection: $instrument) {
-                            Text(TunerStrings.instrumentName(.guitar)).tag(Instrument.guitar)
-                            Text(TunerStrings.instrumentName(.bass)).tag(Instrument.bass)
-                            Text(TunerStrings.instrumentName(.ukulele)).tag(Instrument.ukulele)
-                        }
-                        .pickerStyle(.segmented)
+                        TunerSegmentedControl(
+                            options: [
+                                (.guitar, TunerStrings.instrumentName(.guitar)),
+                                (.bass, TunerStrings.instrumentName(.bass)),
+                                (.ukulele, TunerStrings.instrumentName(.ukulele)),
+                            ],
+                            selection: instrument,
+                            onSelect: { instrument = $0 }
+                        )
 
                         if !recent.isEmpty {
                             Text(TunerStrings.localized("recent_tunings"))

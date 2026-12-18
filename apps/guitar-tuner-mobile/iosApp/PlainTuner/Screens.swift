@@ -183,17 +183,17 @@ struct SettingsView: View {
                     title: displayTitle,
                     description: nil
                 ) {
-                    Picker(displayTitle, selection: Binding(
-                        get: { settings.style },
-                        set: { onAction(.setDisplayStyle($0)) }
-                    )) {
-                        Text(TunerStrings.localized("style_dial")).tag(DisplayStyle.dial)
-                        Text(TunerStrings.localized("style_strobe")).tag(DisplayStyle.strobe)
-                        Text(TunerStrings.localized("style_field")).tag(DisplayStyle.field)
-                        Text(TunerStrings.localized("style_trace")).tag(DisplayStyle.trace)
-                    }
-                    .pickerStyle(.segmented)
-                    .labelsHidden()
+                    TunerSegmentedControl(
+                        title: displayTitle,
+                        options: [
+                            (.dial, TunerStrings.localized("style_dial")),
+                            (.strobe, TunerStrings.localized("style_strobe")),
+                            (.field, TunerStrings.localized("style_field")),
+                            (.trace, TunerStrings.localized("style_trace")),
+                        ],
+                        selection: settings.style,
+                        onSelect: { onAction(.setDisplayStyle($0)) }
+                    )
                 }
 
                 let precisionTitle = TunerStrings.localized("set_precision")
@@ -201,16 +201,14 @@ struct SettingsView: View {
                     title: precisionTitle,
                     description: nil
                 ) {
-                    Picker(precisionTitle, selection: Binding(
-                        get: { settings.toleranceCents },
-                        set: { onAction(.setTolerance($0)) }
-                    )) {
-                        ForEach(TunerSettings.tolerances, id: \.self) { tol in
-                            Text(TunerStrings.formatted("precision_value", Int64(tol))).tag(tol)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    .labelsHidden()
+                    TunerSegmentedControl(
+                        title: precisionTitle,
+                        options: TunerSettings.tolerances.map { tol in
+                            (tol, TunerStrings.formatted("precision_value", Int64(tol)))
+                        },
+                        selection: settings.toleranceCents,
+                        onSelect: { onAction(.setTolerance($0)) }
+                    )
                 }
 
                 toggleRow(
@@ -253,29 +251,29 @@ struct SettingsView: View {
 
                 let toneTitle = TunerStrings.localized("set_tone")
                 settingBlock(title: toneTitle, description: nil) {
-                    Picker(toneTitle, selection: Binding(
-                        get: { settings.tone },
-                        set: { onAction(.setToneKind($0)) }
-                    )) {
-                        Text(TunerStrings.localized("tone_pluck")).tag(ToneKind.pluck)
-                        Text(TunerStrings.localized("tone_sine")).tag(ToneKind.sine)
-                    }
-                    .pickerStyle(.segmented)
-                    .labelsHidden()
+                    TunerSegmentedControl(
+                        title: toneTitle,
+                        options: [
+                            (.pluck, TunerStrings.localized("tone_pluck")),
+                            (.sine, TunerStrings.localized("tone_sine")),
+                        ],
+                        selection: settings.tone,
+                        onSelect: { onAction(.setToneKind($0)) }
+                    )
                 }
 
                 let namingTitle = TunerStrings.localized("set_naming")
                 settingBlock(title: namingTitle, description: nil) {
-                    Picker(namingTitle, selection: Binding(
-                        get: { settings.naming },
-                        set: { onAction(.setNoteNaming($0)) }
-                    )) {
-                        Text(TunerStrings.localized("naming_english")).tag(NoteNaming.english)
-                        Text(TunerStrings.localized("naming_german")).tag(NoteNaming.german)
-                        Text(TunerStrings.localized("naming_solfege")).tag(NoteNaming.solfege)
-                    }
-                    .pickerStyle(.segmented)
-                    .labelsHidden()
+                    TunerSegmentedControl(
+                        title: namingTitle,
+                        options: [
+                            (.english, TunerStrings.localized("naming_english")),
+                            (.german, TunerStrings.localized("naming_german")),
+                            (.solfege, TunerStrings.localized("naming_solfege")),
+                        ],
+                        selection: settings.naming,
+                        onSelect: { onAction(.setNoteNaming($0)) }
+                    )
                 }
 
                 toggleRow(
@@ -289,17 +287,17 @@ struct SettingsView: View {
 
                 let themeTitle = TunerStrings.localized("set_theme")
                 settingBlock(title: themeTitle, description: nil) {
-                    Picker(themeTitle, selection: Binding(
-                        get: { settings.theme },
-                        set: { onAction(.setTheme($0)) }
-                    )) {
-                        Text(TunerStrings.localized("theme_system")).tag(ThemeChoice.system)
-                        Text(TunerStrings.localized("theme_light")).tag(ThemeChoice.light)
-                        Text(TunerStrings.localized("theme_dark")).tag(ThemeChoice.dark)
-                        Text(TunerStrings.localized("theme_black")).tag(ThemeChoice.black)
-                    }
-                    .pickerStyle(.segmented)
-                    .labelsHidden()
+                    TunerSegmentedControl(
+                        title: themeTitle,
+                        options: [
+                            (.system, TunerStrings.localized("theme_system")),
+                            (.light, TunerStrings.localized("theme_light")),
+                            (.dark, TunerStrings.localized("theme_dark")),
+                            (.black, TunerStrings.localized("theme_black")),
+                        ],
+                        selection: settings.theme,
+                        onSelect: { onAction(.setTheme($0)) }
+                    )
                 }
 
                 Text(TunerStrings.localized("about"))

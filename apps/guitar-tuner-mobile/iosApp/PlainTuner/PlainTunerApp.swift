@@ -12,24 +12,31 @@ struct PlainTunerApp: App {
     @State private var navPath: [TunerRoute] = []
 
     var body: some Scene {
-        let state = store.state
-        let settings = state.settings
         let isForeground = scenePhase != .background
 
         WindowGroup {
             TunerRootView(
-                state: state,
+                tuning: store.tuning,
+                done: store.done,
+                selected: store.selected,
+                lockCount: store.lockCount,
+                activeStringIndex: store.activeStringIndex,
+                settings: store.settings,
+                customTunings: store.customTunings,
+                loaded: store.loaded,
+                problem: store.problem,
+                live: store.live,
                 mic: mic,
                 navPath: $navPath,
                 onAction: dispatch,
                 onRequestMic: askMic,
                 onOpenSettings: openSystemSettings
             )
-            .keepScreenOn(settings.keepScreenOn && isForeground)
-            .preferredColorScheme(colorScheme(for: settings.theme))
+            .keepScreenOn(store.settings.keepScreenOn && isForeground)
+            .preferredColorScheme(colorScheme(for: store.settings.theme))
             .onAppear {
                 refreshMic()
-                syncListening(state: state, isForeground: isForeground)
+                syncListening(isForeground: isForeground)
             }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .background {
@@ -38,26 +45,26 @@ struct PlainTunerApp: App {
                 } else if phase == .active {
                     refreshMic()
                 }
-                syncListening(state: store.state, isForeground: phase != .background)
+                syncListening(isForeground: phase != .background)
             }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
                 refreshMic()
             }
-            .onChange(of: state.loaded) { _, _ in
-                syncListening(state: store.state, isForeground: isForeground)
+            .onChange(of: store.loaded) { _, _ in
+                syncListening(isForeground: isForeground)
             }
             .onChange(of: mic) { _, _ in
-                syncListening(state: store.state, isForeground: isForeground)
+                syncListening(isForeground: isForeground)
             }
-            .onChange(of: state.screen) { _, newScreen in
+            .onChange(of: store.screen) { _, newScreen in
                 let targetPath: [TunerRoute] = (newScreen == .tuner) ? [] : [newScreen]
                 if navPath != targetPath {
                     navPath = targetPath
                 }
-                syncListening(state: store.state, isForeground: isForeground)
+                syncListening(isForeground: isForeground)
             }
             .onChange(of: navPath) { oldPath, newPath in
-                if newPath.count < oldPath.count, store.state.screen != .tuner {
+                if newPath.count < oldPath.count, store.screen != .tuner {
                     store.navigateBack()
                 }
             }
@@ -117,11 +124,11 @@ struct PlainTunerApp: App {
         }
     }
 
-    private func syncListening(state: TunerUiState, isForeground: Bool) {
+    private func syncListening(isForeground: Bool) {
         let shouldListen = isForeground &&
             mic == .granted &&
-            state.loaded &&
-            state.screen == .tuner
+            store.loaded &&
+            store.screen == .tuner
         if shouldListen {
             store.startListening()
         } else {
@@ -136,7 +143,16 @@ struct PlainTunerApp: App {
 }
 
 struct TunerRootView: View {
-    let state: TunerUiState
+    let tuning: Tuning
+    let done: [Bool]
+    let selected: Int
+    let lockCount: Int
+    let activeStringIndex: Int?
+    let settings: TunerSettings
+    let customTunings: [Tuning]
+    let loaded: Bool
+    let problem: InputProblem
+    let live: LiveAudioModel
     let mic: MicAccess
     @Binding var navPath: [TunerRoute]
     let onAction: (TunerAction) -> Void
@@ -145,15 +161,88 @@ struct TunerRootView: View {
 
     @Environment(\.colorScheme) private var systemScheme
 
+    init(
+        tuning: Tuning,
+        done: [Bool],
+        selected: Int,
+        lockCount: Int,
+        activeStringIndex: Int?,
+        settings: TunerSettings,
+        customTunings: [Tuning],
+        loaded: Bool,
+        problem: InputProblem,
+        live: LiveAudioModel,
+        mic: MicAccess,
+        navPath: Binding<[TunerRoute]>,
+        onAction: @escaping (TunerAction) -> Void,
+        onRequestMic: @escaping () -> Void,
+        onOpenSettings: @escaping () -> Void
+    ) {
+        self.tuning = tuning
+        self.done = done
+        self.selected = selected
+        self.lockCount = lockCount
+        self.activeStringIndex = activeStringIndex
+        self.settings = settings
+        self.customTunings = customTunings
+        self.loaded = loaded
+        self.problem = problem
+        self.live = live
+        self.mic = mic
+        self._navPath = navPath
+        self.onAction = onAction
+        self.onRequestMic = onRequestMic
+        self.onOpenSettings = onOpenSettings
+    }
+
+    init(
+        state: TunerUiState,
+        mic: MicAccess,
+        navPath: Binding<[TunerRoute]>,
+        onAction: @escaping (TunerAction) -> Void,
+        onRequestMic: @escaping () -> Void,
+        onOpenSettings: @escaping () -> Void
+    ) {
+        self.init(
+            tuning: state.tuning,
+            done: state.done,
+            selected: state.selected,
+            lockCount: state.lockCount,
+            activeStringIndex: TunerDisplayMath.activeStringIndex(
+                reading: state.reading,
+                mode: state.settings.mode,
+                selected: state.selected
+            ),
+            settings: state.settings,
+            customTunings: state.customTunings,
+            loaded: state.loaded,
+            problem: state.problem,
+            live: LiveAudioModel(reading: state.reading, history: state.history),
+            mic: mic,
+            navPath: navPath,
+            onAction: onAction,
+            onRequestMic: onRequestMic,
+            onOpenSettings: onOpenSettings
+        )
+    }
+
     var body: some View {
-        let colors = TunerColors.resolve(state.settings.theme, systemScheme: systemScheme)
+        let colors = TunerColors.resolve(settings.theme, systemScheme: systemScheme)
         Group {
-            if !state.loaded {
+            if !loaded {
                 colors.background.ignoresSafeArea()
             } else {
                 NavigationStack(path: $navPath) {
                     TunerView(
-                        state: state,
+                        tuning: tuning,
+                        done: done,
+                        selected: selected,
+                        lockCount: lockCount,
+                        activeStringIndex: activeStringIndex,
+                        settings: settings,
+                        customTunings: customTunings,
+                        problem: problem,
+                        live: live,
                         mic: mic,
                         onAction: onAction,
                         onRequestMic: onRequestMic,
@@ -164,22 +253,22 @@ struct TunerRootView: View {
                         case .tuner:
                             EmptyView()
                         case .settings:
-                            SettingsView(settings: state.settings, onAction: onAction)
+                            SettingsView(settings: settings, onAction: onAction)
                         case .reference:
                             ReferenceView(
-                                tuning: state.tuning,
-                                naming: state.settings.naming,
+                                tuning: tuning,
+                                naming: settings.naming,
                                 onPlay: { onAction(.playReference(index: $0)) },
                                 showUseMic: mic != .granted,
                                 onUseMic: { if mic == .blocked { onOpenSettings() } else { onRequestMic() } }
                             )
                         case .customTuning:
                             CustomTuningView(
-                                base: state.tuning,
-                                naming: state.settings.naming,
+                                base: tuning,
+                                naming: settings.naming,
                                 onPlay: { onAction(.playNote(midi: $0)) },
-                                onSave: { tuning in
-                                    onAction(.saveCustomTuning(tuning))
+                                onSave: { newTuning in
+                                    onAction(.saveCustomTuning(newTuning))
                                     onAction(.navigateBack)
                                 }
                             )

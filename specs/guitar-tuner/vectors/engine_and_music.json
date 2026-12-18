@@ -1,0 +1,692 @@
+{
+  "pitches": [
+    {
+      "a4": 415.0,
+      "midi": 23,
+      "hz": 29.113859378024358,
+      "backMidi": 23.0,
+      "nearestPlus15Pct": 23,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 415.0,
+      "midi": 40,
+      "hz": 77.72467961297785,
+      "backMidi": 40.0,
+      "nearestPlus15Pct": 40,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 415.0,
+      "midi": 59,
+      "hz": 232.9108750241949,
+      "backMidi": 59.0,
+      "nearestPlus15Pct": 59,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 415.0,
+      "midi": 69,
+      "hz": 415.0,
+      "backMidi": 69.0,
+      "nearestPlus15Pct": 69,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 415.0,
+      "midi": 88,
+      "hz": 1243.5948738076456,
+      "backMidi": 88.0,
+      "nearestPlus15Pct": 88,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 432.0,
+      "midi": 23,
+      "hz": 30.306475304353064,
+      "backMidi": 23.0,
+      "nearestPlus15Pct": 23,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 432.0,
+      "midi": 40,
+      "hz": 80.9085821513408,
+      "backMidi": 40.0,
+      "nearestPlus15Pct": 40,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 432.0,
+      "midi": 59,
+      "hz": 242.45180243482457,
+      "backMidi": 59.0,
+      "nearestPlus15Pct": 59,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 432.0,
+      "midi": 69,
+      "hz": 432.0,
+      "backMidi": 69.0,
+      "nearestPlus15Pct": 69,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 432.0,
+      "midi": 88,
+      "hz": 1294.5373144214527,
+      "backMidi": 88.0,
+      "nearestPlus15Pct": 88,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 440.0,
+      "midi": 23,
+      "hz": 30.86770632850775,
+      "backMidi": 23.0,
+      "nearestPlus15Pct": 23,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 440.0,
+      "midi": 40,
+      "hz": 82.40688922821748,
+      "backMidi": 40.0,
+      "nearestPlus15Pct": 40,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 440.0,
+      "midi": 59,
+      "hz": 246.94165062806206,
+      "backMidi": 59.0,
+      "nearestPlus15Pct": 59,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 440.0,
+      "midi": 69,
+      "hz": 440.0,
+      "backMidi": 69.0,
+      "nearestPlus15Pct": 69,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 440.0,
+      "midi": 88,
+      "hz": 1318.5102276514797,
+      "backMidi": 88.0,
+      "nearestPlus15Pct": 88,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 466.0,
+      "midi": 23,
+      "hz": 32.691707157010484,
+      "backMidi": 23.0,
+      "nearestPlus15Pct": 23,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 466.0,
+      "midi": 40,
+      "hz": 87.2763872280667,
+      "backMidi": 40.0,
+      "nearestPlus15Pct": 40,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 466.0,
+      "midi": 59,
+      "hz": 261.5336572560839,
+      "backMidi": 59.0,
+      "nearestPlus15Pct": 59,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 466.0,
+      "midi": 69,
+      "hz": 466.0,
+      "backMidi": 69.0,
+      "nearestPlus15Pct": 69,
+      "centsPlus15Pct": 25.775672892541674
+    },
+    {
+      "a4": 466.0,
+      "midi": 88,
+      "hz": 1396.4221956490671,
+      "backMidi": 88.0,
+      "nearestPlus15Pct": 88,
+      "centsPlus15Pct": 25.775672892541674
+    }
+  ],
+  "noteNaming": [
+    {
+      "midi": 0,
+      "pitchClass": 0,
+      "octave": -1,
+      "isSharp": false,
+      "english": "C-1",
+      "german": "C-1",
+      "solfege": "Do-1"
+    },
+    {
+      "midi": 23,
+      "pitchClass": 11,
+      "octave": 0,
+      "isSharp": false,
+      "english": "B0",
+      "german": "H0",
+      "solfege": "Si0"
+    },
+    {
+      "midi": 40,
+      "pitchClass": 4,
+      "octave": 2,
+      "isSharp": false,
+      "english": "E2",
+      "german": "E2",
+      "solfege": "Mi2"
+    },
+    {
+      "midi": 59,
+      "pitchClass": 11,
+      "octave": 3,
+      "isSharp": false,
+      "english": "B3",
+      "german": "H3",
+      "solfege": "Si3"
+    },
+    {
+      "midi": 60,
+      "pitchClass": 0,
+      "octave": 4,
+      "isSharp": false,
+      "english": "C4",
+      "german": "C4",
+      "solfege": "Do4"
+    },
+    {
+      "midi": 61,
+      "pitchClass": 1,
+      "octave": 4,
+      "isSharp": true,
+      "english": "C♯4",
+      "german": "C♯4",
+      "solfege": "Do♯4"
+    },
+    {
+      "midi": 69,
+      "pitchClass": 9,
+      "octave": 4,
+      "isSharp": false,
+      "english": "A4",
+      "german": "A4",
+      "solfege": "La4"
+    },
+    {
+      "midi": 70,
+      "pitchClass": 10,
+      "octave": 4,
+      "isSharp": true,
+      "english": "A♯4",
+      "german": "B4",
+      "solfege": "La♯4"
+    },
+    {
+      "midi": 71,
+      "pitchClass": 11,
+      "octave": 4,
+      "isSharp": false,
+      "english": "B4",
+      "german": "H4",
+      "solfege": "Si4"
+    }
+  ],
+  "tuningCodec": {
+    "encoded": "c1|Guitar|38,45,50,54,57,62|My | open tuning\nc2|Ukulele|67,60,64,69|Re-entrant\nc3|Bass|23,28,33,38,43|Five lines",
+    "decoded": [
+      {
+        "id": "c1",
+        "name": "My | open tuning",
+        "instrument": "Guitar",
+        "notes": [38, 45, 50, 54, 57, 62],
+        "custom": true
+      },
+      {
+        "id": "c2",
+        "name": "Re-entrant",
+        "instrument": "Ukulele",
+        "notes": [67, 60, 64, 69],
+        "custom": true
+      },
+      {
+        "id": "c3",
+        "name": "Five lines",
+        "instrument": "Bass",
+        "notes": [23, 28, 33, 38, 43],
+        "custom": true
+      }
+    ],
+    "malformedInput": "\ngarbage\nid|Guitar|40,45\nid|Banjo|40,45|name\nid|Guitar|5,45|name\nid|Guitar|40,200|name\nid|Guitar||name\n |Guitar|40|name\nok|Guitar|40,45|Fine",
+    "malformedDecoded": [
+      {
+        "id": "ok",
+        "name": "Fine",
+        "instrument": "Guitar",
+        "notes": [40, 45],
+        "custom": true
+      }
+    ]
+  },
+  "settingsCodec": {
+    "encoded": {
+      "a4": "432",
+      "tuning": "dropd",
+      "mode": "Pick",
+      "style": "Strobe",
+      "tolerance": "1",
+      "autoAdvance": "false",
+      "haptics": "false",
+      "lockSound": "true",
+      "keepScreenOn": "false",
+      "tone": "Sine",
+      "theme": "Black",
+      "naming": "German",
+      "leftHanded": "true",
+      "onboarded": "true",
+      "recent": "std,uke,bass4,extra"
+    },
+    "decodedCorrupted": {
+      "a4": 440,
+      "tuningId": "std",
+      "mode": "Auto",
+      "style": "Dial",
+      "toleranceCents": 3,
+      "autoAdvance": true,
+      "haptics": true,
+      "lockSound": false,
+      "keepScreenOn": true,
+      "tone": "Pluck",
+      "theme": "System",
+      "naming": "English",
+      "leftHanded": false,
+      "onboarded": false,
+      "recentTunings": ["a", "b", "c"]
+    }
+  },
+  "seqAutoLockDriftUnmatched": [
+    {
+      "tuningId": "std",
+      "done": [false, false, false, false, false, false],
+      "selected": 0,
+      "lockCount": 0,
+      "allDone": false,
+      "historyLen": 1,
+      "reading": {
+        "hasSignal": true,
+        "targetIndex": 1,
+        "noteMidi": 45,
+        "cents": -11.999999999999764,
+        "heardMidi": 45,
+        "state": "Flat",
+        "unmatched": false,
+        "otherString": null,
+        "farOff": false,
+        "tooHigh": false,
+        "semitonesOff": 0
+      }
+    },
+    {
+      "tuningId": "std",
+      "done": [false, false, false, false, false, false],
+      "selected": 0,
+      "lockCount": 0,
+      "allDone": false,
+      "historyLen": 2,
+      "reading": {
+        "hasSignal": true,
+        "targetIndex": 0,
+        "noteMidi": 40,
+        "cents": 0.999999999999982,
+        "heardMidi": 40,
+        "state": "InTune",
+        "unmatched": false,
+        "otherString": null,
+        "farOff": false,
+        "tooHigh": false,
+        "semitonesOff": 0
+      }
+    },
+    {
+      "tuningId": "std",
+      "done": [true, false, false, false, false, false],
+      "selected": 0,
+      "lockCount": 1,
+      "allDone": false,
+      "historyLen": 3,
+      "reading": {
+        "hasSignal": true,
+        "targetIndex": 0,
+        "noteMidi": 40,
+        "cents": 0.999999999999982,
+        "heardMidi": 40,
+        "state": "InTune",
+        "unmatched": false,
+        "otherString": null,
+        "farOff": false,
+        "tooHigh": false,
+        "semitonesOff": 0
+      }
+    },
+    {
+      "tuningId": "std",
+      "done": [true, false, false, false, false, false],
+      "selected": 0,
+      "lockCount": 1,
+      "allDone": false,
+      "historyLen": 4,
+      "reading": {
+        "hasSignal": true,
+        "targetIndex": 0,
+        "noteMidi": 40,
+        "cents": 3.999999999999901,
+        "heardMidi": 40,
+        "state": "Sharp",
+        "unmatched": false,
+        "otherString": null,
+        "farOff": false,
+        "tooHigh": false,
+        "semitonesOff": 0
+      }
+    },
+    {
+      "tuningId": "std",
+      "done": [true, false, false, false, false, false],
+      "selected": 0,
+      "lockCount": 1,
+      "allDone": false,
+      "historyLen": 5,
+      "reading": {
+        "hasSignal": true,
+        "targetIndex": 0,
+        "noteMidi": 40,
+        "cents": 14.999999999999966,
+        "heardMidi": 40,
+        "state": "Sharp",
+        "unmatched": false,
+        "otherString": null,
+        "farOff": false,
+        "tooHigh": false,
+        "semitonesOff": 0
+      }
+    },
+    {
+      "tuningId": "std",
+      "done": [false, false, false, false, false, false],
+      "selected": 0,
+      "lockCount": 1,
+      "allDone": false,
+      "historyLen": 6,
+      "reading": {
+        "hasSignal": true,
+        "targetIndex": 0,
+        "noteMidi": 40,
+        "cents": 14.999999999999966,
+        "heardMidi": 40,
+        "state": "Sharp",
+        "unmatched": false,
+        "otherString": null,
+        "farOff": false,
+        "tooHigh": false,
+        "semitonesOff": 0
+      }
+    },
+    {
+      "tuningId": "dropc",
+      "done": [false, false, false, false, false, false],
+      "selected": 0,
+      "lockCount": 1,
+      "allDone": false,
+      "historyLen": 7,
+      "reading": {
+        "hasSignal": true,
+        "targetIndex": null,
+        "noteMidi": 40,
+        "cents": 0.0,
+        "heardMidi": 40,
+        "state": "Idle",
+        "unmatched": true,
+        "otherString": null,
+        "farOff": false,
+        "tooHigh": false,
+        "semitonesOff": 0
+      }
+    }
+  ],
+  "seqPickOtherStringAdvance": [
+    {
+      "tuningId": "std",
+      "done": [false, false, false, false, false, false],
+      "selected": 0,
+      "lockCount": 0,
+      "allDone": false,
+      "historyLen": 1,
+      "reading": {
+        "hasSignal": true,
+        "targetIndex": 0,
+        "noteMidi": 40,
+        "cents": 500.0,
+        "heardMidi": 45,
+        "state": "Sharp",
+        "unmatched": false,
+        "otherString": 1,
+        "farOff": true,
+        "tooHigh": true,
+        "semitonesOff": 5
+      }
+    },
+    {
+      "tuningId": "std",
+      "done": [false, false, false, false, false, false],
+      "selected": 0,
+      "lockCount": 0,
+      "allDone": false,
+      "historyLen": 2,
+      "reading": {
+        "hasSignal": true,
+        "targetIndex": 0,
+        "noteMidi": 40,
+        "cents": 0.0,
+        "heardMidi": 40,
+        "state": "InTune",
+        "unmatched": false,
+        "otherString": null,
+        "farOff": false,
+        "tooHigh": false,
+        "semitonesOff": 0
+      }
+    },
+    {
+      "tuningId": "std",
+      "done": [true, false, false, false, false, false],
+      "selected": 0,
+      "lockCount": 1,
+      "allDone": false,
+      "historyLen": 3,
+      "reading": {
+        "hasSignal": true,
+        "targetIndex": 0,
+        "noteMidi": 40,
+        "cents": 0.0,
+        "heardMidi": 40,
+        "state": "InTune",
+        "unmatched": false,
+        "otherString": null,
+        "farOff": false,
+        "tooHigh": false,
+        "semitonesOff": 0
+      }
+    },
+    {
+      "tuningId": "std",
+      "done": [true, false, false, false, false, false],
+      "selected": 1,
+      "lockCount": 1,
+      "allDone": false,
+      "historyLen": 4,
+      "reading": {
+        "hasSignal": false,
+        "targetIndex": 1,
+        "noteMidi": 45,
+        "cents": 0.0,
+        "heardMidi": null,
+        "state": "Idle",
+        "unmatched": false,
+        "otherString": null,
+        "farOff": false,
+        "tooHigh": false,
+        "semitonesOff": 0
+      }
+    }
+  ],
+  "seq12StringUnison": [
+    {
+      "tuningId": "g12",
+      "done": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "selected": 0,
+      "lockCount": 0,
+      "allDone": false,
+      "historyLen": 1,
+      "reading": {
+        "hasSignal": true,
+        "targetIndex": 8,
+        "noteMidi": 59,
+        "cents": 0.0,
+        "heardMidi": 59,
+        "state": "InTune",
+        "unmatched": false,
+        "otherString": null,
+        "farOff": false,
+        "tooHigh": false,
+        "semitonesOff": 0
+      }
+    },
+    {
+      "tuningId": "g12",
+      "done": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "selected": 0,
+      "lockCount": 1,
+      "allDone": false,
+      "historyLen": 2,
+      "reading": {
+        "hasSignal": true,
+        "targetIndex": 8,
+        "noteMidi": 59,
+        "cents": 0.0,
+        "heardMidi": 59,
+        "state": "InTune",
+        "unmatched": false,
+        "otherString": null,
+        "farOff": false,
+        "tooHigh": false,
+        "semitonesOff": 0
+      }
+    },
+    {
+      "tuningId": "g12",
+      "done": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "selected": 0,
+      "lockCount": 1,
+      "allDone": false,
+      "historyLen": 3,
+      "reading": {
+        "hasSignal": true,
+        "targetIndex": 8,
+        "noteMidi": 59,
+        "cents": 20.000000000000068,
+        "heardMidi": 59,
+        "state": "Sharp",
+        "unmatched": false,
+        "otherString": null,
+        "farOff": false,
+        "tooHigh": false,
+        "semitonesOff": 0
+      }
+    },
+    {
+      "tuningId": "g12",
+      "done": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "selected": 0,
+      "lockCount": 1,
+      "allDone": false,
+      "historyLen": 4,
+      "reading": {
+        "hasSignal": true,
+        "targetIndex": 8,
+        "noteMidi": 59,
+        "cents": 20.000000000000068,
+        "heardMidi": 59,
+        "state": "Sharp",
+        "unmatched": false,
+        "otherString": null,
+        "farOff": false,
+        "tooHigh": false,
+        "semitonesOff": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+import SwiftUI
+import SpeedometerCore
+
+struct DialGaugeView: View {
+    let state: SpeedState
+    let onTapUnit: () -> Void
+    let onLongPressSpeed: () -> Void
+
+    @Environment(\.speedPalette) private var palette
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var scale: GaugeScale {
+        GaugeScale.forSpeeds(
+            unit: state.settings.unit,
+            recentMaxMps: max(state.recent.peakMps, state.tripStats.maxMps),
+            limitMps: state.settings.limitMps
+        )
+    }
+
+    private var fraction: Double {
+        state.displaySpeedMps.map { scale.fraction($0) } ?? 0.0
+    }
+
+    private var limitFraction: Double? {
+        state.settings.limitMps.map { scale.fraction($0) }
+    }
+
+    private var speedText: String {
+        state.displaySpeed.map(String.init) ?? SpeedFormatting.blank
+    }
+
+    private var accentColor: Color {
+        if state.alert.over && !state.dimmed { return palette.red }
+        if state.dimmed { return palette.dim }
+        return palette.amber
+    }
+
+    var body: some View {
+        GeometryReader { geo in
+            let diameter = min(geo.size.width * 0.88, geo.size.height * 0.84)
+            let center = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2)
+            let radius = diameter / 2
+
+            ZStack {
+                Canvas { context, size in
+                    let c = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let startAngle = Angle.degrees(135)
+                    let sweep = 270.0
+                    let arcR = radius * 0.86
+
+                    // Base track arc
+                    var trackPath = Path()
+                    trackPath.addArc(center: c, radius: arcR, startAngle: startAngle, endAngle: .degrees(135 + sweep), clockwise: false)
+                    context.stroke(trackPath, with: .color(palette.track), style: StrokeStyle(lineWidth: 10, lineCap: .round))
+
+                    // Active arc
+                    if fraction > 0.001 {
+                        var activePath = Path()
+                        activePath.addArc(center: c, radius: arcR, startAngle: startAngle, endAngle: .degrees(135 + sweep * fraction), clockwise: false)
+                        context.stroke(activePath, with: .color(accentColor), style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                    }
+
+                    // Limit zone marker
+                    if let lim = limitFraction {
+                        var limPath = Path()
+                        let aStart = Angle.degrees(135 + sweep * lim)
+                        limPath.addArc(center: c, radius: arcR, startAngle: aStart, endAngle: .degrees(135 + sweep), clockwise: false)
+                        context.stroke(limPath, with: .color(palette.red.opacity(0.45)), style: StrokeStyle(lineWidth: 4, lineCap: .butt))
+
+                        let rad = (135 + sweep * lim) * .pi / 180.0
+                        let p1 = CGPoint(x: c.x + cos(rad) * (arcR - 14), y: c.y + sin(rad) * (arcR - 14))
+                        let p2 = CGPoint(x: c.x + cos(rad) * (arcR + 12), y: c.y + sin(rad) * (arcR + 12))
+                        var tick = Path()
+                        tick.move(to: p1); tick.addLine(to: p2)
+                        context.stroke(tick, with: .color(palette.red), style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                    }
+
+                    // Ticks & labels
+                    for tick in scale.ticks {
+                        let f = Double(tick.value) / Double(scale.fullScale)
+                        let rad = (135 + sweep * f) * .pi / 180.0
+                        let outer = arcR - 12
+                        let inner = tick.major ? arcR - 26 : arcR - 19
+                        let p1 = CGPoint(x: c.x + cos(rad) * inner, y: c.y + sin(rad) * inner)
+                        let p2 = CGPoint(x: c.x + cos(rad) * outer, y: c.y + sin(rad) * outer)
+                        var line = Path()
+                        line.move(to: p1); line.addLine(to: p2)
+                        context.stroke(
+                            line,
+                            with: .color(tick.major ? palette.ink.opacity(0.85) : palette.muted.opacity(0.45)),
+                            lineWidth: tick.major ? 2.5 : 1.2
+                        )
+                        if tick.labelled {
+                            let lr = arcR - max(42, radius * 0.165)
+                            let lp = CGPoint(x: c.x + cos(rad) * lr, y: c.y + sin(rad) * lr)
+                            let text = Text("\(tick.value)")
+                                .font(.system(size: max(11, radius * 0.085), weight: .semibold).monospacedDigit())
+                                .foregroundStyle(palette.muted)
+                            context.draw(text, at: lp, anchor: .center)
+                        }
+                    }
+
+                    // Needle
+                    let needleRad = (135 + sweep * fraction) * .pi / 180.0
+                    let tip = CGPoint(x: c.x + cos(needleRad) * (arcR - 10), y: c.y + sin(needleRad) * (arcR - 10))
+                    let tail = CGPoint(x: c.x - cos(needleRad) * (radius * 0.14), y: c.y - sin(needleRad) * (radius * 0.14))
+                    var needle = Path()
+                    needle.move(to: tail)
+                    needle.addLine(to: tip)
+                    context.stroke(needle, with: .color(accentColor), style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                }
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.25), value: fraction)
+
+                // Center digital readout
+                VStack(spacing: 4) {
+                    Text(speedText)
+                        .font(.system(size: max(42, radius * 0.42), weight: .medium).monospacedDigit())
+                        .foregroundStyle(state.alert.over && !state.dimmed ? palette.red : (state.dimmed ? palette.dim : palette.ink))
+                    Button(action: onTapUnit) {
+                        Text(SpeedFormatting.unitSymbol(state.settings.unit).uppercased())
+                            .font(.system(.subheadline, weight: .semibold))
+                            .tracking(1.0)
+                            .foregroundStyle(state.dimmed ? palette.dim : palette.amber)
+                    }
+                    .buttonStyle(.plain)
+                    .frame(minWidth: 44, minHeight: 32)
+                }
+                .position(x: center.x, y: center.y + radius * 0.42)
+                .onLongPressGesture(perform: onLongPressSpeed)
+            }
+        }
+    }
+}

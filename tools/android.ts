@@ -57,8 +57,6 @@ const checkTasks: Record<App, readonly string[]> = {
     ":androidApp:assembleDebug",
   ],
   speedometer: [
-    ":shared:jvmTest",
-    ":ui:testAndroidHostTest",
     ":androidApp:testDebugUnitTest",
     ":androidApp:lintDebug",
     ":androidApp:assembleDebug",

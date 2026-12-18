@@ -1,0 +1,124 @@
+import SwiftUI
+import SpeedometerCore
+
+struct NumeralGaugeView: View {
+    let state: SpeedState
+    let onTapUnit: () -> Void
+    let onLongPressSpeed: () -> Void
+
+    @Environment(\.speedPalette) private var palette
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var speedText: String {
+        state.displaySpeed.map(String.init) ?? SpeedFormatting.blank
+    }
+
+    private var digitColor: Color {
+        if state.alert.over && !state.dimmed { return palette.red }
+        if state.dimmed { return palette.dim }
+        return palette.ink
+    }
+
+    private var scale: GaugeScale {
+        GaugeScale.forSpeeds(
+            unit: state.settings.unit,
+            recentMaxMps: max(state.recent.peakMps, state.tripStats.maxMps),
+            limitMps: state.settings.limitMps
+        )
+    }
+
+    var body: some View {
+        GeometryReader { geo in
+            let maxSize = min(geo.size.width * 0.62, geo.size.height * 0.56)
+            VStack(spacing: 16) {
+                Spacer(minLength: 8)
+
+                if state.alert.over && !state.dimmed && state.overBy > 0 {
+                    Text("+\(state.overBy) \(L10n.string("alert_over", default: "over").uppercased())")
+                        .font(.system(.caption, design: .rounded, weight: .bold).monospacedDigit())
+                        .foregroundStyle(palette.onRed)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 6)
+                        .background(palette.red, in: Capsule())
+                        .transition(.scale.combined(with: .opacity))
+                }
+
+                Text(speedText)
+                    .font(.system(size: max(64, maxSize), weight: .medium, design: .default).monospacedDigit())
+                    .minimumScaleFactor(0.45)
+                    .lineLimit(1)
+                    .foregroundStyle(digitColor)
+                    .contentTransition(reduceMotion ? .identity : .numericText())
+                    .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: speedText)
+                    .accessibilityLabel("\(speedText) \(SpeedFormatting.unitSymbol(state.settings.unit))")
+                    .accessibilityHint(L10n.string("a11y_set_limit_hint", default: "Long press to set speed limit"))
+                    .onLongPressGesture(perform: onLongPressSpeed)
+
+                Button(action: onTapUnit) {
+                    Text(SpeedFormatting.unitSymbol(state.settings.unit).uppercased())
+                        .font(.system(.title3, design: .default, weight: .semibold))
+                        .tracking(1.2)
+                        .foregroundStyle(state.dimmed ? palette.dim : palette.amber)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 8)
+                        .background(palette.surface1, in: Capsule())
+                        .overlay(Capsule().strokeBorder(palette.line, lineWidth: 1))
+                }
+                .buttonStyle(.plain)
+                .frame(minHeight: 44)
+                .accessibilityLabel(SpeedFormatting.unitSymbol(state.settings.unit))
+                .accessibilityHint(L10n.string("a11y_cycle_unit_hint", default: "Double tap to cycle speed unit"))
+
+                limitBar
+                    .padding(.horizontal, 36)
+                    .padding(.top, 12)
+
+                Spacer(minLength: 8)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+    }
+
+    private var limitBar: some View {
+        let fraction = state.displaySpeedMps.map { scale.fraction($0) } ?? 0.0
+        let limitFrac = state.settings.limitMps.map { scale.fraction($0) }
+        let barColor: Color = (state.alert.over && !state.dimmed)
+            ? palette.red
+            : (state.dimmed ? palette.dim : palette.amber)
+
+        return VStack(spacing: 6) {
+            GeometryReader { barGeo in
+                ZStack(alignment: .leading) {
+                    Capsule()
+                        .fill(palette.track)
+                        .frame(height: 8)
+                    Capsule()
+                        .fill(barColor)
+                        .frame(width: max(0, barGeo.size.width * fraction), height: 8)
+                        .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: fraction)
+                    if let limitFrac {
+                        RoundedRectangle(cornerRadius: 2)
+                            .fill(palette.ink)
+                            .frame(width: 3, height: 18)
+                            .offset(x: max(0, min(barGeo.size.width - 3, barGeo.size.width * limitFrac - 1.5)))
+                    }
+                }
+                .frame(height: 18)
+            }
+            .frame(height: 18)
+
+            HStack {
+                Text("0")
+                Spacer()
+                if let limit = state.settings.limitInUnit {
+                    Text("\(L10n.string("tape_limit", default: "LIMIT").uppercased()) \(limit)")
+                        .foregroundStyle(state.alert.over && !state.dimmed ? palette.red : palette.muted)
+                    Spacer()
+                }
+                Text("\(scale.fullScale)")
+            }
+            .font(.system(.caption2, design: .default, weight: .semibold).monospacedDigit())
+            .foregroundStyle(palette.muted)
+        }
+    }
+}

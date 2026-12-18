@@ -1,0 +1,356 @@
+import PlainOssUI
+import SpeedometerCore
+import SwiftUI
+
+struct LiveView: View {
+    let store: SpeedStore
+
+    @Environment(\.speedPalette) private var palette
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var showStats = false
+    @State private var showAlert = false
+    @State private var showHud = false
+    @State private var showHistory = false
+    @State private var showSettings = false
+    @State private var pulseEdge = false
+
+    private var state: SpeedState { store.state }
+
+    var body: some View {
+        ZStack {
+            palette.background.ignoresSafeArea()
+
+            // Pulsing red edge when over the limit
+            if state.alert.over && !state.dimmed {
+                RoundedRectangle(cornerRadius: 42, style: .continuous)
+                    .strokeBorder(palette.red.opacity(pulseEdge ? 0.85 : 0.28), lineWidth: 5)
+                    .ignoresSafeArea()
+                    .allowsHitTesting(false)
+                    .onAppear {
+                        guard !reduceMotion else { return }
+                        withAnimation(.easeInOut(duration: 0.7).repeatForever(autoreverses: true)) {
+                            pulseEdge = true
+                        }
+                    }
+                    .onDisappear { pulseEdge = false }
+            }
+
+            VStack(spacing: 0) {
+                if !store.prefs.speedOnly {
+                    topBar
+                        .padding(.horizontal, 16)
+                        .padding(.top, 8)
+                }
+
+                if store.locationAccess != .precise {
+                    locationCard
+                        .padding(.horizontal, 20)
+                        .padding(.top, 12)
+                }
+
+                TabView(selection: Binding(
+                    get: { store.prefs.gaugeStyle },
+                    set: { store.prefs.gaugeStyle = $0 }
+                )) {
+                    NumeralGaugeView(
+                        state: state,
+                        onTapUnit: { store.cycleUnit() },
+                        onLongPressSpeed: { showAlert = true }
+                    )
+                    .tag(GaugeStyle.numeral)
+
+                    DialGaugeView(
+                        state: state,
+                        onTapUnit: { store.cycleUnit() },
+                        onLongPressSpeed: { showAlert = true }
+                    )
+                    .tag(GaugeStyle.dial)
+
+                    TapeGaugeView(
+                        state: state,
+                        onTapUnit: { store.cycleUnit() },
+                        onLongPressSpeed: { showAlert = true }
+                    )
+                    .tag(GaugeStyle.tape)
+
+                    AmbientGaugeView(
+                        state: state,
+                        onTapUnit: { store.cycleUnit() },
+                        onLongPressSpeed: { showAlert = true }
+                    )
+                    .tag(GaugeStyle.ambient)
+                }
+                .tabViewStyle(.page(indexDisplayMode: store.prefs.speedOnly ? .never : .automatic))
+                .indexViewStyle(.page(backgroundDisplayMode: .never))
+
+                if !store.prefs.speedOnly {
+                    bottomDock
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 14)
+                } else {
+                    Button {
+                        store.prefs.speedOnly = false
+                    } label: {
+                        Image(systemName: "chevron.up.circle")
+                            .font(.title2)
+                            .foregroundStyle(palette.dim)
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .padding(.bottom, 10)
+                    .accessibilityLabel(L10n.string("stats_title", default: "Stats"))
+                }
+            }
+        }
+        .sheet(isPresented: $showStats) {
+            StatsSheetView(store: store)
+                .presentationDetents([.medium, .large])
+        }
+        .sheet(isPresented: $showAlert) {
+            AlertSheetView(store: store)
+                .presentationDetents([.medium])
+        }
+        .sheet(isPresented: $showHistory) {
+            HistoryView(store: store)
+        }
+        .sheet(isPresented: $showSettings) {
+            SettingsView(store: store)
+        }
+        .sheet(item: Binding(
+            get: { store.activeSummary },
+            set: { if $0 == nil { store.dismissActiveSummary() } }
+        )) { summary in
+            TripSummarySheetView(
+                summary: summary,
+                unit: state.settings.unit,
+                showSaveActions: true,
+                onSave: { store.saveActiveSummary() },
+                onDiscard: { store.dismissActiveSummary() }
+            )
+        }
+        .fullScreenCover(isPresented: $showHud) {
+            HudView(store: store) { showHud = false }
+        }
+        .preferredColorScheme(.dark)
+    }
+
+    private var topBar: some View {
+        HStack(spacing: 10) {
+            gpsPill
+
+            Spacer()
+
+            // Alert limit button
+            Button { showAlert = true } label: {
+                HStack(spacing: 4) {
+                    Image(systemName: state.settings.limitMps != nil ? "bell.fill" : "bell")
+                    if let lim = state.settings.limitInUnit {
+                        Text("\(lim)")
+                            .monospacedDigit()
+                    }
+                }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(state.alert.over && !state.dimmed ? palette.onRed : (state.settings.limitMps != nil ? palette.amber : palette.muted))
+                .padding(.horizontal, 12)
+                .frame(minWidth: 44, minHeight: 38)
+                .background(
+                    state.alert.over && !state.dimmed ? palette.red : Color.clear,
+                    in: Capsule()
+                )
+                .plainGlassPill(interactive: true, fallbackFill: palette.surface1)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L10n.string("settings_alert", default: "Speed alert"))
+
+            // HUD button
+            Button { showHud = true } label: {
+                Image(systemName: "rectangle.portrait.rotate")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(palette.ink)
+                    .frame(width: 40, height: 38)
+                    .plainGlassPill(interactive: true, fallbackFill: palette.surface1)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L10n.string("hud_title", default: "HUD"))
+
+            // Settings button
+            Button { showSettings = true } label: {
+                Image(systemName: "gearshape.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(palette.ink)
+                    .frame(width: 40, height: 38)
+                    .plainGlassPill(interactive: true, fallbackFill: palette.surface1)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L10n.string("settings_title", default: "Settings"))
+        }
+    }
+
+    private var gpsPill: some View {
+        let dotColor: Color
+        let label: String
+        switch state.quality {
+        case .searching:
+            dotColor = palette.amber
+            label = L10n.string("gps_searching", default: "Searching")
+        case .weak:
+            dotColor = palette.amber
+            label = L10n.string("gps_weak", default: "Weak")
+        case .good:
+            dotColor = palette.green
+            if let acc = state.accuracyM {
+                label = "±\(Int(acc.rounded())) m"
+            } else {
+                label = L10n.string("gps_good", default: "GPS")
+            }
+        }
+        return HStack(spacing: 6) {
+            Circle()
+                .fill(dotColor)
+                .frame(width: 8, height: 8)
+            Text(label)
+                .font(.caption.weight(.semibold).monospacedDigit())
+                .foregroundStyle(palette.ink)
+        }
+        .padding(.horizontal, 12)
+        .frame(minHeight: 38)
+        .plainGlassPill(fallbackFill: palette.surface1)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var bottomDock: some View {
+        HStack(spacing: 12) {
+            Button { showStats = true } label: {
+                Label(L10n.string("stats_title", default: "Stats"), systemImage: "chart.xyaxis.line")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(palette.ink)
+                    .frame(minHeight: 44)
+                    .padding(.horizontal, 14)
+                    .plainGlassPill(interactive: true, fallbackFill: palette.surface1)
+            }
+            .buttonStyle(.plain)
+
+            Spacer()
+
+            tripControl
+
+            Button { showHistory = true } label: {
+                Image(systemName: "clock.arrow.circlepath")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(palette.ink)
+                    .frame(width: 44, height: 44)
+                    .plainGlassPill(interactive: true, fallbackFill: palette.surface1)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L10n.string("history_title", default: "Trips"))
+        }
+    }
+
+    @ViewBuilder
+    private var tripControl: some View {
+        switch state.trip.status {
+        case .idle:
+            Button { store.startTrip() } label: {
+                Label(L10n.string("trip_start", default: "Start"), systemImage: "record.circle")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(palette.onAmber)
+                    .padding(.horizontal, 16)
+                    .frame(minHeight: 44)
+                    .background(palette.amber, in: Capsule())
+            }
+            .buttonStyle(.plain)
+        case .recording:
+            HStack(spacing: 8) {
+                Button { store.pauseTrip() } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "pause.fill")
+                        Text(SpeedFormatting.duration(state.tripStats.elapsedMs))
+                            .monospacedDigit()
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(palette.amber)
+                    .padding(.horizontal, 14)
+                    .frame(minHeight: 44)
+                    .plainGlassPill(interactive: true, fallbackFill: palette.surface2)
+                }
+                .buttonStyle(.plain)
+
+                Button { store.endTrip() } label: {
+                    Image(systemName: "stop.fill")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(palette.onRed)
+                        .frame(width: 44, height: 44)
+                        .background(palette.red, in: Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(L10n.string("trip_stop", default: "Stop"))
+            }
+        case .paused:
+            HStack(spacing: 8) {
+                Button { store.resumeTrip() } label: {
+                    Label(L10n.string("trip_resume", default: "Resume"), systemImage: "play.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(palette.onAmber)
+                        .padding(.horizontal, 14)
+                        .frame(minHeight: 44)
+                        .background(palette.amber, in: Capsule())
+                }
+                .buttonStyle(.plain)
+
+                Button { store.endTrip() } label: {
+                    Image(systemName: "stop.fill")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(palette.onRed)
+                        .frame(width: 44, height: 44)
+                        .background(palette.red, in: Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(L10n.string("trip_stop", default: "Stop"))
+            }
+        }
+    }
+
+    private var locationCard: some View {
+        let isApprox = store.locationAccess == .approximate
+        return VStack(alignment: .leading, spacing: 8) {
+            Text(
+                isApprox
+                    ? L10n.string("location_approximate_title", default: "Precise location needed")
+                    : L10n.string("location_needed_title", default: "Location access")
+            )
+            .font(.headline)
+            .foregroundStyle(palette.ink)
+
+            Text(
+                isApprox
+                    ? L10n.string("location_approximate_text", default: "Approximate location is only accurate to a few kilometres, which is too coarse to measure speed. Choose “Precise Location” in Settings.")
+                    : L10n.string("location_needed_text", default: "Speedometer uses GPS only while the app is open to measure your speed.")
+            )
+            .font(.footnote)
+            .foregroundStyle(palette.muted)
+
+            Button {
+                if store.canAskLocation && !isApprox {
+                    store.requestLocationPermission()
+                } else {
+                    store.openSystemSettings()
+                }
+            } label: {
+                Text(
+                    store.canAskLocation && !isApprox
+                        ? L10n.string("location_allow", default: "Allow location")
+                        : L10n.string("location_open_settings", default: "Open Settings")
+                )
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(palette.onAmber)
+                .padding(.horizontal, 16)
+                .frame(minHeight: 40)
+                .background(palette.amber, in: Capsule())
+            }
+            .buttonStyle(.plain)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(palette.surface1, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(palette.amber.opacity(0.4), lineWidth: 1))
+    }
+}

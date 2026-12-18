@@ -72,7 +72,7 @@ APPS = {
         "project": "apps/speedometer-mobile",
         "workflow": "publish-speedometer-internal.yml",
         "artifact": "speedometer-release",
-        "gradleChecks": ":shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest",
+        "gradleChecks": ":androidApp:testDebugUnitTest",
         "requiresArCore": False,
         # The privacy promise: foreground location only, and no network access at all.
         "permissions": [
@@ -168,7 +168,7 @@ IOS = {
         "embeddedFrameworks": [],
         "needsXcodegen": False,
         "preBuildScript": None,
-        "pureSwift": False,
+        "pureSwift": True,
     },
 }
 

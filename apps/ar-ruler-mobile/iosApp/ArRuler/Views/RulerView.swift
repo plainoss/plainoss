@@ -9,6 +9,18 @@ public struct RulerView: View {
         self.viewModel = viewModel
     }
 
+    /// Computes the unobscured camera viewing rectangle in pixel coordinates matching `frame.width × frame.height`.
+    public static func viewingArea(frameWidth: Int, frameHeight: Int) -> ViewportRect {
+        let w = Double(max(1, frameWidth))
+        let h = Double(max(1, frameHeight))
+        return ViewportRect(
+            left: 0,
+            top: h * 0.16,
+            right: w,
+            bottom: h * 0.72
+        )
+    }
+
     private var statusText: String {
         if viewModel.isPractice {
             return L10n.string("dev_practice_canvas", default: "Practice canvas")
@@ -58,12 +70,7 @@ public struct RulerView: View {
         GeometryReader { geo in
             let isLandscape = geo.size.width > geo.size.height
             let frame = viewModel.frame
-            let viewingArea = ViewportRect(
-                left: 0,
-                top: Double(max(120, geo.size.height * 0.16)),
-                right: Double(max(1, frame.width)),
-                bottom: Double(min(Double(max(1, frame.height)), Double(geo.size.height * 0.72)))
-            )
+            let viewingArea = Self.viewingArea(frameWidth: frame.width, frameHeight: frame.height)
             let overlayProj = projectMeasurement(
                 mode: viewModel.mode,
                 points: frame.mode == viewModel.mode ? frame.clipPoints : [],

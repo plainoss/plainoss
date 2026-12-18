@@ -95,6 +95,43 @@ final class ArRulerTests: XCTestCase {
         XCTAssertTrue(vm.snapshot.points.isEmpty)
     }
 
+    func testViewingAreaUsesFramePixelSpace() {
+        let area = RulerView.viewingArea(frameWidth: 1290, frameHeight: 2796)
+        XCTAssertEqual(area.left, 0, accuracy: 0.01)
+        XCTAssertEqual(area.right, 1290, accuracy: 0.01)
+        XCTAssertEqual(area.top, 2796 * 0.16, accuracy: 0.01)
+        XCTAssertEqual(area.bottom, 2796 * 0.72, accuracy: 0.01)
+        XCTAssertTrue(area.isValid)
+        // Center of a 3x Retina screen must be inside the unobscured viewing area.
+        XCTAssertTrue(area.contains(ViewportPoint(x: 645, y: 1398)))
+    }
+
+    func testInstructionTextSurfacesTransientPlacementMessagesAndArgs() {
+        let (vm, dir, suite) = makeIsolatedViewModel()
+        defer { cleanup(dir, suite) }
+
+        vm.frame = ArFrameSnapshot(
+            tracking: true,
+            statusKey: "ar_place_no_surface",
+            anchorsTracking: true,
+            mode: .distance
+        )
+        let noSurface = vm.instructionText()
+        XCTAssertTrue(noSurface.lowercased().contains("surface"), "Expected no-surface message, got: \(noSurface)")
+        XCTAssertFalse(noSurface.contains("tap +"), "Should not overwrite transient placement message with generic surface-found text")
+
+        vm.frame = ArFrameSnapshot(
+            tracking: true,
+            statusKey: "ar_place_max_points",
+            statusArgs: ["128"],
+            anchorsTracking: true,
+            mode: .path
+        )
+        let maxPoints = vm.instructionText()
+        XCTAssertTrue(maxPoints.contains("128"), "Expected formatted point limit in: \(maxPoints)")
+        XCTAssertFalse(maxPoints.contains("%"), "Unformatted placeholder leaked in: \(maxPoints)")
+    }
+
     func testSnapshots() throws {
         let (vm, dir, suite) = makeIsolatedViewModel()
         defer { cleanup(dir, suite) }

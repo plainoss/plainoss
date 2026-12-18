@@ -67,7 +67,10 @@ public final class RulerViewModel {
     public var detailsExpanded: Bool = false
     public var toastMessage: String?
 
+    public static let captureTimeoutSeconds: TimeInterval = 3.0
+
     private var toastTask: Task<Void, Never>?
+    private var captureTimeoutTask: Task<Void, Never>?
     private var isActive = false
     private let isPreviewOrTest: Bool
 
@@ -352,9 +355,17 @@ public final class RulerViewModel {
         }
 
         let capturedMode = snapshot.mode
+        captureTimeoutTask?.cancel()
+        captureTimeoutTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(Self.captureTimeoutSeconds))
+            guard !Task.isCancelled, let self, self.saving else { return }
+            self.ar.cancelCapture()
+        }
         ar.requestCapture { [weak self] result in
             Task { @MainActor [weak self] in
                 guard let self else { return }
+                self.captureTimeoutTask?.cancel()
+                self.captureTimeoutTask = nil
                 defer { self.saving = false }
                 switch result {
                 case .success(let payload):
@@ -512,7 +523,13 @@ public final class RulerViewModel {
             return L10n.format("ar_status_point_selected", default: "Point %@ selected · aim and tap Move", "\(selected + 1)")
         }
         if !frame.tracking || !frame.anchorsTracking {
-            return L10n.string(frame.statusKey, default: "Move your phone slowly to find a surface.")
+            return localizedFrameStatus()
+        }
+        switch frame.statusKey {
+        case "ar_place_wait_tracking", "ar_place_no_surface", "ar_place_max_points", "ar_status_aim_textured":
+            return localizedFrameStatus()
+        default:
+            break
         }
         switch mode {
         case .distance:
@@ -527,6 +544,15 @@ public final class RulerViewModel {
         case .angle:
             return L10n.string("measure_angle_vertex_hint", default: "The second point is the vertex.")
         }
+    }
+
+    private func localizedFrameStatus() -> String {
+        let fallback = "Move your phone slowly to find a surface."
+        let template = L10n.string(frame.statusKey, default: fallback)
+        if frame.statusArgs.isEmpty {
+            return template
+        }
+        return String(format: template, locale: Locale.current, arguments: frame.statusArgs)
     }
 
     // MARK: - Haptics

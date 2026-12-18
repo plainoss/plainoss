@@ -108,7 +108,7 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
     }
 
     public func requestAddPoint() {
-        guard let latestFrame, latestSize.width > 0, latestSize.height > 0 else { return }
+        guard latestFrame != nil, latestSize.width > 0, latestSize.height > 0 else { return }
         addPoint(pixelX: Float(latestSize.width * scale / 2), pixelY: Float(latestSize.height * scale / 2))
     }
 
@@ -135,7 +135,19 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
         }
         guard hit.isFinite else { return }
 
-        // Create anchor first so a failure never erases an existing measurement.
+        // Create anchor first only after checking limits so a failure never erases an existing measurement.
+        let isReplacing = selectedPointIndex.map { anchorOrder.indices.contains($0) } ?? false
+        if !isReplacing {
+            if (mode == .area && areaClosed) || (mode.maximumPoints.map { anchorOrder.count >= $0 } ?? false) {
+                detachAnchors()
+            }
+            if anchorOrder.count >= Self.maxAnchors {
+                showPlacementMessage("ar_place_max_points", args: ["\(Self.maxAnchors)"])
+                publish(frame)
+                return
+            }
+        }
+
         var transform = matrix_identity_float4x4
         transform.columns.3 = SIMD4(Float(hit.x), Float(hit.y), Float(hit.z), 1)
         let anchor = ARAnchor(name: Self.anchorName, transform: transform)
@@ -154,15 +166,6 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
             return
         }
 
-        if (mode == .area && areaClosed) || (mode.maximumPoints.map { anchorOrder.count >= $0 } ?? false) {
-            detachAnchors()
-        }
-        if anchorOrder.count >= Self.maxAnchors {
-            removeAnchor(id: id)
-            showPlacementMessage("ar_place_max_points", args: ["\(Self.maxAnchors)"])
-            publish(frame)
-            return
-        }
         track(id: id, point: hit)
         anchorOrder.append(id)
         placementMessageKey = nil
@@ -390,9 +393,9 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
                 .flatMap { $0.isFinite ? $0 : nil }
             : nil
 
-        let clipPoints: [ClipPoint?] = anchorOrder.enumerated().map { idx, id in
-            guard cameraTracking, isAnchorTracked(id, in: frame), idx < points.count else { return nil }
-            return clipSpacePoint(points[idx], matrix: viewProjection)
+        let clipPoints: [ClipPoint?] = anchorOrder.map { id in
+            guard cameraTracking, isAnchorTracked(id, in: frame), let pt = positions[id] else { return nil }
+            return clipSpacePoint(pt, matrix: viewProjection)
         }
         let targetClip = target.flatMap { clipSpacePoint($0, matrix: viewProjection) }
 

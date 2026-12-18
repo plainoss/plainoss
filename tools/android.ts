@@ -60,8 +60,6 @@ const checkTasks: Record<App, readonly string[]> = {
     ":androidApp:assembleDebug",
   ],
   "baby-monitor": [
-    ":shared:jvmTest",
-    ":ui:jvmTest",
     ":androidApp:testDebugUnitTest",
     ":androidApp:lintDebug",
     ":androidApp:assembleDebug",

@@ -271,9 +271,14 @@ class AppController(
     private var aliveJob: Job? = null
 
     /** Remembers the running session (renewed every minute), so a launch after it ended without a Stop can say so. */
-    private fun sessionStarted(mode: PhoneMode, roomId: String, monitored: Boolean = false) {
+    private fun sessionStarted(
+        mode: PhoneMode,
+        roomId: String,
+        monitored: Boolean = false,
+        listenMode: ListenMode = ListenMode.ALERTS_ONLY,
+    ) {
         val now = clock()
-        store.session = RunningSession(mode, roomId, startedAt = now, aliveAt = now, monitored = monitored)
+        store.session = RunningSession(mode, roomId, startedAt = now, aliveAt = now, monitored = monitored, listenMode = listenMode.name)
         _state.update { it.copy(interrupted = null) }
         aliveJob?.cancel()
         aliveJob = scope.launch {
@@ -306,10 +311,10 @@ class AppController(
     }
 
     /** Starts monitoring the baby phone of [roomId] as a parent phone. */
-    fun startParent(roomId: String) = startParent(roomId, wasMonitoring = false)
+    fun startParent(roomId: String) = startParent(roomId, wasMonitoring = false, initialMode = ListenMode.ALERTS_ONLY)
 
     /** [wasMonitoring]: continues a session that monitored (resumed after a system restart): the alarm is armed. */
-    private fun startParent(roomId: String, wasMonitoring: Boolean) {
+    private fun startParent(roomId: String, wasMonitoring: Boolean, initialMode: ListenMode = ListenMode.ALERTS_ONLY) {
         val pairing = store.pairings.parent(roomId) ?: return
         if (running) return
         testAlarmJob?.cancel()
@@ -341,9 +346,13 @@ class AppController(
                     }
                 }
             },
+            initialMode = initialMode,
+            onModeChanged = { mode ->
+                if (_state.value.parent === engine) store.session = store.session?.copy(listenMode = mode.name)
+            },
         )
         _state.update { it.copy(parent = engine) }
-        sessionStarted(PhoneMode.PARENT, roomId, monitored = wasMonitoring)
+        sessionStarted(PhoneMode.PARENT, roomId, monitored = wasMonitoring, listenMode = initialMode)
         // A "Stop it too" still under way uses this phone's device id on its own short connection: let it finish
         // first, or the two connections would replace each other and the new session could hang. (Looks at the baby
         // phones open no connection, so they never get in the way.)
@@ -470,7 +479,7 @@ class AppController(
         if (clock() - last.aliveAt <= RESUME_WINDOW_MS) {
             when (mode) {
                 PhoneMode.BABY -> if (store.pairings.nursery?.roomId == last.roomId) startNursery()
-                PhoneMode.PARENT -> startParent(last.roomId, wasMonitoring = last.monitored)
+                PhoneMode.PARENT -> startParent(last.roomId, wasMonitoring = last.monitored, initialMode = last.listen)
             }
         }
         return if (running) Resume.RESUMED else Resume.STOPPED

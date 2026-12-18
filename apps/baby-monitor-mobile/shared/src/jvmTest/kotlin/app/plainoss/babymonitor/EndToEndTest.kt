@@ -1275,4 +1275,33 @@ class EndToEndTest {
         assertNull(s.parent.state.value.parent)
         assertTrue(s.parent.store.pairings.parents.isEmpty())
     }
+
+    @Test
+    fun startingListeningAlwaysDefaultsToAlertsOnly() = runTest {
+        val s = Scenario(this)
+        // Legacy persisted settings with listenMode="LIVE" must decode cleanly and still default new sessions to ALERTS_ONLY.
+        s.parentPlatform.storage.put("settings_v1", """{"listenMode":"LIVE"}""")
+        startBoth(s)
+        val first = s.parent.state.value.parent!!
+        assertEquals(ListenMode.ALERTS_ONLY, first.ui.value.mode)
+        assertFalse(first.ui.value.hearing)
+        assertEquals(CallState.OFF, first.ui.value.call)
+
+        // Switching to LIVE during the session works, then stopping and starting again goes back to ALERTS_ONLY.
+        first.setMode(ListenMode.LIVE)
+        advanceTimeBy(2_000)
+        assertEquals(ListenMode.LIVE, first.ui.value.mode)
+        assertEquals(CallState.LIVE, first.ui.value.call)
+        assertTrue(first.ui.value.hearing)
+
+        s.parent.stopSession()
+        runCurrent()
+        s.parent.startParent(s.room)
+        runCurrent()
+        advanceTimeBy(1_500)
+        val second = s.parent.state.value.parent!!
+        assertEquals(ListenMode.ALERTS_ONLY, second.ui.value.mode)
+        assertFalse(second.ui.value.hearing)
+        assertEquals(CallState.OFF, second.ui.value.call)
+    }
 }

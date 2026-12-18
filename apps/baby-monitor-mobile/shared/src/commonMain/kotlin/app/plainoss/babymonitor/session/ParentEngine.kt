@@ -87,6 +87,8 @@ class ParentEngine(
      * pairing screen, or gone without a goodbye), with how it stands: the session ends and the start screen says so.
      */
     private val onNotListening: (BabyPhoneStatus) -> Unit = {},
+    private val initialMode: ListenMode = ListenMode.ALERTS_ONLY,
+    private val onModeChanged: (ListenMode) -> Unit = {},
 ) {
     private val scope = CoroutineScope(parentScope.coroutineContext + SupervisorJob(parentScope.coroutineContext[Job]))
     /** Wall clock: for what is shown and logged. */
@@ -98,7 +100,7 @@ class ParentEngine(
         private set
     val roomId: String = initial.roomId
 
-    private val _ui = MutableStateFlow(ParentUi(everConnected = wasMonitoring))
+    private val _ui = MutableStateFlow(ParentUi(everConnected = wasMonitoring, mode = initialMode))
     val ui: StateFlow<ParentUi> = _ui.asStateFlow()
 
     private var link: PeerLink? = null
@@ -177,7 +179,7 @@ class ParentEngine(
         val now = clock()
         startedElapsed = elapsed()
         if (_ui.value.everConnected) onMonitored()
-        _ui.update { it.copy(mode = settings.mode, alertMode = settings.alerts, listenVolume = settings.listenVolume, startedAt = now, stateSince = now) }
+        _ui.update { it.copy(alertMode = settings.alerts, listenVolume = settings.listenVolume, startedAt = now, stateSince = now) }
         log(NightEvent.Started(now))
         platform.session.startParent(p.babyName)
         store.lastBabyPhone = p.roomId
@@ -494,8 +496,8 @@ class ParentEngine(
         // Choosing the mode that is already on changes nothing (stopping an alert's sound is [stopAlertSound]).
         if (mode == _ui.value.mode) return
         val mono = elapsed()
-        store.settings = store.settings.copy(listenMode = mode.name)
         _ui.update { it.copy(mode = mode) }
+        onModeChanged(mode)
         if (mode == ListenMode.LIVE) wantCall(mono) else { wantedUntil = mono; hearUntil = 0 }
         updatePlayback()
     }

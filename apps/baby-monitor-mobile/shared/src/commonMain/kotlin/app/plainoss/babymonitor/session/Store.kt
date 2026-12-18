@@ -29,7 +29,11 @@ data class RunningSession(
     val aliveAt: Long,
     /** A parent session monitored the baby phone at least once: resumed, its connection-lost alarm is armed. */
     val monitored: Boolean = false,
-)
+    /** Parent session's active listen mode: kept only so an Android system restart continues as before. */
+    val listenMode: String = ListenMode.ALERTS_ONLY.name,
+) {
+    val listen: ListenMode get() = runCatching { ListenMode.valueOf(listenMode) }.getOrDefault(ListenMode.ALERTS_ONLY)
+}
 
 /** The pair key (base64url) of one approved parent phone, and how it was paired. */
 @Serializable
@@ -115,7 +119,6 @@ enum class AlertStyle {
 data class Settings(
     /** What the baby phone alerts for ([AlertMode]); the parent sets it and the baby phone keeps the last one. */
     val alertMode: String = AlertMode.CRYING.name,
-    val listenMode: String = ListenMode.ALERTS_ONLY.name,
     val alertStyle: String = AlertStyle.LOUD.name,
     val videoAutoStopMinutes: Int = 10,
     val nightMode: String = "auto",
@@ -130,7 +133,6 @@ data class Settings(
     /** Parent: the monitor screen shows what the nursery hears. */
     val showHears: Boolean = true,
 ) {
-    val mode: ListenMode get() = runCatching { ListenMode.valueOf(listenMode) }.getOrDefault(ListenMode.ALERTS_ONLY)
     val alerts: AlertMode get() = runCatching { AlertMode.valueOf(alertMode) }.getOrDefault(AlertMode.CRYING)
     val style: AlertStyle get() = runCatching { AlertStyle.valueOf(alertStyle) }.getOrDefault(AlertStyle.LOUD)
 }

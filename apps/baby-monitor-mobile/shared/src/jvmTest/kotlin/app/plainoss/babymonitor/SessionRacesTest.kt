@@ -7,6 +7,8 @@ import app.plainoss.babymonitor.platform.AlarmKind
 import app.plainoss.babymonitor.protocol.DevicesResponse
 import app.plainoss.babymonitor.session.AppController
 import app.plainoss.babymonitor.session.BabyPhoneStatus
+import app.plainoss.babymonitor.session.CallState
+import app.plainoss.babymonitor.session.ListenMode
 import app.plainoss.babymonitor.session.NurseryPairingState
 import app.plainoss.babymonitor.session.NurseryStop
 import app.plainoss.babymonitor.session.ParentConn
@@ -519,5 +521,54 @@ class SessionRacesTest {
         s.parent.stopSession()
         runCurrent()
         assertNull(s.parent.store.session)
+    }
+
+    @Test
+    fun systemRestartKeepsActiveLiveModeWhileFreshStartDefaultsToAlertsOnly() = runTest {
+        val s = Scenario(this)
+        val room = pair(s)
+        s.nursery.startNursery()
+        val first = launchApp(s, s.parentPlatform)
+        first.app.startParent(room)
+        advanceTimeBy(2_000)
+        val firstEngine = first.app.state.value.parent!!
+        assertEquals(ListenMode.ALERTS_ONLY, firstEngine.ui.value.mode)
+        firstEngine.setMode(ListenMode.LIVE)
+        advanceTimeBy(2_000)
+        assertEquals(ListenMode.LIVE.name, first.app.store.session?.listenMode)
+
+        // OS kills and restarts the service moments later: the active LIVE mode is preserved and opens the call.
+        s.kill(first)
+        advanceTimeBy(5_000)
+        val restarted = launchApp(s, s.parentPlatform).app
+        assertEquals(AppController.Resume.RESUMED, restarted.resumeAfterSystemRestart(PhoneMode.PARENT))
+        val resumedEngine = restarted.state.value.parent!!
+        assertEquals(ListenMode.LIVE, resumedEngine.ui.value.mode)
+        advanceTimeBy(2_000)
+        assertEquals(CallState.LIVE, resumedEngine.ui.value.call)
+        assertTrue(resumedEngine.ui.value.hearing)
+
+        // Stopping and starting a new session manually defaults back to ALERTS_ONLY.
+        restarted.stopSession()
+        runCurrent()
+        restarted.startParent(room)
+        advanceTimeBy(2_000)
+        assertEquals(ListenMode.ALERTS_ONLY, restarted.state.value.parent!!.ui.value.mode)
+    }
+
+    @Test
+    fun legacySessionJsonWithoutListenModeResumesInAlertsOnly() = runTest {
+        val s = Scenario(this)
+        val room = pair(s)
+        s.nursery.startNursery()
+        advanceTimeBy(1_000)
+        val now = s.clock()
+        s.parentPlatform.storage.put(
+            "session_v1",
+            """{"mode":"PARENT","roomId":"$room","startedAt":$now,"aliveAt":$now,"monitored":true}""",
+        )
+        val restarted = launchApp(s, s.parentPlatform).app
+        assertEquals(AppController.Resume.RESUMED, restarted.resumeAfterSystemRestart(PhoneMode.PARENT))
+        assertEquals(ListenMode.ALERTS_ONLY, restarted.state.value.parent!!.ui.value.mode)
     }
 }

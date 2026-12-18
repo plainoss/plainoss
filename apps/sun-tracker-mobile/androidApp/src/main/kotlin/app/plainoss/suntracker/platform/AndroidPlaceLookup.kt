@@ -1,5 +1,7 @@
 package app.plainoss.suntracker.platform
 
+import app.plainoss.suntracker.R
+
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -14,10 +16,6 @@ import androidx.core.location.LocationManagerCompat
 import androidx.core.os.CancellationSignal
 import app.plainoss.suntracker.data.LocationResult
 import app.plainoss.suntracker.data.PlaceLookup
-import app.plainoss.suntracker.resources.Res
-import app.plainoss.suntracker.resources.place_current_location
-import app.plainoss.suntracker.resources.place_dropped_pin
-import app.plainoss.suntracker.resources.place_unnamed
 import app.plainoss.suntracker.geo.GeoPoint
 import app.plainoss.suntracker.geo.TimeZoneMap
 import app.plainoss.suntracker.geo.TimeZoneResolver
@@ -26,7 +24,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import org.jetbrains.compose.resources.getString
 import java.util.Locale
 import java.util.TimeZone
 import java.util.concurrent.Executors
@@ -67,7 +64,7 @@ class AndroidPlaceLookup(private val context: Context) : PlaceLookup {
         val zone = TimeZone.getDefault().id
         return LocationResult.Found(
             Place(
-                name = address?.let { shortName(it) } ?: getString(Res.string.place_current_location),
+                name = address?.let { shortName(it) } ?: context.getString(R.string.place_current_location),
                 detail = address?.let(::detailLine) ?: formatCoordinates(point),
                 point = point,
                 zoneId = zone,
@@ -111,7 +108,7 @@ class AndroidPlaceLookup(private val context: Context) : PlaceLookup {
     override suspend fun placeAt(point: GeoPoint): Place = placeFor(point, reverse(point))
 
     private suspend fun placeFor(point: GeoPoint, address: Address?): Place = Place(
-        name = address?.let { shortName(it) } ?: getString(Res.string.place_dropped_pin),
+        name = address?.let { shortName(it) } ?: context.getString(R.string.place_dropped_pin),
         detail = address?.let(::detailLine) ?: formatCoordinates(point),
         point = point,
         // The first lookup reads the map asset; keep it off the main thread.
@@ -158,7 +155,7 @@ class AndroidPlaceLookup(private val context: Context) : PlaceLookup {
 
     private suspend fun shortName(a: Address): String =
         listOfNotNull(a.featureName?.takeUnless { it == a.subThoroughfare || it.isBlank() }, a.locality, a.subAdminArea, a.adminArea, a.countryName)
-            .firstOrNull { it.isNotBlank() && !it.all { c -> c.isDigit() } } ?: getString(Res.string.place_unnamed)
+            .firstOrNull { it.isNotBlank() && !it.all { c -> c.isDigit() } } ?: context.getString(R.string.place_unnamed)
 
     private fun detailLine(a: Address): String {
         val line = (0..a.maxAddressLineIndex).mapNotNull { a.getAddressLine(it) }.joinToString(", ")

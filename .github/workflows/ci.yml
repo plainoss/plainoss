@@ -323,9 +323,9 @@ jobs:
           (
             cd apps/sun-tracker-mobile
             ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
-            ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest \
+            ./gradlew :androidApp:testDebugUnitTest \
               :androidApp:lintRelease :androidApp:assembleDebug :androidApp:bundleRelease \
-              :ui:compileAndroidDeviceTest -x :androidApp:lintVitalRelease
+              :androidApp:compileDebugAndroidTestKotlin -x :androidApp:lintVitalRelease
           )
           SKIP_GRADLE=1 bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
 
@@ -345,8 +345,6 @@ jobs:
         with:
           name: sun-tracker-mobile-verification-reports
           path: |
-            apps/sun-tracker-mobile/shared/build/reports/
-            apps/sun-tracker-mobile/ui/build/reports/
             apps/sun-tracker-mobile/androidApp/build/reports/
             release-check/verification.txt
             release-check/release.json

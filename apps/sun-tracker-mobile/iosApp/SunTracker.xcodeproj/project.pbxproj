@@ -7,85 +7,195 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1548B06DB9743121570EFD5E /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 096205669F4AAF0E216A3BBF /* App.swift */; };
-		3A7E333240083E703770DF20 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C4869200F5300372E3085043 /* InfoPlist.strings */; };
+		01DCE162BB0DAA86AE4D1F72 /* ArView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92753CAACE123DBC81711E3C /* ArView.swift */; };
+		09785C280D0F91E9BB7855D6 /* tzmap.bin in Resources */ = {isa = PBXBuildFile; fileRef = 5EDCD6769DDAFE3A973CC65C /* tzmap.bin */; };
+		0F5F19CF0C294114F8330DB0 /* SunOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2BC356F3F006976CAF93B21 /* SunOverlayView.swift */; };
+		127003B091C202D35E7CEC46 /* MapKitBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = E143D3B6594CB92E8C01F218 /* MapKitBridge.swift */; };
+		148BEC7D4DD0D9E122A9093A /* SunTrackerCore in Frameworks */ = {isa = PBXBuildFile; productRef = AFAC87B3C278BC421F776CC2 /* SunTrackerCore */; };
+		16CDED64499DF2A203AEC7E4 /* PlainOssUI in Frameworks */ = {isa = PBXBuildFile; productRef = C096E034660A13004FA739D5 /* PlainOssUI */; };
+		1EF70609E13FF3DD83B4A363 /* SkyChartsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08508794FFBCCB47B2BF4977 /* SkyChartsView.swift */; };
+		3609AEDA7B010CE9A5850A95 /* IosCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0B4EB60A50D9D0015C081B /* IosCamera.swift */; };
+		41151864DF0AB6216461B694 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4B4B08D5F56634A06467697 /* Theme.swift */; };
+		41661D3005F2A24EC1293ACD /* GeneratedStringArrays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57D5D3B90036743DDBEB7EAD /* GeneratedStringArrays.swift */; };
+		41F7F7AF15AF32848F4365AB /* SkyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5EED84C382DF2768F98AEE /* SkyView.swift */; };
+		46761375A57390DC70FC43EA /* DateBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9DACFFD5B064316536D487C /* DateBarView.swift */; };
+		53746E6F1CCA7FFEF28D40F0 /* ShadowPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B17450001206D65716DEF72 /* ShadowPanelView.swift */; };
 		55E4B08EF395C2802AB19D44 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 228F5987242082A047235A3B /* Assets.xcassets */; };
+		5F386FC296675D0C348A867C /* SunStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B093873CAA45692FA4574EEE /* SunStore.swift */; };
+		6BAD781D6824CADBDF3C2B50 /* TimeRibbonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E32E8517B0741AE2B8764CB9 /* TimeRibbonView.swift */; };
+		7080581317F38E83E35B79DC /* SunTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3128C11F21256E0C9956897 /* SunTrackerApp.swift */; };
+		78EEA35FDFA976C2AAAAC438 /* SunTrackerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35C04BA856E723A246121E89 /* SunTrackerTests.swift */; };
 		7F81636CCAC404C79C2D3560 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 29DF8D52E1E57362DD8E909A /* PrivacyInfo.xcprivacy */; };
-		906A904D504E6F5CA8417660 /* tzmap.bin in Resources */ = {isa = PBXBuildFile; fileRef = 7BCEF0E8F97FB71A3AEFF696 /* tzmap.bin */; };
+		9B54BEB4AEAC9AAFF7D655F8 /* Labels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E875CA4F6743631719EABE7D /* Labels.swift */; };
+		B5D1B62CC37C392EB4A44F87 /* YearStripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78A21A332F4F1E571FDAF4A1 /* YearStripView.swift */; };
+		BBA586600FA88D2FB2070EB4 /* IosPlaceLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD9D91E31AF2720B45E950CB /* IosPlaceLookup.swift */; };
+		C11B0568E75B1FBA3ABD62E0 /* LocationSearchSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682FDEE7BB3539CDE8BAD8ED /* LocationSearchSheet.swift */; };
+		C56626E43FF77C881E87DF1D /* MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BD47B0159D3494347E9E6F0 /* MapView.swift */; };
+		C623C235FFC0E2FB7382F0F9 /* SkyCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 890DA26B3226B63394B6657C /* SkyCanvasView.swift */; };
+		CE7E59D3A47C5B7345B21967 /* SunTrackerCore in Frameworks */ = {isa = PBXBuildFile; productRef = CF3FE06D7A6B3FE1E2B1319E /* SunTrackerCore */; };
+		D15A664D7C01EA541B4085FB /* CommonChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 279D573D43D2CA81E65EAC5E /* CommonChrome.swift */; };
+		D2A39FBB8648911ECEC8C98C /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F9B1C89C0FE8AF17E8C3BBCF /* Localizable.xcstrings */; };
+		D6693A230988FCD794025ADB /* ArOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07357A273615354C9B0FDD78 /* ArOverlayView.swift */; };
+		DBCBAEEDB76E61925AEF1773 /* PlainOssSnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = F8263A138F16792C21BE390F /* PlainOssSnapshotTesting */; };
+		E213591AF3842EF902F1DCCA /* MotionPoseSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA6FE8DC57A0241E944D4147 /* MotionPoseSource.swift */; };
+		E381FD99F0DDB56A5F462E57 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5AB814E531B55D7FC6677FA0 /* InfoPlist.xcstrings */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		C53339D468E17367B30CE029 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6A356581C6CF6286F9A3B3E0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 90A7F6CA4198086F41716925;
+			remoteInfo = SunTracker;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
-		024E1DD4DD0874E7FC226E95 /* te */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = te; path = te.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		096205669F4AAF0E216A3BBF /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
-		0A684E08E355208E34BC5DEE /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		07357A273615354C9B0FDD78 /* ArOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArOverlayView.swift; sourceTree = "<group>"; };
+		08508794FFBCCB47B2BF4977 /* SkyChartsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkyChartsView.swift; sourceTree = "<group>"; };
 		228F5987242082A047235A3B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		279D573D43D2CA81E65EAC5E /* CommonChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonChrome.swift; sourceTree = "<group>"; };
 		29DF8D52E1E57362DD8E909A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		51B7E337946504B10C509BF5 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		673AE9CF437B7E75E8A1ACA9 /* id */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		72CBD0FF8536D599A4DEF96F /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
-		7B69B41E42DCF6E605F896FF /* mr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = mr; path = mr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		7BCEF0E8F97FB71A3AEFF696 /* tzmap.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = tzmap.bin; sourceTree = "<group>"; };
+		35C04BA856E723A246121E89 /* SunTrackerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunTrackerTests.swift; sourceTree = "<group>"; };
+		4B17450001206D65716DEF72 /* ShadowPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShadowPanelView.swift; sourceTree = "<group>"; };
+		57D5D3B90036743DDBEB7EAD /* GeneratedStringArrays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneratedStringArrays.swift; sourceTree = "<group>"; };
+		5AB814E531B55D7FC6677FA0 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		5B14B522213F2764C995CD03 /* SunTrackerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SunTrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5BD47B0159D3494347E9E6F0 /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
+		5EDCD6769DDAFE3A973CC65C /* tzmap.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = tzmap.bin; sourceTree = "<group>"; };
+		682FDEE7BB3539CDE8BAD8ED /* LocationSearchSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSearchSheet.swift; sourceTree = "<group>"; };
+		6869E8D34BF5DE64DDE747DF /* ios-foundation */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "ios-foundation"; path = "../../../packages/ios-foundation"; sourceTree = SOURCE_ROOT; };
+		78A21A332F4F1E571FDAF4A1 /* YearStripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearStripView.swift; sourceTree = "<group>"; };
+		7C0B4EB60A50D9D0015C081B /* IosCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IosCamera.swift; sourceTree = "<group>"; };
 		7CD94061621E16CD1F2BD52F /* SunTracker.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SunTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		7F5BDEF1B26A2C3245E60B1F /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		963CD08BB383DEA9CF66A4F2 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		A13ADDCA9BCF4A32DD5AEE89 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		A903AB306771FF07BB2F1781 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		B3870A89A5BAC96B88535D67 /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		890DA26B3226B63394B6657C /* SkyCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkyCanvasView.swift; sourceTree = "<group>"; };
+		92753CAACE123DBC81711E3C /* ArView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArView.swift; sourceTree = "<group>"; };
+		AD9D91E31AF2720B45E950CB /* IosPlaceLookup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IosPlaceLookup.swift; sourceTree = "<group>"; };
+		B093873CAA45692FA4574EEE /* SunStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunStore.swift; sourceTree = "<group>"; };
+		B4B4B08D5F56634A06467697 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		B68421044007A74A185C4552 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		B911A0FD352735633AAA2E07 /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		BE3CA52F2ECD586234503B24 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		C48F0EC1DA6DA2DFA29734D7 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		CE8D85F2058BEC54DA44F321 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
-		D2BAABB956C2476F1F5ADC5C /* ta */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ta; path = ta.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		E95FE95ADDBBF8EC5407A9C4 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		EA99F490980DE53B87988674 /* ur */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ur; path = ur.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		F62D7829D0DB442B1FE71265 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		F9ECBF79FF97CC0BCB69E469 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		FEFF4B015101667940A41BC9 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		BC5EED84C382DF2768F98AEE /* SkyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkyView.swift; sourceTree = "<group>"; };
+		C83021019DA05AD8DB43F80F /* Core */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Core; path = Core; sourceTree = SOURCE_ROOT; };
+		C9DACFFD5B064316536D487C /* DateBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateBarView.swift; sourceTree = "<group>"; };
+		DA6FE8DC57A0241E944D4147 /* MotionPoseSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionPoseSource.swift; sourceTree = "<group>"; };
+		E143D3B6594CB92E8C01F218 /* MapKitBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapKitBridge.swift; sourceTree = "<group>"; };
+		E2BC356F3F006976CAF93B21 /* SunOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunOverlayView.swift; sourceTree = "<group>"; };
+		E32E8517B0741AE2B8764CB9 /* TimeRibbonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeRibbonView.swift; sourceTree = "<group>"; };
+		E875CA4F6743631719EABE7D /* Labels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Labels.swift; sourceTree = "<group>"; };
+		F3128C11F21256E0C9956897 /* SunTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunTrackerApp.swift; sourceTree = "<group>"; };
+		F9B1C89C0FE8AF17E8C3BBCF /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFrameworksBuildPhase section */
+		19F31FC3FCB42A19D3EFF6EC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DBCBAEEDB76E61925AEF1773 /* PlainOssSnapshotTesting in Frameworks */,
+				CE7E59D3A47C5B7345B21967 /* SunTrackerCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8E7267CBBC5CA3F8D83F8CE9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				16CDED64499DF2A203AEC7E4 /* PlainOssUI in Frameworks */,
+				148BEC7D4DD0D9E122A9093A /* SunTrackerCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
 /* Begin PBXGroup section */
-		44E90482962D62102D5DFB8A /* assets */ = {
+		12E4B6D63CCBC6A3402AF0D2 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				7BCEF0E8F97FB71A3AEFF696 /* tzmap.bin */,
+				C83021019DA05AD8DB43F80F /* Core */,
+				6869E8D34BF5DE64DDE747DF /* ios-foundation */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		2D9059F8EADA5C74899B23D8 /* Map */ = {
+			isa = PBXGroup;
+			children = (
+				682FDEE7BB3539CDE8BAD8ED /* LocationSearchSheet.swift */,
+				5BD47B0159D3494347E9E6F0 /* MapView.swift */,
+				4B17450001206D65716DEF72 /* ShadowPanelView.swift */,
+				E2BC356F3F006976CAF93B21 /* SunOverlayView.swift */,
+			);
+			path = Map;
+			sourceTree = "<group>";
+		};
+		5635EEEDC851BEF0B4C423C2 /* Sky */ = {
+			isa = PBXGroup;
+			children = (
+				890DA26B3226B63394B6657C /* SkyCanvasView.swift */,
+				08508794FFBCCB47B2BF4977 /* SkyChartsView.swift */,
+				BC5EED84C382DF2768F98AEE /* SkyView.swift */,
+			);
+			path = Sky;
+			sourceTree = "<group>";
+		};
+		6E5844F8EF988670E44A033D /* assets */ = {
+			isa = PBXGroup;
+			children = (
+				5EDCD6769DDAFE3A973CC65C /* tzmap.bin */,
 			);
 			path = assets;
 			sourceTree = "<group>";
 		};
-		7666129AB36BEA345A84DC84 /* androidApp */ = {
+		797E173A006D9443ECA5CA44 /* Components */ = {
 			isa = PBXGroup;
 			children = (
-				7DB415F199943E6B858F1A2F /* src */,
+				279D573D43D2CA81E65EAC5E /* CommonChrome.swift */,
+				C9DACFFD5B064316536D487C /* DateBarView.swift */,
+				E32E8517B0741AE2B8764CB9 /* TimeRibbonView.swift */,
+				78A21A332F4F1E571FDAF4A1 /* YearStripView.swift */,
 			);
-			path = androidApp;
+			path = Components;
 			sourceTree = "<group>";
 		};
-		7DB415F199943E6B858F1A2F /* src */ = {
+		7E67F4B255200B0F58924DAA /* Platform */ = {
 			isa = PBXGroup;
 			children = (
-				D5726CD2FC438A06AA229DC7 /* main */,
+				7C0B4EB60A50D9D0015C081B /* IosCamera.swift */,
+				AD9D91E31AF2720B45E950CB /* IosPlaceLookup.swift */,
+				E143D3B6594CB92E8C01F218 /* MapKitBridge.swift */,
+				DA6FE8DC57A0241E944D4147 /* MotionPoseSource.swift */,
 			);
-			path = src;
+			path = Platform;
 			sourceTree = "<group>";
 		};
-		83705FA12C5012E253CEEC7C /* sun-tracker-mobile */ = {
+		981137A38DE6E8C747600131 /* plainoss */ = {
 			isa = PBXGroup;
 			children = (
-				7666129AB36BEA345A84DC84 /* androidApp */,
+				9FB6E522029DA21F8EEA062F /* specs */,
 			);
-			name = "sun-tracker-mobile";
-			path = ..;
+			name = plainoss;
+			path = ../../..;
 			sourceTree = "<group>";
 		};
 		99797D8D5C2F1B692ACEDFC4 /* SunTracker */ = {
 			isa = PBXGroup;
 			children = (
-				096205669F4AAF0E216A3BBF /* App.swift */,
 				228F5987242082A047235A3B /* Assets.xcassets */,
+				57D5D3B90036743DDBEB7EAD /* GeneratedStringArrays.swift */,
 				B68421044007A74A185C4552 /* Info.plist */,
+				5AB814E531B55D7FC6677FA0 /* InfoPlist.xcstrings */,
+				E875CA4F6743631719EABE7D /* Labels.swift */,
+				F9B1C89C0FE8AF17E8C3BBCF /* Localizable.xcstrings */,
 				29DF8D52E1E57362DD8E909A /* PrivacyInfo.xcprivacy */,
-				C4869200F5300372E3085043 /* InfoPlist.strings */,
+				F3128C11F21256E0C9956897 /* SunTrackerApp.swift */,
+				B4B4B08D5F56634A06467697 /* Theme.swift */,
+				BD8C0228FE821BC49BF88E4C /* AR */,
+				797E173A006D9443ECA5CA44 /* Components */,
+				2D9059F8EADA5C74899B23D8 /* Map */,
+				7E67F4B255200B0F58924DAA /* Platform */,
+				5635EEEDC851BEF0B4C423C2 /* Sky */,
+				E7663704E4E693B08679EEC2 /* State */,
 			);
 			path = SunTracker;
 			sourceTree = "<group>";
@@ -93,26 +203,62 @@
 		9CA5739E096CA36C03ED5993 = {
 			isa = PBXGroup;
 			children = (
-				83705FA12C5012E253CEEC7C /* sun-tracker-mobile */,
+				12E4B6D63CCBC6A3402AF0D2 /* Packages */,
+				981137A38DE6E8C747600131 /* plainoss */,
 				99797D8D5C2F1B692ACEDFC4 /* SunTracker */,
+				B438764DA9694485CF1379B2 /* SunTrackerTests */,
 				ABB66B13B84CD9D8D302B261 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		9FB6E522029DA21F8EEA062F /* specs */ = {
+			isa = PBXGroup;
+			children = (
+				E4E012CA9D59CD8BB85E2063 /* sun-tracker */,
+			);
+			path = specs;
 			sourceTree = "<group>";
 		};
 		ABB66B13B84CD9D8D302B261 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				7CD94061621E16CD1F2BD52F /* SunTracker.app */,
+				5B14B522213F2764C995CD03 /* SunTrackerTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		D5726CD2FC438A06AA229DC7 /* main */ = {
+		B438764DA9694485CF1379B2 /* SunTrackerTests */ = {
 			isa = PBXGroup;
 			children = (
-				44E90482962D62102D5DFB8A /* assets */,
+				35C04BA856E723A246121E89 /* SunTrackerTests.swift */,
 			);
-			path = main;
+			path = SunTrackerTests;
+			sourceTree = "<group>";
+		};
+		BD8C0228FE821BC49BF88E4C /* AR */ = {
+			isa = PBXGroup;
+			children = (
+				07357A273615354C9B0FDD78 /* ArOverlayView.swift */,
+				92753CAACE123DBC81711E3C /* ArView.swift */,
+			);
+			path = AR;
+			sourceTree = "<group>";
+		};
+		E4E012CA9D59CD8BB85E2063 /* sun-tracker */ = {
+			isa = PBXGroup;
+			children = (
+				6E5844F8EF988670E44A033D /* assets */,
+			);
+			path = "sun-tracker";
+			sourceTree = "<group>";
+		};
+		E7663704E4E693B08679EEC2 /* State */ = {
+			isa = PBXGroup;
+			children = (
+				B093873CAA45692FA4574EEE /* SunStore.swift */,
+			);
+			path = State;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -122,9 +268,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = A0B11708968B9D72F606F6CF /* Build configuration list for PBXNativeTarget "SunTracker" */;
 			buildPhases = (
-				5AD28C132F8AC545903AFC82 /* Build Kotlin framework */,
 				B4FBBCA07F36F45C64E8B15C /* Sources */,
 				A8F4B917CB0D457A6A28C930 /* Resources */,
+				8E7267CBBC5CA3F8D83F8CE9 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -132,10 +278,33 @@
 			);
 			name = SunTracker;
 			packageProductDependencies = (
+				C096E034660A13004FA739D5 /* PlainOssUI */,
+				AFAC87B3C278BC421F776CC2 /* SunTrackerCore */,
 			);
 			productName = SunTracker;
 			productReference = 7CD94061621E16CD1F2BD52F /* SunTracker.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A4491CAE3DEBEAD9A01BDF93 /* SunTrackerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B6DAED2EE533892585FF42CC /* Build configuration list for PBXNativeTarget "SunTrackerTests" */;
+			buildPhases = (
+				14F4AB6BCA48EAC4016836B9 /* Sources */,
+				19F31FC3FCB42A19D3EFF6EC /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D116EBA8F0404817E732365D /* PBXTargetDependency */,
+			);
+			name = SunTrackerTests;
+			packageProductDependencies = (
+				F8263A138F16792C21BE390F /* PlainOssSnapshotTesting */,
+				CF3FE06D7A6B3FE1E2B1319E /* SunTrackerCore */,
+			);
+			productName = SunTrackerTests;
+			productReference = 5B14B522213F2764C995CD03 /* SunTrackerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -147,6 +316,10 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					90A7F6CA4198086F41716925 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					A4491CAE3DEBEAD9A01BDF93 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
@@ -181,12 +354,17 @@
 			);
 			mainGroup = 9CA5739E096CA36C03ED5993;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				550B784CA33936A6E25980B4 /* XCLocalSwiftPackageReference "../../../packages/ios-foundation" */,
+				7A863CD17AB4E0723D259123 /* XCLocalSwiftPackageReference "Core" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = ABB66B13B84CD9D8D302B261 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				90A7F6CA4198086F41716925 /* SunTracker */,
+				A4491CAE3DEBEAD9A01BDF93 /* SunTrackerTests */,
 			);
 		};
 /* End PBXProject section */
@@ -197,77 +375,62 @@
 			buildActionMask = 2147483647;
 			files = (
 				55E4B08EF395C2802AB19D44 /* Assets.xcassets in Resources */,
-				3A7E333240083E703770DF20 /* InfoPlist.strings in Resources */,
+				E381FD99F0DDB56A5F462E57 /* InfoPlist.xcstrings in Resources */,
+				D2A39FBB8648911ECEC8C98C /* Localizable.xcstrings in Resources */,
 				7F81636CCAC404C79C2D3560 /* PrivacyInfo.xcprivacy in Resources */,
-				906A904D504E6F5CA8417660 /* tzmap.bin in Resources */,
+				09785C280D0F91E9BB7855D6 /* tzmap.bin in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-		5AD28C132F8AC545903AFC82 /* Build Kotlin framework */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
+/* Begin PBXSourcesBuildPhase section */
+		14F4AB6BCA48EAC4016836B9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Build Kotlin framework";
-			outputFileListPaths = (
-			);
-			outputPaths = (
+				78EEA35FDFA976C2AAAAC438 /* SunTrackerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\n# Xcode starts scripts without the shell's PATH; find a JDK 17+ if JAVA_HOME is not set.\nif [ -z \"$JAVA_HOME\" ]; then\n  for candidate in \\\n    \"/Applications/Android Studio.app/Contents/jbr/Contents/Home\" \\\n    /opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home \\\n    /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home \\\n    /opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home; do\n    if [ -x \"$candidate/bin/java\" ]; then export JAVA_HOME=\"$candidate\"; break; fi\n  done\nfi\ncd \"$SRCROOT/..\"\n./gradlew :ui:embedAndSignAppleFrameworkForXcode\n";
 		};
-/* End PBXShellScriptBuildPhase section */
-
-/* Begin PBXSourcesBuildPhase section */
 		B4FBBCA07F36F45C64E8B15C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1548B06DB9743121570EFD5E /* App.swift in Sources */,
+				D6693A230988FCD794025ADB /* ArOverlayView.swift in Sources */,
+				01DCE162BB0DAA86AE4D1F72 /* ArView.swift in Sources */,
+				D15A664D7C01EA541B4085FB /* CommonChrome.swift in Sources */,
+				46761375A57390DC70FC43EA /* DateBarView.swift in Sources */,
+				41661D3005F2A24EC1293ACD /* GeneratedStringArrays.swift in Sources */,
+				3609AEDA7B010CE9A5850A95 /* IosCamera.swift in Sources */,
+				BBA586600FA88D2FB2070EB4 /* IosPlaceLookup.swift in Sources */,
+				9B54BEB4AEAC9AAFF7D655F8 /* Labels.swift in Sources */,
+				C11B0568E75B1FBA3ABD62E0 /* LocationSearchSheet.swift in Sources */,
+				127003B091C202D35E7CEC46 /* MapKitBridge.swift in Sources */,
+				C56626E43FF77C881E87DF1D /* MapView.swift in Sources */,
+				E213591AF3842EF902F1DCCA /* MotionPoseSource.swift in Sources */,
+				53746E6F1CCA7FFEF28D40F0 /* ShadowPanelView.swift in Sources */,
+				C623C235FFC0E2FB7382F0F9 /* SkyCanvasView.swift in Sources */,
+				1EF70609E13FF3DD83B4A363 /* SkyChartsView.swift in Sources */,
+				41F7F7AF15AF32848F4365AB /* SkyView.swift in Sources */,
+				0F5F19CF0C294114F8330DB0 /* SunOverlayView.swift in Sources */,
+				5F386FC296675D0C348A867C /* SunStore.swift in Sources */,
+				7080581317F38E83E35B79DC /* SunTrackerApp.swift in Sources */,
+				41151864DF0AB6216461B694 /* Theme.swift in Sources */,
+				6BAD781D6824CADBDF3C2B50 /* TimeRibbonView.swift in Sources */,
+				B5D1B62CC37C392EB4A44F87 /* YearStripView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXVariantGroup section */
-		C4869200F5300372E3085043 /* InfoPlist.strings */ = {
-			isa = PBXVariantGroup;
-			children = (
-				51B7E337946504B10C509BF5 /* ar */,
-				B3870A89A5BAC96B88535D67 /* bn */,
-				A13ADDCA9BCF4A32DD5AEE89 /* de */,
-				A903AB306771FF07BB2F1781 /* en */,
-				C48F0EC1DA6DA2DFA29734D7 /* es */,
-				E95FE95ADDBBF8EC5407A9C4 /* fr */,
-				B911A0FD352735633AAA2E07 /* hi */,
-				673AE9CF437B7E75E8A1ACA9 /* id */,
-				0A684E08E355208E34BC5DEE /* it */,
-				FEFF4B015101667940A41BC9 /* ja */,
-				BE3CA52F2ECD586234503B24 /* ko */,
-				7B69B41E42DCF6E605F896FF /* mr */,
-				7F5BDEF1B26A2C3245E60B1F /* pt */,
-				F9ECBF79FF97CC0BCB69E469 /* ru */,
-				D2BAABB956C2476F1F5ADC5C /* ta */,
-				024E1DD4DD0874E7FC226E95 /* te */,
-				963CD08BB383DEA9CF66A4F2 /* tr */,
-				EA99F490980DE53B87988674 /* ur */,
-				F62D7829D0DB442B1FE71265 /* vi */,
-				72CBD0FF8536D599A4DEF96F /* zh-Hans */,
-				CE8D85F2058BEC54DA44F321 /* zh-Hant */,
-			);
-			name = InfoPlist.strings;
-			sourceTree = "<group>";
+/* Begin PBXTargetDependency section */
+		D116EBA8F0404817E732365D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 90A7F6CA4198086F41716925 /* SunTracker */;
+			targetProxy = C53339D468E17367B30CE029 /* PBXContainerItemProxy */;
 		};
-/* End PBXVariantGroup section */
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		479B2C480DADFB571A354B6A /* Release */ = {
@@ -275,79 +438,71 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/../ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
-				);
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = SunTracker/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					SunTrackerUi,
-					"-framework",
-					MapKit,
-					"-framework",
-					AVFoundation,
-					"-framework",
-					CoreMotion,
-					"-framework",
-					CoreLocation,
-					"-framework",
-					CoreMedia,
-					"-framework",
-					Metal,
-					"-lc++",
-				);
 				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.suntracker;
 				PRODUCT_NAME = SunTracker;
 				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
+		};
+		ACB7D95074F83B6CD2E78340 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.suntracker.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SunTracker.app/SunTracker";
+			};
+			name = Release;
+		};
+		B0B2D1ECE6D58F1DD3227A4C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.suntracker.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SunTracker.app/SunTracker";
+			};
+			name = Debug;
 		};
 		B95DC6A9DA37AC26BD942E24 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/../ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
-				);
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = SunTracker/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					SunTrackerUi,
-					"-framework",
-					MapKit,
-					"-framework",
-					AVFoundation,
-					"-framework",
-					CoreMotion,
-					"-framework",
-					CoreLocation,
-					"-framework",
-					CoreMedia,
-					"-framework",
-					Metal,
-					"-lc++",
-				);
 				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.suntracker;
 				PRODUCT_NAME = SunTracker;
 				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -388,10 +543,12 @@
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -400,15 +557,16 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				MARKETING_VERSION = 0.1.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -448,10 +606,12 @@
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -466,8 +626,8 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				MARKETING_VERSION = 0.1.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -475,7 +635,8 @@
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -500,7 +661,46 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		B6DAED2EE533892585FF42CC /* Build configuration list for PBXNativeTarget "SunTrackerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0B2D1ECE6D58F1DD3227A4C /* Debug */,
+				ACB7D95074F83B6CD2E78340 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		550B784CA33936A6E25980B4 /* XCLocalSwiftPackageReference "../../../packages/ios-foundation" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../../../packages/ios-foundation";
+		};
+		7A863CD17AB4E0723D259123 /* XCLocalSwiftPackageReference "Core" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Core;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AFAC87B3C278BC421F776CC2 /* SunTrackerCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SunTrackerCore;
+		};
+		C096E034660A13004FA739D5 /* PlainOssUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PlainOssUI;
+		};
+		CF3FE06D7A6B3FE1E2B1319E /* SunTrackerCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SunTrackerCore;
+		};
+		F8263A138F16792C21BE390F /* PlainOssSnapshotTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PlainOssSnapshotTesting;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 6A356581C6CF6286F9A3B3E0 /* Project object */;
 }

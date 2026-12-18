@@ -47,8 +47,6 @@ const checkTasks: Record<App, readonly string[]> = {
     ":androidApp:assembleDebug",
   ],
   "sun-tracker": [
-    ":shared:jvmTest",
-    ":ui:testAndroidHostTest",
     ":androidApp:testDebugUnitTest",
     ":androidApp:lintDebug",
     ":androidApp:assembleDebug",

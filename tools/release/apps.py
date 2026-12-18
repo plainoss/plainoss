@@ -28,7 +28,7 @@ APPS = {
         "project": "apps/sun-tracker-mobile",
         "workflow": "publish-sun-tracker-internal.yml",
         "artifact": "sun-tracker-release",
-        "gradleChecks": ":shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest",
+        "gradleChecks": ":androidApp:testDebugUnitTest",
         "requiresArCore": False,
         "permissions": None,
         "consoleApp": "4973922105319983718",
@@ -126,7 +126,7 @@ IOS = {
         "embeddedFrameworks": [],
         "needsXcodegen": False,
         "preBuildScript": None,
-        "pureSwift": False,
+        "pureSwift": True,
     },
     "ar-ruler": {
         "bundleId": "app.plainoss.arruler",

@@ -21,6 +21,7 @@ struct ArView: View {
     @State private var guidanceTask: Task<Void, Never>?
     @State private var displayRotationDegrees: Int = 0
     @State private var bottomControlsHeight: CGFloat = 0
+    @State private var isVisible = false
 
     @Environment(\.scenePhase) private var scenePhase
 
@@ -40,6 +41,7 @@ struct ArView: View {
         }
         .keepScreenOn(true)
         .onAppear {
+            isVisible = true
             UIDevice.current.beginGeneratingDeviceOrientationNotifications()
             if !initialized {
                 access = injectedInitialAccess ?? IosCamera.initialAccess()
@@ -52,6 +54,7 @@ struct ArView: View {
             }
         }
         .onDisappear {
+            isVisible = false
             UIDevice.current.endGeneratingDeviceOrientationNotifications()
             guidanceTask?.cancel()
             guidanceTask = nil
@@ -62,6 +65,7 @@ struct ArView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
+                guard isVisible else { return }
                 refreshDisplayRotation()
                 if injectedInitialAccess == nil {
                     let hasPerm = IosCamera.hasPermission()

@@ -50,7 +50,7 @@ protocol MotionBackend: AnyObject {
     func availableAttitudeReferenceFrames() -> CMAttitudeReferenceFrame
     func startDeviceMotionUpdates(
         using frame: CMAttitudeReferenceFrame,
-        handler: @escaping @MainActor (MotionSample) -> Void
+        handler: @escaping @MainActor (Result<MotionSample, Error>) -> Void
     )
     func stopDeviceMotionUpdates()
 }
@@ -68,15 +68,20 @@ private final class CoreMotionBackend: MotionBackend {
 
     func startDeviceMotionUpdates(
         using frame: CMAttitudeReferenceFrame,
-        handler: @escaping @MainActor (MotionSample) -> Void
+        handler: @escaping @MainActor (Result<MotionSample, Error>) -> Void
     ) {
         manager.deviceMotionUpdateInterval = 1.0 / 60.0
         manager.showsDeviceMovementDisplay = true
-        manager.startDeviceMotionUpdates(using: frame, to: .main) { motion, _ in
-            guard let motion else { return }
-            let sample = MotionSample(motion: motion)
-            MainActor.assumeIsolated {
-                handler(sample)
+        manager.startDeviceMotionUpdates(using: frame, to: .main) { motion, error in
+            if let motion {
+                let sample = MotionSample(motion: motion)
+                MainActor.assumeIsolated {
+                    handler(.success(sample))
+                }
+            } else if let error {
+                MainActor.assumeIsolated {
+                    handler(.failure(error))
+                }
             }
         }
     }
@@ -161,7 +166,9 @@ final class MotionPoseSource: PoseProviding {
         isRunning = true
         beginUpdates(using: selection.frame, magneticNorth: selection.usesMagneticNorth)
 
-        if selection.frame == .xTrueNorthZVertical && frames.contains(.xMagneticNorthZVertical) {
+        if activeReferenceFrame == .xTrueNorthZVertical
+            && !receivedSampleInCurrentSession
+            && frames.contains(.xMagneticNorthZVertical) {
             scheduleTrueNorthFallback(expectedToken: sessionToken)
         }
     }
@@ -201,14 +208,19 @@ final class MotionPoseSource: PoseProviding {
         receivedSampleInCurrentSession = false
         usingMagneticNorth = magneticNorth
         activeReferenceFrame = frame
-        backend.startDeviceMotionUpdates(using: frame) { [weak self] sample in
+        backend.startDeviceMotionUpdates(using: frame) { [weak self] result in
             guard let self, self.isRunning, self.sessionToken == token else { return }
-            if !self.receivedSampleInCurrentSession {
-                self.receivedSampleInCurrentSession = true
-                self.watchdogTask?.cancel()
-                self.watchdogTask = nil
+            switch result {
+            case .success(let sample):
+                if !self.receivedSampleInCurrentSession {
+                    self.receivedSampleInCurrentSession = true
+                    self.watchdogTask?.cancel()
+                    self.watchdogTask = nil
+                }
+                self.publish(sample)
+            case .failure:
+                self.fallbackToMagneticNorthIfPossible()
             }
-            self.publish(sample)
         }
     }
 
@@ -220,12 +232,20 @@ final class MotionPoseSource: PoseProviding {
                   let self,
                   self.isRunning,
                   self.sessionToken == expectedToken,
-                  !self.receivedSampleInCurrentSession,
-                  self.activeReferenceFrame == .xTrueNorthZVertical else { return }
-            self.backend.stopDeviceMotionUpdates()
-            self.smoother.reset()
-            self.beginUpdates(using: .xMagneticNorthZVertical, magneticNorth: true)
+                  !self.receivedSampleInCurrentSession else { return }
+            self.fallbackToMagneticNorthIfPossible()
         }
+    }
+
+    private func fallbackToMagneticNorthIfPossible() {
+        guard isRunning,
+              activeReferenceFrame == .xTrueNorthZVertical,
+              backend.availableAttitudeReferenceFrames().contains(.xMagneticNorthZVertical) else {
+            return
+        }
+        backend.stopDeviceMotionUpdates()
+        smoother.reset()
+        beginUpdates(using: .xMagneticNorthZVertical, magneticNorth: true)
     }
 
     private func publish(_ sample: MotionSample) {

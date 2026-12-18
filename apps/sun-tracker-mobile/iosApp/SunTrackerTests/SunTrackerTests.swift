@@ -14,7 +14,8 @@ private final class FakeMotionBackend: MotionBackend {
     var frames: CMAttitudeReferenceFrame = [.xTrueNorthZVertical, .xMagneticNorthZVertical, .xArbitraryCorrectedZVertical, .xArbitraryZVertical]
     private(set) var startedFrames: [CMAttitudeReferenceFrame] = []
     private(set) var stopCount: Int = 0
-    private var activeHandler: (@MainActor (MotionSample) -> Void)?
+    private var activeHandler: (@MainActor (Result<MotionSample, Error>) -> Void)?
+    var onStart: (@MainActor (CMAttitudeReferenceFrame, @escaping @MainActor (Result<MotionSample, Error>) -> Void) -> Void)?
 
     func availableAttitudeReferenceFrames() -> CMAttitudeReferenceFrame {
         frames
@@ -22,11 +23,12 @@ private final class FakeMotionBackend: MotionBackend {
 
     func startDeviceMotionUpdates(
         using frame: CMAttitudeReferenceFrame,
-        handler: @escaping @MainActor (MotionSample) -> Void
+        handler: @escaping @MainActor (Result<MotionSample, Error>) -> Void
     ) {
         isDeviceMotionActive = true
         startedFrames.append(frame)
         activeHandler = handler
+        onStart?(frame, handler)
     }
 
     func stopDeviceMotionUpdates() {
@@ -36,10 +38,14 @@ private final class FakeMotionBackend: MotionBackend {
     }
 
     func emit(_ sample: MotionSample) {
-        activeHandler?(sample)
+        activeHandler?(.success(sample))
     }
 
-    func captureCurrentHandler() -> (@MainActor (MotionSample) -> Void)? {
+    func emitError(_ error: Error) {
+        activeHandler?(.failure(error))
+    }
+
+    func captureCurrentHandler() -> (@MainActor (Result<MotionSample, Error>) -> Void)? {
         activeHandler
     }
 }
@@ -329,7 +335,7 @@ final class SunTrackerTests: XCTestCase {
         XCTAssertTrue(source.usingMagneticNorth)
 
         // Stale callback from the stopped true-north session must be ignored
-        staleTrueNorthHandler?(Self.uprightFacingNorthSample)
+        staleTrueNorthHandler?(.success(Self.uprightFacingNorthSample))
         XCTAssertNil(source.pose)
 
         // Active magnetic-north callback publishes pose with WMM2025 declination
@@ -338,6 +344,55 @@ final class SunTrackerTests: XCTestCase {
         let delta = wrap180(PoseMath.heading(pose) - source.declinationDegrees)
         XCTAssertEqual(delta, 0.0, accuracy: 0.25)
         source.stop()
+    }
+
+    func testMotionPoseSourceFallsBackImmediatelyOnTrueNorthError() throws {
+        let backend = FakeMotionBackend()
+        let source = MotionPoseSource(
+            backend: backend,
+            hasLocationAuthorization: { true },
+            trueNorthTimeout: .seconds(10)
+        )
+        source.updateLocation(latitude: sydney.point.latitude, longitude: sydney.point.longitude)
+        source.start()
+
+        XCTAssertEqual(backend.startedFrames, [.xTrueNorthZVertical])
+
+        // CoreMotion delivers CMErrorTrueNorthNotAvailable -> immediate fallback without waiting for timeout
+        let trueNorthError = NSError(domain: CMErrorDomain, code: Int(CMErrorTrueNorthNotAvailable.rawValue))
+        backend.emitError(trueNorthError)
+
+        XCTAssertEqual(backend.startedFrames, [.xTrueNorthZVertical, .xMagneticNorthZVertical])
+        XCTAssertEqual(source.activeReferenceFrame, .xMagneticNorthZVertical)
+        XCTAssertTrue(source.usingMagneticNorth)
+
+        // A subsequent error on magnetic north must not loop or stop updates
+        backend.emitError(trueNorthError)
+        XCTAssertEqual(backend.startedFrames, [.xTrueNorthZVertical, .xMagneticNorthZVertical])
+
+        backend.emit(Self.uprightFacingNorthSample)
+        let pose = try XCTUnwrap(source.pose)
+        let delta = wrap180(PoseMath.heading(pose) - source.declinationDegrees)
+        XCTAssertEqual(delta, 0.0, accuracy: 0.25)
+        source.stop()
+
+        // Synchronous error inside startDeviceMotionUpdates also falls back cleanly
+        let syncBackend = FakeMotionBackend()
+        syncBackend.onStart = { frame, handler in
+            if frame == .xTrueNorthZVertical {
+                handler(.failure(trueNorthError))
+            }
+        }
+        let syncSource = MotionPoseSource(
+            backend: syncBackend,
+            hasLocationAuthorization: { true },
+            trueNorthTimeout: .milliseconds(50)
+        )
+        syncSource.start()
+        XCTAssertEqual(syncBackend.startedFrames, [.xTrueNorthZVertical, .xMagneticNorthZVertical])
+        XCTAssertEqual(syncSource.activeReferenceFrame, .xMagneticNorthZVertical)
+        XCTAssertTrue(syncSource.usingMagneticNorth)
+        syncSource.stop()
     }
 
     func testMotionPoseSourceStopCancelsPendingWatchdogAndFrameSelectionDegrades() async throws {
@@ -372,11 +427,11 @@ final class SunTrackerTests: XCTestCase {
     }
 
     func testArCompassTapeDockingClearsBottomControls() {
-        let canvasHeight: CGFloat = 956
+        let canvasSize = CGSize(width: 440, height: 956)
         let bottomControls: CGFloat = 202
-        let focalPx = Horizon.focalPx(height: Double(canvasHeight), verticalFovDegrees: CameraFov.fallbackPortraitDegrees)
-        let dockY = ArOverlayView.compassDockY(canvasHeight: canvasHeight, bottomObstacleHeight: bottomControls)
-        XCTAssertEqual(dockY, canvasHeight - bottomControls - 36, accuracy: 0.01)
+        let focalPx = Horizon.focalPx(height: Double(canvasSize.height), verticalFovDegrees: CameraFov.fallbackPortraitDegrees)
+        let dockY = ArOverlayView.compassDockY(canvasHeight: canvasSize.height, bottomObstacleHeight: bottomControls)
+        XCTAssertEqual(dockY, canvasSize.height - bottomControls - 36, accuracy: 0.01)
 
         // Level camera: horizon sits at screen center, well above bottom dock -> stays on 3D horizon
         let levelPose = CameraPose.fromHeadingPitch(heading: 180.0, pitch: 0.0)
@@ -385,7 +440,19 @@ final class SunTrackerTests: XCTestCase {
             ArOverlayView.shouldDockCompassTape(
                 horizon: levelHorizon,
                 pose: levelPose,
-                canvasHeight: canvasHeight,
+                canvasSize: canvasSize,
+                bottomObstacleHeight: bottomControls
+            )
+        )
+
+        // Level camera with roll: tilted 3D horizon remains aligned in middle of screen
+        let levelRolledPose = CameraPose.fromHeadingPitch(heading: 180.0, pitch: 0.0, roll: 30.0)
+        let levelRolledHorizon = Horizon.line(pose: levelRolledPose, focalPx: focalPx)
+        XCTAssertFalse(
+            ArOverlayView.shouldDockCompassTape(
+                horizon: levelRolledHorizon,
+                pose: levelRolledPose,
+                canvasSize: canvasSize,
                 bottomObstacleHeight: bottomControls
             )
         )
@@ -397,7 +464,31 @@ final class SunTrackerTests: XCTestCase {
             ArOverlayView.shouldDockCompassTape(
                 horizon: pitchedUpHorizon,
                 pose: pitchedUpPose,
-                canvasHeight: canvasHeight,
+                canvasSize: canvasSize,
+                bottomObstacleHeight: bottomControls
+            )
+        )
+
+        // Pitched up + rolled (15° pitch, 30° roll): actual center-screen horizon drops below dockY -> must dock
+        let pitchedRolledPose = CameraPose.fromHeadingPitch(heading: 180.0, pitch: 15.0, roll: 30.0)
+        let pitchedRolledHorizon = Horizon.line(pose: pitchedRolledPose, focalPx: focalPx)
+        XCTAssertTrue(
+            ArOverlayView.shouldDockCompassTape(
+                horizon: pitchedRolledHorizon,
+                pose: pitchedRolledPose,
+                canvasSize: canvasSize,
+                bottomObstacleHeight: bottomControls
+            )
+        )
+
+        // Rolled nearly sideways with orientation lock while pitched up -> horizon leaves view, must dock
+        let sidewaysPitchedPose = CameraPose.fromHeadingPitch(heading: 180.0, pitch: 25.0, roll: 85.0)
+        let sidewaysPitchedHorizon = Horizon.line(pose: sidewaysPitchedPose, focalPx: focalPx)
+        XCTAssertTrue(
+            ArOverlayView.shouldDockCompassTape(
+                horizon: sidewaysPitchedHorizon,
+                pose: sidewaysPitchedPose,
+                canvasSize: canvasSize,
                 bottomObstacleHeight: bottomControls
             )
         )
@@ -409,10 +500,16 @@ final class SunTrackerTests: XCTestCase {
             ArOverlayView.shouldDockCompassTape(
                 horizon: nil,
                 pose: zenithPose,
-                canvasHeight: canvasHeight,
+                canvasSize: canvasSize,
                 bottomObstacleHeight: bottomControls
             )
         )
+
+        // Docked compass heading stays continuous through pitch = 78°..90° without flipping 180°
+        for pitch in [20.0, 78.0, 82.0, 90.0] {
+            let p = CameraPose.fromHeadingPitch(heading: 180.0, pitch: pitch)
+            XCTAssertEqual(wrap180(ArOverlayView.dockedCompassHeading(for: p) - 180.0), 0.0, accuracy: 0.1, "pitch=\(pitch)")
+        }
 
         // Looking straight down at ground (no horizon line, forward.z < 0) -> does not dock
         let nadirPose = CameraPose.fromHeadingPitch(heading: 180.0, pitch: -90.0)
@@ -421,7 +518,7 @@ final class SunTrackerTests: XCTestCase {
             ArOverlayView.shouldDockCompassTape(
                 horizon: nil,
                 pose: nadirPose,
-                canvasHeight: canvasHeight,
+                canvasSize: canvasSize,
                 bottomObstacleHeight: bottomControls
             )
         )
@@ -504,6 +601,36 @@ final class SunTrackerTests: XCTestCase {
             ArView(store: store, injectedPoses: staticPose, injectedInitialAccess: .declined)
         }
         XCTAssertTrue(FileManager.default.fileExists(atPath: arUrl.path))
+
+        let arTabUrl = try SnapshotHarness.capture(
+            name: "ar-painted-sky-tabview",
+            device: .iphone69,
+            preset: .dark,
+            outputDirectory: outDir
+        ) {
+            TabView {
+                ArView(store: store, injectedPoses: staticPose, injectedInitialAccess: .declined)
+                    .tabItem {
+                        Label(SunStrings.localized("tab_ar"), systemImage: "camera.viewfinder")
+                    }
+            }
+        }
+        XCTAssertTrue(FileManager.default.fileExists(atPath: arTabUrl.path))
+
+        let arIpadTabUrl = try SnapshotHarness.capture(
+            name: "ar-painted-sky-tabview-ipad",
+            device: .ipad13,
+            preset: .dark,
+            outputDirectory: outDir
+        ) {
+            TabView {
+                ArView(store: store, injectedPoses: staticPose, injectedInitialAccess: .declined)
+                    .tabItem {
+                        Label(SunStrings.localized("tab_ar"), systemImage: "camera.viewfinder")
+                    }
+            }
+        }
+        XCTAssertTrue(FileManager.default.fileExists(atPath: arIpadTabUrl.path))
 
         let shadowUrl = try SnapshotHarness.capture(
             name: "shadow-panel",

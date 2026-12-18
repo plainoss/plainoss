@@ -90,7 +90,7 @@ struct ArOverlayView: View {
             let shouldDockCompassTape = Self.shouldDockCompassTape(
                 horizon: horizon,
                 pose: pose,
-                canvasHeight: size.height,
+                canvasSize: size,
                 bottomObstacleHeight: bottomObstacleHeight
             )
 
@@ -239,15 +239,29 @@ struct ArOverlayView: View {
     static func shouldDockCompassTape(
         horizon: HorizonLine?,
         pose: CameraPose,
-        canvasHeight: CGFloat,
+        canvasSize: CGSize,
         bottomObstacleHeight: CGFloat
     ) -> Bool {
-        let dockY = compassDockY(canvasHeight: canvasHeight, bottomObstacleHeight: bottomObstacleHeight)
+        let dockY = compassDockY(canvasHeight: canvasSize.height, bottomObstacleHeight: bottomObstacleHeight)
         if let horizon {
-            let horizonCenterY = canvasHeight / 2 + CGFloat(horizon.pointV)
-            return horizon.skyV < -0.1 && horizonCenterY > dockY
+            let offset = horizon.skyU * horizon.pointU + horizon.skyV * horizon.pointV
+            if horizon.skyV < -0.1 {
+                let centerHorizonY = canvasSize.height / 2 + CGFloat(offset / horizon.skyV)
+                return centerHorizonY > dockY
+            }
+            let halfMinSpan = Double(min(canvasSize.width, canvasSize.height)) * 0.5
+            return pose.forward.z > 0 && abs(offset) > halfMinSpan
         }
         return pose.forward.z > 0
+    }
+
+    static func dockedCompassHeading(for pose: CameraPose) -> Double {
+        let f = pose.forward
+        if hypot(f.x, f.y) > 0.2 {
+            return norm360(atan2(f.x, f.y) * 180.0 / Double.pi)
+        }
+        let fallback = pose.forward.z >= 0 ? -pose.up : pose.up
+        return norm360(atan2(fallback.x, fallback.y) * 180.0 / Double.pi)
     }
 
     private func drawDockedCompassTape(
@@ -258,7 +272,7 @@ struct ArOverlayView: View {
         y: CGFloat,
         labels: FormatLabels
     ) {
-        let heading = PoseMath.heading(pose)
+        let heading = Self.dockedCompassHeading(for: pose)
         var line = Path()
         line.move(to: CGPoint(x: 0, y: y))
         line.addLine(to: CGPoint(x: size.width, y: y))

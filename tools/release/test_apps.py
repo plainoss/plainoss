@@ -77,10 +77,11 @@ class AppsTest(unittest.TestCase):
 
     def test_ios_cli_formats_baby_monitor_fields(self):
         checks = [
-            ("baby-monitor", "gradleFlags", "-Pbm.ios=true\n"),
+            ("baby-monitor", "gradleFlags", "\n"),
             ("baby-monitor", "embeddedFrameworks", "WebRTC.framework\n"),
             ("baby-monitor", "needsXcodegen", "true\n"),
             ("baby-monitor", "preBuildScript", "iosApp/scripts/fetch-tflite.sh\n"),
+            ("baby-monitor", "pureSwift", "true\n"),
             ("guitar-tuner", "gradleFlags", "\n"),
             ("guitar-tuner", "xcodeProject", "iosApp/PlainTuner.xcodeproj\n"),
             ("guitar-tuner", "scheme", "PlainTuner\n"),

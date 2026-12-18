@@ -11,6 +11,12 @@ import {
 } from "./crypto";
 import { log, resultResponse } from "./http";
 import {
+  hashPushToken,
+  isValidApnsToken,
+  sendApnsAlert,
+  type ApnsTokenRecord,
+} from "./apns";
+import {
   fetchTurnServers,
   turnConfigFromEnv,
   withStun,
@@ -163,6 +169,16 @@ export interface ApproveInput extends SignedBy {
   pub: string;
 }
 
+export interface SetPushTokenInput extends SignedBy {
+  roomId: string;
+  token: string;
+  sandbox: boolean;
+}
+
+export interface ClearPushTokenInput extends SignedBy {
+  roomId: string;
+}
+
 const SCHEMA = `
 CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);
 CREATE TABLE devices (
@@ -174,6 +190,7 @@ CREATE TABLE pending (
 CREATE TABLE invites (claimToken TEXT PRIMARY KEY, expiresAt INTEGER NOT NULL, createdAt INTEGER NOT NULL);
 CREATE TABLE nonces (nonce TEXT PRIMARY KEY, exp INTEGER NOT NULL);
 CREATE TABLE goodbyes (id TEXT PRIMARY KEY);
+CREATE TABLE push_tokens (deviceId TEXT PRIMARY KEY, token TEXT NOT NULL, sandbox INTEGER NOT NULL, updatedAt INTEGER NOT NULL);
 `;
 
 interface Bucket {
@@ -195,6 +212,7 @@ export class Room extends DurableObject<Env> {
   livenessMs = LIVENESS_MS;
   sweepIntervalMs = SWEEP_INTERVAL_MS;
   iceFetch: FetchLike = (input, init) => fetch(input, init);
+  apnsFetch: typeof fetch = (input, init) => fetch(input, init);
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -549,6 +567,7 @@ export class Room extends DurableObject<Env> {
       this.ctx.storage.transactionSync(() => {
         if (member) {
           this.sql.exec("DELETE FROM devices WHERE id = ?", device.id);
+          this.deletePushToken(device.id);
           this.sql.exec("DELETE FROM goodbyes WHERE id = ?", device.id);
         }
         this.sql.exec("DELETE FROM invites WHERE claimToken = ?", claimToken);
@@ -642,6 +661,93 @@ export class Room extends DurableObject<Env> {
     });
   }
 
+  private ensurePushTokensTable(): void {
+    this.sql.exec(
+      "CREATE TABLE IF NOT EXISTS push_tokens (deviceId TEXT PRIMARY KEY, token TEXT NOT NULL, sandbox INTEGER NOT NULL, updatedAt INTEGER NOT NULL)",
+    );
+  }
+
+  private pushTokenFor(deviceId: string): ApnsTokenRecord | null {
+    this.ensurePushTokensTable();
+    const row = this.sql
+      .exec<{ token: string; sandbox: number; updatedAt: number }>(
+        "SELECT token, sandbox, updatedAt FROM push_tokens WHERE deviceId = ?",
+        deviceId,
+      )
+      .toArray()[0];
+    if (!row) return null;
+    return {
+      token: row.token,
+      sandbox: row.sandbox !== 0,
+      updatedAt: row.updatedAt,
+    };
+  }
+
+  private deletePushToken(deviceId: string): void {
+    this.ensurePushTokensTable();
+    this.sql.exec("DELETE FROM push_tokens WHERE deviceId = ?", deviceId);
+  }
+
+  private async dispatchAlertPush(
+    deviceId: string,
+    record: ApnsTokenRecord,
+  ): Promise<void> {
+    const result = await sendApnsAlert(this.env, record, this.apnsFetch);
+    if (result === "unregistered") {
+      this.deletePushToken(deviceId);
+    }
+  }
+
+  /** Registers or refreshes an APNs push token for an approved parent device. */
+  async setPushToken(input: SetPushTokenInput): Promise<Result> {
+    return this.guard(async () => {
+      const now = Date.now();
+      const { roomId, deviceId, token, sandbox, ts, nonce } = input;
+      if (!isValidApnsToken(token)) {
+        return fail(
+          400,
+          "bad_request",
+          "token must be a hex APNs device token",
+        );
+      }
+      if (!withinSkew(ts, now)) return skewError(now);
+      const tokenHash = await hashPushToken(token);
+      const message = `bm-push-v1|${roomId}|${deviceId}|${ts}|${nonce}|${tokenHash}`;
+      const device = await this.authDevice(input, message, now);
+      if (device.role !== "parent") {
+        return fail(
+          403,
+          "forbidden",
+          "only parent devices register push tokens",
+        );
+      }
+      this.ensurePushTokensTable();
+      this.sql.exec(
+        "INSERT OR REPLACE INTO push_tokens (deviceId, token, sandbox, updatedAt) VALUES (?, ?, ?, ?)",
+        deviceId,
+        token.toLowerCase(),
+        sandbox ? 1 : 0,
+        now,
+      );
+      this.touch(now);
+      return ok(200, { ok: true });
+    });
+  }
+
+  /** Removes a device's registered APNs push token. */
+  async clearPushToken(input: ClearPushTokenInput): Promise<Result> {
+    return this.guard(async () => {
+      const now = Date.now();
+      const { roomId, deviceId, ts, nonce } = input;
+      if (!withinSkew(ts, now)) return skewError(now);
+      const message = `bm-push-v1|${roomId}|${deviceId}|${ts}|${nonce}|`;
+      await this.authDevice(input, message, now);
+      this.deletePushToken(deviceId);
+      this.touch(now);
+      return ok(200, { ok: true });
+    });
+  }
+
   /**
    * Removes a device: a device may remove itself, the baby any parent or waiting parent (that is how it denies
    * one). A waiting parent may withdraw itself.
@@ -681,6 +787,7 @@ export class Room extends DurableObject<Env> {
         return ok(204);
       }
       this.sql.exec("DELETE FROM devices WHERE id = ?", target.id);
+      this.deletePushToken(target.id);
       this.sql.exec("DELETE FROM goodbyes WHERE id = ?", target.id);
       for (const ws of this.ctx.getWebSockets(target.id))
         this.closeSocket(ws, CLOSE_UNPAIRED, "unpaired", "unpaired");
@@ -936,8 +1043,19 @@ export class Room extends DurableObject<Env> {
       to: target.id,
       box: msg.box,
     });
-    for (const peer of this.ctx.getWebSockets(target.id))
-      if (isOpen(peer)) sendRaw(peer, out);
+    let delivered = 0;
+    for (const peer of this.ctx.getWebSockets(target.id)) {
+      if (isOpen(peer)) {
+        sendRaw(peer, out);
+        delivered++;
+      }
+    }
+    if (t === "alert" && target.role === "parent" && delivered === 0) {
+      const push = this.pushTokenFor(target.id);
+      if (push) {
+        this.ctx.waitUntil(this.dispatchAlertPush(target.id, push));
+      }
+    }
     this.touch(Date.now());
   }
 

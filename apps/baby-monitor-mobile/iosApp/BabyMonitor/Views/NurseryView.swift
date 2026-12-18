@@ -1,0 +1,217 @@
+import BabyMonitorCore
+import PlainOssUI
+import SwiftUI
+
+struct NurseryView: View {
+    @Bindable var model: AppModel
+
+    var body: some View {
+        ZStack {
+            if model.isDimmed {
+                Color.black.ignoresSafeArea()
+                    .onTapGesture { model.isDimmed = false }
+                    .overlay(alignment: .center) {
+                        VStack(spacing: 10) {
+                            Image(systemName: "moon.fill")
+                                .font(.title2)
+                                .foregroundStyle(Color.white.opacity(0.25))
+                            Text(L10n.tr("nursery_listening"))
+                                .font(.caption)
+                                .foregroundStyle(Color.white.opacity(0.28))
+                        }
+                    }
+            } else {
+                BabyPalette.bg.ignoresSafeArea()
+                if model.settings.nightLightOn {
+                    RadialGradient(
+                        colors: [BabyPalette.nightLight.opacity(0.35), .clear],
+                        center: .center,
+                        startRadius: 20,
+                        endRadius: 320
+                    )
+                    .ignoresSafeArea()
+                }
+                VStack(spacing: 20) {
+                    header
+                    Spacer(minLength: 8)
+                    statusCircle
+                    if let check = model.pendingPairingCheck {
+                        approvalCard(check: check)
+                    }
+                    infoBadges
+                    Spacer()
+                    controlRow
+                }
+                .padding(.horizontal, 24)
+                .padding(.vertical, 16)
+                .frame(maxWidth: 540)
+            }
+        }
+    }
+
+    private var header: some View {
+        HStack {
+            Button {
+                model.returnToRoleChoice()
+            } label: {
+                Image(systemName: "chevron.left")
+                    .font(.headline)
+                    .foregroundStyle(BabyPalette.fg)
+                    .frame(width: 44, height: 44)
+                    .background(BabyPalette.surface, in: Circle())
+            }
+            .accessibilityLabel(L10n.tr("back"))
+
+            Spacer()
+            Text(L10n.tr("mode_baby"))
+                .font(.headline)
+                .foregroundStyle(BabyPalette.fg)
+            Spacer()
+
+            Button {
+                model.showPairing = true
+            } label: {
+                Image(systemName: "qrcode")
+                    .font(.headline)
+                    .foregroundStyle(BabyPalette.accent)
+                    .frame(width: 44, height: 44)
+                    .background(BabyPalette.surface, in: Circle())
+            }
+            .accessibilityLabel(L10n.tr("picker_add"))
+        }
+    }
+
+    private var statusCircle: some View {
+        Button {
+            if model.isListening {
+                model.stopSession()
+            } else {
+                model.startListening()
+            }
+        } label: {
+            ZStack {
+                Circle()
+                    .fill(model.isListening ? BabyPalette.ok.opacity(0.14) : BabyPalette.surface)
+                    .frame(width: 210, height: 210)
+                    .overlay(
+                        Circle()
+                            .strokeBorder(model.isListening ? BabyPalette.ok : BabyPalette.accent, lineWidth: 3)
+                    )
+                VStack(spacing: 10) {
+                    Image(systemName: model.isListening ? "waveform" : "mic.fill")
+                        .font(.system(size: 46, weight: .semibold))
+                        .foregroundStyle(model.isListening ? BabyPalette.ok : BabyPalette.accent)
+                    Text(model.isListening ? L10n.tr("nursery_listening") : L10n.tr("mode_baby"))
+                        .font(.headline)
+                        .foregroundStyle(BabyPalette.fg)
+                    Text(model.isListening ? L10n.tr("nursery_hold_to_stop") : L10n.tr("nursery_connecting"))
+                        .font(.caption)
+                        .foregroundStyle(BabyPalette.muted)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 20)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func approvalCard(check: String) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(L10n.tr("approve_title", model.pendingPairingName ?? L10n.tr("mode_parent")))
+                .font(.headline)
+                .foregroundStyle(BabyPalette.fg)
+            Text(L10n.tr("approve_check", check))
+                .font(.subheadline)
+                .foregroundStyle(BabyPalette.muted)
+            HStack(spacing: 12) {
+                Button(L10n.tr("approve_deny")) {
+                    model.denyPendingPairing()
+                }
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(BabyPalette.surfaceElevated, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .foregroundStyle(BabyPalette.fg)
+
+                Button(L10n.tr("approve_allow")) {
+                    model.approvePendingPairing()
+                }
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(BabyPalette.ok, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .foregroundStyle(Color.black)
+                .fontWeight(.semibold)
+            }
+        }
+        .padding(16)
+        .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+
+    private var infoBadges: some View {
+        HStack(spacing: 12) {
+            Label(
+                model.isCharging
+                    ? L10n.tr("nursery_battery_charging", model.batteryPercent)
+                    : L10n.tr("nursery_battery", model.batteryPercent),
+                systemImage: model.isCharging ? "battery.100.bolt" : "battery.75"
+            )
+            .font(.footnote.weight(.medium))
+            .foregroundStyle(model.batteryPercent < 20 ? BabyPalette.warn : BabyPalette.muted)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(BabyPalette.surface, in: Capsule())
+
+            if model.isListening {
+                Label(L10n.tr("nursery_no_parent"), systemImage: "person.wave.2")
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(BabyPalette.muted)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(BabyPalette.surface, in: Capsule())
+            }
+        }
+    }
+
+    private var controlRow: some View {
+        HStack(spacing: 12) {
+            Button {
+                model.settings.nightLightOn.toggle()
+            } label: {
+                VStack(spacing: 6) {
+                    Image(systemName: model.settings.nightLightOn ? "lightbulb.fill" : "lightbulb")
+                        .font(.title3)
+                    Text(L10n.tr("night_colours"))
+                        .font(.caption.weight(.medium))
+                }
+                .frame(maxWidth: .infinity, minHeight: 68)
+                .foregroundStyle(model.settings.nightLightOn ? BabyPalette.accent : BabyPalette.fg)
+                .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            }
+
+            Button {
+                model.isDimmed = true
+            } label: {
+                VStack(spacing: 6) {
+                    Image(systemName: "moon.zzz.fill")
+                        .font(.title3)
+                    Text(L10n.tr("nursery_listening"))
+                        .font(.caption.weight(.medium))
+                }
+                .frame(maxWidth: .infinity, minHeight: 68)
+                .foregroundStyle(BabyPalette.fg)
+                .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            }
+
+            Button {
+                model.triggerTestAlert()
+            } label: {
+                VStack(spacing: 6) {
+                    Image(systemName: "bell.badge.fill")
+                        .font(.title3)
+                    Text(L10n.tr("alert_test"))
+                        .font(.caption.weight(.medium))
+                }
+                .frame(maxWidth: .infinity, minHeight: 68)
+                .foregroundStyle(BabyPalette.accent)
+                .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            }
+        }
+    }
+}

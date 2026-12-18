@@ -51,7 +51,7 @@ struct ParentView: View {
                     .font(.headline)
                     .foregroundStyle(BabyPalette.fg)
                     .frame(width: 44, height: 44)
-                    .background(BabyPalette.surface, in: Circle())
+                    .plainGlassPill(interactive: true, fallbackFill: BabyPalette.surface)
             }
             .accessibilityLabel(L10n.tr("back"))
 
@@ -69,7 +69,7 @@ struct ParentView: View {
                         .font(.headline)
                         .foregroundStyle(BabyPalette.fg)
                         .frame(width: 44, height: 44)
-                        .background(BabyPalette.surface, in: Circle())
+                        .plainGlassPill(interactive: true, fallbackFill: BabyPalette.surface)
                 }
                 .accessibilityLabel(L10n.tr("picker_add"))
 
@@ -80,7 +80,7 @@ struct ParentView: View {
                         .font(.headline)
                         .foregroundStyle(BabyPalette.fg)
                         .frame(width: 44, height: 44)
-                        .background(BabyPalette.surface, in: Circle())
+                        .plainGlassPill(interactive: true, fallbackFill: BabyPalette.surface)
                 }
                 .accessibilityLabel(L10n.tr("settings"))
             }
@@ -135,6 +135,10 @@ struct ParentView: View {
         .frame(maxWidth: .infinity)
         .padding(24)
         .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .strokeBorder(statusColor.opacity(0.22), lineWidth: 1)
+        )
     }
 
     private var howlBanner: some View {
@@ -172,7 +176,7 @@ struct ParentView: View {
                     .foregroundStyle(BabyPalette.muted)
             }
             .padding(16)
-            .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .plainGlassSurface(cornerRadius: 18, fallbackFill: BabyPalette.surface)
         }
         .buttonStyle(.plain)
     }
@@ -194,7 +198,7 @@ struct ParentView: View {
                     .foregroundStyle(BabyPalette.muted)
             }
             .padding(16)
-            .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .plainGlassSurface(cornerRadius: 18, fallbackFill: BabyPalette.surface)
         }
         .buttonStyle(.plain)
     }

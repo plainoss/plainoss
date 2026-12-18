@@ -16,8 +16,24 @@ public struct SignalEvent: Sendable {
     }
 }
 
+/// Abstract WebSocket signaling seam for deterministic testing.
+public protocol SignalSocketServing: Actor {
+    var isConnected: Bool { get }
+    func connect(
+        roomId: String,
+        deviceId: String,
+        key: DeviceKey,
+        listening: Bool,
+        onEvent: @escaping @Sendable (SignalEvent) -> Void,
+        onStateChange: @escaping @Sendable (Bool) -> Void
+    ) throws
+    func sendSealed(type: String, to peerId: String, box: String) async throws
+    func sendLeave() async
+    func disconnect()
+}
+
 /// Async WebSocket signaling client compatible with `apps/baby-monitor-signal` (`bm-ws-v2`).
-public actor SignalWebSocketClient {
+public actor SignalWebSocketClient: SignalSocketServing {
     public let baseURL: URL
     private let session: URLSession
     private var task: URLSessionWebSocketTask?

@@ -155,11 +155,71 @@ public struct CreateRoomRequest: Codable, Sendable {
     public let ts: Int64
     public let nonce: String
     public let sig: String
+
+    public init(roomId: String, device: DeviceInfo, claimToken: String, ts: Int64, nonce: String, sig: String) {
+        self.roomId = roomId
+        self.device = device
+        self.claimToken = claimToken
+        self.ts = ts
+        self.nonce = nonce
+        self.sig = sig
+    }
 }
 
-public struct CreateRoomResponse: Codable, Sendable {
+public struct CreateRoomResponse: Codable, Equatable, Sendable {
     public let roomId: String
     public let expiresAt: Int64
+
+    public init(roomId: String, expiresAt: Int64) {
+        self.roomId = roomId
+        self.expiresAt = expiresAt
+    }
+}
+
+public struct IssueCodeRequest: Codable, Sendable {
+    public let roomId: String
+    public let secret: String
+    public let deviceId: String
+    public let ts: Int64
+    public let nonce: String
+    public let sig: String
+
+    public init(roomId: String, secret: String, deviceId: String, ts: Int64, nonce: String, sig: String) {
+        self.roomId = roomId
+        self.secret = secret
+        self.deviceId = deviceId
+        self.ts = ts
+        self.nonce = nonce
+        self.sig = sig
+    }
+}
+
+public struct IssueCodeResponse: Codable, Equatable, Sendable {
+    public let code: String
+    public let expiresAt: Int64
+
+    public init(code: String, expiresAt: Int64) {
+        self.code = code
+        self.expiresAt = expiresAt
+    }
+}
+
+public struct ClaimCodeRequest: Codable, Sendable {
+    public let code: String
+
+    public init(code: String) {
+        self.code = code
+    }
+}
+
+public struct ClaimCodeResponse: Codable, Equatable, Sendable {
+    public let roomId: String
+    public let secret: String
+
+    public init(roomId: String, secret: String) {
+        self.roomId = roomId
+        self.secret = secret
+    }
 }
 
 public struct JoinRequest: Codable, Sendable {
@@ -169,6 +229,41 @@ public struct JoinRequest: Codable, Sendable {
     public let ts: Int64
     public let nonce: String
     public let sig: String
+
+    public init(claimToken: String, device: DeviceInfo, proof: String, ts: Int64, nonce: String, sig: String) {
+        self.claimToken = claimToken
+        self.device = device
+        self.proof = proof
+        self.ts = ts
+        self.nonce = nonce
+        self.sig = sig
+    }
+}
+
+public struct JoinResponse: Codable, Equatable, Sendable {
+    public let pending: Bool
+    public let expiresAt: Int64
+
+    public init(pending: Bool, expiresAt: Int64) {
+        self.pending = pending
+        self.expiresAt = expiresAt
+    }
+}
+
+public struct ApproveDeviceRequest: Codable, Sendable {
+    public let pub: String
+    public let deviceId: String
+    public let ts: Int64
+    public let nonce: String
+    public let sig: String
+
+    public init(pub: String, deviceId: String, ts: Int64, nonce: String, sig: String) {
+        self.pub = pub
+        self.deviceId = deviceId
+        self.ts = ts
+        self.nonce = nonce
+        self.sig = sig
+    }
 }
 
 public struct PushTokenRequest: Codable, Sendable {
@@ -178,13 +273,34 @@ public struct PushTokenRequest: Codable, Sendable {
     public let ts: Int64
     public let nonce: String
     public let sig: String
+
+    public init(deviceId: String, token: String, sandbox: Bool, ts: Int64, nonce: String, sig: String) {
+        self.deviceId = deviceId
+        self.token = token
+        self.sandbox = sandbox
+        self.ts = ts
+        self.nonce = nonce
+        self.sig = sig
+    }
 }
 
-public struct DevicesResponse: Codable, Sendable {
+public struct DevicesResponse: Codable, Equatable, Sendable {
     public let devices: [RoomDevice]?
     public let pending: Bool?
     public let expiresAt: Int64?
     public let serverTime: Int64?
+
+    public init(
+        devices: [RoomDevice]? = nil,
+        pending: Bool? = nil,
+        expiresAt: Int64? = nil,
+        serverTime: Int64? = nil
+    ) {
+        self.devices = devices
+        self.pending = pending
+        self.expiresAt = expiresAt
+        self.serverTime = serverTime
+    }
 }
 
 public struct RelayEnvelope: Codable, Sendable {

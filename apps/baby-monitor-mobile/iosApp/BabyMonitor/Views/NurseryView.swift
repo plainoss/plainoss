@@ -58,7 +58,7 @@ struct NurseryView: View {
                     .font(.headline)
                     .foregroundStyle(BabyPalette.fg)
                     .frame(width: 44, height: 44)
-                    .background(BabyPalette.surface, in: Circle())
+                    .plainGlassPill(interactive: true, fallbackFill: BabyPalette.surface)
             }
             .accessibilityLabel(L10n.tr("back"))
 
@@ -75,7 +75,7 @@ struct NurseryView: View {
                     .font(.headline)
                     .foregroundStyle(BabyPalette.accent)
                     .frame(width: 44, height: 44)
-                    .background(BabyPalette.surface, in: Circle())
+                    .plainGlassPill(interactive: true, fallbackFill: BabyPalette.surface)
             }
             .accessibilityLabel(L10n.tr("picker_add"))
         }
@@ -147,6 +147,10 @@ struct NurseryView: View {
         }
         .padding(16)
         .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .strokeBorder(BabyPalette.divider, lineWidth: 1)
+        )
     }
 
     private var infoBadges: some View {
@@ -161,7 +165,7 @@ struct NurseryView: View {
             .foregroundStyle(model.batteryPercent < 20 ? BabyPalette.warn : BabyPalette.muted)
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
-            .background(BabyPalette.surface, in: Capsule())
+            .plainGlassPill(fallbackFill: BabyPalette.surface)
 
             if model.isListening {
                 Label(L10n.tr("nursery_no_parent"), systemImage: "person.wave.2")
@@ -169,7 +173,7 @@ struct NurseryView: View {
                     .foregroundStyle(BabyPalette.muted)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
-                    .background(BabyPalette.surface, in: Capsule())
+                    .plainGlassPill(fallbackFill: BabyPalette.surface)
             }
         }
     }

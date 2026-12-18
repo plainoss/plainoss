@@ -1,0 +1,157 @@
+import AVFoundation
+import SwiftUI
+import UIKit
+
+/// Live camera QR code scanner. Shows a clear fallback explanation on the simulator or when camera access is denied.
+final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
+    private let onCode: (String) -> Void
+    private let session = AVCaptureSession()
+    private let sessionQueue = DispatchQueue(label: "app.plainoss.babymonitor.scanner")
+    private var previewLayer: AVCaptureVideoPreviewLayer?
+    private var lastCode: String?
+    private var lastCodeAt = Date.distantPast
+    private var disposed = false
+    private var observers: [NSObjectProtocol] = []
+
+    init(onCode: @escaping (String) -> Void) {
+        self.onCode = onCode
+        super.init(frame: .zero)
+        backgroundColor = .black
+        clipsToBounds = true
+        setUp()
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
+
+    private func setUp() {
+        #if targetEnvironment(simulator)
+        showMessage(L10n.tr("scan_need_camera"))
+        #else
+        switch AVCaptureDevice.authorizationStatus(for: .video) {
+        case .authorized:
+            configure()
+        case .notDetermined:
+            AVCaptureDevice.requestAccess(for: .video) { [weak self] granted in
+                Task { @MainActor in
+                    guard let self, !self.disposed else { return }
+                    if granted { self.configure() } else { self.showDenied() }
+                }
+            }
+        default:
+            showDenied()
+        }
+        #endif
+    }
+
+    private func showDenied() {
+        showMessage(L10n.tr("scan_need_camera"))
+    }
+
+    private func configure() {
+        guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back)
+            ?? AVCaptureDevice.default(for: .video),
+              let input = try? AVCaptureDeviceInput(device: device) else {
+            showMessage(L10n.tr("scan_need_camera"))
+            return
+        }
+        let output = AVCaptureMetadataOutput()
+        session.beginConfiguration()
+        session.sessionPreset = .high
+        guard session.canAddInput(input), session.canAddOutput(output) else {
+            session.commitConfiguration()
+            showMessage(L10n.tr("scan_need_camera"))
+            return
+        }
+        session.addInput(input)
+        session.addOutput(output)
+        output.setMetadataObjectsDelegate(self, queue: .main)
+        output.metadataObjectTypes = output.availableMetadataObjectTypes.contains(.qr) ? [.qr] : []
+        session.commitConfiguration()
+
+        let layer = AVCaptureVideoPreviewLayer(session: session)
+        layer.videoGravity = .resizeAspectFill
+        self.layer.insertSublayer(layer, at: 0)
+        previewLayer = layer
+        setNeedsLayout()
+
+        let center = NotificationCenter.default
+        let captureSession = session
+        observers.append(center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.sessionQueue.async { captureSession.stopRunning() }
+        })
+        observers.append(center.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { [weak self] _ in
+            guard let self, !self.disposed else { return }
+            self.sessionQueue.async { captureSession.startRunning() }
+        })
+        sessionQueue.async { captureSession.startRunning() }
+    }
+
+    private func showMessage(_ text: String) {
+        let label = UILabel()
+        label.text = text
+        label.textColor = UIColor(white: 1, alpha: 0.85)
+        label.font = .preferredFont(forTextStyle: .subheadline)
+        label.adjustsFontForContentSizeCategory = true
+        label.numberOfLines = 0
+        label.textAlignment = .center
+        label.translatesAutoresizingMaskIntoConstraints = false
+        backgroundColor = UIColor(red: 0x1F / 255, green: 0x21 / 255, blue: 0x42 / 255, alpha: 1)
+        addSubview(label)
+        NSLayoutConstraint.activate([
+            label.centerXAnchor.constraint(equalTo: centerXAnchor),
+            label.centerYAnchor.constraint(equalTo: centerYAnchor),
+            label.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor, constant: 20),
+            label.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -20),
+        ])
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        previewLayer?.frame = bounds
+    }
+
+    nonisolated func metadataOutput(
+        _ output: AVCaptureMetadataOutput,
+        didOutput metadataObjects: [AVMetadataObject],
+        from connection: AVCaptureConnection
+    ) {
+        guard let code = metadataObjects.lazy
+            .compactMap({ $0 as? AVMetadataMachineReadableCodeObject })
+            .first(where: { $0.type == .qr })?.stringValue else {
+            return
+        }
+        Task { @MainActor [weak self] in
+            guard let self, !self.disposed else { return }
+            let now = Date()
+            if code == self.lastCode && now.timeIntervalSince(self.lastCodeAt) < 1.5 { return }
+            self.lastCode = code
+            self.lastCodeAt = now
+            self.onCode(code)
+        }
+    }
+
+    func dispose() {
+        disposed = true
+        observers.forEach { NotificationCenter.default.removeObserver($0) }
+        observers.removeAll()
+        let captureSession = session
+        sessionQueue.async {
+            if captureSession.isRunning { captureSession.stopRunning() }
+        }
+    }
+}
+
+struct QrScannerRepresentable: UIViewRepresentable {
+    let onCode: (String) -> Void
+
+    func makeUIView(context: Context) -> QrScannerView {
+        QrScannerView(onCode: onCode)
+    }
+
+    func updateUIView(_ uiView: QrScannerView, context: Context) {}
+
+    static func dismantleUIView(_ uiView: QrScannerView, coordinator: ()) {
+        uiView.dispose()
+    }
+}

@@ -1,0 +1,116 @@
+{
+  "description": "YAMNet 521-class SoundCategories precedence and rounding vectors.",
+  "classes": 521,
+  "present": 0.2,
+  "cryingIndices": [19, 20],
+  "babySoundIndices": [4, 14, 15, 21, 22, 1, 10, 29, 66],
+  "cases": [
+    {
+      "name": "empty_is_quiet",
+      "scores": {},
+      "expectedHeard": "QUIET",
+      "expectedCry": 0.0,
+      "expectedBaby": 0.0
+    },
+    {
+      "name": "fan_background_is_quiet",
+      "scores": {
+        "406": 0.9,
+        "514": 0.7
+      },
+      "expectedHeard": "QUIET",
+      "expectedCry": 0.0,
+      "expectedBaby": 0.0
+    },
+    {
+      "name": "crying_beats_music",
+      "scores": {
+        "20": 0.22,
+        "132": 0.95
+      },
+      "expectedHeard": "CRYING",
+      "expectedCry": 0.22,
+      "expectedBaby": 0.0
+    },
+    {
+      "name": "speech_is_talking",
+      "scores": {
+        "0": 0.6
+      },
+      "expectedHeard": "TALKING",
+      "expectedCry": 0.0,
+      "expectedBaby": 0.0
+    },
+    {
+      "name": "babbling_is_baby",
+      "scores": {
+        "4": 0.45
+      },
+      "expectedHeard": "BABY",
+      "expectedCry": 0.0,
+      "expectedBaby": 0.45
+    },
+    {
+      "name": "lullaby_is_music",
+      "scores": {
+        "132": 0.55
+      },
+      "expectedHeard": "MUSIC",
+      "expectedCry": 0.0,
+      "expectedBaby": 0.0
+    },
+    {
+      "name": "snoring_is_breathing",
+      "scores": {
+        "38": 0.35
+      },
+      "expectedHeard": "BREATHING",
+      "expectedCry": 0.0,
+      "expectedBaby": 0.0
+    },
+    {
+      "name": "cough_is_coughing",
+      "scores": {
+        "42": 0.4
+      },
+      "expectedHeard": "COUGHING",
+      "expectedCry": 0.0,
+      "expectedBaby": 0.0
+    },
+    {
+      "name": "door_is_noise",
+      "scores": {
+        "354": 0.65
+      },
+      "expectedHeard": "NOISE",
+      "expectedCry": 0.0,
+      "expectedBaby": 0.0
+    }
+  ],
+  "roundScore": [
+    {
+      "input": 0.0,
+      "expected": 0.0
+    },
+    {
+      "input": 0.02,
+      "expected": 0.0
+    },
+    {
+      "input": 0.03,
+      "expected": 0.05
+    },
+    {
+      "input": 0.23,
+      "expected": 0.25
+    },
+    {
+      "input": 1.2,
+      "expected": 1.0
+    },
+    {
+      "input": -0.1,
+      "expected": 0.0
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "description": "Deterministic pairing, KDF, ChaCha20, Box seal/open, and canonical signing string vectors.",
+  "chacha20": {
+    "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+    "nonce": "AAECAwQFBgcICQoL",
+    "counter": 1,
+    "plaintext": "UGxhaW5PU1MgQmFieSBNb25pdG9yIHYx",
+    "ciphertext": "2ZdpaUdY9hOXwV6R4T1DDKcZxogjVNuI"
+  },
+  "pairing": {
+    "roomId": "AAECAwQFBgcICQoLDA0ODw",
+    "secret": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+    "deviceId": "EBESExQVFhcYGRobHB0eHw",
+    "pub": "BAABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8",
+    "payload": "bm1:AAECAwQFBgcICQoLDA0ODw.AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+    "link": "https://babymonitor.plainoss.app/p#bm1:AAECAwQFBgcICQoLDA0ODw.AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+    "claimToken": "pLEQtVR_pWuP_08faD3XfTIWKZaQ7lp0c9GZB3-5paM",
+    "pairKey": "2HVW6UCg_KwV0p_lIJ_5MJ0ZMrRwaq3SpSYmbfvTEIE",
+    "joinProof": "WIYWlQRIVgmtciEueGq15O5BzLATcaXOB1Nqxv3jD-c",
+    "checkNumber": "4907",
+    "codeNormalization": [
+      {
+        "input": "123 456",
+        "normalized": "123456",
+        "formatted": "123 456"
+      },
+      {
+        "input": "12a-34b5678",
+        "normalized": "123456",
+        "formatted": "123 456"
+      },
+      {
+        "input": "9876",
+        "normalized": "9876",
+        "formatted": "9876"
+      }
+    ]
+  },
+  "box": {
+    "pairKey": "2HVW6UCg_KwV0p_lIJ_5MJ0ZMrRwaq3SpSYmbfvTEIE",
+    "direction": "b2p",
+    "encKey": "XBIr7JvevnFqxArhLdbCZTNq3pw8d53-olJyXyvTeGo",
+    "macKey": "gsz6L4d-45RGUmdu6bF57iMYU9HzYHtcpJUax--jQR8",
+    "p2bEncKey": "lt6wmcI_z041OyddnQ7_SNMyBqh6FY9BfKb5nNh4qhM",
+    "p2bMacKey": "tfbRE06CFnys4inOzXJVBM_vnXszKhdHIz4HyiS8460",
+    "type": "status",
+    "rx": "EBESExQVFhcYGRobHB0eHw",
+    "epoch": "AQIDBAUGBwg",
+    "counter": 42,
+    "plaintextUtf8": "{\"state\":\"quiet\",\"heard\":\"quiet\"}",
+    "sealed": "ARAREhMUFRYXGBkaGxwdHh8BAgMEBQYHCAAAACqqYBeSIiM9LoeTQd29ye57ZhOD3xNOuGLafYlnjFi9PEP1dUfQCu-0uxXEw-Vaaqzh"
+  },
+  "signingStrings": {
+    "ts": 1765000000000,
+    "nonce": "ZGVmZ2hpamtsbW5vcHFycw",
+    "targetId": "ICEiIyQlJicoKSorLC0uLw",
+    "targetPub": "BEBBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn8",
+    "create": "bm-create-v1|AAECAwQFBgcICQoLDA0ODw|EBESExQVFhcYGRobHB0eHw|1765000000000|ZGVmZ2hpamtsbW5vcHFycw|pLEQtVR_pWuP_08faD3XfTIWKZaQ7lp0c9GZB3-5paM",
+    "code": "bm-code-v1|AAECAwQFBgcICQoLDA0ODw|EBESExQVFhcYGRobHB0eHw|1765000000000|ZGVmZ2hpamtsbW5vcHFycw|AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+    "join": "bm-join-v1|AAECAwQFBgcICQoLDA0ODw|EBESExQVFhcYGRobHB0eHw|1765000000000|ZGVmZ2hpamtsbW5vcHFycw|pLEQtVR_pWuP_08faD3XfTIWKZaQ7lp0c9GZB3-5paM|WIYWlQRIVgmtciEueGq15O5BzLATcaXOB1Nqxv3jD-c",
+    "approve": "bm-approve-v1|AAECAwQFBgcICQoLDA0ODw|EBESExQVFhcYGRobHB0eHw|1765000000000|ZGVmZ2hpamtsbW5vcHFycw|ICEiIyQlJicoKSorLC0uLw|BEBBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn8",
+    "delete": "bm-delete-v1|AAECAwQFBgcICQoLDA0ODw|EBESExQVFhcYGRobHB0eHw|1765000000000|ZGVmZ2hpamtsbW5vcHFycw|ICEiIyQlJicoKSorLC0uLw",
+    "devices": "bm-devices-v1|AAECAwQFBgcICQoLDA0ODw|EBESExQVFhcYGRobHB0eHw|1765000000000|ZGVmZ2hpamtsbW5vcHFycw",
+    "wsListening": "bm-ws-v2|AAECAwQFBgcICQoLDA0ODw|EBESExQVFhcYGRobHB0eHw|1765000000000|ZGVmZ2hpamtsbW5vcHFycw|1",
+    "wsIdle": "bm-ws-v2|AAECAwQFBgcICQoLDA0ODw|EBESExQVFhcYGRobHB0eHw|1765000000000|ZGVmZ2hpamtsbW5vcHFycw|0"
+  }
+}

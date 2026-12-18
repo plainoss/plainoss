@@ -1,0 +1,54 @@
+{
+  "description": "Wire JSON shape parity vectors for signaling and sealed peer messages.",
+  "relaySenders": {
+    "hello": ["baby", "parent"],
+    "offer": ["parent"],
+    "answer": ["baby"],
+    "ice": ["baby", "parent"],
+    "hangup": ["baby", "parent"],
+    "status": ["baby"],
+    "alert": ["baby"],
+    "alert_end": ["baby"],
+    "cmd": ["parent"],
+    "settings": ["parent"],
+    "bye": ["baby", "parent"]
+  },
+  "unlimitedTypes": ["leave", "alert", "alert_end", "bye"],
+  "alertModes": ["crying", "baby", "any"],
+  "sessionStates": ["quiet", "stirring", "alert"],
+  "heardCategories": [
+    "quiet",
+    "crying",
+    "baby",
+    "talking",
+    "music",
+    "breathing",
+    "coughing",
+    "noise"
+  ],
+  "samples": {
+    "statusPayload": {
+      "state": "quiet",
+      "heard": "quiet",
+      "battery": 84,
+      "charging": true,
+      "camera": false,
+      "nightLight": false,
+      "alertMode": "crying",
+      "ts": 1765000000000
+    },
+    "alertPayload": {
+      "id": "alert-1",
+      "kind": "cry",
+      "ts": 1765000000000
+    },
+    "pushTokenRequest": {
+      "deviceId": "EBESExQVFhcYGRobHB0eHw",
+      "token": "aabbccddaabbccddaabbccddaabbccddaabbccddaabbccddaabbccddaabbccdd",
+      "sandbox": false,
+      "ts": 1765000000000,
+      "nonce": "ZGVmZ2hpamtsbW5vcHFycw",
+      "sig": "sig"
+    }
+  }
+}

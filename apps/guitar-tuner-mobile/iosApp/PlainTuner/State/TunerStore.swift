@@ -172,7 +172,8 @@ final class TunerStore {
                         }
 
                         await MainActor.run { [weak self] in
-                            self?.receiveReading(reading, at: now)
+                            guard let self, self.listenTask != nil, !Task.isCancelled else { return }
+                            self.receiveReading(reading, at: now)
                         }
                     }
                     return
@@ -181,7 +182,8 @@ final class TunerStore {
                 } catch {
                     if restarts >= Self.maxAudioRestarts {
                         await MainActor.run { [weak self] in
-                            self?.markMicUnavailable()
+                            guard let self, self.listenTask != nil, !Task.isCancelled else { return }
+                            self.markMicUnavailable()
                         }
                         return
                     }

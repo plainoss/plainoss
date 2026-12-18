@@ -58,6 +58,35 @@ final class TunerCoreTests: XCTestCase {
             TunerDisplayMath.resolveReadingA11y(reading: inTuneReading, naming: .english),
             .inTune(noteName: "E2")
         )
+
+        XCTAssertEqual(TunerDisplayMath.listeningDotLevel(levelDb: -80), 0, accuracy: 1e-6)
+        XCTAssertEqual(TunerDisplayMath.listeningDotLevel(levelDb: 0), 1, accuracy: 1e-6)
+        XCTAssertEqual(TunerDisplayMath.fieldAccentAlpha(reading: inTuneReading), 0.55, accuracy: 1e-6)
+        XCTAssertEqual(TunerDisplayMath.fieldLevelOffset(reading: TunerReading(hasSignal: true, cents: -10)), 26, accuracy: 1e-6)
+        XCTAssertEqual(
+            TunerDisplayMath.resolveHint(
+                reading: TunerReading(hasSignal: true, noteMidi: 40, cents: 120, state: .sharp),
+                tuning: Tunings.default,
+                mode: .auto,
+                selected: 0,
+                lockedCurrent: false,
+                allDone: false,
+                naming: .english
+            ),
+            .tooHigh(semitones: 1)
+        )
+        XCTAssertEqual(
+            TunerDisplayMath.resolveHint(
+                reading: TunerReading(hasSignal: true, noteMidi: 40, cents: -120, state: .flat),
+                tuning: Tunings.default,
+                mode: .auto,
+                selected: 0,
+                lockedCurrent: false,
+                allDone: false,
+                naming: .english
+            ),
+            .farLow(semitones: 1)
+        )
     }
 
     func testTuningPresetsAndEngineClearProgress() {

@@ -178,11 +178,12 @@ struct SettingsView: View {
                     }
                 }
 
+                let displayTitle = TunerStrings.localized("set_display")
                 settingBlock(
-                    title: TunerStrings.localized("set_display"),
+                    title: displayTitle,
                     description: nil
                 ) {
-                    Picker("", selection: Binding(
+                    Picker(displayTitle, selection: Binding(
                         get: { settings.style },
                         set: { onAction(.setDisplayStyle($0)) }
                     )) {
@@ -192,13 +193,15 @@ struct SettingsView: View {
                         Text(TunerStrings.localized("style_trace")).tag(DisplayStyle.trace)
                     }
                     .pickerStyle(.segmented)
+                    .labelsHidden()
                 }
 
+                let precisionTitle = TunerStrings.localized("set_precision")
                 settingBlock(
-                    title: TunerStrings.localized("set_precision"),
+                    title: precisionTitle,
                     description: nil
                 ) {
-                    Picker("", selection: Binding(
+                    Picker(precisionTitle, selection: Binding(
                         get: { settings.toleranceCents },
                         set: { onAction(.setTolerance($0)) }
                     )) {
@@ -207,6 +210,7 @@ struct SettingsView: View {
                         }
                     }
                     .pickerStyle(.segmented)
+                    .labelsHidden()
                 }
 
                 toggleRow(
@@ -247,8 +251,9 @@ struct SettingsView: View {
                     )
                 )
 
-                settingBlock(title: TunerStrings.localized("set_tone"), description: nil) {
-                    Picker("", selection: Binding(
+                let toneTitle = TunerStrings.localized("set_tone")
+                settingBlock(title: toneTitle, description: nil) {
+                    Picker(toneTitle, selection: Binding(
                         get: { settings.tone },
                         set: { onAction(.setToneKind($0)) }
                     )) {
@@ -256,10 +261,12 @@ struct SettingsView: View {
                         Text(TunerStrings.localized("tone_sine")).tag(ToneKind.sine)
                     }
                     .pickerStyle(.segmented)
+                    .labelsHidden()
                 }
 
-                settingBlock(title: TunerStrings.localized("set_naming"), description: nil) {
-                    Picker("", selection: Binding(
+                let namingTitle = TunerStrings.localized("set_naming")
+                settingBlock(title: namingTitle, description: nil) {
+                    Picker(namingTitle, selection: Binding(
                         get: { settings.naming },
                         set: { onAction(.setNoteNaming($0)) }
                     )) {
@@ -268,6 +275,7 @@ struct SettingsView: View {
                         Text(TunerStrings.localized("naming_solfege")).tag(NoteNaming.solfege)
                     }
                     .pickerStyle(.segmented)
+                    .labelsHidden()
                 }
 
                 toggleRow(
@@ -279,8 +287,9 @@ struct SettingsView: View {
                     )
                 )
 
-                settingBlock(title: TunerStrings.localized("set_theme"), description: nil) {
-                    Picker("", selection: Binding(
+                let themeTitle = TunerStrings.localized("set_theme")
+                settingBlock(title: themeTitle, description: nil) {
+                    Picker(themeTitle, selection: Binding(
                         get: { settings.theme },
                         set: { onAction(.setTheme($0)) }
                     )) {
@@ -290,6 +299,7 @@ struct SettingsView: View {
                         Text(TunerStrings.localized("theme_black")).tag(ThemeChoice.black)
                     }
                     .pickerStyle(.segmented)
+                    .labelsHidden()
                 }
 
                 Text(TunerStrings.localized("about"))
@@ -391,6 +401,7 @@ struct CustomTuningView: View {
                         .textFieldStyle(.roundedBorder)
                         .submitLabel(.done)
                         .focused($nameFocused)
+                        .onSubmit { nameFocused = false }
                         .onChange(of: name) { _, updated in
                             let clean = TunerDisplayMath.sanitizeCustomTuningName(updated)
                             if clean != updated { name = clean }
@@ -457,6 +468,7 @@ struct CustomTuningView: View {
             .padding(20)
             .readableWidth()
         }
+        .scrollDismissesKeyboard(.interactively)
         .contentShape(Rectangle())
         .onTapGesture { nameFocused = false }
         .background(colors.background.ignoresSafeArea())

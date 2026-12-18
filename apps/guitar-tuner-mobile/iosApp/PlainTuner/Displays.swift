@@ -146,7 +146,7 @@ struct HintSlotView: View {
             .font(.system(size: effectiveSize, weight: .bold))
             .foregroundStyle(color)
             .multilineTextAlignment(.center)
-            .lineLimit(2)
+            .lineLimit(3)
             .minimumScaleFactor(0.58)
             .frame(maxWidth: .infinity, minHeight: effectiveLineHeight * 2, maxHeight: effectiveLineHeight * 2, alignment: .top)
             .padding(.horizontal, 16)

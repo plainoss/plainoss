@@ -4,25 +4,40 @@ import SwiftUI
 import TunerCore
 import XCTest
 @testable import PlainTuner
+import AVFoundation
 
 private final class FakeAudioInput: AudioCapturing, @unchecked Sendable {
     let sampleRate: Int
-    private let lock = OSAllocatedUnfairLock<AsyncThrowingStream<[Float], Error>.Continuation?>(initialState: nil)
-    private(set) var startCount = 0
+    private let lock = OSAllocatedUnfairLock<(AsyncThrowingStream<[Float], Error>.Continuation?, [Error])>(initialState: (nil, []))
+    private let startLock = OSAllocatedUnfairLock<Int>(initialState: 0)
 
-    init(sampleRate: Int = 48_000) {
+    var startCount: Int {
+        startLock.withLockUnchecked { $0 }
+    }
+
+    init(sampleRate: Int = 48_000, queuedErrors: [Error] = []) {
         self.sampleRate = sampleRate
+        lock.withLockUnchecked { $0.1 = queuedErrors }
     }
 
     func samples(chunkSize: Int) -> AsyncThrowingStream<[Float], Error> {
-        startCount += 1
+        startLock.withLockUnchecked { $0 += 1 }
         return AsyncThrowingStream { continuation in
-            lock.withLockUnchecked { $0 = continuation }
+            let nextError: Error? = lock.withLockUnchecked { state in
+                if !state.1.isEmpty {
+                    return state.1.removeFirst()
+                }
+                state.0 = continuation
+                return nil
+            }
+            if let nextError {
+                continuation.finish(throwing: nextError)
+            }
         }
     }
 
     func push(_ samples: [Float], chunkSize: Int = 1024) {
-        let cont = lock.withLockUnchecked { $0 }
+        let cont = lock.withLockUnchecked { $0.0 }
         var idx = 0
         while idx + chunkSize <= samples.count {
             cont?.yield(Array(samples[idx..<(idx + chunkSize)]))
@@ -31,9 +46,9 @@ private final class FakeAudioInput: AudioCapturing, @unchecked Sendable {
     }
 
     func finish() {
-        let cont = lock.withLockUnchecked { current -> AsyncThrowingStream<[Float], Error>.Continuation? in
-            let old = current
-            current = nil
+        let cont = lock.withLockUnchecked { state -> AsyncThrowingStream<[Float], Error>.Continuation? in
+            let old = state.0
+            state.0 = nil
             return old
         }
         cont?.finish()
@@ -327,11 +342,119 @@ final class PlainTunerTests: XCTestCase {
         }.value
         let player = IosTonePlayer()
         player.play(ToneSynth.sine(hz: 440.0, sampleRate: player.sampleRate, seconds: 0.1))
+        try await Task.sleep(for: .milliseconds(50))
+        // Simulate hardware route change invalidating the cached AVAudioEngine, then play again.
+        NotificationCenter.default.post(name: .AVAudioEngineConfigurationChange, object: nil)
         player.play(ToneSynth.pluck(hz: 110.0, sampleRate: player.sampleRate, seconds: 0.1))
         try await Task.sleep(for: .milliseconds(100))
         player.stop()
         IosAudioSession.deactivate()
         try await Task.sleep(for: .milliseconds(50))
+    }
+
+    @MainActor
+    func testAudioRestartRecoveryAndMicUnavailableRetry() async throws {
+        let suiteName = "app.plainoss.tuner.tests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        // 3 consecutive transient errors auto-recover on the 4th attempt (restarts 0,1,2 -> 3rd retry succeeds)
+        let recoveringAudio = FakeAudioInput(queuedErrors: [
+            AudioInputError.routeChanged,
+            AudioInputError.routeChanged,
+            AudioInputError.routeChanged,
+        ])
+        let store1 = TunerStore(
+            audio: recoveringAudio,
+            tones: FakeTonePlayer(),
+            settingsStore: UserDefaultsSettingsStore(defaults: defaults),
+            hapticOnLock: {}
+        )
+        store1.startListening()
+        for _ in 0..<60 where recoveringAudio.startCount < 4 {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        XCTAssertEqual(recoveringAudio.startCount, 4)
+        XCTAssertEqual(store1.state.problem, .none)
+        store1.stopListening()
+
+        // 4 consecutive errors exhaust maxAudioRestarts (3) and surface .micUnavailable
+        let failingAudio = FakeAudioInput(queuedErrors: [
+            AudioInputError.unavailable,
+            AudioInputError.unavailable,
+            AudioInputError.unavailable,
+            AudioInputError.unavailable,
+        ])
+        let store2 = TunerStore(
+            audio: failingAudio,
+            tones: FakeTonePlayer(),
+            settingsStore: UserDefaultsSettingsStore(defaults: defaults),
+            hapticOnLock: {}
+        )
+        store2.startListening()
+        for _ in 0..<80 where store2.state.problem == .none {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        XCTAssertEqual(store2.state.problem, .micUnavailable)
+
+        // Manual retry clears .micUnavailable and resumes listening
+        store2.startListening()
+        for _ in 0..<40 where failingAudio.startCount < 5 {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        XCTAssertEqual(store2.state.problem, .none)
+        XCTAssertEqual(failingAudio.startCount, 5)
+        store2.stopListening()
+    }
+
+    func testAllHintsStrobeAndA11yStringsResolveCleanly() {
+        let hints: [TunerHint] = [
+            .tooNoisy,
+            .chromaticIdle,
+            .allDone,
+            .playString(stringNumber: 6, noteName: "E2"),
+            .playAny,
+            .notAString(heardNoteName: "C4"),
+            .otherString(stringNumber: 5, noteName: "A2"),
+            .tooHigh(semitones: 2),
+            .farLow(semitones: 3),
+            .inTune,
+            .hold,
+            .tuneUp,
+            .tuneDown,
+        ]
+        for hint in hints {
+            let text = TunerStrings.hintText(hint)
+            XCTAssertFalse(text.isEmpty)
+            XCTAssertFalse(text.contains("%"), "Unresolved format in hint \(hint): \(text)")
+        }
+
+        let strobeHints: [StrobeHint] = [.still, .driftLeft, .driftRight, .base(.hold)]
+        for sh in strobeHints {
+            let text = TunerStrings.strobeHintText(sh)
+            XCTAssertFalse(text.isEmpty)
+            XCTAssertFalse(text.contains("%"), "Unresolved format in strobeHint \(sh): \(text)")
+        }
+
+        let a11yCases: [ReadingA11y] = [
+            .noSignal,
+            .tooNoisy,
+            .unmatched(noteName: "C4"),
+            .otherString(noteName: "A2"),
+            .tooHigh(noteName: "E2", semitones: 2),
+            .inTune(noteName: "E2"),
+            .flat(noteName: "E2", roundedCents: 15),
+            .sharp(noteName: "E2", roundedCents: 20),
+        ]
+        for a11y in a11yCases {
+            let text = TunerStrings.readingA11yText(a11y, hint: .otherString(stringNumber: 5, noteName: "A2"))
+            XCTAssertFalse(text.isEmpty)
+            XCTAssertFalse(text.contains("%"), "Unresolved format in a11y \(a11y): \(text)")
+        }
+
+        XCTAssertFalse(TunerStrings.stringA11y(number: 6, noteName: "E2", done: false).contains("%"))
+        XCTAssertFalse(TunerStrings.stringA11y(number: 6, noteName: "E2", done: true).contains("%"))
+        XCTAssertFalse(TunerStrings.doneSubtitle(tuning: Tunings.default, a4: 440).contains("%"))
     }
 
     func testRealAudioInputStopIsIdempotentAndSafe() async {

@@ -333,6 +333,7 @@ struct TunerView: View {
                 Text(TunerStrings.localized("mode_chromatic")).tag(DetectMode.chromatic)
             }
             .pickerStyle(.segmented)
+            .labelsHidden()
             .frame(maxWidth: 400)
             .padding(.vertical, 6)
 
@@ -504,6 +505,8 @@ private struct DoneBannerView: View {
             Button(TunerStrings.localized("tune_again"), action: onAgain)
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(colors.tuned)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
         }
         .padding(.leading, 16)
         .padding(.trailing, 12)

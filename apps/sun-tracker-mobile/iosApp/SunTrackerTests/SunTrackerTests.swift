@@ -1,3 +1,4 @@
+@preconcurrency import CoreMotion
 import Foundation
 import PlainOssSnapshotTesting
 import PlainOssUI
@@ -5,6 +6,43 @@ import SunTrackerCore
 import SwiftUI
 import XCTest
 @testable import SunTracker
+
+@MainActor
+private final class FakeMotionBackend: MotionBackend {
+    var isDeviceMotionAvailable: Bool = true
+    private(set) var isDeviceMotionActive: Bool = false
+    var frames: CMAttitudeReferenceFrame = [.xTrueNorthZVertical, .xMagneticNorthZVertical, .xArbitraryCorrectedZVertical, .xArbitraryZVertical]
+    private(set) var startedFrames: [CMAttitudeReferenceFrame] = []
+    private(set) var stopCount: Int = 0
+    private var activeHandler: (@MainActor (MotionSample) -> Void)?
+
+    func availableAttitudeReferenceFrames() -> CMAttitudeReferenceFrame {
+        frames
+    }
+
+    func startDeviceMotionUpdates(
+        using frame: CMAttitudeReferenceFrame,
+        handler: @escaping @MainActor (MotionSample) -> Void
+    ) {
+        isDeviceMotionActive = true
+        startedFrames.append(frame)
+        activeHandler = handler
+    }
+
+    func stopDeviceMotionUpdates() {
+        isDeviceMotionActive = false
+        activeHandler = nil
+        stopCount += 1
+    }
+
+    func emit(_ sample: MotionSample) {
+        activeHandler?(sample)
+    }
+
+    func captureCurrentHandler() -> (@MainActor (MotionSample) -> Void)? {
+        activeHandler
+    }
+}
 
 @MainActor
 private final class FakePlaceLookup: PlaceLookingUp {
@@ -199,6 +237,194 @@ final class SunTrackerTests: XCTestCase {
                 XCTAssertFalse(SunStrings.guidancePhrase(phrase).isEmpty)
             }
         }
+    }
+
+    /// CoreMotion sample corresponding to holding the device upright facing reference North (heading = 0°, pitch = 0°).
+    /// With X=North, Y=West, Z=Up -> device (x=right=East, y=up=Up, z=out-of-screen=South):
+    /// ENU matrix = [1,0,0; 0,0,1; 0,-1,0] -> CoreMotion RM rows: (0, -1, 0), (0, 0, -1), (1, 0, 0)?
+    /// Wait: let's verify via `PoseMath.enuRotationFromCoreMotion`:
+    /// enu = [-m12, -m22, -m32,  m11, m21, m31,  m13, m23, m33]
+    /// For forward = -z_col = (0, 1, 0) (North) and right = x_col = (1, 0, 0) (East) and up = y_col = (0, 0, 1) (Up):
+    /// x_col = (r0, r3, r6) = (1, 0, 0) -> -m12=1, m11=0, m13=0
+    /// y_col = (r1, r4, r7) = (0, 0, 1) -> -m22=0, m21=0, m23=1
+    /// z_col = (r2, r5, r8) = (0, -1, 0) -> -m32=0, m31=-1, m33=0
+    private static let uprightFacingNorthSample = MotionSample(
+        m11: 0, m12: -1, m13: 0,
+        m21: 0, m22: 0, m23: 1,
+        m31: -1, m32: 0, m33: 0,
+        magneticCalibrationLow: false
+    )
+
+    func testMotionPoseSourceFallsBackToMagneticNorthWhenLocationDenied() {
+        let backend = FakeMotionBackend()
+        let source = MotionPoseSource(
+            backend: backend,
+            hasLocationAuthorization: { false },
+            trueNorthTimeout: .milliseconds(50)
+        )
+        // Sydney has strong positive declination (~+12.7° E in 2026)
+        source.updateLocation(latitude: sydney.point.latitude, longitude: sydney.point.longitude)
+        XCTAssertGreaterThan(source.declinationDegrees, 10.0)
+
+        source.start()
+        XCTAssertEqual(backend.startedFrames, [.xMagneticNorthZVertical])
+        XCTAssertEqual(source.activeReferenceFrame, .xMagneticNorthZVertical)
+        XCTAssertTrue(source.usingMagneticNorth)
+
+        backend.emit(Self.uprightFacingNorthSample)
+        let pose = try? XCTUnwrap(source.pose)
+        XCTAssertNotNil(pose)
+        if let pose {
+            // Heading should reflect WMM2025 declination applied to magnetic north (0° + declination)
+            let delta = wrap180(PoseMath.heading(pose) - source.declinationDegrees)
+            XCTAssertEqual(delta, 0.0, accuracy: 0.25)
+        }
+        source.stop()
+    }
+
+    func testMotionPoseSourceUsesTrueNorthWhenAuthorizedAndPrompt() async throws {
+        let backend = FakeMotionBackend()
+        let source = MotionPoseSource(
+            backend: backend,
+            hasLocationAuthorization: { true },
+            trueNorthTimeout: .milliseconds(80)
+        )
+        source.updateLocation(latitude: sydney.point.latitude, longitude: sydney.point.longitude)
+        source.start()
+
+        XCTAssertEqual(backend.startedFrames, [.xTrueNorthZVertical])
+        XCTAssertFalse(source.usingMagneticNorth)
+
+        // Emit promptly before timeout
+        backend.emit(Self.uprightFacingNorthSample)
+        try await Task.sleep(for: .milliseconds(140))
+
+        // Must stay on true north without triggering fallback or double-applying declination
+        XCTAssertEqual(backend.startedFrames, [.xTrueNorthZVertical])
+        XCTAssertEqual(source.activeReferenceFrame, .xTrueNorthZVertical)
+        XCTAssertFalse(source.usingMagneticNorth)
+        let pose = try XCTUnwrap(source.pose)
+        XCTAssertEqual(wrap180(PoseMath.heading(pose)), 0.0, accuracy: 0.25)
+        source.stop()
+    }
+
+    func testMotionPoseSourceFallsBackToMagneticNorthWhenTrueNorthStalls() async throws {
+        let backend = FakeMotionBackend()
+        let source = MotionPoseSource(
+            backend: backend,
+            hasLocationAuthorization: { true },
+            trueNorthTimeout: .milliseconds(60)
+        )
+        source.updateLocation(latitude: sydney.point.latitude, longitude: sydney.point.longitude)
+        source.start()
+
+        XCTAssertEqual(backend.startedFrames, [.xTrueNorthZVertical])
+        let staleTrueNorthHandler = backend.captureCurrentHandler()
+
+        // Wait for watchdog to detect stalled true-north callbacks and switch to magnetic north
+        try await Task.sleep(for: .milliseconds(150))
+
+        XCTAssertEqual(backend.startedFrames, [.xTrueNorthZVertical, .xMagneticNorthZVertical])
+        XCTAssertEqual(source.activeReferenceFrame, .xMagneticNorthZVertical)
+        XCTAssertTrue(source.usingMagneticNorth)
+
+        // Stale callback from the stopped true-north session must be ignored
+        staleTrueNorthHandler?(Self.uprightFacingNorthSample)
+        XCTAssertNil(source.pose)
+
+        // Active magnetic-north callback publishes pose with WMM2025 declination
+        backend.emit(Self.uprightFacingNorthSample)
+        let pose = try XCTUnwrap(source.pose)
+        let delta = wrap180(PoseMath.heading(pose) - source.declinationDegrees)
+        XCTAssertEqual(delta, 0.0, accuracy: 0.25)
+        source.stop()
+    }
+
+    func testMotionPoseSourceStopCancelsPendingWatchdogAndFrameSelectionDegrades() async throws {
+        let backend = FakeMotionBackend()
+        let source = MotionPoseSource(
+            backend: backend,
+            hasLocationAuthorization: { true },
+            trueNorthTimeout: .milliseconds(60)
+        )
+        source.start()
+        source.stop()
+
+        try await Task.sleep(for: .milliseconds(120))
+        XCTAssertEqual(backend.startedFrames, [.xTrueNorthZVertical])
+        XCTAssertFalse(backend.isDeviceMotionActive)
+        XCTAssertNil(source.activeReferenceFrame)
+
+        // Frame selection without magnetometer falls back cleanly
+        let gyroOnly = MotionPoseSource.selectInitialFrame(
+            availableFrames: [.xArbitraryCorrectedZVertical, .xArbitraryZVertical],
+            hasLocationAuthorization: false
+        )
+        XCTAssertEqual(gyroOnly.frame, .xArbitraryCorrectedZVertical)
+        XCTAssertFalse(gyroOnly.usesMagneticNorth)
+
+        let minimal = MotionPoseSource.selectInitialFrame(
+            availableFrames: [.xArbitraryZVertical],
+            hasLocationAuthorization: true
+        )
+        XCTAssertEqual(minimal.frame, .xArbitraryZVertical)
+        XCTAssertFalse(minimal.usesMagneticNorth)
+    }
+
+    func testArCompassTapeDockingClearsBottomControls() {
+        let canvasHeight: CGFloat = 956
+        let bottomControls: CGFloat = 202
+        let focalPx = Horizon.focalPx(height: Double(canvasHeight), verticalFovDegrees: CameraFov.fallbackPortraitDegrees)
+        let dockY = ArOverlayView.compassDockY(canvasHeight: canvasHeight, bottomObstacleHeight: bottomControls)
+        XCTAssertEqual(dockY, canvasHeight - bottomControls - 36, accuracy: 0.01)
+
+        // Level camera: horizon sits at screen center, well above bottom dock -> stays on 3D horizon
+        let levelPose = CameraPose.fromHeadingPitch(heading: 180.0, pitch: 0.0)
+        let levelHorizon = Horizon.line(pose: levelPose, focalPx: focalPx)
+        XCTAssertFalse(
+            ArOverlayView.shouldDockCompassTape(
+                horizon: levelHorizon,
+                pose: levelPose,
+                canvasHeight: canvasHeight,
+                bottomObstacleHeight: bottomControls
+            )
+        )
+
+        // Pitched up toward a 20° sun: 3D horizon falls into bottom controls -> docks cleanly above dock
+        let pitchedUpPose = CameraPose.fromHeadingPitch(heading: 180.0, pitch: 20.0)
+        let pitchedUpHorizon = Horizon.line(pose: pitchedUpPose, focalPx: focalPx)
+        XCTAssertTrue(
+            ArOverlayView.shouldDockCompassTape(
+                horizon: pitchedUpHorizon,
+                pose: pitchedUpPose,
+                canvasHeight: canvasHeight,
+                bottomObstacleHeight: bottomControls
+            )
+        )
+
+        // Looking straight at zenith (no horizon line, forward.z > 0) -> docks above bottom controls
+        let zenithPose = CameraPose.fromHeadingPitch(heading: 180.0, pitch: 90.0)
+        XCTAssertNil(Horizon.line(pose: zenithPose, focalPx: focalPx))
+        XCTAssertTrue(
+            ArOverlayView.shouldDockCompassTape(
+                horizon: nil,
+                pose: zenithPose,
+                canvasHeight: canvasHeight,
+                bottomObstacleHeight: bottomControls
+            )
+        )
+
+        // Looking straight down at ground (no horizon line, forward.z < 0) -> does not dock
+        let nadirPose = CameraPose.fromHeadingPitch(heading: 180.0, pitch: -90.0)
+        XCTAssertNil(Horizon.line(pose: nadirPose, focalPx: focalPx))
+        XCTAssertFalse(
+            ArOverlayView.shouldDockCompassTape(
+                horizon: nil,
+                pose: nadirPose,
+                canvasHeight: canvasHeight,
+                bottomObstacleHeight: bottomControls
+            )
+        )
     }
 
     func testSnapshotMatrixRendersCleanlyOnIPhoneAndIPad() throws {

@@ -20,6 +20,7 @@ struct ArView: View {
     @State private var pulse: Double = 0.0
     @State private var guidanceTask: Task<Void, Never>?
     @State private var displayRotationDegrees: Int = 0
+    @State private var bottomControlsHeight: CGFloat = 0
 
     @Environment(\.scenePhase) private var scenePhase
 
@@ -156,6 +157,8 @@ struct ArView: View {
 
         return GeometryReader { geo in
             let landscape = geo.size.width > geo.size.height
+            let measuredControlsHeight = bottomControlsHeight > 0 ? bottomControlsHeight : (landscape ? 116 : 168)
+            let bottomObstacleHeight = measuredControlsHeight + geo.safeAreaInsets.bottom
 
             ZStack {
                 if access.showsCamera {
@@ -178,7 +181,8 @@ struct ArView: View {
                     cameraFrame: cameraFrame,
                     showsCamera: showsLiveCamera,
                     displayRotationDegrees: displayRotationDegrees,
-                    pulse: pulse
+                    pulse: pulse,
+                    bottomObstacleHeight: bottomObstacleHeight
                 )
                 .ignoresSafeArea()
 
@@ -240,38 +244,41 @@ struct ArView: View {
                 }
 
                 // Bottom controls + TimeRibbon + DateBar
-                VStack(spacing: 8) {
-                    Spacer()
-                    if !landscape {
-                        arActionButtons(aligned: aligned)
-                    }
-                    VStack(spacing: 0) {
-                        TimeRibbonView(
-                            state: state,
-                            onScrub: { store.scrubTo($0) },
-                            contentColor: .white,
-                            snapTargets: store.cachedSnapTargets(for: state)
-                        )
-                            .padding(.top, 6)
-                        HStack(spacing: 8) {
-                            DateBarView(
-                                date: state.date,
-                                showNow: !state.followNow,
-                                onSelectDate: { store.selectDate($0) },
-                                onNow: { store.backToNow() },
+                VStack(spacing: 0) {
+                    Spacer(minLength: 0)
+                    VStack(spacing: 8) {
+                        if !landscape {
+                            arActionButtons(aligned: aligned)
+                        }
+                        VStack(spacing: 0) {
+                            TimeRibbonView(
+                                state: state,
+                                onScrub: { store.scrubTo($0) },
                                 contentColor: .white,
-                                place: state.place,
-                                selectedMinute: state.minuteOfDay
+                                snapTargets: store.cachedSnapTargets(for: state)
                             )
-                            if landscape {
-                                arActionButtons(aligned: aligned)
+                                .padding(.top, 6)
+                            HStack(spacing: 8) {
+                                DateBarView(
+                                    date: state.date,
+                                    showNow: !state.followNow,
+                                    onSelectDate: { store.selectDate($0) },
+                                    onNow: { store.backToNow() },
+                                    contentColor: .white,
+                                    place: state.place,
+                                    selectedMinute: state.minuteOfDay
+                                )
+                                if landscape {
+                                    arActionButtons(aligned: aligned)
+                                }
                             }
+                            .padding(.horizontal, 8)
+                            .padding(.bottom, 4)
                         }
                         .padding(.horizontal, 8)
-                        .padding(.bottom, 4)
+                        .background(Color.black.opacity(0.62))
                     }
-                    .padding(.horizontal, 8)
-                    .background(Color.black.opacity(0.62))
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { bottomControlsHeight = $0 }
                 }
             }
             .onChange(of: geo.size) { _, _ in

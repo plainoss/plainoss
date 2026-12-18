@@ -36,6 +36,7 @@ struct ArOverlayView: View {
     let showsCamera: Bool
     let displayRotationDegrees: Int
     let pulse: Double
+    var bottomObstacleHeight: CGFloat = 0
 
     var body: some View {
         let labels = SunStrings.formatLabels
@@ -58,7 +59,8 @@ struct ArOverlayView: View {
                 fov = CameraFov.fallbackDegrees(viewWidth: Double(size.width), viewHeight: Double(size.height))
             }
 
-            let horizon = pose.flatMap { Horizon.line(pose: $0, focalPx: Horizon.focalPx(height: Double(size.height), verticalFovDegrees: fov)) }
+            let focalPx = Horizon.focalPx(height: Double(size.height), verticalFovDegrees: fov)
+            let horizon = pose.flatMap { Horizon.line(pose: $0, focalPx: focalPx) }
 
             if let painted = model.paintedSky {
                 drawPaintedSky(in: &context, size: size, sky: painted, pose: pose, horizon: horizon)
@@ -83,8 +85,29 @@ struct ArOverlayView: View {
                 )
             }
 
-            if let horizon {
-                drawHorizon(in: &context, size: size, h: horizon, project: project, labels: labels)
+            let bottomDockTopY = size.height - bottomObstacleHeight
+            let compassDockY = Self.compassDockY(canvasHeight: size.height, bottomObstacleHeight: bottomObstacleHeight)
+            let shouldDockCompassTape = Self.shouldDockCompassTape(
+                horizon: horizon,
+                pose: pose,
+                canvasHeight: size.height,
+                bottomObstacleHeight: bottomObstacleHeight
+            )
+
+            if shouldDockCompassTape {
+                drawDockedCompassTape(
+                    in: &context,
+                    size: size,
+                    pose: pose,
+                    focalPx: focalPx,
+                    y: compassDockY,
+                    labels: labels
+                )
+            } else if let horizon {
+                context.drawLayer { layer in
+                    layer.clip(to: Path(CGRect(x: 0, y: 0, width: size.width, height: max(0, bottomDockTopY - 6))))
+                    drawHorizon(in: &layer, size: size, h: horizon, project: project, labels: labels)
+                }
             }
 
             drawSunPath(
@@ -203,6 +226,63 @@ struct ArOverlayView: View {
                     text: text,
                     at: anchor,
                     color: az % 45 == 0 ? .white : .white.opacity(0.8),
+                    font: az % 45 == 0 ? .system(size: 15, weight: .bold) : .system(size: 12).monospacedDigit()
+                )
+            }
+        }
+    }
+
+    static func compassDockY(canvasHeight: CGFloat, bottomObstacleHeight: CGFloat) -> CGFloat {
+        max(60, canvasHeight - bottomObstacleHeight - 36)
+    }
+
+    static func shouldDockCompassTape(
+        horizon: HorizonLine?,
+        pose: CameraPose,
+        canvasHeight: CGFloat,
+        bottomObstacleHeight: CGFloat
+    ) -> Bool {
+        let dockY = compassDockY(canvasHeight: canvasHeight, bottomObstacleHeight: bottomObstacleHeight)
+        if let horizon {
+            let horizonCenterY = canvasHeight / 2 + CGFloat(horizon.pointV)
+            return horizon.skyV < -0.1 && horizonCenterY > dockY
+        }
+        return pose.forward.z > 0
+    }
+
+    private func drawDockedCompassTape(
+        in context: inout GraphicsContext,
+        size: CGSize,
+        pose: CameraPose,
+        focalPx: Double,
+        y: CGFloat,
+        labels: FormatLabels
+    ) {
+        let heading = PoseMath.heading(pose)
+        var line = Path()
+        line.move(to: CGPoint(x: 0, y: y))
+        line.addLine(to: CGPoint(x: size.width, y: y))
+        context.stroke(line, with: .color(.white.opacity(0.6)), lineWidth: 1.5)
+
+        for az in stride(from: 0, to: 360, by: 5) {
+            let dAz = wrap180(Double(az) - heading)
+            guard abs(dAz) < 85.0 else { continue }
+            let x = size.width / 2 + CGFloat(focalPx * tan(dAz * Double.pi / 180.0))
+            guard x >= -24, x <= size.width + 24 else { continue }
+
+            let len: CGFloat = az % 45 == 0 ? 14 : (az % 15 == 0 ? 9 : 5)
+            var tick = Path()
+            tick.move(to: CGPoint(x: x, y: y))
+            tick.addLine(to: CGPoint(x: x, y: y - len))
+            context.stroke(tick, with: .color(.white.opacity(0.85)), lineWidth: 1.5)
+
+            if az % 15 == 0, x >= 18, x <= size.width - 18 {
+                let text = az % 45 == 0 ? SunFormat.compass(Double(az), labels: labels) : "\(az)°"
+                drawShadowText(
+                    in: &context,
+                    text: text,
+                    at: CGPoint(x: x, y: y + 16),
+                    color: az % 45 == 0 ? .white : .white.opacity(0.85),
                     font: az % 45 == 0 ? .system(size: 15, weight: .bold) : .system(size: 12).monospacedDigit()
                 )
             }

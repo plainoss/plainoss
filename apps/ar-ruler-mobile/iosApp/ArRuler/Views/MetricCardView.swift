@@ -1,0 +1,306 @@
+import SwiftUI
+import ArRulerCore
+
+public struct MetricCardView: View {
+    public let snapshot: MeasurementSnapshot
+    public let preview: MeasurementSnapshot
+    public let unit: DistanceUnit
+    public let angleUnit: AngleUnit
+    public let hasPreview: Bool
+    public let tracking: Bool
+    public let editing: Bool
+    public let notice: String?
+    public let selectedPoint: Int?
+    public let isPractice: Bool
+    public let expanded: Bool
+    public let guidance: String?
+    public let onToggleExpanded: () -> Void
+    public let onModeChange: (MeasurementMode) -> Void
+    public let onCopy: () -> Void
+    public let onSave: () -> Void
+    public let onCloseArea: () -> Void
+    public let onSelectPoint: (Int) -> Void
+    public let onCancelMove: () -> Void
+
+    public init(
+        snapshot: MeasurementSnapshot,
+        preview: MeasurementSnapshot,
+        unit: DistanceUnit,
+        angleUnit: AngleUnit,
+        hasPreview: Bool,
+        tracking: Bool,
+        editing: Bool,
+        notice: String?,
+        selectedPoint: Int?,
+        isPractice: Bool,
+        expanded: Bool,
+        guidance: String?,
+        onToggleExpanded: @escaping () -> Void,
+        onModeChange: @escaping (MeasurementMode) -> Void,
+        onCopy: @escaping () -> Void,
+        onSave: @escaping () -> Void,
+        onCloseArea: @escaping () -> Void,
+        onSelectPoint: @escaping (Int) -> Void,
+        onCancelMove: @escaping () -> Void
+    ) {
+        self.snapshot = snapshot
+        self.preview = preview
+        self.unit = unit
+        self.angleUnit = angleUnit
+        self.hasPreview = hasPreview
+        self.tracking = tracking
+        self.editing = editing
+        self.notice = notice
+        self.selectedPoint = selectedPoint
+        self.isPractice = isPractice
+        self.expanded = expanded
+        self.guidance = guidance
+        self.onToggleExpanded = onToggleExpanded
+        self.onModeChange = onModeChange
+        self.onCopy = onCopy
+        self.onSave = onSave
+        self.onCloseArea = onCloseArea
+        self.onSelectPoint = onSelectPoint
+        self.onCancelMove = onCancelMove
+    }
+
+    private var drawingArea: Bool { snapshot.mode == .area && !snapshot.areaClosed }
+    private var drawingDistance: Bool { snapshot.mode == .distance && snapshot.points.count % 2 == 1 }
+    private var showPreview: Bool { hasPreview && (!snapshot.isReady || editing || drawingArea || drawingDistance) }
+
+    private var headingText: String {
+        let modeLabel = RulerViewModel.modeLocalizedName(snapshot.mode)
+        let base: String
+        if showPreview {
+            base = L10n.format("measure_header_preview", default: "%@ · preview", modeLabel)
+        } else if snapshot.mode == .area && snapshot.areaClosed {
+            base = L10n.string("measure_header_area_closed", default: "Area · closed")
+        } else if drawingArea {
+            base = L10n.string("measure_header_area_drawing", default: "Area · drawing")
+        } else if snapshot.mode == .path {
+            base = L10n.string("measure_header_path_total", default: "Path · total")
+        } else {
+            base = modeLabel
+        }
+        return expanded
+            ? L10n.format("measure_header_expanded", default: "%@ · Hide details ▴", base)
+            : L10n.format("measure_header_collapsed", default: "%@ · Details ▾", base)
+    }
+
+    private var valueText: String {
+        if snapshot.mode == .distance && showPreview {
+            return formatDistance(preview.value, unit: unit)
+        }
+        if snapshot.mode == .distance && snapshot.segments.count > 1 {
+            let count = snapshot.segments.count
+            return L10n.plural("measure_distance_count", count: count, default: "\(count) distances", "\(count)")
+        }
+        return (showPreview ? preview : snapshot).formatted(unit: unit, angleUnit: angleUnit)
+    }
+
+    private var hintText: String? {
+        if let notice { return notice }
+        if editing {
+            if isPractice, let sel = selectedPoint {
+                return L10n.format("dev_practice_move", default: "Tap to move point %@", "\(sel + 1)")
+            }
+            return L10n.string("measure_hint_move", default: "Aim at the new position and tap Move.")
+        }
+        if drawingArea {
+            return snapshot.canCloseArea
+                ? L10n.string("measure_hint_close_area", default: "Tap the first point or Close area.")
+                : L10n.string("measure_hint_area_min", default: "Place at least three corners.")
+        }
+        return guidance
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 12) {
+                Button(action: onToggleExpanded) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(headingText)
+                            .font(.caption)
+                            .foregroundStyle(RulerTheme.muted)
+                            .lineLimit(1)
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            Text(valueText)
+                                .font(.system(size: 26, weight: .medium, design: .rounded).monospacedDigit())
+                                .foregroundStyle(tracking ? RulerTheme.lime : RulerTheme.muted)
+                                .lineLimit(1)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 50, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint(expanded
+                    ? L10n.string("measure_details_collapse", default: "Collapse measurement details")
+                    : L10n.string("measure_details_expand", default: "Expand measurement details"))
+
+                let actionEnabled = (drawingArea ? snapshot.canCloseArea : snapshot.canSave) && tracking && !editing
+                Button(action: drawingArea ? onCloseArea : onSave) {
+                    Text(drawingArea
+                        ? L10n.string("measure_close_area", default: "Close area")
+                        : L10n.string("measure_save", default: "Save"))
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .foregroundStyle(actionEnabled ? RulerTheme.ink : RulerTheme.muted.opacity(0.5))
+                        .background(
+                            actionEnabled ? RulerTheme.lime : RulerTheme.surfaceContainer,
+                            in: Capsule()
+                        )
+                }
+                .disabled(!actionEnabled)
+                .frame(minHeight: 44)
+            }
+
+            if hintText != nil || editing {
+                HStack(spacing: 8) {
+                    if let hintText {
+                        Text(hintText)
+                            .font(.caption)
+                            .foregroundStyle(RulerTheme.muted)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    if editing {
+                        Button(L10n.string("common_cancel", default: "Cancel"), action: onCancelMove)
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(RulerTheme.lime)
+                    }
+                }
+            }
+
+            if expanded {
+                Divider().overlay(RulerTheme.muted.opacity(0.2)).padding(.vertical, 2)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 8) {
+                        ModeSelectorView(mode: snapshot.mode, onSelect: onModeChange)
+
+                        HStack {
+                            let ptCount = snapshot.points.count
+                            Text(L10n.plural("measure_point_count", count: ptCount, default: "\(ptCount) points", "\(ptCount)"))
+                                .font(.caption)
+                                .foregroundStyle(RulerTheme.muted)
+                            Spacer()
+                            let copyEnabled = snapshot.canSave && !editing
+                            Button(action: onCopy) {
+                                Label(L10n.string("common_copy", default: "Copy"), systemImage: "doc.on.doc")
+                                    .font(.caption.weight(.semibold))
+                            }
+                            .foregroundStyle(copyEnabled ? RulerTheme.lime : RulerTheme.muted.opacity(0.35))
+                            .disabled(!copyEnabled)
+                            .accessibilityLabel(L10n.string("measure_copy_description", default: "Copy measurement"))
+                        }
+
+                        if snapshot.mode == .area && snapshot.areaClosed {
+                            Text(L10n.string("measure_area_closed_detail", default: "Polygon closed"))
+                                .font(.caption)
+                                .foregroundStyle(RulerTheme.muted)
+                        } else if hasPreview && snapshot.isReady && !editing {
+                            Text(L10n.format("measure_with_next_point", default: "With next point: %@", preview.formatted(unit: unit, angleUnit: angleUnit)))
+                                .font(.caption)
+                                .foregroundStyle(RulerTheme.muted)
+                        }
+
+                        if snapshot.mode == .area && snapshot.points.count >= 3 {
+                            Text(L10n.format(
+                                snapshot.areaClosed ? "measure_perimeter" : "measure_perimeter_placed",
+                                default: "Perimeter: %@",
+                                formatDistance(snapshot.perimeter, unit: unit)
+                            ))
+                            .font(.caption)
+                            .foregroundStyle(RulerTheme.muted)
+                        } else if snapshot.mode == .path && snapshot.points.count >= 2 {
+                            let segCount = snapshot.points.count - 1
+                            Text(L10n.plural("measure_segment_count", count: segCount, default: "\(segCount) segments", "\(segCount)"))
+                                .font(.caption)
+                                .foregroundStyle(RulerTheme.muted)
+                        } else if snapshot.mode == .angle {
+                            Text(L10n.string("measure_angle_vertex_hint", default: "The second point is the vertex."))
+                                .font(.caption)
+                                .foregroundStyle(RulerTheme.muted)
+                        }
+
+                        ForEach(Array(snapshot.segments.enumerated()), id: \.offset) { _, seg in
+                            Text(L10n.format(
+                                "measure_segment_row",
+                                default: "%@–%@: %@",
+                                "\(seg.startIndex + 1)",
+                                "\(seg.endIndex + 1)",
+                                formatDistance(seg.length, unit: unit)
+                            ))
+                            .font(.caption.monospacedDigit())
+                            .foregroundStyle(RulerTheme.muted)
+                        }
+
+                        if !snapshot.points.isEmpty {
+                            HStack(spacing: 8) {
+                                Text(L10n.string("measure_move_point_label", default: "Move point"))
+                                    .font(.caption)
+                                    .foregroundStyle(RulerTheme.muted)
+                                ScrollView(.horizontal, showsIndicators: false) {
+                                    HStack(spacing: 6) {
+                                        ForEach(snapshot.points.indices, id: \.self) { index in
+                                            let isSelected = selectedPoint == index
+                                            Button {
+                                                onSelectPoint(index)
+                                            } label: {
+                                                Text("\(index + 1)")
+                                                    .font(.caption.weight(.semibold))
+                                                    .frame(minWidth: 32, minHeight: 32)
+                                                    .foregroundStyle(isSelected ? RulerTheme.ink : RulerTheme.onSurface)
+                                                    .background(
+                                                        isSelected ? RulerTheme.lime : RulerTheme.surfaceContainer,
+                                                        in: RoundedRectangle(cornerRadius: 8)
+                                                    )
+                                            }
+                                            .accessibilityLabel(L10n.format("measure_move_point_description", default: "Move point %@", "\(index + 1)"))
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                .frame(maxHeight: 200)
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .rulerGlassSurface(cornerRadius: 24)
+    }
+}
+
+public struct ModeSelectorView: View {
+    public let mode: MeasurementMode
+    public let onSelect: (MeasurementMode) -> Void
+
+    public init(mode: MeasurementMode, onSelect: @escaping (MeasurementMode) -> Void) {
+        self.mode = mode
+        self.onSelect = onSelect
+    }
+
+    public var body: some View {
+        HStack(spacing: 6) {
+            ForEach(MeasurementMode.allCases) { candidate in
+                let selected = candidate == mode
+                Button {
+                    onSelect(candidate)
+                } label: {
+                    Text(RulerViewModel.modeLocalizedName(candidate))
+                        .font(.caption.weight(.semibold))
+                        .frame(maxWidth: .infinity, minHeight: 38)
+                        .foregroundStyle(selected ? RulerTheme.ink : RulerTheme.muted)
+                        .background(
+                            selected ? RulerTheme.lime : RulerTheme.surfaceContainer,
+                            in: Capsule()
+                        )
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selected ? .isSelected : [])
+            }
+        }
+    }
+}

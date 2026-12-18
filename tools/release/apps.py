@@ -140,7 +140,7 @@ IOS = {
         "embeddedFrameworks": [],
         "needsXcodegen": False,
         "preBuildScript": None,
-        "pureSwift": False,
+        "pureSwift": True,
     },
     "guitar-tuner": {
         "bundleId": "app.plainoss.tuner",

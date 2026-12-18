@@ -31,8 +31,7 @@ enum IosAudioSession {
         }
     }
 
-    @MainActor
-    static func micAccess() -> MicAccess {
+    nonisolated static func micAccess() -> MicAccess {
         switch AVAudioApplication.shared.recordPermission {
         case .granted:
             return .granted
@@ -42,6 +41,15 @@ enum IosAudioSession {
             return .canAsk
         @unknown default:
             return .canAsk
+        }
+    }
+
+    /// Queries microphone TCC state off `@MainActor` so cold launch never stalls the first UI frame.
+    nonisolated static func fetchMicAccess() async -> MicAccess {
+        await withCheckedContinuation { continuation in
+            queue.async {
+                continuation.resume(returning: micAccess())
+            }
         }
     }
 

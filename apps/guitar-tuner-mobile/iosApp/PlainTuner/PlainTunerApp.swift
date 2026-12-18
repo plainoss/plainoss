@@ -7,8 +7,9 @@ import UIKit
 struct PlainTunerApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @State private var store = TunerStore()
-    @State private var mic: MicAccess = IosAudioSession.micAccess()
+    @State private var mic: MicAccess?
     @State private var requestInFlight = false
+    @State private var refreshInFlight = false
     @State private var navPath: [TunerRoute] = []
 
     var body: some Scene {
@@ -34,7 +35,7 @@ struct PlainTunerApp: App {
             )
             .keepScreenOn(store.settings.keepScreenOn && isForeground)
             .preferredColorScheme(colorScheme(for: store.settings.theme))
-            .onAppear {
+            .task {
                 refreshMic()
                 syncListening(isForeground: isForeground)
             }
@@ -110,8 +111,15 @@ struct PlainTunerApp: App {
     }
 
     private func refreshMic() {
-        guard !requestInFlight else { return }
-        mic = IosAudioSession.micAccess()
+        guard !requestInFlight, !refreshInFlight else { return }
+        refreshInFlight = true
+        Task { @MainActor in
+            let access = await IosAudioSession.fetchMicAccess()
+            refreshInFlight = false
+            if !requestInFlight {
+                mic = access
+            }
+        }
     }
 
     private func askMic() {
@@ -119,8 +127,9 @@ struct PlainTunerApp: App {
         requestInFlight = true
         Task { @MainActor in
             _ = await IosAudioSession.requestMicPermission()
+            let access = await IosAudioSession.fetchMicAccess()
             requestInFlight = false
-            mic = IosAudioSession.micAccess()
+            mic = access
         }
     }
 
@@ -153,7 +162,7 @@ struct TunerRootView: View {
     let loaded: Bool
     let problem: InputProblem
     let live: LiveAudioModel
-    let mic: MicAccess
+    let mic: MicAccess?
     @Binding var navPath: [TunerRoute]
     let onAction: (TunerAction) -> Void
     let onRequestMic: () -> Void
@@ -172,7 +181,7 @@ struct TunerRootView: View {
         loaded: Bool,
         problem: InputProblem,
         live: LiveAudioModel,
-        mic: MicAccess,
+        mic: MicAccess?,
         navPath: Binding<[TunerRoute]>,
         onAction: @escaping (TunerAction) -> Void,
         onRequestMic: @escaping () -> Void,
@@ -197,7 +206,7 @@ struct TunerRootView: View {
 
     init(
         state: TunerUiState,
-        mic: MicAccess,
+        mic: MicAccess?,
         navPath: Binding<[TunerRoute]>,
         onAction: @escaping (TunerAction) -> Void,
         onRequestMic: @escaping () -> Void,

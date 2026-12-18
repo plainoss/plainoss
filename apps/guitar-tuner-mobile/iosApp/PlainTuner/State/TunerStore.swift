@@ -120,6 +120,7 @@ final class TunerStore {
     @ObservationIgnored private let mutedUntilLock = OSAllocatedUnfairLock<Int64>(initialState: 0)
 
     @ObservationIgnored private var listenTask: Task<Void, Never>?
+    @ObservationIgnored private var toneSynthTask: Task<Void, Never>?
     @ObservationIgnored private var stoppedAtMs: Int64?
 
     init(
@@ -241,16 +242,23 @@ final class TunerStore {
     }
 
     func stopListening() {
-        if listenTask != nil {
+        let wasListening = listenTask != nil
+        if wasListening {
             stoppedAtMs = nowMs()
         }
         listenTask?.cancel()
         listenTask = nil
-        audio.stop()
-        tones.stop()
+        if wasListening {
+            audio.stop()
+        }
+        if toneSynthTask != nil || wasListening {
+            stopTone()
+        }
     }
 
     func stopTone() {
+        toneSynthTask?.cancel()
+        toneSynthTask = nil
         tones.stop()
     }
 
@@ -339,11 +347,18 @@ final class TunerStore {
         let kind = settings.tone
         let rate = tones.sampleRate
         let seconds = (kind == .pluck) ? 3.0 : 2.5
-        let samples: [Float] = switch kind {
-        case .pluck: ToneSynth.pluck(hz: hz, sampleRate: rate, seconds: seconds)
-        case .sine: ToneSynth.sine(hz: hz, sampleRate: rate, seconds: seconds)
+        armEchoMute(seconds: seconds)
+
+        toneSynthTask?.cancel()
+        let tones = self.tones
+        toneSynthTask = Task.detached(priority: .userInitiated) {
+            let samples: [Float] = switch kind {
+            case .pluck: ToneSynth.pluck(hz: hz, sampleRate: rate, seconds: seconds)
+            case .sine: ToneSynth.sine(hz: hz, sampleRate: rate, seconds: seconds)
+            }
+            guard !Task.isCancelled else { return }
+            tones.play(samples)
         }
-        playMuted(samples, seconds: seconds)
     }
 
     func saveCustomTuning(_ tuning: Tuning) {
@@ -381,7 +396,7 @@ final class TunerStore {
 
     func navigateBack() {
         if screen == .reference {
-            tones.stop()
+            stopTone()
         }
         if screen != .tuner {
             screen = .tuner
@@ -482,8 +497,14 @@ final class TunerStore {
                 hapticOnLock()
             }
             if settings.lockSound {
-                let blip = ToneSynth.sine(hz: 1760.0, sampleRate: tones.sampleRate, seconds: 0.09)
-                playMuted(blip, seconds: 0.09)
+                armEchoMute(seconds: 0.09)
+                toneSynthTask?.cancel()
+                let tones = self.tones
+                toneSynthTask = Task.detached(priority: .userInitiated) {
+                    let blip = ToneSynth.sine(hz: 1760.0, sampleRate: tones.sampleRate, seconds: 0.09)
+                    guard !Task.isCancelled else { return }
+                    tones.play(blip)
+                }
             }
         }
     }
@@ -495,11 +516,10 @@ final class TunerStore {
         }
     }
 
-    private func playMuted(_ samples: [Float], seconds: Double) {
+    private func armEchoMute(seconds: Double) {
         if enableEchoMute {
             let until = nowMs() + Int64(seconds * 1000.0) + Self.toneEchoMs
             mutedUntilLock.withLock { $0 = until }
         }
-        tones.play(samples)
     }
 }

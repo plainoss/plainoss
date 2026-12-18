@@ -12,7 +12,7 @@ struct TunerView: View {
     let customTunings: [Tuning]
     let problem: InputProblem
     let live: LiveAudioModel
-    let mic: MicAccess
+    let mic: MicAccess?
     let onAction: (TunerAction) -> Void
     let onRequestMic: () -> Void
     let onOpenSettings: () -> Void
@@ -41,7 +41,7 @@ struct TunerView: View {
         customTunings: [Tuning],
         problem: InputProblem,
         live: LiveAudioModel,
-        mic: MicAccess,
+        mic: MicAccess?,
         onAction: @escaping (TunerAction) -> Void,
         onRequestMic: @escaping () -> Void,
         onOpenSettings: @escaping () -> Void
@@ -63,7 +63,7 @@ struct TunerView: View {
 
     init(
         state: TunerUiState,
-        mic: MicAccess,
+        mic: MicAccess?,
         onAction: @escaping (TunerAction) -> Void,
         onRequestMic: @escaping () -> Void,
         onOpenSettings: @escaping () -> Void
@@ -124,7 +124,7 @@ struct TunerView: View {
                         actionTitle: TunerStrings.localized("retry"),
                         onAction: { onAction(.startListening) }
                     )
-                } else if !micGranted {
+                } else if let mic, mic != .granted {
                     let blocked = mic == .blocked
                     ProblemBannerView(
                         text: TunerStrings.localized(blocked ? "mic_blocked_note" : "mic_title"),
@@ -308,7 +308,7 @@ struct TunerView: View {
 
     @ViewBuilder
     private var topBar: some View {
-        HStack(spacing: 8) {
+        TopBarGlassGroup {
             TuningChipView(tuning: tuning, naming: settings.naming) {
                 sheetOpen = true
             }
@@ -352,15 +352,10 @@ struct TunerView: View {
     @ViewBuilder
     private func controlsView(active: Int?) -> some View {
         VStack(spacing: 8) {
-            TunerSegmentedControl(
-                options: [
-                    (.auto, TunerStrings.localized("mode_auto")),
-                    (.pick, TunerStrings.localized("mode_pick")),
-                    (.chromatic, TunerStrings.localized("mode_chromatic")),
-                ],
-                selection: settings.mode,
-                onSelect: { onAction(.setMode($0)) }
-            )
+            ModePickerView(mode: settings.mode) { mode in
+                onAction(.setMode(mode))
+            }
+            .equatable()
             .frame(maxWidth: 400)
             .padding(.vertical, 6)
 
@@ -376,6 +371,47 @@ struct TunerView: View {
             .environment(\.layoutDirection, .leftToRight)
             .padding(.bottom, 12)
         }
+    }
+}
+
+private struct TopBarGlassGroup<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        if #available(iOS 26, *) {
+            GlassEffectContainer(spacing: 8) {
+                HStack(spacing: 8) {
+                    content()
+                }
+            }
+        } else {
+            HStack(spacing: 8) {
+                content()
+            }
+        }
+    }
+}
+
+private struct ModePickerView: View, Equatable {
+    let mode: DetectMode
+    let onSelect: @MainActor (DetectMode) -> Void
+
+    nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.mode == rhs.mode
+    }
+
+    var body: some View {
+        Picker("", selection: Binding(
+            get: { mode },
+            set: { onSelect($0) }
+        )) {
+            Text(TunerStrings.localized("mode_auto")).tag(DetectMode.auto)
+            Text(TunerStrings.localized("mode_pick")).tag(DetectMode.pick)
+            Text(TunerStrings.localized("mode_chromatic")).tag(DetectMode.chromatic)
+        }
+        .pickerStyle(.segmented)
+        .controlSize(.large)
+        .labelsHidden()
     }
 }
 
@@ -647,15 +683,14 @@ private struct TuningsSheet: View {
             ZStack(alignment: .bottom) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
-                        TunerSegmentedControl(
-                            options: [
-                                (.guitar, TunerStrings.instrumentName(.guitar)),
-                                (.bass, TunerStrings.instrumentName(.bass)),
-                                (.ukulele, TunerStrings.instrumentName(.ukulele)),
-                            ],
-                            selection: instrument,
-                            onSelect: { instrument = $0 }
-                        )
+                        Picker("", selection: $instrument) {
+                            Text(TunerStrings.instrumentName(.guitar)).tag(Instrument.guitar)
+                            Text(TunerStrings.instrumentName(.bass)).tag(Instrument.bass)
+                            Text(TunerStrings.instrumentName(.ukulele)).tag(Instrument.ukulele)
+                        }
+                        .pickerStyle(.segmented)
+                        .controlSize(.large)
+                        .labelsHidden()
 
                         if !recent.isEmpty {
                             Text(TunerStrings.localized("recent_tunings"))

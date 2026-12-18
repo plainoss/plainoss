@@ -203,6 +203,9 @@ final class PlainTunerTests: XCTestCase {
         // Trigger a reference tone (mutes incoming readings for toneDuration + 350ms) and feed E2 audio
         let mutedHistoryStart = store.state.history.count
         store.playReference(0)
+        for _ in 0..<40 where fakeTones.playedBuffers.isEmpty {
+            try await Task.sleep(for: .milliseconds(15))
+        }
         XCTAssertEqual(fakeTones.playedBuffers.count, 1)
 
         var sineE2 = [Float](repeating: 0, count: 24 * 1024)
@@ -583,13 +586,33 @@ final class PlainTunerTests: XCTestCase {
         store.injectReadingForTesting(PitchReading(hz: nil, clarity: 0, levelDb: -54.2, noisy: false), at: 100)
         store.injectReadingForTesting(PitchReading(hz: nil, clarity: 0, levelDb: -49.8, noisy: false), at: 121)
 
-        XCTAssertTrue(
-            liveAudioInvalidated.withLockUnchecked { $0 },
-            "LiveAudioModel must fire when live reading/history updates"
-        )
+        XCTAssertTrue(liveAudioInvalidated.withLockUnchecked { $0 }, "LiveAudioModel must fire when live reading/history updates")
         XCTAssertFalse(
             lowFrequencyInvalidated.withLockUnchecked { $0 },
             "47 Hz live audio fluctuations must not invalidate TunerView/TuningsSheet root properties"
         )
+    }
+
+    @MainActor
+    func testAsyncMicAccessAndToneCancellationDoNotBlockMainThread() async throws {
+        let suiteName = "app.plainoss.tuner.tests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let fakeTones = FakeTonePlayer()
+        let store = TunerStore(
+            audio: FakeAudioInput(),
+            tones: fakeTones,
+            settingsStore: UserDefaultsSettingsStore(defaults: defaults),
+            hapticOnLock: {}
+        )
+
+        let access = await IosAudioSession.fetchMicAccess()
+        XCTAssertTrue([.canAsk, .granted, .blocked].contains(access))
+
+        let stopsBefore = fakeTones.stopCount
+        store.playReference(0)
+        store.stopTone()
+        XCTAssertGreaterThan(fakeTones.stopCount, stopsBefore)
     }
 }

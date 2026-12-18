@@ -1,0 +1,315 @@
+import os
+import PlainOssSnapshotTesting
+import SwiftUI
+import TunerCore
+import XCTest
+@testable import PlainTuner
+
+private final class FakeAudioInput: AudioCapturing, @unchecked Sendable {
+    let sampleRate: Int
+    private let lock = OSAllocatedUnfairLock<AsyncThrowingStream<[Float], Error>.Continuation?>(initialState: nil)
+    private(set) var startCount = 0
+
+    init(sampleRate: Int = 48_000) {
+        self.sampleRate = sampleRate
+    }
+
+    func samples(chunkSize: Int) -> AsyncThrowingStream<[Float], Error> {
+        startCount += 1
+        return AsyncThrowingStream { continuation in
+            lock.withLockUnchecked { $0 = continuation }
+        }
+    }
+
+    func push(_ samples: [Float], chunkSize: Int = 1024) {
+        let cont = lock.withLockUnchecked { $0 }
+        var idx = 0
+        while idx + chunkSize <= samples.count {
+            cont?.yield(Array(samples[idx..<(idx + chunkSize)]))
+            idx += chunkSize
+        }
+    }
+
+    func finish() {
+        let cont = lock.withLockUnchecked { current -> AsyncThrowingStream<[Float], Error>.Continuation? in
+            let old = current
+            current = nil
+            return old
+        }
+        cont?.finish()
+    }
+
+    func stop() {
+        finish()
+    }
+}
+
+private final class FakeTonePlayer: TonePlaying, @unchecked Sendable {
+    let sampleRate: Int = 48_000
+    private let lock = OSAllocatedUnfairLock<[[Float]]>(initialState: [])
+
+    var playedBuffers: [[Float]] {
+        lock.withLockUnchecked { $0 }
+    }
+
+    func play(_ samples: [Float]) {
+        lock.withLockUnchecked { $0.append(samples) }
+    }
+
+    func stop() {}
+}
+
+final class PlainTunerTests: XCTestCase {
+    func testUserDefaultsSettingsStoreRoundTripAndCorruptFallback() throws {
+        let suiteName = "app.plainoss.tuner.tests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let store = UserDefaultsSettingsStore(defaults: defaults)
+        XCTAssertEqual(store.loadSettings(), TunerSettings())
+        XCTAssertEqual(store.loadCustomTunings(), [])
+
+        let expectedSettings = TunerSettings(
+            a4: 432,
+            tuningId: "dropd",
+            mode: .pick,
+            style: .strobe,
+            toleranceCents: 1,
+            autoAdvance: false,
+            haptics: false,
+            lockSound: true,
+            keepScreenOn: false,
+            tone: .sine,
+            theme: .black,
+            naming: .german,
+            leftHanded: true,
+            onboarded: true,
+            recentTunings: ["std", "bass4"]
+        )
+        store.saveSettings(expectedSettings)
+        XCTAssertEqual(store.loadSettings(), expectedSettings)
+
+        let custom = [
+            Tuning(id: "c1", name: "Open G", instrument: .guitar, notes: [38, 43, 50, 55, 59, 62], custom: true)
+        ]
+        store.saveCustomTunings(custom)
+        XCTAssertEqual(store.loadCustomTunings(), custom)
+
+        // Corrupt values fall back to safe defaults without crashing
+        defaults.set(["a4": "999", "mode": "Bogus", "style": "Bogus", "tolerance": "42"], forKey: "tuner_settings_v1")
+        let recovered = store.loadSettings()
+        XCTAssertEqual(recovered.a4, Int(Pitches.defaultA4))
+        XCTAssertEqual(recovered.mode, .auto)
+        XCTAssertEqual(recovered.style, .dial)
+        XCTAssertEqual(recovered.toleranceCents, 3)
+    }
+
+    @MainActor
+    func testEphemeralPickDoesNotPersistAndDeleteUndoRestoresCustomTuning() throws {
+        let suiteName = "app.plainoss.tuner.tests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let persistence = UserDefaultsSettingsStore(defaults: defaults)
+        let store = TunerStore(
+            audio: FakeAudioInput(),
+            tones: FakeTonePlayer(),
+            settingsStore: persistence,
+            hapticOnLock: {}
+        )
+
+        XCTAssertEqual(store.state.settings.mode, .auto)
+        store.selectString(2)
+        XCTAssertEqual(store.state.settings.mode, .pick)
+        XCTAssertEqual(store.state.selected, 2)
+        // Stored preference on disk remains .auto (ephemeral Pick)
+        XCTAssertEqual(persistence.loadSettings().mode, .auto)
+
+        // Save, select, delete, then restore custom tuning
+        let custom = Tuning(id: "custom-dad", name: "DADGAD Copy", instrument: .guitar, notes: [38, 45, 50, 55, 57, 62], custom: true)
+        store.saveCustomTuning(custom)
+        XCTAssertEqual(store.state.tuning.id, "custom-dad")
+        XCTAssertEqual(store.state.customTunings.count, 1)
+
+        store.deleteCustomTuning("custom-dad")
+        XCTAssertEqual(store.state.tuning.id, Tunings.default.id)
+        XCTAssertTrue(store.state.customTunings.isEmpty)
+
+        store.restoreCustomTuning(custom, select: true)
+        XCTAssertEqual(store.state.tuning.id, "custom-dad")
+        XCTAssertEqual(store.state.customTunings.count, 1)
+    }
+
+    @MainActor
+    func testEchoMuteAndStaleProgressReset() async throws {
+        let suiteName = "app.plainoss.tuner.tests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        final class Clock: @unchecked Sendable {
+            private let lock = OSAllocatedUnfairLock<Int64>(initialState: 1_000)
+            var now: Int64 {
+                get { lock.withLockUnchecked { $0 } }
+                set { lock.withLockUnchecked { $0 = newValue } }
+            }
+        }
+
+        let clock = Clock()
+        let fakeAudio = FakeAudioInput(sampleRate: 48_000)
+        let fakeTones = FakeTonePlayer()
+        let store = TunerStore(
+            audio: fakeAudio,
+            tones: fakeTones,
+            settingsStore: UserDefaultsSettingsStore(defaults: defaults),
+            nowMs: { clock.now },
+            hapticOnLock: {},
+            enableEchoMute: true
+        )
+
+        // Lock string 0 directly, then verify stale reset after >120_000 ms
+        store.startListening()
+        try await Task.sleep(for: .milliseconds(50))
+        store.injectReadingForTesting(PitchReading(hz: Pitches.hz(40), clarity: 0.95, levelDb: -20), at: 0)
+        store.injectReadingForTesting(PitchReading(hz: Pitches.hz(40), clarity: 0.95, levelDb: -20), at: 500)
+        XCTAssertTrue(store.state.done[0])
+
+        store.stopListening()
+        clock.now += TunerStore.staleProgressMs + 1
+        store.startListening()
+        try await Task.sleep(for: .milliseconds(50))
+        XCTAssertFalse(store.state.done[0], "Stale progress (>120s) should reset when listening resumes")
+
+        // Trigger a reference tone (mutes incoming readings for toneDuration + 350ms) and feed E2 audio
+        store.playReference(0)
+        XCTAssertEqual(fakeTones.playedBuffers.count, 1)
+
+        var sineE2 = [Float](repeating: 0, count: 24 * 1024)
+        let omega = 2.0 * Double.pi * Pitches.hz(40) / 48_000.0
+        for i in 0..<sineE2.count {
+            sineE2[i] = Float(0.5 * sin(omega * Double(i)))
+        }
+        fakeAudio.push(sineE2)
+        // Wait for DSP loop to process muted chunks and reset reading to no-signal
+        for _ in 0..<40 where store.state.reading.levelDb < -50 || store.state.reading.hasSignal {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        XCTAssertFalse(store.state.reading.hasSignal, "Microphone reading must be suppressed during echo mute window")
+
+        // After echo mute expires, feed another E2 burst and confirm tracker resets and detects cleanly
+        clock.now += 4_000
+        fakeAudio.push(sineE2)
+        for _ in 0..<60 where !store.state.reading.hasSignal {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        XCTAssertTrue(store.state.reading.hasSignal, "Microphone reading should resume after echo mute expires")
+        XCTAssertEqual(store.state.reading.targetIndex, 0)
+        store.stopListening()
+    }
+
+    func testStrobePhaseTrackerIsContinuousAndResetsWhenInactive() {
+        let tracker = StrobePhaseTracker()
+        let t0 = Date(timeIntervalSince1970: 1000)
+        let p0 = tracker.advance(to: t0, cents: 20.0, active: true)
+        XCTAssertEqual(p0, 0.0, accuracy: 1e-9)
+
+        let t1 = t0.addingTimeInterval(0.016)
+        let p1 = tracker.advance(to: t1, cents: 20.0, active: true)
+        XCTAssertEqual(p1, 20.0 * 1.1 * 0.016, accuracy: 1e-6)
+
+        // Changing cents later must integrate smoothly from p1 rather than jumping by (t2 - t0) * newCents
+        let t2 = t1.addingTimeInterval(0.016)
+        let p2 = tracker.advance(to: t2, cents: -10.0, active: true)
+        let expectedP2 = p1 + (-10.0 * 1.1 * 0.016)
+        XCTAssertEqual(p2, expectedP2, accuracy: 1e-6)
+
+        // Large time gap is clamped to 0.05s per frame
+        let t3 = t2.addingTimeInterval(2.0)
+        let p3 = tracker.advance(to: t3, cents: 100.0, active: true)
+        XCTAssertEqual(p3, expectedP2 + 100.0 * 1.1 * 0.05, accuracy: 1e-6)
+
+        // Pausing resets phase cleanly
+        XCTAssertEqual(tracker.advance(to: t3, cents: 100.0, active: false), 0.0, accuracy: 1e-9)
+    }
+
+    func testAnimatableShapesMath() {
+        var needle = DialNeedleShape(angleDegrees: -15)
+        XCTAssertEqual(needle.animatableData, -15, accuracy: 1e-9)
+        needle.animatableData = 30
+        XCTAssertEqual(needle.angleDegrees, 30, accuracy: 1e-9)
+        XCTAssertFalse(needle.path(in: CGRect(x: 0, y: 0, width: 300, height: 176)).isEmpty)
+        XCTAssertTrue(needle.path(in: CGRect(x: 0, y: 0, width: 40, height: 40)).isEmpty)
+
+        var field = FieldLevelShape(levelOffset: -20)
+        XCTAssertEqual(field.animatableData, -20, accuracy: 1e-9)
+        field.animatableData = 45
+        XCTAssertEqual(field.levelOffset, 45, accuracy: 1e-9)
+        XCTAssertFalse(field.path(in: CGRect(x: 0, y: 0, width: 280, height: 280)).isEmpty)
+    }
+
+    func testLocalizedPluralStringsResolveCleanly() {
+        let high1 = TunerStrings.plural("hint_too_high", count: 1)
+        let high3 = TunerStrings.plural("hint_too_high", count: 3)
+        XCTAssertFalse(high1.contains("%"))
+        XCTAssertFalse(high3.contains("%"))
+        XCTAssertTrue(high1.contains("1"))
+        XCTAssertTrue(high3.contains("3"))
+
+        let done6 = TunerStrings.doneTitle(stringsCount: 6)
+        XCTAssertFalse(done6.contains("%"))
+        XCTAssertTrue(done6.contains("6"))
+    }
+
+    @MainActor
+    func testZeroDocsSnapshotMatrixRendersCleanly() throws {
+        let bass5 = try XCTUnwrap(Tunings.find("bass5"))
+        let settings = TunerSettings(
+            a4: 432,
+            tuningId: bass5.id,
+            mode: .pick,
+            style: .dial,
+            toleranceCents: 3,
+            naming: .english
+        )
+        let state = TunerUiState(
+            tuning: bass5,
+            reading: TunerReading(
+                hasSignal: false,
+                levelDb: -120,
+                targetIndex: 0,
+                noteMidi: bass5.notes[0],
+                cents: 0.0,
+                state: .idle
+            ),
+            done: [true, false, true, false, false],
+            selected: 0,
+            lockCount: 2,
+            history: [],
+            settings: settings,
+            customTunings: [],
+            loaded: true,
+            problem: .none,
+            screen: .tuner
+        )
+        let lightURL = try SnapshotHarness.capture(name: "tuner-light", device: .iphone69, preset: .light, testCase: self) {
+            TunerRootView(
+                state: state,
+                mic: .canAsk,
+                navPath: .constant([]),
+                onAction: { _ in },
+                onRequestMic: {},
+                onOpenSettings: {}
+            )
+        }
+        let rtURL = try SnapshotHarness.capture(name: "tuner-rt", device: .iphone69, preset: .reduceTransparency, testCase: self) {
+            TunerRootView(
+                state: state,
+                mic: .canAsk,
+                navPath: .constant([]),
+                onAction: { _ in },
+                onRequestMic: {},
+                onOpenSettings: {}
+            )
+        }
+        XCTAssertNotEqual(try Data(contentsOf: lightURL), try Data(contentsOf: rtURL))
+    }
+}

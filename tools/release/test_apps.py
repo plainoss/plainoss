@@ -77,11 +77,13 @@ class AppsTest(unittest.TestCase):
             ("baby-monitor", "embeddedFrameworks", "WebRTC.framework\n"),
             ("baby-monitor", "needsXcodegen", "true\n"),
             ("baby-monitor", "preBuildScript", "iosApp/scripts/fetch-tflite.sh\n"),
-            ("guitar-tuner", "gradleFlags", "-Ptuner.ios=true\n"),
+            ("guitar-tuner", "gradleFlags", "\n"),
+            ("guitar-tuner", "xcodeProject", "iosApp/PlainTuner.xcodeproj\n"),
+            ("guitar-tuner", "scheme", "PlainTuner\n"),
             ("ar-ruler", "needsXcodegen", "false\n"),
             ("ar-ruler", "embeddedFrameworks", "\n"),
             ("ar-ruler", "preBuildScript", "\n"),
-            ("guitar-tuner", "pureSwift", "false\n"),
+            ("guitar-tuner", "pureSwift", "true\n"),
         ]
         for app_name, field, expected in checks:
             with self.subTest(app=app_name, field=field):

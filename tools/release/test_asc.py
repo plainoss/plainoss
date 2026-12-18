@@ -660,7 +660,7 @@ class IosConfigTest(unittest.TestCase):
     def test_cli_prints_ios_fields(self):
         result = subprocess.run([sys.executable, str(HERE / "apps.py"), "--ios", "scheme"], capture_output=True,
                                 text=True, env={**os.environ, "RELEASE_APP": "guitar-tuner"}, check=True)
-        self.assertEqual(result.stdout, "iosApp\n")
+        self.assertEqual(result.stdout, "PlainTuner\n")
         result = subprocess.run([sys.executable, str(HERE / "apps.py"), "--ios", "ascApp"], capture_output=True,
                                 text=True, env={**os.environ, "RELEASE_APP": "guitar-tuner"}, check=True)
         self.assertEqual(result.stdout, "\n")

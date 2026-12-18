@@ -1,0 +1,182 @@
+{
+  "gaugeScales": [
+    {
+      "unit": "KMH",
+      "recentMaxMps": 0.0,
+      "limitMps": null,
+      "expected": {
+        "unit": "KMH",
+        "fullScale": 60,
+        "minorStep": 2,
+        "majorStep": 10,
+        "labelStep": 10
+      }
+    },
+    {
+      "unit": "KMH",
+      "recentMaxMps": 15.0,
+      "limitMps": null,
+      "expected": {
+        "unit": "KMH",
+        "fullScale": 60,
+        "minorStep": 2,
+        "majorStep": 10,
+        "labelStep": 10
+      }
+    },
+    {
+      "unit": "KMH",
+      "recentMaxMps": 15.0,
+      "limitMps": 30.0,
+      "expected": {
+        "unit": "KMH",
+        "fullScale": 120,
+        "minorStep": 5,
+        "majorStep": 10,
+        "labelStep": 20
+      }
+    },
+    {
+      "unit": "KMH",
+      "recentMaxMps": 90.0,
+      "limitMps": null,
+      "expected": {
+        "unit": "KMH",
+        "fullScale": 300,
+        "minorStep": 10,
+        "majorStep": 50,
+        "labelStep": 50
+      }
+    },
+    {
+      "unit": "MPH",
+      "recentMaxMps": 0.0,
+      "limitMps": null,
+      "expected": {
+        "unit": "MPH",
+        "fullScale": 40,
+        "minorStep": 1,
+        "majorStep": 5,
+        "labelStep": 10
+      }
+    },
+    {
+      "unit": "MPH",
+      "recentMaxMps": 30.0,
+      "limitMps": null,
+      "expected": {
+        "unit": "MPH",
+        "fullScale": 80,
+        "minorStep": 2,
+        "majorStep": 10,
+        "labelStep": 10
+      }
+    },
+    {
+      "unit": "MPH",
+      "recentMaxMps": 100.0,
+      "limitMps": null,
+      "expected": {
+        "unit": "MPH",
+        "fullScale": 200,
+        "minorStep": 5,
+        "majorStep": 20,
+        "labelStep": 40
+      }
+    },
+    {
+      "unit": "KNOTS",
+      "recentMaxMps": 10.0,
+      "limitMps": null,
+      "expected": {
+        "unit": "KNOTS",
+        "fullScale": 30,
+        "minorStep": 1,
+        "majorStep": 5,
+        "labelStep": 5
+      }
+    },
+    {
+      "unit": "KNOTS",
+      "recentMaxMps": 40.0,
+      "limitMps": null,
+      "expected": {
+        "unit": "KNOTS",
+        "fullScale": 100,
+        "minorStep": 5,
+        "majorStep": 10,
+        "labelStep": 20
+      }
+    }
+  ],
+  "ambientColors": [
+    {
+      "speedMps": null,
+      "limitMps": 20.0,
+      "fullScaleKmh": 60,
+      "expectedArgb": 4287271823
+    },
+    {
+      "speedMps": 10.0,
+      "limitMps": 20.0,
+      "fullScaleKmh": 60,
+      "expectedArgb": 4282173620
+    },
+    {
+      "speedMps": 18.5,
+      "limitMps": 20.0,
+      "fullScaleKmh": 60,
+      "expectedArgb": 4288593789
+    },
+    {
+      "speedMps": 20.0,
+      "limitMps": 20.0,
+      "fullScaleKmh": 60,
+      "expectedArgb": 4294948167
+    },
+    {
+      "speedMps": 21.0,
+      "limitMps": 20.0,
+      "fullScaleKmh": 60,
+      "expectedArgb": 4294936395
+    },
+    {
+      "speedMps": 25.0,
+      "limitMps": 20.0,
+      "fullScaleKmh": 60,
+      "expectedArgb": 4294924878
+    },
+    {
+      "speedMps": 5.0,
+      "limitMps": null,
+      "fullScaleKmh": 60,
+      "expectedArgb": 4282173620
+    },
+    {
+      "speedMps": 13.3333333333,
+      "limitMps": null,
+      "fullScaleKmh": 60,
+      "expectedArgb": 4288528254
+    },
+    {
+      "speedMps": 16.6666666667,
+      "limitMps": null,
+      "fullScaleKmh": 60,
+      "expectedArgb": 4294948167
+    }
+  ],
+  "tripCodec": {
+    "encoded": "speedometer-trip 1\nstart=1764590400000\nend=1764594000000\nduration=3540000\nmoving=3000000\ndistance=41234.56\nmax=33.33\nmaxAt=1800000\naltMin=512.30\naltMax=618.00\nlimit=13.89\nseries=0:0:120:85,6000:110:210:180\nover=1200000-1260000\n",
+    "invalidInputs": [
+      "",
+      "wrong-magic 1\nstart=0\nend=1\nduration=1\nmoving=1\ndistance=0\n",
+      "speedometer-trip 0\nstart=0\nend=1\nduration=1\nmoving=1\ndistance=0\n",
+      "speedometer-trip 1\nstart=10\nend=5\nduration=1\nmoving=1\ndistance=0\n",
+      "speedometer-trip 1\nstart=0\nend=1\nduration=1\nmoving=1\ndistance=-1\n"
+    ]
+  },
+  "checkpointCodec": {
+    "encoded": "speedometer-active-trip 1\nstatus=recording\nstart=1764590400000\nsaved=1764592200000\nspan=1800000\nelapsed=1790000\nmoving=1500000\ndistance=20512.30\nmax=31.20\nmaxAt=900000\naltMin=512.30\naltMax=618.00\nbucket=3000\nseries=0:0:120:85:3,3000:110:210:180:3\nover=1200000-1260000\n",
+    "resumeWindowMs": 7200000
+  }
+}

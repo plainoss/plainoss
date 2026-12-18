@@ -1,0 +1,480 @@
+{
+  "fixQuality": [
+    {
+      "hAccM": null,
+      "satsUsed": 10,
+      "stale": false,
+      "expected": "Searching"
+    },
+    {
+      "hAccM": 5.0,
+      "satsUsed": 10,
+      "stale": true,
+      "expected": "Searching"
+    },
+    {
+      "hAccM": 5.0,
+      "satsUsed": 10,
+      "stale": false,
+      "expected": "Good"
+    },
+    {
+      "hAccM": 12.0,
+      "satsUsed": 6,
+      "stale": false,
+      "expected": "Good"
+    },
+    {
+      "hAccM": 12.1,
+      "satsUsed": 10,
+      "stale": false,
+      "expected": "Weak"
+    },
+    {
+      "hAccM": 5.0,
+      "satsUsed": 5,
+      "stale": false,
+      "expected": "Weak"
+    },
+    {
+      "hAccM": 5.0,
+      "satsUsed": null,
+      "stale": false,
+      "expected": "Good"
+    },
+    {
+      "hAccM": 5.0,
+      "satsUsed": 0,
+      "stale": false,
+      "expected": "Good"
+    },
+    {
+      "hAccM": 20.0,
+      "satsUsed": null,
+      "stale": false,
+      "expected": "Weak"
+    }
+  ],
+  "speedMeasurements": [
+    {
+      "sample": {
+        "elapsedMs": 2000,
+        "lat": 52.52,
+        "lon": 13.405,
+        "hAccM": 5.0,
+        "speedMps": 12.0,
+        "speedAccMps": 0.5
+      },
+      "previous": null,
+      "expected": {
+        "mps": 12.0,
+        "sigmaMps": 0.5,
+        "doppler": true
+      }
+    },
+    {
+      "sample": {
+        "elapsedMs": 2000,
+        "lat": 52.52,
+        "lon": 13.405,
+        "hAccM": 5.0,
+        "speedMps": -2.0,
+        "speedAccMps": 0.1
+      },
+      "previous": null,
+      "expected": {
+        "mps": 0.0,
+        "sigmaMps": 0.3,
+        "doppler": true
+      }
+    },
+    {
+      "sample": {
+        "elapsedMs": 2000,
+        "lat": 52.52,
+        "lon": 13.405,
+        "hAccM": 5.0,
+        "speedMps": 8.0,
+        "speedAccMps": null
+      },
+      "previous": null,
+      "expected": {
+        "mps": 8.0,
+        "sigmaMps": 1.0,
+        "doppler": true
+      }
+    },
+    {
+      "sample": {
+        "elapsedMs": 2000,
+        "lat": 52.52,
+        "lon": 13.4052,
+        "hAccM": 5.0,
+        "speedMps": 8.0,
+        "speedAccMps": 3.0
+      },
+      "previous": {
+        "elapsedMs": 1000,
+        "lat": 52.52,
+        "lon": 13.405,
+        "hAccM": 5.0
+      },
+      "expected": {
+        "mps": 13.532095656142683,
+        "sigmaMps": 10.0,
+        "doppler": false
+      }
+    },
+    {
+      "sample": {
+        "elapsedMs": 2000,
+        "lat": 52.52,
+        "lon": 13.40502,
+        "hAccM": 5.0
+      },
+      "previous": {
+        "elapsedMs": 1000,
+        "lat": 52.52,
+        "lon": 13.405,
+        "hAccM": 5.0
+      },
+      "expected": {
+        "mps": 0.0,
+        "sigmaMps": 10.0,
+        "doppler": false
+      }
+    },
+    {
+      "sample": {
+        "elapsedMs": 1400,
+        "lat": 52.52,
+        "lon": 13.4052,
+        "hAccM": 5.0
+      },
+      "previous": {
+        "elapsedMs": 1000,
+        "lat": 52.52,
+        "lon": 13.405,
+        "hAccM": 5.0
+      },
+      "expected": null
+    },
+    {
+      "sample": {
+        "elapsedMs": 2000,
+        "lat": 52.52,
+        "lon": 13.4052,
+        "hAccM": 30.0
+      },
+      "previous": {
+        "elapsedMs": 1000,
+        "lat": 52.52,
+        "lon": 13.405,
+        "hAccM": 5.0
+      },
+      "expected": null
+    }
+  ],
+  "speedFilterSequence": [
+    {
+      "elapsedMs": 1000,
+      "mps": 10.0,
+      "sigmaMps": 0.5,
+      "speedMps": 10.0,
+      "variance": 0.25,
+      "updatedAtMs": 1000,
+      "rejectStreak": 0
+    },
+    {
+      "elapsedMs": 2000,
+      "mps": 11.0,
+      "sigmaMps": 0.5,
+      "speedMps": 10.944444444444445,
+      "variance": 0.23611111111111122,
+      "updatedAtMs": 2000,
+      "rejectStreak": 0
+    },
+    {
+      "elapsedMs": 3000,
+      "mps": 12.0,
+      "sigmaMps": 0.5,
+      "speedMps": 11.941176470588236,
+      "variance": 0.23606811145510828,
+      "updatedAtMs": 3000,
+      "rejectStreak": 0
+    },
+    {
+      "elapsedMs": 4000,
+      "mps": 50.0,
+      "sigmaMps": 0.5,
+      "speedMps": 11.941176470588236,
+      "variance": 0.23606811145510828,
+      "updatedAtMs": 3000,
+      "rejectStreak": 1
+    },
+    {
+      "elapsedMs": 5000,
+      "mps": 50.0,
+      "sigmaMps": 0.5,
+      "speedMps": 11.941176470588236,
+      "variance": 0.23606811145510828,
+      "updatedAtMs": 3000,
+      "rejectStreak": 2
+    },
+    {
+      "elapsedMs": 6000,
+      "mps": 50.0,
+      "sigmaMps": 0.5,
+      "speedMps": 49.23797421274486,
+      "variance": 0.2449944210265306,
+      "updatedAtMs": 6000,
+      "rejectStreak": 0
+    },
+    {
+      "elapsedMs": 7000,
+      "mps": 130.0,
+      "sigmaMps": 0.5,
+      "speedMps": 49.23797421274486,
+      "variance": 0.2449944210265306,
+      "updatedAtMs": 6000,
+      "rejectStreak": 0
+    },
+    {
+      "elapsedMs": 6500,
+      "mps": 20.0,
+      "sigmaMps": 0.5,
+      "speedMps": 49.23797421274486,
+      "variance": 0.2449944210265306,
+      "updatedAtMs": 6000,
+      "rejectStreak": 1
+    },
+    {
+      "elapsedMs": 8000,
+      "mps": 48.0,
+      "sigmaMps": 1.0,
+      "speedMps": 48.13390751323,
+      "variance": 0.8918333581980717,
+      "updatedAtMs": 8000,
+      "rejectStreak": 0
+    }
+  ],
+  "speedClamp": [
+    {
+      "filtered": 0.0,
+      "dopplerAccMps": null,
+      "expected": 0.0
+    },
+    {
+      "filtered": 0.79,
+      "dopplerAccMps": null,
+      "expected": 0.0
+    },
+    {
+      "filtered": 0.8,
+      "dopplerAccMps": null,
+      "expected": 0.8
+    },
+    {
+      "filtered": 1.2,
+      "dopplerAccMps": 1.5,
+      "expected": 0.0
+    },
+    {
+      "filtered": 1.5,
+      "dopplerAccMps": 1.5,
+      "expected": 1.5
+    },
+    {
+      "filtered": 1.2,
+      "dopplerAccMps": null,
+      "expected": 1.2
+    }
+  ],
+  "motionSequence": [
+    {
+      "elapsedMs": 0,
+      "speedMps": 1.0,
+      "moving": false,
+      "fastStreak": 0,
+      "slowSinceMs": null
+    },
+    {
+      "elapsedMs": 1000,
+      "speedMps": 1.5,
+      "moving": false,
+      "fastStreak": 1,
+      "slowSinceMs": null
+    },
+    {
+      "elapsedMs": 2000,
+      "speedMps": 1.4,
+      "moving": false,
+      "fastStreak": 0,
+      "slowSinceMs": null
+    },
+    {
+      "elapsedMs": 3000,
+      "speedMps": 1.6,
+      "moving": false,
+      "fastStreak": 1,
+      "slowSinceMs": null
+    },
+    {
+      "elapsedMs": 4000,
+      "speedMps": 2.0,
+      "moving": true,
+      "fastStreak": 0,
+      "slowSinceMs": null
+    },
+    {
+      "elapsedMs": 5000,
+      "speedMps": 0.9,
+      "moving": true,
+      "fastStreak": 0,
+      "slowSinceMs": null
+    },
+    {
+      "elapsedMs": 6000,
+      "speedMps": 0.7,
+      "moving": true,
+      "fastStreak": 0,
+      "slowSinceMs": 6000
+    },
+    {
+      "elapsedMs": 9000,
+      "speedMps": 0.7,
+      "moving": true,
+      "fastStreak": 0,
+      "slowSinceMs": 6000
+    },
+    {
+      "elapsedMs": 10999,
+      "speedMps": 0.7,
+      "moving": true,
+      "fastStreak": 0,
+      "slowSinceMs": 6000
+    },
+    {
+      "elapsedMs": 11000,
+      "speedMps": 0.7,
+      "moving": false,
+      "fastStreak": 0,
+      "slowSinceMs": null
+    },
+    {
+      "elapsedMs": 12000,
+      "speedMps": 2.0,
+      "moving": false,
+      "fastStreak": 1,
+      "slowSinceMs": null
+    }
+  ],
+  "speedAlertSequence": {
+    "limitMps": 13.88888888888889,
+    "unit": "KMH",
+    "vibrate": true,
+    "chime": true,
+    "steps": [
+      {
+        "nowMs": 0,
+        "speedMps": 14.444444444444445,
+        "over": false,
+        "overBy": 0,
+        "crossings": 0,
+        "vibrations": 0,
+        "chimes": 0,
+        "lastChimeMs": null
+      },
+      {
+        "nowMs": 1500,
+        "speedMps": 14.444444444444445,
+        "over": false,
+        "overBy": 0,
+        "crossings": 0,
+        "vibrations": 0,
+        "chimes": 0,
+        "lastChimeMs": null
+      },
+      {
+        "nowMs": 2000,
+        "speedMps": 14.722222222222221,
+        "over": true,
+        "overBy": 3,
+        "crossings": 1,
+        "vibrations": 1,
+        "chimes": 1,
+        "lastChimeMs": 2000
+      },
+      {
+        "nowMs": 3000,
+        "speedMps": 13.333333333333332,
+        "over": true,
+        "overBy": 0,
+        "crossings": 1,
+        "vibrations": 1,
+        "chimes": 1,
+        "lastChimeMs": 2000
+      },
+      {
+        "nowMs": 4000,
+        "speedMps": 13.027777777777777,
+        "over": false,
+        "overBy": 0,
+        "crossings": 1,
+        "vibrations": 1,
+        "chimes": 1,
+        "lastChimeMs": 2000
+      },
+      {
+        "nowMs": 10000,
+        "speedMps": 15.277777777777777,
+        "over": false,
+        "overBy": 0,
+        "crossings": 1,
+        "vibrations": 1,
+        "chimes": 1,
+        "lastChimeMs": 2000
+      },
+      {
+        "nowMs": 12000,
+        "speedMps": 15.277777777777777,
+        "over": true,
+        "overBy": 5,
+        "crossings": 2,
+        "vibrations": 2,
+        "chimes": 1,
+        "lastChimeMs": 2000
+      },
+      {
+        "nowMs": 20000,
+        "speedMps": 11.11111111111111,
+        "over": false,
+        "overBy": 0,
+        "crossings": 2,
+        "vibrations": 2,
+        "chimes": 1,
+        "lastChimeMs": 2000
+      },
+      {
+        "nowMs": 33000,
+        "speedMps": 15.277777777777777,
+        "over": false,
+        "overBy": 0,
+        "crossings": 2,
+        "vibrations": 2,
+        "chimes": 1,
+        "lastChimeMs": 2000
+      },
+      {
+        "nowMs": 35000,
+        "speedMps": 15.277777777777777,
+        "over": true,
+        "overBy": 5,
+        "crossings": 3,
+        "vibrations": 3,
+        "chimes": 2,
+        "lastChimeMs": 35000
+      }
+    ]
+  }
+}

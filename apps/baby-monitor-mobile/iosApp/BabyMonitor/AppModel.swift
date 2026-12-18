@@ -21,8 +21,9 @@ final class AppModel {
     var isCharging = false
     var pendingPairingCheck: String?
     var pendingPairingName: String?
-    var pairingCode: String = "482917"
+    var pairingCode: String = ""
     var enteredCode: String = ""
+    var activeInvite: PairingInvite?
     var nightLog: NightLog = NightLog()
     var babyPhones: [BabyPhoneEntry] = []
     var activeRoomId: String?
@@ -188,13 +189,44 @@ final class AppModel {
     }
 
     var formattedPairingCode: String {
-        Pairing.formatCode(Pairing.normaliseCode(pairingCode))
+        if pairingCode.isEmpty {
+            return Pairing.formatCode(Self.generateSixDigitCode())
+        }
+        return Pairing.formatCode(Pairing.normaliseCode(pairingCode))
     }
 
     var currentInvitePayload: String {
-        let room = activeRoomId ?? Base64Url.encode(Data(repeating: 0x11, count: 16))
-        let invite = PairingInvite(roomId: room, secret: Data(repeating: 0x22, count: 32))!
+        if let activeInvite {
+            return activeInvite.payload
+        }
+        let room = activeRoomId ?? Base64Url.encode(DeviceCrypto.randomBytes(PairingInvite.roomIdBytes))
+        let invite = PairingInvite.create(roomId: room)
+        activeInvite = invite
         return invite.payload
+    }
+
+    func refreshInvite() {
+        let room = Base64Url.encode(DeviceCrypto.randomBytes(PairingInvite.roomIdBytes))
+        activeInvite = PairingInvite.create(roomId: room)
+        pairingCode = Self.generateSixDigitCode()
+    }
+
+    private static func generateSixDigitCode() -> String {
+        let bytes = DeviceCrypto.randomBytes(4)
+        let n = bytes.reduce(UInt32(0)) { ($0 << 8) | UInt32($1) }
+        return String(format: "%06u", n % 1_000_000)
+    }
+
+    func nightEventLabel(_ kind: NightEventKind) -> String {
+        switch kind {
+        case .alert: return L10n.tr("ev_cry")
+        case .alertEnd: return L10n.tr("ev_going")
+        case .sessionStart: return L10n.tr("started_monitoring")
+        case .sessionStop: return L10n.tr("stop_monitoring")
+        case .linkLost: return L10n.tr("ev_lost")
+        case .linkBack: return L10n.tr("nursery_listening")
+        case .lowBattery: return L10n.tr("low_battery_title")
+        }
     }
 
     func heardLabel(_ h: Heard) -> String {

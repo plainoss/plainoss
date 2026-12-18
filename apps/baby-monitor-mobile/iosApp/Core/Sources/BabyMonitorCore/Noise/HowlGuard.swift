@@ -1,5 +1,25 @@
 import Foundation
 
+public enum HowlDetector {
+    public static let sampleRate = 16_000
+    public static let fftSize = 1_024
+    public static let hopSamples = 160
+    public static let minFreqHz: Float = 200
+    public static let maxFreqHz: Float = 7_000
+    public static let maxPeaks = 5
+    public static let pnprDb: Float = 15
+    public static let harmonicDb: Float = 12
+    public static let maxMisses = 8
+    public static let settleMs: Int64 = 70
+    public static let minHeldMs: Int64 = 800
+    public static let riseWindowMs: Int64 = 2_000
+    public static let riseDb: Float = 6
+    public static let risePnprDb: Float = 22
+    public static let steadyMs: Int64 = 1_000
+    public static let steadyPnprDb: Float = 30
+    public static let repeatMs: Int64 = 1_000
+}
+
 public final class HowlGuard {
     public static let firstCutDb: Float = 12
     public static let stepDb: Float = 6

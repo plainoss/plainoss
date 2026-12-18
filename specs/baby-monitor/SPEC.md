@@ -52,7 +52,7 @@ Each HTTP/WebSocket request signed by the device key carries `ts` (Unix ms) and 
 - `delete`: `bm-delete-v1|<roomId>|<signerId>|<ts>|<nonce>|<targetId>`
 - `devices`: `bm-devices-v1|<roomId>|<deviceId>|<ts>|<nonce>`
 - `ws`: `bm-ws-v2|<roomId>|<deviceId>|<ts>|<nonce>|<0|1>` (`1` when actively listening/monitoring)
-- `push` (APNs token sync): `bm-push-v1|<roomId>|<deviceId>|<ts>|<nonce>|<tokenHashOrEmpty>` where `tokenHashOrEmpty` is `b64u(SHA-256(tokenBytes))` for register or empty string for delete.
+- `push` (APNs token sync): `bm-push-v1|<roomId>|<deviceId>|<ts>|<nonce>|<tokenHashOrEmpty>` where `tokenHashOrEmpty` is `b64u(SHA-256(utf8(token.toLowerCase())))` for register or empty string for delete.
 
 ### 2.4 Sealed Relay Box (`Box`)
 
@@ -74,7 +74,7 @@ Golden vectors: `specs/baby-monitor/vectors/protocol_messages.json`
 - `POST /v1/codes` — register 6-digit code for an open invite.
 - `POST /v1/codes/claim` — resolve 6-digit code to invite metadata.
 - `POST /v1/rooms/:roomId/join` — parent join request with `joinProof`.
-- `POST /v1/rooms/:roomId/approve` — nursery approves waiting parent.
+- `POST /v1/rooms/:roomId/devices/:targetId/approve` — nursery approves waiting parent.
 - `DELETE /v1/rooms/:roomId/devices/:targetId` — revoke pairing.
 - `GET /v1/rooms/:roomId/devices` — list devices and presence.
 - `GET /v1/rooms/:roomId/status` — single signed status probe for parent baby-phone list.

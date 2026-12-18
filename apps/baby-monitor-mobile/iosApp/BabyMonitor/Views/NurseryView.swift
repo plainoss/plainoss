@@ -15,7 +15,7 @@ struct NurseryView: View {
                             Image(systemName: "moon.fill")
                                 .font(.title2)
                                 .foregroundStyle(Color.white.opacity(0.25))
-                            Text(L10n.tr("nursery_listening"))
+                            Text(L10n.tr("nursery_tap_hint"))
                                 .font(.caption)
                                 .foregroundStyle(Color.white.opacity(0.28))
                         }
@@ -82,37 +82,42 @@ struct NurseryView: View {
     }
 
     private var statusCircle: some View {
-        Button {
-            if model.isListening {
-                model.stopSession()
-            } else {
-                model.startListening()
-            }
-        } label: {
-            ZStack {
-                Circle()
-                    .fill(model.isListening ? BabyPalette.ok.opacity(0.14) : BabyPalette.surface)
-                    .frame(width: 210, height: 210)
-                    .overlay(
-                        Circle()
-                            .strokeBorder(model.isListening ? BabyPalette.ok : BabyPalette.accent, lineWidth: 3)
-                    )
-                VStack(spacing: 10) {
-                    Image(systemName: model.isListening ? "waveform" : "mic.fill")
-                        .font(.system(size: 46, weight: .semibold))
-                        .foregroundStyle(model.isListening ? BabyPalette.ok : BabyPalette.accent)
-                    Text(model.isListening ? L10n.tr("nursery_listening") : L10n.tr("mode_baby"))
-                        .font(.headline)
-                        .foregroundStyle(BabyPalette.fg)
-                    Text(model.isListening ? L10n.tr("nursery_hold_to_stop") : L10n.tr("nursery_connecting"))
-                        .font(.caption)
-                        .foregroundStyle(BabyPalette.muted)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 20)
-                }
+        ZStack {
+            Circle()
+                .fill(model.isListening ? BabyPalette.ok.opacity(0.14) : BabyPalette.surface)
+                .frame(width: 210, height: 210)
+                .overlay(
+                    Circle()
+                        .strokeBorder(model.isListening ? BabyPalette.ok : BabyPalette.accent, lineWidth: 3)
+                )
+            VStack(spacing: 10) {
+                Image(systemName: model.isListening ? "waveform" : "mic.fill")
+                    .font(.system(size: 46, weight: .semibold))
+                    .foregroundStyle(model.isListening ? BabyPalette.ok : BabyPalette.accent)
+                Text(model.isListening ? L10n.tr("nursery_listening") : L10n.tr("start_listening"))
+                    .font(.headline)
+                    .foregroundStyle(BabyPalette.fg)
+                Text(model.isListening ? L10n.tr("nursery_hold_to_stop") : L10n.tr("home_nursery_ready"))
+                    .font(.caption)
+                    .foregroundStyle(BabyPalette.muted)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 20)
             }
         }
-        .buttonStyle(.plain)
+        .contentShape(Circle())
+        .onTapGesture {
+            if !model.isListening {
+                model.startListening()
+            }
+        }
+        .onLongPressGesture(minimumDuration: 1.0) {
+            if model.isListening {
+                model.stopSession()
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityLabel(model.isListening ? L10n.tr("nursery_hold_to_stop") : L10n.tr("start_listening"))
     }
 
     private func approvalCard(check: String) -> some View {
@@ -177,7 +182,7 @@ struct NurseryView: View {
                 VStack(spacing: 6) {
                     Image(systemName: model.settings.nightLightOn ? "lightbulb.fill" : "lightbulb")
                         .font(.title3)
-                    Text(L10n.tr("night_colours"))
+                    Text(L10n.tr("act_glow"))
                         .font(.caption.weight(.medium))
                 }
                 .frame(maxWidth: .infinity, minHeight: 68)
@@ -191,7 +196,7 @@ struct NurseryView: View {
                 VStack(spacing: 6) {
                     Image(systemName: "moon.zzz.fill")
                         .font(.title3)
-                    Text(L10n.tr("nursery_listening"))
+                    Text(L10n.tr("night_colours"))
                         .font(.caption.weight(.medium))
                 }
                 .frame(maxWidth: .infinity, minHeight: 68)

@@ -33,6 +33,33 @@ public actor SignalWebSocketClient {
         self.session = session
     }
 
+    public static func buildWebSocketURL(
+        baseURL: URL,
+        roomId: String,
+        deviceId: String,
+        ts: Int64,
+        nonce: String,
+        sig: String,
+        listening: Bool
+    ) throws -> URL {
+        guard var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false) else {
+            throw SignalApiError.invalidURL
+        }
+        components.scheme = (components.scheme == "https") ? "wss" : "ws"
+        components.path = "/v1/rooms/\(roomId)/ws"
+        components.queryItems = [
+            URLQueryItem(name: "device", value: deviceId),
+            URLQueryItem(name: "ts", value: String(ts)),
+            URLQueryItem(name: "nonce", value: nonce),
+            URLQueryItem(name: "sig", value: sig),
+            URLQueryItem(name: "listening", value: listening ? "1" : "0"),
+        ]
+        guard let wsURL = components.url else {
+            throw SignalApiError.invalidURL
+        }
+        return wsURL
+    }
+
     public func connect(
         roomId: String,
         deviceId: String,
@@ -50,21 +77,15 @@ public actor SignalWebSocketClient {
         let msg = Pairing.wsString(roomId: roomId, deviceId: deviceId, ts: nowMs, nonce: nonce, listening: listening)
         let sig = try key.sign(msg)
 
-        guard var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false) else {
-            throw SignalApiError.invalidURL
-        }
-        components.scheme = (components.scheme == "https") ? "wss" : "ws"
-        components.path = "/v1/rooms/\(roomId)/ws"
-        components.queryItems = [
-            URLQueryItem(name: "deviceId", value: deviceId),
-            URLQueryItem(name: "ts", value: String(nowMs)),
-            URLQueryItem(name: "nonce", value: nonce),
-            URLQueryItem(name: "sig", value: sig),
-            URLQueryItem(name: "listening", value: listening ? "1" : "0"),
-        ]
-        guard let wsURL = components.url else {
-            throw SignalApiError.invalidURL
-        }
+        let wsURL = try Self.buildWebSocketURL(
+            baseURL: baseURL,
+            roomId: roomId,
+            deviceId: deviceId,
+            ts: nowMs,
+            nonce: nonce,
+            sig: sig,
+            listening: listening
+        )
 
         let wsTask = session.webSocketTask(with: wsURL)
         self.task = wsTask

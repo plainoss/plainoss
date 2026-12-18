@@ -19,18 +19,19 @@ struct RoleChoiceView: View {
                             .font(.system(size: 38))
                             .foregroundStyle(BabyPalette.accent)
                     }
-                    Text(L10n.tr("app_name"))
+                    Text(L10n.tr("role_title"))
                         .font(.largeTitle.weight(.bold))
                         .foregroundStyle(BabyPalette.fg)
-                    Text(L10n.tr("mode_back"))
+                    Text(L10n.tr("role_subtitle"))
                         .font(.subheadline)
                         .foregroundStyle(BabyPalette.muted)
+                        .multilineTextAlignment(.center)
                 }
 
                 VStack(spacing: 16) {
                     roleCard(
                         title: L10n.tr("mode_baby"),
-                        subtitle: L10n.tr("nursery_listening"),
+                        subtitle: L10n.tr("role_nursery_hint"),
                         icon: "mic.fill",
                         tint: BabyPalette.accent
                     ) {
@@ -38,7 +39,7 @@ struct RoleChoiceView: View {
                     }
                     roleCard(
                         title: L10n.tr("mode_parent"),
-                        subtitle: L10n.tr("alert_body"),
+                        subtitle: L10n.tr("role_parent_hint"),
                         icon: "ear.fill",
                         tint: BabyPalette.ok
                     ) {
@@ -47,6 +48,11 @@ struct RoleChoiceView: View {
                 }
                 .frame(maxWidth: 480)
                 Spacer()
+                Text(L10n.tr("role_privacy"))
+                    .font(.caption)
+                    .foregroundStyle(BabyPalette.muted)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 16)
             }
             .padding(.horizontal, 24)
             .padding(.vertical, 32)

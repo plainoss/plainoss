@@ -25,6 +25,7 @@ struct ParentView: View {
                     }
                     hearsCard
                     controlsGrid
+                    tonightRow
                     babyPhonesSection
                 }
                 .padding(.horizontal, 20)
@@ -32,6 +33,12 @@ struct ParentView: View {
                 .frame(maxWidth: 640)
                 .frame(maxWidth: .infinity)
             }
+        }
+        .sheet(isPresented: $model.showHearsSheet) {
+            HearsDetailSheet(model: model)
+        }
+        .sheet(isPresented: $model.showTonight) {
+            TonightSheet(model: model)
         }
     }
 
@@ -134,11 +141,11 @@ struct ParentView: View {
         HStack {
             Image(systemName: "speaker.wave.1.fill")
                 .foregroundStyle(BabyPalette.warn)
-            Text(L10n.tr("st_dropped_title"))
+            Text(L10n.tr("sound_lowered_howl"))
                 .font(.subheadline)
                 .foregroundStyle(BabyPalette.fg)
             Spacer()
-            Button(L10n.tr("done")) {
+            Button(L10n.tr("sound_restore")) {
                 model.restoreHowlVolume()
             }
             .foregroundStyle(BabyPalette.accent)
@@ -149,17 +156,47 @@ struct ParentView: View {
     }
 
     private var hearsCard: some View {
-        HStack {
-            Label(L10n.tr("hears_detail_title"), systemImage: "waveform.path.ecg")
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(BabyPalette.fg)
-            Spacer()
-            Text(model.heardLabel(model.heard))
-                .font(.subheadline)
-                .foregroundStyle(BabyPalette.accent)
+        Button {
+            model.showHearsSheet = true
+        } label: {
+            HStack {
+                Label(L10n.tr("hears_detail_title"), systemImage: "waveform.path.ecg")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(BabyPalette.fg)
+                Spacer()
+                Text(model.heardLabel(model.heard))
+                    .font(.subheadline)
+                    .foregroundStyle(BabyPalette.accent)
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(BabyPalette.muted)
+            }
+            .padding(16)
+            .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         }
-        .padding(16)
-        .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .buttonStyle(.plain)
+    }
+
+    private var tonightRow: some View {
+        Button {
+            model.showTonight = true
+        } label: {
+            HStack {
+                Label(L10n.tr("tonight"), systemImage: "list.bullet.rectangle")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(BabyPalette.fg)
+                Spacer()
+                Text("\(model.nightLog.events.count)")
+                    .font(.subheadline.monospacedDigit())
+                    .foregroundStyle(BabyPalette.muted)
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(BabyPalette.muted)
+            }
+            .padding(16)
+            .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     private var controlsGrid: some View {
@@ -260,5 +297,85 @@ struct ParentView: View {
                 }
             }
         }
+    }
+}
+
+private struct HearsDetailSheet: View {
+    @Bindable var model: AppModel
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                BabyPalette.bg.ignoresSafeArea()
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(model.heardLabel(model.heard))
+                        .font(.title2.weight(.semibold))
+                        .foregroundStyle(BabyPalette.accent)
+                    Text(L10n.tr("hears_detail_waiting"))
+                        .font(.subheadline)
+                        .foregroundStyle(BabyPalette.muted)
+                    Text(L10n.tr("hears_detail_note"))
+                        .font(.footnote)
+                        .foregroundStyle(BabyPalette.muted)
+                    Spacer()
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(24)
+            }
+            .navigationTitle(L10n.tr("hears_detail_title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L10n.tr("done")) { dismiss() }
+                }
+            }
+        }
+        .preferredColorScheme(.dark)
+    }
+}
+
+private struct TonightSheet: View {
+    @Bindable var model: AppModel
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                BabyPalette.bg.ignoresSafeArea()
+                if model.nightLog.events.isEmpty {
+                    Text(L10n.tr("hears_quiet"))
+                        .foregroundStyle(BabyPalette.muted)
+                } else {
+                    List(model.nightLog.events.reversed()) { event in
+                        HStack {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(model.nightEventLabel(event.kind))
+                                    .foregroundStyle(BabyPalette.fg)
+                                if let note = event.note, !note.isEmpty {
+                                    Text(note)
+                                        .font(.caption)
+                                        .foregroundStyle(BabyPalette.muted)
+                                }
+                            }
+                            Spacer()
+                            Text(Date(timeIntervalSince1970: Double(event.atMs) / 1_000), style: .time)
+                                .font(.caption.monospacedDigit())
+                                .foregroundStyle(BabyPalette.muted)
+                        }
+                        .listRowBackground(BabyPalette.surface)
+                    }
+                    .scrollContentBackground(.hidden)
+                }
+            }
+            .navigationTitle(L10n.tr("tonight"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L10n.tr("done")) { dismiss() }
+                }
+            }
+        }
+        .preferredColorScheme(.dark)
     }
 }

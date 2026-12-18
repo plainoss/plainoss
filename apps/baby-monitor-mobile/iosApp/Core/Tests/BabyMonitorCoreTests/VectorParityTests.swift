@@ -118,6 +118,19 @@ struct VectorParityTests {
 
     @Test func howlGuardVectors() throws {
         let json = try loadJSON("howl_detector.json")
+        let dc = json["detectorConstants"] as! [String: NSNumber]
+        #expect(HowlDetector.sampleRate == dc["sampleRate"]!.intValue)
+        #expect(HowlDetector.pnprDb == dc["pnprDb"]!.floatValue)
+        #expect(HowlDetector.harmonicDb == dc["harmonicDb"]!.floatValue)
+        #expect(HowlDetector.maxMisses == dc["maxMisses"]!.intValue)
+        #expect(HowlDetector.minHeldMs == dc["minHeldMs"]!.int64Value)
+        #expect(HowlDetector.riseWindowMs == dc["riseWindowMs"]!.int64Value)
+        #expect(HowlDetector.riseDb == dc["riseDb"]!.floatValue)
+        #expect(HowlDetector.steadyMs == dc["steadyMs"]!.int64Value)
+        #expect(HowlDetector.steadyPnprDb == dc["steadyPnprDb"]!.floatValue)
+        #expect(HowlDetector.risePnprDb == dc["risePnprDb"]!.floatValue)
+        #expect(HowlDetector.repeatMs == dc["repeatMs"]!.int64Value)
+
         let guardObj = HowlGuard()
         let steps = json["guardSteps"] as! [[String: Any]]
         for st in steps {
@@ -136,6 +149,29 @@ struct VectorParityTests {
             #expect(abs(guardObj.cutDb - (st["expectedCutDb"] as! NSNumber).floatValue) < 1e-3)
             #expect(abs(guardObj.apply(gain: 1) - (st["expectedGain"] as! NSNumber).floatValue) < 1e-4)
         }
+    }
+
+    @Test func signalWebSocketURLMatchesServerContract() throws {
+        let base = URL(string: "https://babymonitor.plainoss.app")!
+        let wsURL = try SignalWebSocketClient.buildWebSocketURL(
+            baseURL: base,
+            roomId: "room-abc",
+            deviceId: "dev-123",
+            ts: 1_700_000_000_000,
+            nonce: "nonce-xyz",
+            sig: "sig-999",
+            listening: true
+        )
+        let components = try #require(URLComponents(url: wsURL, resolvingAgainstBaseURL: false))
+        #expect(components.scheme == "wss")
+        #expect(components.path == "/v1/rooms/room-abc/ws")
+        let items = Dictionary(uniqueKeysWithValues: (components.queryItems ?? []).map { ($0.name, $0.value ?? "") })
+        #expect(items["device"] == "dev-123")
+        #expect(items["deviceId"] == nil)
+        #expect(items["ts"] == "1700000000000")
+        #expect(items["nonce"] == "nonce-xyz")
+        #expect(items["sig"] == "sig-999")
+        #expect(items["listening"] == "1")
     }
 
     @Test func soundCategoriesVectors() throws {

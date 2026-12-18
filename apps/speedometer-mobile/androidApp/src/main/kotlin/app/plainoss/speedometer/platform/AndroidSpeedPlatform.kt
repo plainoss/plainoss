@@ -1,5 +1,7 @@
 package app.plainoss.speedometer.platform
 
+import app.plainoss.speedometer.R
+
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -37,16 +39,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.plainoss.speedometer.BuildConfig
-import app.plainoss.speedometer.resources.Res
-import app.plainoss.speedometer.resources.settings_float_battery_body
-import app.plainoss.speedometer.resources.settings_float_battery_open
-import app.plainoss.speedometer.resources.settings_float_battery_optimized
-import app.plainoss.speedometer.resources.settings_float_battery_title
-import app.plainoss.speedometer.resources.settings_float_battery_unrestricted
 import app.plainoss.speedometer.ui.settings.SETTINGS_BATTERY_TAG
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
-import org.jetbrains.compose.resources.stringResource
+import androidx.compose.ui.res.stringResource
 
 /** Android's [SpeedPlatform]: window flags, the animator setting and Float's battery help. */
 @Stable
@@ -64,7 +60,14 @@ object AndroidSpeedPlatform : SpeedPlatform {
     }
 
     @Composable
-    override fun KeepScreenOn(enabled: Boolean) = app.plainoss.foundation.ui.KeepScreenOn(enabled)
+    override fun KeepScreenOn(enabled: Boolean) {
+        val view = LocalView.current
+        DisposableEffect(view, enabled) {
+            val previous = view.keepScreenOn
+            view.keepScreenOn = enabled
+            onDispose { view.keepScreenOn = previous }
+        }
+    }
 }
 
 /**
@@ -88,12 +91,12 @@ private fun BatteryCard() {
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(stringResource(Res.string.settings_float_battery_title), style = MaterialTheme.typography.titleMedium, color = colors.ink)
-        Text(stringResource(Res.string.settings_float_battery_body), style = MaterialTheme.typography.bodySmall, color = colors.muted)
+        Text(stringResource(R.string.settings_float_battery_title), style = MaterialTheme.typography.titleMedium, color = colors.ink)
+        Text(stringResource(R.string.settings_float_battery_body), style = MaterialTheme.typography.bodySmall, color = colors.muted)
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
             Box(Modifier.size(7.dp).background(if (unrestricted) colors.green else colors.amber, RoundedCornerShape(50)))
             Text(
-                stringResource(if (unrestricted) Res.string.settings_float_battery_unrestricted else Res.string.settings_float_battery_optimized),
+                stringResource(if (unrestricted) R.string.settings_float_battery_unrestricted else R.string.settings_float_battery_optimized),
                 fontSize = 13.sp,
                 color = colors.ink,
                 modifier = Modifier.padding(start = 8.dp),
@@ -109,7 +112,7 @@ private fun BatteryCard() {
                 .padding(horizontal = 18.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Text(stringResource(Res.string.settings_float_battery_open), style = LabelStyle.copy(fontSize = 14.sp), color = colors.ink)
+            Text(stringResource(R.string.settings_float_battery_open), style = LabelStyle.copy(fontSize = 14.sp), color = colors.ink)
         }
     }
 }

@@ -81,6 +81,7 @@ class AppsTest(unittest.TestCase):
             ("ar-ruler", "needsXcodegen", "false\n"),
             ("ar-ruler", "embeddedFrameworks", "\n"),
             ("ar-ruler", "preBuildScript", "\n"),
+            ("guitar-tuner", "pureSwift", "false\n"),
         ]
         for app_name, field, expected in checks:
             with self.subTest(app=app_name, field=field):

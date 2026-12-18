@@ -36,6 +36,7 @@ xcode_project="$project/$(field xcodeProject)"  # relative to the app's project 
 scheme="$(field scheme)"
 needs_xcodegen="$(field needsXcodegen)"
 pre_build_script="$(field preBuildScript)"
+pure_swift="$(field pureSwift)"
 gradle_flags_raw="$(field gradleFlags)"
 embedded_frameworks_raw="$(field embeddedFrameworks)"
 [[ -d "$project" ]] || { echo "Missing $project" >&2; exit 1; }
@@ -58,13 +59,19 @@ output="$(cd "$output" && pwd)"
 work="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/build-ios.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 
-# 1. The app's iOS tests on the simulator (shared engine and shared Compose UI).
-gradle_args=(--no-daemon --no-configuration-cache)
-if [[ -n "$gradle_flags_raw" ]]; then
-  read -r -a extra_gradle_flags <<< "$gradle_flags_raw"
-  gradle_args+=("${extra_gradle_flags[@]}")
+# 1. The app's iOS tests on the simulator (or pure-Swift package tests for Dual-Native apps).
+if [[ "$pure_swift" == true ]]; then
+  if [[ -f "$ios_dir/Core/Package.swift" ]]; then
+    (cd "$ios_dir/Core" && swift test)
+  fi
+else
+  gradle_args=(--no-daemon --no-configuration-cache)
+  if [[ -n "$gradle_flags_raw" ]]; then
+    read -r -a extra_gradle_flags <<< "$gradle_flags_raw"
+    gradle_args+=("${extra_gradle_flags[@]}")
+  fi
+  (cd "$project" && ./gradlew "${gradle_args[@]}" :shared:iosSimulatorArm64Test :ui:iosSimulatorArm64Test)
 fi
-(cd "$project" && ./gradlew "${gradle_args[@]}" :shared:iosSimulatorArm64Test :ui:iosSimulatorArm64Test)
 
 # 2. Archive. Versions are build settings, so project.yml never changes per build.
 settings=(MARKETING_VERSION="$IOS_VERSION" CURRENT_PROJECT_VERSION="$IOS_BUILD_NUMBER")

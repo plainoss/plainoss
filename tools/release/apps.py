@@ -111,6 +111,7 @@ IOS = {
         "embeddedFrameworks": ["WebRTC.framework"],
         "needsXcodegen": True,
         "preBuildScript": "iosApp/scripts/fetch-tflite.sh",
+        "pureSwift": False,
         "hasAppstoreListing": False,
     },
     "sun-tracker": {
@@ -125,6 +126,7 @@ IOS = {
         "embeddedFrameworks": [],
         "needsXcodegen": False,
         "preBuildScript": None,
+        "pureSwift": False,
     },
     "ar-ruler": {
         "bundleId": "app.plainoss.arruler",
@@ -138,6 +140,7 @@ IOS = {
         "embeddedFrameworks": [],
         "needsXcodegen": False,
         "preBuildScript": None,
+        "pureSwift": False,
     },
     "guitar-tuner": {
         "bundleId": "app.plainoss.tuner",
@@ -151,6 +154,7 @@ IOS = {
         "embeddedFrameworks": [],
         "needsXcodegen": False,
         "preBuildScript": None,
+        "pureSwift": False,
     },
     "speedometer": {
         "bundleId": "app.plainoss.speedometer",
@@ -164,6 +168,7 @@ IOS = {
         "embeddedFrameworks": [],
         "needsXcodegen": False,
         "preBuildScript": None,
+        "pureSwift": False,
     },
 }
 

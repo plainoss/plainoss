@@ -36,11 +36,22 @@ public final class IosAlertSink {
         let durationMs = 400
         let sampleCount = rate * durationMs / 1000
         var pcm = [Int16](repeating: 0, count: sampleCount)
+        let fadeSamples = Double(rate) * 0.01
+        let beep1End = 0.17
+        let beep2Start = 0.23
+        let beep1EndSample = Int(beep1End * Double(rate))
+        let beep2StartSample = Int(beep2Start * Double(rate))
         for i in 0..<sampleCount {
             let t = Double(i) / Double(rate)
-            let beep: Double = (t < 0.17 || t > 0.23) ? 1.0 : 0.0
-            let edge = min(1.0, Double(min(i, sampleCount - i)) / (Double(rate) * 0.01))
-            let val = sin(2.0 * Double.pi * 880.0 * t) * beep * edge * 0.6 * Double(Int16.max)
+            let edge: Double
+            if i < beep1EndSample {
+                edge = min(1.0, Double(min(i, beep1EndSample - i)) / fadeSamples)
+            } else if i >= beep2StartSample {
+                edge = min(1.0, Double(min(i - beep2StartSample, sampleCount - i)) / fadeSamples)
+            } else {
+                edge = 0.0
+            }
+            let val = sin(2.0 * Double.pi * 880.0 * t) * edge * 0.6 * Double(Int16.max)
             pcm[i] = Int16(val)
         }
 

@@ -97,7 +97,7 @@ struct LiveView: View {
                             .frame(minWidth: 44, minHeight: 44)
                     }
                     .padding(.bottom, 10)
-                    .accessibilityLabel(L10n.string("stats_title", default: "Stats"))
+                    .accessibilityLabel(L10n.string("speed_only_hint", default: "Swipe up for stats and controls"))
                 }
             }
         }
@@ -194,13 +194,17 @@ struct LiveView: View {
             label = L10n.string("gps_searching", default: "Searching")
         case .weak:
             dotColor = palette.amber
-            label = L10n.string("gps_weak", default: "Weak")
+            if let acc = state.accuracyM {
+                label = L10n.format("gps_weak", default: "Weak GPS ±%@ m", "\(Int(acc.rounded()))")
+            } else {
+                label = L10n.string("gps_searching", default: "Searching")
+            }
         case .good:
             dotColor = palette.green
             if let acc = state.accuracyM {
-                label = "±\(Int(acc.rounded())) m"
+                label = L10n.format("gps_good", default: "GPS ±%@ m", "\(Int(acc.rounded()))")
             } else {
-                label = L10n.string("gps_good", default: "GPS")
+                label = L10n.string("gps_searching", default: "Searching")
             }
         }
         return HStack(spacing: 6) {
@@ -282,19 +286,24 @@ struct LiveView: View {
                         .background(palette.red, in: Circle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(L10n.string("trip_stop", default: "Stop"))
+                .accessibilityLabel(L10n.format("trip_stop_description", default: "Stop trip, %@ recorded", SpeedFormatting.duration(state.tripStats.elapsedMs)))
             }
         case .paused:
             HStack(spacing: 8) {
                 Button { store.resumeTrip() } label: {
-                    Label(L10n.string("trip_resume", default: "Resume"), systemImage: "play.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(palette.onAmber)
-                        .padding(.horizontal, 14)
-                        .frame(minHeight: 44)
-                        .background(palette.amber, in: Capsule())
+                    HStack(spacing: 6) {
+                        Image(systemName: "play.fill")
+                        Text(SpeedFormatting.duration(state.tripStats.elapsedMs))
+                            .monospacedDigit()
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(palette.onAmber)
+                    .padding(.horizontal, 14)
+                    .frame(minHeight: 44)
+                    .background(palette.amber, in: Capsule())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(L10n.string("stats_badge_paused", default: "Paused"))
 
                 Button { store.endTrip() } label: {
                     Image(systemName: "stop.fill")
@@ -304,7 +313,7 @@ struct LiveView: View {
                         .background(palette.red, in: Circle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(L10n.string("trip_stop", default: "Stop"))
+                .accessibilityLabel(L10n.format("trip_stop_description", default: "Stop trip, %@ recorded", SpeedFormatting.duration(state.tripStats.elapsedMs)))
             }
         }
     }
@@ -314,8 +323,8 @@ struct LiveView: View {
         return VStack(alignment: .leading, spacing: 8) {
             Text(
                 isApprox
-                    ? L10n.string("location_approximate_title", default: "Precise location needed")
-                    : L10n.string("location_needed_title", default: "Location access")
+                    ? L10n.string("location_approximate_title", default: "Speed needs precise location")
+                    : L10n.string("location_denied_title", default: "Speed needs your location")
             )
             .font(.headline)
             .foregroundStyle(palette.ink)
@@ -323,7 +332,7 @@ struct LiveView: View {
             Text(
                 isApprox
                     ? L10n.string("location_approximate_text", default: "Approximate location is only accurate to a few kilometres, which is too coarse to measure speed. Choose “Precise Location” in Settings.")
-                    : L10n.string("location_needed_text", default: "Speedometer uses GPS only while the app is open to measure your speed.")
+                    : L10n.string("location_denied_text", default: "Speedometer reads speed from GPS, so without location it has nothing to show. Your position never leaves this phone.")
             )
             .font(.footnote)
             .foregroundStyle(palette.muted)
@@ -338,7 +347,7 @@ struct LiveView: View {
                 Text(
                     store.canAskLocation && !isApprox
                         ? L10n.string("location_allow", default: "Allow location")
-                        : L10n.string("location_open_settings", default: "Open Settings")
+                        : L10n.string("action_open_settings", default: "Open settings")
                 )
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(palette.onAmber)

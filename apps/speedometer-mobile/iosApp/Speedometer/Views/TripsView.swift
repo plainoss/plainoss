@@ -28,7 +28,7 @@ struct TripSummarySheetView: View {
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                         tile(L10n.string("stats_distance", default: "Distance"),
                              SpeedFormatting.distance(summary.distanceM, unit: unit.distanceUnit))
-                        tile(L10n.string("trip_duration", default: "Duration"),
+                        tile(L10n.string("summary_duration", default: "Duration"),
                              SpeedFormatting.duration(summary.durationMs))
                         tile(L10n.string("stats_moving_time", default: "Moving time"),
                              SpeedFormatting.duration(summary.movingMs))
@@ -37,7 +37,7 @@ struct TripSummarySheetView: View {
                         tile(L10n.string("stats_max", default: "Max"),
                              "\(unit.display(summary.maxMps)) \(SpeedFormatting.unitSymbol(unit))")
                         if summary.overLimitMs > 0 {
-                            tile(L10n.string("trip_over_limit", default: "Over limit"),
+                            tile(L10n.string("chart_legend_over", default: "Over the limit"),
                                  SpeedFormatting.duration(summary.overLimitMs),
                                  valueColor: palette.red)
                         }
@@ -46,7 +46,7 @@ struct TripSummarySheetView: View {
                     if showSaveActions {
                         HStack(spacing: 12) {
                             Button(role: .destructive, action: onDiscard) {
-                                Text(L10n.string("trip_discard", default: "Discard"))
+                                Text(L10n.string("summary_discard", default: "Discard"))
                                     .font(.headline)
                                     .frame(maxWidth: .infinity, minHeight: 50)
                                     .background(palette.surface2, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -54,7 +54,7 @@ struct TripSummarySheetView: View {
                             .foregroundStyle(summary.isTrivial ? palette.amber : palette.red)
 
                             Button(action: onSave) {
-                                Text(L10n.string("trip_save", default: "Save"))
+                                Text(L10n.string("summary_save", default: "Save"))
                                     .font(.headline)
                                     .frame(maxWidth: .infinity, minHeight: 50)
                                     .background(palette.amber, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -67,12 +67,12 @@ struct TripSummarySheetView: View {
                 .padding(16)
             }
             .background(palette.sheet)
-            .navigationTitle(L10n.string("trip_summary_title", default: "Trip"))
+            .navigationTitle(L10n.string("summary_title", default: "Trip"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if !showSaveActions {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button(L10n.string("common_done", default: "Done")) { dismiss() }
+                        Button(L10n.string("action_done", default: "Done")) { dismiss() }
                             .foregroundStyle(palette.amber)
                     }
                 }
@@ -190,7 +190,7 @@ struct HistoryView: View {
                                         Text(SpeedFormatting.shortDateTime(item.summary.startEpochMs))
                                             .font(.headline)
                                             .foregroundStyle(palette.ink)
-                                        Text("\(SpeedFormatting.duration(item.summary.durationMs)) · Max \(unit.display(item.summary.maxMps)) \(SpeedFormatting.unitSymbol(unit))")
+                                        Text("\(SpeedFormatting.duration(item.summary.durationMs)) · \(L10n.format("history_max_label", default: "Max %@", "\(unit.display(item.summary.maxMps)) \(SpeedFormatting.unitSymbol(unit))"))")
                                             .font(.caption.monospacedDigit())
                                             .foregroundStyle(palette.muted)
                                     }
@@ -218,23 +218,23 @@ struct HistoryView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     if !store.trips.isEmpty {
-                        Button(L10n.string("history_clear", default: "Clear"), role: .destructive) {
+                        Button(L10n.string("history_delete_all", default: "Delete all"), role: .destructive) {
                             confirmClear = true
                         }
                         .foregroundStyle(palette.red)
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(L10n.string("common_done", default: "Done")) { dismiss() }
+                    Button(L10n.string("action_done", default: "Done")) { dismiss() }
                         .foregroundStyle(palette.amber)
                 }
             }
             .confirmationDialog(
-                L10n.string("history_clear_confirm", default: "Delete all saved trips?"),
+                L10n.string("history_delete_all", default: "Delete all"),
                 isPresented: $confirmClear,
                 titleVisibility: .visible
             ) {
-                Button(L10n.string("history_clear", default: "Clear"), role: .destructive) {
+                Button(L10n.string("history_delete_all", default: "Delete all"), role: .destructive) {
                     store.deleteAllTrips()
                 }
             }

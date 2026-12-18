@@ -44,7 +44,7 @@ struct AlertSheetView: View {
                     Button(role: .destructive) {
                         store.setLimitInUnit(nil)
                     } label: {
-                        Text(L10n.string("alert_turn_off", default: "Turn off alert"))
+                        Text(L10n.string("alert_off", default: "Off"))
                             .font(.body.weight(.semibold))
                             .frame(maxWidth: .infinity, minHeight: 44)
                             .background(palette.surface2, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -54,7 +54,7 @@ struct AlertSheetView: View {
 
                 VStack(spacing: 0) {
                     Toggle(
-                        L10n.string("settings_alert_vibrate", default: "Vibrate"),
+                        L10n.string("alert_vibrate", default: "Vibrate"),
                         isOn: Binding(
                             get: { store.state.settings.alertVibrate },
                             set: { store.setAlertVibrate($0) }
@@ -65,7 +65,7 @@ struct AlertSheetView: View {
                     Divider().overlay(palette.line)
 
                     Toggle(
-                        L10n.string("settings_alert_chime", default: "Chime"),
+                        L10n.string("alert_chime", default: "Chime"),
                         isOn: Binding(
                             get: { store.state.settings.alertChime },
                             set: { store.setAlertChime($0) }
@@ -80,11 +80,11 @@ struct AlertSheetView: View {
             }
             .padding(16)
             .background(palette.sheet)
-            .navigationTitle(L10n.string("settings_alert", default: "Speed alert"))
+            .navigationTitle(L10n.string("alert_title", default: "Speed alert"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(L10n.string("common_done", default: "Done")) { dismiss() }
+                    Button(L10n.string("action_done", default: "Done")) { dismiss() }
                         .foregroundStyle(palette.amber)
                 }
             }

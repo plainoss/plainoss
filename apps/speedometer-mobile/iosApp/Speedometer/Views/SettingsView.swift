@@ -5,6 +5,7 @@ struct SettingsView: View {
     let store: SpeedStore
     @Environment(\.speedPalette) private var palette
     @Environment(\.dismiss) private var dismiss
+    @State private var showAlertSheet = false
 
     private var versionText: String {
         let short = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
@@ -16,7 +17,7 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section(L10n.string("settings_display", default: "Display")) {
-                    Picker(L10n.string("settings_unit", default: "Units"), selection: Binding(
+                    Picker(L10n.string("settings_units", default: "Units"), selection: Binding(
                         get: { store.state.settings.unit },
                         set: { store.setUnit($0) }
                     )) {
@@ -55,23 +56,30 @@ struct SettingsView: View {
                 }
 
                 Section(L10n.string("settings_alert", default: "Speed alert")) {
-                    HStack {
-                        Text(L10n.string("settings_alert_limit", default: "Limit"))
-                        Spacer()
-                        Text(store.state.settings.limitInUnit.map { "\($0) \(SpeedFormatting.unitSymbol(store.state.settings.unit))" }
-                             ?? L10n.string("settings_alert_off", default: "Off"))
-                            .foregroundStyle(palette.amber)
-                            .monospacedDigit()
+                    Button { showAlertSheet = true } label: {
+                        HStack {
+                            Text(L10n.string("alert_ruler", default: "Speed limit"))
+                                .foregroundStyle(palette.ink)
+                            Spacer()
+                            Text(store.state.settings.limitInUnit.map { "\($0) \(SpeedFormatting.unitSymbol(store.state.settings.unit))" }
+                                 ?? L10n.string("settings_alert_off", default: "Off"))
+                                .foregroundStyle(palette.amber)
+                                .monospacedDigit()
+                            Image(systemName: "chevron.right")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(palette.dim)
+                        }
                     }
+                    .buttonStyle(.plain)
                     Toggle(
-                        L10n.string("settings_alert_vibrate", default: "Vibrate"),
+                        L10n.string("alert_vibrate", default: "Vibrate"),
                         isOn: Binding(
                             get: { store.state.settings.alertVibrate },
                             set: { store.setAlertVibrate($0) }
                         )
                     )
                     Toggle(
-                        L10n.string("settings_alert_chime", default: "Chime"),
+                        L10n.string("alert_chime", default: "Chime"),
                         isOn: Binding(
                             get: { store.state.settings.alertChime },
                             set: { store.setAlertChime($0) }
@@ -79,7 +87,7 @@ struct SettingsView: View {
                     )
                 }
 
-                Section(L10n.string("settings_trips", default: "Trips")) {
+                Section(L10n.string("settings_driving", default: "Driving")) {
                     Toggle(
                         L10n.string("settings_auto_trip", default: "Auto-start trips"),
                         isOn: Binding(
@@ -111,13 +119,9 @@ struct SettingsView: View {
                             .font(.caption)
                             .foregroundStyle(palette.muted)
                     }
-                    HStack {
-                        Text(L10n.string("settings_version", default: "Version"))
-                        Spacer()
-                        Text(versionText)
-                            .foregroundStyle(palette.muted)
-                            .monospacedDigit()
-                    }
+                    Text(L10n.format("settings_version", default: "Version %@", versionText))
+                        .foregroundStyle(palette.muted)
+                        .monospacedDigit()
                 }
             }
             .tint(palette.amber)
@@ -127,9 +131,13 @@ struct SettingsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(L10n.string("common_done", default: "Done")) { dismiss() }
+                    Button(L10n.string("action_done", default: "Done")) { dismiss() }
                         .foregroundStyle(palette.amber)
                 }
+            }
+            .sheet(isPresented: $showAlertSheet) {
+                AlertSheetView(store: store)
+                    .presentationDetents([.medium])
             }
         }
         .preferredColorScheme(.dark)

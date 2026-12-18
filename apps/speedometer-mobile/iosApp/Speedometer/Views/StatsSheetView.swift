@@ -21,7 +21,7 @@ struct StatsSheetView: View {
                             value: state.tripStats.maxMps > 0
                                 ? "\(unit.display(state.tripStats.maxMps)) \(SpeedFormatting.unitSymbol(unit))"
                                 : SpeedFormatting.blank,
-                            hint: L10n.string("stats_max_reset_hint", default: "Long press to reset")
+                            hint: L10n.string("stats_max_hold", default: "Max · hold")
                         )
                         .onLongPressGesture {
                             store.resetMax()
@@ -85,7 +85,7 @@ struct StatsSheetView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(L10n.string("common_done", default: "Done")) { dismiss() }
+                    Button(L10n.string("action_done", default: "Done")) { dismiss() }
                         .foregroundStyle(palette.amber)
                 }
             }
@@ -98,7 +98,7 @@ struct StatsSheetView: View {
         let peak = max(state.recent.peakMps, state.settings.limitMps ?? 0.0, 10.0)
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text(L10n.string("stats_sparkline_title", default: "Last 90 seconds"))
+                Text(L10n.string("stats_last_90s", default: "Last 90 seconds"))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(palette.muted)
                 Spacer()

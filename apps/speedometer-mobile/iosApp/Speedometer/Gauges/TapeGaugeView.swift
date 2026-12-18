@@ -47,6 +47,8 @@ struct TapeGaugeView: View {
             VStack(spacing: 8) {
                 Text(speedText)
                     .font(.system(size: 86, weight: .medium).monospacedDigit())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
                     .foregroundStyle(state.alert.over && !state.dimmed ? palette.red : (state.dimmed ? palette.dim : palette.ink))
                     .onLongPressGesture(perform: onLongPressSpeed)
                 Button(action: onTapUnit) {

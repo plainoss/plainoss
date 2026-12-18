@@ -34,7 +34,7 @@ struct NumeralGaugeView: View {
                 Spacer(minLength: 8)
 
                 if state.alert.over && !state.dimmed && state.overBy > 0 {
-                    Text("+\(state.overBy) \(L10n.string("alert_over", default: "over").uppercased())")
+                    Text(L10n.format("over_by", default: "+%@ over", "\(state.overBy)").uppercased())
                         .font(.system(.caption, design: .rounded, weight: .bold).monospacedDigit())
                         .foregroundStyle(palette.onRed)
                         .padding(.horizontal, 14)
@@ -51,7 +51,7 @@ struct NumeralGaugeView: View {
                     .contentTransition(reduceMotion ? .identity : .numericText())
                     .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: speedText)
                     .accessibilityLabel("\(speedText) \(SpeedFormatting.unitSymbol(state.settings.unit))")
-                    .accessibilityHint(L10n.string("a11y_set_limit_hint", default: "Long press to set speed limit"))
+                    .accessibilityHint(L10n.string("gauge_set_alert", default: "Set speed alert"))
                     .onLongPressGesture(perform: onLongPressSpeed)
 
                 Button(action: onTapUnit) {
@@ -67,7 +67,7 @@ struct NumeralGaugeView: View {
                 .buttonStyle(.plain)
                 .frame(minHeight: 44)
                 .accessibilityLabel(SpeedFormatting.unitSymbol(state.settings.unit))
-                .accessibilityHint(L10n.string("a11y_cycle_unit_hint", default: "Double tap to cycle speed unit"))
+                .accessibilityHint(L10n.format("unit_chip_description", default: "Unit %@. Change unit.", SpeedFormatting.unitSymbol(state.settings.unit)))
 
                 limitBar
                     .padding(.horizontal, 36)

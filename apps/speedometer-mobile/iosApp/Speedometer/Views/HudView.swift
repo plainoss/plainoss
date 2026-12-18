@@ -7,6 +7,7 @@ struct HudView: View {
     let onExit: () -> Void
 
     @Environment(\.speedPalette) private var palette
+    @Environment(\.scenePhase) private var scenePhase
     @State private var mirrored = true
     @State private var showControls = false
     @State private var savedBrightness: CGFloat?
@@ -38,7 +39,7 @@ struct HudView: View {
             if showHint {
                 VStack {
                     Spacer()
-                    Text(L10n.string("hud_hint", default: "Tap for controls · Double tap to mirror"))
+                    Text(L10n.string("hud_hint_text", default: "Lay the phone flat under the windshield · double-tap to un-mirror"))
                         .font(.footnote.weight(.medium))
                         .foregroundStyle(palette.ink)
                         .padding(.horizontal, 16)
@@ -93,12 +94,7 @@ struct HudView: View {
             }
         }
         .onAppear {
-            if store.prefs.hudBoost {
-                if let screen = activeScreen() {
-                    savedBrightness = screen.brightness
-                    screen.brightness = 1.0
-                }
-            }
+            applyBrightnessBoostIfNeeded()
             if !store.prefs.hudHintSeen {
                 store.prefs.hudHintSeen = true
                 showHint = true
@@ -108,12 +104,35 @@ struct HudView: View {
                 }
             }
         }
-        .onDisappear {
-            if let savedBrightness, let screen = activeScreen() {
-                screen.brightness = savedBrightness
+        .onChange(of: scenePhase) { _, newPhase in
+            switch newPhase {
+            case .active:
+                applyBrightnessBoostIfNeeded()
+            case .background:
+                restoreBrightness()
+            default:
+                break
             }
         }
+        .onDisappear {
+            restoreBrightness()
+        }
         .preferredColorScheme(.dark)
+    }
+
+    private func applyBrightnessBoostIfNeeded() {
+        guard store.prefs.hudBoost, let screen = activeScreen() else { return }
+        if savedBrightness == nil {
+            savedBrightness = screen.brightness
+        }
+        screen.brightness = 1.0
+    }
+
+    private func restoreBrightness() {
+        if let savedBrightness, let screen = activeScreen() {
+            screen.brightness = savedBrightness
+        }
+        savedBrightness = nil
     }
 
     private func activeScreen() -> UIScreen? {

@@ -115,6 +115,8 @@ struct DialGaugeView: View {
                 VStack(spacing: 4) {
                     Text(speedText)
                         .font(.system(size: max(42, radius * 0.42), weight: .medium).monospacedDigit())
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
                         .foregroundStyle(state.alert.over && !state.dimmed ? palette.red : (state.dimmed ? palette.dim : palette.ink))
                     Button(action: onTapUnit) {
                         Text(SpeedFormatting.unitSymbol(state.settings.unit).uppercased())

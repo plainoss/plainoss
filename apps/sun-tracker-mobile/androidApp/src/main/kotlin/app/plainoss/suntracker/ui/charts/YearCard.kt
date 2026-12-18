@@ -90,7 +90,13 @@ private class YearFrame(size: Size, density: Density, fontScale: Float) {
  * still being computed in the background; a placeholder keeps the layout steady meanwhile.
  */
 @Composable
-internal fun YearCard(graph: YearGraph?, sun: SunState, onSelectDate: (LocalDate) -> Unit, modifier: Modifier = Modifier) {
+internal fun YearCard(
+    graph: YearGraph?,
+    sun: SunState,
+    onSelectDate: (LocalDate) -> Unit,
+    modifier: Modifier = Modifier,
+    clock: () -> Long = { Clock.System.now().toEpochMilliseconds() },
+) {
     val year = sun.date.year
     val reducedMotion = rememberReducedMotion()
     val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
@@ -109,7 +115,7 @@ internal fun YearCard(graph: YearGraph?, sun: SunState, onSelectDate: (LocalDate
         Spacer(Modifier.height(16.dp))
         Crossfade(graph, animationSpec = tween(if (reducedMotion) 0 else 400), label = "yearGraph") { g ->
             val chartModifier = Modifier.fillMaxWidth().heightIn(min = 240.dp).height(chartHeight)
-            if (g == null) YearPlaceholder(chartModifier) else YearChart(g, sun, fontScale, onSelectDate, chartModifier)
+            if (g == null) YearPlaceholder(chartModifier) else YearChart(g, sun, fontScale, onSelectDate, chartModifier, clock)
         }
         Spacer(Modifier.height(12.dp))
         Legend()
@@ -119,13 +125,20 @@ internal fun YearCard(graph: YearGraph?, sun: SunState, onSelectDate: (LocalDate
 }
 
 @Composable
-private fun YearChart(graph: YearGraph, sun: SunState, fontScale: Float, onSelectDate: (LocalDate) -> Unit, modifier: Modifier) {
+private fun YearChart(
+    graph: YearGraph,
+    sun: SunState,
+    fontScale: Float,
+    onSelectDate: (LocalDate) -> Unit,
+    modifier: Modifier,
+    clock: () -> Long,
+) {
     val measurer = rememberTextMeasurer()
     val labelColor = MaterialTheme.colorScheme.onSurfaceVariant
     val selectedColor = MaterialTheme.colorScheme.primary
     val currentDate by rememberUpdatedState(sun.date)
     val currentOnSelect by rememberUpdatedState(onSelectDate)
-    val today = remember(sun.zoneId) { SunCalendar.localDate(Clock.System.now().toEpochMilliseconds(), sun.zoneId) }
+    val today = remember(sun.zoneId, clock) { SunCalendar.localDate(clock(), sun.zoneId) }
     val description = stringResource(
         R.string.chart_year_description,
         graph.year,

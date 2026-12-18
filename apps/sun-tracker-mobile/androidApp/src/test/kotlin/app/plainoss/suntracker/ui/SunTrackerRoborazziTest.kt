@@ -233,7 +233,13 @@ class SunTrackerRoborazziTest {
                                 .padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            YearCard(graph, sun, onSelectDate = {}, modifier = Modifier.fillMaxWidth())
+                            YearCard(
+                                graph,
+                                sun,
+                                onSelectDate = {},
+                                modifier = Modifier.fillMaxWidth(),
+                                clock = { Fixtures.at(Fixtures.munich, 2026, 12, 17, 12, 0) },
+                            )
                             EventColumn(model, sun, onScrub = {}, modifier = Modifier.fillMaxWidth())
                             AboutFooter(Modifier.fillMaxWidth())
                         }

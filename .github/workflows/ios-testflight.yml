@@ -71,13 +71,18 @@ jobs:
         run: |
           pip install -r tools/release/requirements-asc.txt
           python3 -m unittest discover -s tools/release -p 'test_*.py'
-      - uses: actions/setup-java@v6
+      - name: Check iOS app build mode
         if: steps.artifact.outputs.reused != 'true'
+        id: ios-meta
+        shell: bash
+        run: echo "pure_swift=$(python3 tools/release/apps.py --ios pureSwift)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v6
+        if: steps.artifact.outputs.reused != 'true' && steps.ios-meta.outputs.pure_swift != 'true'
         with:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v6
-        if: steps.artifact.outputs.reused != 'true'
+        if: steps.artifact.outputs.reused != 'true' && steps.ios-meta.outputs.pure_swift != 'true'
         with:
           cache-disabled: true
       - name: Test, archive, sign and verify the ipa

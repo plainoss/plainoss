@@ -56,7 +56,7 @@ APPS = {
         "project": "apps/guitar-tuner-mobile",
         "workflow": "publish-guitar-tuner-internal.yml",
         "artifact": "guitar-tuner-release",
-        "gradleChecks": ":shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest",
+        "gradleChecks": ":androidApp:testDebugUnitTest",
         "requiresArCore": False,
         # The privacy promise: microphone only, and no network access at all.
         "permissions": ["android.permission.RECORD_AUDIO"],

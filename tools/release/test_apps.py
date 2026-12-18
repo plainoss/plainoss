@@ -37,6 +37,10 @@ class AppsTest(unittest.TestCase):
                 self.assertTrue((ROOT / app["project"] / "gradlew").exists())
                 self.assertTrue((ROOT / apps.notes_path()).exists())
                 self.assertTrue(apps.api_base().endswith("/" + app["applicationId"]))
+                settings_gradle = (ROOT / app["project"] / "settings.gradle.kts").read_text()
+                for task in app["gradleChecks"].split():
+                    module = task.rsplit(":", 1)[0]
+                    self.assertIn(f'"{module}"', settings_gradle)
                 gradle = (ROOT / app["project"] / "androidApp/build.gradle.kts").read_text()
                 match = re.search(r"targetSdk\s*=\s*(\d+)", gradle)
                 self.assertIsNotNone(match)

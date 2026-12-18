@@ -11,10 +11,35 @@ struct DisplayModel {
     let naming: NoteNaming
     let history: [Float]?
     let compact: Bool
+    let expanded: Bool
+
+    init(
+        reading: TunerReading,
+        hint: String,
+        strobeHint: String,
+        description: String,
+        toleranceCents: Int,
+        naming: NoteNaming,
+        history: [Float]?,
+        compact: Bool,
+        expanded: Bool = false
+    ) {
+        self.reading = reading
+        self.hint = hint
+        self.strobeHint = strobeHint
+        self.description = description
+        self.toleranceCents = toleranceCents
+        self.naming = naming
+        self.history = history
+        self.compact = compact
+        self.expanded = expanded
+    }
 }
 
 struct DialNeedleShape: Shape {
     var angleDegrees: Double
+    var inset: CGFloat = 28
+    var bottomPad: CGFloat = 38
 
     var animatableData: Double {
         get { angleDegrees }
@@ -24,7 +49,7 @@ struct DialNeedleShape: Shape {
     func path(in rect: CGRect) -> Path {
         let cx = rect.midX
         let cy = rect.maxY - 14
-        let r = min(rect.width / 2 - 28, rect.height - 38)
+        let r = min(rect.width / 2 - inset, rect.height - bottomPad)
         guard r > 24 else { return Path() }
 
         let rad = CGFloat(angleDegrees) * .pi / 180
@@ -33,6 +58,55 @@ struct DialNeedleShape: Shape {
         path.move(to: CGPoint(x: cx, y: cy))
         path.addLine(to: tip)
         return path
+    }
+}
+
+private func panoramicDialMetrics(in size: CGSize) -> (cx: CGFloat, cy: CGFloat, r: CGFloat) {
+    let r = max(48, min(size.width * 0.40, size.height * 0.66))
+    let cx = size.width / 2
+    let cy = min(size.height * 0.80, size.height - 20)
+    return (cx, cy, r)
+}
+
+private struct DialArcNeedleShape: Shape {
+    var angleDegrees: Double
+    var innerRatio: CGFloat = 0.72
+
+    var animatableData: Double {
+        get { angleDegrees }
+        set { angleDegrees = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        let m = panoramicDialMetrics(in: rect.size)
+        guard m.r > 40 else { return Path() }
+
+        let rad = CGFloat(angleDegrees) * .pi / 180
+        let p0 = CGPoint(x: m.cx + (m.r * innerRatio) * sin(rad), y: m.cy - (m.r * innerRatio) * cos(rad))
+        let p1 = CGPoint(x: m.cx + (m.r - 2) * sin(rad), y: m.cy - (m.r - 2) * cos(rad))
+        var path = Path()
+        path.move(to: p0)
+        path.addLine(to: p1)
+        return path
+    }
+}
+
+private struct DialArcNeedleDotShape: Shape {
+    var angleDegrees: Double
+    var innerRatio: CGFloat = 0.72
+
+    var animatableData: Double {
+        get { angleDegrees }
+        set { angleDegrees = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        let m = panoramicDialMetrics(in: rect.size)
+        guard m.r > 40 else { return Path() }
+
+        let rad = CGFloat(angleDegrees) * .pi / 180
+        let center = CGPoint(x: m.cx + (m.r * innerRatio) * sin(rad), y: m.cy - (m.r * innerRatio) * cos(rad))
+        return Path(ellipseIn: CGRect(x: center.x - 4.5, y: center.y - 4.5, width: 9, height: 9))
     }
 }
 
@@ -120,11 +194,11 @@ private struct ReadoutRow: View {
     var body: some View {
         HStack(alignment: .lastTextBaseline, spacing: 14) {
             Text(TunerDisplayMath.centsText(reading: model.reading, fine: model.toleranceCents == 1))
-                .font(.system(size: 26, weight: .semibold, design: .monospaced))
+                .font(.system(size: model.expanded ? 28 : 26, weight: .semibold, design: .monospaced))
                 .foregroundStyle(color)
             if let hz = model.reading.hz {
                 Text(TunerDisplayMath.hzText(hz))
-                    .font(.system(size: 13, design: .monospaced))
+                    .font(.system(size: model.expanded ? 14 : 13, design: .monospaced))
                     .foregroundStyle(colors.muted)
             }
         }
@@ -173,6 +247,144 @@ struct DialCanvas: View {
     }
 
     var body: some View {
+        Group {
+            if model.expanded {
+                panoramicDialBody
+            } else {
+                compactDialBody
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(model.description)
+        .accessibilityAddTraits(.updatesFrequently)
+    }
+
+    private var panoramicDialBody: some View {
+        GeometryReader { geo in
+            let m = panoramicDialMetrics(in: geo.size)
+            let noteSize = min(max(m.r * 0.44, 80), 124)
+
+            ZStack {
+                Canvas { context, size in
+                    let metrics = panoramicDialMetrics(in: size)
+                    let r = metrics.r
+                    guard r > 40 else { return }
+
+                    func polar(_ cents: Float, _ radius: CGFloat) -> CGPoint {
+                        let deg = CGFloat(TunerDisplayMath.dialAngle(cents: cents))
+                        let rad = deg * .pi / 180
+                        return CGPoint(x: metrics.cx + radius * sin(rad), y: metrics.cy - radius * cos(rad))
+                    }
+
+                    let endDeg = CGFloat(TunerDisplayMath.dialAngle(cents: 50))
+                    var trackArc = Path()
+                    trackArc.addArc(
+                        center: CGPoint(x: metrics.cx, y: metrics.cy),
+                        radius: r + 2,
+                        startAngle: .degrees(-90 - endDeg),
+                        endAngle: .degrees(-90 + endDeg),
+                        clockwise: false
+                    )
+                    context.stroke(
+                        trackArc,
+                        with: .color(colors.track.opacity(0.32)),
+                        style: StrokeStyle(lineWidth: 6, lineCap: .round)
+                    )
+
+                    let tol = Float(model.toleranceCents)
+                    let tolDeg = CGFloat(TunerDisplayMath.dialAngle(cents: tol))
+                    var tolArc = Path()
+                    tolArc.addArc(
+                        center: CGPoint(x: metrics.cx, y: metrics.cy),
+                        radius: r + 6,
+                        startAngle: .degrees(-90 - tolDeg),
+                        endAngle: .degrees(-90 + tolDeg),
+                        clockwise: false
+                    )
+                    context.stroke(
+                        tolArc,
+                        with: .color(colors.tuned.opacity(0.45)),
+                        style: StrokeStyle(lineWidth: 7, lineCap: .round)
+                    )
+
+                    var ticks: [Int] = Array(stride(from: -50, through: -15, by: 5))
+                    ticks += Array(-10...10)
+                    ticks += Array(stride(from: 15, through: 50, by: 5))
+                    for t in ticks {
+                        let major = abs(t) == 0 || abs(t) == 10 || abs(t) == 50
+                        let inner: CGFloat = r - (major ? 22 : (t % 5 == 0 ? 14 : 8))
+                        var tickPath = Path()
+                        tickPath.move(to: polar(Float(t), r))
+                        tickPath.addLine(to: polar(Float(t), inner))
+                        context.stroke(
+                            tickPath,
+                            with: .color(t == 0 ? colors.tuned : (major ? colors.muted : colors.track)),
+                            lineWidth: t == 0 ? 3 : (major ? 2.2 : 1.5)
+                        )
+                    }
+
+                    let markers: [(Float, String)] = [(-50, "−50"), (-10, "−10"), (0, "0"), (10, "+10"), (50, "+50")]
+                    for (cents, label) in markers {
+                        let pt = polar(cents, r + 22)
+                        context.draw(
+                            Text(label)
+                                .font(.system(size: 13, weight: cents == 0 ? .bold : .medium, design: .monospaced))
+                                .foregroundColor(cents == 0 ? colors.tuned : colors.muted),
+                            at: pt,
+                            anchor: .center
+                        )
+                    }
+
+                    let endRad = CGFloat(72.0 * .pi / 180.0)
+                    let endRadius = r + 6
+                    context.draw(
+                        Text("♭").font(.system(size: 20, design: .monospaced)).foregroundColor(colors.muted),
+                        at: CGPoint(x: metrics.cx - endRadius * sin(endRad), y: metrics.cy - endRadius * cos(endRad)),
+                        anchor: .center
+                    )
+                    context.draw(
+                        Text("♯").font(.system(size: 20, design: .monospaced)).foregroundColor(colors.muted),
+                        at: CGPoint(x: metrics.cx + endRadius * sin(endRad), y: metrics.cy - endRadius * cos(endRad)),
+                        anchor: .center
+                    )
+                }
+
+                DialArcNeedleShape(angleDegrees: targetAngle)
+                    .stroke(stateColor, style: StrokeStyle(lineWidth: 4.5, lineCap: .round))
+                    .animation(reduceMotion ? nil : .spring(response: 0.28, dampingFraction: 0.72), value: targetAngle)
+
+                DialArcNeedleDotShape(angleDegrees: targetAngle)
+                    .fill(stateColor)
+                    .animation(reduceMotion ? nil : .spring(response: 0.28, dampingFraction: 0.72), value: targetAngle)
+
+                VStack(spacing: 4) {
+                    NoteReadoutView(
+                        reading: model.reading,
+                        naming: model.naming,
+                        color: stateColor,
+                        size: noteSize
+                    )
+                    .environment(\.layoutDirection, .leftToRight)
+
+                    ReadoutRow(model: model, color: stateColor)
+                        .environment(\.layoutDirection, .leftToRight)
+
+                    Text(model.hint)
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundStyle(stateColor)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.65)
+                        .padding(.top, 2)
+                }
+                .position(x: m.cx, y: m.cy - m.r * 0.22)
+            }
+            .environment(\.layoutDirection, .leftToRight)
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: model.reading.state)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var compactDialBody: some View {
         VStack(spacing: 4) {
             NoteReadoutView(
                 reading: model.reading,
@@ -268,9 +480,6 @@ struct DialCanvas: View {
             HintSlotView(text: model.hint, color: stateColor)
                 .padding(.top, 6)
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(model.description)
-        .accessibilityAddTraits(.updatesFrequently)
     }
 }
 
@@ -298,7 +507,7 @@ struct StrobeCanvas: View {
                 reading: model.reading,
                 naming: model.naming,
                 color: stateColor,
-                size: model.compact ? 56 : 76
+                size: model.expanded ? 88 : (model.compact ? 56 : 76)
             )
             .environment(\.layoutDirection, .leftToRight)
 
@@ -307,11 +516,11 @@ struct StrobeCanvas: View {
 
                 Canvas { context, size in
                     let rect = CGRect(origin: .zero, size: size)
-                    context.fill(Path(roundedRect: rect, cornerRadius: 16), with: .color(colors.surface))
+                    context.fill(Path(roundedRect: rect, cornerRadius: 16), with: .color(model.expanded ? colors.surface2.opacity(0.55) : colors.surface))
 
                     let alpha: Double = model.reading.hasSignal ? 0.95 : 0.18
                     let bandH = size.height / 3
-                    let widths: [CGFloat] = [10, 20, 40]
+                    let widths: [CGFloat] = model.expanded ? [16, 32, 64] : [10, 20, 40]
                     for (i, w) in widths.enumerated() {
                         let speedMul = CGFloat(1 << i)
                         let rawShift = CGFloat(phase) * speedMul
@@ -323,6 +532,16 @@ struct StrobeCanvas: View {
                             x += 2 * w
                         }
                     }
+                    if model.expanded {
+                        var centerHairline = Path()
+                        centerHairline.move(to: CGPoint(x: size.width / 2, y: 8))
+                        centerHairline.addLine(to: CGPoint(x: size.width / 2, y: size.height - 8))
+                        context.stroke(
+                            centerHairline,
+                            with: .color(colors.onSurface.opacity(0.28)),
+                            style: StrokeStyle(lineWidth: 1.5, dash: [4, 4])
+                        )
+                    }
                     if model.reading.state == .inTune {
                         context.stroke(
                             Path(roundedRect: rect.insetBy(dx: 1.5, dy: 1.5), cornerRadius: 16),
@@ -332,10 +551,10 @@ struct StrobeCanvas: View {
                     }
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .frame(maxWidth: 380)
-                .frame(height: model.compact ? 96 : 150)
-                .padding(.horizontal, 20)
-                .padding(.vertical, model.compact ? 8 : 14)
+                .frame(maxWidth: model.expanded ? .infinity : 380)
+                .frame(minHeight: model.compact ? 88 : (model.expanded ? 170 : 130), maxHeight: model.expanded ? .infinity : (model.compact ? 96 : 150))
+                .padding(.horizontal, model.expanded ? 6 : 20)
+                .padding(.vertical, model.compact ? 8 : (model.expanded ? 8 : 14))
             }
             .environment(\.layoutDirection, .leftToRight)
 
@@ -404,7 +623,7 @@ struct FieldCanvas: View {
                     reading: r,
                     naming: model.naming,
                     color: stateColor,
-                    size: model.compact ? 72 : 112
+                    size: model.expanded ? 116 : (model.compact ? 72 : 112)
                 )
                 .environment(\.layoutDirection, .leftToRight)
                 HintSlotView(text: model.hint, color: fg, fontSize: model.compact ? 18 : 21, lineHeight: 26)
@@ -417,7 +636,7 @@ struct FieldCanvas: View {
                     return c
                 }()
                 Text(details)
-                    .font(.system(size: 13, design: .monospaced))
+                    .font(.system(size: model.expanded ? 15 : 13, design: .monospaced))
                     .foregroundStyle(fg.opacity(0.85))
                     .lineLimit(1)
                     .padding(.top, 6)
@@ -425,7 +644,7 @@ struct FieldCanvas: View {
             }
             .padding(.horizontal, 20)
             .padding(.vertical, model.compact ? 12 : 18)
-            .frame(minWidth: 200, maxWidth: 280)
+            .frame(minWidth: 200, maxWidth: model.expanded ? 360 : 280)
             .background(
                 RoundedRectangle(cornerRadius: 24, style: .continuous)
                     .fill(colors.background.opacity(0.92))
@@ -459,100 +678,185 @@ struct TraceCanvas: View {
                     reading: model.reading,
                     naming: model.naming,
                     color: stateColor,
-                    size: model.compact ? 44 : 64
+                    size: model.expanded ? 72 : (model.compact ? 44 : 64)
                 )
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(TunerDisplayMath.centsText(reading: model.reading, fine: model.toleranceCents == 1))
-                        .font(.system(size: 26, weight: .semibold, design: .monospaced))
+                        .font(.system(size: model.expanded ? 28 : 26, weight: .semibold, design: .monospaced))
                         .foregroundStyle(stateColor)
                     if let hz = model.reading.hz {
                         Text(TunerDisplayMath.hzText(hz))
-                            .font(.system(size: 13, design: .monospaced))
+                            .font(.system(size: model.expanded ? 14 : 13, design: .monospaced))
                             .foregroundStyle(colors.muted)
                     }
                 }
             }
-            .frame(maxWidth: 420)
+            .frame(maxWidth: model.expanded ? .infinity : 420)
             .environment(\.layoutDirection, .leftToRight)
 
-            Canvas { context, size in
-                let fullRect = CGRect(origin: .zero, size: size)
-                context.fill(Path(roundedRect: fullRect, cornerRadius: 16), with: .color(colors.surface))
-
-                let left: CGFloat = 32
-                let right = size.width - 8
-                let half = size.height / 2 - 12
-                func yOf(_ cents: Float) -> CGFloat {
-                    let clamped = min(max(cents, -50), 50)
-                    return size.height / 2 - CGFloat(clamped) / 50 * half
-                }
-
-                let tol = Float(model.toleranceCents)
-                let tolRect = CGRect(
-                    x: left,
-                    y: yOf(tol),
-                    width: max(0, right - left),
-                    height: max(0, yOf(-tol) - yOf(tol))
-                )
-                context.fill(Path(tolRect), with: .color(colors.tuned.opacity(0.14)))
-
-                for g in [-50, -25, 0, 25, 50] {
-                    let y = yOf(Float(g))
-                    var grid = Path()
-                    grid.move(to: CGPoint(x: left, y: y))
-                    grid.addLine(to: CGPoint(x: right, y: y))
-                    context.stroke(grid, with: .color(colors.onSurface.opacity(g == 0 ? 0.25 : 0.07)), lineWidth: 1)
-
-                    let label = g > 0 ? "+\(g)" : (g < 0 ? "−\(-g)" : "0")
-                    context.draw(
-                        Text(label).font(.system(size: 10, design: .monospaced)).foregroundColor(colors.muted),
-                        at: CGPoint(x: left - 6, y: y),
-                        anchor: .trailing
-                    )
-                }
-
-                if let h = model.history {
-                    let n = h.count
-                    if n > 1 {
-                        let historyMax = CGFloat(max(1, TunerDisplayMath.historySize - 1))
-                        let step = (right - left) / historyMax
-                        var prev: CGPoint?
-                        for i in 0..<n {
-                            let v = h[i]
-                            if v.isNaN {
-                                prev = nil
-                                continue
-                            }
-                            let p = CGPoint(x: right - CGFloat(n - 1 - i) * step, y: yOf(v))
-                            if let prev {
-                                let segColor: Color = abs(v) <= tol ? colors.tuned : (v < 0 ? colors.flat : colors.sharp)
-                                var seg = Path()
-                                seg.move(to: prev)
-                                seg.addLine(to: p)
-                                context.stroke(seg, with: .color(segColor), style: StrokeStyle(lineWidth: 2.2, lineCap: .round))
-                            }
-                            prev = p
-                        }
-                        if let last = h.last, model.reading.hasSignal, !last.isNaN {
-                            let dot = CGRect(x: right - 5, y: yOf(last) - 5, width: 10, height: 10)
-                            context.fill(Path(ellipseIn: dot), with: .color(stateColor))
-                        }
-                    }
-                }
-            }
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .frame(maxWidth: 420)
-            .frame(height: model.compact ? 150 : 260)
+            TraceCurveCanvas(
+                reading: model.reading,
+                history: model.history ?? [],
+                toleranceCents: model.toleranceCents,
+                cardFill: model.expanded ? colors.surface2.opacity(0.42) : colors.surface
+            )
+            .frame(maxWidth: model.expanded ? .infinity : 420)
+            .frame(minHeight: model.compact ? 130 : 180, maxHeight: model.expanded ? .infinity : (model.compact ? 150 : 260))
             .padding(.vertical, 6)
-            .environment(\.layoutDirection, .leftToRight)
 
             HintSlotView(text: model.hint, color: stateColor)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, model.expanded ? 8 : 16)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(model.description)
         .accessibilityAddTraits(.updatesFrequently)
+    }
+}
+
+struct StabilityTraceCanvas: View {
+    let reading: TunerReading
+    let history: [Float]
+    let toleranceCents: Int
+
+    @Environment(\.tunerColors) private var colors
+
+    private var stateColor: Color {
+        colors.of(reading.state)
+    }
+
+    var body: some View {
+        VStack(spacing: 8) {
+            HStack(spacing: 8) {
+                Text(TunerStrings.localized("style_trace"))
+                    .font(.system(size: 11, weight: .bold))
+                    .tracking(0.6)
+                    .textCase(.uppercase)
+                    .foregroundStyle(colors.muted)
+                Spacer(minLength: 8)
+                if reading.hasSignal {
+                    Text(TunerDisplayMath.centsText(reading: reading, fine: toleranceCents == 1))
+                        .font(.system(size: 13, weight: .semibold, design: .monospaced))
+                        .foregroundStyle(stateColor)
+                        .environment(\.layoutDirection, .leftToRight)
+                }
+                Text(TunerStrings.formatted("precision_value", Int64(toleranceCents)))
+                    .font(.system(size: 11, weight: .semibold, design: .monospaced))
+                    .foregroundStyle(colors.tuned)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(Capsule(style: .continuous).fill(colors.tuned.opacity(0.14)))
+            }
+
+            TraceCurveCanvas(
+                reading: reading,
+                history: history,
+                toleranceCents: toleranceCents,
+                cardFill: colors.surface2.opacity(0.45)
+            )
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(TunerStrings.localized("style_trace"))
+        .accessibilityAddTraits(.updatesFrequently)
+    }
+}
+
+private struct TraceCurveCanvas: View {
+    let reading: TunerReading
+    let history: [Float]
+    let toleranceCents: Int
+    let cardFill: Color
+
+    @Environment(\.tunerColors) private var colors
+
+    private var stateColor: Color {
+        colors.of(reading.state)
+    }
+
+    var body: some View {
+        Canvas { context, size in
+            let fullRect = CGRect(origin: .zero, size: size)
+            context.fill(Path(roundedRect: fullRect, cornerRadius: 16), with: .color(cardFill))
+
+            let left: CGFloat = 34
+            let right = size.width - 10
+            let half = max(12, size.height / 2 - 12)
+            func yOf(_ cents: Float) -> CGFloat {
+                let clamped = min(max(cents, -50), 50)
+                return size.height / 2 - CGFloat(clamped) / 50 * half
+            }
+
+            let tol = Float(toleranceCents)
+            let tolRect = CGRect(
+                x: left,
+                y: yOf(tol),
+                width: max(0, right - left),
+                height: max(0, yOf(-tol) - yOf(tol))
+            )
+            context.fill(Path(tolRect), with: .color(colors.tuned.opacity(0.14)))
+
+            for g in [-50, -25, 0, 25, 50] {
+                let y = yOf(Float(g))
+                var grid = Path()
+                grid.move(to: CGPoint(x: left, y: y))
+                grid.addLine(to: CGPoint(x: right, y: y))
+                context.stroke(grid, with: .color(colors.onSurface.opacity(g == 0 ? 0.28 : 0.08)), lineWidth: 1)
+
+                let label = g > 0 ? "+\(g)" : (g < 0 ? "−\(-g)" : "0")
+                context.draw(
+                    Text(label).font(.system(size: 10, design: .monospaced)).foregroundColor(colors.muted),
+                    at: CGPoint(x: left - 6, y: y),
+                    anchor: .trailing
+                )
+            }
+
+            for div in 1...3 {
+                let x = left + (right - left) * CGFloat(div) / 4.0
+                var vLine = Path()
+                vLine.move(to: CGPoint(x: x, y: 8))
+                vLine.addLine(to: CGPoint(x: x, y: size.height - 8))
+                context.stroke(vLine, with: .color(colors.onSurface.opacity(0.05)), lineWidth: 1)
+            }
+
+            let zeroY = yOf(0)
+            let n = history.count
+            if n > 1 {
+                let historyMax = CGFloat(max(1, TunerDisplayMath.historySize - 1))
+                let step = (right - left) / historyMax
+                var prev: CGPoint?
+                for i in 0..<n {
+                    let v = history[i]
+                    if v.isNaN {
+                        prev = nil
+                        continue
+                    }
+                    let p = CGPoint(x: right - CGFloat(n - 1 - i) * step, y: yOf(v))
+                    if let prev {
+                        let segColor: Color = abs(v) <= tol ? colors.tuned : (v < 0 ? colors.flat : colors.sharp)
+                        var fillQuad = Path()
+                        fillQuad.move(to: CGPoint(x: prev.x, y: zeroY))
+                        fillQuad.addLine(to: prev)
+                        fillQuad.addLine(to: p)
+                        fillQuad.addLine(to: CGPoint(x: p.x, y: zeroY))
+                        fillQuad.closeSubpath()
+                        context.fill(fillQuad, with: .color(segColor.opacity(0.14)))
+
+                        var seg = Path()
+                        seg.move(to: prev)
+                        seg.addLine(to: p)
+                        context.stroke(seg, with: .color(segColor), style: StrokeStyle(lineWidth: 2.4, lineCap: .round))
+                    }
+                    prev = p
+                }
+                if let last = history.last, reading.hasSignal, !last.isNaN {
+                    let dot = CGRect(x: right - 5, y: yOf(last) - 5, width: 10, height: 10)
+                    context.fill(Path(ellipseIn: dot), with: .color(stateColor))
+                }
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .environment(\.layoutDirection, .leftToRight)
     }
 }
 

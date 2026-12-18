@@ -27,16 +27,19 @@ private final class AudioRingSink: @unchecked Sendable {
 
     private let lock: OSAllocatedUnfairLock<State>
     private let chunkSize: Int
+    private let gainMultiplier: Float
     private let source: DispatchSourceUserDataAdd
     private let continuation: AsyncThrowingStream<[Float], Error>.Continuation
 
     init(
         capacity: Int,
         chunkSize: Int,
+        gainMultiplier: Float,
         drainQueue: DispatchQueue,
         continuation: AsyncThrowingStream<[Float], Error>.Continuation
     ) {
         self.chunkSize = max(1, chunkSize)
+        self.gainMultiplier = gainMultiplier
         self.continuation = continuation
         self.lock = OSAllocatedUnfairLock(
             initialState: State(
@@ -56,11 +59,13 @@ private final class AudioRingSink: @unchecked Sendable {
     /// Called on CoreAudio's real-time audio thread: zero heap allocations, no Swift Concurrency calls.
     func pushRealTime(_ ptr: UnsafeBufferPointer<Float>) {
         guard !ptr.isEmpty else { return }
+        let gain = gainMultiplier
         let wroteEnough = lock.withLockUnchecked { state -> Bool in
             if state.stopped { return false }
             let cap = state.capacity
             for sample in ptr {
-                state.buffer[state.writePos] = sample
+                let s = (gain == 1.0) ? sample : min(1.0, max(-1.0, sample * gain))
+                state.buffer[state.writePos] = s
                 state.writePos = (state.writePos + 1) % cap
                 if state.count == cap {
                     state.readPos = (state.readPos + 1) % cap
@@ -152,7 +157,7 @@ final class IosAudioInput: AudioCapturing, @unchecked Sendable {
         continuation: AsyncThrowingStream<[Float], Error>.Continuation
     ) throws {
         stop()
-        try IosAudioSession.configure()
+        let gainMultiplier = try IosAudioSession.configure()
 
         let engine = AVAudioEngine()
         let inputNode = engine.inputNode
@@ -169,6 +174,7 @@ final class IosAudioInput: AudioCapturing, @unchecked Sendable {
         let sink = AudioRingSink(
             capacity: capacity,
             chunkSize: chunkSize,
+            gainMultiplier: gainMultiplier,
             drainQueue: drainQueue,
             continuation: continuation
         )

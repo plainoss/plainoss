@@ -135,6 +135,7 @@ struct TunerView: View {
 
                 GeometryReader { geo in
                     let geoWidthClass = WindowWidthClass.from(width: geo.size.width)
+                    let isTabletCanvas = geo.size.width >= 660 && geo.size.height >= 620
                     let split = geoWidthClass == .expanded || (geo.size.width > geo.size.height && geo.size.width > 560)
                     let compact = geo.size.height < 460
 
@@ -144,7 +145,9 @@ struct TunerView: View {
                                 .fill(colors.tuned.opacity(0.22 * lockFlash))
                         }
 
-                        if split {
+                        if isTabletCanvas {
+                            tabletStudioLayout(size: geo.size, active: activeStringIndex)
+                        } else if split {
                             HStack(spacing: 16) {
                                 LiveDisplaySlot(
                                     live: live,
@@ -372,6 +375,136 @@ struct TunerView: View {
             .padding(.bottom, 12)
         }
     }
+
+    @ViewBuilder
+    private func tabletStudioLayout(size: CGSize, active: Int?) -> some View {
+        let isLandscape = size.width > size.height
+        let bodyH = max(0, size.height - 20)
+
+        Group {
+            if isLandscape {
+                let leftW = max(0, (size.width - 14) * 0.60)
+                HStack(spacing: 14) {
+                    if settings.style == .trace {
+                        tabletMeterCard
+                            .frame(width: leftW, height: bodyH)
+                    } else {
+                        let topH = max(0, (bodyH - 14) * 0.58)
+                        VStack(spacing: 14) {
+                            tabletMeterCard
+                                .frame(height: topH)
+                            tabletTraceCard
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        }
+                        .frame(width: leftW, height: bodyH)
+                    }
+
+                    tabletRackCard(active: active, horizontalCompact: false)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+            } else {
+                let meterH = settings.style == .trace ? max(0, (bodyH - 14) * 0.68) : max(0, (bodyH - 28) * 0.48)
+                VStack(spacing: 14) {
+                    tabletMeterCard
+                        .frame(height: meterH)
+
+                    if settings.style != .trace {
+                        tabletTraceCard
+                            .frame(height: max(0, (bodyH - 28) * 0.24))
+                    }
+
+                    tabletRackCard(active: active, horizontalCompact: true)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+            }
+        }
+        .padding(.vertical, 10)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var tabletMeterCard: some View {
+        tabletCard {
+            VStack(spacing: 10) {
+                HStack(spacing: 12) {
+                    Text(TunerStrings.localized("set_display"))
+                        .font(.system(size: 11, weight: .bold))
+                        .tracking(0.6)
+                        .textCase(.uppercase)
+                        .foregroundStyle(colors.muted)
+                    Spacer(minLength: 8)
+                    DisplayStylePickerView(style: settings.style) { style in
+                        onAction(.setDisplayStyle(style))
+                    }
+                    .equatable()
+                    .frame(maxWidth: 340)
+                }
+
+                LiveDisplaySlot(
+                    live: live,
+                    tuning: tuning,
+                    settings: settings,
+                    done: done,
+                    selected: selected,
+                    allDone: allDone,
+                    compact: false,
+                    expanded: true
+                )
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+    }
+
+    private var tabletTraceCard: some View {
+        tabletCard {
+            LiveStabilityTraceSlot(live: live, toleranceCents: settings.toleranceCents)
+        }
+    }
+
+    private func tabletRackCard(active: Int?, horizontalCompact: Bool) -> some View {
+        tabletCard {
+            VStack(spacing: 12) {
+                QuickTuningChipsView(
+                    current: tuning,
+                    custom: customTunings,
+                    onSelect: { onAction(.selectTuning(id: $0)) }
+                )
+
+                ModePickerView(mode: settings.mode) { mode in
+                    onAction(.setMode(mode))
+                }
+                .equatable()
+
+                HeadstockView(
+                    tuning: tuning,
+                    naming: settings.naming,
+                    active: active,
+                    done: done,
+                    leftHanded: settings.leftHanded,
+                    onSelect: { onAction(.selectString(index: $0)) },
+                    onPlay: { onAction(.playReference(index: $0)) },
+                    expanded: true,
+                    horizontalCompact: horizontalCompact,
+                    a4: settings.a4
+                )
+                .environment(\.layoutDirection, .leftToRight)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+    }
+
+    private func tabletCard<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        content()
+            .padding(16)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .fill(colors.surface)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 24, style: .continuous)
+                            .strokeBorder(colors.track.opacity(colors.isDark ? 0.22 : 0.45), lineWidth: 1)
+                    )
+            )
+    }
 }
 
 private struct TopBarGlassGroup<Content: View>: View {
@@ -415,11 +548,94 @@ private struct ModePickerView: View, Equatable {
     }
 }
 
+private struct DisplayStylePickerView: View, Equatable {
+    let style: DisplayStyle
+    let onSelect: @MainActor (DisplayStyle) -> Void
+
+    nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.style == rhs.style
+    }
+
+    var body: some View {
+        Picker("", selection: Binding(
+            get: { style },
+            set: { onSelect($0) }
+        )) {
+            Text(TunerStrings.localized("style_dial")).tag(DisplayStyle.dial)
+            Text(TunerStrings.localized("style_strobe")).tag(DisplayStyle.strobe)
+            Text(TunerStrings.localized("style_field")).tag(DisplayStyle.field)
+            Text(TunerStrings.localized("style_trace")).tag(DisplayStyle.trace)
+        }
+        .pickerStyle(.segmented)
+        .controlSize(.large)
+        .labelsHidden()
+    }
+}
+
+private struct QuickTuningChipsView: View {
+    let current: Tuning
+    let custom: [Tuning]
+    let onSelect: (String) -> Void
+
+    @Environment(\.tunerColors) private var colors
+
+    private var slots: [Tuning] {
+        let std = Tunings.find("std", custom: custom) ?? Tunings.default
+        let dropD = Tunings.find("dropd", custom: custom)
+        let third: Tuning? = (current.id != "std" && current.id != "dropd")
+            ? current
+            : Tunings.find("bass5", custom: custom)
+        return [std, dropD, third].compactMap { $0 }
+    }
+
+    var body: some View {
+        HStack(spacing: 8) {
+            ForEach(slots, id: \.id) { t in
+                let selected = t.id == current.id
+                Button {
+                    onSelect(t.id)
+                } label: {
+                    Text(TunerStrings.tuningName(t))
+                        .font(.system(size: 13, weight: selected ? .bold : .semibold))
+                        .foregroundStyle(selected ? colors.tuned : colors.onSurface)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .padding(.horizontal, 12)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(
+                            Capsule(style: .continuous)
+                                .fill(selected ? colors.tuned.opacity(0.18) : colors.surface2)
+                        )
+                        .overlay(
+                            Capsule(style: .continuous)
+                                .strokeBorder(selected ? colors.tuned.opacity(0.75) : colors.track.opacity(0.35), lineWidth: 1)
+                        )
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selected ? [.isSelected] : [])
+            }
+        }
+    }
+}
+
 private struct LiveListeningPillSlot: View {
     let live: LiveAudioModel
 
     var body: some View {
         ListeningStatusPillView(levelDb: live.reading.levelDb, hasSignal: live.reading.hasSignal)
+    }
+}
+
+private struct LiveStabilityTraceSlot: View {
+    let live: LiveAudioModel
+    let toleranceCents: Int
+
+    var body: some View {
+        StabilityTraceCanvas(
+            reading: live.reading,
+            history: live.history,
+            toleranceCents: toleranceCents
+        )
     }
 }
 
@@ -431,6 +647,7 @@ private struct LiveDisplaySlot: View {
     let selected: Int
     let allDone: Bool
     let compact: Bool
+    var expanded: Bool = false
 
     var body: some View {
         let r = live.reading
@@ -454,7 +671,8 @@ private struct LiveDisplaySlot: View {
             toleranceCents: settings.toleranceCents,
             naming: settings.naming,
             history: settings.style == .trace ? live.history : nil,
-            compact: compact
+            compact: compact,
+            expanded: expanded
         )
 
         switch settings.style {
@@ -464,7 +682,7 @@ private struct LiveDisplaySlot: View {
             StrobeCanvas(model: model)
         case .field:
             FieldCanvas(model: model)
-                .padding(.vertical, 10)
+                .padding(.vertical, expanded ? 0 : 10)
         case .trace:
             TraceCanvas(model: model)
         }

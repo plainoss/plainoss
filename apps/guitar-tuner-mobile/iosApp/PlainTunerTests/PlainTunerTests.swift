@@ -2,6 +2,7 @@ import os
 import PlainOssSnapshotTesting
 import SwiftUI
 import TunerCore
+import UIKit
 import XCTest
 @testable import PlainTuner
 import AVFoundation
@@ -341,7 +342,7 @@ final class PlainTunerTests: XCTestCase {
 
     func testRealAudioSessionAndTonePlayerLifecycle() async throws {
         try await Task.detached {
-            try IosAudioSession.configure()
+            _ = try IosAudioSession.configure()
         }.value
         let player = IosTonePlayer()
         player.play(ToneSynth.sine(hz: 440.0, sampleRate: player.sampleRate, seconds: 0.1))
@@ -614,5 +615,248 @@ final class PlainTunerTests: XCTestCase {
         store.playReference(0)
         store.stopTone()
         XCTAssertGreaterThan(fakeTones.stopCount, stopsBefore)
+    }
+
+    @MainActor
+    func testIPad13StudioDualViewRendersLandscapeAndPortrait() throws {
+        let std = Tunings.default
+        let dropD = Tunings.find("dropd") ?? Tunings.default
+        let bass5 = Tunings.find("bass5") ?? Tunings.default
+        let history: [Float] = (0..<190).map { i in
+            let progress = Float(i) / 190.0
+            let drift = (-28.0 as Float) * (1.0 - progress) + (-8.0 as Float) * progress
+            return drift + sin(Float(i) * 0.22) * (1.6 - progress * 0.8)
+        }
+
+        let stdState = TunerUiState(
+            tuning: std,
+            reading: TunerReading(
+                hasSignal: true,
+                levelDb: -28,
+                targetIndex: 3,
+                noteMidi: std.notes[3],
+                cents: -8.0,
+                hz: 195.1,
+                heardMidi: std.notes[3],
+                state: .flat
+            ),
+            done: [true, true, false, false, false, false],
+            selected: 3,
+            lockCount: 2,
+            history: history,
+            settings: TunerSettings(theme: .dark, onboarded: true),
+            customTunings: [],
+            loaded: true,
+            problem: .none,
+            screen: .tuner
+        )
+
+        let portraitDark = try SnapshotHarness.capture(
+            name: "ipad-studio-portrait",
+            device: .ipad13,
+            preset: .dark,
+            testCase: self
+        ) {
+            TunerRootView(
+                state: stdState,
+                mic: .granted,
+                navPath: .constant([]),
+                onAction: { _ in },
+                onRequestMic: {},
+                onOpenSettings: {}
+            )
+        }
+        XCTAssertGreaterThan(try Data(contentsOf: portraitDark).count, 4096)
+
+        let landDarkURL = try renderLandscapeSnapshot(name: "ipad-studio-landscape-dark", size: CGSize(width: 1376, height: 1032), colorScheme: .dark) {
+            TunerRootView(
+                state: stdState,
+                mic: .granted,
+                navPath: .constant([]),
+                onAction: { _ in },
+                onRequestMic: {},
+                onOpenSettings: {}
+            )
+            .environment(\.colorScheme, .dark)
+        }
+        XCTAssertGreaterThan(try Data(contentsOf: landDarkURL).count, 4096)
+
+        let landLightURL = try renderLandscapeSnapshot(name: "ipad-studio-landscape-light", size: CGSize(width: 1376, height: 1032), colorScheme: .light) {
+            TunerRootView(
+                state: TunerUiState(
+                    tuning: bass5,
+                    reading: TunerReading(
+                        hasSignal: true,
+                        levelDb: -24,
+                        targetIndex: 1,
+                        noteMidi: bass5.notes[1],
+                        cents: 1.5,
+                        hz: 41.2,
+                        heardMidi: bass5.notes[1],
+                        state: .inTune
+                    ),
+                    done: [true, true, false, false, false],
+                    selected: 1,
+                    lockCount: 2,
+                    history: history.map { $0 * 0.18 },
+                    settings: TunerSettings(theme: .light, onboarded: true),
+                    customTunings: [],
+                    loaded: true,
+                    problem: .none,
+                    screen: .tuner
+                ),
+                mic: .granted,
+                navPath: .constant([]),
+                onAction: { _ in },
+                onRequestMic: {},
+                onOpenSettings: {}
+            )
+            .environment(\.colorScheme, .light)
+        }
+        XCTAssertGreaterThan(try Data(contentsOf: landLightURL).count, 4096)
+
+        let strobeURL = try renderLandscapeSnapshot(name: "ipad-studio-strobe-dark", size: CGSize(width: 1376, height: 1032), colorScheme: .dark) {
+            TunerRootView(
+                state: TunerUiState(
+                    tuning: dropD,
+                    reading: TunerReading(
+                        hasSignal: true,
+                        levelDb: -25,
+                        targetIndex: 0,
+                        noteMidi: dropD.notes[0],
+                        cents: 6.4,
+                        hz: 73.7,
+                        heardMidi: dropD.notes[0],
+                        state: .sharp
+                    ),
+                    done: [false, true, true, false, false, false],
+                    selected: 0,
+                    lockCount: 2,
+                    history: history.map { -$0 * 0.6 },
+                    settings: TunerSettings(tuningId: dropD.id, mode: .pick, style: .strobe, theme: .dark, onboarded: true),
+                    customTunings: [],
+                    loaded: true,
+                    problem: .none,
+                    screen: .tuner
+                ),
+                mic: .granted,
+                navPath: .constant([]),
+                onAction: { _ in },
+                onRequestMic: {},
+                onOpenSettings: {}
+            )
+            .environment(\.colorScheme, .dark)
+        }
+        XCTAssertGreaterThan(try Data(contentsOf: strobeURL).count, 4096)
+
+        let fieldURL = try renderLandscapeSnapshot(name: "ipad-studio-field-dark", size: CGSize(width: 1376, height: 1032), colorScheme: .dark) {
+            TunerRootView(
+                state: TunerUiState(
+                    tuning: std,
+                    reading: TunerReading(
+                        hasSignal: true,
+                        levelDb: -22,
+                        targetIndex: 4,
+                        noteMidi: std.notes[4],
+                        cents: -1.2,
+                        hz: 246.7,
+                        heardMidi: std.notes[4],
+                        state: .inTune
+                    ),
+                    done: [true, true, true, true, true, false],
+                    selected: 4,
+                    lockCount: 5,
+                    history: history.map { $0 * 0.14 },
+                    settings: TunerSettings(style: .field, theme: .dark, onboarded: true),
+                    customTunings: [],
+                    loaded: true,
+                    problem: .none,
+                    screen: .tuner
+                ),
+                mic: .granted,
+                navPath: .constant([]),
+                onAction: { _ in },
+                onRequestMic: {},
+                onOpenSettings: {}
+            )
+            .environment(\.colorScheme, .dark)
+        }
+        XCTAssertGreaterThan(try Data(contentsOf: fieldURL).count, 4096)
+    }
+
+    @MainActor
+    private func renderLandscapeSnapshot<Content: View>(
+        name: String,
+        size: CGSize,
+        colorScheme: ColorScheme,
+        @ViewBuilder content: () -> Content
+    ) throws -> URL {
+        let dir = SnapshotHarness.defaultOutputDirectory().appendingPathComponent("ipad-13", isDirectory: true)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+
+        let bounds = CGRect(origin: .zero, size: size)
+        let host = UIHostingController(rootView: content())
+        host.view.frame = bounds
+        host.overrideUserInterfaceStyle = (colorScheme == .dark) ? .dark : .light
+        host.view.backgroundColor = .systemBackground
+
+        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+        let window = scene.map { UIWindow(windowScene: $0) } ?? UIWindow(frame: bounds)
+        window.frame = bounds
+        window.overrideUserInterfaceStyle = (colorScheme == .dark) ? .dark : .light
+        window.rootViewController = host
+        window.isHidden = false
+        window.setNeedsLayout()
+        window.layoutIfNeeded()
+        host.view.setNeedsLayout()
+        host.view.layoutIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.08))
+
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 2.0
+        format.opaque = true
+        let image = UIGraphicsImageRenderer(bounds: bounds, format: format).image { ctx in
+            if scene == nil || !window.drawHierarchy(in: bounds, afterScreenUpdates: true) {
+                window.layer.render(in: ctx.cgContext)
+            }
+        }
+        window.isHidden = true
+        window.rootViewController = nil
+
+        let data = try XCTUnwrap(image.pngData())
+        let url = dir.appendingPathComponent("\(name).png")
+        try data.write(to: url, options: .atomic)
+        return url
+    }
+
+    func testAudioSessionCalibratesBuiltInMicSensitivity() async throws {
+        let multiplier = try IosAudioSession.configure()
+        let session = AVAudioSession.sharedInstance()
+        XCTAssertEqual(session.category, .playAndRecord)
+        XCTAssertEqual(session.mode, .measurement)
+        XCTAssertTrue([Float(1.0), IosAudioSession.fixedBuiltInMicGainMultiplier].contains(multiplier))
+
+        #if !targetEnvironment(simulator)
+        let input = IosAudioInput()
+        var captured: [Float] = []
+        captured.reserveCapacity(16_384)
+        for try await chunk in input.samples(chunkSize: 1024) {
+            captured.append(contentsOf: chunk)
+            if captured.count >= 16_384 {
+                input.stop()
+                break
+            }
+        }
+        XCTAssertGreaterThanOrEqual(captured.count, 16_384)
+        XCTAssertTrue(captured.allSatisfy(\.isFinite))
+        var sumSq = 0.0
+        for s in captured { sumSq += Double(s) * Double(s) }
+        let rms = sqrt(sumSq / Double(captured.count))
+        let db = 20.0 * log10(max(rms, 1e-6))
+        let model = await UIDevice.current.model
+        print("CAL_VERIFY: model=\(model) gain=\(String(format: "%.3f", session.inputGain)) mult=\(multiplier) dbfs=\(String(format: "%.1f", db))")
+        XCTAssertGreaterThan(db, -68.0, "Calibrated built-in mic floor must not sit under the gate: \(db) dBFS")
+        XCTAssertLessThan(db, -35.0, "Calibrated built-in mic ambient floor must not clip/trigger noisyDb: \(db) dBFS")
+        #endif
     }
 }

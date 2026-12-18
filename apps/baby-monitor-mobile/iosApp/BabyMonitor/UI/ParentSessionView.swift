@@ -134,7 +134,6 @@ struct ParentSessionView: View {
         controller.updateSettings {
             $0.doCopy(
                 alertMode: $0.alertMode,
-                listenMode: $0.listenMode,
                 alertStyle: $0.alertStyle,
                 videoAutoStopMinutes: $0.videoAutoStopMinutes,
                 nightMode: $0.nightMode,

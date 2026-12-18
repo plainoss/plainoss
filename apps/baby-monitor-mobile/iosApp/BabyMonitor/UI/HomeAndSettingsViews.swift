@@ -290,7 +290,7 @@ struct SettingsView: View {
                             ],
                             selection: s.alertMode
                         ) { newVal in
-                            controller.updateSettings { $0.doCopy(alertMode: newVal, listenMode: $0.listenMode, alertStyle: $0.alertStyle, videoAutoStopMinutes: $0.videoAutoStopMinutes, nightMode: $0.nightMode, glowLevel: $0.glowLevel, frontCamera: $0.frontCamera, listenVolume: $0.listenVolume, nightOverride: $0.nightOverride, nightOverrideUntil: $0.nightOverrideUntil, showHears: $0.showHears) }
+                            controller.updateSettings { $0.doCopy(alertMode: newVal, alertStyle: $0.alertStyle, videoAutoStopMinutes: $0.videoAutoStopMinutes, nightMode: $0.nightMode, glowLevel: $0.glowLevel, frontCamera: $0.frontCamera, listenVolume: $0.listenVolume, nightOverride: $0.nightOverride, nightOverrideUntil: $0.nightOverrideUntil, showHears: $0.showHears) }
                         }
 
                         Divider().overlay(c.surface2)
@@ -303,7 +303,7 @@ struct SettingsView: View {
                             ],
                             selection: s.alertStyle
                         ) { newVal in
-                            controller.updateSettings { $0.doCopy(alertMode: $0.alertMode, listenMode: $0.listenMode, alertStyle: newVal, videoAutoStopMinutes: $0.videoAutoStopMinutes, nightMode: $0.nightMode, glowLevel: $0.glowLevel, frontCamera: $0.frontCamera, listenVolume: $0.listenVolume, nightOverride: $0.nightOverride, nightOverrideUntil: $0.nightOverrideUntil, showHears: $0.showHears) }
+                            controller.updateSettings { $0.doCopy(alertMode: $0.alertMode, alertStyle: newVal, videoAutoStopMinutes: $0.videoAutoStopMinutes, nightMode: $0.nightMode, glowLevel: $0.glowLevel, frontCamera: $0.frontCamera, listenVolume: $0.listenVolume, nightOverride: $0.nightOverride, nightOverrideUntil: $0.nightOverrideUntil, showHears: $0.showHears) }
                         }
 
                         BmSecondaryButton(title: L10n.string(s.style == .gentle ? "set_test_gentle" : "set_test_alarm")) {
@@ -322,7 +322,7 @@ struct SettingsView: View {
                             selection: String(s.videoAutoStopMinutes)
                         ) { newVal in
                             let mins = Int32(newVal) ?? 10
-                            controller.updateSettings { $0.doCopy(alertMode: $0.alertMode, listenMode: $0.listenMode, alertStyle: $0.alertStyle, videoAutoStopMinutes: mins, nightMode: $0.nightMode, glowLevel: $0.glowLevel, frontCamera: $0.frontCamera, listenVolume: $0.listenVolume, nightOverride: $0.nightOverride, nightOverrideUntil: $0.nightOverrideUntil, showHears: $0.showHears) }
+                            controller.updateSettings { $0.doCopy(alertMode: $0.alertMode, alertStyle: $0.alertStyle, videoAutoStopMinutes: mins, nightMode: $0.nightMode, glowLevel: $0.glowLevel, frontCamera: $0.frontCamera, listenVolume: $0.listenVolume, nightOverride: $0.nightOverride, nightOverrideUntil: $0.nightOverrideUntil, showHears: $0.showHears) }
                         }
                     }
 
@@ -336,13 +336,13 @@ struct SettingsView: View {
                             ],
                             selection: s.nightMode
                         ) { newVal in
-                            controller.updateSettings { $0.doCopy(alertMode: $0.alertMode, listenMode: $0.listenMode, alertStyle: $0.alertStyle, videoAutoStopMinutes: $0.videoAutoStopMinutes, nightMode: newVal, glowLevel: $0.glowLevel, frontCamera: $0.frontCamera, listenVolume: $0.listenVolume, nightOverride: false, nightOverrideUntil: 0, showHears: $0.showHears) }
+                            controller.updateSettings { $0.doCopy(alertMode: $0.alertMode, alertStyle: $0.alertStyle, videoAutoStopMinutes: $0.videoAutoStopMinutes, nightMode: newVal, glowLevel: $0.glowLevel, frontCamera: $0.frontCamera, listenVolume: $0.listenVolume, nightOverride: false, nightOverrideUntil: 0, showHears: $0.showHears) }
                         }
 
                         Toggle(isOn: Binding(
                             get: { s.showHears },
                             set: { v in
-                                controller.updateSettings { $0.doCopy(alertMode: $0.alertMode, listenMode: $0.listenMode, alertStyle: $0.alertStyle, videoAutoStopMinutes: $0.videoAutoStopMinutes, nightMode: $0.nightMode, glowLevel: $0.glowLevel, frontCamera: $0.frontCamera, listenVolume: $0.listenVolume, nightOverride: $0.nightOverride, nightOverrideUntil: $0.nightOverrideUntil, showHears: v) }
+                                controller.updateSettings { $0.doCopy(alertMode: $0.alertMode, alertStyle: $0.alertStyle, videoAutoStopMinutes: $0.videoAutoStopMinutes, nightMode: $0.nightMode, glowLevel: $0.glowLevel, frontCamera: $0.frontCamera, listenVolume: $0.listenVolume, nightOverride: $0.nightOverride, nightOverrideUntil: $0.nightOverrideUntil, showHears: v) }
                             }
                         )) {
                             VStack(alignment: .leading, spacing: 2) {

@@ -320,11 +320,8 @@ final class AppModel {
         }
         switch event.type {
         case "pending":
-            if let list = json["devices"] as? [[String: Any]] ?? json["pending"] as? [[String: Any]],
-               let first = list.first,
-               let firstData = try? JSONSerialization.data(withJSONObject: first),
-               let pending = try? JSONDecoder().decode(PendingDevice.self, from: firstData) {
-                presentPendingPairing(pending)
+            if let list = json["devices"] as? [[String: Any]] ?? json["pending"] as? [[String: Any]] {
+                applyPendingDevices(list)
             } else if let pendingData = try? JSONSerialization.data(withJSONObject: json),
                       let pending = try? JSONDecoder().decode(PendingDevice.self, from: pendingData) {
                 presentPendingPairing(pending)
@@ -334,6 +331,22 @@ final class AppModel {
                let devData = try? JSONSerialization.data(withJSONObject: rawDevices),
                let devices = try? JSONDecoder().decode([RoomDevice].self, from: devData) {
                 applyRoomDevices(devices)
+            }
+            if event.type == "welcome", let rawPending = json["pending"] as? [[String: Any]] {
+                applyPendingDevices(rawPending)
+            }
+        case "presence":
+            if let online = json["online"] as? Bool,
+               let roomId = activeRoomId,
+               let idx = babyPhones.firstIndex(where: { $0.roomId == roomId }) {
+                let listening = (json["listening"] as? Bool) ?? false
+                if online && listening {
+                    babyPhones[idx].status = .listening
+                } else if online {
+                    babyPhones[idx].status = .notListening
+                } else {
+                    babyPhones[idx].status = .offline
+                }
             }
         case "alert":
             sessionState = .alert
@@ -355,6 +368,20 @@ final class AppModel {
         default:
             break
         }
+    }
+
+    private func applyPendingDevices(_ list: [[String: Any]]) {
+        guard let first = list.first else {
+            pendingPairingDevice = nil
+            pendingPairingName = nil
+            pendingPairingCheck = nil
+            return
+        }
+        guard let firstData = try? JSONSerialization.data(withJSONObject: first),
+              let pending = try? JSONDecoder().decode(PendingDevice.self, from: firstData) else {
+            return
+        }
+        presentPendingPairing(pending)
     }
 
     private func presentPendingPairing(_ pending: PendingDevice) {
@@ -402,11 +429,11 @@ final class AppModel {
         defer { isPairingBusy = false }
 
         let roomId: String
-        if forceNew || activeRoomId == nil {
+        if let existingRoom = activeRoomId, !existingRoom.isEmpty {
+            roomId = existingRoom
+        } else {
             roomId = Base64Url.encode(DeviceCrypto.randomBytes(PairingInvite.roomIdBytes))
             activeRoomId = roomId
-        } else {
-            roomId = activeRoomId!
         }
 
         let invite: PairingInvite
@@ -433,15 +460,15 @@ final class AppModel {
             )
             pairingCode = issued.code
             inviteExpiresAt = issued.expiresAt
+            if !isConnected {
+                connectSignal(listening: isListening)
+            }
         } catch {
             pairingError = Self.describeError(error)
         }
     }
 
     func refreshInvite() {
-        let room = Base64Url.encode(DeviceCrypto.randomBytes(PairingInvite.roomIdBytes))
-        activeRoomId = room
-        activeInvite = PairingInvite.create(roomId: room)
         pairingCode = ""
         inviteExpiresAt = nil
         Task { await prepareInvite(forceNew: true) }
@@ -486,12 +513,20 @@ final class AppModel {
             pairingError = L10n.tr("err_not_code")
             return false
         }
-        upsertBabyPhone(roomId: invite.roomId, name: L10n.tr("mode_baby"), status: .checking, pairKey: pairKey)
-        activeRoomId = invite.roomId
-        showPairing = false
-        if !preview {
-            Task {
-                _ = try? await completeJoin(invite: invite)
+        pairingError = nil
+        if preview {
+            upsertBabyPhone(roomId: invite.roomId, name: L10n.tr("mode_baby"), status: .checking, pairKey: pairKey)
+            activeRoomId = invite.roomId
+            showPairing = false
+            return true
+        }
+        Task {
+            isPairingBusy = true
+            defer { isPairingBusy = false }
+            do {
+                _ = try await completeJoin(invite: invite)
+            } catch {
+                pairingError = Self.describeError(error)
             }
         }
         return true

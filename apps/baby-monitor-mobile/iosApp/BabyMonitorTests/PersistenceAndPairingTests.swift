@@ -24,6 +24,7 @@ private final class MockSignalApiClient: SignalApiServing, @unchecked Sendable {
             secret: Base64Url.encode(Data(repeating: 0x66, count: 32))
         )
     )
+    var joinResult: Result<JoinResponse, Error>?
     var lastApprovedTarget: String?
     var lastRemovedTarget: String?
     var lastPushToken: String?
@@ -49,6 +50,9 @@ private final class MockSignalApiClient: SignalApiServing, @unchecked Sendable {
 
     func joinRoom(roomId: String, claimToken: String, deviceId: String, deviceName: String, key: DeviceKey, proof: String, nowMs: Int64) async throws -> JoinResponse {
         record("joinRoom:\(roomId)")
+        if let joinResult {
+            return try joinResult.get()
+        }
         return JoinResponse(pending: true, expiresAt: issuedExpiresAt)
     }
 
@@ -175,6 +179,16 @@ final class PersistenceAndPairingTests: XCTestCase {
         XCTAssertFalse(model.isPairingBusy)
         XCTAssertTrue(api.calls.contains("createRoom"))
         XCTAssertTrue(api.calls.contains("issueCode"))
+        try? await Task.sleep(for: .milliseconds(50))
+        let connected = await socket.connectCount
+        XCTAssertEqual(connected, 1, "Baby phone must open signaling socket when preparing invite so it can receive pending approvals")
+
+        // Rotating the invite keeps the existing roomId so already-paired parents are not orphaned.
+        let originalRoomId = model.activeRoomId
+        let originalSecret = model.activeInvite?.secret
+        await model.prepareInvite(forceNew: true)
+        XCTAssertEqual(model.activeRoomId, originalRoomId)
+        XCTAssertNotEqual(model.activeInvite?.secret, originalSecret)
     }
 
     func testParentSubmitPairingCodeSuccessAndPersistenceAcrossRelaunch() async {
@@ -279,5 +293,56 @@ final class PersistenceAndPairingTests: XCTestCase {
         XCTAssertNil(model.pendingPairingCheck)
         try? await Task.sleep(for: .milliseconds(50))
         XCTAssertEqual(api.lastApprovedTarget, parentId)
+
+        // welcome.pending restores a waiting parent on reconnect, and empty pending clears it.
+        let welcomeRaw = """
+        {"t":"welcome","devices":[],"pending":[{"id":"\(parentId)","name":"Parent iPad","pub":"\(parentKey.publicKey)","proof":"\(proof)","expiresAt":1750000600000}]}
+        """
+        model.handleSignalEvent(SignalEvent(type: "welcome", rawText: welcomeRaw))
+        XCTAssertEqual(model.pendingPairingName, "Parent iPad")
+        model.handleSignalEvent(SignalEvent(type: "pending", rawText: #"{"t":"pending","devices":[]}"#))
+        XCTAssertNil(model.pendingPairingDevice)
+        XCTAssertNil(model.pendingPairingName)
+        XCTAssertNil(model.pendingPairingCheck)
+
+        // Denying removes the pending device.
+        model.handleSignalEvent(SignalEvent(type: "pending", rawText: raw))
+        model.denyPendingPairing()
+        try? await Task.sleep(for: .milliseconds(50))
+        XCTAssertEqual(api.lastRemovedTarget, parentId)
+    }
+
+    func testParentPresenceUpdatesAndQrJoinFailureDoesNotLeavePhantomRoom() async {
+        let roomId = Base64Url.encode(Data(repeating: 0x99, count: 16))
+        let invite = PairingInvite.create(roomId: roomId)
+        let api = MockSignalApiClient()
+        api.joinResult = .failure(SignalApiError.httpStatus(410, "expired"))
+        let model = AppModel(
+            apiClient: api,
+            signalClient: MockSignalSocket(),
+            sessionStore: PersistedSessionStore.inMemory(),
+            keyStore: MockDeviceKey(),
+            deviceId: Base64Url.encode(Data(repeating: 0x05, count: 16)),
+            deviceName: "Parent Test"
+        )
+        model.role = .parent
+        model.showPairing = true
+
+        XCTAssertTrue(model.applyPairingPayload(invite.payload))
+        try? await Task.sleep(for: .milliseconds(50))
+        XCTAssertEqual(model.pairingError, L10n.tr("err_code_expired"))
+        XCTAssertTrue(model.babyPhones.isEmpty)
+        XCTAssertTrue(model.showPairing)
+
+        // Presence updates adjust baby phone status live.
+        let pairKey = Pairing.pairKey(roomId: roomId, secret: invite.secret)!
+        model.babyPhones = [BabyPhoneEntry(roomId: roomId, name: "Crib", status: .offline, pairKey: pairKey)]
+        model.activeRoomId = roomId
+        model.handleSignalEvent(SignalEvent(type: "presence", rawText: #"{"t":"presence","id":"baby","online":true,"listening":true}"#))
+        XCTAssertEqual(model.babyPhones.first?.status, .listening)
+        model.handleSignalEvent(SignalEvent(type: "presence", rawText: #"{"t":"presence","id":"baby","online":true,"listening":false}"#))
+        XCTAssertEqual(model.babyPhones.first?.status, .notListening)
+        model.handleSignalEvent(SignalEvent(type: "presence", rawText: #"{"t":"presence","id":"baby","online":false,"listening":false}"#))
+        XCTAssertEqual(model.babyPhones.first?.status, .offline)
     }
 }

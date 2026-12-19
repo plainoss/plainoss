@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Domain Engine (`shared` → `:androidApp` & `SpeedometerCore`)
+## 1. Domain Engine (`:androidApp` & `SpeedometerCore`)
 
 All timestamps inside the engine use a **monotonic elapsed clock** in milliseconds (`elapsedMs`). Wall-clock epoch milliseconds (`epochMs`) are used only at trip boundaries, checkpoints, and history sorting.
 

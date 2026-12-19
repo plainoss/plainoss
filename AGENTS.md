@@ -34,12 +34,14 @@ Every deliberate divergence between Android and iOS (OS APIs, navigation idioms,
   ```bash
   cd apps/<app>-mobile/iosApp && xcodegen generate
   ```
+  Exception: `baby-monitor` sets `needsXcodegen: True` — `BabyMonitor.xcodeproj` is gitignored and generated in CI instead of committed.
 
 ## Verification Checklist
 
 For any modified app, run:
 
 1. `python3 tools/i18n/generate_strings.py --all --check`
-2. Core unit tests: `cd apps/<app>-mobile/iosApp/Core && swift test`
-3. iOS tests (including snapshots): `xcodebuild test` for the app scheme
-4. iOS Release build: `xcodebuild build -configuration Release` for the app scheme
+2. Android unit tests: `cd apps/<app>-mobile && ./gradlew :androidApp:testDebugUnitTest`
+3. Core unit tests: `cd apps/<app>-mobile/iosApp/Core && swift test`
+4. iOS tests (including snapshots): `xcodebuild test` for the app scheme
+5. iOS Release build: `xcodebuild build -configuration Release` for the app scheme

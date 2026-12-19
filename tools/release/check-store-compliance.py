@@ -48,7 +48,7 @@ USAGE_KEYS = (
     "NSMotionUsageDescription",
 )
 GENERIC_USAGE_PATTERNS = re.compile(
-    r"\b(todo|tbd|placeholder|example|test|description|needs?\s+permission|required\s+by\s+app)\b",
+    r"\b(todo|tbd|placeholder|lorem\s+ipsum|example\s+(?:text|description|message)|test\s+(?:text|description|message|only|string)|needs?\s+permission|required\s+by\s+app)\b",
     re.IGNORECASE,
 )
 
@@ -110,6 +110,8 @@ def parse_png_info(path: Path) -> tuple[int, int, int, bool]:
         length, ctype = struct.unpack(">I4s", data[pos : pos + 8])
         payload = data[pos + 8 : pos + 8 + length]
         if ctype == b"IHDR":
+            if len(payload) < 13:
+                raise ValueError(f"{path} has truncated IHDR chunk ({len(payload)} bytes)")
             width, height, _depth, color_type = struct.unpack(">IIBB", payload[:10])
         elif ctype == b"IDAT":
             idat_chunks.append(payload)
@@ -197,9 +199,16 @@ def check_privacy_manifest(app_dir: Path, app_bundle: Path | None, app_name: str
 
         nm_output = []
         for binary in binaries:
-            res = subprocess.run(["nm", "-u", str(binary)], capture_output=True, text=True)
-            if res.returncode == 0:
-                nm_output.append(res.stdout)
+            try:
+                res = subprocess.run(["nm", "-u", str(binary)], capture_output=True, text=True)
+            except FileNotFoundError as exc:
+                problems.append(f"nm not found while auditing {binary.name}: {exc}")
+                continue
+            if res.returncode != 0:
+                detail = res.stderr.strip() or res.stdout.strip() or f"exit {res.returncode}"
+                problems.append(f"nm failed on {binary.name}: {detail}")
+                continue
+            nm_output.append(res.stdout)
         all_syms = "\n".join(nm_output)
         for category, pattern in REQUIRED_REASON_SYMBOLS.items():
             if pattern.search(all_syms) and category not in declared_categories:
@@ -445,14 +454,18 @@ def check_external_gates(app_name: str, app_dir: Path) -> list[str]:
             if res.returncode != 0:
                 problems.append(f"gen-privacy.mjs failed: {res.stderr.strip()}")
             else:
-                subprocess.run(
+                fmt = subprocess.run(
                     ["pnpm", "exec", "prettier", "--write", "apps/baby-monitor-signal/src/privacy.ts"],
                     cwd=ROOT,
                     capture_output=True,
+                    text=True,
                 )
-                generated_privacy = privacy_path.read_bytes() if privacy_path.is_file() else None
-                if generated_privacy != original_privacy:
-                    problems.append("apps/baby-monitor-signal/src/privacy.ts is out of sync with docs/baby-monitor-privacy.md")
+                if fmt.returncode != 0:
+                    problems.append(f"prettier failed on apps/baby-monitor-signal/src/privacy.ts: {fmt.stderr.strip() or fmt.stdout.strip()}")
+                else:
+                    generated_privacy = privacy_path.read_bytes() if privacy_path.is_file() else None
+                    if generated_privacy != original_privacy:
+                        problems.append("apps/baby-monitor-signal/src/privacy.ts is out of sync with docs/baby-monitor-privacy.md")
         finally:
             if original_privacy is not None:
                 privacy_path.write_bytes(original_privacy)

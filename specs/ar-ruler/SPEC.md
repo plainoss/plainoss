@@ -2,7 +2,7 @@
 
 This document defines the authoritative behavior, math, state machine, AR session semantics, persistence format, UI layout rules, and explicit platform asymmetries shared by the pure-Android (Kotlin / Jetpack Compose M3) and pure-iOS (Swift 6 / SwiftUI) implementations of **AR Ruler** (`app.plainoss.arruler`).
 
-## 1. Core Domain Model (`shared` / `ArRulerCore`)
+## 1. Core Domain Model (`:androidApp` & `ArRulerCore`)
 
 All core math uses IEEE 754 `Double` (64-bit floating-point) in meters, square meters, or degrees (unless `AngleUnit.RADIANS` is explicitly requested).
 

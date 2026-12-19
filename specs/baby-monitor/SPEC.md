@@ -188,4 +188,4 @@ Golden vectors: `specs/baby-monitor/vectors/alert_detector.json`, `specs/baby-mo
 ### 6.1 Known iOS Backlog
 
 - **Live WebRTC `Media/` controller wiring:** `Media/` primitives (`RtcPeer`, `WebRtcMedia`, `NurseryMic`, `CameraSource`, `YamnetClassifier`, `AudioSessionManager`) are implemented and unit-tested, but full live end-to-end streaming orchestration in `AppModel` (live mic capture → YAMNet → WebRTC audio/video/talk-back) remains to be wired.
-- **Encrypted `box` unsealing in `AppModel`:** Cryptographic `Box` seal/open helpers are vector-tested in `BabyMonitorCore`; wiring `Box` sealing/unsealing for every relayed signaling message inside `AppModel.handleSignalEvent` and outgoing sends remains backlog.
+- **Encrypted `box` unsealing in `AppModel`:** Cryptographic `Box` seal/open helpers are vector-tested in `BabyMonitorCore`; wiring `Box` sealing/unsealing for every relayed signaling message inside `AppModel.handleSignalEvent` and outgoing sends remains backlog. Until this is wired, incoming `alert`/`alert_end` relay messages are not yet cryptographically authenticated end-to-end on iOS.

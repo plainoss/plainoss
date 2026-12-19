@@ -137,8 +137,8 @@ fail() { echo "ipa check failed: $*" >&2; exit 1; }
 [[ "$(info ITSAppUsesNonExemptEncryption)" == false ]] || fail "ITSAppUsesNonExemptEncryption must be false"
 executable="$app/$(info CFBundleExecutable)"
 [[ "$(lipo -archs "$executable")" == arm64 ]] || fail "executable is not arm64-only: $(lipo -archs "$executable")"
-# The Kotlin UI is a static framework linked into the executable; the Swift runtime ships with
-# iOS 16+. Only frameworks listed in apps.py embeddedFrameworks may be embedded.
+# Pure-Swift Dual-Native apps link their packages statically into the executable (legacy apps may
+# also link a static framework). Only frameworks listed in apps.py embeddedFrameworks may be embedded.
 read -r -a allowed_frameworks <<< "$embedded_frameworks_raw"
 embedded="$(cd "$app" && find Frameworks PlugIns Extensions Watch -mindepth 1 -maxdepth 1 2>/dev/null | sort || true)"
 expected_embedded=""

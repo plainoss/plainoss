@@ -123,6 +123,8 @@ final class TunerStore {
     @ObservationIgnored private var toneSynthTask: Task<Void, Never>?
     @ObservationIgnored private var stoppedAtMs: Int64?
 
+    private static let sharedLockHapticGenerator = UINotificationFeedbackGenerator()
+
     init(
         audio: any AudioCapturing = IosAudioInput(),
         tones: any TonePlaying = IosTonePlayer(),
@@ -131,8 +133,8 @@ final class TunerStore {
             Int64(DispatchTime.now().uptimeNanoseconds / 1_000_000)
         },
         hapticOnLock: @escaping @MainActor () -> Void = {
-            let gen = UINotificationFeedbackGenerator()
-            gen.notificationOccurred(.success)
+            TunerStore.sharedLockHapticGenerator.notificationOccurred(.success)
+            TunerStore.sharedLockHapticGenerator.prepare()
         },
         enableEchoMute: Bool = true,
         loadImmediately: Bool = true

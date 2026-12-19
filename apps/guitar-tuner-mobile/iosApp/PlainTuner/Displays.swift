@@ -68,6 +68,244 @@ private func panoramicDialMetrics(in size: CGSize) -> (cx: CGFloat, cy: CGFloat,
     return (cx, cy, r)
 }
 
+private let dialTickValues: [Int] = Array(stride(from: -50, through: -15, by: 5))
+    + Array(-10...10)
+    + Array(stride(from: 15, through: 50, by: 5))
+private let panoramicDialMarkers: [(Float, String)] = [(-50, "−50"), (-10, "−10"), (0, "0"), (10, "+10"), (50, "+50")]
+private let compactDialMarkers: [(Float, String)] = [(-50, "−50"), (-10, "−10"), (10, "+10"), (50, "+50")]
+private let strobeExpandedWidths: [CGFloat] = [16, 32, 64]
+private let strobeCompactWidths: [CGFloat] = [10, 20, 40]
+private let traceGridSteps: [Int] = [-50, -25, 0, 25, 50]
+
+private struct PanoramicDialFace: View, Equatable {
+    let toleranceCents: Int
+    let colors: TunerColors
+
+    var body: some View {
+        Canvas { context, size in
+            let metrics = panoramicDialMetrics(in: size)
+            let r = metrics.r
+            guard r > 40 else { return }
+
+            func polar(_ cents: Float, _ radius: CGFloat) -> CGPoint {
+                let deg = CGFloat(TunerDisplayMath.dialAngle(cents: cents))
+                let rad = deg * .pi / 180
+                return CGPoint(x: metrics.cx + radius * sin(rad), y: metrics.cy - radius * cos(rad))
+            }
+
+            let endDeg = CGFloat(TunerDisplayMath.dialAngle(cents: 50))
+            var trackArc = Path()
+            trackArc.addArc(
+                center: CGPoint(x: metrics.cx, y: metrics.cy),
+                radius: r + 2,
+                startAngle: .degrees(-90 - endDeg),
+                endAngle: .degrees(-90 + endDeg),
+                clockwise: false
+            )
+            context.stroke(
+                trackArc,
+                with: .color(colors.track.opacity(0.32)),
+                style: StrokeStyle(lineWidth: 6, lineCap: .round)
+            )
+
+            let tol = Float(toleranceCents)
+            let tolDeg = CGFloat(TunerDisplayMath.dialAngle(cents: tol))
+            var tolArc = Path()
+            tolArc.addArc(
+                center: CGPoint(x: metrics.cx, y: metrics.cy),
+                radius: r + 6,
+                startAngle: .degrees(-90 - tolDeg),
+                endAngle: .degrees(-90 + tolDeg),
+                clockwise: false
+            )
+            context.stroke(
+                tolArc,
+                with: .color(colors.tuned.opacity(0.45)),
+                style: StrokeStyle(lineWidth: 7, lineCap: .round)
+            )
+
+            for t in dialTickValues {
+                let major = abs(t) == 0 || abs(t) == 10 || abs(t) == 50
+                let inner: CGFloat = r - (major ? 22 : (t % 5 == 0 ? 14 : 8))
+                var tickPath = Path()
+                tickPath.move(to: polar(Float(t), r))
+                tickPath.addLine(to: polar(Float(t), inner))
+                context.stroke(
+                    tickPath,
+                    with: .color(t == 0 ? colors.tuned : (major ? colors.muted : colors.track)),
+                    lineWidth: t == 0 ? 3 : (major ? 2.2 : 1.5)
+                )
+            }
+
+            for (cents, label) in panoramicDialMarkers {
+                let pt = polar(cents, r + 22)
+                context.draw(
+                    Text(label)
+                        .font(.system(size: 13, weight: cents == 0 ? .bold : .medium, design: .monospaced))
+                        .foregroundColor(cents == 0 ? colors.tuned : colors.muted),
+                    at: pt,
+                    anchor: .center
+                )
+            }
+
+            let endRad = CGFloat(72.0 * .pi / 180.0)
+            let endRadius = r + 6
+            context.draw(
+                Text("♭").font(.system(size: 20, design: .monospaced)).foregroundColor(colors.muted),
+                at: CGPoint(x: metrics.cx - endRadius * sin(endRad), y: metrics.cy - endRadius * cos(endRad)),
+                anchor: .center
+            )
+            context.draw(
+                Text("♯").font(.system(size: 20, design: .monospaced)).foregroundColor(colors.muted),
+                at: CGPoint(x: metrics.cx + endRadius * sin(endRad), y: metrics.cy - endRadius * cos(endRad)),
+                anchor: .center
+            )
+        }
+    }
+}
+
+private struct CompactDialFace: View, Equatable {
+    let toleranceCents: Int
+    let colors: TunerColors
+
+    var body: some View {
+        Canvas { context, size in
+            let cx = size.width / 2
+            let cy = size.height - 14
+            let r = min(size.width / 2 - 28, size.height - 38)
+            guard r > 24 else { return }
+
+            func polar(_ cents: Float, _ radius: CGFloat) -> CGPoint {
+                let deg = CGFloat(TunerDisplayMath.dialAngle(cents: cents))
+                let rad = deg * .pi / 180
+                return CGPoint(x: cx + radius * sin(rad), y: cy - radius * cos(rad))
+            }
+
+            let tol = Float(toleranceCents)
+            let tolDeg = CGFloat(TunerDisplayMath.dialAngle(cents: tol))
+            var arcPath = Path()
+            arcPath.addArc(
+                center: CGPoint(x: cx, y: cy),
+                radius: r + 5,
+                startAngle: .degrees(-90 - tolDeg),
+                endAngle: .degrees(-90 + tolDeg),
+                clockwise: false
+            )
+            context.stroke(
+                arcPath,
+                with: .color(colors.tuned.opacity(0.38)),
+                style: StrokeStyle(lineWidth: 6, lineCap: .round)
+            )
+
+            for t in dialTickValues {
+                let major = abs(t) == 0 || abs(t) == 10 || abs(t) == 50
+                let inner: CGFloat = r - (major ? 18 : (t % 5 == 0 ? 11 : 6))
+                var tickPath = Path()
+                tickPath.move(to: polar(Float(t), r))
+                tickPath.addLine(to: polar(Float(t), inner))
+                context.stroke(
+                    tickPath,
+                    with: .color(major ? colors.muted : colors.track),
+                    lineWidth: major ? 2 : 1.5
+                )
+            }
+
+            for (cents, label) in compactDialMarkers {
+                let pt = polar(cents, r + 18)
+                context.draw(
+                    Text(label).font(.system(size: 11, design: .monospaced)).foregroundColor(colors.muted),
+                    at: pt,
+                    anchor: .center
+                )
+            }
+            let endRad = CGFloat(70.0 * .pi / 180.0)
+            let endRadius = r + 2
+            context.draw(
+                Text("♭").font(.system(size: 16, design: .monospaced)).foregroundColor(colors.muted),
+                at: CGPoint(x: cx - endRadius * sin(endRad), y: cy - endRadius * cos(endRad)),
+                anchor: .center
+            )
+            context.draw(
+                Text("♯").font(.system(size: 16, design: .monospaced)).foregroundColor(colors.muted),
+                at: CGPoint(x: cx + endRadius * sin(endRad), y: cy - endRadius * cos(endRad)),
+                anchor: .center
+            )
+        }
+    }
+}
+
+private struct FieldCenterLine: View, Equatable {
+    let color: Color
+
+    var body: some View {
+        Canvas { context, size in
+            guard size.width > 36 else { return }
+            let midY = size.height / 2
+            var line = Path()
+            line.move(to: CGPoint(x: 18, y: midY))
+            line.addLine(to: CGPoint(x: size.width - 18, y: midY))
+            context.stroke(
+                line,
+                with: .color(color.opacity(0.4)),
+                style: StrokeStyle(lineWidth: 2, dash: [6, 4])
+            )
+        }
+    }
+}
+
+private struct TraceGridBackground: View, Equatable {
+    let toleranceCents: Int
+    let cardFill: Color
+    let colors: TunerColors
+
+    var body: some View {
+        Canvas { context, size in
+            let fullRect = CGRect(origin: .zero, size: size)
+            context.fill(Path(roundedRect: fullRect, cornerRadius: 16), with: .color(cardFill))
+
+            let left: CGFloat = 34
+            let right = size.width - 10
+            let half = max(12, size.height / 2 - 12)
+            func yOf(_ cents: Float) -> CGFloat {
+                let clamped = min(max(cents, -50), 50)
+                return size.height / 2 - CGFloat(clamped) / 50 * half
+            }
+
+            let tol = Float(toleranceCents)
+            let tolRect = CGRect(
+                x: left,
+                y: yOf(tol),
+                width: max(0, right - left),
+                height: max(0, yOf(-tol) - yOf(tol))
+            )
+            context.fill(Path(tolRect), with: .color(colors.tuned.opacity(0.14)))
+
+            for g in traceGridSteps {
+                let y = yOf(Float(g))
+                var grid = Path()
+                grid.move(to: CGPoint(x: left, y: y))
+                grid.addLine(to: CGPoint(x: right, y: y))
+                context.stroke(grid, with: .color(colors.onSurface.opacity(g == 0 ? 0.28 : 0.08)), lineWidth: 1)
+
+                let label = g > 0 ? "+\(g)" : (g < 0 ? "−\(-g)" : "0")
+                context.draw(
+                    Text(label).font(.system(size: 10, design: .monospaced)).foregroundColor(colors.muted),
+                    at: CGPoint(x: left - 6, y: y),
+                    anchor: .trailing
+                )
+            }
+
+            for div in 1...3 {
+                let x = left + (right - left) * CGFloat(div) / 4.0
+                var vLine = Path()
+                vLine.move(to: CGPoint(x: x, y: 8))
+                vLine.addLine(to: CGPoint(x: x, y: size.height - 8))
+                context.stroke(vLine, with: .color(colors.onSurface.opacity(0.05)), lineWidth: 1)
+            }
+        }
+    }
+}
+
 private struct DialArcNeedleShape: Shape {
     var angleDegrees: Double
     var innerRatio: CGFloat = 0.72
@@ -265,89 +503,8 @@ struct DialCanvas: View {
             let noteSize = min(max(m.r * 0.44, 80), 124)
 
             ZStack {
-                Canvas { context, size in
-                    let metrics = panoramicDialMetrics(in: size)
-                    let r = metrics.r
-                    guard r > 40 else { return }
-
-                    func polar(_ cents: Float, _ radius: CGFloat) -> CGPoint {
-                        let deg = CGFloat(TunerDisplayMath.dialAngle(cents: cents))
-                        let rad = deg * .pi / 180
-                        return CGPoint(x: metrics.cx + radius * sin(rad), y: metrics.cy - radius * cos(rad))
-                    }
-
-                    let endDeg = CGFloat(TunerDisplayMath.dialAngle(cents: 50))
-                    var trackArc = Path()
-                    trackArc.addArc(
-                        center: CGPoint(x: metrics.cx, y: metrics.cy),
-                        radius: r + 2,
-                        startAngle: .degrees(-90 - endDeg),
-                        endAngle: .degrees(-90 + endDeg),
-                        clockwise: false
-                    )
-                    context.stroke(
-                        trackArc,
-                        with: .color(colors.track.opacity(0.32)),
-                        style: StrokeStyle(lineWidth: 6, lineCap: .round)
-                    )
-
-                    let tol = Float(model.toleranceCents)
-                    let tolDeg = CGFloat(TunerDisplayMath.dialAngle(cents: tol))
-                    var tolArc = Path()
-                    tolArc.addArc(
-                        center: CGPoint(x: metrics.cx, y: metrics.cy),
-                        radius: r + 6,
-                        startAngle: .degrees(-90 - tolDeg),
-                        endAngle: .degrees(-90 + tolDeg),
-                        clockwise: false
-                    )
-                    context.stroke(
-                        tolArc,
-                        with: .color(colors.tuned.opacity(0.45)),
-                        style: StrokeStyle(lineWidth: 7, lineCap: .round)
-                    )
-
-                    var ticks: [Int] = Array(stride(from: -50, through: -15, by: 5))
-                    ticks += Array(-10...10)
-                    ticks += Array(stride(from: 15, through: 50, by: 5))
-                    for t in ticks {
-                        let major = abs(t) == 0 || abs(t) == 10 || abs(t) == 50
-                        let inner: CGFloat = r - (major ? 22 : (t % 5 == 0 ? 14 : 8))
-                        var tickPath = Path()
-                        tickPath.move(to: polar(Float(t), r))
-                        tickPath.addLine(to: polar(Float(t), inner))
-                        context.stroke(
-                            tickPath,
-                            with: .color(t == 0 ? colors.tuned : (major ? colors.muted : colors.track)),
-                            lineWidth: t == 0 ? 3 : (major ? 2.2 : 1.5)
-                        )
-                    }
-
-                    let markers: [(Float, String)] = [(-50, "−50"), (-10, "−10"), (0, "0"), (10, "+10"), (50, "+50")]
-                    for (cents, label) in markers {
-                        let pt = polar(cents, r + 22)
-                        context.draw(
-                            Text(label)
-                                .font(.system(size: 13, weight: cents == 0 ? .bold : .medium, design: .monospaced))
-                                .foregroundColor(cents == 0 ? colors.tuned : colors.muted),
-                            at: pt,
-                            anchor: .center
-                        )
-                    }
-
-                    let endRad = CGFloat(72.0 * .pi / 180.0)
-                    let endRadius = r + 6
-                    context.draw(
-                        Text("♭").font(.system(size: 20, design: .monospaced)).foregroundColor(colors.muted),
-                        at: CGPoint(x: metrics.cx - endRadius * sin(endRad), y: metrics.cy - endRadius * cos(endRad)),
-                        anchor: .center
-                    )
-                    context.draw(
-                        Text("♯").font(.system(size: 20, design: .monospaced)).foregroundColor(colors.muted),
-                        at: CGPoint(x: metrics.cx + endRadius * sin(endRad), y: metrics.cy - endRadius * cos(endRad)),
-                        anchor: .center
-                    )
-                }
+                PanoramicDialFace(toleranceCents: model.toleranceCents, colors: colors)
+                    .equatable()
 
                 DialArcNeedleShape(angleDegrees: targetAngle)
                     .stroke(stateColor, style: StrokeStyle(lineWidth: 4.5, lineCap: .round))
@@ -395,75 +552,14 @@ struct DialCanvas: View {
             .environment(\.layoutDirection, .leftToRight)
 
             ZStack {
-                Canvas { context, size in
-                    let cx = size.width / 2
-                    let cy = size.height - 14
-                    let r = min(size.width / 2 - 28, size.height - 38)
-                    guard r > 24 else { return }
+                CompactDialFace(toleranceCents: model.toleranceCents, colors: colors)
+                    .equatable()
 
-                    func polar(_ cents: Float, _ radius: CGFloat) -> CGPoint {
-                        let deg = CGFloat(TunerDisplayMath.dialAngle(cents: cents))
-                        let rad = deg * .pi / 180
-                        return CGPoint(x: cx + radius * sin(rad), y: cy - radius * cos(rad))
-                    }
-
-                    let tol = Float(model.toleranceCents)
-                    let tolDeg = CGFloat(TunerDisplayMath.dialAngle(cents: tol))
-                    var arcPath = Path()
-                    arcPath.addArc(
-                        center: CGPoint(x: cx, y: cy),
-                        radius: r + 5,
-                        startAngle: .degrees(-90 - tolDeg),
-                        endAngle: .degrees(-90 + tolDeg),
-                        clockwise: false
-                    )
-                    context.stroke(
-                        arcPath,
-                        with: .color(colors.tuned.opacity(0.38)),
-                        style: StrokeStyle(lineWidth: 6, lineCap: .round)
-                    )
-
-                    var ticks: [Int] = Array(stride(from: -50, through: -15, by: 5))
-                    ticks += Array(-10...10)
-                    ticks += Array(stride(from: 15, through: 50, by: 5))
-                    for t in ticks {
-                        let major = abs(t) == 0 || abs(t) == 10 || abs(t) == 50
-                        let inner: CGFloat = r - (major ? 18 : (t % 5 == 0 ? 11 : 6))
-                        var tickPath = Path()
-                        tickPath.move(to: polar(Float(t), r))
-                        tickPath.addLine(to: polar(Float(t), inner))
-                        context.stroke(
-                            tickPath,
-                            with: .color(major ? colors.muted : colors.track),
-                            lineWidth: major ? 2 : 1.5
-                        )
-                    }
-
-                    let markers: [(Float, String)] = [(-50, "−50"), (-10, "−10"), (10, "+10"), (50, "+50")]
-                    for (cents, label) in markers {
-                        let pt = polar(cents, r + 18)
-                        context.draw(
-                            Text(label).font(.system(size: 11, design: .monospaced)).foregroundColor(colors.muted),
-                            at: pt,
-                            anchor: .center
-                        )
-                    }
-                    let endRad = CGFloat(70.0 * .pi / 180.0)
-                    let endRadius = r + 2
-                    context.draw(
-                        Text("♭").font(.system(size: 16, design: .monospaced)).foregroundColor(colors.muted),
-                        at: CGPoint(x: cx - endRadius * sin(endRad), y: cy - endRadius * cos(endRad)),
-                        anchor: .center
-                    )
-                    context.draw(
-                        Text("♯").font(.system(size: 16, design: .monospaced)).foregroundColor(colors.muted),
-                        at: CGPoint(x: cx + endRadius * sin(endRad), y: cy - endRadius * cos(endRad)),
-                        anchor: .center
-                    )
-
-                    let pivotRect = CGRect(x: cx - 7, y: cy - 7, width: 14, height: 14)
-                    context.fill(Path(ellipseIn: pivotRect), with: .color(stateColor))
-                }
+                Circle()
+                    .fill(stateColor)
+                    .frame(width: 14, height: 14)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                    .padding(.bottom, 7)
 
                 DialNeedleShape(angleDegrees: targetAngle)
                     .stroke(stateColor, style: StrokeStyle(lineWidth: 3.5, lineCap: .round))
@@ -520,17 +616,21 @@ struct StrobeCanvas: View {
 
                     let alpha: Double = model.reading.hasSignal ? 0.95 : 0.18
                     let bandH = size.height / 3
-                    let widths: [CGFloat] = model.expanded ? [16, 32, 64] : [10, 20, 40]
+                    let widths = model.expanded ? strobeExpandedWidths : strobeCompactWidths
+                    let stripeShading = GraphicsContext.Shading.color(stateColor.opacity(alpha))
                     for (i, w) in widths.enumerated() {
                         let speedMul = CGFloat(1 << i)
                         let rawShift = CGFloat(phase) * speedMul
                         let shift = rawShift.truncatingRemainder(dividingBy: 2 * w)
+                        var bandPath = Path()
+                        let bandY = CGFloat(i) * bandH + 6
+                        let bandHeight = bandH - 12
                         var x = -2 * w + shift
                         while x < size.width + w {
-                            let stripe = CGRect(x: x, y: CGFloat(i) * bandH + 6, width: w, height: bandH - 12)
-                            context.fill(Path(stripe), with: .color(stateColor.opacity(alpha)))
+                            bandPath.addRect(CGRect(x: x, y: bandY, width: w, height: bandHeight))
                             x += 2 * w
                         }
+                        context.fill(bandPath, with: stripeShading)
                     }
                     if model.expanded {
                         var centerHairline = Path()
@@ -599,19 +699,9 @@ struct FieldCanvas: View {
             bgColor
                 .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: model.reading.state)
 
-            Canvas { context, size in
-                let midY = size.height / 2
-                let dash: CGFloat = 10
-                var x: CGFloat = 18
-                while x < size.width - 18 {
-                    var seg = Path()
-                    seg.move(to: CGPoint(x: x, y: midY))
-                    seg.addLine(to: CGPoint(x: x + dash * 0.6, y: midY))
-                    context.stroke(seg, with: .color(fg.opacity(0.4)), lineWidth: 2)
-                    x += dash
-                }
-            }
-            .environment(\.layoutDirection, .leftToRight)
+            FieldCenterLine(color: fg)
+                .equatable()
+                .environment(\.layoutDirection, .leftToRight)
 
             FieldLevelShape(levelOffset: levelOffset)
                 .stroke(fg.opacity(r.hasSignal ? 0.95 : 0.3), style: StrokeStyle(lineWidth: 5, lineCap: .round))
@@ -775,83 +865,54 @@ private struct TraceCurveCanvas: View {
     }
 
     var body: some View {
-        Canvas { context, size in
-            let fullRect = CGRect(origin: .zero, size: size)
-            context.fill(Path(roundedRect: fullRect, cornerRadius: 16), with: .color(cardFill))
+        ZStack {
+            TraceGridBackground(toleranceCents: toleranceCents, cardFill: cardFill, colors: colors)
+                .equatable()
 
-            let left: CGFloat = 34
-            let right = size.width - 10
-            let half = max(12, size.height / 2 - 12)
-            func yOf(_ cents: Float) -> CGFloat {
-                let clamped = min(max(cents, -50), 50)
-                return size.height / 2 - CGFloat(clamped) / 50 * half
-            }
-
-            let tol = Float(toleranceCents)
-            let tolRect = CGRect(
-                x: left,
-                y: yOf(tol),
-                width: max(0, right - left),
-                height: max(0, yOf(-tol) - yOf(tol))
-            )
-            context.fill(Path(tolRect), with: .color(colors.tuned.opacity(0.14)))
-
-            for g in [-50, -25, 0, 25, 50] {
-                let y = yOf(Float(g))
-                var grid = Path()
-                grid.move(to: CGPoint(x: left, y: y))
-                grid.addLine(to: CGPoint(x: right, y: y))
-                context.stroke(grid, with: .color(colors.onSurface.opacity(g == 0 ? 0.28 : 0.08)), lineWidth: 1)
-
-                let label = g > 0 ? "+\(g)" : (g < 0 ? "−\(-g)" : "0")
-                context.draw(
-                    Text(label).font(.system(size: 10, design: .monospaced)).foregroundColor(colors.muted),
-                    at: CGPoint(x: left - 6, y: y),
-                    anchor: .trailing
-                )
-            }
-
-            for div in 1...3 {
-                let x = left + (right - left) * CGFloat(div) / 4.0
-                var vLine = Path()
-                vLine.move(to: CGPoint(x: x, y: 8))
-                vLine.addLine(to: CGPoint(x: x, y: size.height - 8))
-                context.stroke(vLine, with: .color(colors.onSurface.opacity(0.05)), lineWidth: 1)
-            }
-
-            let zeroY = yOf(0)
-            let n = history.count
-            if n > 1 {
-                let historyMax = CGFloat(max(1, TunerDisplayMath.historySize - 1))
-                let step = (right - left) / historyMax
-                var prev: CGPoint?
-                for i in 0..<n {
-                    let v = history[i]
-                    if v.isNaN {
-                        prev = nil
-                        continue
-                    }
-                    let p = CGPoint(x: right - CGFloat(n - 1 - i) * step, y: yOf(v))
-                    if let prev {
-                        let segColor: Color = abs(v) <= tol ? colors.tuned : (v < 0 ? colors.flat : colors.sharp)
-                        var fillQuad = Path()
-                        fillQuad.move(to: CGPoint(x: prev.x, y: zeroY))
-                        fillQuad.addLine(to: prev)
-                        fillQuad.addLine(to: p)
-                        fillQuad.addLine(to: CGPoint(x: p.x, y: zeroY))
-                        fillQuad.closeSubpath()
-                        context.fill(fillQuad, with: .color(segColor.opacity(0.14)))
-
-                        var seg = Path()
-                        seg.move(to: prev)
-                        seg.addLine(to: p)
-                        context.stroke(seg, with: .color(segColor), style: StrokeStyle(lineWidth: 2.4, lineCap: .round))
-                    }
-                    prev = p
+            Canvas { context, size in
+                let left: CGFloat = 34
+                let right = size.width - 10
+                let half = max(12, size.height / 2 - 12)
+                func yOf(_ cents: Float) -> CGFloat {
+                    let clamped = min(max(cents, -50), 50)
+                    return size.height / 2 - CGFloat(clamped) / 50 * half
                 }
-                if let last = history.last, reading.hasSignal, !last.isNaN {
-                    let dot = CGRect(x: right - 5, y: yOf(last) - 5, width: 10, height: 10)
-                    context.fill(Path(ellipseIn: dot), with: .color(stateColor))
+
+                let tol = Float(toleranceCents)
+                let zeroY = yOf(0)
+                let n = history.count
+                if n > 1 {
+                    let historyMax = CGFloat(max(1, TunerDisplayMath.historySize - 1))
+                    let step = (right - left) / historyMax
+                    var prev: CGPoint?
+                    for i in 0..<n {
+                        let v = history[i]
+                        if v.isNaN {
+                            prev = nil
+                            continue
+                        }
+                        let p = CGPoint(x: right - CGFloat(n - 1 - i) * step, y: yOf(v))
+                        if let prev {
+                            let segColor: Color = abs(v) <= tol ? colors.tuned : (v < 0 ? colors.flat : colors.sharp)
+                            var fillQuad = Path()
+                            fillQuad.move(to: CGPoint(x: prev.x, y: zeroY))
+                            fillQuad.addLine(to: prev)
+                            fillQuad.addLine(to: p)
+                            fillQuad.addLine(to: CGPoint(x: p.x, y: zeroY))
+                            fillQuad.closeSubpath()
+                            context.fill(fillQuad, with: .color(segColor.opacity(0.14)))
+
+                            var seg = Path()
+                            seg.move(to: prev)
+                            seg.addLine(to: p)
+                            context.stroke(seg, with: .color(segColor), style: StrokeStyle(lineWidth: 2.4, lineCap: .round))
+                        }
+                        prev = p
+                    }
+                    if let last = history.last, reading.hasSignal, !last.isNaN {
+                        let dot = CGRect(x: right - 5, y: yOf(last) - 5, width: 10, height: 10)
+                        context.fill(Path(ellipseIn: dot), with: .color(stateColor))
+                    }
                 }
             }
         }

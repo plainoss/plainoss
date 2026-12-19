@@ -1,7 +1,7 @@
 import SwiftUI
 import TunerCore
 
-struct TunerColors: Sendable {
+struct TunerColors: Equatable, Sendable {
     let background: Color
     let surface: Color
     let surface2: Color

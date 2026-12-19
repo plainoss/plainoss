@@ -121,6 +121,7 @@ private fun BoxScope.ArView(
     var aligning by rememberSaveable { mutableStateOf(false) }
     var compassHintDismissed by rememberSaveable { mutableStateOf(false) }
     val platform = LocalSunPlatform.current
+    val reducedMotion = platform.reducedMotion()
     val landscape = isLandscape()
     val aligned = abs(poses.headingOffset) >= 0.5
 
@@ -212,12 +213,14 @@ private fun BoxScope.ArView(
             guidanceJob?.cancel()
             guidanceJob = scope.launch {
                 guiding = true
-                launch {
-                    repeat(3) {
+                if (!reducedMotion) {
+                    launch {
+                        repeat(3) {
+                            pulse.snapTo(0f)
+                            pulse.animateTo(1f, tween(700))
+                        }
                         pulse.snapTo(0f)
-                        pulse.animateTo(1f, tween(700))
                     }
-                    pulse.snapTo(0f)
                 }
                 delay(GUIDANCE_MILLIS)
                 guiding = false

@@ -159,6 +159,8 @@ class SunViewModel(
 
     fun hasLocationPermission(): Boolean = lookup.hasLocationPermission()
 
+    fun onLocationPermissionDenied() = _state.update { it.copy(locating = LocatingStatus.PermissionMissing) }
+
     fun dismissLocatingStatus() = _state.update { it.copy(locating = LocatingStatus.Idle) }
 
     override fun setPoleHeight(meters: Double) {

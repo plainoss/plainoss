@@ -85,37 +85,66 @@ internal object Landscape {
             0.15f * sin(TWO_PI * (3.1f * x + 0.37f * seed)) +
             0.05f * sin(TWO_PI * (7.3f * x + 0.71f * seed))
 
+    /** Cached geometry for the hill silhouettes and window positions at a fixed canvas size. */
+    class Cached(
+        val width: Float,
+        val height: Float,
+        val horizon: Float,
+        val band: Float,
+        val density: Float,
+        val paths: List<Path>,
+        val windows: List<List<Offset>>,
+    )
+
+    fun build(width: Float, height: Float, horizon: Float, band: Float, density: Float): Cached {
+        val step = 6f * density
+        val paths = ArrayList<Path>(layers.size)
+        val windowOffsets = ArrayList<List<Offset>>(layers.size)
+        layers.forEachIndexed { index, layer ->
+            val base = horizon + band * layer.baseFraction
+            val amplitude = layer.amplitudeDp * density
+            fun ridgeY(x: Float) = base - amplitude * ridge(x / width, layer.seed)
+            val path = Path().apply {
+                moveTo(0f, height)
+                var x = 0f
+                while (x < width + step) {
+                    lineTo(x, ridgeY(x))
+                    x += step
+                }
+                lineTo(width, height)
+                close()
+            }
+            paths += path
+            windowOffsets += windows.filter { it.layer == index }.map { w ->
+                val wx = w.x * width
+                Offset(wx, ridgeY(wx) + w.depthDp * density)
+            }
+        }
+        return Cached(width, height, horizon, band, density, paths, windowOffsets)
+    }
+
+    /**
+     * Draws prebuilt hills tinted from the sky's [horizonColor]; [nightness] in 0..1 lights windows.
+     */
+    fun DrawScope.drawCached(cached: Cached, horizonColor: Color, nightness: Float) {
+        layers.forEachIndexed { index, layer ->
+            drawPath(cached.paths[index], lerp(horizonColor, Ink, layer.darkness))
+            if (nightness > 0f) {
+                val lightSize = Size(1.6f * density, 2.2f * density)
+                cached.windows[index].forEach { pos ->
+                    drawCircle(WindowWarm.copy(alpha = 0.18f * nightness), 4f * density, pos)
+                    drawRect(WindowWarm.copy(alpha = 0.9f * nightness), Offset(pos.x - lightSize.width / 2, pos.y - lightSize.height / 2), lightSize)
+                }
+            }
+        }
+    }
+
     /**
      * Draws the hills from [horizon] down to the bottom of the canvas, tinted from the sky's
      * [horizonColor]. [band] is the depth of the visible landscape; [nightness] in 0..1 lights
      * a few windows.
      */
     fun DrawScope.drawLandscape(horizon: Float, band: Float, horizonColor: Color, nightness: Float) {
-        val step = 6f * density
-        layers.forEachIndexed { index, layer ->
-            val base = horizon + band * layer.baseFraction
-            val amplitude = layer.amplitudeDp * density
-            fun ridgeY(x: Float) = base - amplitude * ridge(x / size.width, layer.seed)
-            val path = Path().apply {
-                moveTo(0f, size.height)
-                var x = 0f
-                while (x < size.width + step) {
-                    lineTo(x, ridgeY(x))
-                    x += step
-                }
-                lineTo(size.width, size.height)
-                close()
-            }
-            drawPath(path, lerp(horizonColor, Ink, layer.darkness))
-            if (nightness > 0f) {
-                windows.filter { it.layer == index }.forEach { w ->
-                    val x = w.x * size.width
-                    val y = ridgeY(x) + w.depthDp * density
-                    val lightSize = Size(1.6f * density, 2.2f * density)
-                    drawCircle(WindowWarm.copy(alpha = 0.18f * nightness), 4f * density, Offset(x, y))
-                    drawRect(WindowWarm.copy(alpha = 0.9f * nightness), Offset(x - lightSize.width / 2, y - lightSize.height / 2), lightSize)
-                }
-            }
-        }
+        drawCached(build(size.width, size.height, horizon, band, density), horizonColor, nightness)
     }
 }

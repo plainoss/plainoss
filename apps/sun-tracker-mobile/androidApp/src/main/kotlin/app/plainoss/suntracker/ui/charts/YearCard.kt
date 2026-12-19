@@ -121,6 +121,7 @@ private fun YearChart(graph: YearGraph, sun: SunState, onSelectDate: (LocalDate)
     val currentDate by rememberUpdatedState(sun.date)
     val currentOnSelect by rememberUpdatedState(onSelectDate)
     val today = remember(sun.zoneId) { SunCalendar.localDate(Clock.System.now().toEpochMilliseconds(), sun.zoneId) }
+    val dayClock = remember(sun.date, sun.zoneId) { DayClock(sun.date, sun.zoneId) }
     val description = stringResource(
         R.string.chart_year_description,
         graph.year,
@@ -207,7 +208,7 @@ private fun YearChart(graph: YearGraph, sun: SunState, onSelectDate: (LocalDate)
                 )
             }
             val x = frame.x(sun.date.dayOfYear - 1, n) + column / 2
-            val y = frame.y(DayClock(sun.date, sun.zoneId).minuteOf(sun.epochMillis))
+            val y = frame.y(dayClock.minuteOf(sun.epochMillis))
             drawLine(selectedColor, Offset(x, frame.top), Offset(x, frame.bottom), 2.dp.toPx())
             drawCircle(PhaseColors.Sun, 6.dp.toPx(), Offset(x, y))
             drawCircle(Color.White, 6.dp.toPx(), Offset(x, y), style = Stroke(2.dp.toPx()))

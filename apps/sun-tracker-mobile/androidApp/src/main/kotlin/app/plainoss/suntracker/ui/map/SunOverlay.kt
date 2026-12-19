@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -105,22 +106,24 @@ fun SunOverlay(
 ) {
     val colors = overlayColors(mapStyle)
     val measurer = rememberTextMeasurer(cacheSize = 32)
+    val labels = remember(colors, measurer) { LabelStyles(colors, measurer) }
+    val tracePath = remember { Path() }
+    val scratchPath = remember { Path() }
     val summary = DayOverlay.summary(sun, day)
     // N, E, S and W in the device language, from the shared compass abbreviations.
-    val cardinals = listOf(0.0, 90.0, 180.0, 270.0).map { Format.compass(it) to it }
+    val cardinals = remember(Format.labels) { listOf(0.0, 90.0, 180.0, 270.0).map { Format.compass(it) to it } }
     Canvas(modifier.semantics { contentDescription = summary }) {
         if (controller.offline) drawRect(colors.offlineGround)
         val pinPoint = dragPoint ?: if (followCamera) controller.cameraTarget() ?: return@Canvas else sun.place.point
         val center = controller.toScreen(pinPoint) ?: return@Canvas
         val bearing = controller.bearing
         val ring = MapGeometry.ringRadius(center, visible, 72.dp.toPx(), 150.dp.toPx())
-        val labels = LabelStyles(colors, measurer)
 
         compassRing(center, ring, bearing, cardinals, colors, labels)
         dayPath(center, ring, bearing, day, colors)
         rays(center, ring, bearing, sun, day, colors, labels)
-        poleShadow(controller, pinPoint, center, sun, day, colors, labels)
-        if (showHandle) pinHandle(center, colors)
+        poleShadow(controller, pinPoint, center, sun, day, colors, labels, tracePath, scratchPath)
+        if (showHandle) pinHandle(center, colors, scratchPath)
         pin(center, colors)
         pending?.let { controller.toScreen(it) }?.let { pendingPin(it, colors) }
     }
@@ -219,6 +222,8 @@ private fun DrawScope.poleShadow(
     day: DayOverlay,
     colors: OverlayColors,
     labels: LabelStyles,
+    trace: Path,
+    scratch: Path,
 ) {
     val bounds = Rect(Offset.Zero, size)
     val tips = day.sweep.mapNotNull { s -> controller.toScreen(pinPoint.destination(s.azimuth, s.length)) }
@@ -226,10 +231,9 @@ private fun DrawScope.poleShadow(
         tips.forEach { tip ->
             MapGeometry.clip(center, tip, bounds)?.let { (a, b) -> drawLine(colors.shadow.copy(alpha = 0.18f), a, b, 1.5.dp.toPx()) }
         }
-        val trace = Path().apply {
-            moveTo(tips.first().x, tips.first().y)
-            tips.drop(1).forEach { lineTo(it.x, it.y) }
-        }
+        trace.rewind()
+        trace.moveTo(tips.first().x, tips.first().y)
+        for (i in 1 until tips.size) trace.lineTo(tips[i].x, tips[i].y)
         drawPath(trace, colors.shadow.copy(alpha = 0.65f), style = Stroke(2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
         MapGeometry.spacedIndices(tips, 22.dp.toPx()).forEach { i ->
             val tip = tips[i]
@@ -249,7 +253,7 @@ private fun DrawScope.poleShadow(
     drawLine(colors.shadow, start, end, 5.dp.toPx(), StrokeCap.Round)
     if (end != tip) {
         // Longer than the screen: an arrowhead at the edge and the full length.
-        arrowHead(end, atan2(tip.y - center.y, tip.x - center.x), colors.shadow)
+        arrowHead(end, atan2(tip.y - center.y, tip.x - center.x), colors.shadow, scratch)
         val inward = (center - end).let { it / it.getDistance().coerceAtLeast(1f) } * 28.dp.toPx()
         label(Format.length(shadow.length, sun.unit), end + inward, labels.time.copy(color = colors.shadow), labels)
     } else {
@@ -257,15 +261,14 @@ private fun DrawScope.poleShadow(
     }
 }
 
-private fun DrawScope.arrowHead(at: Offset, angle: Float, color: Color) {
+private fun DrawScope.arrowHead(at: Offset, angle: Float, color: Color, path: Path) {
     val length = 12.dp.toPx()
     val spread = 0.5f
-    val path = Path().apply {
-        moveTo(at.x, at.y)
-        lineTo(at.x - length * cos(angle - spread), at.y - length * sin(angle - spread))
-        lineTo(at.x - length * cos(angle + spread), at.y - length * sin(angle + spread))
-        close()
-    }
+    path.rewind()
+    path.moveTo(at.x, at.y)
+    path.lineTo(at.x - length * cos(angle - spread), at.y - length * sin(angle - spread))
+    path.lineTo(at.x - length * cos(angle + spread), at.y - length * sin(angle + spread))
+    path.close()
     drawPath(path, color)
 }
 
@@ -276,7 +279,7 @@ private fun DrawScope.pin(center: Offset, colors: OverlayColors) {
 }
 
 /** A grip below the pin, joined to it, so a finger dragging it never hides the pin. */
-private fun DrawScope.pinHandle(center: Offset, colors: OverlayColors) {
+private fun DrawScope.pinHandle(center: Offset, colors: OverlayColors, path: Path) {
     val grip = center + Offset(0f, PinHandleOffset.toPx())
     val r = 14.dp.toPx()
     drawLine(colors.halo, center, grip, 4.dp.toPx(), StrokeCap.Round)
@@ -287,13 +290,20 @@ private fun DrawScope.pinHandle(center: Offset, colors: OverlayColors) {
     // Four-way arrows: "drag me".
     val a = 6.dp.toPx()
     val h = 2.5.dp.toPx()
-    listOf(Offset(0f, -1f), Offset(0f, 1f), Offset(-1f, 0f), Offset(1f, 0f)).forEach { d ->
+    CardinalDirs.forEach { d ->
         val tip = grip + d * a
         val base = grip + d * (a - h)
         val side = Offset(-d.y, d.x) * h
-        drawPath(Path().apply { moveTo(tip.x, tip.y); lineTo(base.x + side.x, base.y + side.y); lineTo(base.x - side.x, base.y - side.y); close() }, colors.pin)
+        path.rewind()
+        path.moveTo(tip.x, tip.y)
+        path.lineTo(base.x + side.x, base.y + side.y)
+        path.lineTo(base.x - side.x, base.y - side.y)
+        path.close()
+        drawPath(path, colors.pin)
     }
 }
+
+private val CardinalDirs = listOf(Offset(0f, -1f), Offset(0f, 1f), Offset(-1f, 0f), Offset(1f, 0f))
 
 private fun DrawScope.pendingPin(at: Offset, colors: OverlayColors) {
     drawCircle(colors.halo.copy(alpha = 0.6f), 14.dp.toPx(), at)

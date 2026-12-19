@@ -107,12 +107,14 @@ fun ArOverlay(
     val sunLabel = remember(model.sunLabel, measurer) { measurer.measure(model.sunLabel, SunLabelStyle) }
     val above = remember { Path() }
     val below = remember { Path() }
+    val groundPath = remember { Path() }
+    val arrowPath = remember { Path() }
 
     Canvas(modifier) {
         val pose = poses.pose
         val fov = verticalFov(size.width, size.height)
         val horizon = pose?.let { Horizon.line(it, Horizon.focalPx(size.height.toDouble(), fov)) }
-        model.paintedSky?.let { drawPaintedSky(it, pose, horizon) }
+        model.paintedSky?.let { drawPaintedSky(it, pose, horizon, groundPath) }
         if (pose == null) return@Canvas
         val frame = Frame(SkyProjection(size.width.toDouble(), size.height.toDouble(), fov), pose, this)
         val sun = frame.at(model.sun)
@@ -125,7 +127,7 @@ fun ArOverlay(
         if (sun != null && sun.x in 0f..size.width && sun.y in 0f..size.height) {
             drawSun(sun, sunLabel, p)
         } else {
-            drawEdgeArrow(frame.projection.directionAngle(pose, model.sun.azimuth, model.sun.altitude), labels, p)
+            drawEdgeArrow(frame.projection.directionAngle(pose, model.sun.azimuth, model.sun.altitude), labels, p, arrowPath)
         }
     }
 }
@@ -227,18 +229,17 @@ private fun DrawScope.drawSun(at: Offset, label: TextLayoutResult, pulse: Float)
     drawText(label, topLeft = at + Offset(-label.size.width / 2f, radius + 8.dp.toPx()))
 }
 
-private fun DrawScope.drawEdgeArrow(angle: Double, labels: OverlayLabels, pulse: Float) {
+private fun DrawScope.drawEdgeArrow(angle: Double, labels: OverlayLabels, pulse: Float, head: Path) {
     val margin = 40.dp.toPx()
     val arrow = SunGuidance.edgeArrow(size.width.toDouble(), size.height.toDouble(), margin.toDouble(), angle)
     val tip = Offset(arrow.x.toFloat(), arrow.y.toFloat())
     val grow = 1f + 0.4f * sin(pulse * PI).toFloat()
-    val head = Path().apply {
-        moveTo(tip.x, tip.y)
-        lineTo(tip.x - 14.dp.toPx(), tip.y + 24.dp.toPx())
-        lineTo(tip.x, tip.y + 17.dp.toPx())
-        lineTo(tip.x + 14.dp.toPx(), tip.y + 24.dp.toPx())
-        close()
-    }
+    head.rewind()
+    head.moveTo(tip.x, tip.y)
+    head.lineTo(tip.x - 14.dp.toPx(), tip.y + 24.dp.toPx())
+    head.lineTo(tip.x, tip.y + 17.dp.toPx())
+    head.lineTo(tip.x + 14.dp.toPx(), tip.y + 24.dp.toPx())
+    head.close()
     rotate(arrow.angleDegrees.toFloat(), pivot = tip) {
         scale(grow, pivot = tip) {
             drawPath(head, Color.Black.copy(alpha = 0.45f), style = Stroke(5.dp.toPx()))

@@ -22,6 +22,7 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -93,17 +94,26 @@ fun SunApp(
         )
     }
 
+    val locationPermissionMissing = stringResource(R.string.place_location_permission_missing)
+    val openSettingsLabel = stringResource(R.string.ar_camera_open_settings)
     val locationDisabled = stringResource(R.string.app_location_disabled)
     val locationUnavailable = stringResource(R.string.app_location_unavailable)
     LaunchedEffect(ui.locating) {
-        val message = when (ui.locating) {
-            LocatingStatus.Disabled -> locationDisabled
-            LocatingStatus.Unavailable -> locationUnavailable
-            LocatingStatus.PermissionMissing, LocatingStatus.Locating, LocatingStatus.Idle -> null
-        }
-        if (message != null) {
-            snackbar.showSnackbar(message)
-            onDismissLocatingStatus()
+        when (ui.locating) {
+            LocatingStatus.PermissionMissing -> {
+                val result = snackbar.showSnackbar(locationPermissionMissing, actionLabel = openSettingsLabel)
+                if (result == SnackbarResult.ActionPerformed) platform.camera.openAppSettings()
+                onDismissLocatingStatus()
+            }
+            LocatingStatus.Disabled -> {
+                snackbar.showSnackbar(locationDisabled)
+                onDismissLocatingStatus()
+            }
+            LocatingStatus.Unavailable -> {
+                snackbar.showSnackbar(locationUnavailable)
+                onDismissLocatingStatus()
+            }
+            LocatingStatus.Locating, LocatingStatus.Idle -> Unit
         }
     }
 

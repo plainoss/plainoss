@@ -29,7 +29,7 @@ data class PaintedSky(val zenith: Color, val horizon: Color, val ground: Color, 
  * Paints a sky gradient that runs from the horizon colour at the horizon line to the zenith
  * colour above it, and fills the ground half-plane below the horizon, following the phone's roll.
  */
-internal fun DrawScope.drawPaintedSky(sky: PaintedSky, pose: CameraPose?, horizon: HorizonLine?) {
+internal fun DrawScope.drawPaintedSky(sky: PaintedSky, pose: CameraPose?, horizon: HorizonLine?, groundPath: Path = Path()) {
     if (pose == null) {
         drawRect(Brush.verticalGradient(listOf(sky.zenith, sky.horizon)))
         return
@@ -43,16 +43,15 @@ internal fun DrawScope.drawPaintedSky(sky: PaintedSky, pose: CameraPose?, horizo
     val along = Offset(-up.y, up.x)
     val reach = 2 * (size.width + size.height)
     drawRect(Brush.linearGradient(listOf(sky.horizon, sky.zenith), start = p, end = p + up * size.height))
-    val ground = Path().apply {
-        val a = p - along * reach
-        val b = p + along * reach
-        moveTo(a.x, a.y)
-        lineTo(b.x, b.y)
-        (b - up * reach).let { lineTo(it.x, it.y) }
-        (a - up * reach).let { lineTo(it.x, it.y) }
-        close()
-    }
-    drawPath(ground, sky.ground)
+    groundPath.rewind()
+    val a = p - along * reach
+    val b = p + along * reach
+    groundPath.moveTo(a.x, a.y)
+    groundPath.lineTo(b.x, b.y)
+    (b - up * reach).let { groundPath.lineTo(it.x, it.y) }
+    (a - up * reach).let { groundPath.lineTo(it.x, it.y) }
+    groundPath.close()
+    drawPath(groundPath, sky.ground)
 }
 
 /** Large soft halo around the sun on the drawn sky. */

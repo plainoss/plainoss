@@ -11,6 +11,7 @@ import java.time.Month
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.toJavaLocalDate
 
@@ -45,9 +46,14 @@ fun LocalDate.dayMonthLabel(): String = formatDate(this, "dMMM")
 /** Short weekday and day, e.g. "Sat 28", for midnight ticks. */
 fun LocalDate.weekdayDayLabel(): String = formatDate(this, "EEEd")
 
+private val dateFormatters = ConcurrentHashMap<Pair<Locale, String>, DateTimeFormatter>()
+
 internal fun formatDate(date: LocalDate, skeleton: String): String {
     val locale = Locale.getDefault()
-    return date.toJavaLocalDate().format(DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale))
+    val formatter = dateFormatters.getOrPut(locale to skeleton) {
+        DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
+    }
+    return date.toJavaLocalDate().format(formatter)
 }
 
 /** One-letter (or shortest) month name for chart axes, e.g. "J" for January; [month] is 1..12. */

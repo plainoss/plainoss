@@ -18,8 +18,8 @@ internal data class MinuteRange(val start: Float, val end: Float)
 internal data class YearDay(val date: LocalDate, val levels: List<List<MinuteRange>>, val dayLengthMillis: Long)
 
 internal data class YearGraph(val year: Int, val days: List<YearDay>) {
-    val shortest: YearDay get() = days.minBy { it.dayLengthMillis }
-    val longest: YearDay get() = days.maxBy { it.dayLengthMillis }
+    val shortest: YearDay by lazy { days.minBy { it.dayLengthMillis } }
+    val longest: YearDay by lazy { days.maxBy { it.dayLengthMillis } }
 
     /** Column under [x] in a chart [width] wide, clamped to the year. */
     fun dayIndexAt(x: Float, width: Float): Int =

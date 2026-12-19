@@ -11,6 +11,8 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
@@ -37,6 +39,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
@@ -148,9 +151,21 @@ internal fun SkyCanvas(
     val showNoon = stringResource(R.string.sky_action_show_solar_noon)
     val showSunset = stringResource(R.string.sky_action_show_sunset)
     // Compass letters in the device language, from the shared format labels.
-    val cardinals = Format.labels.let { listOf(0.0 to it.north, 90.0 to it.east, 180.0 to it.south, 270.0 to it.west) }
+    val cardinals = remember(Format.labels) {
+        Format.labels.let { listOf(0.0 to it.north, 90.0 to it.east, 180.0 to it.south, 270.0 to it.west) }
+    }
+    val cardinalLayouts = remember(cardinals, measurer) {
+        cardinals.map { (az, letter) -> az to measurer.measure(letter, CardinalStyle) }
+    }
+    val horizonLayouts = remember(labels, measurer) {
+        labels.map { it.azimuth to measurer.measure(it.text, LabelStyle) }
+    }
+    val abovePaths = remember(segments) { segments.filter { it.aboveHorizon }.map { it.toPath() } }
+    val belowPaths = remember(segments) { segments.filterNot { it.aboveHorizon }.map { it.toPath() } }
+    val landscapeCache = remember { arrayOfNulls<Landscape.Cached>(1) }
+    val edgePath = remember { Path() }
 
-    Canvas(
+    Box(
         modifier
             .pointerInput(Unit) {
                 detectTapGestures { tap ->
@@ -168,38 +183,58 @@ internal fun SkyCanvas(
                 )
             },
     ) {
-        val horizon = layout?.horizon ?: (size.height * 0.6f)
-        drawRect(Brush.verticalGradient(0f to sky.zenith, 1f to sky.horizon, startY = 0f, endY = horizon))
-        drawStars(horizon, sky.starAlpha, twinkle?.value)
-        if (layout == null || frame == null) return@Canvas
-
-        val sunX = frame.x(sun.azimuth)
-        val sunY = frame.y(sun.altitude)
-        drawSunGlow(sunX, sunY, sun.altitude, frame, sky.glow)
-        drawScrim(layout.scrimBottom, darkSky)
-
-        val arcStroke = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
-        segments.filter { it.aboveHorizon }.forEach { drawPath(it.toPath(), Color.White.copy(alpha = 0.7f), style = arcStroke) }
-        if (sun.altitude > DISC_HIDDEN_ALTITUDE && frame.isInField(sun.azimuth)) drawSunDisc(Offset(sunX, sunY), sun.altitude)
-
-        with(Landscape) { drawLandscape(horizon, layout.band, sky.horizon, nightness = ((sky.starAlpha - 0.2f) / 0.6f).coerceIn(0f, 1f)) }
-
-        val dashed = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 6.dp.toPx())))
-        // Below the horizon the path stays inside the landscape band, never under the controls.
-        clipRect(bottom = horizon + layout.band) {
-            segments.filterNot { it.aboveHorizon }.forEach { drawPath(it.toPath(), Color.White.copy(alpha = 0.28f), style = dashed) }
+        // Sky gradient background.
+        Canvas(Modifier.fillMaxSize()) {
+            val horizon = layout?.horizon ?: (size.height * 0.6f)
+            drawRect(Brush.verticalGradient(0f to sky.zenith, 1f to sky.horizon, startY = 0f, endY = horizon))
         }
-        if (sun.altitude <= DISC_HIDDEN_ALTITUDE && frame.isInField(sun.azimuth) && sunY < horizon + layout.band) {
-            drawCircle(Color.White.copy(alpha = 0.55f), 6.dp.toPx(), Offset(sunX, sunY), style = Stroke(1.5.dp.toPx()))
-        }
+        // Isolated star twinkle layer so twinkling never redraws the sky, arc, landscape or labels.
+        StarLayer(layout?.horizon, sky.starAlpha, twinkle, Modifier.fillMaxSize())
+        // Foreground sky: glow, scrim, sun arc, disc, hills, horizon labels, cardinals, edge marker.
+        Canvas(Modifier.fillMaxSize()) {
+            val l = layout ?: return@Canvas
+            val f = frame ?: return@Canvas
+            val horizon = l.horizon
 
-        labels.forEach { drawHorizonLabel(measurer, it.text, frame.x(it.azimuth), horizon, frame.isInField(it.azimuth)) }
-        // Compass letters just above the horizon: the view faces the sun (south in the northern
-        // hemisphere, north in the southern), so east swaps sides between hemispheres.
-        cardinals.forEach { (azimuth, letter) ->
-            if (frame.isInField(azimuth)) drawCardinal(measurer, letter, frame.x(azimuth), horizon)
+            val sunX = f.x(sun.azimuth)
+            val sunY = f.y(sun.altitude)
+            drawSunGlow(sunX, sunY, sun.altitude, f, sky.glow)
+            drawScrim(l.scrimBottom, darkSky)
+
+            val arcStroke = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+            abovePaths.forEach { drawPath(it, Color.White.copy(alpha = 0.7f), style = arcStroke) }
+            if (sun.altitude > DISC_HIDDEN_ALTITUDE && f.isInField(sun.azimuth)) drawSunDisc(Offset(sunX, sunY), sun.altitude)
+
+            val cached = landscapeCache[0]?.takeIf {
+                it.width == size.width && it.height == size.height && it.horizon == horizon && it.band == l.band && it.density == density
+            } ?: Landscape.build(size.width, size.height, horizon, l.band, density).also { landscapeCache[0] = it }
+            with(Landscape) { drawCached(cached, sky.horizon, nightness = ((sky.starAlpha - 0.2f) / 0.6f).coerceIn(0f, 1f)) }
+
+            val dashed = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 6.dp.toPx())))
+            // Below the horizon the path stays inside the landscape band, never under the controls.
+            clipRect(bottom = horizon + l.band) {
+                belowPaths.forEach { drawPath(it, Color.White.copy(alpha = 0.28f), style = dashed) }
+            }
+            if (sun.altitude <= DISC_HIDDEN_ALTITUDE && f.isInField(sun.azimuth) && sunY < horizon + l.band) {
+                drawCircle(Color.White.copy(alpha = 0.55f), 6.dp.toPx(), Offset(sunX, sunY), style = Stroke(1.5.dp.toPx()))
+            }
+
+            horizonLayouts.forEach { (az, textLayout) -> drawHorizonLabel(textLayout, f.x(az), horizon, f.isInField(az)) }
+            // Compass letters just above the horizon: the view faces the sun (south in the northern
+            // hemisphere, north in the southern), so east swaps sides between hemispheres.
+            cardinalLayouts.forEach { (azimuth, textLayout) ->
+                if (f.isInField(azimuth)) drawCardinal(textLayout, f.x(azimuth), horizon)
+            }
+            if (!f.isInField(sun.azimuth)) drawEdgeMarker(edgePath, sunX < size.width / 2, sunY.coerceIn(l.arcTop, horizon))
         }
-        if (!frame.isInField(sun.azimuth)) drawEdgeMarker(sunX < size.width / 2, sunY.coerceIn(layout.arcTop, horizon))
+    }
+}
+
+@Composable
+private fun StarLayer(horizonOverride: Float?, starAlpha: Float, twinkle: State<Float>?, modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val horizon = horizonOverride ?: (size.height * 0.6f)
+        drawStars(horizon, starAlpha, twinkle?.value)
     }
 }
 
@@ -244,33 +279,30 @@ private val LabelStyle = TextStyle(
 
 private val CardinalStyle = TextStyle(color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp)
 
-private fun DrawScope.drawCardinal(measurer: TextMeasurer, letter: String, x: Float, horizon: Float) {
-    val layout = measurer.measure(letter, CardinalStyle)
+private fun DrawScope.drawCardinal(layout: TextLayoutResult, x: Float, horizon: Float) {
     val left = (x - layout.size.width / 2f).coerceIn(4.dp.toPx(), size.width - layout.size.width - 4.dp.toPx())
     drawText(layout, topLeft = Offset(left, horizon - layout.size.height - 8.dp.toPx()))
 }
 
 /** A tick on the horizon and the event time just below it, on the hills where it stays legible. */
-private fun DrawScope.drawHorizonLabel(measurer: TextMeasurer, text: String, x: Float, horizon: Float, visible: Boolean) {
+private fun DrawScope.drawHorizonLabel(layout: TextLayoutResult, x: Float, horizon: Float, visible: Boolean) {
     if (!visible) return
     drawLine(Color.White.copy(alpha = 0.7f), Offset(x, horizon - 5.dp.toPx()), Offset(x, horizon + 3.dp.toPx()), 1.5.dp.toPx(), StrokeCap.Round)
-    val layout = measurer.measure(text, LabelStyle)
     val left = (x - layout.size.width / 2f).coerceIn(4.dp.toPx(), size.width - layout.size.width - 4.dp.toPx())
     drawText(layout, topLeft = Offset(left, horizon + 6.dp.toPx()))
 }
 
 /** Points to the sun when it is outside the drawn field, e.g. behind the viewer at a midnight sun. */
-private fun DrawScope.drawEdgeMarker(left: Boolean, y: Float) {
+private fun DrawScope.drawEdgeMarker(path: Path, left: Boolean, y: Float) {
     val inset = 14.dp.toPx()
     val x = if (left) inset else size.width - inset
     val dir = if (left) -1f else 1f
     val arrow = 7.dp.toPx()
     drawCircle(PhaseColors.Sun, 6.dp.toPx(), Offset(x - dir * arrow, y))
-    val path = Path().apply {
-        moveTo(x + dir * arrow * 0.6f, y)
-        lineTo(x - dir * arrow * 0.1f, y - arrow * 0.6f)
-        lineTo(x - dir * arrow * 0.1f, y + arrow * 0.6f)
-        close()
-    }
+    path.reset()
+    path.moveTo(x + dir * arrow * 0.6f, y)
+    path.lineTo(x - dir * arrow * 0.1f, y - arrow * 0.6f)
+    path.lineTo(x - dir * arrow * 0.1f, y + arrow * 0.6f)
+    path.close()
     drawPath(path, Color.White.copy(alpha = 0.85f))
 }

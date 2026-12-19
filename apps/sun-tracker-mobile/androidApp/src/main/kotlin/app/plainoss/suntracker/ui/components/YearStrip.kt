@@ -6,6 +6,8 @@ import androidx.compose.foundation.Canvas
 import app.plainoss.suntracker.ui.i18n.monthInitial
 import app.plainoss.suntracker.ui.i18n.shortLabelWithYear
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -16,6 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -98,7 +101,8 @@ fun YearStrip(
         if (date != currentSelected) currentOnSelect(date)
     }
 
-    val label = selected.shortLabelWithYear()
+    val monthLetters = remember { (1..12).map { monthInitial(it) } }
+    val yearLabel = selected.shortLabelWithYear()
     val description = stringResource(R.string.date_year_strip, year)
     val previousDay = stringResource(R.string.date_previous_day)
     val nextDay = stringResource(R.string.date_next_day)
@@ -112,7 +116,7 @@ fun YearStrip(
             .testTag("year_strip")
             .semantics {
                 contentDescription = description
-                stateDescription = label
+                stateDescription = yearLabel
                 progressBarRangeInfo = ProgressBarRangeInfo((selected.dayOfYear - 1).toFloat(), 0f..(days - 1).toFloat(), steps = days - 2)
                 setProgress { value ->
                     currentOnSelect(first.plus(DatePeriod(days = value.toInt().coerceIn(0, days - 1))))
@@ -143,48 +147,62 @@ fun YearStrip(
                 }
             },
     ) {
-        Canvas(Modifier.fillMaxWidth().height(96.dp)) {
+        val activeGraph = graph?.takeIf { it.year == year }
+        // Static bands, month labels and season markers built once per size/graph/year.
+        Spacer(
+            Modifier.fillMaxSize().drawWithCache {
+                val top = 4.dp.toPx()
+                val labelBand = 16.dp.toPx()
+                val bottom = size.height - labelBand
+                val bandHeight = bottom - top
+                val column = size.width / days
+                fun x(index: Int) = index * column
+                fun y(minute: Float) = top + minute / MINUTES_PER_DAY * bandHeight
+
+                val paths = activeGraph?.let { g ->
+                    YearBands.levels.indices.map { level ->
+                        Path().apply {
+                            g.days.forEachIndexed { i, day ->
+                                day.levels[level].forEach { r -> addRect(Rect(x(i), y(r.start), x(i) + column + 0.6f, y(r.end))) }
+                            }
+                        }
+                    }
+                }
+                val style = TextStyle(color = contentColor.copy(alpha = 0.7f), fontSize = 10.sp)
+                val months = (1..12).map { month ->
+                    val start = (LocalDate(year, month, 1).toEpochDays() - first.toEpochDays()).toInt()
+                    val end = ((if (month == 12) LocalDate(year + 1, 1, 1) else LocalDate(year, month + 1, 1)).toEpochDays() - first.toEpochDays()).toInt()
+                    Triple(start, end, measurer.measure(monthLetters[month - 1], style))
+                }
+                val seasonXs = seasons.filter { it.year == year }.map { x(it.dayOfYear - 1) + column / 2 }
+                val seasonDash = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 3.dp.toPx()))
+                onDrawBehind {
+                    drawRect(PhaseColors.Night, Offset(0f, top), Size(size.width, bandHeight))
+                    paths?.forEachIndexed { level, path -> drawPath(path, LevelColors[level]) }
+                    months.forEachIndexed { index, (start, end, text) ->
+                        if (index > 0) drawLine(contentColor.copy(alpha = 0.18f), Offset(x(start), top), Offset(x(start), bottom), 1.dp.toPx())
+                        drawText(text, topLeft = Offset((x(start) + x(end)) / 2 - text.size.width / 2f, bottom + 2.dp.toPx()))
+                    }
+                    seasonXs.forEach { sx ->
+                        drawLine(contentColor.copy(alpha = 0.6f), Offset(sx, top), Offset(sx, bottom), 1.dp.toPx(), pathEffect = seasonDash)
+                    }
+                }
+            },
+        )
+        // Selected day marker only; redrawn cheaply as the user scrubs.
+        Canvas(Modifier.fillMaxSize()) {
+            if (selected.year != year) return@Canvas
             val top = 4.dp.toPx()
             val labelBand = 16.dp.toPx()
             val bottom = size.height - labelBand
             val bandHeight = bottom - top
             val column = size.width / days
-            fun x(index: Int) = index * column
-            fun y(minute: Float) = top + minute / MINUTES_PER_DAY * bandHeight
-
-            drawRect(PhaseColors.Night, Offset(0f, top), Size(size.width, bandHeight))
-            graph?.takeIf { it.year == year }?.let { g ->
-                YearBands.levels.indices.forEach { level ->
-                    val path = Path()
-                    g.days.forEachIndexed { i, day ->
-                        day.levels[level].forEach { r -> path.addRect(Rect(x(i), y(r.start), x(i) + column + 0.6f, y(r.end))) }
-                    }
-                    drawPath(path, LevelColors[level])
-                }
-            }
-            // Month dividers and initials.
-            val style = TextStyle(color = contentColor.copy(alpha = 0.7f), fontSize = 10.sp)
-            for (month in 1..12) {
-                val start = LocalDate(year, month, 1).toEpochDays() - first.toEpochDays()
-                val end = (if (month == 12) LocalDate(year + 1, 1, 1) else LocalDate(year, month + 1, 1)).toEpochDays() - first.toEpochDays()
-                if (month > 1) drawLine(contentColor.copy(alpha = 0.18f), Offset(x(start.toInt()), top), Offset(x(start.toInt()), bottom), 1.dp.toPx())
-                val text = measurer.measure(monthInitial(month), style)
-                drawText(text, topLeft = Offset((x(start.toInt()) + x(end.toInt())) / 2 - text.size.width / 2f, bottom + 2.dp.toPx()))
-            }
-            // Solstices and equinoxes.
-            seasons.filter { it.year == year }.forEach { d ->
-                val sx = x(d.dayOfYear - 1) + column / 2
-                drawLine(contentColor.copy(alpha = 0.6f), Offset(sx, top), Offset(sx, bottom), 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 3.dp.toPx())))
-            }
-            // Selected day.
-            if (selected.year == year) {
-                val sx = x(selected.dayOfYear - 1) + column / 2
-                drawLine(Color.Black.copy(alpha = 0.45f), Offset(sx, top), Offset(sx, bottom), 4.dp.toPx())
-                drawLine(contentColor, Offset(sx, top), Offset(sx, bottom), 2.dp.toPx())
-                val sy = y(selectedMinute.coerceIn(0f, MINUTES_PER_DAY))
-                drawCircle(PhaseColors.Sun, 6.dp.toPx(), Offset(sx, sy))
-                drawCircle(Color.White, 6.dp.toPx(), Offset(sx, sy), style = Stroke(2.dp.toPx()))
-            }
+            val sx = (selected.dayOfYear - 1) * column + column / 2
+            val sy = top + selectedMinute.coerceIn(0f, MINUTES_PER_DAY) / MINUTES_PER_DAY * bandHeight
+            drawLine(Color.Black.copy(alpha = 0.45f), Offset(sx, top), Offset(sx, bottom), 4.dp.toPx())
+            drawLine(contentColor, Offset(sx, top), Offset(sx, bottom), 2.dp.toPx())
+            drawCircle(PhaseColors.Sun, 6.dp.toPx(), Offset(sx, sy))
+            drawCircle(Color.White, 6.dp.toPx(), Offset(sx, sy), style = Stroke(2.dp.toPx()))
         }
     }
 }

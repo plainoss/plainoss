@@ -24,10 +24,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onSizeChanged
@@ -44,6 +46,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.plainoss.suntracker.core.PhaseSpan
+import app.plainoss.suntracker.core.PhaseTimeline
 import app.plainoss.suntracker.core.SolarCalculator
 import app.plainoss.suntracker.core.SunCalendar
 import app.plainoss.suntracker.core.SunPhase
@@ -81,13 +85,21 @@ fun TimeRibbon(
     var widthPx by remember { mutableFloatStateOf(1f) }
     val millisPerPx = VISIBLE_HOURS * HOUR / widthPx
 
-    // Snap targets for the selected day and its neighbours, so a fling across midnight still snaps.
-    val snapTargets = remember(state.place.key, state.date) {
-        listOf(-1, 0, 1)
-            .map { SunCalendar.sunDay(state.date.plus(DatePeriod(days = it)), state.latitude, state.longitude, state.zoneId) }
-            .flatMap { d -> listOfNotNull(d.sunrise, d.sunset, d.solarNoonMillis) }
-            .sorted()
+    // Snap targets and phase spans for the selected day and its neighbours, so a fling across
+    // midnight still snaps and dragging draws cached spans instead of calling SolarCalculator per px.
+    val ribbonDays = remember(state.place.key, state.date) {
+        val days = listOf(-1, 0, 1).map {
+            SunCalendar.sunDay(state.date.plus(DatePeriod(days = it)), state.latitude, state.longitude, state.zoneId)
+        }
+        val targets = days.flatMap { d -> listOfNotNull(d.sunrise, d.sunset, d.solarNoonMillis) }.sorted()
+        val spans = days.flatMap { d -> PhaseTimeline.spans(d, state.latitude, state.longitude) }
+        RibbonDayCache(targets, spans)
     }
+    val snapTargets = ribbonDays.snapTargets
+    val phaseSpans = ribbonDays.phaseSpans
+    val bandPath = remember { Path() }
+    val labelStyle = remember(contentColor) { TextStyle(color = contentColor.copy(alpha = 0.75f), fontSize = 11.sp, fontFeatureSettings = "tnum") }
+    val midnightStyle = remember(contentColor) { labelStyle.copy(fontWeight = FontWeight.SemiBold, color = contentColor) }
 
     // While a gesture or fling runs, the ribbon owns the time: every step builds on the previous
     // one instead of on the last drawn state, which lags fast drags by a frame or more.
@@ -177,18 +189,35 @@ fun TimeRibbon(
         val startMillis = state.epochMillis - (center * millisPerPx).toLong()
         fun xOf(t: Long) = center + (t - state.epochMillis) / millisPerPx
 
-        // Phase-coloured band, sampled every 3 px.
-        val band = Path().apply {
-            addRoundRect(androidx.compose.ui.geometry.RoundRect(0f, bandTop, size.width, bandTop + bandHeight, CornerRadius(radius)))
-        }
-        clipPath(band) {
-            val step = 3f
-            var x = 0f
-            while (x < size.width) {
-                val t = startMillis + (x * millisPerPx).toLong()
-                val phase = SunPhase.of(SolarCalculator.position(t, state.latitude, state.longitude).geometricAltitude)
-                drawRect(PhaseColors.of(phase), Offset(x, bandTop), Size(step + 0.6f, bandHeight))
-                x += step
+        val endMillis = startMillis + (size.width * millisPerPx).toLong()
+
+        // Phase-coloured band painted from cached spans (with SolarCalculator fallback only outside the 3-day window).
+        bandPath.reset()
+        bandPath.addRoundRect(RoundRect(0f, bandTop, size.width, bandTop + bandHeight, CornerRadius(radius)))
+        clipPath(bandPath) {
+            drawRect(PhaseColors.of(SunPhase.Night), Offset(0f, bandTop), Size(size.width, bandHeight))
+            for (span in phaseSpans) {
+                if (span.endMillis <= startMillis) continue
+                if (span.startMillis >= endMillis) break
+                val left = xOf(span.startMillis).coerceAtLeast(0f)
+                val right = xOf(span.endMillis).coerceAtMost(size.width)
+                if (right > left) {
+                    drawRect(PhaseColors.of(span.phase), Offset(left, bandTop), Size(right - left + 0.6f, bandHeight))
+                }
+            }
+            val firstSpanStart = phaseSpans.firstOrNull()?.startMillis ?: endMillis
+            val lastSpanEnd = phaseSpans.lastOrNull()?.endMillis ?: startMillis
+            if (startMillis < firstSpanStart || endMillis > lastSpanEnd) {
+                val step = 6f
+                var x = 0f
+                while (x < size.width) {
+                    val t = startMillis + (x * millisPerPx).toLong()
+                    if (t < firstSpanStart || t >= lastSpanEnd) {
+                        val phase = SunPhase.of(SolarCalculator.position(t, state.latitude, state.longitude).geometricAltitude)
+                        drawRect(PhaseColors.of(phase), Offset(x, bandTop), Size(step + 0.6f, bandHeight))
+                    }
+                    x += step
+                }
             }
         }
 
@@ -196,8 +225,7 @@ fun TimeRibbon(
         val offsetMin = SunCalendar.offsetMinutes(startMillis, state.zoneId)
         val localStart = startMillis + offsetMin * 60_000L
         var tick = startMillis - localStart.mod(HOUR) + HOUR
-        val labelStyle = TextStyle(color = contentColor.copy(alpha = 0.75f), fontSize = 11.sp, fontFeatureSettings = "tnum")
-        while (tick < startMillis + (size.width * millisPerPx).toLong()) {
+        while (tick < endMillis) {
             val local = SunCalendar.localDateTime(tick, state.zoneId)
             val x = xOf(tick)
             val major = local.hour % 3 == 0
@@ -214,7 +242,7 @@ fun TimeRibbon(
                 } else {
                     local.hour.toString().padStart(2, '0')
                 }
-                val style = if (local.hour == 0) labelStyle.copy(fontWeight = FontWeight.SemiBold, color = contentColor) else labelStyle
+                val style = if (local.hour == 0) midnightStyle else labelStyle
                 val layout = measurer.measure(text, style)
                 drawText(layout, topLeft = Offset(x - layout.size.width / 2f, bandTop + bandHeight + 11.dp.toPx()))
             }
@@ -232,9 +260,11 @@ fun TimeRibbon(
         drawLine(contentColor, Offset(center, 0f), Offset(center, bandTop + bandHeight + 10.dp.toPx()), 2.dp.toPx(), StrokeCap.Round)
         drawCircle(Color.Black.copy(alpha = 0.25f), 9.dp.toPx(), Offset(center, knobY + 1.dp.toPx()))
         drawCircle(PhaseColors.Sun, 8.dp.toPx(), Offset(center, knobY))
-        drawCircle(Color.White, 8.dp.toPx(), Offset(center, knobY), style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
+        drawCircle(Color.White, 8.dp.toPx(), Offset(center, knobY), style = Stroke(2.dp.toPx()))
     }
 }
+
+private data class RibbonDayCache(val snapTargets: List<Long>, val phaseSpans: List<PhaseSpan>)
 
 /** The ribbon's own position during a drag or fling, and the running fling. */
 private class RibbonGesture {

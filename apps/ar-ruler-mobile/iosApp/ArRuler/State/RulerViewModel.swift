@@ -73,6 +73,8 @@ public final class RulerViewModel {
     private var captureTimeoutTask: Task<Void, Never>?
     private var isActive = false
     private let isPreviewOrTest: Bool
+    private let selectionHaptic = UISelectionFeedbackGenerator()
+    private let impactHaptic = UIImpactFeedbackGenerator(style: .medium)
 
     public var isPractice: Bool {
         developerTools && practiceEnabled
@@ -609,10 +611,10 @@ public final class RulerViewModel {
     // MARK: - Haptics
 
     private func triggerSelectionHaptic() {
-        UISelectionFeedbackGenerator().selectionChanged()
+        selectionHaptic.selectionChanged()
     }
 
     private func triggerImpactHaptic() {
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        impactHaptic.impactOccurred()
     }
 }

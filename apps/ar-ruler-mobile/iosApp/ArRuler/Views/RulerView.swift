@@ -46,8 +46,8 @@ public struct RulerView: View {
         return ViewportRect(left: 0, top: top, right: w, bottom: bottom)
     }
 
-    private var statusText: String {
-        if viewModel.isPractice {
+    private func statusText(isPractice: Bool, canMeasure: Bool, hasPoints: Bool, hasTarget: Bool) -> String {
+        if isPractice {
             return L10n.string("dev_practice_canvas", default: "Practice canvas")
         }
         if !viewModel.cameraGranted {
@@ -56,36 +56,38 @@ public struct RulerView: View {
         if viewModel.cameraErrorKey != nil {
             return L10n.string("main_status_camera_unavailable", default: "Camera unavailable")
         }
-        if !viewModel.snapshot.points.isEmpty && !viewModel.canMeasure {
+        if hasPoints && !canMeasure {
             return L10n.string("main_status_tracking_paused", default: "Tracking paused")
         }
-        if viewModel.canMeasure && viewModel.target != nil {
+        if canMeasure && hasTarget {
             return L10n.string("main_status_surface_found", default: "Surface found")
         }
         return L10n.string("main_status_finding_surface", default: "Finding a surface")
     }
 
-    private var guidanceText: String? {
-        if viewModel.isPractice {
-            return viewModel.snapshot.points.isEmpty
+    private func guidanceText(isPractice: Bool, snapshot: MeasurementSnapshot) -> String? {
+        if isPractice {
+            return snapshot.points.isEmpty
                 ? L10n.string("dev_practice_place", default: "Tap the canvas to place points.")
                 : nil
         }
-        if !viewModel.snapshot.canSave || viewModel.mode == .distance {
+        if !snapshot.canSave || viewModel.mode == .distance {
             return viewModel.instructionText()
         }
         return nil
     }
 
-    private var segmentTexts: [Int: String] {
-        var dict: [Int: String] = [:]
-        for seg in viewModel.preview.segments {
+    private func segmentTexts(for preview: MeasurementSnapshot, unit: DistanceUnit) -> [Int: String] {
+        let segs = preview.segments
+        guard !segs.isEmpty else { return [:] }
+        var dict: [Int: String] = Dictionary(minimumCapacity: segs.count)
+        for seg in segs {
             dict[seg.startIndex] = L10n.format(
                 "measure_segment_label",
                 default: "%@–%@ · %@",
                 "\(seg.startIndex + 1)",
                 "\(seg.endIndex + 1)",
-                formatDistance(seg.length, unit: viewModel.unit)
+                formatDistance(seg.length, unit: unit)
             )
         }
         return dict
@@ -95,6 +97,23 @@ public struct RulerView: View {
         GeometryReader { geo in
             let isLandscape = geo.size.width > geo.size.height
             let frame = viewModel.frame
+            let mode = viewModel.mode
+            let unit = viewModel.unit
+            let isPractice = viewModel.isPractice
+            let snapshot = viewModel.snapshot
+            let selectedPoint = viewModel.selectedPoint
+            let canMeasure = viewModel.canMeasure
+            let target = viewModel.target
+            let preview: MeasurementSnapshot = {
+                if !isPractice, let sel = selectedPoint, let tgt = target, canMeasure {
+                    return snapshot.movePoint(at: sel, to: tgt)
+                }
+                if !isPractice, !snapshot.isComplete, !snapshot.points.isEmpty, let tgt = target, canMeasure {
+                    return snapshot.addPoint(tgt)
+                }
+                return snapshot
+            }()
+            let hasPreview = preview != snapshot
             let viewingArea = Self.viewingArea(
                 frameWidth: frame.width,
                 frameHeight: frame.height,
@@ -102,33 +121,35 @@ public struct RulerView: View {
                 cameraTop: cameraTop,
                 cameraBottom: cameraBottom
             )
+            let framePoints = frame.mode == mode ? frame.clipPoints : []
+            let frameTarget = frame.mode == mode ? frame.targetClipPoint : nil
             let overlayProj = projectMeasurement(
-                mode: viewModel.mode,
-                points: frame.mode == viewModel.mode ? frame.clipPoints : [],
+                mode: mode,
+                points: framePoints,
                 width: frame.width,
                 height: frame.height,
-                target: frame.mode == viewModel.mode ? frame.targetClipPoint : nil,
-                preview: viewModel.hasPreview,
-                selectedPointIndex: viewModel.selectedPoint,
+                target: frameTarget,
+                preview: hasPreview,
+                selectedPointIndex: selectedPoint,
                 minimumLengthPixels: 12.0,
-                areaClosed: viewModel.snapshot.areaClosed
+                areaClosed: snapshot.areaClosed
             )
             let cameraProj = projectMeasurement(
-                mode: viewModel.mode,
-                points: frame.mode == viewModel.mode ? frame.clipPoints : [],
+                mode: mode,
+                points: framePoints,
                 width: frame.width,
                 height: frame.height,
-                target: frame.mode == viewModel.mode ? frame.targetClipPoint : nil,
-                preview: viewModel.hasPreview,
-                selectedPointIndex: viewModel.selectedPoint,
+                target: frameTarget,
+                preview: hasPreview,
+                selectedPointIndex: selectedPoint,
                 viewingArea: viewingArea,
                 minimumLengthPixels: 12.0,
-                areaClosed: viewModel.snapshot.areaClosed
+                areaClosed: snapshot.areaClosed
             )
             let measurementNotice: String? = {
-                if viewModel.isPractice || viewModel.snapshot.points.isEmpty { return nil }
-                if !viewModel.canMeasure {
-                    return viewModel.snapshot.isReady
+                if isPractice || snapshot.points.isEmpty { return nil }
+                if !canMeasure {
+                    return snapshot.isReady
                         ? L10n.string("measure_notice_paused_ready", default: "Tracking paused — measurement ready.")
                         : L10n.string("measure_notice_paused_aim", default: "Tracking paused — aim at a surface.")
                 }
@@ -139,7 +160,7 @@ public struct RulerView: View {
                     return L10n.string("measure_notice_behind_controls", default: "Measurement is behind controls.")
                 }
                 if overlayProj.isEdgeOn {
-                    return viewModel.preview.value == 0.0
+                    return preview.value == 0.0
                         ? L10n.string("measure_notice_overlap", default: "Points overlap.")
                         : L10n.string("measure_notice_edge_on", default: "Viewed edge-on.")
                 }
@@ -171,13 +192,13 @@ public struct RulerView: View {
                 } else if viewModel.cameraGranted && viewModel.cameraErrorKey == nil {
                     MeasurementOverlayView(
                         frame: frame,
-                        mode: viewModel.mode,
+                        mode: mode,
                         overlayProjection: overlayProj,
                         cameraProjection: cameraProj,
                         viewingArea: viewingArea,
-                        segmentTexts: segmentTexts,
-                        areaClosed: viewModel.snapshot.areaClosed,
-                        canCloseArea: viewModel.snapshot.canCloseArea && viewModel.selectedPoint == nil,
+                        segmentTexts: segmentTexts(for: preview, unit: unit),
+                        areaClosed: snapshot.areaClosed,
+                        canCloseArea: snapshot.canCloseArea && selectedPoint == nil,
                         onSelect: { idx in
                             if idx == 0 && viewModel.snapshot.canCloseArea && viewModel.selectedPoint == nil {
                                 viewModel.closeArea()
@@ -204,8 +225,8 @@ public struct RulerView: View {
                 .allowsHitTesting(false)
                 .ignoresSafeArea()
 
-                if !viewModel.isPractice && viewModel.cameraGranted && viewModel.cameraErrorKey == nil {
-                    ReticleView(ready: viewModel.canMeasure && viewModel.target != nil)
+                if !isPractice && viewModel.cameraGranted && viewModel.cameraErrorKey == nil {
+                    ReticleView(ready: canMeasure && target != nil)
                 }
 
                 VStack(spacing: 8) {
@@ -251,9 +272,9 @@ public struct RulerView: View {
                     HStack {
                         HStack(spacing: 8) {
                             Circle()
-                                .fill((viewModel.isPractice || (viewModel.canMeasure && viewModel.target != nil)) ? RulerTheme.lime : RulerTheme.muted)
+                                .fill((isPractice || (canMeasure && target != nil)) ? RulerTheme.lime : RulerTheme.muted)
                                 .frame(width: 7, height: 7)
-                            Text(statusText)
+                            Text(statusText(isPractice: isPractice, canMeasure: canMeasure, hasPoints: !snapshot.points.isEmpty, hasTarget: target != nil))
                                 .font(.caption.weight(.medium))
                                 .foregroundStyle(RulerTheme.muted)
                         }
@@ -300,16 +321,44 @@ public struct RulerView: View {
                     Group {
                         if isLandscape {
                             HStack(alignment: .bottom, spacing: 14) {
-                                metricCard(notice: measurementNotice)
+                                metricCard(
+                                    snapshot: snapshot,
+                                    preview: preview,
+                                    unit: unit,
+                                    hasPreview: hasPreview,
+                                    tracking: canMeasure,
+                                    selectedPoint: selectedPoint,
+                                    isPractice: isPractice,
+                                    notice: measurementNotice
+                                )
                                     .frame(maxWidth: .infinity)
-                                captureRow
+                                captureRow(
+                                    snapshot: snapshot,
+                                    canPlace: canMeasure && target != nil,
+                                    isPractice: isPractice,
+                                    editing: selectedPoint != nil
+                                )
                                     .frame(maxWidth: 310)
                             }
                             .padding(.horizontal, 20)
                         } else {
                             VStack(spacing: 10) {
-                                metricCard(notice: measurementNotice)
-                                captureRow
+                                metricCard(
+                                    snapshot: snapshot,
+                                    preview: preview,
+                                    unit: unit,
+                                    hasPreview: hasPreview,
+                                    tracking: canMeasure,
+                                    selectedPoint: selectedPoint,
+                                    isPractice: isPractice,
+                                    notice: measurementNotice
+                                )
+                                captureRow(
+                                    snapshot: snapshot,
+                                    canPlace: canMeasure && target != nil,
+                                    isPractice: isPractice,
+                                    editing: selectedPoint != nil
+                                )
                             }
                             .frame(maxWidth: 600)
                             .padding(.horizontal, 20)
@@ -444,20 +493,29 @@ public struct RulerView: View {
         .rulerGlassSurface(cornerRadius: 24, tint: RulerTheme.panel.opacity(0.95))
     }
 
-    private func metricCard(notice: String?) -> some View {
+    private func metricCard(
+        snapshot: MeasurementSnapshot,
+        preview: MeasurementSnapshot,
+        unit: DistanceUnit,
+        hasPreview: Bool,
+        tracking: Bool,
+        selectedPoint: Int?,
+        isPractice: Bool,
+        notice: String?
+    ) -> some View {
         MetricCardView(
-            snapshot: viewModel.snapshot,
-            preview: viewModel.preview,
-            unit: viewModel.unit,
+            snapshot: snapshot,
+            preview: preview,
+            unit: unit,
             angleUnit: viewModel.angleUnit,
-            hasPreview: viewModel.hasPreview,
-            tracking: viewModel.canMeasure,
-            editing: viewModel.selectedPoint != nil,
+            hasPreview: hasPreview,
+            tracking: tracking,
+            editing: selectedPoint != nil,
             notice: notice,
-            selectedPoint: viewModel.selectedPoint,
-            isPractice: viewModel.isPractice,
+            selectedPoint: selectedPoint,
+            isPractice: isPractice,
             expanded: viewModel.detailsExpanded,
-            guidance: guidanceText,
+            guidance: guidanceText(isPractice: isPractice, snapshot: snapshot),
             onToggleExpanded: { withAnimation(.spring(duration: 0.28)) { viewModel.detailsExpanded.toggle() } },
             onModeChange: { viewModel.mode = $0 },
             onCopy: { viewModel.copyText(viewModel.snapshot.formatted(unit: viewModel.unit, angleUnit: viewModel.angleUnit)) },
@@ -468,12 +526,17 @@ public struct RulerView: View {
         )
     }
 
-    private var captureRow: some View {
+    private func captureRow(
+        snapshot: MeasurementSnapshot,
+        canPlace: Bool,
+        isPractice: Bool,
+        editing: Bool
+    ) -> some View {
         CaptureRowView(
-            snapshot: viewModel.snapshot,
-            canPlace: viewModel.canMeasure && viewModel.target != nil,
-            isPractice: viewModel.isPractice,
-            editing: viewModel.selectedPoint != nil,
+            snapshot: snapshot,
+            canPlace: canPlace,
+            isPractice: isPractice,
+            editing: editing,
             onAdd: viewModel.addPoint,
             onUndo: viewModel.undo,
             onClear: viewModel.clear

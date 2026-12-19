@@ -54,23 +54,27 @@ public struct MeasurementOverlayView: View {
 
                 // Filled polygon for area mode
                 if mode == .area && overlayProjection.fillPolygon.count >= 3 {
-                    let poly = overlayProjection.fillPolygon.map(pos)
                     var path = Path()
-                    path.move(to: poly[0])
-                    for p in poly.dropFirst() { path.addLine(to: p) }
+                    path.move(to: pos(overlayProjection.fillPolygon[0]))
+                    for p in overlayProjection.fillPolygon.dropFirst() {
+                        path.addLine(to: pos(p))
+                    }
                     path.closeSubpath()
                     context.fill(path, with: .color(color.opacity(areaClosed ? 0.26 : 0.18)))
                 }
 
                 // Segments
+                let solidStroke = StrokeStyle(lineWidth: 3, lineCap: .round)
+                let previewStroke = StrokeStyle(lineWidth: 2, lineCap: .round, dash: [8, 5])
                 for seg in overlayProjection.segments {
                     var line = Path()
                     line.move(to: pos(seg.start))
                     line.addLine(to: pos(seg.end))
-                    let stroke = seg.isPreview
-                        ? StrokeStyle(lineWidth: 2, lineCap: .round, dash: [8, 5])
-                        : StrokeStyle(lineWidth: 3, lineCap: .round)
-                    context.stroke(line, with: .color(seg.isPreview ? color.opacity(0.8) : color), style: stroke)
+                    context.stroke(
+                        line,
+                        with: .color(seg.isPreview ? color.opacity(0.8) : color),
+                        style: seg.isPreview ? previewStroke : solidStroke
+                    )
                 }
 
                 // Numbered anchor markers

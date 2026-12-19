@@ -14,6 +14,7 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
     private static let maxAnchors = 128
     private static let freshAnchorGraceSeconds: TimeInterval = 1.0
     private static let placementMessageSeconds: TimeInterval = 2.0
+    private static let raycastTargets: [ARRaycastQuery.Target] = [.existingPlaneGeometry, .estimatedPlane]
 
     public struct CapturePayload: Sendable {
         public let frame: ArFrameSnapshot
@@ -289,8 +290,11 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
         guard running else { return }
         latestFrame = frame
         latestSize = view.bounds.size
-        let frameAnchorIDs = Set(frame.anchors.filter { $0.name == Self.anchorName }.map { $0.identifier.uuidString })
-        freshAnchors = freshAnchors.filter { !frameAnchorIDs.contains($0.key) }
+        if !freshAnchors.isEmpty {
+            for anchor in frame.anchors where anchor.name == Self.anchorName {
+                freshAnchors.removeValue(forKey: anchor.identifier.uuidString)
+            }
+        }
 
         if pendingCapture == nil, let last = lastDelivery, Date().timeIntervalSince(last) < Self.frameIntervalSeconds {
             return
@@ -303,7 +307,7 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
             return nil
         }
         let point = CGPoint(x: CGFloat(pixelX) / scale, y: CGFloat(pixelY) / scale)
-        for target in [ARRaycastQuery.Target.existingPlaneGeometry, .estimatedPlane] {
+        for target in Self.raycastTargets {
             guard let query = sceneView.raycastQuery(from: point, allowing: target, alignment: .any),
                   let hit = sceneView.session.raycast(query).first else {
                 continue
@@ -372,21 +376,42 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
         let pixelHeight = Int((size.height * scale).rounded())
 
         let cameraTracking = isTracking(frame)
-        for anchor in frame.anchors where anchor.name == Self.anchorName {
-            let id = anchor.identifier.uuidString
-            if positions[id] != nil {
-                let t = anchor.transform.columns.3
-                positions[id] = Point3D(x: Double(t.x), y: Double(t.y), z: Double(t.z))
+        let now = Date()
+        var trackedAnchorIDs = Set<String>()
+        if !anchorOrder.isEmpty {
+            trackedAnchorIDs.reserveCapacity(anchorOrder.count)
+            for anchor in frame.anchors where anchor.name == Self.anchorName {
+                let id = anchor.identifier.uuidString
+                trackedAnchorIDs.insert(id)
+                if positions[id] != nil {
+                    let t = anchor.transform.columns.3
+                    positions[id] = Point3D(x: Double(t.x), y: Double(t.y), z: Double(t.z))
+                }
             }
         }
-        let anchorsTracking = anchorOrder.allSatisfy { isAnchorTracked($0, in: frame) }
+        func isTracked(_ id: String) -> Bool {
+            if trackedAnchorIDs.contains(id) { return true }
+            if let added = freshAnchors[id] {
+                return now.timeIntervalSince(added) < Self.freshAnchorGraceSeconds
+            }
+            return false
+        }
+        let anchorsTracking = anchorOrder.allSatisfy(isTracked)
         let points = anchorOrder.compactMap { positions[$0] }
 
         let orientation = view.window?.windowScene?.interfaceOrientation ?? .portrait
         let vpMatrix = frame.camera.projectionMatrix(for: orientation, viewportSize: size, zNear: 0.05, zFar: 100)
             * frame.camera.viewMatrix(for: orientation)
-        let columns = [vpMatrix.columns.0, vpMatrix.columns.1, vpMatrix.columns.2, vpMatrix.columns.3]
-        let viewProjection = columns.flatMap { [$0.x, $0.y, $0.z, $0.w] }
+        let c0 = vpMatrix.columns.0
+        let c1 = vpMatrix.columns.1
+        let c2 = vpMatrix.columns.2
+        let c3 = vpMatrix.columns.3
+        let viewProjection: [Float] = [
+            c0.x, c0.y, c0.z, c0.w,
+            c1.x, c1.y, c1.z, c1.w,
+            c2.x, c2.y, c2.z, c2.w,
+            c3.x, c3.y, c3.z, c3.w,
+        ]
 
         let target = cameraTracking
             ? raycast(pixelX: Float(size.width * scale / 2), pixelY: Float(size.height * scale / 2), sceneView: sceneView)
@@ -394,12 +419,12 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
             : nil
 
         let clipPoints: [ClipPoint?] = anchorOrder.map { id in
-            guard cameraTracking, isAnchorTracked(id, in: frame), let pt = positions[id] else { return nil }
+            guard cameraTracking, isTracked(id), let pt = positions[id] else { return nil }
             return clipSpacePoint(pt, matrix: viewProjection)
         }
         let targetClip = target.flatMap { clipSpacePoint($0, matrix: viewProjection) }
 
-        let activeMessageKey: String? = (placementMessageUntil.map { Date() < $0 } ?? false) ? placementMessageKey : nil
+        let activeMessageKey: String? = (placementMessageUntil.map { now < $0 } ?? false) ? placementMessageKey : nil
         let statusKey: String
         var statusArgs: [String] = []
         if interrupted {

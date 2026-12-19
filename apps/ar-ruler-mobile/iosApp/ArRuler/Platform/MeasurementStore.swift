@@ -1,4 +1,5 @@
 import Foundation
+import ImageIO
 import UIKit
 import ArRulerCore
 
@@ -131,19 +132,20 @@ public final class MeasurementStore: @unchecked Sendable {
     }
 
     public func loadPhotoImage(id: String, maxSize: CGFloat = 1200) -> UIImage? {
-        guard let data = loadPhotoData(id: id),
-              let image = UIImage(data: data) else {
-            return nil
+        guard let data = loadPhotoData(id: id) else { return nil }
+        if maxSize > 0,
+           let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary) {
+            let options: [CFString: Any] = [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceShouldCacheImmediately: true,
+                kCGImageSourceCreateThumbnailWithTransform: true,
+                kCGImageSourceThumbnailMaxPixelSize: Int(maxSize.rounded(.up)),
+            ]
+            if let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) {
+                return UIImage(cgImage: cgImage)
+            }
         }
-        let maxDim = max(image.size.width, image.size.height)
-        guard maxDim > maxSize, maxSize > 0 else { return image }
-        let scale = maxSize / maxDim
-        let target = CGSize(width: image.size.width * scale, height: image.size.height * scale)
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
-        return UIGraphicsImageRenderer(size: target, format: format).image { _ in
-            image.draw(in: CGRect(origin: .zero, size: target))
-        }
+        return UIImage(data: data)
     }
 
     // MARK: - Private

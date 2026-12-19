@@ -39,11 +39,27 @@ public struct PracticeCanvasView: View {
         GeometryReader { geo in
             let w = geo.size.width
             let h = geo.size.height
-            let projectedBounds = fittingPoints.map { CGPoint(x: $0.x, y: $0.z - $0.y * 0.55) }
-            let minX = projectedBounds.map(\.x).min() ?? -2.0
-            let maxX = projectedBounds.map(\.x).max() ?? 2.0
-            let minY = projectedBounds.map(\.y).min() ?? -1.5
-            let maxY = projectedBounds.map(\.y).max() ?? 1.5
+            let bounds: (minX: Double, maxX: Double, minY: Double, maxY: Double) = {
+                guard let first = fittingPoints.first else {
+                    return (-2.0, 2.0, -1.5, 1.5)
+                }
+                var minX = first.x
+                var maxX = first.x
+                var minY = first.z - first.y * 0.55
+                var maxY = minY
+                for p in fittingPoints.dropFirst() {
+                    let py = p.z - p.y * 0.55
+                    if p.x < minX { minX = p.x }
+                    if p.x > maxX { maxX = p.x }
+                    if py < minY { minY = py }
+                    if py > maxY { maxY = py }
+                }
+                return (minX, maxX, minY, maxY)
+            }()
+            let minX = bounds.minX
+            let maxX = bounds.maxX
+            let minY = bounds.minY
+            let maxY = bounds.maxY
             let scale = min(
                 w * 0.76 / max(2.0, maxX - minX),
                 h * 0.30 / max(2.0, maxY - minY)
@@ -82,10 +98,9 @@ public struct PracticeCanvasView: View {
 
                 // Area fill
                 if snapshot.mode == .area && snapshot.points.count >= 3 {
-                    let pts = snapshot.points.map(project)
                     var poly = Path()
-                    poly.move(to: pts[0])
-                    for p in pts.dropFirst() { poly.addLine(to: p) }
+                    poly.move(to: project(snapshot.points[0]))
+                    for p in snapshot.points.dropFirst() { poly.addLine(to: project(p)) }
                     poly.closeSubpath()
                     context.fill(poly, with: .color(RulerTheme.lime.opacity(snapshot.areaClosed ? 0.26 : 0.16)))
                 }

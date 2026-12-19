@@ -44,8 +44,23 @@ final class BabyMonitorAppTests: XCTestCase {
         XCTAssertTrue(model.isListening)
         model.triggerTestAlert()
         XCTAssertEqual(model.sessionState, .alert)
+        model.snoozeAlerts(minutes: 5)
+        XCTAssertEqual(model.sessionState, .quiet)
+        XCTAssertTrue(model.isSnoozed)
+        model.handleSignalEvent(SignalEvent(type: "alert", rawText: #"{"t":"alert"}"#))
+        XCTAssertEqual(model.sessionState, .quiet, "Snoozed parent must suppress incoming alerts")
+        model.cancelSnooze()
+        XCTAssertFalse(model.isSnoozed)
+        model.triggerTestAlert()
+        XCTAssertEqual(model.sessionState, .alert)
         model.acknowledgeAlert()
         XCTAssertEqual(model.sessionState, .quiet)
+    }
+
+    func testLegacyAppSettingsDefaultsNightModeToAuto() throws {
+        let json = #"{"alertMode":"CRYING","gentleChime":false,"linkAlarmEnabled":true,"lowBatteryAlert":true,"hearEverything":false,"nightLightOn":false,"dimNurseryScreen":true}"#
+        let decoded = try JSONDecoder().decode(AppSettings.self, from: Data(json.utf8))
+        XCTAssertEqual(decoded.nightMode, .auto)
     }
 
     func testL10nResolvesAllAppKeys() {

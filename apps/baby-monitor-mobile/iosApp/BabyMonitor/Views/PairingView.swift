@@ -33,7 +33,10 @@ struct PairingView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(L10n.tr("done")) { dismiss() }
+                    Button(L10n.tr("done")) {
+                        model.dismissPairingSheet()
+                        dismiss()
+                    }
                 }
             }
             .task {
@@ -46,6 +49,42 @@ struct PairingView: View {
     }
 
     private var babyPairingContent: some View {
+        VStack(spacing: 20) {
+            if let check = model.pendingPairingCheck {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(L10n.tr("approve_title", model.pendingPairingName ?? L10n.tr("mode_parent")))
+                        .font(.headline)
+                        .foregroundStyle(BabyPalette.fg)
+                    Text(L10n.tr("approve_check", check))
+                        .font(.subheadline)
+                        .foregroundStyle(BabyPalette.muted)
+                    HStack(spacing: 12) {
+                        Button(L10n.tr("approve_deny")) {
+                            model.denyPendingPairing()
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(BabyPalette.surfaceElevated, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .foregroundStyle(BabyPalette.fg)
+
+                        Button(L10n.tr("approve_allow")) {
+                            model.approvePendingPairing()
+                            dismiss()
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(BabyPalette.ok, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .foregroundStyle(Color.black)
+                        .fontWeight(.semibold)
+                    }
+                }
+                .padding(18)
+                .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            } else {
+                babyQrAndCodeContent
+            }
+        }
+    }
+
+    private var babyQrAndCodeContent: some View {
         VStack(spacing: 20) {
             if let qr = generateQRCode(from: model.currentInvitePayload) {
                 Image(uiImage: qr)
@@ -116,15 +155,37 @@ struct PairingView: View {
 
     private var parentPairingContent: some View {
         VStack(spacing: 20) {
-            if showScanner {
+            if let checkNumber = model.waitingForApprovalCheck {
+                waitingForApprovalView(checkNumber: checkNumber)
+            } else if showScanner {
                 VStack(spacing: 12) {
                     QrScannerRepresentable { raw in
-                        if model.applyPairingPayload(raw) {
-                            showScanner = false
+                        Task {
+                            let ok = await model.submitPairingPayload(raw)
+                            if ok {
+                                showScanner = false
+                            }
                         }
                     }
                     .frame(height: 240)
                     .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+
+                    if model.isPairingBusy {
+                        HStack(spacing: 8) {
+                            ProgressView()
+                                .tint(BabyPalette.accent)
+                            Text(L10n.tr("joining"))
+                                .font(.subheadline)
+                                .foregroundStyle(BabyPalette.muted)
+                        }
+                    }
+
+                    if let error = model.pairingError {
+                        Text(error)
+                            .font(.footnote)
+                            .foregroundStyle(BabyPalette.alert)
+                            .multilineTextAlignment(.center)
+                    }
 
                     Button(L10n.tr("scan_type_code")) {
                         showScanner = false
@@ -197,6 +258,39 @@ struct PairingView: View {
                 .plainGlassPill(interactive: true, fallbackFill: BabyPalette.surface)
             }
         }
+    }
+
+    private func waitingForApprovalView(checkNumber: String) -> some View {
+        VStack(spacing: 18) {
+            ProgressView()
+                .tint(BabyPalette.accent)
+                .scaleEffect(1.2)
+            Text(L10n.tr("wait_title"))
+                .font(.headline)
+                .foregroundStyle(BabyPalette.fg)
+                .multilineTextAlignment(.center)
+            Text(checkNumber)
+                .font(.system(size: 40, weight: .bold, design: .monospaced))
+                .foregroundStyle(BabyPalette.accent)
+                .padding(.vertical, 8)
+                .padding(.horizontal, 24)
+                .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            Text(L10n.tr("wait_body"))
+                .font(.subheadline)
+                .foregroundStyle(BabyPalette.muted)
+                .multilineTextAlignment(.center)
+            Button(L10n.tr("done")) {
+                model.dismissPairingSheet()
+                dismiss()
+            }
+            .padding(.horizontal, 24)
+            .padding(.vertical, 12)
+            .background(BabyPalette.surfaceElevated, in: Capsule())
+            .foregroundStyle(BabyPalette.fg)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(20)
+        .plainGlassSurface(cornerRadius: 20, fallbackFill: BabyPalette.surface)
     }
 
     private func generateQRCode(from string: String) -> UIImage? {

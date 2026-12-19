@@ -9,9 +9,15 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+        PushNotificationManager.shared.configureDelegate()
         PushNotificationManager.shared.onDeviceToken = { [weak self] hex, sandbox in
             Task { @MainActor in
                 self?.model?.handleApnsToken(hex: hex, sandbox: sandbox)
+            }
+        }
+        PushNotificationManager.shared.onNotificationTapped = { [weak self] in
+            Task { @MainActor in
+                self?.model?.handleAlertNotificationTap()
             }
         }
         return true

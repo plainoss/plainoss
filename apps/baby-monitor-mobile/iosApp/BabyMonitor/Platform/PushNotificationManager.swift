@@ -14,7 +14,12 @@ final class PushNotificationManager: NSObject, UNUserNotificationCenterDelegate 
     static let shared = PushNotificationManager()
 
     var onDeviceToken: ((String, Bool) -> Void)?
+    var onNotificationTapped: (() -> Void)?
     private(set) var lastTokenHex: String?
+
+    func configureDelegate() {
+        UNUserNotificationCenter.current().delegate = self
+    }
 
     static func hexToken(from data: Data) -> String {
         data.map { String(format: "%02x", $0) }.joined()
@@ -62,5 +67,14 @@ final class PushNotificationManager: NSObject, UNUserNotificationCenterDelegate 
         willPresent notification: UNNotification
     ) async -> UNNotificationPresentationOptions {
         [.banner, .sound, .list]
+    }
+
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse
+    ) async {
+        await MainActor.run {
+            self.onNotificationTapped?()
+        }
     }
 }

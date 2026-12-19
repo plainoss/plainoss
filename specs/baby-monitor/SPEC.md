@@ -15,6 +15,17 @@ Baby Monitor turns two phones into an end-to-end encrypted baby monitor with no 
 - **Parent phone:** tracks one or more paired baby phones (`Listening`, `Not listening`, `Can't reach`, `Checking…`, `Couldn't check`, `This phone is offline`), monitors one at a time, shows live "Hears" category and top classes, raises alerts (loud alarm or gentle chime) + connection-lost alarm (30 s) + low-battery warning, offers hold-to-talk with feedback howl protection (`HowlDetector` + `HowlGuard`), and keeps a 7-day local **Tonight** event log.
 - Every launch begins on the **role choice** screen; nothing connects or starts automatically except Android restarting a killed foreground service via `resumeAfterSystemRestart`.
 
+### 1.1 Navigation & Screen Contract
+
+- **Always launch on role choice:** Relaunches never auto-restore directly into Parent or Nursery; paired rooms, active room selection, invites, settings, and APNs tokens remain persisted.
+- **Explicit Start gate (Parent):** Choosing `Parent phone` does not silently open a signaling WebSocket. When a paired room exists, Parent presents an explicit **Start** action before monitoring connects.
+- **Full-focus pairing approval (Baby):** When an incoming pairing request arrives (`pendingPairingCheck`), the Baby phone auto-dismisses the QR/code pairing sheet and renders the Allow/Deny approval card with full focus so it is never hidden behind another sheet. As defense in depth, the pairing sheet also renders the approval card if still open.
+- **`WaitingForApproval` (Parent):** After `POST /v1/rooms/:roomId/join` succeeds, the Parent pairing screen transitions to a waiting state displaying the 4-digit check number until approved, denied, or dismissed. QR scanning awaits the `completeJoin` result before dismissing the scanner so join errors surface cleanly in place.
+- **Multi-baby switching & unpair reachability:** Parent `babyPhonesSection` rows open a picker sheet (`BabyPhoneSheet`) to switch between paired rooms. `SettingsView` is reachable from both Parent and Nursery headers and exposes per-phone unpair and `set_unpair_nursery` confirmation calling `removeBabyPhone(roomId:)`.
+- **Snooze vs Acknowledge semantics:** **I'm going** (`acknowledgeAlert`) silences the current alert and logs `alertEnd`. **Pause alerts 5 min** (`snoozeAlerts(minutes: 5)`) silences the current alert and suppresses incoming alerts for 5 minutes with a cancellable timer and status indicator.
+- **`night_colours` theme vs nursery glow light vs OLED dim:** `night_colours` / `set_night_mode` controls the Parent monitor night color theme (`auto` / `on` / `off`). `light_title` / `act_glow` controls the Nursery glow light (`nightLightOn`). OLED screen dimming on Nursery is labeled separately (`Dim screen`).
+- **APNs delegate timing & tap routing:** `UNUserNotificationCenter.current().delegate` is installed during app launch (`didFinishLaunchingWithOptions`), not lazily on permission request. Tapping a time-sensitive alert notification routes to Parent view and starts monitoring if a paired room is present.
+
 ---
 
 ## 2. Pairing, Cryptography & Sealed Messaging
@@ -158,12 +169,19 @@ Golden vectors: `specs/baby-monitor/vectors/alert_detector.json`, `specs/baby-mo
 
 ## 6. Intentional Platform Asymmetries
 
-| Concern              | Android                                                            | iOS                                                                               |
-| -------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| Background execution | Foreground Service (`MonitorService`) + `resumeAfterSystemRestart` | `audio` background mode + silent keep-alive + APNs `time-sensitive` push fallback |
-| Device signing key   | Android Keystore (DER → P1363)                                     | Secure Enclave (software P-256 on simulator)                                      |
-| WebRTC               | `io.github.webrtc-sdk:android` (M144)                              | `LiveKitWebRTC` XCFramework (144.7559.15)                                         |
-| YAMNet runtime       | LiteRT (`litert`)                                                  | `TensorFlowLiteC.xcframework` 2.17.0 (same `yamnet.tflite`)                       |
-| QR scanning          | CameraX + ZXing                                                    | AVFoundation `AVCaptureMetadataOutput`                                            |
-| Camera in background | Supported by foreground service where OS permits                   | Disallowed by iOS; camera runs only while foreground & watched                    |
-| Navigation chrome    | Jetpack Compose Material 3                                         | SwiftUI + `#available(iOS 26, *)` Liquid Glass via `packages/ios-foundation`      |
+| Concern              | Android                                                            | iOS                                                                                                                          |
+| -------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Background execution | Foreground Service (`MonitorService`) + `resumeAfterSystemRestart` | `audio` background mode + silent keep-alive + APNs `time-sensitive` push fallback                                            |
+| Device signing key   | Android Keystore (DER → P1363)                                     | Secure Enclave (software P-256 on simulator)                                                                                 |
+| WebRTC               | `io.github.webrtc-sdk:android` (M144)                              | `LiveKitWebRTC` XCFramework (144.7559.15)                                                                                    |
+| YAMNet runtime       | LiteRT (`litert`)                                                  | `TensorFlowLiteC.xcframework` 2.17.0 (same `yamnet.tflite`)                                                                  |
+| QR scanning          | CameraX + ZXing                                                    | AVFoundation `AVCaptureMetadataOutput`                                                                                       |
+| Camera in background | Supported by foreground service where OS permits                   | Disallowed by iOS; camera runs only while foreground & watched                                                               |
+| Navigation chrome    | Jetpack Compose Material 3                                         | SwiftUI + `#available(iOS 26, *)` Liquid Glass via `packages/ios-foundation`; native `.sheet`, `Form`, and `NavigationStack` |
+| Code entry           | Custom keypad UI                                                   | Native `.numberPad` keyboard + Submit button                                                                                 |
+| Reliability settings | Battery-optimization and full-screen-intent rows                   | Omitted (not applicable on iOS); iOS Settings exposes `low_battery_title` and `lost_title` alert toggles directly            |
+
+### 6.1 Known iOS Backlog
+
+- **Live WebRTC `Media/` controller wiring:** `Media/` primitives (`RtcPeer`, `WebRtcMedia`, `NurseryMic`, `CameraSource`, `YamnetClassifier`, `AudioSessionManager`) are implemented and unit-tested, but full live end-to-end streaming orchestration in `AppModel` (live mic capture → YAMNet → WebRTC audio/video/talk-back) remains to be wired.
+- **Encrypted `box` unsealing in `AppModel`:** Cryptographic `Box` seal/open helpers are vector-tested in `BabyMonitorCore`; wiring `Box` sealing/unsealing for every relayed signaling message inside `AppModel.handleSignalEvent` and outgoing sends remains backlog.

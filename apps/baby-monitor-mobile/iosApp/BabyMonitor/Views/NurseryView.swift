@@ -68,16 +68,29 @@ struct NurseryView: View {
                 .foregroundStyle(BabyPalette.fg)
             Spacer()
 
-            Button {
-                model.showPairing = true
-            } label: {
-                Image(systemName: "qrcode")
-                    .font(.headline)
-                    .foregroundStyle(BabyPalette.accent)
-                    .frame(width: 44, height: 44)
-                    .plainGlassPill(interactive: true, fallbackFill: BabyPalette.surface)
+            HStack(spacing: 8) {
+                Button {
+                    model.showPairing = true
+                } label: {
+                    Image(systemName: "qrcode")
+                        .font(.headline)
+                        .foregroundStyle(BabyPalette.accent)
+                        .frame(width: 44, height: 44)
+                        .plainGlassPill(interactive: true, fallbackFill: BabyPalette.surface)
+                }
+                .accessibilityLabel(L10n.tr("picker_add"))
+
+                Button {
+                    model.showSettings = true
+                } label: {
+                    Image(systemName: "gearshape.fill")
+                        .font(.headline)
+                        .foregroundStyle(BabyPalette.fg)
+                        .frame(width: 44, height: 44)
+                        .plainGlassPill(interactive: true, fallbackFill: BabyPalette.surface)
+                }
+                .accessibilityLabel(L10n.tr("settings"))
             }
-            .accessibilityLabel(L10n.tr("picker_add"))
         }
     }
 
@@ -200,7 +213,7 @@ struct NurseryView: View {
                 VStack(spacing: 6) {
                     Image(systemName: "moon.zzz.fill")
                         .font(.title3)
-                    Text(L10n.tr("night_colours"))
+                    Text("Dim screen")
                         .font(.caption.weight(.medium))
                 }
                 .frame(maxWidth: .infinity, minHeight: 68)

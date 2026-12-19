@@ -20,6 +20,7 @@ final class AppModel {
     var sessionState: SessionState = .quiet
     var heard: Heard = .quiet
     var isListening = false
+    var isMonitoring = false
     var isDimmed = false
     var isTalking = false
     var isVideoActive = false
@@ -30,6 +31,8 @@ final class AppModel {
     var pendingPairingCheck: String?
     var pendingPairingName: String?
     var pendingPairingDevice: PendingDevice?
+    var waitingForApprovalCheck: String?
+    var snoozedUntilMs: Int64?
     var pairingCode: String = "" {
         didSet { persistIfNeeded { sessionStore.savePairingCode(pairingCode) } }
     }
@@ -57,6 +60,7 @@ final class AppModel {
     var showPairing = false
     var showTonight = false
     var showHearsSheet = false
+    var showBabyPhonePicker = false
 
     let keyStore: any DeviceKey
     let deviceId: String
@@ -73,6 +77,7 @@ final class AppModel {
     private var isRestoring = false
     private let soundPlayer = SoundPlayer()
     private let previewKeyStore: DeviceKeyStore?
+    private var snoozeTask: Task<Void, Never>?
 
     init(
         serverURL: URL? = nil,
@@ -144,7 +149,8 @@ final class AppModel {
     private func restorePersistedState() {
         isRestoring = true
         defer { isRestoring = false }
-        role = sessionStore.loadRole()
+        // SPEC.md §1: Every launch begins on the role choice screen.
+        role = nil
         let restoredSettings = sessionStore.loadSettings()
         settings = restoredSettings
         alertDetector.mode = restoredSettings.alertMode
@@ -173,21 +179,37 @@ final class AppModel {
     func chooseRole(_ newRole: AppRole) {
         role = newRole
         pairingError = nil
+        waitingForApprovalCheck = nil
         if newRole == .parent {
+            isMonitoring = false
             if !preview {
                 Task {
                     _ = await PushNotificationManager.shared.requestAuthorization()
                     UIApplication.shared.registerForRemoteNotifications()
                 }
             }
-            if activeRoomId != nil {
-                connectSignal(listening: false)
-                syncApnsToken()
-            }
         } else {
             if activeRoomId == nil {
                 activeRoomId = Base64Url.encode(DeviceCrypto.randomBytes(PairingInvite.roomIdBytes))
             }
+        }
+    }
+
+    func startMonitoring() {
+        guard role == .parent, activeRoomId != nil else { return }
+        isMonitoring = true
+        let now = nowMs()
+        nightLog.append(NightEvent(kind: .sessionStart, atMs: now), nowMs: now)
+        connectSignal(listening: false)
+        syncApnsToken()
+    }
+
+    func handleAlertNotificationTap() {
+        if role != .parent && !babyPhones.isEmpty {
+            role = .parent
+        }
+        if role == .parent && activeRoomId != nil && !isMonitoring {
+            startMonitoring()
         }
     }
 
@@ -209,11 +231,14 @@ final class AppModel {
 
     func stopSession() {
         isListening = false
+        isMonitoring = false
         isDimmed = false
         isTalking = false
         isVideoActive = false
         sessionState = .quiet
         heard = .quiet
+        lastAlertText = nil
+        cancelSnooze()
         soundPlayer.stopAlarm()
         Notifier.shared.clearAlert()
         let client = signalClient
@@ -222,6 +247,36 @@ final class AppModel {
             await client.disconnect()
         }
         isConnected = false
+    }
+
+    var isSnoozed: Bool {
+        guard let until = snoozedUntilMs else { return false }
+        return nowMs() < until
+    }
+
+    func snoozeAlerts(minutes: Int = 5) {
+        cancelSnooze()
+        let until = nowMs() + Int64(minutes) * 60_000
+        snoozedUntilMs = until
+        sessionState = .quiet
+        lastAlertText = nil
+        soundPlayer.stopAlarm()
+        Notifier.shared.clearAlert()
+        snoozeTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(minutes * 60))
+            guard !Task.isCancelled else { return }
+            await MainActor.run {
+                if self?.snoozedUntilMs == until {
+                    self?.snoozedUntilMs = nil
+                }
+            }
+        }
+    }
+
+    func cancelSnooze() {
+        snoozeTask?.cancel()
+        snoozeTask = nil
+        snoozedUntilMs = nil
     }
 
     func triggerTestAlert() {
@@ -349,6 +404,7 @@ final class AppModel {
                 }
             }
         case "alert":
+            guard !isSnoozed else { return }
             sessionState = .alert
             heard = .crying
             let title = L10n.tr("alert_crying", activeBabyName)
@@ -401,9 +457,19 @@ final class AppModel {
         pendingPairingDevice = pending
         pendingPairingName = pending.name
         pendingPairingCheck = Pairing.checkNumber(proof: pending.proof)
+        // Auto-dismiss QR sheet so the full-focus approval card is never hidden behind it.
+        if showPairing {
+            showPairing = false
+        }
     }
 
     private func applyRoomDevices(_ devices: [RoomDevice]) {
+        if role == .parent,
+           waitingForApprovalCheck != nil,
+           devices.contains(where: { $0.id == deviceId }) {
+            waitingForApprovalCheck = nil
+            showPairing = false
+        }
         guard let roomId = activeRoomId,
               let baby = devices.first(where: { $0.role == .baby }) else { return }
         if let idx = babyPhones.firstIndex(where: { $0.roomId == roomId }) {
@@ -505,7 +571,33 @@ final class AppModel {
         }
     }
 
-    /// Parent parses a `bm1:...` QR payload, saves the room locally, and initiates `POST /v1/rooms/{id}/join`.
+    /// Parent parses a `bm1:...` QR payload, awaits `completeJoin`, and returns whether joining succeeded.
+    @discardableResult
+    func submitPairingPayload(_ raw: String) async -> Bool {
+        guard let invite = PairingInvite.parse(raw),
+              let pairKey = Pairing.pairKey(roomId: invite.roomId, secret: invite.secret) else {
+            pairingError = L10n.tr("err_not_code")
+            return false
+        }
+        guard !isPairingBusy else { return false }
+        pairingError = nil
+        if preview {
+            upsertBabyPhone(roomId: invite.roomId, name: L10n.tr("mode_baby"), status: .checking, pairKey: pairKey)
+            activeRoomId = invite.roomId
+            waitingForApprovalCheck = "1234"
+            return true
+        }
+        isPairingBusy = true
+        defer { isPairingBusy = false }
+        do {
+            return try await completeJoin(invite: invite)
+        } catch {
+            pairingError = Self.describeError(error)
+            return false
+        }
+    }
+
+    /// Synchronous wrapper for existing callers/tests; triggers `completeJoin` in a Task.
     @discardableResult
     func applyPairingPayload(_ raw: String) -> Bool {
         guard let invite = PairingInvite.parse(raw),
@@ -517,7 +609,7 @@ final class AppModel {
         if preview {
             upsertBabyPhone(roomId: invite.roomId, name: L10n.tr("mode_baby"), status: .checking, pairKey: pairKey)
             activeRoomId = invite.roomId
-            showPairing = false
+            waitingForApprovalCheck = "1234"
             return true
         }
         Task {
@@ -552,10 +644,15 @@ final class AppModel {
         )
         upsertBabyPhone(roomId: invite.roomId, name: L10n.tr("mode_baby"), status: .checking, pairKey: pairKey)
         activeRoomId = invite.roomId
-        showPairing = false
+        waitingForApprovalCheck = Pairing.checkNumber(proof: proof)
         connectSignal(listening: false)
         syncApnsToken()
         return true
+    }
+
+    func dismissPairingSheet() {
+        showPairing = false
+        waitingForApprovalCheck = nil
     }
 
     func approvePendingPairing() {
@@ -603,10 +700,35 @@ final class AppModel {
         }
     }
 
+    func selectBabyPhone(roomId: String) {
+        guard babyPhones.contains(where: { $0.roomId == roomId }) else { return }
+        if activeRoomId == roomId { return }
+        activeRoomId = roomId
+        if isMonitoring {
+            connectSignal(listening: false)
+            syncApnsToken()
+        }
+    }
+
+    func unpairAllBabyPhones() {
+        let roomIds = babyPhones.map(\.roomId)
+        for id in roomIds {
+            removeBabyPhone(roomId: id)
+        }
+        if role == .baby {
+            activeInvite = nil
+            pairingCode = ""
+            inviteExpiresAt = nil
+        }
+    }
+
     func removeBabyPhone(roomId: String) {
         babyPhones.removeAll { $0.roomId == roomId }
         if activeRoomId == roomId {
             activeRoomId = babyPhones.first?.roomId
+        }
+        if activeRoomId == nil {
+            isMonitoring = false
         }
         let client = apiClient
         let id = deviceId
@@ -693,6 +815,25 @@ final class AppModel {
         case .crying: return L10n.tr("am_crying")
         case .babySounds: return L10n.tr("am_baby")
         case .anySound: return L10n.tr("am_sound")
+        }
+    }
+
+    func babyPhoneStatusLabel(_ status: BabyPhoneStatusKind) -> String {
+        switch status {
+        case .listening: return L10n.tr("nursery_listening")
+        case .notListening: return L10n.tr("bp_not_listening")
+        case .unreachable: return L10n.tr("lost_title")
+        case .offline: return L10n.tr("conn_offline_title")
+        case .unknown: return L10n.tr("bp_unknown")
+        case .checking: return L10n.tr("bp_checking")
+        }
+    }
+
+    func nightModeTitle(_ mode: NightMode) -> String {
+        switch mode {
+        case .auto: return L10n.tr("set_night_auto")
+        case .on: return L10n.tr("set_night_on")
+        case .off: return L10n.tr("set_night_off")
         }
     }
 

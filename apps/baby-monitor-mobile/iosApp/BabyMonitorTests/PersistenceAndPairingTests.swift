@@ -129,7 +129,8 @@ final class PersistenceAndPairingTests: XCTestCase {
             lowBatteryAlert: true,
             hearEverything: true,
             nightLightOn: true,
-            dimNurseryScreen: false
+            dimNurseryScreen: false,
+            nightMode: .on
         )
 
         store.saveRole(.parent)
@@ -220,7 +221,7 @@ final class PersistenceAndPairingTests: XCTestCase {
         XCTAssertTrue(api.calls.contains("claimCode:654321"))
         XCTAssertTrue(api.calls.contains("joinRoom:\(roomId)"))
 
-        // Relaunch with same store verifies persisted paired state survives app restart.
+        // Relaunch always starts on role choice while preserving persisted paired state.
         let relaunched = AppModel(
             apiClient: api,
             signalClient: MockSignalSocket(),
@@ -229,10 +230,31 @@ final class PersistenceAndPairingTests: XCTestCase {
             deviceId: Base64Url.encode(Data(repeating: 0x02, count: 16)),
             deviceName: "Parent Test"
         )
-        XCTAssertEqual(relaunched.role, .parent)
+        XCTAssertNil(relaunched.role)
         XCTAssertEqual(relaunched.activeRoomId, roomId)
         XCTAssertEqual(relaunched.babyPhones.count, 1)
         XCTAssertEqual(relaunched.apnsTokenHex, "0123456789abcdef")
+
+        // Choosing parent does not silently auto-connect; Start gate requires explicit startMonitoring().
+        let gateSocket = MockSignalSocket()
+        let gatedModel = AppModel(
+            apiClient: api,
+            signalClient: gateSocket,
+            sessionStore: store,
+            keyStore: MockDeviceKey(),
+            deviceId: Base64Url.encode(Data(repeating: 0x02, count: 16)),
+            deviceName: "Parent Test"
+        )
+        gatedModel.chooseRole(.parent)
+        XCTAssertFalse(gatedModel.isMonitoring)
+        try? await Task.sleep(for: .milliseconds(30))
+        let countBeforeStart = await gateSocket.connectCount
+        XCTAssertEqual(countBeforeStart, 0)
+        gatedModel.startMonitoring()
+        XCTAssertTrue(gatedModel.isMonitoring)
+        try? await Task.sleep(for: .milliseconds(30))
+        let countAfterStart = await gateSocket.connectCount
+        XCTAssertEqual(countAfterStart, 1)
     }
 
     func testParentSubmitPairingCodeRejectsShortCodeAndSurfacesServerErrors() async {
@@ -285,9 +307,11 @@ final class PersistenceAndPairingTests: XCTestCase {
         let raw = """
         {"t":"pending","devices":[{"id":"\(parentId)","name":"Parent iPhone","pub":"\(parentKey.publicKey)","proof":"\(proof)","expiresAt":1750000600000}]}
         """
+        model.showPairing = true
         model.handleSignalEvent(SignalEvent(type: "pending", rawText: raw))
         XCTAssertEqual(model.pendingPairingName, "Parent iPhone")
         XCTAssertEqual(model.pendingPairingCheck, Pairing.checkNumber(proof: proof))
+        XCTAssertFalse(model.showPairing, "Incoming pairing approval must dismiss QR sheet so approvalCard is never hidden")
 
         model.approvePendingPairing()
         XCTAssertNil(model.pendingPairingCheck)
@@ -328,11 +352,12 @@ final class PersistenceAndPairingTests: XCTestCase {
         model.role = .parent
         model.showPairing = true
 
-        XCTAssertTrue(model.applyPairingPayload(invite.payload))
-        try? await Task.sleep(for: .milliseconds(50))
+        let ok = await model.submitPairingPayload(invite.payload)
+        XCTAssertFalse(ok)
         XCTAssertEqual(model.pairingError, L10n.tr("err_code_expired"))
         XCTAssertTrue(model.babyPhones.isEmpty)
         XCTAssertTrue(model.showPairing)
+        XCTAssertNil(model.waitingForApprovalCheck)
 
         // Presence updates adjust baby phone status live.
         let pairKey = Pairing.pairKey(roomId: roomId, secret: invite.secret)!

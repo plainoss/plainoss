@@ -4,6 +4,7 @@ import SwiftUI
 struct SettingsView: View {
     @Bindable var model: AppModel
     @Environment(\.dismiss) private var dismiss
+    @State private var showUnpairConfirm = false
 
     var body: some View {
         NavigationStack {
@@ -32,11 +33,39 @@ struct SettingsView: View {
                     }
                 }
 
-                Section(L10n.tr("settings")) {
+                Section(L10n.tr("set_alerts")) {
                     Toggle(L10n.tr("mode_live"), isOn: $model.settings.hearEverything)
-                    Toggle(L10n.tr("night_colours"), isOn: $model.settings.nightLightOn)
                     Toggle(L10n.tr("low_battery_title"), isOn: $model.settings.lowBatteryAlert)
                     Toggle(L10n.tr("lost_title"), isOn: $model.settings.linkAlarmEnabled)
+                    Button(L10n.tr("alert_test")) {
+                        model.triggerTestAlert()
+                    }
+                }
+
+                Section(L10n.tr("set_display")) {
+                    Picker(L10n.tr("set_night_mode"), selection: $model.settings.nightMode) {
+                        ForEach(NightMode.allCases) { mode in
+                            Text(model.nightModeTitle(mode)).tag(mode)
+                        }
+                    }
+                    Toggle(L10n.tr("light_title"), isOn: $model.settings.nightLightOn)
+                }
+
+                if !model.babyPhones.isEmpty || model.activeInvite != nil {
+                    Section(L10n.tr("set_baby_phones")) {
+                        ForEach(model.babyPhones) { phone in
+                            HStack {
+                                Text(phone.name)
+                                Spacer()
+                                Button(L10n.tr("set_unpair_short"), role: .destructive) {
+                                    model.removeBabyPhone(roomId: phone.roomId)
+                                }
+                            }
+                        }
+                        Button(L10n.tr("set_unpair_nursery"), role: .destructive) {
+                            showUnpairConfirm = true
+                        }
+                    }
                 }
             }
             .navigationTitle(L10n.tr("settings"))
@@ -45,6 +74,16 @@ struct SettingsView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L10n.tr("done")) { dismiss() }
                 }
+            }
+            .confirmationDialog(
+                L10n.tr("set_unpair_confirm"),
+                isPresented: $showUnpairConfirm,
+                titleVisibility: .visible
+            ) {
+                Button(L10n.tr("set_unpair_nursery"), role: .destructive) {
+                    model.unpairAllBabyPhones()
+                }
+                Button(L10n.tr("cancel"), role: .cancel) {}
             }
         }
         .preferredColorScheme(.dark)

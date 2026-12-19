@@ -40,6 +40,9 @@ struct ParentView: View {
         .sheet(isPresented: $model.showTonight) {
             TonightSheet(model: model)
         }
+        .sheet(isPresented: $model.showBabyPhonePicker) {
+            BabyPhoneSheet(model: model)
+        }
     }
 
     private var header: some View {
@@ -123,12 +126,37 @@ struct ParentView: View {
                     .fontWeight(.semibold)
 
                     Button(L10n.tr("alert_snooze")) {
-                        model.acknowledgeAlert()
+                        model.snoozeAlerts(minutes: 5)
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 12)
                     .background(BabyPalette.surfaceElevated, in: Capsule())
                     .foregroundStyle(BabyPalette.fg)
+                }
+            } else if !model.isMonitoring && model.activeRoomId != nil {
+                Button {
+                    model.startMonitoring()
+                } label: {
+                    Text(L10n.tr("home_start"))
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 28)
+                        .padding(.vertical, 12)
+                        .background(BabyPalette.accent, in: Capsule())
+                        .foregroundStyle(Color.black)
+                }
+                .accessibilityIdentifier("parent_start_monitoring")
+            } else if let untilMs = model.snoozedUntilMs, model.isSnoozed {
+                HStack(spacing: 8) {
+                    Image(systemName: "bell.slash.fill")
+                        .foregroundStyle(BabyPalette.warn)
+                    Text(Date(timeIntervalSince1970: Double(untilMs) / 1_000), style: .time)
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(BabyPalette.warn)
+                    Button(L10n.tr("cancel")) {
+                        model.cancelSnooze()
+                    }
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(BabyPalette.accent)
                 }
             }
         }
@@ -238,16 +266,16 @@ struct ParentView: View {
             }
 
             Button {
-                model.triggerTestAlert()
+                model.settings.nightLightOn.toggle()
             } label: {
                 VStack(spacing: 6) {
-                    Image(systemName: "bell.badge")
+                    Image(systemName: model.settings.nightLightOn ? "lightbulb.fill" : "lightbulb")
                         .font(.title3)
-                    Text(L10n.tr("alert_test"))
+                    Text(L10n.tr("act_glow"))
                         .font(.caption.weight(.medium))
                 }
                 .frame(maxWidth: .infinity, minHeight: 72)
-                .foregroundStyle(BabyPalette.accent)
+                .foregroundStyle(model.settings.nightLightOn ? BabyPalette.accent : BabyPalette.fg)
                 .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             }
         }
@@ -278,29 +306,95 @@ struct ParentView: View {
                 }
             } else {
                 ForEach(model.babyPhones) { phone in
-                    HStack {
-                        Circle()
-                            .fill(phone.status == .listening ? BabyPalette.ok : BabyPalette.muted)
-                            .frame(width: 10, height: 10)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(phone.name)
-                                .font(.body.weight(.medium))
-                                .foregroundStyle(BabyPalette.fg)
-                            Text(phone.status == .listening ? L10n.tr("nursery_listening") : L10n.tr("bp_checking"))
-                                .font(.caption)
+                    Button {
+                        model.showBabyPhonePicker = true
+                    } label: {
+                        HStack {
+                            Circle()
+                                .fill(phone.status == .listening ? BabyPalette.ok : BabyPalette.muted)
+                                .frame(width: 10, height: 10)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(phone.name)
+                                    .font(.body.weight(.medium))
+                                    .foregroundStyle(BabyPalette.fg)
+                                Text(model.babyPhoneStatusLabel(phone.status))
+                                    .font(.caption)
+                                    .foregroundStyle(BabyPalette.muted)
+                            }
+                            Spacer()
+                            if model.activeRoomId == phone.roomId {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundStyle(BabyPalette.ok)
+                            }
+                            Image(systemName: "chevron.right")
+                                .font(.caption.weight(.semibold))
                                 .foregroundStyle(BabyPalette.muted)
                         }
-                        Spacer()
-                        if model.activeRoomId == phone.roomId {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(BabyPalette.ok)
-                        }
+                        .padding(16)
+                        .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                     }
-                    .padding(16)
-                    .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .buttonStyle(.plain)
                 }
             }
         }
+    }
+}
+
+private struct BabyPhoneSheet: View {
+    @Bindable var model: AppModel
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                BabyPalette.bg.ignoresSafeArea()
+                List {
+                    ForEach(model.babyPhones) { phone in
+                        Button {
+                            model.selectBabyPhone(roomId: phone.roomId)
+                            dismiss()
+                        } label: {
+                            HStack {
+                                Circle()
+                                    .fill(phone.status == .listening ? BabyPalette.ok : BabyPalette.muted)
+                                    .frame(width: 10, height: 10)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(phone.name)
+                                        .foregroundStyle(BabyPalette.fg)
+                                    Text(model.babyPhoneStatusLabel(phone.status))
+                                        .font(.caption)
+                                        .foregroundStyle(BabyPalette.muted)
+                                }
+                                Spacer()
+                                if model.activeRoomId == phone.roomId {
+                                    Image(systemName: "checkmark.circle.fill")
+                                        .foregroundStyle(BabyPalette.ok)
+                                }
+                            }
+                        }
+                        .listRowBackground(BabyPalette.surface)
+                    }
+
+                    Button {
+                        dismiss()
+                        model.showPairing = true
+                    } label: {
+                        Label(L10n.tr("picker_add"), systemImage: "plus.circle")
+                            .foregroundStyle(BabyPalette.accent)
+                    }
+                    .listRowBackground(BabyPalette.surface)
+                }
+                .scrollContentBackground(.hidden)
+            }
+            .navigationTitle(L10n.tr("picker_title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L10n.tr("done")) { dismiss() }
+                }
+            }
+        }
+        .preferredColorScheme(.dark)
     }
 }
 

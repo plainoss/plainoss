@@ -15,6 +15,7 @@ struct HudView: View {
     @State private var showHint = false
     @State private var flipToast: String?
     @State private var toastTask: Task<Void, Never>?
+    @State private var controlsTask: Task<Void, Never>?
 
     private var state: SpeedState { store.state }
     private var speedText: String {
@@ -29,6 +30,12 @@ struct HudView: View {
         )
     }
 
+    private var digitColor: Color {
+        if state.alert.over && !state.dimmed { return palette.red }
+        if state.dimmed { return palette.dim }
+        return store.prefs.hudBoost ? Color.white : palette.ink
+    }
+
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
@@ -38,17 +45,15 @@ struct HudView: View {
                     .font(.system(size: 168, weight: .semibold).monospacedDigit())
                     .minimumScaleFactor(0.35)
                     .lineLimit(1)
-                    .foregroundStyle(state.alert.over && !state.dimmed ? palette.red : (state.dimmed ? palette.dim : palette.ink))
+                    .foregroundStyle(digitColor)
                 Text(SpeedFormatting.unitSymbol(state.settings.unit).uppercased())
                     .font(.title2.weight(.semibold))
                     .tracking(2)
                     .foregroundStyle(state.alert.over && !state.dimmed ? palette.red : palette.amber)
 
-                if state.settings.limitMps != nil {
-                    hudSpeedBar
-                        .frame(maxWidth: 260)
-                        .padding(.top, 8)
-                }
+                hudSpeedBar
+                    .frame(maxWidth: 260)
+                    .padding(.top, 8)
             }
             .padding(24)
             .scaleEffect(x: mirrored ? -1 : 1, y: 1)
@@ -88,18 +93,6 @@ struct HudView: View {
             VStack {
                 Spacer()
                 HStack {
-                    Button(action: onExit) {
-                        Label(L10n.string("hud_exit", default: "Exit HUD"), systemImage: "xmark")
-                            .font(.subheadline.weight(.semibold))
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 10)
-                            .background(palette.surface2, in: Capsule())
-                            .foregroundStyle(palette.ink)
-                    }
-                    .buttonStyle(.plain)
-
-                    Spacer()
-
                     Button {
                         toggleMirror()
                     } label: {
@@ -117,6 +110,18 @@ struct HudView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(L10n.string("hud_mirror", default: "Mirror digits"))
+
+                    Spacer()
+
+                    Button(action: onExit) {
+                        Label(L10n.string("hud_exit", default: "Exit HUD"), systemImage: "xmark")
+                            .font(.subheadline.weight(.semibold))
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 10)
+                            .background(palette.surface2, in: Capsule())
+                            .foregroundStyle(palette.ink)
+                    }
+                    .buttonStyle(.plain)
                 }
                 .padding(.horizontal, 24)
                 .padding(.bottom, 22)
@@ -130,9 +135,7 @@ struct HudView: View {
             toggleMirror()
         }
         .onTapGesture {
-            withAnimation(.easeInOut(duration: 0.2)) {
-                showControls.toggle()
-            }
+            revealControls()
         }
         .accessibilityHint(L10n.string("hud_area_description", default: "Windshield HUD. Tap to show controls."))
         .onAppear {
@@ -161,6 +164,7 @@ struct HudView: View {
         }
         .onDisappear {
             toastTask?.cancel()
+            controlsTask?.cancel()
             UIApplication.shared.isIdleTimerDisabled = store.prefs.keepScreenOn
             restoreBrightness()
         }
@@ -196,10 +200,25 @@ struct HudView: View {
         .accessibilityHidden(true)
     }
 
+    private func revealControls() {
+        withAnimation(.easeInOut(duration: 0.2)) {
+            showControls = true
+        }
+        controlsTask?.cancel()
+        controlsTask = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(3.0))
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeInOut(duration: 0.35)) {
+                showControls = false
+            }
+        }
+    }
+
     private func toggleMirror() {
         withAnimation(.easeInOut(duration: 0.2)) {
             mirrored.toggle()
         }
+        revealControls()
         let message = mirrored
             ? L10n.string("hud_mirrored", default: "Mirrored for the windshield")
             : L10n.string("hud_unmirrored", default: "Mirror off · for reading directly")

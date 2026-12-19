@@ -13,15 +13,21 @@ struct LiveView: View {
     @State private var showHistory = false
     @State private var showSettings = false
     @State private var pulseEdge = false
+    @State private var toastMessage: String?
+    @State private var toastTask: Task<Void, Never>?
 
     private var state: SpeedState { store.state }
 
-    private var showLocationCard: Bool {
-        store.locationAccess != .precise || !store.servicesEnabled
+    private var isPermissionGated: Bool {
+        store.locationAccess != .precise
+    }
+
+    private var isServicesOff: Bool {
+        store.locationAccess == .precise && !store.servicesEnabled
     }
 
     private var statusLineText: String? {
-        guard !showLocationCard else { return nil }
+        guard !isPermissionGated, !isServicesOff else { return nil }
         if state.lastFix == nil {
             return L10n.string("gps_finding", default: "Finding satellites…")
         }
@@ -36,7 +42,7 @@ struct LiveView: View {
             palette.background.ignoresSafeArea()
 
             // Pulsing red edge when over the limit
-            if state.alert.over && !state.dimmed {
+            if !isPermissionGated && state.alert.over && !state.dimmed {
                 RoundedRectangle(cornerRadius: 42, style: .continuous)
                     .strokeBorder(palette.red.opacity(pulseEdge ? 0.85 : 0.28), lineWidth: 5)
                     .ignoresSafeArea()
@@ -52,16 +58,57 @@ struct LiveView: View {
 
             GeometryReader { geo in
                 let isWideLandscape = geo.size.width > geo.size.height && geo.size.width >= 600
-                if isWideLandscape && !store.prefs.speedOnly {
+                if isPermissionGated {
+                    LocationGateView(
+                        access: store.locationAccess,
+                        canAsk: store.canAskLocation,
+                        unit: state.settings.unit,
+                        landscape: isWideLandscape,
+                        onRequestLocation: { store.requestLocationPermission() },
+                        onOpenSettings: { store.openSystemSettings() }
+                    )
+                } else if isWideLandscape && !store.prefs.speedOnly {
                     landscapeLayout(width: geo.size.width)
                 } else {
                     portraitLayout
                 }
             }
+
+            if let toastMessage {
+                VStack {
+                    Spacer()
+                    Text(toastMessage)
+                        .font(.subheadline)
+                        .foregroundStyle(palette.ink)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .background(palette.surface3, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        .padding(.bottom, 120)
+                }
+                .allowsHitTesting(false)
+                .transition(.opacity)
+                .accessibilityAddTraits(.updatesFrequently)
+            }
         }
         .sheet(isPresented: $showStats) {
-            StatsSheetView(store: store)
-                .presentationDetents([.medium, .large])
+            StatsSheetView(
+                store: store,
+                onHistory: {
+                    showStats = false
+                    Task { @MainActor in
+                        try? await Task.sleep(for: .milliseconds(250))
+                        showHistory = true
+                    }
+                },
+                onSettings: {
+                    showStats = false
+                    Task { @MainActor in
+                        try? await Task.sleep(for: .milliseconds(250))
+                        showSettings = true
+                    }
+                }
+            )
+            .presentationDetents([.medium, .large])
         }
         .sheet(isPresented: $showAlert) {
             AlertSheetView(store: store)
@@ -75,7 +122,15 @@ struct LiveView: View {
         }
         .sheet(item: Binding(
             get: { store.activeSummary },
-            set: { if $0 == nil { store.dismissActiveSummary() } }
+            set: { newValue in
+                if newValue == nil && store.activeSummary != nil {
+                    if store.prefs.saveHistory {
+                        store.saveActiveSummary()
+                    } else {
+                        store.dismissActiveSummary()
+                    }
+                }
+            }
         )) { summary in
             TripSummarySheetView(
                 summary: summary,
@@ -89,7 +144,30 @@ struct LiveView: View {
         .fullScreenCover(isPresented: $showHud) {
             HudView(store: store) { showHud = false }
         }
+        .onChange(of: store.prefs.speedOnly) { _, isOn in
+            if isOn {
+                showStats = false
+                showToast(L10n.string("speed_only_hint", default: "Swipe up for stats and controls"))
+            }
+        }
+        .onDisappear {
+            toastTask?.cancel()
+        }
         .preferredColorScheme(.dark)
+    }
+
+    private func showToast(_ message: String) {
+        toastTask?.cancel()
+        withAnimation(.easeInOut(duration: 0.2)) {
+            toastMessage = message
+        }
+        toastTask = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(2.5))
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeInOut(duration: 0.2)) {
+                toastMessage = nil
+            }
+        }
     }
 
     private var portraitLayout: some View {
@@ -100,18 +178,16 @@ struct LiveView: View {
                     .padding(.top, 8)
             }
 
-            if showLocationCard {
-                locationCard
-                    .frame(maxWidth: 520)
-                    .padding(.horizontal, 20)
-                    .padding(.top, 12)
-            }
-
             gaugePager
 
-            if let statusLineText, !store.prefs.speedOnly {
-                statusLine(statusLineText)
-                    .padding(.bottom, 8)
+            if !store.prefs.speedOnly {
+                if isServicesOff {
+                    turnOnLocationLine
+                        .padding(.bottom, 8)
+                } else if let statusLineText {
+                    statusLine(statusLineText)
+                        .padding(.bottom, 8)
+                }
             }
 
             if !store.prefs.speedOnly {
@@ -134,18 +210,15 @@ struct LiveView: View {
     }
 
     private func landscapeLayout(width: CGFloat) -> some View {
-        let railWidth = min(max(240, width * 0.30), 300)
+        let railWidth = min(max(240, width * 0.32), 320)
         return HStack(spacing: 0) {
             VStack(spacing: 0) {
-                if showLocationCard {
-                    locationCard
-                        .padding(.horizontal, 20)
-                        .padding(.top, 12)
-                }
-
                 gaugePager
 
-                if let statusLineText {
+                if isServicesOff {
+                    turnOnLocationLine
+                        .padding(.bottom, 10)
+                } else if let statusLineText {
                     statusLine(statusLineText)
                         .padding(.bottom, 10)
                 }
@@ -164,7 +237,11 @@ struct LiveView: View {
                     settingsButton
                 }
 
-                Spacer()
+                Spacer(minLength: 4)
+
+                sideStats
+
+                Spacer(minLength: 4)
 
                 tripControl
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -193,6 +270,77 @@ struct LiveView: View {
             .padding(18)
             .frame(width: railWidth)
         }
+    }
+
+    private var sideStats: some View {
+        let unit = state.settings.unit
+        let stats = state.tripStats
+        let speedSymbol = SpeedFormatting.unitSymbol(unit)
+        return VStack(spacing: 8) {
+            HStack(spacing: 8) {
+                sideStatTile(
+                    title: L10n.string("stats_max", default: "Max"),
+                    value: stats.maxMps > 0 ? "\(unit.display(stats.maxMps))" : SpeedFormatting.blank,
+                    unit: speedSymbol
+                )
+                sideStatTile(
+                    title: L10n.string("stats_avg", default: "Avg"),
+                    value: stats.avgMps.map { "\(unit.display($0))" } ?? SpeedFormatting.blank,
+                    unit: speedSymbol
+                )
+            }
+            HStack(spacing: 8) {
+                sideStatTile(
+                    title: L10n.string("stats_distance", default: "Distance"),
+                    value: Units.distance(stats.distanceM, unit: unit.distanceUnit).text,
+                    unit: SpeedFormatting.distanceSymbol(unit.distanceUnit)
+                )
+                sideStatTile(
+                    title: L10n.string("stats_moving", default: "Moving"),
+                    value: SpeedFormatting.duration(stats.movingMs),
+                    unit: nil
+                )
+            }
+        }
+    }
+
+    private func sideStatTile(title: String, value: String, unit: String?) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title.uppercased())
+                .font(.caption2.weight(.semibold))
+                .tracking(0.5)
+                .foregroundStyle(palette.muted)
+                .lineLimit(1)
+            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                Text(value)
+                    .font(.headline.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(palette.ink)
+                    .minimumScaleFactor(0.75)
+                    .lineLimit(1)
+                if let unit {
+                    Text(unit)
+                        .font(.caption2)
+                        .foregroundStyle(palette.muted)
+                        .lineLimit(1)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(10)
+        .background(palette.surface1, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+
+    private var turnOnLocationLine: some View {
+        Button {
+            store.openSystemSettings()
+        } label: {
+            Text(L10n.string("gps_turn_on", default: "Turn on location"))
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(palette.amber)
+                .frame(minHeight: 36)
+                .padding(.horizontal, 12)
+        }
+        .buttonStyle(.plain)
     }
 
     private var gaugePager: some View {
@@ -241,6 +389,14 @@ struct LiveView: View {
                             store.prefs.speedOnly = false
                         }
                         showStats = true
+                    }
+                }
+        )
+        .simultaneousGesture(
+            TapGesture()
+                .onEnded {
+                    if store.prefs.speedOnly {
+                        showToast(L10n.string("speed_only_hint", default: "Swipe up for stats and controls"))
                     }
                 }
         )
@@ -454,63 +610,172 @@ struct LiveView: View {
             }
         }
     }
+}
 
-    private var locationCard: some View {
-        let isServicesOff = store.locationAccess == .precise && !store.servicesEnabled
-        let isApprox = store.locationAccess == .approximate
-        let title: String
-        let body: String
-        let actionLabel: String
-        let action: () -> Void
+private struct LocationGateView: View {
+    let access: LocationAccess
+    let canAsk: Bool
+    let unit: SpeedUnit
+    let landscape: Bool
+    let onRequestLocation: () -> Void
+    let onOpenSettings: () -> Void
 
-        if isServicesOff {
-            title = L10n.string("gps_off", default: "Location off")
-            body = L10n.string("gps_turn_on", default: "Turn on location")
-            actionLabel = L10n.string("action_open_settings", default: "Open settings")
-            action = { store.openSystemSettings() }
-        } else if isApprox {
-            title = L10n.string("location_approximate_title", default: "Speed needs precise location")
-            body = L10n.string("location_approximate_text", default: "Approximate location is only accurate to a few kilometres, which is too coarse to measure speed. Choose “Precise Location” in Settings.")
-            actionLabel = L10n.string("action_open_settings", default: "Open settings")
-            action = { store.openSystemSettings() }
-        } else {
-            title = L10n.string("location_denied_title", default: "Speed needs your location")
-            body = L10n.string("location_denied_text", default: "Speedometer reads speed from GPS, so without location it has nothing to show. Your position never leaves this phone.")
-            let canAsk = store.canAskLocation
-            actionLabel = canAsk
-                ? L10n.string("location_allow", default: "Allow location")
-                : L10n.string("action_open_settings", default: "Open settings")
-            action = {
-                if canAsk {
-                    store.requestLocationPermission()
-                } else {
-                    store.openSystemSettings()
+    @Environment(\.speedPalette) private var palette
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var wobble: Double = -1.0
+
+    private var isFirstLaunch: Bool {
+        access == .none && canAsk
+    }
+
+    private var isApproximate: Bool {
+        access == .approximate
+    }
+
+    var body: some View {
+        if landscape {
+            HStack(spacing: 28) {
+                speedPreview
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                ScrollView {
+                    cardContent
+                        .frame(maxWidth: .infinity)
                 }
+                .frame(maxWidth: .infinity)
             }
+            .padding(.horizontal, 28)
+            .padding(.vertical, 16)
+        } else {
+            VStack(spacing: 24) {
+                speedPreview
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                cardContent
+            }
+            .padding(.horizontal, 28)
+            .padding(.vertical, 24)
         }
+    }
 
-        return VStack(alignment: .leading, spacing: 8) {
-            Text(title)
-                .font(.headline)
+    private var speedPreview: some View {
+        let limit: Int = {
+            switch unit {
+            case .kmh: return 80
+            case .mph: return 50
+            case .knots: return 40
+            }
+        }()
+        let speed = Int((Double(limit) * (0.6 + 0.06 * wobble)).rounded())
+        let limitMps = unit.toMps(Double(limit))
+        let scale = GaugeScale.forSpeeds(unit: unit, recentMaxMps: 0.0, limitMps: limitMps)
+        let fraction = scale.fraction(unit.toMps(Double(speed)))
+        let limitFrac = scale.fraction(limitMps)
+
+        return VStack(spacing: 16) {
+            Spacer(minLength: 8)
+            Text("\(speed)")
+                .font(.system(size: 132, weight: .medium).monospacedDigit())
+                .minimumScaleFactor(0.45)
+                .lineLimit(1)
                 .foregroundStyle(palette.ink)
+            Text(SpeedFormatting.unitSymbol(unit).uppercased())
+                .font(.title3.weight(.semibold))
+                .tracking(1.2)
+                .foregroundStyle(palette.amber)
 
-            Text(body)
-                .font(.footnote)
-                .foregroundStyle(palette.muted)
-
-            Button(action: action) {
-                Text(actionLabel)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(palette.onAmber)
-                    .padding(.horizontal, 16)
-                    .frame(minHeight: 40)
-                    .background(palette.amber, in: Capsule())
+            GeometryReader { barGeo in
+                ZStack(alignment: .leading) {
+                    Capsule()
+                        .fill(palette.track)
+                        .frame(height: 8)
+                    Capsule()
+                        .fill(palette.amber)
+                        .frame(width: max(0, barGeo.size.width * fraction), height: 8)
+                    RoundedRectangle(cornerRadius: 2)
+                        .fill(palette.ink)
+                        .frame(width: 3, height: 18)
+                        .offset(x: max(0, min(barGeo.size.width - 3, barGeo.size.width * limitFrac - 1.5)))
+                }
+                .frame(height: 18)
             }
-            .buttonStyle(.plain)
+            .frame(maxWidth: 200, maxHeight: 18)
+            .padding(.top, 8)
+            Spacer(minLength: 8)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .background(palette.surface1, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(palette.amber.opacity(0.4), lineWidth: 1))
+        .accessibilityHidden(true)
+        .onAppear {
+            guard !reduceMotion else {
+                wobble = 0.0
+                return
+            }
+            withAnimation(.easeInOut(duration: 2.6).repeatForever(autoreverses: true)) {
+                wobble = 1.0
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var cardContent: some View {
+        VStack(spacing: 12) {
+            if isFirstLaunch {
+                Text(L10n.string("location_intro", default: "Your speed, from GPS.\nNothing leaves your phone."))
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(palette.ink)
+                    .multilineTextAlignment(.center)
+                    .padding(.bottom, 8)
+
+                Button(action: onRequestLocation) {
+                    Text(L10n.string("location_allow", default: "Allow location"))
+                        .font(.headline)
+                        .foregroundStyle(palette.onAmber)
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .background(palette.amber, in: Capsule())
+                }
+                .buttonStyle(.plain)
+
+                Text(L10n.string("location_fine_print", default: "Free and open source · No ads · No account"))
+                    .font(.caption)
+                    .foregroundStyle(palette.muted)
+                    .multilineTextAlignment(.center)
+            } else {
+                Text(
+                    isApproximate
+                        ? L10n.string("location_approximate_title", default: "Speed needs precise location")
+                        : L10n.string("location_denied_title", default: "Speed needs your location")
+                )
+                .font(.title2.weight(.semibold))
+                .foregroundStyle(palette.ink)
+                .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
+
+                Text(
+                    isApproximate
+                        ? L10n.string("location_approximate_text", default: "Approximate location is only accurate to a few kilometres, which is too coarse to measure speed. Choose “Precise Location” in Settings.")
+                        : L10n.string("location_denied_text", default: "Speedometer reads speed from GPS, so without location it has nothing to show. Your position never leaves this phone.")
+                )
+                .font(.subheadline)
+                .foregroundStyle(palette.muted)
+                .multilineTextAlignment(.center)
+                .padding(.bottom, 6)
+
+                Button(action: onRequestLocation) {
+                    Text(L10n.string("action_try_again", default: "Try again"))
+                        .font(.headline)
+                        .foregroundStyle(palette.onAmber)
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .background(palette.amber, in: Capsule())
+                }
+                .buttonStyle(.plain)
+
+                Button(action: onOpenSettings) {
+                    Text(L10n.string("action_open_settings", default: "Open settings"))
+                        .font(.headline)
+                        .foregroundStyle(palette.ink)
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .overlay(Capsule().strokeBorder(palette.line, lineWidth: 1.5))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .frame(maxWidth: 420)
     }
 }

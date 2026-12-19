@@ -35,14 +35,19 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    Picker(L10n.string("settings_units", default: "Units"), selection: Binding(
-                        get: { store.state.settings.unit },
-                        set: { store.setUnit($0) }
-                    )) {
-                        ForEach(SpeedUnit.allCases, id: \.self) { unit in
-                            Text(SpeedFormatting.unitSymbol(unit)).tag(unit)
+                Section(L10n.string("settings_display", default: "Display")) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Picker(L10n.string("settings_units", default: "Units"), selection: Binding(
+                            get: { store.state.settings.unit },
+                            set: { store.setUnit($0) }
+                        )) {
+                            ForEach(SpeedUnit.allCases, id: \.self) { unit in
+                                Text(SpeedFormatting.unitSymbol(unit)).tag(unit)
+                            }
                         }
+                        Text(L10n.string("settings_gps_note", default: "GPS speed is usually a little lower than your car's speedometer — car speedometers read high by design."))
+                            .font(.caption)
+                            .foregroundStyle(palette.muted)
                     }
 
                     Picker(L10n.string("settings_gauge_style", default: "Gauge style"), selection: Binding(
@@ -51,18 +56,6 @@ struct SettingsView: View {
                     )) {
                         ForEach(GaugeStyle.allCases) { style in
                             Text(style.localizedName).tag(style)
-                        }
-                    }
-
-                    Toggle(isOn: Binding(
-                        get: { store.prefs.trueBlack },
-                        set: { store.prefs.trueBlack = $0 }
-                    )) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(L10n.string("settings_true_black", default: "True black"))
-                            Text(L10n.string("settings_true_black_summary", default: "Pure black background, easy on OLED at night"))
-                                .font(.caption)
-                                .foregroundStyle(palette.muted)
                         }
                     }
 
@@ -79,6 +72,18 @@ struct SettingsView: View {
                     }
 
                     Toggle(isOn: Binding(
+                        get: { store.prefs.trueBlack },
+                        set: { store.prefs.trueBlack = $0 }
+                    )) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L10n.string("settings_true_black", default: "True black"))
+                            Text(L10n.string("settings_true_black_summary", default: "Pure black background, easy on OLED at night"))
+                                .font(.caption)
+                                .foregroundStyle(palette.muted)
+                        }
+                    }
+
+                    Toggle(isOn: Binding(
                         get: { store.prefs.hudBoost },
                         set: { store.prefs.hudBoost = $0 }
                     )) {
@@ -89,18 +94,13 @@ struct SettingsView: View {
                                 .foregroundStyle(palette.muted)
                         }
                     }
-                } header: {
-                    Text(L10n.string("settings_display", default: "Display"))
-                } footer: {
-                    Text(L10n.string("settings_gps_note", default: "GPS speed is usually a little lower than your car's speedometer — car speedometers read high by design."))
-                        .foregroundStyle(palette.muted)
                 }
 
-                Section(L10n.string("settings_alert", default: "Speed alert")) {
+                Section(L10n.string("settings_driving", default: "Driving")) {
                     Button { showAlertSheet = true } label: {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(L10n.string("alert_ruler", default: "Speed limit"))
+                                Text(L10n.string("settings_alert", default: "Speed alert"))
                                     .foregroundStyle(palette.ink)
                                 Text(alertSummaryText)
                                     .font(.caption)
@@ -115,32 +115,6 @@ struct SettingsView: View {
                     }
                     .buttonStyle(.plain)
 
-                    Toggle(isOn: Binding(
-                        get: { store.state.settings.alertVibrate },
-                        set: { store.setAlertVibrate($0) }
-                    )) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(L10n.string("alert_vibrate", default: "Vibrate"))
-                            Text(L10n.string("alert_vibrate_summary", default: "Two short pulses when you go over"))
-                                .font(.caption)
-                                .foregroundStyle(palette.muted)
-                        }
-                    }
-
-                    Toggle(isOn: Binding(
-                        get: { store.state.settings.alertChime },
-                        set: { store.setAlertChime($0) }
-                    )) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(L10n.string("alert_chime", default: "Chime"))
-                            Text(L10n.string("alert_chime_summary", default: "A soft tone, plays over music"))
-                                .font(.caption)
-                                .foregroundStyle(palette.muted)
-                        }
-                    }
-                }
-
-                Section(L10n.string("settings_driving", default: "Driving")) {
                     Toggle(isOn: Binding(
                         get: { store.state.settings.autoTrip },
                         set: { store.setAutoTrip($0) }
@@ -185,6 +159,11 @@ struct SettingsView: View {
                             .foregroundStyle(palette.muted)
                             .padding(.vertical, 2)
 
+                        Text(L10n.format("settings_version", default: "Version %@", versionText))
+                            .font(.subheadline)
+                            .foregroundStyle(palette.muted)
+                            .monospacedDigit()
+
                         HStack {
                             Text(L10n.string("settings_license", default: "License"))
                             Spacer()
@@ -212,10 +191,6 @@ struct SettingsView: View {
                                 .foregroundStyle(palette.muted)
                         }
                     }
-
-                    Text(L10n.format("settings_version", default: "Version %@", versionText))
-                        .foregroundStyle(palette.muted)
-                        .monospacedDigit()
                 }
             }
             .tint(palette.amber)

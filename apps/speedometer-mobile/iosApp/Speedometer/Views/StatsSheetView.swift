@@ -4,6 +4,8 @@ import UIKit
 
 struct StatsSheetView: View {
     let store: SpeedStore
+    var onHistory: (() -> Void)? = nil
+    var onSettings: (() -> Void)? = nil
     @Environment(\.speedPalette) private var palette
     @Environment(\.dismiss) private var dismiss
 
@@ -106,6 +108,30 @@ struct StatsSheetView: View {
             .navigationTitle(L10n.string("stats_title", default: "This trip"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                if onHistory != nil || onSettings != nil {
+                    ToolbarItemGroup(placement: .topBarLeading) {
+                        if let onHistory {
+                            Button {
+                                dismiss()
+                                onHistory()
+                            } label: {
+                                Image(systemName: "clock.arrow.circlepath")
+                                    .foregroundStyle(palette.ink)
+                            }
+                            .accessibilityLabel(L10n.string("stats_history", default: "History"))
+                        }
+                        if let onSettings {
+                            Button {
+                                dismiss()
+                                onSettings()
+                            } label: {
+                                Image(systemName: "gearshape")
+                                    .foregroundStyle(palette.ink)
+                            }
+                            .accessibilityLabel(L10n.string("stats_settings", default: "Settings"))
+                        }
+                    }
+                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L10n.string("action_done", default: "Done")) { dismiss() }
                         .foregroundStyle(palette.amber)

@@ -69,9 +69,9 @@ struct TripSummarySheetView: View {
                         tile(L10n.string("stats_max", default: "Max"),
                              "\(unit.display(summary.maxMps)) \(SpeedFormatting.unitSymbol(unit))",
                              valueColor: summary.overLimitMs > 0 ? palette.red : nil)
-                        if let altitudeRangeText {
-                            tile(L10n.string("summary_altitude", default: "Altitude"), altitudeRangeText)
-                        }
+                        tile(L10n.string("summary_altitude", default: "Altitude"),
+                             altitudeRangeText ?? SpeedFormatting.blank,
+                             valueColor: altitudeRangeText == nil ? palette.dim : nil)
                         if summary.overLimitMs > 0 {
                             tile(L10n.string("chart_legend_over", default: "Over the limit"),
                                  SpeedFormatting.duration(summary.overLimitMs),
@@ -98,6 +98,27 @@ struct TripSummarySheetView: View {
                             }
                             .foregroundStyle(palette.onAmber)
                             .padding(.top, 4)
+                        } else if summary.isTrivial {
+                            HStack(spacing: 12) {
+                                Button(action: onSave) {
+                                    Text(L10n.string("summary_save", default: "Save"))
+                                        .font(.headline)
+                                        .frame(maxWidth: .infinity, minHeight: 50)
+                                        .background(palette.surface2, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                }
+                                .foregroundStyle(palette.ink)
+
+                                Button(role: .destructive) {
+                                    confirmDiscard = true
+                                } label: {
+                                    Text(L10n.string("summary_discard", default: "Discard"))
+                                        .font(.headline)
+                                        .frame(maxWidth: .infinity, minHeight: 50)
+                                        .background(palette.amber, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                }
+                                .foregroundStyle(palette.onAmber)
+                            }
+                            .padding(.top, 4)
                         } else {
                             HStack(spacing: 12) {
                                 Button(role: .destructive) {
@@ -108,7 +129,7 @@ struct TripSummarySheetView: View {
                                         .frame(maxWidth: .infinity, minHeight: 50)
                                         .background(palette.surface2, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                                 }
-                                .foregroundStyle(summary.isTrivial ? palette.amber : palette.red)
+                                .foregroundStyle(palette.red)
 
                                 Button(action: onSave) {
                                     Text(L10n.string("summary_save", default: "Save"))
@@ -178,12 +199,16 @@ struct TripSummarySheetView: View {
                 Text(L10n.string("summary_confirm_body", default: "It will be gone from this phone. This can't be undone."))
             }
         }
+        .interactiveDismissDisabled(showSaveActions && historyEnabled)
         .preferredColorScheme(.dark)
     }
 
     private var chartLegend: some View {
         HStack(spacing: 14) {
             legendItem(color: palette.amber, label: L10n.string("chart_legend_speed", default: "Speed"))
+            if summary.series.count >= 2 {
+                legendItem(color: palette.amber.opacity(0.28), label: L10n.string("chart_legend_range", default: "Range"))
+            }
             if let limit = summary.limitMps, limit > 0 {
                 legendItem(color: palette.red.opacity(0.75), label: L10n.string("chart_legend_limit", default: "Limit"), dashed: true)
             }
@@ -302,11 +327,31 @@ struct TripSpeedChart: View {
             }
 
             guard points.count >= 2 else { return }
+            let plotHeight = size.height - 20
+            func pointX(_ offsetMs: Int64) -> CGFloat {
+                CGFloat(Double(offsetMs) / span) * size.width
+            }
+            func pointY(_ mps: Double) -> CGFloat {
+                size.height - CGFloat(min(1.0, mps / peakMps)) * plotHeight - 10
+            }
+
+            // Min..Max range band
+            var band = Path()
+            for (idx, p) in points.enumerated() {
+                let pt = CGPoint(x: pointX(p.offsetMs), y: pointY(p.maxMps))
+                if idx == 0 { band.move(to: pt) } else { band.addLine(to: pt) }
+            }
+            for p in points.reversed() {
+                band.addLine(to: CGPoint(x: pointX(p.offsetMs), y: pointY(p.minMps)))
+            }
+            band.closeSubpath()
+            context.fill(band, with: .color(palette.amber.opacity(0.14)))
+
             var line = Path()
             var area = Path()
             for (idx, p) in points.enumerated() {
-                let x = CGFloat(Double(p.offsetMs) / span) * size.width
-                let y = size.height - CGFloat(min(1.0, p.maxMps / peakMps)) * (size.height - 20) - 10
+                let x = pointX(p.offsetMs)
+                let y = pointY(p.meanMps)
                 if idx == 0 {
                     line.move(to: CGPoint(x: x, y: y))
                     area.move(to: CGPoint(x: x, y: size.height))
@@ -317,17 +362,25 @@ struct TripSpeedChart: View {
                 }
             }
             if let last = points.last {
-                let lx = CGFloat(Double(last.offsetMs) / span) * size.width
-                area.addLine(to: CGPoint(x: lx, y: size.height))
+                area.addLine(to: CGPoint(x: pointX(last.offsetMs), y: size.height))
             }
             area.closeSubpath()
             context.fill(area, with: .color(palette.amber.opacity(0.18)))
             context.stroke(line, with: .color(palette.amber), style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
 
+            // Color line segments inside over-limit spans in red
+            for seg in summary.overLimit {
+                let x1 = pointX(seg.startOffsetMs)
+                let x2 = max(x1 + 1, pointX(seg.endOffsetMs))
+                var segContext = context
+                segContext.clip(to: Path(CGRect(x: x1, y: 0, width: x2 - x1, height: size.height)))
+                segContext.stroke(line, with: .color(palette.red), style: StrokeStyle(lineWidth: 2.2, lineCap: .round, lineJoin: .round))
+            }
+
             // Peak dot
             if let maxAt = summary.maxAtOffsetMs {
-                let mx = CGFloat(Double(maxAt) / span) * size.width
-                let my = size.height - CGFloat(min(1.0, summary.maxMps / peakMps)) * (size.height - 20) - 10
+                let mx = pointX(maxAt)
+                let my = pointY(summary.maxMps)
                 let dot = Path(ellipseIn: CGRect(x: mx - 4, y: my - 4, width: 8, height: 8))
                 context.fill(dot, with: .color(palette.ink))
             }
@@ -378,6 +431,7 @@ struct HistoryView: View {
     @Environment(\.speedPalette) private var palette
     @Environment(\.dismiss) private var dismiss
     @State private var selectedTrip: StoredTrip?
+    @State private var pendingDeleteTrip: StoredTrip?
     @State private var confirmClear = false
 
     private var unit: SpeedUnit { store.state.settings.unit }
@@ -441,8 +495,8 @@ struct HistoryView: View {
                             .listRowBackground(palette.surface1)
                         }
                         .onDelete { offsets in
-                            for idx in offsets {
-                                store.deleteTrip(id: store.trips[idx].id)
+                            if let idx = offsets.first, store.trips.indices.contains(idx) {
+                                pendingDeleteTrip = store.trips[idx]
                             }
                         }
                     }
@@ -475,6 +529,26 @@ struct HistoryView: View {
                     store.deleteAllTrips()
                 }
                 Button(L10n.string("summary_keep", default: "Keep"), role: .cancel) {}
+            } message: {
+                Text(L10n.string("summary_confirm_body", default: "It will be gone from this phone. This can't be undone."))
+            }
+            .confirmationDialog(
+                L10n.string("summary_delete_title", default: "Delete this trip?"),
+                isPresented: Binding(
+                    get: { pendingDeleteTrip != nil },
+                    set: { if !$0 { pendingDeleteTrip = nil } }
+                ),
+                titleVisibility: .visible
+            ) {
+                Button(L10n.string("summary_delete", default: "Delete"), role: .destructive) {
+                    if let trip = pendingDeleteTrip {
+                        store.deleteTrip(id: trip.id)
+                    }
+                    pendingDeleteTrip = nil
+                }
+                Button(L10n.string("summary_keep", default: "Keep"), role: .cancel) {
+                    pendingDeleteTrip = nil
+                }
             } message: {
                 Text(L10n.string("summary_confirm_body", default: "It will be gone from this phone. This can't be undone."))
             }

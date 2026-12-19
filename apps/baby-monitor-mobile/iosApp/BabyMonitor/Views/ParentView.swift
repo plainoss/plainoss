@@ -658,20 +658,16 @@ private struct StopOfferBanner: View {
                 }
                 .buttonStyle(.plain)
 
-                TimelineView(.periodic(from: .now, by: 0.1)) { context in
-                    let nowMsVal = Int64(context.date.timeIntervalSince1970 * 1_000)
-                    let fraction = max(0, min(1, Double(offer.offerUntilMs - nowMsVal) / Double(AppModel.stopOfferDurationMs)))
-                    GeometryReader { geo in
-                        ZStack(alignment: .leading) {
-                            Capsule()
-                                .fill(palette.muted.opacity(0.2))
-                            Capsule()
-                                .fill(palette.accent)
-                                .frame(width: geo.size.width * fraction)
-                        }
-                    }
-                    .frame(maxWidth: 240, maxHeight: 3)
+                let endDate = Date(timeIntervalSince1970: Double(offer.offerUntilMs) / 1_000)
+                let startDate = Date(timeIntervalSince1970: Double(offer.offerUntilMs - AppModel.stopOfferDurationMs) / 1_000)
+                ProgressView(timerInterval: startDate...endDate, countsDown: true) {
+                    EmptyView()
+                } currentValueLabel: {
+                    EmptyView()
                 }
+                .progressViewStyle(.linear)
+                .tint(palette.accent)
+                .frame(maxWidth: 240, maxHeight: 3)
             }
         }
         .frame(maxWidth: .infinity)

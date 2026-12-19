@@ -1,4 +1,5 @@
 import AVFoundation
+import os
 import SwiftUI
 import UIKit
 
@@ -13,6 +14,7 @@ final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
     private var lastCode: String?
     private var lastCodeAt = Date.distantPast
     private var disposed = false
+    private let disposedLock = OSAllocatedUnfairLock(initialState: false)
     private var observers: [NSObjectProtocol] = []
 
     init(onCode: @escaping (String) -> Void) {
@@ -58,7 +60,9 @@ final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
         setNeedsLayout()
 
         nonisolated(unsafe) let captureSession = session
+        let disposedLock = self.disposedLock
         sessionQueue.async { [weak self] in
+            if disposedLock.withLock({ $0 }) { return }
             guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back)
                 ?? AVCaptureDevice.default(for: .video),
                   let input = try? AVCaptureDeviceInput(device: device) else {
@@ -90,6 +94,7 @@ final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
             }
             output.metadataObjectTypes = output.availableMetadataObjectTypes.contains(.qr) ? [.qr] : []
             captureSession.commitConfiguration()
+            if disposedLock.withLock({ $0 }) { return }
             nonisolated(unsafe) let configuredDevice = device
             Task { @MainActor [weak self] in
                 guard let self, !self.disposed, let layer = self.previewLayer else { return }
@@ -167,6 +172,7 @@ final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
 
     func dispose() {
         disposed = true
+        disposedLock.withLock { $0 = true }
         rotationObservation?.invalidate()
         rotationObservation = nil
         rotationCoordinator = nil

@@ -50,7 +50,7 @@ public final class IosLocationFeed: NSObject, CLLocationManagerDelegate {
     }
 
     public func refreshServicesEnabled() {
-        Task.detached(priority: .utility) { [weak self] in
+        Task.detached(priority: .userInitiated) { [weak self] in
             let enabled = CLLocationManager.locationServicesEnabled()
             await MainActor.run {
                 guard let self else { return }

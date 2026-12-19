@@ -11,16 +11,31 @@ struct AlertSheetView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 22) {
-                VStack(spacing: 6) {
-                    Text(currentLimit.map { "\($0)" } ?? L10n.string("settings_alert_off", default: "Off"))
-                        .font(.system(size: 64, weight: .semibold).monospacedDigit())
+            VStack(spacing: 18) {
+                Toggle(isOn: Binding(
+                    get: { currentLimit != nil },
+                    set: { enabled in
+                        store.setLimitInUnit(enabled ? unit.defaultLimit : nil)
+                    }
+                )) {
+                    Text(L10n.string("alert_ruler", default: "Speed limit"))
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(palette.ink)
+                }
+                .tint(palette.amber)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+                .background(palette.surface1, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+
+                VStack(spacing: 4) {
+                    Text(currentLimit.map { "\($0)" } ?? L10n.string("alert_off", default: "Off"))
+                        .font(.system(size: 62, weight: .semibold).monospacedDigit())
                         .foregroundStyle(currentLimit != nil ? palette.amber : palette.muted)
                     Text(SpeedFormatting.unitSymbol(unit).uppercased())
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(palette.muted)
                 }
-                .padding(.top, 12)
+                .padding(.top, 4)
 
                 Slider(
                     value: Binding(
@@ -32,6 +47,8 @@ struct AlertSheetView: View {
                 )
                 .tint(palette.amber)
                 .padding(.horizontal, 8)
+                .disabled(currentLimit == nil)
+                .opacity(currentLimit == nil ? 0.45 : 1.0)
 
                 HStack(spacing: 12) {
                     stepButton(label: "−5") { store.stepLimit(-5) }
@@ -40,43 +57,43 @@ struct AlertSheetView: View {
                     stepButton(label: "+5") { store.stepLimit(5) }
                 }
 
-                if currentLimit != nil {
-                    Button(role: .destructive) {
-                        store.setLimitInUnit(nil)
-                    } label: {
-                        Text(L10n.string("alert_off", default: "Off"))
-                            .font(.body.weight(.semibold))
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                            .background(palette.surface2, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    }
-                    .foregroundStyle(palette.red)
-                }
-
                 VStack(spacing: 0) {
-                    Toggle(
-                        L10n.string("alert_vibrate", default: "Vibrate"),
-                        isOn: Binding(
-                            get: { store.state.settings.alertVibrate },
-                            set: { store.setAlertVibrate($0) }
-                        )
-                    )
+                    Toggle(isOn: Binding(
+                        get: { store.state.settings.alertVibrate },
+                        set: { store.setAlertVibrate($0) }
+                    )) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L10n.string("alert_vibrate", default: "Vibrate"))
+                                .font(.body.weight(.medium))
+                                .foregroundStyle(palette.ink)
+                            Text(L10n.string("alert_vibrate_summary", default: "Two short pulses when you go over"))
+                                .font(.caption)
+                                .foregroundStyle(palette.muted)
+                        }
+                    }
                     .padding(14)
 
                     Divider().overlay(palette.line)
 
-                    Toggle(
-                        L10n.string("alert_chime", default: "Chime"),
-                        isOn: Binding(
-                            get: { store.state.settings.alertChime },
-                            set: { store.setAlertChime($0) }
-                        )
-                    )
+                    Toggle(isOn: Binding(
+                        get: { store.state.settings.alertChime },
+                        set: { store.setAlertChime($0) }
+                    )) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L10n.string("alert_chime", default: "Chime"))
+                                .font(.body.weight(.medium))
+                                .foregroundStyle(palette.ink)
+                            Text(L10n.string("alert_chime_summary", default: "A soft tone, plays over music"))
+                                .font(.caption)
+                                .foregroundStyle(palette.muted)
+                        }
+                    }
                     .padding(14)
                 }
                 .tint(palette.amber)
                 .background(palette.surface1, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
 
-                Spacer()
+                Spacer(minLength: 0)
             }
             .padding(16)
             .background(palette.sheet)

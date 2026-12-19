@@ -80,6 +80,7 @@ public final class SpeedStore {
         isForeground = true
         locationAccess = locationFeed.access
         servicesEnabled = locationFeed.servicesEnabled
+        locationFeed.refreshServicesEnabled()
         updateIdleTimer()
         if locationAccess != .none {
             locationFeed.startUpdating()

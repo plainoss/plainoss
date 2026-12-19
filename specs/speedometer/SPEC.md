@@ -141,13 +141,13 @@ Dark-only UI for night driving readability:
 
 Both platforms provide:
 
-1. **Live screen:** 4 swipeable gauges (**Numeral**, **Dial** 270°, **Tape**, **Ambient**), GPS pill (Searching / Weak / ±N m), unit chip (km/h → mph → kn), limit bar & alert banner (`+N over`, pulsing edge), trip controls (Start / Pause / Resume / Stop), quick access to HUD, History, and Settings.
-2. **Stats sheet:** 90-second sparkline, max (long-press to reset), moving average, trip distance, moving time, altitude, heading, odometer, "Speed only" toggle.
-3. **Alert sheet:** Ruler dial to pick limit, ± buttons, turn off, vibrate & chime toggles.
-4. **HUD screen:** Full-screen black, full-brightness boost (optional), horizontally mirrored digits, tap to show Exit & mirror toggle, double-tap to mirror, one-time hint.
-5. **Trip summary, history & detail:** Speed-over-time chart (peak marker, over-limit shading), distance/duration/average/max/altitude stats, newest 50 trips, delete/clear, checkpoint recovery.
-6. **Settings:** Unit, true black, keep screen on, HUD brightness boost, auto trip, auto pause, save history, alert toggles, privacy summary.
-7. **Location onboarding / recovery:** In-place intro card before first request; denied / approximate-only recovery card with Open Settings.
+1. **Live screen:** 4 swipeable gauges (**Numeral**, **Dial** 270°, **Tape**, **Ambient**), GPS pill (Searching / Weak / ±N m / Location off), inline status line (Finding satellites / GPS signal lost), unit chip (km/h → mph → kn), tappable limit bar & alert banner (`+N over`, pulsing edge), trip controls, swipe-up gesture for Stats, quick access to HUD, History, and Settings. On wide landscape viewports (landscape phones and iPads), both platforms switch to a balanced horizontal layout with the gauge primary and controls in a side rail.
+2. **Stats sheet:** Trip status badge (Rec / Paused / Auto / Off), 90-second sparkline with limit header, max (long-press to reset with haptic feedback), moving average, trip distance, moving time, altitude, heading (dimmed when stale), odometer, "Speed only" toggle.
+3. **Alert sheet:** Speed limit control (`RulerDial` on Android; native `Slider` + on/off `Toggle` on iOS), ± buttons, turn off, vibrate & chime toggles with summaries.
+4. **HUD screen:** Full-screen black with screen-on lock (`FLAG_KEEP_SCREEN_ON` / `isIdleTimerDisabled`), full-brightness boost (optional), horizontally mirrored digits, optional limit bar, tap to show Exit & mirror toggle (subtle resting alpha on iOS), double-tap to mirror with brief toast, one-time 2-line hint.
+5. **Trip summary, history & detail:** Speed-over-time chart (peak marker, over-limit shading, legend), distance/duration/average/max/altitude-range stats, trivial-trip warning, discard/delete confirmations, history-off notice & banner, mini sparkline per row with red max-speed highlight when over limit, newest 50 trips, delete/clear (pluralized count confirmation), on-device note, checkpoint recovery.
+6. **Settings:** Unit (with GPS-vs-car note), gauge style picker, true black, keep screen on, HUD brightness boost, auto trip, auto pause, save history, dynamic alert summary & toggles, expandable About / privacy / license / source rows.
+7. **Location onboarding / recovery:** In-place intro card before first request; denied / approximate-only / system-location-off recovery card with Open Settings.
 
 ### Intentional Platform Exceptions
 
@@ -157,10 +157,15 @@ Both platforms provide:
   - **Foreground location service (`TripService`) & notification:** keeps measuring while Float or a trip runs in the background (with Stop/Open actions; auto-stops after 30 min auto-paused without Float).
   - **Satellite counts:** reported via Android `GnssStatus` in the GPS pill.
   - **HUD activity:** dedicated `HudActivity` for brightness and window isolation.
+  - **Trip summary `saved` state:** Android shows an inline "Saved" confirmation state after tapping Save; iOS saves and dismisses the modal sheet directly back to Live.
+  - **Main Live trip controls:** `SpeedViewModel.toggleTrip()` currently exposes Start/Stop on Android's Live screen (`SpeedSession` and PiP already support `pauseTrip()`/`resumeTrip()`).
 - **iOS-only / iOS differences:**
   - No Float overlay, no PiP, no background location service (`NSLocationWhenInUseUsageDescription` only). Trips record while the app is open and checkpoint when moving to background.
   - Core Location does not provide satellite counts; GPS pill shows `Searching` without counts.
-  - HUD is presented full-screen inside the SwiftUI app with `UIScreen.brightness` boost (restored on exit).
+  - Live dock exposes Start / Pause / Resume / Stop directly (using `SpeedActions.pauseTrip`/`resumeTrip`).
+  - Alert sheet uses a native SwiftUI `Slider` + on/off `Toggle` + ±1/±5 steppers instead of Android's custom `RulerDial`.
+  - Navigation uses native iOS modal `.sheet`, `.confirmationDialog`, and swipe-to-delete patterns (in addition to an in-sheet Delete button inside trip detail).
+  - HUD is presented full-screen inside the SwiftUI app with `UIScreen.brightness` boost (restored on exit/background) and `UIApplication.shared.isIdleTimerDisabled = true` while active.
   - Alert chime is a generated 44.1 kHz 16-bit mono WAV (two short 880 Hz beeps with soft edges) played via `AVAudioSession` playback with `.duckOthers` and `.mixWithOthers`, paired with `UINotificationFeedbackGenerator(.warning)`.
   - iOS 26+ uses native Liquid Glass chrome via `PlainOssUI` (`packages/ios-foundation`); iOS 17–25 uses translucent dark material fallbacks.
 

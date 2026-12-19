@@ -1,5 +1,6 @@
 import SwiftUI
 import SpeedometerCore
+import UIKit
 
 struct StatsSheetView: View {
     let store: SpeedStore
@@ -9,10 +10,29 @@ struct StatsSheetView: View {
     private var state: SpeedState { store.state }
     private var unit: SpeedUnit { state.settings.unit }
 
+    private var tripBadge: (label: String, color: Color, dot: Bool) {
+        switch state.trip.status {
+        case .recording:
+            if state.autoPaused {
+                return (L10n.string("stats_badge_paused", default: "Paused"), palette.amber, false)
+            }
+            return (L10n.string("stats_badge_recording", default: "Rec"), palette.red, true)
+        case .paused:
+            return (L10n.string("stats_badge_paused", default: "Paused"), palette.amber, false)
+        case .idle:
+            if state.settings.autoTrip {
+                return (L10n.string("stats_badge_auto", default: "Auto"), palette.teal, false)
+            }
+            return (L10n.string("stats_badge_off", default: "Off"), palette.muted, false)
+        }
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
+                    statusHeader
+
                     sparklineCard
 
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
@@ -24,6 +44,7 @@ struct StatsSheetView: View {
                             hint: L10n.string("stats_max_hold", default: "Max · hold")
                         )
                         .onLongPressGesture {
+                            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
                             store.resetMax()
                         }
 
@@ -52,12 +73,13 @@ struct StatsSheetView: View {
                         statTile(
                             title: L10n.string("stats_heading", default: "Heading"),
                             value: state.headingDeg.map { SpeedFormatting.heading($0) }
-                                ?? SpeedFormatting.blank
+                                ?? SpeedFormatting.blank,
+                            valueColor: state.headingStale ? palette.dim : nil
                         )
                     }
 
                     statTile(
-                        title: L10n.string("stats_odometer", default: "Odometer"),
+                        title: L10n.string("stats_odometer", default: "Odometer · never resets"),
                         value: SpeedFormatting.distance(state.odometerM, unit: unit.distanceUnit)
                     )
 
@@ -69,7 +91,7 @@ struct StatsSheetView: View {
                             Text(L10n.string("stats_speed_only", default: "Speed only"))
                                 .font(.body.weight(.medium))
                                 .foregroundStyle(palette.ink)
-                            Text(L10n.string("stats_speed_only_summary", default: "Hide everything except the speed"))
+                            Text(L10n.string("stats_speed_only_summary", default: "Hide everything but the number"))
                                 .font(.caption)
                                 .foregroundStyle(palette.muted)
                         }
@@ -81,7 +103,7 @@ struct StatsSheetView: View {
                 .padding(16)
             }
             .background(palette.sheet)
-            .navigationTitle(L10n.string("stats_title", default: "Stats"))
+            .navigationTitle(L10n.string("stats_title", default: "This trip"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -93,14 +115,50 @@ struct StatsSheetView: View {
         .preferredColorScheme(.dark)
     }
 
+    private var statusHeader: some View {
+        let badge = tripBadge
+        return HStack(spacing: 8) {
+            HStack(spacing: 6) {
+                if badge.dot {
+                    Circle()
+                        .fill(badge.color)
+                        .frame(width: 7, height: 7)
+                }
+                Text(badge.label.uppercased())
+                    .font(.caption2.weight(.bold))
+                    .tracking(0.6)
+                    .foregroundStyle(badge.color)
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(badge.color.opacity(0.14), in: Capsule())
+
+            if state.trip.status != .idle {
+                Text(SpeedFormatting.duration(state.tripStats.elapsedMs))
+                    .font(.subheadline.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(palette.muted)
+            }
+
+            Spacer()
+        }
+    }
+
     private var sparklineCard: some View {
         let points = state.recent.points
         let peak = max(state.recent.peakMps, state.settings.limitMps ?? 0.0, 10.0)
         return VStack(alignment: .leading, spacing: 8) {
-            HStack {
+            HStack(spacing: 8) {
                 Text(L10n.string("stats_last_90s", default: "Last 90 seconds"))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(palette.muted)
+                if let limit = state.settings.limitInUnit {
+                    Text("·")
+                        .font(.caption)
+                        .foregroundStyle(palette.dim)
+                    Text(L10n.format("stats_limit", default: "limit %@", "\(limit) \(SpeedFormatting.unitSymbol(unit))"))
+                        .font(.caption.weight(.medium).monospacedDigit())
+                        .foregroundStyle(palette.red.opacity(0.85))
+                }
                 Spacer()
                 Text("\(unit.display(state.recent.peakMps)) \(SpeedFormatting.unitSymbol(unit))")
                     .font(.caption.weight(.semibold).monospacedDigit())
@@ -145,7 +203,7 @@ struct StatsSheetView: View {
         .background(palette.surface1, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
-    private func statTile(title: String, value: String, hint: String? = nil) -> some View {
+    private func statTile(title: String, value: String, hint: String? = nil, valueColor: Color? = nil) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title.uppercased())
                 .font(.caption2.weight(.semibold))
@@ -153,7 +211,7 @@ struct StatsSheetView: View {
                 .foregroundStyle(palette.muted)
             Text(value)
                 .font(.title3.weight(.semibold).monospacedDigit())
-                .foregroundStyle(palette.ink)
+                .foregroundStyle(valueColor ?? palette.ink)
                 .minimumScaleFactor(0.7)
                 .lineLimit(1)
             if let hint {

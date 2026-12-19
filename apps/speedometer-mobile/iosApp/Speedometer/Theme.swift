@@ -100,6 +100,15 @@ public enum GaugeStyle: String, CaseIterable, Identifiable, Sendable, Codable {
     case ambient = "Ambient"
 
     public var id: String { rawValue }
+
+    public var localizedName: String {
+        switch self {
+        case .numeral: L10n.string("gauge_numeral", default: "Numeral")
+        case .dial: L10n.string("gauge_dial", default: "Dial")
+        case .tape: L10n.string("gauge_tape", default: "Tape")
+        case .ambient: L10n.string("gauge_ambient", default: "Ambient")
+        }
+    }
 }
 
 public enum SpeedFormatting {

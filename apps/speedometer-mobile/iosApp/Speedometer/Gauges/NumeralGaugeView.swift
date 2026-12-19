@@ -5,6 +5,7 @@ struct NumeralGaugeView: View {
     let state: SpeedState
     let onTapUnit: () -> Void
     let onLongPressSpeed: () -> Void
+    var onTapLimit: (() -> Void)? = nil
 
     @Environment(\.speedPalette) private var palette
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -69,9 +70,21 @@ struct NumeralGaugeView: View {
                 .accessibilityLabel(SpeedFormatting.unitSymbol(state.settings.unit))
                 .accessibilityHint(L10n.format("unit_chip_description", default: "Unit %@. Change unit.", SpeedFormatting.unitSymbol(state.settings.unit)))
 
-                limitBar
-                    .padding(.horizontal, 36)
-                    .padding(.top, 12)
+                Button {
+                    (onTapLimit ?? onLongPressSpeed)()
+                } label: {
+                    limitBar
+                        .contentShape(Rectangle())
+                        .frame(minHeight: 44)
+                }
+                .buttonStyle(.plain)
+                .padding(.horizontal, 36)
+                .padding(.top, 8)
+                .accessibilityLabel(
+                    state.settings.limitInUnit.map {
+                        L10n.format("limit_bar_description", default: "Speed alert at %@. Change speed alert.", "\($0) \(SpeedFormatting.unitSymbol(state.settings.unit))")
+                    } ?? L10n.string("limit_bar_off_description", default: "Speed alert off. Set speed alert.")
+                )
 
                 Spacer(minLength: 8)
             }

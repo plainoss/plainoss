@@ -59,13 +59,50 @@ public struct SettingsSheetView: View {
     public var body: some View {
         NavigationStack {
             Form {
-                Section(L10n.string("settings_angle_units", default: "Angle units")) {
-                    Picker(L10n.string("settings_angle_units", default: "Angle units"), selection: $viewModel.angleUnit) {
-                        Text(L10n.string("unit_degrees", default: "Degrees °")).tag(AngleUnit.degrees)
-                        Text(L10n.string("unit_radians", default: "Radians")).tag(AngleUnit.radians)
+                Section {
+                    Button(L10n.string("settings_app_privacy", default: "Privacy policy")) {
+                        if let url = URL(string: "https://github.com/plainoss/plainoss/blob/main/docs/ar-ruler-privacy.md") {
+                            openURL(url)
+                        }
                     }
-                    .pickerStyle(.segmented)
+                    .foregroundStyle(RulerTheme.lime)
                     .listRowBackground(RulerTheme.ink)
+                } header: {
+                    Text(L10n.string("settings_subtitle", default: "Simple tools. Nothing extra."))
+                }
+
+                if viewModel.developerTools {
+                    Section {
+                        Toggle(
+                            isOn: Binding(
+                                get: { viewModel.practiceEnabled },
+                                set: { enabled in
+                                    viewModel.setPractice(enabled)
+                                    dismiss()
+                                }
+                            )
+                        ) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(L10n.string("dev_practice_canvas_title", default: "Developer practice canvas"))
+                                    .foregroundStyle(RulerTheme.onSurface)
+                                Text(L10n.string("dev_debug_only", default: "Debug builds only"))
+                                    .font(.caption)
+                                    .foregroundStyle(RulerTheme.muted)
+                            }
+                        }
+                        .tint(RulerTheme.lime)
+                        .accessibilityLabel(L10n.string("dev_practice_canvas", default: "Practice canvas"))
+                        .listRowBackground(RulerTheme.ink)
+
+                        if viewModel.isPractice {
+                            Toggle(L10n.string("dev_snap_grid", default: "Snap to 0.5 m grid"), isOn: $viewModel.snapToGridEnabled)
+                                .tint(RulerTheme.lime)
+                                .accessibilityLabel(L10n.string("dev_snap_grid_description", default: "Snap to 0.5 meter grid"))
+                                .listRowBackground(RulerTheme.ink)
+                        }
+                    } header: {
+                        Text(L10n.string("dev_practice_canvas_title", default: "Developer practice canvas"))
+                    }
                 }
 
                 Section {
@@ -100,29 +137,17 @@ public struct SettingsSheetView: View {
                     ))
                 }
 
-                if viewModel.developerTools {
-                    Section(L10n.string("dev_practice_canvas_title", default: "Practice canvas")) {
-                        Toggle(
-                            L10n.string("dev_practice_canvas_title", default: "Practice canvas"),
-                            isOn: Binding(
-                                get: { viewModel.practiceEnabled },
-                                set: { enabled in
-                                    viewModel.setPractice(enabled)
-                                    dismiss()
-                                }
-                            )
-                        )
-                        .tint(RulerTheme.lime)
-                        .listRowBackground(RulerTheme.ink)
-
-                        if viewModel.isPractice {
-                            Toggle(L10n.string("dev_snap_grid", default: "Snap to grid"), isOn: $viewModel.snapToGridEnabled)
-                                .tint(RulerTheme.lime)
-                                .listRowBackground(RulerTheme.ink)
-                        }
+                Section(L10n.string("settings_angle_units", default: "Angle units")) {
+                    Picker(L10n.string("settings_angle_units", default: "Angle units"), selection: $viewModel.angleUnit) {
+                        Text(L10n.string("unit_degrees", default: "Degrees °")).tag(AngleUnit.degrees)
+                        Text(L10n.string("unit_radians", default: "Radians")).tag(AngleUnit.radians)
                     }
+                    .pickerStyle(.segmented)
+                    .listRowBackground(RulerTheme.ink)
+                }
 
-                    Section(L10n.string("dev_samples_title", default: "Sample measurements")) {
+                if viewModel.developerTools {
+                    Section {
                         ForEach(MeasurementPresets.all) { preset in
                             Button(preset.label) {
                                 viewModel.loadPreset(preset)
@@ -131,22 +156,18 @@ public struct SettingsSheetView: View {
                             .foregroundStyle(RulerTheme.lime)
                             .listRowBackground(RulerTheme.ink)
                         }
+                    } header: {
+                        Text(L10n.string("dev_samples_title", default: "Developer samples"))
+                    } footer: {
+                        Text(L10n.string("dev_samples_body", default: "Samples open in the practice canvas."))
                     }
                 }
 
-                Section(L10n.string("settings_guidance_title", default: "How to measure")) {
+                Section(L10n.string("settings_guidance_title", default: "A little guidance")) {
                     Text(L10n.string("settings_guidance_body", default: "Move your device slowly over a well-lit, textured surface and tap + to place points."))
                         .font(.footnote)
                         .foregroundStyle(RulerTheme.muted)
                         .listRowBackground(RulerTheme.ink)
-
-                    Button(L10n.string("settings_app_privacy", default: "Privacy policy")) {
-                        if let url = URL(string: "https://github.com/plainoss/plainoss/blob/main/docs/ar-ruler-privacy.md") {
-                            openURL(url)
-                        }
-                    }
-                    .foregroundStyle(RulerTheme.lime)
-                    .listRowBackground(RulerTheme.ink)
                 }
             }
             .scrollContentBackground(.hidden)
@@ -171,9 +192,19 @@ public struct SettingsSheetView: View {
                         viewModel.updateHistory(viewModel.history, limit: limit)
                     }
                 }
+                .disabled(viewModel.saving)
                 Button(L10n.string("common_cancel", default: "Cancel"), role: .cancel) {
                     viewModel.pendingLimit = nil
                 }
+            } message: {
+                let limit = viewModel.pendingLimit ?? viewModel.history.count
+                let deleted = max(0, viewModel.history.count - limit)
+                Text(L10n.plural(
+                    "settings_limit_confirm_body",
+                    count: deleted,
+                    default: "This deletes \(deleted) older measurements and their photos.",
+                    "\(deleted)"
+                ))
             }
         }
     }

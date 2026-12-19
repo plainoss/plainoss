@@ -26,65 +26,91 @@ public struct HistorySheetView: View {
         viewModel.history.map(recordShareText).joined(separator: "\n")
     }
 
+    private var historySubtitle: String {
+        if viewModel.choosingInitialLimit {
+            return L10n.format(
+                "history_subtitle_no_limit",
+                default: "Saved on this device · %@ · choose a limit in settings",
+                "\(viewModel.history.count)"
+            )
+        }
+        return L10n.format(
+            "history_subtitle",
+            default: "Saved on this device · %@ of %@",
+            "\(viewModel.history.count)",
+            "\(viewModel.historyLimit)"
+        )
+    }
+
     public var body: some View {
         NavigationStack {
-            Group {
-                if viewModel.history.isEmpty {
-                    VStack(spacing: 14) {
-                        RulerMarkView(color: RulerTheme.lime, size: 52)
-                        Text(L10n.string("history_empty_title", default: "No saved measurements"))
-                            .font(.title3.weight(.semibold))
-                            .foregroundStyle(RulerTheme.onSurface)
-                        Text(L10n.string("history_empty_body", default: "Save a measurement to see it here."))
-                            .font(.subheadline)
-                            .foregroundStyle(RulerTheme.muted)
-                            .multilineTextAlignment(.center)
-                    }
-                    .padding(32)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                } else {
-                    List {
-                        Section {
-                            HStack {
-                                Button(L10n.string("history_share_all", default: "Share all")) {
-                                    MeasurementSharing.shareText(allShareText)
-                                }
-                                .foregroundStyle(RulerTheme.lime)
-                                Spacer()
-                                Button(L10n.string("history_copy_all", default: "Copy all")) {
-                                    viewModel.copyText(allShareText)
-                                }
-                                .foregroundStyle(RulerTheme.lime)
-                                Spacer()
-                                Button(L10n.string("history_clear", default: "Clear"), role: .destructive) {
-                                    viewModel.showClearHistoryConfirm = true
-                                }
-                            }
-                            .font(.subheadline.weight(.medium))
-                            .buttonStyle(.borderless)
-                            .listRowBackground(Color.clear)
-                        }
+            VStack(spacing: 0) {
+                Text(historySubtitle)
+                    .font(.caption)
+                    .foregroundStyle(RulerTheme.muted)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
+                    .padding(.bottom, 4)
 
-                        ForEach(viewModel.history) { record in
-                            HistoryRowView(
-                                record: record,
-                                store: viewModel.store,
-                                onViewPhoto: { viewingPhotoRecord = record },
-                                onRename: {
-                                    renamingRecord = record
-                                    renameText = record.label
-                                },
-                                onCopy: { viewModel.copyText(record.formatted) },
-                                onShareText: { MeasurementSharing.shareText(recordShareText(record)) },
-                                onSharePhoto: { viewModel.sharePhoto(record) },
-                                onDelete: { viewModel.deleteRecord(id: record.id) }
-                            )
-                            .listRowBackground(RulerTheme.ink)
-                            .listRowSeparatorTint(RulerTheme.outline.opacity(0.25))
+                Group {
+                    if viewModel.history.isEmpty {
+                        VStack(spacing: 14) {
+                            RulerMarkView(color: RulerTheme.lime, size: 52)
+                            Text(L10n.string("history_empty_title", default: "No saved measurements"))
+                                .font(.title3.weight(.semibold))
+                                .foregroundStyle(RulerTheme.onSurface)
+                            Text(L10n.string("history_empty_body", default: "Save a measurement to see it here."))
+                                .font(.subheadline)
+                                .foregroundStyle(RulerTheme.muted)
+                                .multilineTextAlignment(.center)
                         }
+                        .padding(32)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    } else {
+                        List {
+                            Section {
+                                HStack {
+                                    Button(L10n.string("history_share_all", default: "Share all")) {
+                                        MeasurementSharing.shareText(allShareText)
+                                    }
+                                    .foregroundStyle(RulerTheme.lime)
+                                    Spacer()
+                                    Button(L10n.string("history_copy_all", default: "Copy all")) {
+                                        viewModel.copyText(allShareText)
+                                    }
+                                    .foregroundStyle(RulerTheme.lime)
+                                    Spacer()
+                                    Button(L10n.string("history_clear", default: "Clear"), role: .destructive) {
+                                        viewModel.showClearHistoryConfirm = true
+                                    }
+                                }
+                                .font(.subheadline.weight(.medium))
+                                .buttonStyle(.borderless)
+                                .listRowBackground(Color.clear)
+                            }
+
+                            ForEach(viewModel.history) { record in
+                                HistoryRowView(
+                                    record: record,
+                                    store: viewModel.store,
+                                    onViewPhoto: { viewingPhotoRecord = record },
+                                    onRename: {
+                                        renamingRecord = record
+                                        renameText = record.label
+                                    },
+                                    onCopy: { viewModel.copyText(record.formatted) },
+                                    onShareText: { MeasurementSharing.shareText(recordShareText(record)) },
+                                    onSharePhoto: { viewModel.sharePhoto(record) },
+                                    onDelete: { viewModel.deleteRecord(id: record.id) }
+                                )
+                                .listRowBackground(RulerTheme.ink)
+                                .listRowSeparatorTint(RulerTheme.outline.opacity(0.25))
+                            }
+                        }
+                        .listStyle(.insetGrouped)
+                        .scrollContentBackground(.hidden)
                     }
-                    .listStyle(.insetGrouped)
-                    .scrollContentBackground(.hidden)
                 }
             }
             .background(RulerTheme.panel.ignoresSafeArea())
@@ -94,6 +120,11 @@ public struct HistorySheetView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L10n.string("common_ok", default: "Done")) { dismiss() }
                         .foregroundStyle(RulerTheme.lime)
+                }
+            }
+            .onChange(of: renameText) { _, newValue in
+                if newValue.count > 80 {
+                    renameText = String(newValue.prefix(80))
                 }
             }
             .alert(L10n.string("history_rename_title", default: "Rename measurement"), isPresented: Binding(
@@ -107,6 +138,7 @@ public struct HistorySheetView: View {
                     }
                     renamingRecord = nil
                 }
+                .disabled(renameText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 Button(L10n.string("common_cancel", default: "Cancel"), role: .cancel) {
                     renamingRecord = nil
                 }
@@ -120,6 +152,13 @@ public struct HistorySheetView: View {
                     viewModel.clearHistory()
                 }
                 Button(L10n.string("common_cancel", default: "Cancel"), role: .cancel) {}
+            } message: {
+                Text(L10n.plural(
+                    "history_clear_body",
+                    count: viewModel.history.count,
+                    default: "This removes all \(viewModel.history.count) saved measurements and their photos from this device.",
+                    "\(viewModel.history.count)"
+                ))
             }
             .sheet(item: $viewingPhotoRecord) { record in
                 HistoryPhotoModalView(record: record, store: viewModel.store) {
@@ -140,6 +179,9 @@ private struct HistoryRowView: View {
     let onSharePhoto: () -> Void
     let onDelete: () -> Void
 
+    @State private var photoImage: UIImage?
+    @State private var photoLoaded = false
+
     private static let dateFormatter: DateFormatter = {
         let f = DateFormatter()
         f.dateStyle = .short
@@ -149,16 +191,47 @@ private struct HistoryRowView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if record.hasPhoto, let image = store.loadPhotoImage(id: record.id, maxSize: 600) {
-                Button(action: onViewPhoto) {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(maxWidth: .infinity, maxHeight: 150)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
+            if record.hasPhoto {
+                Group {
+                    if let photoImage {
+                        Button(action: onViewPhoto) {
+                            Image(uiImage: photoImage)
+                                .resizable()
+                                .scaledToFill()
+                                .frame(maxWidth: .infinity, maxHeight: 150)
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(L10n.string("history_open_photo", default: "Open measurement photo"))
+                    } else if photoLoaded {
+                        Text(L10n.string("history_photo_unavailable", default: "Photo unavailable"))
+                            .font(.caption)
+                            .foregroundStyle(RulerTheme.muted)
+                            .frame(maxWidth: .infinity, minHeight: 56)
+                            .background(RulerTheme.surfaceContainer, in: RoundedRectangle(cornerRadius: 12))
+                    } else {
+                        ProgressView()
+                            .tint(RulerTheme.lime)
+                            .frame(maxWidth: .infinity, minHeight: 120)
+                            .background(RulerTheme.surfaceContainer, in: RoundedRectangle(cornerRadius: 12))
+                    }
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(L10n.string("history_open_photo", default: "Open measurement photo"))
+                .task(id: record.id) {
+                    let store = self.store
+                    let recordId = record.id
+                    let loaded = await Task.detached(priority: .utility) {
+                        store.loadPhotoImage(id: recordId, maxSize: 600)
+                    }.value
+                    guard !Task.isCancelled else { return }
+                    photoImage = loaded
+                    photoLoaded = true
+                }
+            } else {
+                Text(L10n.string("history_no_photo", default: "No photo saved"))
+                    .font(.caption)
+                    .foregroundStyle(RulerTheme.muted)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .background(RulerTheme.surfaceContainer.opacity(0.6), in: RoundedRectangle(cornerRadius: 12))
             }
 
             HStack(alignment: .firstTextBaseline) {
@@ -218,17 +291,70 @@ private struct HistoryPhotoModalView: View {
     let store: MeasurementStore
     let onShare: () -> Void
     @Environment(\.dismiss) private var dismiss
+    @State private var photoImage: UIImage?
+    @State private var photoLoaded = false
+
+    private var subtitle: String {
+        L10n.format(
+            "history_photo_subtitle",
+            default: "%@ · %@",
+            RulerViewModel.modeLocalizedName(record.mode),
+            record.formatted
+        )
+    }
 
     var body: some View {
         NavigationStack {
             ZStack {
                 RulerTheme.ink.ignoresSafeArea()
-                if let image = store.loadPhotoImage(id: record.id, maxSize: 1600) {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFit()
-                        .padding()
+                VStack(spacing: 12) {
+                    Text(subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(RulerTheme.muted)
+                        .padding(.top, 8)
+
+                    Spacer(minLength: 0)
+
+                    if let photoImage {
+                        Image(uiImage: photoImage)
+                            .resizable()
+                            .scaledToFit()
+                            .padding(.horizontal)
+                            .accessibilityLabel(L10n.format(
+                                "history_photo_description",
+                                default: "%@: %@",
+                                record.label,
+                                record.formatted
+                            ))
+                    } else if !record.hasPhoto {
+                        Text(L10n.string("history_no_photo", default: "No photo saved"))
+                            .font(.body)
+                            .foregroundStyle(RulerTheme.muted)
+                    } else if photoLoaded {
+                        Text(L10n.string("history_photo_unavailable", default: "Photo unavailable"))
+                            .font(.body)
+                            .foregroundStyle(RulerTheme.muted)
+                    } else {
+                        ProgressView()
+                            .tint(RulerTheme.lime)
+                    }
+
+                    Spacer(minLength: 0)
                 }
+            }
+            .task(id: record.id) {
+                guard record.hasPhoto else {
+                    photoLoaded = true
+                    return
+                }
+                let store = self.store
+                let recordId = record.id
+                let loaded = await Task.detached(priority: .userInitiated) {
+                    store.loadPhotoImage(id: recordId, maxSize: 1600)
+                }.value
+                guard !Task.isCancelled else { return }
+                photoImage = loaded
+                photoLoaded = true
             }
             .navigationTitle(record.label)
             .navigationBarTitleDisplayMode(.inline)
@@ -236,10 +362,12 @@ private struct HistoryPhotoModalView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(L10n.string("common_ok", default: "Done")) { dismiss() }
                         .foregroundStyle(RulerTheme.lime)
+                        .accessibilityLabel(L10n.string("history_close_photo", default: "Close photo"))
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button(L10n.string("share_photo", default: "Share"), action: onShare)
-                        .foregroundStyle(RulerTheme.lime)
+                        .foregroundStyle(photoImage != nil ? RulerTheme.lime : RulerTheme.muted.opacity(0.4))
+                        .disabled(photoImage == nil)
                 }
             }
         }

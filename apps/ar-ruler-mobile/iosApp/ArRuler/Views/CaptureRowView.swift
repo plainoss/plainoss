@@ -44,7 +44,11 @@ public struct CaptureRowView: View {
                 .rulerGlassSurface(cornerRadius: 18)
             }
             .disabled(!hasPoints)
-            .accessibilityLabel(L10n.string("measure_undo", default: "Undo"))
+            .accessibilityLabel(
+                snapshot.mode == .area && snapshot.areaClosed
+                    ? L10n.string("measure_reopen_area", default: "Reopen area")
+                    : L10n.string("measure_undo_description", default: "Undo last point")
+            )
 
             Button(action: onAdd) {
                 HStack(spacing: 8) {
@@ -63,9 +67,18 @@ public struct CaptureRowView: View {
                 )
             }
             .disabled(!canPlace)
-            .accessibilityLabel(editing
-                ? L10n.string("measure_move", default: "Move point")
-                : L10n.string("measure_place_at_target", default: "Place point at target"))
+            .accessibilityLabel({
+                if editing {
+                    return L10n.string("measure_move_to_target", default: "Move selected point to target")
+                }
+                if snapshot.mode == .area && snapshot.areaClosed {
+                    return L10n.string("measure_new_area_at_target", default: "Start a new area at target")
+                }
+                if isPractice {
+                    return L10n.string("dev_practice_place_at_target", default: "Place practice point at target")
+                }
+                return L10n.string("measure_place_at_target", default: "Place point at target")
+            }())
 
             Button(action: onClear) {
                 VStack(spacing: 2) {
@@ -79,7 +92,7 @@ public struct CaptureRowView: View {
                 .rulerGlassSurface(cornerRadius: 18)
             }
             .disabled(!hasPoints)
-            .accessibilityLabel(L10n.string("measure_clear", default: "Clear"))
+            .accessibilityLabel(L10n.string("measure_clear_description", default: "Clear measurement"))
         }
         .padding(.bottom, 6)
     }

@@ -4,6 +4,8 @@ import ArRulerCore
 public struct RulerView: View {
     @Bindable public var viewModel: RulerViewModel
     @Environment(\.scenePhase) private var scenePhase
+    @State private var cameraTop: CGFloat = 0
+    @State private var cameraBottom: CGFloat = 0
 
     public init(viewModel: RulerViewModel) {
         self.viewModel = viewModel
@@ -19,6 +21,29 @@ public struct RulerView: View {
             right: w,
             bottom: h * 0.72
         )
+    }
+
+    /// Computes the unobscured camera viewing rectangle from measured top/bottom chrome bounds.
+    /// Falls back to `viewingArea(frameWidth:frameHeight:)` before layout is measured.
+    public static func viewingArea(
+        frameWidth: Int,
+        frameHeight: Int,
+        viewportHeight: CGFloat,
+        cameraTop: CGFloat,
+        cameraBottom: CGFloat
+    ) -> ViewportRect {
+        guard viewportHeight > 0, cameraBottom > cameraTop else {
+            return viewingArea(frameWidth: frameWidth, frameHeight: frameHeight)
+        }
+        let w = Double(max(1, frameWidth))
+        let h = Double(max(1, frameHeight))
+        let scaleY = h / Double(viewportHeight)
+        let top = min(max(0, Double(cameraTop) * scaleY), h)
+        let bottom = min(max(top, Double(cameraBottom) * scaleY), h)
+        guard bottom > top else {
+            return viewingArea(frameWidth: frameWidth, frameHeight: frameHeight)
+        }
+        return ViewportRect(left: 0, top: top, right: w, bottom: bottom)
     }
 
     private var statusText: String {
@@ -70,7 +95,13 @@ public struct RulerView: View {
         GeometryReader { geo in
             let isLandscape = geo.size.width > geo.size.height
             let frame = viewModel.frame
-            let viewingArea = Self.viewingArea(frameWidth: frame.width, frameHeight: frame.height)
+            let viewingArea = Self.viewingArea(
+                frameWidth: frame.width,
+                frameHeight: frame.height,
+                viewportHeight: geo.size.height,
+                cameraTop: cameraTop,
+                cameraBottom: cameraBottom
+            )
             let overlayProj = projectMeasurement(
                 mode: viewModel.mode,
                 points: frame.mode == viewModel.mode ? frame.clipPoints : [],
@@ -244,32 +275,48 @@ public struct RulerView: View {
                         }
                     }
                     .padding(.horizontal, 20)
+                    .onGeometryChange(for: CGFloat.self) { proxy in
+                        proxy.frame(in: .named("rulerRoot")).maxY
+                    } action: { newValue in
+                        cameraTop = newValue
+                    }
 
                     Spacer()
 
                     // Camera permission or unavailable fallback card
                     if !viewModel.isPractice && (!viewModel.cameraGranted || viewModel.cameraErrorKey != nil) {
-                        cameraFallbackCard
-                            .padding(.horizontal, 24)
+                        ScrollView(.vertical, showsIndicators: false) {
+                            cameraFallbackCard
+                                .frame(maxWidth: .infinity)
+                                .padding(.horizontal, 24)
+                                .padding(.vertical, 8)
+                        }
                         Spacer()
                     }
 
                     // Bottom controls: side-by-side in landscape, stacked in portrait
-                    if isLandscape {
-                        HStack(alignment: .bottom, spacing: 14) {
-                            metricCard(notice: measurementNotice)
-                                .frame(maxWidth: .infinity)
-                            captureRow
-                                .frame(maxWidth: 320)
+                    Group {
+                        if isLandscape {
+                            HStack(alignment: .bottom, spacing: 14) {
+                                metricCard(notice: measurementNotice)
+                                    .frame(maxWidth: .infinity)
+                                captureRow
+                                    .frame(maxWidth: 310)
+                            }
+                            .padding(.horizontal, 20)
+                        } else {
+                            VStack(spacing: 10) {
+                                metricCard(notice: measurementNotice)
+                                captureRow
+                            }
+                            .frame(maxWidth: 600)
+                            .padding(.horizontal, 20)
                         }
-                        .padding(.horizontal, 20)
-                    } else {
-                        VStack(spacing: 10) {
-                            metricCard(notice: measurementNotice)
-                            captureRow
-                        }
-                        .frame(maxWidth: 600)
-                        .padding(.horizontal, 20)
+                    }
+                    .onGeometryChange(for: CGFloat.self) { proxy in
+                        proxy.frame(in: .named("rulerRoot")).minY
+                    } action: { newValue in
+                        cameraBottom = newValue
                     }
                 }
                 .padding(.bottom, 6)
@@ -289,9 +336,30 @@ public struct RulerView: View {
                     .transition(.opacity.combined(with: .move(edge: .top)))
                     .allowsHitTesting(false)
                 }
+                // Blocking save progress overlay
+                if viewModel.saving {
+                    ZStack {
+                        Color.black.opacity(0.45)
+                            .ignoresSafeArea()
+                        HStack(spacing: 16) {
+                            ProgressView()
+                                .tint(RulerTheme.lime)
+                            Text(L10n.string("measure_saving", default: "Saving…"))
+                                .font(.body.weight(.medium))
+                                .foregroundStyle(RulerTheme.onSurface)
+                        }
+                        .padding(24)
+                        .background(RulerTheme.panel, in: RoundedRectangle(cornerRadius: 20))
+                    }
+                    .contentShape(Rectangle())
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isModal)
+                }
             }
+            .coordinateSpace(name: "rulerRoot")
         }
         .onAppear { viewModel.onAppear() }
+        .onDisappear { viewModel.onDisappear() }
         .onChange(of: scenePhase) { _, phase in viewModel.onScenePhaseChange(phase) }
         .sheet(item: $viewModel.activeSheet) { sheet in
             switch sheet {
@@ -311,6 +379,8 @@ public struct RulerView: View {
             isPresented: $viewModel.photoShareError
         ) {
             Button(L10n.string("common_ok", default: "OK"), role: .cancel) {}
+        } message: {
+            Text(L10n.string("share_photo_error_body", default: "The photo is unavailable or could not be prepared. You can still share the measurement as text."))
         }
     }
 

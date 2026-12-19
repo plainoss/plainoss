@@ -137,6 +137,9 @@ public final class RulerViewModel {
         if !isPreviewOrTest {
             let status = AVCaptureDevice.authorizationStatus(for: .video)
             self.cameraGranted = (status == .authorized)
+            if status == .denied || status == .restricted {
+                self.permissionAttempted = true
+            }
             ar.onFrame = { [weak self] newFrame in
                 self?.frame = newFrame
             }
@@ -154,8 +157,12 @@ public final class RulerViewModel {
     public func onAppear() {
         isActive = true
         guard !isPreviewOrTest else { return }
+        UIApplication.shared.isIdleTimerDisabled = true
         let status = AVCaptureDevice.authorizationStatus(for: .video)
         cameraGranted = (status == .authorized)
+        if status == .denied || status == .restricted {
+            permissionAttempted = true
+        }
         if !cameraGranted && !store.permissionAsked && status == .notDetermined {
             requestCameraPermission()
         } else if cameraGranted {
@@ -163,16 +170,29 @@ public final class RulerViewModel {
         }
     }
 
+    public func onDisappear() {
+        isActive = false
+        guard !isPreviewOrTest else { return }
+        UIApplication.shared.isIdleTimerDisabled = false
+        ar.pause()
+    }
+
     public func onScenePhaseChange(_ phase: ScenePhase) {
         guard !isPreviewOrTest else { return }
         switch phase {
         case .active:
             isActive = true
+            UIApplication.shared.isIdleTimerDisabled = true
             let prev = cameraGranted
-            cameraGranted = (AVCaptureDevice.authorizationStatus(for: .video) == .authorized)
+            let status = AVCaptureDevice.authorizationStatus(for: .video)
+            cameraGranted = (status == .authorized)
+            if status == .denied || status == .restricted {
+                permissionAttempted = true
+            }
             startCamera(retry: cameraGranted && !prev)
         case .inactive, .background:
             isActive = false
+            UIApplication.shared.isIdleTimerDisabled = false
             ar.pause()
         @unknown default:
             break
@@ -405,23 +425,33 @@ public final class RulerViewModel {
                     } else {
                         summary = L10n.format("measure_photo_summary", default: "%@ · %@", modeLabel, record.formatted)
                     }
-                    let annotated = MeasurementPhotoRenderer.render(
-                        cameraJpeg: payload.jpegData,
-                        frame: payload.frame,
-                        record: record,
-                        summary: summary,
-                        segmentLabels: segLabels
-                    ) ?? payload.jpegData
-                    do {
-                        self.history = try self.store.saveMeasurement(
+                    let store = self.store
+                    let jpegData = payload.jpegData
+                    let payloadFrame = payload.frame
+                    let capturedSegLabels = segLabels
+                    let saveResult: Result<[MeasurementRecord], Error> = await Task.detached(priority: .userInitiated) {
+                        let annotated = MeasurementPhotoRenderer.render(
+                            cameraJpeg: jpegData,
+                            frame: payloadFrame,
                             record: record,
-                            jpegData: annotated,
-                            history: currentHistory,
-                            limit: currentLimit
-                        )
+                            summary: summary,
+                            segmentLabels: capturedSegLabels
+                        ) ?? jpegData
+                        return Result {
+                            try store.saveMeasurement(
+                                record: record,
+                                jpegData: annotated,
+                                history: currentHistory,
+                                limit: currentLimit
+                            )
+                        }
+                    }.value
+                    switch saveResult {
+                    case .success(let updatedHistory):
+                        self.history = updatedHistory
                         self.triggerImpactHaptic()
                         self.showToast(L10n.format("measure_saved", default: "Saved %@", record.formatted))
-                    } catch {
+                    case .failure:
                         self.showToast(L10n.string("measure_save_failed", default: "Could not save measurement."))
                     }
                 case .failure:
@@ -432,6 +462,7 @@ public final class RulerViewModel {
     }
 
     public func updateHistory(_ records: [MeasurementRecord], limit: Int? = nil) {
+        guard !saving else { return }
         do {
             history = try store.saveHistory(records, limit: limit)
             historyLimit = store.historyLimit
@@ -469,11 +500,8 @@ public final class RulerViewModel {
     public func sharePhoto(_ record: MeasurementRecord) {
         guard !sharingPhoto else { return }
         sharingPhoto = true
-        defer { sharingPhoto = false }
-        guard let image = store.loadPhotoImage(id: record.id, maxSize: 1600) else {
-            photoShareError = true
-            return
-        }
+        let store = self.store
+        let recordId = record.id
         let caption = L10n.format(
             "share_photo_text",
             default: "%@ — %@: %@",
@@ -481,7 +509,18 @@ public final class RulerViewModel {
             Self.modeLocalizedName(record.mode),
             record.formatted
         )
-        MeasurementSharing.sharePhoto(image: image, caption: caption)
+        Task { @MainActor [weak self] in
+            let image = await Task.detached(priority: .userInitiated) {
+                store.loadPhotoImage(id: recordId, maxSize: 1600)
+            }.value
+            guard let self else { return }
+            self.sharingPhoto = false
+            guard let image else {
+                self.photoShareError = true
+                return
+            }
+            MeasurementSharing.sharePhoto(image: image, caption: caption)
+        }
     }
 
     public func showToast(_ message: String) {
@@ -519,9 +558,6 @@ public final class RulerViewModel {
     }
 
     public func instructionText() -> String {
-        if let selected = selectedPoint {
-            return L10n.format("ar_status_point_selected", default: "Point %@ selected · aim and tap Move", "\(selected + 1)")
-        }
         if !frame.tracking || !frame.anchorsTracking {
             return localizedFrameStatus()
         }
@@ -531,19 +567,40 @@ public final class RulerViewModel {
         default:
             break
         }
-        switch mode {
-        case .distance:
-            if snapshot.points.isEmpty { return L10n.string("ar_status_surface_found", default: "Surface found · tap + to place a point") }
-            return L10n.string("ar_status_surface_found", default: "Aim at the next point and tap +")
-        case .path:
-            return L10n.string("ar_status_surface_found", default: "Surface found · tap + to place a point")
-        case .area:
-            return snapshot.canCloseArea
-                ? L10n.string("measure_hint_close_area", default: "Tap the first point or Close area.")
-                : L10n.string("measure_hint_area_min", default: "Place at least three corners.")
-        case .angle:
-            return L10n.string("measure_angle_vertex_hint", default: "The second point is the vertex.")
+        if let selected = selectedPoint {
+            return L10n.format("measure_guide_move_point", default: "Move point %@: aim, then tap Move", "\(selected + 1)")
         }
+        if mode == .area && snapshot.areaClosed {
+            return L10n.string("measure_guide_area_closed", default: "Area closed · Save it or press + to start another")
+        }
+        if snapshot.canCloseArea {
+            return L10n.string("measure_hint_close_area", default: "Tap the first point or Close area to finish")
+        }
+        if target == nil {
+            return L10n.string("measure_guide_find_surface", default: "Move slowly over a textured surface")
+        }
+        if mode == .distance && snapshot.isComplete {
+            return L10n.string("measure_guide_distances_done", default: "Save all distances, or press + to start another")
+        }
+        if mode == .distance && snapshot.points.count % 2 == 1 {
+            return L10n.format("measure_guide_distance_end", default: "Place the end of distance %@", "\(snapshot.points.count / 2 + 1)")
+        }
+        if snapshot.isComplete {
+            return L10n.string("measure_guide_ready", default: "Measurement ready. Save it or start a new one.")
+        }
+        if snapshot.points.isEmpty {
+            return L10n.string("measure_guide_start", default: "Aim at your starting point, then press +")
+        }
+        if mode == .angle && snapshot.points.count == 1 {
+            return L10n.string("measure_guide_angle_vertex", default: "Place the vertex of your angle")
+        }
+        if mode == .angle {
+            return L10n.string("measure_guide_angle_arm", default: "Place the end of the second arm")
+        }
+        if mode == .area {
+            return L10n.string("measure_guide_area_corner", default: "Place the next corner on the same flat surface")
+        }
+        return L10n.string("measure_guide_next", default: "Aim at the next point, then press +")
     }
 
     private func localizedFrameStatus() -> String {

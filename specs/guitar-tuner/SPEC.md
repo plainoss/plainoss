@@ -119,3 +119,9 @@
 - **`TuningsSheet` presentation:** iOS presents `TuningsSheet` with `[.medium, .large]` detents and a toolbar **Done** button (Android uses `ModalBottomSheet` with `skipPartiallyExpanded = true` and scrim/swipe dismissal).
 - **No deep links:** Neither platform registers custom URL schemes or App Links/Universal Links.
 - **Unused legacy fields:** Legacy onboarding/navigation fields (`onboarded`, `CompleteOnboarding`, `returnTo`) remain unused under the zero-docs first-open flow.
+
+### 1:1 Launch & Parity Checklist
+
+- Cold launch goes straight to `Tuner` on both platforms (no onboarding or welcome screen).
+- No automatic microphone permission prompt on launch; users grant it explicitly from the inline banner.
+- Intentional iOS differences are explicit above: iPad Studio Dual-View Rack, hidden `set_haptics` on iPad, and `TuningsSheet` toolbar **Done** button.

@@ -87,8 +87,31 @@ export class WebXREngine {
   public hoveredHandleIndex: number | null = null;
   public suppressTapUntil: number = 0;
 
+  private prefersReducedMotion: boolean;
+  private reducedMotionQuery: MediaQueryList | null = null;
+  private readonly handleReducedMotionChange = (
+    event: MediaQueryListEvent,
+  ): void => {
+    this.prefersReducedMotion = event.matches;
+  };
+
   constructor(canvas: HTMLCanvasElement, callbacks: XREngineCallbacks) {
     this.callbacks = callbacks;
+    if (
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function"
+    ) {
+      this.reducedMotionQuery = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      );
+      this.prefersReducedMotion = this.reducedMotionQuery.matches;
+      this.reducedMotionQuery.addEventListener?.(
+        "change",
+        this.handleReducedMotionChange,
+      );
+    } else {
+      this.prefersReducedMotion = false;
+    }
 
     const gl =
       canvas.getContext("webgl2", {
@@ -303,6 +326,7 @@ export class WebXREngine {
 
     let offset = 0;
     const buf = this.roomGridBuffer;
+    const prefersReducedMotion = this.prefersReducedMotion;
 
     for (let ix = -steps; ix <= steps; ix++) {
       for (let iz = -steps; iz <= steps; iz++) {
@@ -314,10 +338,11 @@ export class WebXREngine {
         const distFromCam = Math.hypot(dx, dz);
         if (distFromCam > maxRadius) continue;
 
-        // Bright, high-visibility radial falloff & subtle ripple
+        // Bright, high-visibility radial falloff & subtle ripple (disabled under reduced motion)
         const radialFalloff = Math.max(0, 1.0 - distFromCam / maxRadius);
-        const subtleWave =
-          0.75 + 0.25 * Math.sin(distFromCam * 6.0 - timeSec * 2.0);
+        const subtleWave = prefersReducedMotion
+          ? 1.0
+          : 0.75 + 0.25 * Math.sin(distFromCam * 6.0 - timeSec * 2.0);
         const alpha = Math.min(1.0, radialFalloff * subtleWave * 0.85);
 
         if (alpha < 0.04) continue;
@@ -483,6 +508,14 @@ export class WebXREngine {
           domOverlay: { root: overlayElement },
         });
       } catch (domErr) {
+        if (
+          domErr &&
+          typeof domErr === "object" &&
+          "name" in domErr &&
+          domErr.name === "NotAllowedError"
+        ) {
+          throw domErr;
+        }
         console.warn("dom-overlay fallback:", domErr);
       }
     }

@@ -1,17 +1,22 @@
 import AVFoundation
-import BabyMonitorKit
+import Foundation
 
-/**
- * The alarm and chimes (parent). One output-only AVAudioEngine, separate from the
- * WebRTC audio; it runs inside the app's playAndRecord session, so the ring/silent switch doesn't mute the alarm.
- * All engine work runs on its own serial queue; the calls return at once.
- */
-final class SoundPlayer: NSObject, SoundPlatform {
+enum AlarmKind: String, Sendable {
+    case cry
+    case connectionLost
+    case warning
+    case connected
+    case test
+}
+
+/// Output-only `AVAudioEngine` synthesizing alarm loops and chimes matching Android's `ToneSynth`.
+final class SoundPlayer: @unchecked Sendable {
+    static let alarmVibration: [Int64] = [0, 350, 200, 350, 900]
+
     private let engine = AVAudioEngine()
     private let alarmNode = AVAudioPlayerNode()
     private let chimeNode = AVAudioPlayerNode()
     private let queue = DispatchQueue(label: "app.plainoss.babymonitor.sound")
-    private let haptics: Haptics
     private static let synthRate = 44_100.0
     private let synthFormat = AVAudioFormat(standardFormatWithSampleRate: SoundPlayer.synthRate, channels: 1)!
 
@@ -23,19 +28,29 @@ final class SoundPlayer: NSObject, SoundPlatform {
     private var holdsSession = false
     private var observers: [NSObjectProtocol] = []
 
-    init(haptics: Haptics) {
-        self.haptics = haptics
-        super.init()
+    init() {
         let center = NotificationCenter.default
-        observers.append(center.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: nil) { [weak self] _ in
-            self?.queue.async { self?.restart() }
+        observers.append(center.addObserver(
+            forName: .AVAudioEngineConfigurationChange,
+            object: engine,
+            queue: nil
+        ) { [weak self] _ in
+            guard let player = self else { return }
+            player.queue.async { player.restart() }
         })
-        observers.append(center.addObserver(forName: AudioSessionManager.didResume, object: nil, queue: nil) { [weak self] _ in
-            self?.queue.async { self?.restart() }
+        observers.append(center.addObserver(
+            forName: AudioSessionManager.didResume,
+            object: nil,
+            queue: nil
+        ) { [weak self] _ in
+            guard let player = self else { return }
+            player.queue.async { player.restart() }
         })
     }
 
-    // MARK: SoundPlatform
+    deinit {
+        observers.forEach { NotificationCenter.default.removeObserver($0) }
+    }
 
     func startAlarm(kind: AlarmKind) {
         queue.async {
@@ -48,9 +63,9 @@ final class SoundPlayer: NSObject, SoundPlatform {
             self.alarmNode.play()
             self.startRampTimer()
         }
-        // The vibration repeats with the sound, so a phone in a pocket or on silent keeps buzzing.
-        let cycle = PlatformKt.ALARM_VIBRATION
-        haptics.startAlarm((0..<cycle.size).map { cycle.get(index: $0) })
+        Task { @MainActor in
+            Haptics.shared.startAlarm(Self.alarmVibration)
+        }
     }
 
     func stopAlarm() {
@@ -60,43 +75,35 @@ final class SoundPlayer: NSObject, SoundPlatform {
             if self.graphReady { self.alarmNode.stop() }
             self.stopIfIdle()
         }
-        haptics.stopAlarm()
+        Task { @MainActor in
+            Haptics.shared.stopAlarm()
+        }
     }
 
     func chime(kind: AlarmKind) {
         queue.async {
             guard self.ensureRunning() else { return }
             self.chimes += 1
-            self.chimeNode.volume = 1
-            self.chimeNode.scheduleBuffer(self.chimeBuffer(kind), at: nil, options: [.interrupts]) { [weak self] in
-                self?.queue.asyncAfter(deadline: .now() + 0.2) {
-                    guard let self else { return }
-                    self.chimes = max(0, self.chimes - 1)
-                    self.stopIfIdle()
+            self.chimeNode.volume = 0.7
+            self.chimeNode.scheduleBuffer(self.chimeBuffer(kind), at: nil, options: []) { [weak self] in
+                guard let player = self else { return }
+                player.queue.async {
+                    player.chimes = max(0, player.chimes - 1)
+                    player.stopIfIdle()
                 }
             }
-            self.chimeNode.play()
+            if !self.chimeNode.isPlaying { self.chimeNode.play() }
         }
-        haptics.vibrate([0, 60])
-    }
-
-    // MARK: engine
-
-    /**
-     * Builds the graph on first use (sound queue). It touches the output device, so it never runs at launch or on
-     * the main thread: an app that never plays a sound never pays for it.
-     */
-    private func prepareGraph() {
-        guard !graphReady else { return }
-        graphReady = true
-        engine.attach(alarmNode)
-        engine.attach(chimeNode)
-        engine.connect(alarmNode, to: engine.mainMixerNode, format: synthFormat)
-        engine.connect(chimeNode, to: engine.mainMixerNode, format: synthFormat)
     }
 
     private func ensureRunning() -> Bool {
-        prepareGraph()
+        if !graphReady {
+            engine.attach(alarmNode)
+            engine.attach(chimeNode)
+            engine.connect(alarmNode, to: engine.mainMixerNode, format: synthFormat)
+            engine.connect(chimeNode, to: engine.mainMixerNode, format: synthFormat)
+            graphReady = true
+        }
         if !holdsSession {
             guard AudioSessionManager.shared.acquireNow(.sound) else { return false }
             holdsSession = true
@@ -107,7 +114,11 @@ final class SoundPlayer: NSObject, SoundPlatform {
             try engine.start()
             return true
         } catch {
-            Log.audio.error("Sound engine start failed: \(error.localizedDescription)")
+            AppLog.audio.error("Sound engine start failed: \(error.localizedDescription, privacy: .public)")
+            if alarmKind == nil && chimes == 0 && holdsSession {
+                holdsSession = false
+                AudioSessionManager.shared.releaseNow(.sound)
+            }
             return false
         }
     }
@@ -121,7 +132,6 @@ final class SoundPlayer: NSObject, SoundPlatform {
         }
     }
 
-    /** After an interruption or a route change the engine stops; start it again with what was playing. */
     private func restart() {
         guard let kind = alarmKind else { return }
         engine.stop()
@@ -132,7 +142,6 @@ final class SoundPlayer: NSObject, SoundPlatform {
         alarmNode.play()
     }
 
-    /** Alarm loudness after [alarmStartedAt]: starts gentle (0.25) and grows to full volume over 20 s, matching ToneSynth.rampGain. */
     private func currentRampGain() -> Float {
         let elapsed = max(0, ProcessInfo.processInfo.systemUptime - alarmStartedAt)
         return Float(0.25 + 0.75 * min(1.0, elapsed / 20.0))
@@ -160,9 +169,6 @@ final class SoundPlayer: NSObject, SoundPlatform {
         rampTimer = nil
     }
 
-    // MARK: synthesis
-
-    /** Synthesises a phrase of bell-like notes matching Android's `ToneSynth.phrase`. */
     private func phrase(
         _ freqs: [Double],
         noteMs: Int,
@@ -173,9 +179,9 @@ final class SoundPlayer: NSObject, SoundPlatform {
     ) -> AVAudioPCMBuffer {
         let rate = Self.synthRate
         let decay = decayMs ?? Double(noteMs) * 0.6
-        let noteLen = Int(rate) * noteMs / 1000
-        let gapLen = Int(rate) * gapMs / 1000
-        let total = freqs.count * (noteLen + gapLen) + Int(rate) * pauseMs / 1000
+        let noteLen = Int(rate) * noteMs / 1_000
+        let gapLen = Int(rate) * gapMs / 1_000
+        let total = freqs.count * (noteLen + gapLen) + Int(rate) * pauseMs / 1_000
         let frames = AVAudioFrameCount(total)
         let buffer = AVAudioPCMBuffer(pcmFormat: synthFormat, frameCapacity: frames)!
         buffer.frameLength = frames
@@ -187,7 +193,7 @@ final class SoundPlayer: NSObject, SoundPlatform {
             let offset = idx * (noteLen + gapLen)
             for i in 0..<noteLen {
                 let t = Double(i) / rate
-                let env = min(1.0, Double(i) / attack) * min(1.0, Double(noteLen - i) / release) * exp(-t * 1000 / decay)
+                let env = min(1.0, Double(i) / attack) * min(1.0, Double(noteLen - i) / release) * exp(-t * 1_000 / decay)
                 let v = sin(2 * Double.pi * f * t) + 0.3 * sin(2 * Double.pi * 2 * f * t) + 0.12 * sin(2 * Double.pi * 3 * f * t)
                 out[offset + i] = Float(v / 1.42 * env * amplitude)
             }
@@ -195,13 +201,6 @@ final class SoundPlayer: NSObject, SoundPlatform {
         return buffer
     }
 
-    /**
-     * Alarm patterns, each a loop (matching `ToneSynth.alarmCycle`):
-     * - `.connectionLost`: rising four-note phrase (784, 988, 1175, 1568 Hz), most urgent.
-     * - `.cry`: A-major triad (880, 1109, 1319 Hz).
-     * - `.warning`: falling two-tone (1047, 784 Hz).
-     * - `.test`: brisk A-major triad (880, 1109, 1319 Hz).
-     */
     private func alarmBuffer(_ kind: AlarmKind) -> AVAudioPCMBuffer {
         switch kind {
         case .connectionLost:
@@ -209,10 +208,10 @@ final class SoundPlayer: NSObject, SoundPlatform {
         case .cry:
             return phrase([880.0, 1109.0, 1319.0], noteMs: 260, gapMs: 60, pauseMs: 900)
         case .warning:
-            return phrase([1047.0, 784.0], noteMs: 300, gapMs: 80, pauseMs: 1500)
+            return phrase([1047.0, 784.0], noteMs: 300, gapMs: 80, pauseMs: 1_500)
         case .test:
             return phrase([880.0, 1109.0, 1319.0], noteMs: 220, gapMs: 50, pauseMs: 600)
-        default:
+        case .connected:
             return chimeBuffer(kind)
         }
     }

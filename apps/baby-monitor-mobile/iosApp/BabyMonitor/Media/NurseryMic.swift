@@ -1,17 +1,25 @@
 import AVFoundation
-import BabyMonitorKit
+import BabyMonitorCore
+import Foundation
 
-/** Converts captured audio (any rate, any channel count, float) to 16 kHz mono 16-bit PCM. */
-final class PcmResampler {
+/// Converts captured audio (any rate, any channel count, Float32) to 16 kHz mono Int16 PCM.
+final class PcmResampler: @unchecked Sendable {
     static let outputRate = 16_000.0
-    private let outputFormat = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: PcmResampler.outputRate, channels: 1, interleaved: true)!
+    private let outputFormat = AVAudioFormat(
+        commonFormat: .pcmFormatInt16,
+        sampleRate: PcmResampler.outputRate,
+        channels: 1,
+        interleaved: true
+    )!
+    private let lock = NSLock()
     private var converter: AVAudioConverter?
     private var inputFormat: AVAudioFormat?
 
-    /** [input] must be deinterleaved Float32. Returns little-endian Int16 bytes. */
     func convert(_ input: AVAudioPCMBuffer) -> Data? {
         guard input.frameLength > 0 else { return nil }
         let mono = Self.downmix(input)
+        lock.lock()
+        defer { lock.unlock() }
         if inputFormat != mono.format {
             inputFormat = mono.format
             converter = AVAudioConverter(from: mono.format, to: outputFormat)
@@ -35,12 +43,19 @@ final class PcmResampler {
         return Data(bytes: samples[0], count: Int(out.frameLength) * 2)
     }
 
-    /** Averages all channels into one (deinterleaved Float32 in, mono Float32 out). */
     static func downmix(_ input: AVAudioPCMBuffer) -> AVAudioPCMBuffer {
         let channels = Int(input.format.channelCount)
-        guard channels > 1, let src = input.floatChannelData,
-              let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: input.format.sampleRate, channels: 1, interleaved: false),
-              let out = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: input.frameLength) else { return input }
+        guard channels > 1,
+              let src = input.floatChannelData,
+              let format = AVAudioFormat(
+                  commonFormat: .pcmFormatFloat32,
+                  sampleRate: input.format.sampleRate,
+                  channels: 1,
+                  interleaved: false
+              ),
+              let out = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: input.frameLength) else {
+            return input
+        }
         out.frameLength = input.frameLength
         let dst = out.floatChannelData![0]
         let n = Int(input.frameLength)
@@ -54,25 +69,16 @@ final class PcmResampler {
     }
 }
 
-/**
- * Taps the microphone inside WebRTC's own AVAudioEngine (LiveKit's audio device), so the nursery's cry detection
- * hears the same microphone whether or not a call runs. WebRTC's audio device owns the microphone for the whole
- * nursery session: [WebRtcMedia] starts its recording without a call (`initAndStartRecording`) and calls simply add
- * senders to it. No hand-over between recorders, no gap, one microphone client.
- *
- * The tap sits on the input node, before any processing (no gain control, no noise suppression), so levels mean
- * the same thing all night.
- */
-final class InputTap {
+/// Taps WebRTC's microphone input node before processing so YAMNet receives uncolored 16 kHz mono audio.
+final class InputTap: @unchecked Sendable {
     private let queue = DispatchQueue(label: "app.plainoss.babymonitor.mic", qos: .userInitiated)
     private let lock = NSLock()
-    private var sink: ((Data) -> Void)?
+    private var sink: (@Sendable (Data) -> Void)?
     private weak var node: AVAudioNode?
     private let resampler = PcmResampler()
     private var lastBufferAt = Date.distantPast
 
-    /** Sets (or clears) who receives 16 kHz mono PCM. */
-    func setSink(_ sink: ((Data) -> Void)?) {
+    func setSink(_ sink: (@Sendable (Data) -> Void)?) {
         lock.lock()
         self.sink = sink
         lock.unlock()
@@ -84,16 +90,15 @@ final class InputTap {
         return lastBufferAt
     }
 
-    /** Called while WebRTC wires its engine's input: [source] is the microphone (input node). */
     func install(on source: AVAudioNode, format: AVAudioFormat) {
         remove()
-        source.installTap(onBus: 0, bufferSize: 1600, format: format) { [weak self] buffer, _ in
+        source.installTap(onBus: 0, bufferSize: 1_600, format: format) { [weak self] buffer, _ in
             self?.onBuffer(buffer)
         }
         lock.lock()
         node = source
         lock.unlock()
-        Log.audio.info("Mic tap on WebRTC input: \(format.sampleRate, privacy: .public) Hz, \(format.channelCount) ch")
+        AppLog.audio.info("Mic tap on WebRTC input: \(format.sampleRate, privacy: .public) Hz, \(format.channelCount) ch")
     }
 
     func remove() {
@@ -109,51 +114,57 @@ final class InputTap {
         lastBufferAt = Date()
         let sink = self.sink
         lock.unlock()
-        // Tap blocks run on their own (non-real-time) thread and the buffer is only valid during the call:
-        // resample here, deliver on the queue so the detector never holds up capture.
         guard let sink, let pcm = resampler.convert(buffer) else { return }
         queue.async { sink(pcm) }
     }
 }
 
-/**
- * Fallback recorder for when WebRTC's audio device can't record (it never should): a plain AVAudioEngine input tap.
- * Only used while no call runs, because two recorders on one microphone don't mix well.
- */
-final class EngineMicCapture {
-    private let engine = AVAudioEngine()
-    private let queue = DispatchQueue(label: "app.plainoss.babymonitor.enginemic", qos: .userInitiated)
-    private let resampler = PcmResampler()
-    private(set) var running = false
+/// Sliding-window 16 kHz PCM accumulator feeding `YamnetClassifier` with 15,600-sample frames at 8,000-sample hops.
+final class NurseryMic: @unchecked Sendable {
+    private let classifier: YamnetClassifier
+    private let lock = NSLock()
+    private var ring: [Float] = []
+    private var onScores: (@Sendable (ClassifierScores) -> Void)?
 
-    func start(_ sink: @escaping (Data) -> Void) -> Bool {
-        guard !running else { return true }
-        let input = engine.inputNode
-        let format = input.outputFormat(forBus: 0)
-        guard format.sampleRate > 0, format.channelCount > 0 else {
-            Log.audio.error("No microphone input available")
-            return false
-        }
-        input.installTap(onBus: 0, bufferSize: 4096, format: format) { [queue, resampler] buffer, _ in
-            guard let pcm = resampler.convert(buffer) else { return }
-            queue.async { sink(pcm) }
-        }
-        do {
-            engine.prepare()
-            try engine.start()
-            running = true
-            return true
-        } catch {
-            Log.audio.error("Fallback recorder failed: \(error.localizedDescription)")
-            input.removeTap(onBus: 0)
-            return false
-        }
+    init(classifier: YamnetClassifier = YamnetClassifier()) {
+        self.classifier = classifier
+        ring.reserveCapacity(YamnetClassifier.windowSize * 2)
+    }
+
+    func start(onScores: @escaping @Sendable (ClassifierScores) -> Void) throws {
+        try classifier.load()
+        lock.lock()
+        self.onScores = onScores
+        ring.removeAll(keepingCapacity: true)
+        lock.unlock()
     }
 
     func stop() {
-        guard running else { return }
-        engine.inputNode.removeTap(onBus: 0)
-        engine.stop()
-        running = false
+        lock.lock()
+        onScores = nil
+        ring.removeAll(keepingCapacity: true)
+        lock.unlock()
+    }
+
+    func ingest(pcm16Data: Data) {
+        let count = pcm16Data.count / 2
+        guard count > 0 else { return }
+        var window: [Float]?
+        var callback: (@Sendable (ClassifierScores) -> Void)?
+        pcm16Data.withUnsafeBytes { raw in
+            guard let samples = raw.bindMemory(to: Int16.self).baseAddress else { return }
+            lock.lock()
+            for i in 0..<count {
+                ring.append(Float(samples[i]) / Float(Int16.max))
+            }
+            if ring.count >= YamnetClassifier.windowSize {
+                window = Array(ring.prefix(YamnetClassifier.windowSize))
+                ring.removeFirst(min(YamnetClassifier.hopSize, ring.count))
+                callback = onScores
+            }
+            lock.unlock()
+        }
+        guard let window, let callback, let scores = classifier.classify(window) else { return }
+        callback(scores)
     }
 }

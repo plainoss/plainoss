@@ -1,0 +1,37 @@
+{
+  "fill": {
+    "linear-gradient": [
+      "extended-srgb:0.106,0.122,0.133,1.0",
+      "extended-srgb:0.020,0.024,0.027,1.0"
+    ],
+    "orientation": {
+      "start": { "x": 0.5, "y": 0 },
+      "stop": { "x": 0.5, "y": 1 }
+    }
+  },
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "arc.svg",
+          "name": "dial-arc"
+        },
+        {
+          "image-name": "needle.svg",
+          "name": "needle"
+        }
+      ],
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.35
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

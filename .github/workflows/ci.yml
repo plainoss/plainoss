@@ -63,16 +63,17 @@ jobs:
           android_jvm_only = re.compile(r"(/src/(android|jvm)\w*/|\.(android|jvm)\.kt$)")
 
           android_shared = re.compile(
-              r"^(all|tools/release/(build\.sh|verify-bundle\.py|apps\.py)|\.github/workflows/ci\.yml|"
-              r"mobile-build-logic/.*|packages/kmp-foundation/.*)$"
+              r"^(all|tools/release/(build\.sh|verify-bundle\.py|apps\.py)|tools/i18n/.*|"
+              r"\.github/workflows/ci\.yml|mobile-build-logic/.*|packages/kmp-foundation/.*)$"
           )
           ios_shared = re.compile(
-              r"^(all|tools/release/(build-ios\.sh|apps\.py)|\.github/workflows/ci\.yml|"
-              r"mobile-build-logic/.*|packages/kmp-foundation/.*)$"
+              r"^(all|tools/release/(build-ios\.sh|apps\.py)|tools/i18n/.*|"
+              r"\.github/workflows/ci\.yml|mobile-build-logic/.*|packages/(kmp-foundation|ios-foundation)/.*)$"
           )
 
           def touches_android(app):
               prefix = f"apps/{app}-mobile/"
+              spec_prefix = f"specs/{app}/"
               for f in files:
                   if f == "all":
                       return True
@@ -80,13 +81,16 @@ jobs:
                       continue
                   if android_shared.match(f) and not ios_only.search(f):
                       return True
+                  if f.startswith(spec_prefix):
+                      return True
                   if f.startswith(prefix) and not ios_only.search(f):
                       return True
               return False
 
           def touches_ios(app):
+              spec_prefix = f"specs/{app}/"
               app_ios = re.compile(
-                  rf"^apps/{app}-mobile/(iosApp|ui|shared|gradle|androidApp/src/main/assets)/|"
+                  rf"^apps/{app}-mobile/(iosApp|i18n|ui|shared|gradle|androidApp/src/main/assets)/|"
                   rf"^apps/{app}-mobile/(gradlew|[^/]+\.(kts|properties|toml))$"
               )
               for f in files:
@@ -99,6 +103,8 @@ jobs:
                   if f.startswith("packages/kmp-foundation/testing/"):
                       continue
                   if ios_shared.match(f) and not android_jvm_only.search(f):
+                      return True
+                  if f.startswith(spec_prefix):
                       return True
                   if app_ios.match(f):
                       if f.startswith(f"apps/{app}-mobile/androidApp/src/main/assets/") or not android_jvm_only.search(f):
@@ -154,6 +160,7 @@ jobs:
         run: |
           pip install -r tools/release/requirements-asc.txt
           python3 -m unittest discover -s tools/release -p 'test_*.py'
+          python3 -m unittest discover -s tools/i18n -p 'test_*.py'
 
       - name: Check Android translations and store listings
         run: |
@@ -162,6 +169,7 @@ jobs:
           python3 tools/check_android_translations.py apps/guitar-tuner-mobile --check-ios-lproj
           python3 tools/check_android_translations.py apps/speedometer-mobile --check-ios-lproj
           python3 tools/check_android_translations.py apps/baby-monitor-mobile --check-ios-lproj
+          python3 tools/i18n/generate_strings.py --all --check
           python3 tools/release/asc-validate-listings.py
 
       - name: Check Baby Monitor privacy policy is in sync
@@ -316,9 +324,9 @@ jobs:
           (
             cd apps/sun-tracker-mobile
             ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
-            ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest \
+            ./gradlew :androidApp:testDebugUnitTest \
               :androidApp:lintRelease :androidApp:assembleDebug :androidApp:bundleRelease \
-              :ui:compileAndroidDeviceTest -x :androidApp:lintVitalRelease
+              :androidApp:compileDebugAndroidTestKotlin -x :androidApp:lintVitalRelease
           )
           SKIP_GRADLE=1 bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
 
@@ -338,8 +346,6 @@ jobs:
         with:
           name: sun-tracker-mobile-verification-reports
           path: |
-            apps/sun-tracker-mobile/shared/build/reports/
-            apps/sun-tracker-mobile/ui/build/reports/
             apps/sun-tracker-mobile/androidApp/build/reports/
             release-check/verification.txt
             release-check/release.json
@@ -401,7 +407,7 @@ jobs:
           (
             cd apps/guitar-tuner-mobile
             ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
-            ./gradlew :shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest \
+            ./gradlew :androidApp:testDebugUnitTest \
               :androidApp:lintRelease :androidApp:assembleDebug :androidApp:bundleRelease \
               :androidApp:compileDebugAndroidTestKotlin -x :androidApp:lintVitalRelease
           )
@@ -423,9 +429,6 @@ jobs:
         with:
           name: guitar-tuner-mobile-verification-reports
           path: |
-            apps/guitar-tuner-mobile/shared/build/reports/
-            apps/guitar-tuner-mobile/ui/build/reports/
-            apps/guitar-tuner-mobile/ui/build/screens/
             apps/guitar-tuner-mobile/androidApp/build/reports/
             release-check/verification.txt
             release-check/release.json
@@ -487,7 +490,7 @@ jobs:
           (
             cd apps/speedometer-mobile
             ./gradlew --quiet help || ./gradlew --quiet --refresh-dependencies help
-            ./gradlew :shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest \
+            ./gradlew :androidApp:testDebugUnitTest \
               :androidApp:lintRelease :androidApp:assembleDebug :androidApp:bundleRelease \
               :androidApp:compileDebugAndroidTestKotlin :ui:compileAndroidDeviceTest \
               -x :androidApp:lintVitalRelease
@@ -510,8 +513,6 @@ jobs:
         with:
           name: speedometer-mobile-verification-reports
           path: |
-            apps/speedometer-mobile/shared/build/reports/
-            apps/speedometer-mobile/ui/build/reports/
             apps/speedometer-mobile/androidApp/build/reports/
             release-check/verification.txt
             release-check/release.json
@@ -673,13 +674,21 @@ jobs:
             fi
           fi
 
+      - name: Check iOS app build mode
+        id: ios-meta
+        shell: bash
+        run: |
+          echo "pure_swift=$(python3 tools/release/apps.py --ios pureSwift)" >> "$GITHUB_OUTPUT"
+
       - name: Setup Java
+        if: steps.ios-meta.outputs.pure_swift != 'true'
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Setup Gradle and validate wrapper
+        if: steps.ios-meta.outputs.pure_swift != 'true'
         uses: gradle/actions/setup-gradle@v6
 
       # Kotlin/Native compiles all external KMP dependencies (Compose, Skiko, Material3, Ktor, etc.)
@@ -687,6 +696,7 @@ jobs:
       # key (saved on main only) avoids ~5 min of native cache rebuilding while staying ~300 MB instead
       # of duplicating 5x full ~/.konan toolchains against GitHub's 10 GB repository cache limit.
       - name: Resolve Kotlin/Native klib cache path
+        if: steps.ios-meta.outputs.pure_swift != 'true'
         id: konan-meta
         shell: bash
         run: |
@@ -707,6 +717,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Restore Kotlin/Native klib cache
+        if: steps.ios-meta.outputs.pure_swift != 'true'
         id: konan-cache
         uses: actions/cache/restore@v6
         with:
@@ -725,7 +736,44 @@ jobs:
           restore-keys: |
             spm-baby-monitor-
 
+      - name: Run pure-Swift Core & app simulator tests
+        if: steps.ios-meta.outputs.pure_swift == 'true'
+        shell: bash
+        run: |
+          project="$(python3 tools/release/apps.py --ios project)"
+          ios_dir="$(dirname "$project/$(python3 tools/release/apps.py --ios xcodeProject)")"
+          if [[ -f "$ios_dir/Core/Package.swift" ]]; then
+            (cd "$ios_dir/Core" && swift test)
+          fi
+          sim_id="$(python3 -c '
+          import json, subprocess
+          data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))
+          for runtime, devs in sorted(data["devices"].items(), reverse=True):
+              if "iOS" not in runtime:
+                  continue
+              for d in devs:
+                  if d.get("isAvailable") and "iPhone" in d.get("name", ""):
+                      print(d["udid"])
+                      raise SystemExit(0)
+          raise SystemExit("No available iPhone simulator found")
+          ')"
+          if [[ -f "packages/ios-foundation/Package.swift" ]]; then
+            (cd packages/ios-foundation && xcodebuild test -scheme PlainOssUI-Package \
+              -destination "platform=iOS Simulator,id=$sim_id" -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+              CODE_SIGNING_ALLOWED=NO)
+          fi
+          spm_args=()
+          if [[ "$RELEASE_APP" == baby-monitor ]]; then
+            spm_args=(-clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages")
+          fi
+          xcodebuild test -project "$project/$(python3 tools/release/apps.py --ios xcodeProject)" \
+            -scheme "$(python3 tools/release/apps.py --ios scheme)" -configuration Debug \
+            -destination "platform=iOS Simulator,id=$sim_id" -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            ${spm_args[@]+"${spm_args[@]}"} \
+            -packageAuthorizationProvider netrc CODE_SIGNING_ALLOWED=NO
+
       - name: Run iOS-specific tests on the simulator
+        if: steps.ios-meta.outputs.pure_swift != 'true'
         shell: bash
         run: |
           project="$(python3 tools/release/apps.py --ios project)"
@@ -765,7 +813,7 @@ jobs:
             -packageAuthorizationProvider netrc ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
 
       - name: Save Kotlin/Native klib cache (main only)
-        if: github.ref == 'refs/heads/main' && steps.konan-cache.outputs.cache-hit != 'true'
+        if: steps.ios-meta.outputs.pure_swift != 'true' && github.ref == 'refs/heads/main' && steps.konan-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
         with:
           path: ${{ steps.konan-meta.outputs.cache_path }}

@@ -5,8 +5,9 @@ on:
     branches: [main]
     paths:
       - "apps/guitar-tuner-mobile/**"
-      - "mobile-build-logic/**"
-      - "packages/kmp-foundation/**"
+      - "packages/ios-foundation/**"
+      - "specs/guitar-tuner/**"
+      - "tools/i18n/**"
       - "tools/release/**"
       - ".github/workflows/publish-guitar-tuner-ios-testflight.yml"
       - ".github/workflows/ios-testflight.yml"

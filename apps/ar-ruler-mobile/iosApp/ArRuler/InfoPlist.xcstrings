@@ -1,0 +1,396 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR Ruler"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow camera access to place points on real surfaces. Your camera stays on this device."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسمح بالوصول إلى الكاميرا لوضع نقاط على أسطح حقيقية. تبقى صور الكاميرا على هذا الجهاز."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বাস্তব তলে পয়েন্ট বসাতে ক্যামেরার অনুমতি দিন। ক্যামেরার ছবি এই ডিভাইসেই থাকে।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaube den Kamerazugriff, um Punkte auf echte Oberflächen zu setzen. Die Kamerabilder bleiben auf diesem Gerät."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite el acceso a la cámara para colocar puntos sobre superficies reales. Las imágenes de la cámara se quedan en este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisez l'accès à la caméra pour placer des points sur des surfaces réelles. Les images de la caméra restent sur cet appareil."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "असली सतहों पर पॉइंट लगाने के लिए कैमरा ऐक्सेस की अनुमति दें। कैमरे की तस्वीर इसी डिवाइस पर रहती है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izinkan akses kamera untuk meletakkan titik pada permukaan nyata. Gambar kamera tetap berada di perangkat ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consenti l'accesso alla fotocamera per posizionare punti su superfici reali. Le immagini della fotocamera restano su questo dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実際の面にポイントを置くには、カメラへのアクセスを許可してください。カメラの映像が端末の外に送られることはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실제 표면에 점을 찍으려면 카메라 액세스를 허용하세요. 카메라 영상은 기기 밖으로 전송되지 않습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खऱ्या पृष्ठभागांवर बिंदू ठेवण्यासाठी कॅमेरा अ‍ॅक्सेसची परवानगी द्या. कॅमेऱ्याची प्रतिमा या डिव्हाइसवरच राहते."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permita o acesso à câmera para posicionar pontos em superfícies reais. As imagens da câmera ficam neste dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешите доступ к камере, чтобы ставить точки на реальных поверхностях. Изображение с камеры остаётся на этом устройстве."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உண்மையான மேற்பரப்புகளில் புள்ளிகளை வைக்க, கேமரா அணுகலை அனுமதிக்கவும். கேமரா படம் இந்தச் சாதனத்தை விட்டு வெளியேறாது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "నిజమైన ఉపరితలాలపై పాయింట్‌లను ఉంచడానికి కెమెరా యాక్సెస్‌ను అనుమతించండి. కెమెరా చిత్రం ఈ పరికరం నుండి బయటికి వెళ్లదు."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerçek yüzeylere nokta yerleştirmek için kamera erişimine izin verin. Kamera görüntüsü bu cihazdan çıkmaz."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حقیقی سطحوں پر پوائنٹس لگانے کے لیے کیمرے تک رسائی کی اجازت دیں۔ کیمرے کی تصویر اسی آلے پر رہتی ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép truy cập camera để đặt điểm lên các bề mặt thật. Hình ảnh camera chỉ ở trên thiết bị này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许访问相机，即可在真实平面上放置测量点。相机画面始终保留在此设备上。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請允許存取相機，以便在實際平面上放置測量點。相機畫面只會留在這部裝置上。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saves measurement photos to your photo library when you choose Save Image."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحفظ صور القياس في مكتبة الصور عند اختيار حفظ الصورة."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনি ছবি সংরক্ষণ বেছে নিলে মাপের ছবি আপনার ফটো লাইব্রেরিতে সংরক্ষণ করে।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichert Messfotos in deiner Fotomediathek, wenn du „Bild sichern“ wählst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda las fotos de mediciones en tu fototeca cuando eliges Guardar imagen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre les photos de mesure dans votre photothèque lorsque vous choisissez Enregistrer l'image."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जब आप इमेज सेव करें चुनते हैं, तो माप की फ़ोटो आपकी फ़ोटो लाइब्रेरी में सेव करता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyimpan foto pengukuran ke perpustakaan foto saat Anda memilih Simpan Gambar."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva le foto delle misure nella libreria foto quando scegli Salva immagine."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「画像を保存」を選ぶと、測定写真を写真ライブラリに保存します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미지 저장을 선택하면 측정 사진을 사진 보관함에 저장합니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुम्ही इमेज सेव्ह करा निवडल्यावर मोजमापाचे फोटो तुमच्या फोटो लायब्ररीत सेव्ह करते."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva as fotos de medição na sua fototeca quando você escolhe Salvar Imagem."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохраняет фото измерений в медиатеку, когда вы выбираете «Сохранить изображение»."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "படத்தைச் சேமி என்பதைத் தேர்ந்தெடுக்கும்போது அளவீட்டுப் படங்களை உங்கள் புகைப்பட நூலகத்தில் சேமிக்கிறது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు చిత్రాన్ని సేవ్ చేయి ఎంచుకున్నప్పుడు కొలత ఫోటోలను మీ ఫోటో లైబ్రరీలో సేవ్ చేస్తుంది."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görüntüyü Kaydet'i seçtiğinizde ölçüm fotoğraflarını fotoğraf arşivinize kaydeder."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جب آپ تصویر محفوظ کریں منتخب کرتے ہیں تو پیمائش کی تصاویر آپ کی فوٹو لائبریری میں محفوظ کرتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu ảnh đo vào thư viện ảnh khi bạn chọn Lưu hình ảnh."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你选择“存储图像”时，将测量照片存入照片图库。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當你選擇「儲存影像」時，將測量照片存入照片圖庫。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -96,9 +96,11 @@ class AndroidMeasurementStore(private val context: Context) : MeasurementStore {
     override fun loadPhotoImage(id: String, maxSize: Int): ImageBitmap? = loadPhoto(id, maxSize)?.asImageBitmap()
 
     fun loadPhoto(id: String, maxSize: Int): Bitmap? = runCatching {
+        if (maxSize <= 0) return@runCatching null
         val file = photoFile(id)
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(file.path, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return@runCatching null
         val options = BitmapFactory.Options().apply { inSampleSize = 1 }
         while (maxOf(bounds.outWidth, bounds.outHeight) / options.inSampleSize > maxSize * 2) {
             options.inSampleSize *= 2

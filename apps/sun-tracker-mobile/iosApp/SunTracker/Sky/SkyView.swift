@@ -17,6 +17,7 @@ struct SkyView: View {
     @State private var laterPolarEvent: HorizonEvent?
     @State private var glideTask: Task<Void, Never>?
     @State private var cardUnderStatusBar = false
+    @State private var skyScrolled = false
     @State private var isLandscape = false
 
     var body: some View {
@@ -144,10 +145,26 @@ struct SkyView: View {
                         }
                         .padding(.bottom, dockEstimate - 20)
                 }
+                .onGeometryChange(for: Bool.self) { proxy in
+                    proxy.frame(in: .scrollView).minY < -1
+                } action: { scrolled in
+                    skyScrolled = scrolled
+                }
             }
             .ignoresSafeArea(edges: .top)
 
             skyControlDock(state: state)
+        }
+        .overlay(alignment: .top) {
+            if skyScrolled {
+                Color.clear
+                    .frame(height: 0)
+                    .background(
+                        (cardUnderStatusBar ? SunPaletteColors.ink : Color(argb: palette.zenith))
+                            .ignoresSafeArea(edges: .top)
+                    )
+                    .allowsHitTesting(false)
+            }
         }
     }
 

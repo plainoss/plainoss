@@ -362,6 +362,9 @@ struct ArView: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
             .background(SunPaletteColors.hudBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .onChange(of: text) { _, newValue in
+                announceForAccessibility(newValue)
+            }
     }
 
     private var compassHint: some View {
@@ -382,13 +385,17 @@ struct ArView: View {
                 Image(systemName: "xmark")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(SunPaletteColors.darkInkOnAmber)
-                    .frame(width: 28, height: 28)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
             .accessibilityLabel(SunStrings.localized("ar_hide_compass_hint"))
         }
         .padding(.leading, 14)
-        .padding(.trailing, 6)
+        .padding(.trailing, 2)
         .background(Color(hex: 0xFFB547, alpha: 0.92), in: Capsule(style: .continuous))
+        .onAppear {
+            announceForAccessibility(SunStrings.localized("ar_compass_hint"))
+        }
     }
 
     @ViewBuilder
@@ -450,8 +457,9 @@ struct ArView: View {
 
     private func alignPanel(sunUp: Bool, realSunAzimuth: Double, maxWidth: CGFloat = 420) -> some View {
         let offset = poses.headingOffset
+        let instruction = SunStrings.localized(sunUp ? "ar_align_instructions" : "ar_align_needs_sun")
         return VStack(spacing: 10) {
-            Text(SunStrings.localized(sunUp ? "ar_align_instructions" : "ar_align_needs_sun"))
+            Text(instruction)
                 .font(.subheadline)
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
@@ -460,7 +468,7 @@ struct ArView: View {
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.white.opacity(0.7))
             }
-            HStack(spacing: 12) {
+            FlowHStack(spacing: 12, rowSpacing: 8, horizontalAlignment: .center) {
                 Button(SunStrings.localized("app_cancel")) {
                     aligning = false
                 }
@@ -499,6 +507,12 @@ struct ArView: View {
         .padding(16)
         .frame(maxWidth: maxWidth)
         .background(SunPaletteColors.hudBackground, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .onAppear {
+            announceForAccessibility(instruction)
+        }
+        .onChange(of: instruction) { _, newValue in
+            announceForAccessibility(newValue)
+        }
     }
 
     private func arActionButtons(aligned: Bool) -> some View {
@@ -510,6 +524,7 @@ struct ArView: View {
                     .font(.subheadline.weight(.semibold))
                     .padding(.horizontal, 16)
                     .padding(.vertical, 10)
+                    .frame(minHeight: 44)
                     .foregroundStyle(SunPaletteColors.darkInkOnAmber)
                     .background(PhaseColors.sun, in: Capsule(style: .continuous))
             }
@@ -525,6 +540,7 @@ struct ArView: View {
                 .font(.subheadline.weight(.semibold))
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
+                .frame(minHeight: 44)
                 .foregroundStyle(aligned ? .black : .white)
                 .background(
                     aligned ? Color.white : Color.black.opacity(0.55),
@@ -533,6 +549,13 @@ struct ArView: View {
             }
             .buttonStyle(.plain)
         }
+    }
+
+    private func announceForAccessibility(_ message: String) {
+        #if canImport(UIKit)
+        guard UIAccessibility.isVoiceOverRunning else { return }
+        UIAccessibility.post(notification: .announcement, argument: message)
+        #endif
     }
 
     private func triggerFindSun() {

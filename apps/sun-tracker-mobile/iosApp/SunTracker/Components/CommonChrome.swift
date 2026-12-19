@@ -72,15 +72,27 @@ struct AboutFooterView: View {
                 .font(.caption)
                 .foregroundStyle(SunPaletteColors.panelContent.opacity(0.72))
 
-            FlowHStack(spacing: 16, rowSpacing: 8) {
-                Button(SunStrings.localized("about_privacy_policy")) {
+            FlowHStack(spacing: 16, rowSpacing: 0) {
+                Button {
                     openURL(Self.privacyURL)
+                } label: {
+                    Text(SunStrings.localized("about_privacy_policy"))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                 }
-                Button(SunStrings.localized("about_source_code")) {
+                Button {
                     openURL(Self.sourceURL)
+                } label: {
+                    Text(SunStrings.localized("about_source_code"))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                 }
-                Button(SunStrings.localized("about_report_issue")) {
+                Button {
                     openURL(Self.issuesURL)
+                } label: {
+                    Text(SunStrings.localized("about_report_issue"))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                 }
             }
             .font(.footnote.weight(.medium))

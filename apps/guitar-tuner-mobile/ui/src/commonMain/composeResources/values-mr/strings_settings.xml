@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">सेटिंग्ज</string>
+    <string name="back">मागे</string>
+    <string name="save">जतन करा</string>
+    <string name="done">झाले</string>
+    <string name="ref_title">संदर्भ स्वर</string>
+    <string name="ref_body">तारेचा स्वर ऐकण्यासाठी त्यावर टॅप करा, मग कानाने जुळवा.</string>
+    <string name="ref_use_mic">त्याऐवजी मायक्रोफोन वापरा</string>
+    <string name="ref_hint">तारेचा स्वर ऐकण्यासाठी ट्यूनरवर ती तार दाबून धरा.</string>
+    <string name="set_a4">संदर्भ पिच</string>
+    <string name="set_a4_desc">पियानो किंवा बँडशी जुळवा. 440 Hz मानक आहे; 432 आणि 442 देखील प्रचलित आहेत.</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">संदर्भ पिच कमी करा</string>
+    <string name="set_a4_raise">संदर्भ पिच वाढवा</string>
+    <string name="set_display">डिस्प्ले</string>
+    <string name="set_display_desc">रोजच्या ट्यूनिंगसाठी डायल, बारीक सेटअपसाठी स्ट्रोब, दुरून वाचण्यासाठी फील्ड, वेळेनुसार पिच पाहण्यासाठी ट्रेस.</string>
+    <string name="style_dial">डायल</string>
+    <string name="style_strobe">स्ट्रोब</string>
+    <string name="style_field">फील्ड</string>
+    <string name="style_trace">ट्रेस</string>
+    <string name="set_precision">अचूकता</string>
+    <string name="set_precision_desc">किती जवळ असल्यास ट्यूनमध्ये मानावे. बहुतेक वादकांसाठी ±3 सेंट्स; सेटअपसाठी ±1.</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">ट्यून झाल्यावर पुढच्या तारेवर जा</string>
+    <string name="set_advance_desc">“तार निवडा” मोडमध्ये.</string>
+    <string name="set_haptics">ट्यून झाल्यावर व्हायब्रेट करा</string>
+    <string name="set_lock_sound">ट्यून झाल्यावर छोटा आवाज</string>
+    <string name="set_keep_on">ट्यूनिंग करताना स्क्रीन चालू ठेवा</string>
+    <string name="set_tone">संदर्भ आवाज</string>
+    <string name="tone_pluck">छेडलेला</string>
+    <string name="tone_sine">शुद्ध</string>
+    <string name="set_naming">स्वरांची नावे</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">Do Re Mi</string>
+    <string name="set_left">डावखुऱ्यांसाठी हेडस्टॉक</string>
+    <string name="set_theme">थीम</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">फिकट</string>
+    <string name="theme_dark">गडद</string>
+    <string name="theme_black">काळी</string>
+    <string name="about">Plain Tuner · जाहिराती नाहीत · ट्रॅकिंग नाही · ओपन सोर्स</string>
+</resources>

@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import app.plainoss.speedometer.data.AppSettings
 import app.plainoss.speedometer.state.SpeedState
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
-import app.plainoss.speedometer.gauge.GaugeModel
+import app.plainoss.speedometer.ui.gauge.GaugeModel
 import app.plainoss.speedometer.ui.theme.SpeedTheme
 
 /** What the Float window shows: the widget, or the mini card after a tap. */

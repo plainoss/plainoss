@@ -1,0 +1,3 @@
+"NSMicrophoneUsageDescription" = "宝宝端手机通过麦克风聆听宝宝的声音，以便向你发出提醒。在家长端手机上，只有按住“说话”时才会使用麦克风。";
+"NSCameraUsageDescription" = "摄像头用于扫描配对二维码；在宝宝端手机上，它会在家长查看时显示宝宝的画面。";
+"NSLocalNetworkUsageDescription" = "两台手机连接同一 Wi-Fi 时，Baby Monitor 会让它们直接相连。";

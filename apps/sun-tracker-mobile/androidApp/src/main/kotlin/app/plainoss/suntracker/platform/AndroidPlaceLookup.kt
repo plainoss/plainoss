@@ -12,10 +12,12 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.core.location.LocationManagerCompat
 import androidx.core.os.CancellationSignal
-import app.plainoss.suntracker.R
-import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.data.LocationResult
 import app.plainoss.suntracker.data.PlaceLookup
+import app.plainoss.suntracker.resources.Res
+import app.plainoss.suntracker.resources.place_current_location
+import app.plainoss.suntracker.resources.place_dropped_pin
+import app.plainoss.suntracker.resources.place_unnamed
 import app.plainoss.suntracker.geo.GeoPoint
 import app.plainoss.suntracker.geo.TimeZoneMap
 import app.plainoss.suntracker.geo.TimeZoneResolver
@@ -24,12 +26,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import java.io.IOException
+import org.jetbrains.compose.resources.getString
 import java.util.Locale
 import java.util.TimeZone
 import java.util.concurrent.Executors
 import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
 
 /**
  * Device location and address lookup using only platform APIs: [LocationManager] and
@@ -66,7 +67,7 @@ class AndroidPlaceLookup(private val context: Context) : PlaceLookup {
         val zone = TimeZone.getDefault().id
         return LocationResult.Found(
             Place(
-                name = address?.let { shortName(it) } ?: context.getString(R.string.place_current_location),
+                name = address?.let { shortName(it) } ?: getString(Res.string.place_current_location),
                 detail = address?.let(::detailLine) ?: formatCoordinates(point),
                 point = point,
                 zoneId = zone,
@@ -90,11 +91,11 @@ class AndroidPlaceLookup(private val context: Context) : PlaceLookup {
         if (text.length < 2) return emptyList()
         GeoPoint.parse(text)?.let { point -> return listOf(placeFor(point, reverse(point))) }
         if (!canSearchAddresses) return emptyList()
-        val addresses = geocodeOrThrow { geocoder, done, onError ->
+        val addresses = geocode { geocoder, done ->
             if (Build.VERSION.SDK_INT >= 33) {
                 geocoder.getFromLocationName(text, MAX_RESULTS, object : Geocoder.GeocodeListener {
                     override fun onGeocode(addresses: MutableList<Address>) = done(addresses)
-                    override fun onError(errorMessage: String?) = onError(IOException(errorMessage ?: "Geocode failed"))
+                    override fun onError(errorMessage: String?) = done(emptyList())
                 })
             } else {
                 @Suppress("DEPRECATION")
@@ -110,7 +111,7 @@ class AndroidPlaceLookup(private val context: Context) : PlaceLookup {
     override suspend fun placeAt(point: GeoPoint): Place = placeFor(point, reverse(point))
 
     private suspend fun placeFor(point: GeoPoint, address: Address?): Place = Place(
-        name = address?.let { shortName(it) } ?: context.getString(R.string.place_dropped_pin),
+        name = address?.let { shortName(it) } ?: getString(Res.string.place_dropped_pin),
         detail = address?.let(::detailLine) ?: formatCoordinates(point),
         point = point,
         // The first lookup reads the map asset; keep it off the main thread.
@@ -131,50 +132,40 @@ class AndroidPlaceLookup(private val context: Context) : PlaceLookup {
 
     private suspend fun reverse(point: GeoPoint): Address? {
         if (!canSearchAddresses) return null
-        return runCatching {
-            geocodeOrThrow { geocoder, done, onError ->
-                if (Build.VERSION.SDK_INT >= 33) {
-                    geocoder.getFromLocation(point.latitude, point.longitude, 1, object : Geocoder.GeocodeListener {
-                        override fun onGeocode(addresses: MutableList<Address>) = done(addresses)
-                        override fun onError(errorMessage: String?) = onError(IOException(errorMessage ?: "Reverse geocode failed"))
-                    })
-                } else {
-                    @Suppress("DEPRECATION")
-                    done(geocoder.getFromLocation(point.latitude, point.longitude, 1).orEmpty())
-                }
+        return geocode { geocoder, done ->
+            if (Build.VERSION.SDK_INT >= 33) {
+                geocoder.getFromLocation(point.latitude, point.longitude, 1, object : Geocoder.GeocodeListener {
+                    override fun onGeocode(addresses: MutableList<Address>) = done(addresses)
+                    override fun onError(errorMessage: String?) = done(emptyList())
+                })
+            } else {
+                @Suppress("DEPRECATION")
+                done(geocoder.getFromLocation(point.latitude, point.longitude, 1).orEmpty())
             }
-        }.getOrNull()?.firstOrNull()
+        }.firstOrNull()
     }
 
-    private suspend fun geocodeOrThrow(
-        block: (Geocoder, (List<Address>) -> Unit, (Throwable) -> Unit) -> Unit,
-    ): List<Address> = withContext(Dispatchers.IO) {
-        withTimeoutOrNull(GEOCODE_TIMEOUT_MILLIS) {
-            suspendCancellableCoroutine { cont ->
-                val geocoder = Geocoder(context, Locale.getDefault())
-                runCatching {
-                    block(
-                        geocoder,
-                        { if (cont.isActive) cont.resume(it) },
-                        { err -> if (cont.isActive) cont.resumeWithException(err) },
-                    )
-                }.onFailure { err ->
-                    if (cont.isActive) cont.resumeWithException(err)
+    private suspend fun geocode(block: (Geocoder, (List<Address>) -> Unit) -> Unit): List<Address> =
+        withContext(Dispatchers.IO) {
+            withTimeoutOrNull(GEOCODE_TIMEOUT_MILLIS) {
+                suspendCancellableCoroutine { cont ->
+                    val geocoder = Geocoder(context, Locale.getDefault())
+                    runCatching { block(geocoder) { if (cont.isActive) cont.resume(it) } }
+                        .onFailure { if (cont.isActive) cont.resume(emptyList()) }
                 }
-            }
-        } ?: throw IOException("Geocoder timed out")
-    }
+            }.orEmpty()
+        }
 
-    private fun shortName(a: Address): String =
+    private suspend fun shortName(a: Address): String =
         listOfNotNull(a.featureName?.takeUnless { it == a.subThoroughfare || it.isBlank() }, a.locality, a.subAdminArea, a.adminArea, a.countryName)
-            .firstOrNull { it.isNotBlank() && !it.all { c -> c.isDigit() } } ?: context.getString(R.string.place_unnamed)
+            .firstOrNull { it.isNotBlank() && !it.all { c -> c.isDigit() } } ?: getString(Res.string.place_unnamed)
 
     private fun detailLine(a: Address): String {
         val line = (0..a.maxAddressLineIndex).mapNotNull { a.getAddressLine(it) }.joinToString(", ")
         return line.ifBlank { listOfNotNull(a.locality, a.adminArea, a.countryName).joinToString(", ") }
     }
 
-    private fun formatCoordinates(p: GeoPoint) = Format.coordinates(p.latitude, p.longitude)
+    private fun formatCoordinates(p: GeoPoint) = app.plainoss.suntracker.core.Format.coordinates(p.latitude, p.longitude)
 
     private companion object {
         const val MAX_RESULTS = 8

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phase_night">Notte</string>
+    <string name="phase_astronomical_twilight">Crepuscolo astronomico</string>
+    <string name="phase_nautical_twilight">Crepuscolo nautico</string>
+    <string name="phase_blue_hour">Ora blu</string>
+    <string name="phase_golden_hour">Ora d'oro</string>
+    <string name="phase_daylight">Giorno</string>
+    <string name="phase_night_in_sentence">notte</string>
+    <string name="phase_astronomical_twilight_in_sentence">crepuscolo astronomico</string>
+    <string name="phase_nautical_twilight_in_sentence">crepuscolo nautico</string>
+    <string name="phase_blue_hour_in_sentence">ora blu</string>
+    <string name="phase_golden_hour_in_sentence">ora d'oro</string>
+    <string name="phase_daylight_in_sentence">giorno</string>
+    <string name="event_astronomical_dawn">Alba astronomica</string>
+    <string name="event_nautical_dawn">Alba nautica</string>
+    <string name="event_civil_dawn">Alba civile</string>
+    <string name="event_blue_hour_morning_end">Fine ora blu</string>
+    <string name="event_sunrise">Alba</string>
+    <string name="event_golden_hour_morning_end">Fine ora d'oro</string>
+    <string name="event_golden_hour_evening_start">Inizio ora d'oro</string>
+    <string name="event_sunset">Tramonto</string>
+    <string name="event_blue_hour_evening_start">Inizio ora blu</string>
+    <string name="event_civil_dusk">Tramonto civile</string>
+    <string name="event_nautical_dusk">Tramonto nautico</string>
+    <string name="event_astronomical_dusk">Tramonto astronomico</string>
+    <string name="event_solar_noon">Mezzogiorno solare</string>
+    <string name="sky_favorite_add">Aggiungi %1$s ai preferiti</string>
+    <string name="sky_favorite_remove">Rimuovi %1$s dai preferiti</string>
+    <string name="sky_locating">Ricerca della posizione…</string>
+    <string name="sky_fallback_title">Guarda il sole dove ti trovi</string>
+    <string name="sky_fallback_body">Viene mostrato %1$s finché non condividi la posizione o scegli un luogo.</string>
+    <string name="sky_use_my_location">Usa la mia posizione</string>
+    <string name="sky_search">Cerca</string>
+    <string name="sky_altitude_above">%1$s sull'orizzonte</string>
+    <string name="sky_altitude_below">%1$s sotto l'orizzonte</string>
+    <string name="sky_shadow">Ombra %1$s</string>
+    <string name="sky_action_show_sunrise">Mostra alba</string>
+    <string name="sky_action_show_solar_noon">Mostra mezzogiorno solare</string>
+    <string name="sky_action_show_sunset">Mostra tramonto</string>
+    <string name="sky_description_above">Sole a %1$s° di altezza, %2$s, %3$s</string>
+    <string name="sky_description_below">Sole a %1$s° sotto l'orizzonte, %2$s, %3$s</string>
+    <string-array name="sky_compass_names">
+        <item>nord</item>
+        <item>nord-nordest</item>
+        <item>nordest</item>
+        <item>est-nordest</item>
+        <item>est</item>
+        <item>est-sudest</item>
+        <item>sudest</item>
+        <item>sud-sudest</item>
+        <item>sud</item>
+        <item>sud-sudovest</item>
+        <item>sudovest</item>
+        <item>ovest-sudovest</item>
+        <item>ovest</item>
+        <item>ovest-nordovest</item>
+        <item>nordovest</item>
+        <item>nord-nordovest</item>
+    </string-array>
+    <string name="sky_peek_none">nessuno</string>
+    <string name="sky_peek_day">Giorno</string>
+    <string name="sky_next_event">Prossimo: %1$s</string>
+    <string name="sky_detail_day_length">Durata del giorno</string>
+    <string name="sky_detail_day_length_change">%1$s rispetto a ieri</string>
+    <string name="sky_detail_noon_altitude">Sole a %1$s</string>
+    <string name="sky_detail_none_today">Nessuna oggi</string>
+    <string name="sky_countdown_sunrise_soon">Alba tra meno di un minuto</string>
+    <string name="sky_countdown_sunset_soon">Tramonto tra meno di un minuto</string>
+    <string name="sky_countdown_sunrise_in">Alba tra %1$s</string>
+    <string name="sky_countdown_sunset_in">Tramonto tra %1$s</string>
+    <string name="sky_countdown_sunrise_on">Alba: %1$s</string>
+    <string name="sky_countdown_sunset_on">Tramonto: %1$s</string>
+    <string name="sky_day_length_midnight_sun">24 h, sole di mezzanotte</string>
+    <string name="sky_day_length_polar_night">Nessuna, notte polare</string>
+    <string name="sky_polar_midnight_sun">Oggi il sole non tramonta</string>
+    <string name="sky_polar_polar_night">Oggi il sole non sorge</string>
+    <string name="sky_sun_events_title">Eventi solari</string>
+    <string name="chart_event_show_on_dial">Mostra %1$s sul quadrante</string>
+    <string name="chart_event_missing">Oggi non avviene a questa latitudine</string>
+    <string name="chart_event_detail_noon">Massima %1$s, %2$s</string>
+    <string name="chart_event_detail_horizon">All'orizzonte, %1$s</string>
+    <string name="chart_event_detail_horizon_unknown">Sole all'orizzonte</string>
+    <string name="chart_event_detail_altitude">Sole a %1$s</string>
+    <string name="chart_event_detail_blue_hour">Sole a %1$s · ora blu %2$s</string>
+    <string name="chart_event_detail_golden_hour">Sole a %1$s · ora d'oro %2$s</string>
+    <string name="chart_relative_soon">tra meno di un minuto</string>
+    <string name="chart_relative_in">tra %1$s</string>
+    <string name="chart_year_title">Luce solare nel %1$s</string>
+    <string name="chart_year_subtitle">Più corto %1$s · %2$s, più lungo %3$s · %4$s</string>
+    <string name="chart_year_computing">Calcolo dell'intero anno…</string>
+    <string name="chart_year_calculating">Calcolo dell'anno…</string>
+    <string name="chart_year_description">Grafico del sole per il %1$s, ora locale nel corso dei mesi. Giorno più corto %2$s con %3$s di luce, più lungo %4$s con %5$s. Selezionato %6$s. Tocca o trascina per scegliere una data.</string>
+    <string name="chart_legend_night">Notte</string>
+    <string name="chart_legend_astronomical">Astronomico</string>
+    <string name="chart_legend_nautical">Nautico</string>
+    <string name="chart_legend_civil">Civile</string>
+    <string name="chart_legend_daylight">Giorno</string>
+    <string name="chart_season_march_equinox">Equinozio di marzo</string>
+    <string name="chart_season_june_solstice">Solstizio di giugno</string>
+    <string name="chart_season_september_equinox">Equinozio di settembre</string>
+    <string name="chart_season_december_solstice">Solstizio di dicembre</string>
+    <string name="chart_season_chip">%1$s · %2$s</string>
+</resources>

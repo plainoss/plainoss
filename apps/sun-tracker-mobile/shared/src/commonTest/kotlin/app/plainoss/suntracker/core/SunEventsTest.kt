@@ -9,7 +9,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
-import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 /**
@@ -142,14 +141,5 @@ class SunEventsTest {
         assertTrue(spans.any { it.phase == SunPhase.Daylight })
         val golden = spans.first { it.phase == SunPhase.GoldenHour }
         assertNear(golden.startMillis, day[SunEvent.BlueHourMorningEnd], 0.1, "golden hour start")
-    }
-
-    @Test
-    fun calendarAndSeasonCachesReturnConsistentResults() {
-        val d1 = SunCalendar.sunDay(LocalDate(2026, 6, 21), 48.1374, 11.5755, "Europe/Berlin")
-        val d2 = SunCalendar.sunDay(LocalDate(2026, 6, 21), 48.1374, 11.5755, "Europe/Berlin")
-        assertSame(d1, d2)
-        assertSame(SunCalendar.zone("Europe/Berlin"), SunCalendar.zone("Europe/Berlin"))
-        assertSame(Seasons.forYear(2026), Seasons.forYear(2026))
     }
 }

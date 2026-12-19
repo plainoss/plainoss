@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Plain Tuner</string>
+    <string name="welcome_body">ஒரு கம்பியை மீட்டுங்கள். எந்தப் பக்கம் திருப்ப வேண்டும் என்று பாருங்கள்.</string>
+    <string name="welcome_point_offline">ஆஃப்லைனில் இயங்கும், கணக்கு தேவையில்லை</string>
+    <string name="welcome_point_ads">ஒருபோதும் விளம்பரங்கள் இல்லை</string>
+    <string name="welcome_point_private">ஒலி உங்கள் ஃபோனிலேயே பகுப்பாய்வு செய்யப்படுகிறது; சேமிக்கப்படுவதோ அனுப்பப்படுவதோ இல்லை</string>
+    <string name="welcome_start">ட்யூன் செய்யத் தொடங்கு</string>
+    <string name="welcome_mic_note">அடுத்து, உங்கள் ஃபோன் மைக்ரோஃபோன் அனுமதியைக் கேட்கும்.</string>
+    <string name="mic_title">உங்கள் கிட்டாரை ட்யூனர் கேட்க வேண்டும்</string>
+    <string name="mic_body">மைக்ரோஃபோன் ஒலி இந்த ஃபோனிலேயே நேரலையாகப் பகுப்பாய்வு செய்யப்படுகிறது. எதுவும் பதிவு செய்யப்படுவதோ எங்கும் அனுப்பப்படுவதோ இல்லை.</string>
+    <string name="mic_allow">மைக்ரோஃபோனை அனுமதி</string>
+    <string name="mic_open_settings">அமைப்புகளைத் திற</string>
+    <string name="mic_blocked_note">இந்த ஆப்ஸுக்கு மைக்ரோஃபோன் அணுகல் முடக்கப்பட்டுள்ளது. சிஸ்டம் அமைப்புகளில் அதை இயக்கவும்.</string>
+    <string name="mic_by_ear">காதால் கேட்டு ட்யூன் செய்</string>
+    <string name="mic_unavailable">மைக்ரோஃபோன் பிஸியாக உள்ளது அல்லது கிடைக்கவில்லை. அதைப் பயன்படுத்தும் பிற ஆப்ஸை மூடிவிட்டு மீண்டும் முயலவும்.</string>
+    <string name="retry">மீண்டும் முயல்க</string>
+</resources>

@@ -1,4 +1,4 @@
-import BabyMonitorShared
+import BabyMonitorKit
 import Foundation
 import Security
 
@@ -55,17 +55,7 @@ final class KeychainDeviceKeyStore: NSObject, DeviceKeyStore {
     private func create() -> SecKey {
         if Self.hasSecureEnclave, let key = createKey(secureEnclave: true) { return key }
         if let key = createKey(secureEnclave: false) { return key }
-        if let ephemeral = createEphemeralKey() { return ephemeral }
         fatalError("Could not create the device key")
-    }
-
-    private func createEphemeralKey() -> SecKey? {
-        var error: Unmanaged<CFError>?
-        let attrs: [String: Any] = [
-            kSecAttrKeyType as String: kSecAttrKeyTypeECSECPrimeRandom,
-            kSecAttrKeySizeInBits as String: 256,
-        ]
-        return SecKeyCreateRandomKey(attrs as CFDictionary, &error)
     }
 
     private func createKey(secureEnclave: Bool) -> SecKey? {

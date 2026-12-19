@@ -1,5 +1,5 @@
 import ARKit
-import ArRulerShared
+import ArRulerUi
 import UIKit
 
 /// The ARKit side of the Kotlin `ArKitSession`: the camera view, world tracking, raycasts,
@@ -10,12 +10,9 @@ import UIKit
 /// coordinates are ARKit meters.
 final class ARKitCameraBridge: NSObject, ArKitBridge, ARSessionDelegate {
     private static let anchorName = "measurement-point"
-    private static let frameIntervalSeconds: CFTimeInterval = 0.05
 
     private weak var listener: (any ArKitListener)?
     private var anchors: [String: ARAnchor] = [:]
-    private let viewProjectionBuffer = KotlinFloatArray(size: 16)
-    private var lastBridgeDelivery: CFAbsoluteTime = 0
 
     /// The Simulator reports world tracking as supported but never delivers a camera frame.
     var isSupported: Bool {
@@ -49,16 +46,9 @@ final class ARKitCameraBridge: NSObject, ArKitBridge, ARSessionDelegate {
 
     func run(listener: any ArKitListener, reset: Bool) {
         self.listener = listener
-        lastBridgeDelivery = 0
         guard let sceneView else { return }
         let configuration = ARWorldTrackingConfiguration()
         configuration.planeDetection = [.horizontal, .vertical]
-        if ARWorldTrackingConfiguration.supportsSceneReconstruction(.mesh) {
-            configuration.sceneReconstruction = .mesh
-            if ARWorldTrackingConfiguration.supportsFrameSemantics(.sceneDepth) {
-                configuration.frameSemantics.insert(.sceneDepth)
-            }
-        }
         if reset { anchors.removeAll() }
         sceneView.session.run(configuration, options: reset ? [.resetTracking, .removeExistingAnchors] : [])
     }
@@ -97,32 +87,28 @@ final class ARKitCameraBridge: NSObject, ArKitBridge, ARSessionDelegate {
         sceneView?.session.remove(anchor: anchor)
     }
 
-    func snapshot() -> UIImage? {
-        sceneView?.snapshot()
+    func snapshot() -> Data? {
+        sceneView?.snapshot().jpegData(compressionQuality: 0.92)
     }
 
     // MARK: ARSessionDelegate
 
     func session(_ session: ARSession, didUpdate frame: ARFrame) {
         guard let listener else { return }
-        let now = CFAbsoluteTimeGetCurrent()
-        guard now - lastBridgeDelivery >= Self.frameIntervalSeconds else { return }
         let size = view.bounds.size
         guard size.width > 0, size.height > 0 else { return }
-        lastBridgeDelivery = now
-
         let orientation = view.window?.windowScene?.interfaceOrientation ?? .portrait
         let matrix = frame.camera.projectionMatrix(for: orientation, viewportSize: size, zNear: 0.05, zFar: 100)
             * frame.camera.viewMatrix(for: orientation)
-        writeColumnMajor(matrix, into: viewProjectionBuffer)
-
+        let columns = [matrix.columns.0, matrix.columns.1, matrix.columns.2, matrix.columns.3]
+        let viewProjection = columns.flatMap { [$0.x, $0.y, $0.z, $0.w] }.map { KotlinFloat(value: $0) }
         var positions: [String: ArKitPoint] = [:]
         for anchor in frame.anchors where anchor.name == Self.anchorName {
             positions[anchor.identifier.uuidString] = Self.point(anchor.transform)
         }
         listener.onFrame(frame: ArKitFrame(
             tracking: Self.tracking(frame.camera.trackingState),
-            viewProjection: viewProjectionBuffer,
+            viewProjection: viewProjection,
             width: Int32((size.width * scale).rounded()),
             height: Int32((size.height * scale).rounded()),
             anchors: positions
@@ -150,26 +136,6 @@ final class ARKitCameraBridge: NSObject, ArKitBridge, ARSessionDelegate {
     }
 
     func sessionShouldAttemptRelocalization(_ session: ARSession) -> Bool { true }
-
-    private func writeColumnMajor(_ matrix: simd_float4x4, into target: KotlinFloatArray) {
-        let cols = (matrix.columns.0, matrix.columns.1, matrix.columns.2, matrix.columns.3)
-        target.set(index: 0, value: cols.0.x)
-        target.set(index: 1, value: cols.0.y)
-        target.set(index: 2, value: cols.0.z)
-        target.set(index: 3, value: cols.0.w)
-        target.set(index: 4, value: cols.1.x)
-        target.set(index: 5, value: cols.1.y)
-        target.set(index: 6, value: cols.1.z)
-        target.set(index: 7, value: cols.1.w)
-        target.set(index: 8, value: cols.2.x)
-        target.set(index: 9, value: cols.2.y)
-        target.set(index: 10, value: cols.2.z)
-        target.set(index: 11, value: cols.2.w)
-        target.set(index: 12, value: cols.3.x)
-        target.set(index: 13, value: cols.3.y)
-        target.set(index: 14, value: cols.3.z)
-        target.set(index: 15, value: cols.3.w)
-    }
 
     private static func point(_ transform: simd_float4x4) -> ArKitPoint {
         let t = transform.columns.3

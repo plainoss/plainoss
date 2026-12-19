@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ar_status_starting">Запуск камеры…</string>
+    <string name="ar_status_updating">Обновление измерения…</string>
+    <string name="ar_status_permission_needed">Для измерений в AR нужен доступ к камере.</string>
+    <string name="ar_status_checking_support">Проверка поддержки AR…</string>
+    <string name="ar_status_install_services">Установите Google Play Services for AR, чтобы начать измерения.</string>
+    <string name="ar_status_find_surface">Медленно ведите телефоном, чтобы найти поверхность.</string>
+    <string name="ar_status_anchor_lost">Отслеживание поставленной точки потеряно. Вернитесь к ней или отмените её.</string>
+    <string name="ar_status_aim_textured">Наведите на текстурированную поверхность и двигайтесь медленно.</string>
+    <string name="ar_status_point_selected">Точка %1$s выбрана · наведите и нажмите «Сдвинуть»</string>
+    <string name="ar_status_surface_found">Поверхность найдена · нажмите +, чтобы поставить точку</string>
+    <string name="ar_error_unsupported">Это устройство не поддерживает ARCore. Но вы можете посмотреть примеры измерений.</string>
+    <string name="ar_error_unsupported_arkit">Это устройство не поддерживает отслеживание пространства ARKit, поэтому не может измерять с помощью камеры.</string>
+    <string name="ar_error_check_failed">Не удалось проверить поддержку AR. Проверьте подключение и повторите попытку.</string>
+    <string name="ar_error_install_declined">Требуются Google Play Services for AR. Нажмите «Повторить», чтобы установить их.</string>
+    <string name="ar_error_install_update">Установите или обновите Google Play Services for AR и повторите попытку.</string>
+    <string name="ar_error_app_too_old">Чтобы работать с Google Play Services for AR, это приложение нужно обновить.</string>
+    <string name="ar_error_camera_unavailable">Камера недоступна. Закройте другие приложения, использующие камеру, и нажмите «Повторить».</string>
+    <string name="ar_error_camera_disabled">Доступ к камере отключён. Разрешите его в настройках Android и повторите попытку.</string>
+    <string name="ar_error_start_failed">Не удалось запустить AR. Нажмите «Повторить», чтобы попробовать снова.</string>
+    <string name="ar_error_display_failed">Не удалось инициализировать изображение с камеры. Нажмите «Повторить», чтобы попробовать снова.</string>
+    <string name="ar_error_tracking_unrecoverable">Не удалось восстановить отслеживание. Нажмите «Повторить», чтобы начать новое измерение.</string>
+    <string name="ar_error_tracking_interrupted">Отслеживание AR прервано. Нажмите «Повторить», чтобы начать новое измерение.</string>
+    <string name="ar_place_wait_tracking">Прежде чем ставить точку, дождитесь восстановления отслеживания.</string>
+    <string name="ar_place_no_surface">Здесь пока нет поверхности. Двигайтесь медленно и повторите попытку.</string>
+    <string name="ar_place_surface_lost">Поверхность больше не отслеживается. Держите телефон неподвижно и повторите попытку.</string>
+    <string name="ar_place_limit_reached">Достигнут предел точек AR. Сохраните это измерение, затем очистите его.</string>
+    <string name="ar_place_surface_changed">Поверхность изменилась. Держите телефон неподвижно и повторите попытку.</string>
+    <string name="ar_place_max_points">В этом измерении %1$s точек. Сохраните его и начните новое.</string>
+    <string name="ar_tracking_light">Нужно больше света. Проверьте, что доступ к камере включён.</string>
+    <string name="ar_tracking_motion">Двигайте телефон медленнее.</string>
+    <string name="ar_tracking_features">Наведите на поверхность с более выраженной текстурой или деталями.</string>
+    <string name="ar_tracking_camera_busy">Камеру использует другое приложение. Вернитесь сюда, чтобы продолжить.</string>
+    <string name="ar_tracking_bad_state">Отслеживание потеряно. Нажмите «Повторить», чтобы перезапустить AR.</string>
+    <string name="ar_camera_description">Изображение с AR-камеры в реальном времени</string>
+</resources>

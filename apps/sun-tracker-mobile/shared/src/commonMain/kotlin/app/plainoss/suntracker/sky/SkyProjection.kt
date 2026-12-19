@@ -54,9 +54,6 @@ data class CameraPose(val right: Vec3, val up: Vec3, val forward: Vec3) {
 /** Screen position in pixels, plus whether the point is in front of the camera. */
 data class ScreenPoint(val x: Double, val y: Double, val inFront: Boolean)
 
-/** Near-plane clipped endpoints of a sky segment on screen. */
-data class ProjectedSegment(val start: ScreenPoint, val end: ScreenPoint)
-
 /**
  * Pinhole projection of sky directions onto a screen of [width]×[height] pixels whose
  * vertical field of view is [verticalFovDegrees].
@@ -78,45 +75,6 @@ class SkyProjection(
             x = width / 2 + focal * x / safeZ,
             y = height / 2 - focal * y / safeZ,
             inFront = z > 0,
-        )
-    }
-
-    /**
-     * Projects the sky segment between ([az0], [alt0]) and ([az1], [alt1]) after clipping it
-     * against the near plane `z = nearZ` in camera space, so segments crossing behind the camera
-     * stay accurate and never blow up screen coordinates.
-     */
-    fun projectSegment(
-        pose: CameraPose,
-        az0: Double,
-        alt0: Double,
-        az1: Double,
-        alt1: Double,
-        nearZ: Double = 0.05,
-    ): ProjectedSegment? {
-        val d0 = Vec3.fromHorizontal(az0, alt0)
-        val d1 = Vec3.fromHorizontal(az1, alt1)
-        var x0 = d0.dot(pose.right)
-        var y0 = d0.dot(pose.up)
-        var z0 = d0.dot(pose.forward)
-        var x1 = d1.dot(pose.right)
-        var y1 = d1.dot(pose.up)
-        var z1 = d1.dot(pose.forward)
-        if (z0 <= nearZ && z1 <= nearZ) return null
-        if (z0 < nearZ) {
-            val t = (nearZ - z0) / (z1 - z0)
-            x0 += (x1 - x0) * t
-            y0 += (y1 - y0) * t
-            z0 = nearZ
-        } else if (z1 < nearZ) {
-            val t = (nearZ - z1) / (z0 - z1)
-            x1 += (x0 - x1) * t
-            y1 += (y0 - y1) * t
-            z1 = nearZ
-        }
-        return ProjectedSegment(
-            start = ScreenPoint(width / 2 + focal * x0 / z0, height / 2 - focal * y0 / z0, true),
-            end = ScreenPoint(width / 2 + focal * x1 / z1, height / 2 - focal * y1 / z1, true),
         )
     }
 

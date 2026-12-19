@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">Cài đặt</string>
+    <string name="back">Quay lại</string>
+    <string name="save">Lưu</string>
+    <string name="done">Xong</string>
+    <string name="ref_title">Âm chuẩn</string>
+    <string name="ref_body">Chạm vào một dây để nghe nốt của dây đó, rồi chỉnh theo tai.</string>
+    <string name="ref_use_mic">Dùng micrô</string>
+    <string name="ref_hint">Nhấn giữ một dây trên màn hình lên dây để nghe nốt của dây đó.</string>
+    <string name="set_a4">Cao độ chuẩn</string>
+    <string name="set_a4_desc">Khớp với piano hoặc ban nhạc. 440 Hz là chuẩn; 432 và 442 cũng phổ biến.</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">Giảm cao độ chuẩn</string>
+    <string name="set_a4_raise">Tăng cao độ chuẩn</string>
+    <string name="set_display">Hiển thị</string>
+    <string name="set_display_desc">Đồng hồ để lên dây hằng ngày, Strobe để căn chỉnh tinh, Toàn màn để đọc từ xa, Biểu đồ để xem cao độ theo thời gian.</string>
+    <string name="style_dial">Đồng hồ</string>
+    <string name="style_strobe">Strobe</string>
+    <string name="style_field">Toàn màn</string>
+    <string name="style_trace">Biểu đồ</string>
+    <string name="set_precision">Độ chính xác</string>
+    <string name="set_precision_desc">Lệch bao nhiêu thì tính là đúng. ±3 cent hợp với đa số người chơi; ±1 để căn chỉnh tinh.</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">Chuyển sang dây tiếp theo khi đã chuẩn</string>
+    <string name="set_advance_desc">Ở chế độ Chọn dây.</string>
+    <string name="set_haptics">Rung khi đã chuẩn</string>
+    <string name="set_lock_sound">Phát tiếng ngắn khi đã chuẩn</string>
+    <string name="set_keep_on">Giữ màn hình sáng khi lên dây</string>
+    <string name="set_tone">Âm mẫu</string>
+    <string name="tone_pluck">Tiếng gảy</string>
+    <string name="tone_sine">Âm thuần</string>
+    <string name="set_naming">Tên nốt</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">Do Re Mi</string>
+    <string name="set_left">Đầu đàn cho người thuận tay trái</string>
+    <string name="set_theme">Giao diện</string>
+    <string name="theme_system">Theo hệ thống</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_dark">Tối</string>
+    <string name="theme_black">Đen</string>
+    <string name="about">Plain Tuner · không quảng cáo · không theo dõi · mã nguồn mở</string>
+</resources>

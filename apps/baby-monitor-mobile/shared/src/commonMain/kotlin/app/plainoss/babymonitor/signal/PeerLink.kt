@@ -117,10 +117,6 @@ class PeerLink(
         seal(peerId, peer, rx, msg)
     }
 
-    /** Notifies the server of an alert for an offline/backgrounded parent so it can wake it via APNs. */
-    fun sendAlertPushHint(peerId: String): Boolean =
-        client.sendRaw(Codec.encodeEnvelope(Envelope("alert", "", to = peerId)))
-
     /** Asks the server to sweep stale sockets when a peer's status is overdue. */
     fun checkPeer(): Boolean = client.sendRaw(CHECK)
 

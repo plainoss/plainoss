@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phase_night">Malam</string>
+    <string name="phase_astronomical_twilight">Senjakala astronomis</string>
+    <string name="phase_nautical_twilight">Senjakala nautika</string>
+    <string name="phase_blue_hour">Blue hour</string>
+    <string name="phase_golden_hour">Golden hour</string>
+    <string name="phase_daylight">Siang</string>
+    <string name="phase_night_in_sentence">malam</string>
+    <string name="phase_astronomical_twilight_in_sentence">senjakala astronomis</string>
+    <string name="phase_nautical_twilight_in_sentence">senjakala nautika</string>
+    <string name="phase_blue_hour_in_sentence">blue hour</string>
+    <string name="phase_golden_hour_in_sentence">golden hour</string>
+    <string name="phase_daylight_in_sentence">siang</string>
+    <string name="event_astronomical_dawn">Fajar astronomis</string>
+    <string name="event_nautical_dawn">Fajar nautika</string>
+    <string name="event_civil_dawn">Fajar sipil</string>
+    <string name="event_blue_hour_morning_end">Blue hour berakhir</string>
+    <string name="event_sunrise">Matahari terbit</string>
+    <string name="event_golden_hour_morning_end">Golden hour berakhir</string>
+    <string name="event_golden_hour_evening_start">Golden hour dimulai</string>
+    <string name="event_sunset">Matahari terbenam</string>
+    <string name="event_blue_hour_evening_start">Blue hour dimulai</string>
+    <string name="event_civil_dusk">Senja sipil</string>
+    <string name="event_nautical_dusk">Senja nautika</string>
+    <string name="event_astronomical_dusk">Senja astronomis</string>
+    <string name="event_solar_noon">Tengah hari matahari</string>
+    <string name="sky_favorite_add">Tambahkan %1$s ke favorit</string>
+    <string name="sky_favorite_remove">Hapus %1$s dari favorit</string>
+    <string name="sky_locating">Mencari lokasi Anda…</string>
+    <string name="sky_fallback_title">Lihat matahari di lokasi Anda</string>
+    <string name="sky_fallback_body">Menampilkan %1$s hingga Anda membagikan lokasi atau memilih tempat.</string>
+    <string name="sky_use_my_location">Gunakan lokasi saya</string>
+    <string name="sky_search">Cari</string>
+    <string name="sky_altitude_above">%1$s di atas</string>
+    <string name="sky_altitude_below">%1$s di bawah</string>
+    <string name="sky_shadow">Bayangan %1$s</string>
+    <string name="sky_action_show_sunrise">Tampilkan matahari terbit</string>
+    <string name="sky_action_show_solar_noon">Tampilkan tengah hari matahari</string>
+    <string name="sky_action_show_sunset">Tampilkan matahari terbenam</string>
+    <string name="sky_description_above">Matahari pada ketinggian %1$s°, %2$s, %3$s</string>
+    <string name="sky_description_below">Matahari %1$s° di bawah cakrawala, %2$s, %3$s</string>
+    <string-array name="sky_compass_names">
+        <item>utara</item>
+        <item>utara-timur laut</item>
+        <item>timur laut</item>
+        <item>timur-timur laut</item>
+        <item>timur</item>
+        <item>timur-tenggara</item>
+        <item>tenggara</item>
+        <item>selatan-tenggara</item>
+        <item>selatan</item>
+        <item>selatan-barat daya</item>
+        <item>barat daya</item>
+        <item>barat-barat daya</item>
+        <item>barat</item>
+        <item>barat-barat laut</item>
+        <item>barat laut</item>
+        <item>utara-barat laut</item>
+    </string-array>
+    <string name="sky_peek_none">tidak ada</string>
+    <string name="sky_peek_day">Siang</string>
+    <string name="sky_next_event">Berikutnya: %1$s</string>
+    <string name="sky_detail_day_length">Panjang siang</string>
+    <string name="sky_detail_day_length_change">%1$s dibanding kemarin</string>
+    <string name="sky_detail_noon_altitude">Matahari pada %1$s</string>
+    <string name="sky_detail_none_today">Tidak ada hari ini</string>
+    <string name="sky_countdown_sunrise_soon">Matahari terbit kurang dari semenit lagi</string>
+    <string name="sky_countdown_sunset_soon">Matahari terbenam kurang dari semenit lagi</string>
+    <string name="sky_countdown_sunrise_in">Matahari terbit dalam %1$s</string>
+    <string name="sky_countdown_sunset_in">Matahari terbenam dalam %1$s</string>
+    <string name="sky_countdown_sunrise_on">Matahari terbit pada %1$s</string>
+    <string name="sky_countdown_sunset_on">Matahari terbenam pada %1$s</string>
+    <string name="sky_day_length_midnight_sun">24 jam, matahari tengah malam</string>
+    <string name="sky_day_length_polar_night">Tidak ada, malam kutub</string>
+    <string name="sky_polar_midnight_sun">Matahari tidak terbenam hari ini</string>
+    <string name="sky_polar_polar_night">Matahari tidak terbit hari ini</string>
+    <string name="sky_sun_events_title">Waktu matahari</string>
+    <string name="chart_event_show_on_dial">Tampilkan %1$s di dial</string>
+    <string name="chart_event_missing">Tidak terjadi hari ini di lintang ini</string>
+    <string name="chart_event_detail_noon">Tertinggi %1$s, %2$s</string>
+    <string name="chart_event_detail_horizon">Di cakrawala, %1$s</string>
+    <string name="chart_event_detail_horizon_unknown">Matahari di cakrawala</string>
+    <string name="chart_event_detail_altitude">Matahari pada %1$s</string>
+    <string name="chart_event_detail_blue_hour">Matahari pada %1$s · blue hour %2$s</string>
+    <string name="chart_event_detail_golden_hour">Matahari pada %1$s · golden hour %2$s</string>
+    <string name="chart_relative_soon">kurang dari semenit lagi</string>
+    <string name="chart_relative_in">dalam %1$s</string>
+    <string name="chart_year_title">Sinar matahari %1$s</string>
+    <string name="chart_year_subtitle">Terpendek %1$s · %2$s, terpanjang %3$s · %4$s</string>
+    <string name="chart_year_computing">Menghitung sepanjang tahun…</string>
+    <string name="chart_year_calculating">Menghitung tahun…</string>
+    <string name="chart_year_description">Grafik matahari %1$s, waktu lokal per bulan. Hari terpendek %2$s dengan siang %3$s, terpanjang %4$s dengan %5$s. Dipilih %6$s. Ketuk atau seret untuk memilih tanggal.</string>
+    <string name="chart_legend_night">Malam</string>
+    <string name="chart_legend_astronomical">Astronomis</string>
+    <string name="chart_legend_nautical">Nautika</string>
+    <string name="chart_legend_civil">Sipil</string>
+    <string name="chart_legend_daylight">Siang</string>
+    <string name="chart_season_march_equinox">Ekuinoks Maret</string>
+    <string name="chart_season_june_solstice">Solstis Juni</string>
+    <string name="chart_season_september_equinox">Ekuinoks September</string>
+    <string name="chart_season_december_solstice">Solstis Desember</string>
+    <string name="chart_season_chip">%1$s · %2$s</string>
+</resources>

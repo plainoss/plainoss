@@ -1,0 +1,2 @@
+"CFBundleDisplayName" = "Speedometer";
+"NSLocationWhenInUseUsageDescription" = "Speedometer খোলা থাকার সময় GPS আপনার গতি মাপে। আপনার অবস্থান কখনো এই ফোন থেকে বাইরে যায় না।";

@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Sun Tracker";
+"NSCameraUsageDescription" = "AR منظر کیمرے کی تصویر پر سورج کا راستہ دکھاتا ہے۔ کچھ بھی ریکارڈ یا محفوظ نہیں کیا جاتا۔";
+"NSLocationWhenInUseUsageDescription" = "آپ جہاں ہیں وہاں سورج کی سمت جاننے کے لیے آپ کا مقام استعمال ہوتا ہے۔ یہ اسی ڈیوائس پر رہتا ہے۔";
+"NSMotionUsageDescription" = "فون کس طرف اشارہ کر رہا ہے یہ جاننے کے لیے AR منظر موشن سینسرز استعمال کرتا ہے۔";

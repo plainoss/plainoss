@@ -1,48 +1,76 @@
-name: PlainTuner
+name: iosApp
 options:
   bundleIdPrefix: app.plainoss
   deploymentTarget:
-    iOS: "17.0"
+    iOS: "16.0"
   createIntermediateGroups: true
-  developmentLanguage: en
-  fileTypes:
-    icon:
-      file: true
-packages:
-  PlainOssUI:
-    path: ../../../packages/ios-foundation
 settings:
   base:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
-    SWIFT_VERSION: "5.0"
     # Left empty on purpose: release builds pass DEVELOPMENT_TEAM=$APPLE_TEAM_ID to xcodebuild
     # (tools/release/build-ios.sh). To run on a device, pick your team in Xcode (Signing & Capabilities).
     DEVELOPMENT_TEAM: ""
-    CODE_SIGN_STYLE: Automatic
-    TARGETED_DEVICE_FAMILY: "1,2"
-    ENABLE_USER_SCRIPT_SANDBOXING: NO
-    DEAD_CODE_STRIPPING: YES
 targets:
-  PlainTuner:
+  iosApp:
     type: application
     platform: iOS
     sources:
-      - path: PlainTuner
-        excludes:
-          - "**/*.md"
-    dependencies:
-      - package: PlainOssUI
-        product: PlainOssUI
+      - iosApp
+    info:
+      path: iosApp/Info.plist
+      properties:
+        CFBundleDisplayName: Plain Tuner
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        # English plus the app's 20 translations (Compose resources in ui/).
+        CFBundleLocalizations: [en, ar, bn, de, es, fr, hi, id, it, ja, ko, mr, pt, ru, ta, te, tr, ur, vi, zh-Hans, zh-Hant]
+        NSMicrophoneUsageDescription: Plain Tuner listens to your instrument to measure its pitch. Audio is analysed on the device and never recorded or sent anywhere.
+        LSRequiresIPhoneOS: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIRequiredDeviceCapabilities:
+          - arm64
+        UIRequiresFullScreen: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        ITSAppUsesNonExemptEncryption: false
+        # Required by Compose Multiplatform (checked at launch): 120 Hz on ProMotion screens.
+        CADisableMinimumFrameDurationOnPhone: true
+        # Compose draws its own UI; UIKit's view-controller-based status bar follows the app theme.
+        UIViewControllerBasedStatusBarAppearance: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.plainoss.tuner
+        PRODUCT_NAME: PlainTuner
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: false
+        ENABLE_USER_SCRIPT_SANDBOXING: false
+        FRAMEWORK_SEARCH_PATHS:
+          - "$(inherited)"
+          - "$(SRCROOT)/../ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS: [$(inherited), -framework, TunerUi]
+        CODE_SIGN_STYLE: Automatic
     preBuildScripts:
-      - name: Build PlainTunerShared
+      - name: Compile Kotlin framework
         basedOnDependencyAnalysis: false
-        shell: /bin/bash
         script: |
-          if [ "YES" = "$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED" ]; then
-            echo "Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED=YES"
+          if [ "$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED" = "YES" ]; then
+            echo "Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \"YES\""
             exit 0
           fi
+          # Xcode starts scripts without the shell's PATH; find a JDK 17+ if JAVA_HOME is not set.
           if [ -z "$JAVA_HOME" ]; then
             for candidate in \
               "/Applications/Android Studio.app/Contents/jbr/Contents/Home" \
@@ -53,55 +81,14 @@ targets:
             done
           fi
           cd "$SRCROOT/.."
-          ./gradlew -Ptuner.ios=true :shared:embedAndSignAppleFrameworkForXcode
-    settings:
-      base:
-        PRODUCT_NAME: PlainTuner
-        PRODUCT_BUNDLE_IDENTIFIER: app.plainoss.tuner
-        INFOPLIST_FILE: PlainTuner/Info.plist
-        GENERATE_INFOPLIST_FILE: NO
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        FRAMEWORK_SEARCH_PATHS:
-          - "$(inherited)"
-          - "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
-        OTHER_LDFLAGS:
-          - "$(inherited)"
-          - "-framework"
-          - "PlainTunerShared"
-          - "-lc++"
-        SUPPORTS_MACCATALYST: NO
-        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
-  PlainTunerTests:
-    type: bundle.unit-test
-    platform: iOS
-    sources:
-      - path: PlainTunerTests
-        excludes:
-          - "**/__Snapshots__/**"
-    dependencies:
-      - target: PlainTuner
-      - package: PlainOssUI
-        product: PlainOssSnapshotTesting
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.plainoss.tuner.tests
-        GENERATE_INFOPLIST_FILE: YES
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/PlainTuner.app/PlainTuner"
-        BUNDLE_LOADER: "$(TEST_HOST)"
-        FRAMEWORK_SEARCH_PATHS:
-          - "$(inherited)"
-          - "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+          ./gradlew :ui:embedAndSignAppleFrameworkForXcode
+# A shared scheme, so command-line builds (CI and tools/release/build-ios.sh) archive Release.
 schemes:
-  PlainTuner:
+  iosApp:
     build:
       targets:
-        PlainTuner: all
-        PlainTunerTests: [test]
+        iosApp: all
     run:
       config: Debug
-    test:
-      config: Debug
-      targets:
-        - PlainTunerTests
     archive:
       config: Release

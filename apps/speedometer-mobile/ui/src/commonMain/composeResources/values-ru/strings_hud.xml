@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "HUD" (head-up display) is the windshield mode: the phone lies under the windshield and
+         the glass reflects the mirrored speed. Keep "HUD" short; it is also a button label. -->
+
+    <!-- One-time hint, first line. Explains why the digits look backwards. -->
+    <string name="hud_hint_title">Цифры отзеркалены, чтобы правильно читаться в стекле</string>
+    <!-- One-time hint, second line. -->
+    <string name="hud_hint_text">Положите телефон под лобовое стекло · двойное касание отключает зеркало</string>
+    <!-- Toggle button. Shown as "Mirror: on" / "Mirror: off". -->
+    <string name="hud_mirror_on">Зеркало: вкл.</string>
+    <string name="hud_mirror_off">Зеркало: выкл.</string>
+    <!-- Screen reader name of the mirror toggle. -->
+    <string name="hud_mirror">Отзеркалить цифры</string>
+    <!-- Button that leaves the HUD. -->
+    <string name="hud_exit">Выйти из HUD</string>
+    <!-- Short message after a double-tap turned mirroring on. -->
+    <string name="hud_mirrored">Отзеркалено для лобового стекла</string>
+    <!-- Short message after a double-tap turned mirroring off. -->
+    <string name="hud_unmirrored">Зеркало выкл. · для прямого чтения</string>
+    <!-- Screen reader label of the HUD area. -->
+    <string name="hud_area_description">HUD на лобовом стекле. Нажмите, чтобы показать кнопки.</string>
+    <!-- Screen reader hint for tapping the HUD area. -->
+    <string name="hud_action_controls">Показать кнопки HUD</string>
+    <!-- Screen reader action that flips the mirroring (same as a double-tap). -->
+    <string name="hud_action_flip">Переключить зеркало</string>
+</resources>

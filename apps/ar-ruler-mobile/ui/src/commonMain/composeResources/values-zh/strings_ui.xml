@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared buttons -->
+
+    <!-- Short button that closes a dialog or stops moving a point without changing anything. -->
+    <string name="common_cancel">取消</string>
+    <!-- Short button that copies a measurement result to the clipboard. -->
+    <string name="common_copy">复制</string>
+    <!-- Short button that closes an error dialog. -->
+    <string name="common_ok">确定</string>
+
+    <!-- Measurement modes. Short labels in a segmented selector with four options side by side: keep them compact. -->
+
+    <!-- Mode that measures the straight distance between two points. -->
+    <string name="mode_distance">距离</string>
+    <!-- Mode that measures the total length of several connected lines. -->
+    <string name="mode_path">路径</string>
+    <!-- Mode that measures the surface area of a shape. -->
+    <string name="mode_area">面积</string>
+    <!-- Mode that measures the angle between two lines. -->
+    <string name="mode_angle">角度</string>
+
+    <!-- Unit names in the unit picker. The unit symbol (m, cm, in …) is shown separately. -->
+
+    <string name="unit_meters">米</string>
+    <string name="unit_centimeters">厘米</string>
+    <string name="unit_millimeters">毫米</string>
+    <string name="unit_inches">英寸</string>
+    <string name="unit_feet">英尺</string>
+    <string name="unit_yards">码</string>
+    <!-- Short chip label for the angle unit, followed by its symbol. -->
+    <string name="unit_degrees">度 °</string>
+    <!-- Short chip label for the angle unit radians. -->
+    <string name="unit_radians">弧度</string>
+    <!-- Title of the unit picker sheet. -->
+    <string name="unit_sheet_title">测量单位</string>
+    <string name="unit_sheet_subtitle">你的选择会被保存，下次继续使用。</string>
+
+    <!-- Main screen -->
+
+    <!-- Screen reader label of the top icon button that opens the measurement history. -->
+    <string name="main_history_description">已保存的测量记录</string>
+    <!-- Screen reader label of the top icon button that opens settings and help. -->
+    <string name="main_settings_description">设置和帮助</string>
+    <!-- Short status chip at the top: the camera permission is missing. -->
+    <string name="main_status_camera_needed">需要相机权限</string>
+    <!-- Short status chip at the top: the AR camera could not start. -->
+    <string name="main_status_camera_unavailable">相机不可用</string>
+    <!-- Short status chip at the top: AR tracking stopped while points are placed. -->
+    <string name="main_status_tracking_paused">追踪已暂停</string>
+    <!-- Short status chip at the top: a surface is under the crosshair and a point can be placed. -->
+    <string name="main_status_surface_found">已找到平面</string>
+    <!-- Short status chip at the top: still looking for a surface. -->
+    <string name="main_status_finding_surface">正在寻找平面</string>
+
+    <!-- Camera card, shown instead of the camera when access is missing or AR cannot start. -->
+
+    <string name="camera_unavailable_title">相机 AR 不可用</string>
+    <string name="camera_permission_title">用相机进行测量</string>
+    <string name="camera_permission_body">允许访问相机，即可在真实平面上放置测量点。相机画面始终保留在此设备上。</string>
+    <!-- Short button that tries to start the AR camera again. -->
+    <string name="camera_retry">重试</string>
+    <!-- Short button that asks for the camera permission. -->
+    <string name="camera_allow">允许使用相机</string>
+    <!-- Button that opens this app's page in Android settings. -->
+    <string name="camera_open_settings">打开应用设置</string>
+
+    <!-- Measurement panel -->
+
+    <!-- Screen reader state of the measurement panel when its details are shown. -->
+    <string name="measure_details_expanded">已展开</string>
+    <!-- Screen reader state of the measurement panel when its details are hidden. -->
+    <string name="measure_details_collapsed">已收起</string>
+    <!-- Screen reader action of the measurement panel ("double-tap to …"). -->
+    <string name="measure_details_collapse">收起测量详情</string>
+    <!-- Screen reader action of the measurement panel ("double-tap to …"). -->
+    <string name="measure_details_expand">展开测量详情</string>
+    <!-- Small panel heading while a measurement follows the crosshair. %1$s: mode name such as "Distance". -->
+    <string name="measure_header_preview">%1$s · 预览</string>
+    <!-- Small panel heading after the area shape was closed. -->
+    <string name="measure_header_area_closed">面积 · 已闭合</string>
+    <!-- Small panel heading while area corners are being placed. -->
+    <string name="measure_header_area_drawing">面积 · 绘制中</string>
+    <!-- Small panel heading in Path mode; the large number below is the total length. -->
+    <string name="measure_header_path_total">路径 · 总长</string>
+    <!-- Small panel heading when the details are hidden; tapping shows them. %1$s: heading such as "Distance" or "Area · closed". Keep the arrow. -->
+    <string name="measure_header_collapsed">%1$s · 详情 ▾</string>
+    <!-- Small panel heading when the details are shown; tapping hides them. %1$s: heading such as "Distance" or "Area · closed". Keep the arrow. -->
+    <string name="measure_header_expanded">%1$s · 收起详情 ▴</string>
+    <!-- Large result text when several distances were measured at once. %1$s: number of distances. -->
+    <plurals name="measure_distance_count">
+        <item quantity="other">%1$s 段距离</item>
+    </plurals>
+    <!-- Short button that finishes the area shape. Also referred to by name in hints. -->
+    <string name="measure_close_area">闭合区域</string>
+    <!-- Short button that saves the measurement to history. -->
+    <string name="measure_save">保存</string>
+    <!-- Hint while moving a point. "Move" is the name of the round button that confirms the new position. -->
+    <string name="measure_hint_move">对准新位置，然后点按“移动”</string>
+    <!-- Hint while drawing an area. "Close area" is the name of a button. -->
+    <string name="measure_hint_close_area">点按第一个点或“闭合区域”即可完成</string>
+    <string name="measure_hint_area_min">至少放置 3 个角点才能闭合区域</string>
+    <!-- Count of placed points in the measurement details. %1$s: number of points. -->
+    <plurals name="measure_point_count">
+        <item quantity="other">%1$s 个点</item>
+    </plurals>
+    <!-- Screen reader label of the Copy button in the measurement details. -->
+    <string name="measure_copy_description">复制测量结果</string>
+    <!-- "+" is the round button that places points; keep the symbol. -->
+    <string name="measure_area_closed_detail">区域已闭合 · 按 + 开始新的区域</string>
+    <!-- Result if the point under the crosshair were added. %1$s: measurement such as "1.25 m". -->
+    <string name="measure_with_next_point">加上下一个点  %1$s</string>
+    <!-- Perimeter of a closed area. %1$s: length such as "14 m". -->
+    <string name="measure_perimeter">周长  %1$s</string>
+    <!-- Perimeter of the corners placed so far, before the area is closed. %1$s: length such as "14 m". -->
+    <string name="measure_perimeter_placed">已放置部分的周长  %1$s</string>
+    <!-- Number of lines in Path mode. %1$s: number of lines. -->
+    <plurals name="measure_segment_count">
+        <item quantity="other">%1$s 段相连线段</item>
+    </plurals>
+    <!-- In Angle mode, the second of three points is the corner of the angle. -->
+    <string name="measure_angle_vertex_hint">第二个点为顶点</string>
+    <!-- One line of a detail list. %1$s and %2$s: numbers of the start and end point, %3$s: its length such as "3 m". -->
+    <string name="measure_segment_row">%1$s–%2$s  %3$s</string>
+    <!-- Length label drawn next to a line on the camera image and photo. %1$s and %2$s: numbers of the start and end point, %3$s: length such as "3 m". -->
+    <string name="measure_segment_label">%1$s–%2$s：%3$s</string>
+    <!-- Short label in front of numbered chips that select a point to move. -->
+    <string name="measure_move_point_label">移动点</string>
+    <!-- Screen reader label of a numbered point chip. %1$s: point number. -->
+    <string name="measure_move_point_description">移动第 %1$s 个点</string>
+
+    <!-- Measurement controls: Undo, the round + button and Clear. -->
+
+    <!-- Screen reader label of the Undo button after an area was closed: Undo opens the shape again. -->
+    <string name="measure_reopen_area">取消闭合区域</string>
+    <!-- Screen reader label of the Undo button. -->
+    <string name="measure_undo_description">撤销上一个点</string>
+    <!-- Very short caption under the Undo icon button. -->
+    <string name="measure_undo">撤销</string>
+    <!-- Screen reader label of the round button while moving a point to the crosshair ("target"). -->
+    <string name="measure_move_to_target">将所选点移到准星处</string>
+    <!-- Screen reader label of the round button after an area was closed. "target" is the crosshair. -->
+    <string name="measure_new_area_at_target">在准星处开始新的区域</string>
+    <!-- Screen reader label of the round + button. "target" is the crosshair in the center. -->
+    <string name="measure_place_at_target">在准星处放置点</string>
+    <!-- Very short text inside the round button while moving a point. -->
+    <string name="measure_move">移动</string>
+    <!-- Screen reader label of the Clear button. -->
+    <string name="measure_clear_description">清空测量</string>
+    <!-- Very short caption under the Clear icon button: removes all points. -->
+    <string name="measure_clear">清空</string>
+
+    <!-- Notices in the measurement panel -->
+
+    <string name="measure_notice_paused_ready">追踪已暂停 · 正在显示上次的测量结果</string>
+    <string name="measure_notice_paused_aim">追踪已暂停 · 请重新对准测量点</string>
+    <string name="measure_notice_outside_view">线段超出画面 · 请重新对准你的测量点</string>
+    <!-- The line is hidden behind the panels at the top or bottom of the screen. -->
+    <string name="measure_notice_behind_controls">线段被控件遮挡 · 请重新对准你的测量点</string>
+    <string name="measure_notice_overlap">这些点重叠了 · 请移动其中一个点</string>
+    <!-- The line points straight at the camera, so it looks like a dot. -->
+    <string name="measure_notice_edge_on">向侧面移动即可看到测量线</string>
+
+    <!-- Step-by-step guidance in the measurement panel. "+" is the round button that places points; keep the symbol. "Move" is a button name. -->
+
+    <!-- %1$s: number of the point being moved. -->
+    <string name="measure_guide_move_point">移动第 %1$s 个点：对准后点按“移动”</string>
+    <string name="measure_guide_area_closed">区域已闭合 · 可以保存，或按 + 开始新的区域</string>
+    <string name="measure_guide_find_surface">在有纹理的表面上缓慢移动手机</string>
+    <string name="measure_guide_distances_done">保存所有距离，或按 + 再测一段</string>
+    <!-- %1$s: number of the distance, such as 2 for the second distance. -->
+    <string name="measure_guide_distance_end">放置第 %1$s 段距离的终点</string>
+    <string name="measure_guide_ready">测量完成。可以保存，或开始新的测量。</string>
+    <string name="measure_guide_start">对准起点，然后按 +</string>
+    <!-- The vertex is the corner point of the angle. -->
+    <string name="measure_guide_angle_vertex">放置角的顶点</string>
+    <!-- An angle has two arms (lines) meeting at its corner. -->
+    <string name="measure_guide_angle_arm">放置第二条边的终点</string>
+    <string name="measure_guide_area_corner">在同一平面上放置下一个角点</string>
+    <string name="measure_guide_next">对准下一个点，然后按 +</string>
+
+    <!-- Saving -->
+
+    <!-- Default name of a new saved measurement; the user can rename it. -->
+    <string name="measure_default_name">AR 测量</string>
+    <!-- Short message after saving. %1$s: result such as "1.25 m". -->
+    <string name="measure_saved">已保存 %1$s</string>
+    <string name="measure_save_failed">无法保存测量结果和照片。请保持手机稳定后重试。</string>
+    <!-- Progress dialog while a measurement and its photo are saved. -->
+    <string name="measure_saving">正在保存…</string>
+    <!-- Text drawn at the bottom of a saved photo in Path mode. %1$s: total length such as "7 m". -->
+    <string name="measure_photo_path_total">路径总长：%1$s</string>
+    <!-- Text drawn at the bottom of a saved photo. %1$s: mode name such as "Area", %2$s: result such as "12 m²". -->
+    <string name="measure_photo_summary">%1$s：%2$s</string>
+
+    <!-- History -->
+
+    <!-- Title of the history sheet. -->
+    <string name="history_title">你的测量记录</string>
+    <!-- Subtitle of the history sheet before a history limit was chosen. %1$s: number of saved measurements. -->
+    <string name="history_subtitle_no_limit">保存在此设备上 · %1$s · 请在设置中选择上限</string>
+    <!-- Subtitle of the history sheet. %1$s: number of saved measurements, %2$s: the maximum, such as "5 of 20". -->
+    <string name="history_subtitle">保存在此设备上 · %1$s/%2$s</string>
+    <!-- Title shown when the history is empty. -->
+    <string name="history_empty_title">这里还空空如也</string>
+    <string name="history_empty_body">保存测量后，就能在这里找到它。</string>
+    <!-- Short button that shares all saved results as text. -->
+    <string name="history_share_all">分享全部文字</string>
+    <!-- Short button that copies all saved results. -->
+    <string name="history_copy_all">全部复制</string>
+    <!-- Short button and dialog confirm button that delete all saved measurements. -->
+    <string name="history_clear">清空历史记录</string>
+    <!-- Screen reader action of a history photo ("double-tap to …"). -->
+    <string name="history_open_photo">打开测量照片</string>
+    <!-- Short button that renames a saved measurement. -->
+    <string name="history_rename">重命名</string>
+    <!-- Title of the rename dialog. -->
+    <string name="history_rename_title">重命名测量记录</string>
+    <!-- Label of the text field in the rename dialog. -->
+    <string name="history_rename_label">名称</string>
+    <!-- Short confirm button of the rename dialog. -->
+    <string name="history_rename_save">保存名称</string>
+    <!-- Line under a saved result. %1$s: mode name such as "Area", %2$s: number of points. -->
+    <plurals name="history_record_summary">
+        <item quantity="other">%1$s · %2$s 个点</item>
+    </plurals>
+    <!-- Screen reader label of the delete icon of a saved measurement. %1$s: its result such as "1.25 m". -->
+    <string name="history_delete_description">删除 %1$s</string>
+    <!-- Screen reader description of a saved photo. %1$s: measurement name, %2$s: result such as "1.25 m". -->
+    <string name="history_photo_description">%1$s：%2$s</string>
+    <string name="history_photo_unavailable">照片不可用</string>
+    <string name="history_no_photo">未保存照片</string>
+    <!-- Line under the name in the enlarged photo. %1$s: mode name such as "Area", %2$s: result such as "12 m²". -->
+    <string name="history_photo_subtitle">%1$s · %2$s</string>
+    <!-- Short button that closes the enlarged photo. -->
+    <string name="history_close_photo">关闭照片</string>
+    <!-- Title of the confirmation dialog for clearing the history. -->
+    <string name="history_clear_title">要清空已保存的测量记录吗？</string>
+    <!-- %1$s: number of saved measurements. -->
+    <plurals name="history_clear_body">
+        <item quantity="other">这会从此设备上删除 %1$s 条已保存的测量记录及其照片。</item>
+    </plurals>
+    <string name="history_update_failed">无法更新历史记录。请重试。</string>
+    <!-- Short message when saving is blocked until a history limit is chosen in settings. -->
+    <string name="history_choose_limit_first">保存前请先选择历史记录上限</string>
+
+    <!-- Sharing -->
+
+    <!-- Short message after copying. -->
+    <string name="share_copied">已复制到剪贴板</string>
+    <!-- Clipboard label of copied measurements; some phones show it in their clipboard preview. -->
+    <string name="share_clip_label">AR Ruler 测量结果</string>
+    <!-- Title of Android's share sheet for text. -->
+    <string name="share_text_chooser">分享测量结果</string>
+    <!-- Title of Android's share sheet for a photo. -->
+    <string name="share_photo_chooser">分享测量照片</string>
+    <!-- Short button that shares the saved photo. -->
+    <string name="share_photo">分享照片</string>
+    <!-- Short button that shares one result as text. -->
+    <string name="share_text">分享文字</string>
+    <!-- One shared or copied measurement. %1$s: mode name such as "Area", %2$s: result such as "12 m²", %3$s: measurement name. -->
+    <string name="share_record_text">%1$s：%2$s（%3$s）</string>
+    <!-- Text sent with a shared photo. %1$s: measurement name, %2$s: mode name such as "Area", %3$s: result such as "12 m²". -->
+    <string name="share_photo_text">%1$s · %2$s：%3$s</string>
+    <!-- Clipboard label of a shared photo; some apps show it. -->
+    <string name="share_photo_clip_label">测量照片</string>
+    <string name="share_photo_error_title">无法分享照片</string>
+    <string name="share_photo_error_body">照片不可用或无法准备。你仍可以用文字形式分享测量结果。</string>
+
+    <!-- Settings and help -->
+
+    <!-- Title of the settings and help sheet. -->
+    <string name="settings_title">按你的方式使用</string>
+    <string name="settings_subtitle">简单的工具，没有多余的东西。</string>
+    <!-- Keep "Google Play Services for AR" and "ARCore" as product names. -->
+    <string name="settings_arcore_notice">相机测量使用由 Google 提供的 Google Play Services for AR (ARCore)。该服务受 Google 隐私政策约束。</string>
+    <!-- Link button to Google's privacy policy. -->
+    <string name="settings_google_privacy">Google 隐私政策</string>
+    <!-- Link button to this app's privacy policy. "AR Ruler" is the app name. -->
+    <string name="settings_app_privacy">AR Ruler 隐私政策</string>
+    <!-- Heading of the history limit setting. -->
+    <string name="settings_history_limit">历史记录上限</string>
+    <!-- Shown when more measurements were saved than the default limit allows. %1$s: number of saved measurements. -->
+    <plurals name="settings_history_limit_choose">
+        <item quantity="other">你已保存 %1$s 条测量记录。请先选择上限，再继续保存。</item>
+    </plurals>
+    <!-- Explains the history limit. %1$s: the chosen limit, 20, 50, 100 or 200. -->
+    <plurals name="settings_history_limit_body">
+        <item quantity="other">保留最近 %1$s 条测量记录及其照片。存满后会删除较早的记录。</item>
+    </plurals>
+    <!-- Title of the dialog confirming a lower history limit. %1$s: the new limit, 20, 50, 100 or 200. -->
+    <plurals name="settings_limit_confirm_title">
+        <item quantity="other">只保留最近 %1$s 条测量记录？</item>
+    </plurals>
+    <!-- %1$s: number of measurements that will be deleted. -->
+    <plurals name="settings_limit_confirm_body">
+        <item quantity="other">这会删除 %1$s 条较早的测量记录及其照片。</item>
+    </plurals>
+    <!-- Confirm button of the history limit dialog. -->
+    <string name="settings_limit_confirm_action">删除较早的记录</string>
+    <!-- Heading of the angle unit setting. -->
+    <string name="settings_angle_units">角度单位</string>
+    <!-- Heading of the help text. -->
+    <string name="settings_guidance_title">使用小贴士</string>
+    <!-- Help text. "+", "Save", "Close area", "Move point", "Move", "Cancel", "Undo", "Clear", "Share photo" and "Share text" are the names of buttons and labels in the app: use the same translations as those. -->
+    <string name="settings_guidance_body">在光线充足、有纹理的地面、桌面或墙面上缓慢移动手机。准星变绿后，对准起点并按 +。移到下一个点，重复操作。\n\n“距离”以两点为一组：完成一段距离后，按两次 + 即可再添加一段，而不会清空第一段。“保存”会把所有已完成的距离一起保存在一张照片中。保存前，请完成当前这一组，或用“撤销”删除它的起点。“路径”会添加相连的线段，每段都标有长度；结果面板显示总长。测量“面积”时，在同一个平面上按顺序放置至少三个角点，然后点按第一个点或“闭合区域”。填充的形状保持半透明，方便你看清表面。闭合后按 + 可开始新的区域。“角度”使用三个点，第二个点为顶点。\n\n点按已放置的点，或点按“移动点”中对应的编号，即可选中该点。对准新位置后点按“移动”。点按“取消”或再次点按所选点即可取消。对于已闭合的区域，“撤销”会先取消闭合，再删除角点；否则会删除最后一个点。“清空”可重新开始。“保存”会将测量结果存入历史记录。更改单位只会改变显示方式，不会改变你的点。\n\nAR 只能提供估算值。反光或缺乏纹理的表面以及追踪丢失都可能降低精度。\n\n所有测量结果都保留在你的设备上。没有账号、广告或分析。历史记录默认保留最近 20 条；你可以在设置中选择更大的上限。保存相机测量时，还会在此设备上保存一张带测量标注的照片。在历史记录或放大视图中点按“分享照片”，会通过 Android 的分享功能发送带标注的已保存照片。“分享文字”则只发送测量结果。删除记录或清空历史记录即可删除其照片。</string>
+</resources>

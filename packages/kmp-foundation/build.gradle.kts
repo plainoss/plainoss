@@ -8,13 +8,4 @@ kotlin {
     android {
         namespace = "app.plainoss.foundation"
     }
-
-    sourceSets {
-        commonMain.dependencies {
-            api(libs.kotlinx.coroutines.core)
-        }
-        commonTest.dependencies {
-            implementation(libs.kotlinx.coroutines.test)
-        }
-    }
 }

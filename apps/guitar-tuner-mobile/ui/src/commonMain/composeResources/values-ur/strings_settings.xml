@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">ترتیبات</string>
+    <string name="back">واپس</string>
+    <string name="save">محفوظ کریں</string>
+    <string name="done">ہو گیا</string>
+    <string name="ref_title">حوالہ سُر</string>
+    <string name="ref_body">تار کا سُر سننے کے لیے اس پر ٹیپ کریں، پھر کان سے ملائیں۔</string>
+    <string name="ref_use_mic">اس کے بجائے مائیکروفون استعمال کریں</string>
+    <string name="ref_hint">سُر سننے کے لیے ٹیونر پر تار کو دبا کر رکھیں۔</string>
+    <string name="set_a4">حوالہ پچ</string>
+    <string name="set_a4_desc">پیانو یا بینڈ سے ملائیں۔ 440 Hz معیاری ہے؛ 432 اور 442 بھی عام ہیں۔</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">حوالہ پچ کم کریں</string>
+    <string name="set_a4_raise">حوالہ پچ بڑھائیں</string>
+    <string name="set_display">ڈسپلے</string>
+    <string name="set_display_desc">روزمرہ ٹیوننگ کے لیے ڈائل، باریک سیٹ اپ کے لیے اسٹروب، دور سے پڑھنے کے لیے فیلڈ، وقت کے ساتھ پچ دیکھنے کے لیے ٹریس۔</string>
+    <string name="style_dial">ڈائل</string>
+    <string name="style_strobe">اسٹروب</string>
+    <string name="style_field">فیلڈ</string>
+    <string name="style_trace">ٹریس</string>
+    <string name="set_precision">درستگی</string>
+    <string name="set_precision_desc">کتنا قریب ہو تو ٹیون مانا جائے۔ زیادہ تر کے لیے ±3 سینٹ؛ سیٹ اپ کے لیے ±1۔</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">ٹیون ہونے پر اگلی تار پر جائیں</string>
+    <string name="set_advance_desc">تار چنیں موڈ میں۔</string>
+    <string name="set_haptics">ٹیون ہونے پر وائبریٹ کریں</string>
+    <string name="set_lock_sound">ٹیون ہونے پر مختصر آواز</string>
+    <string name="set_keep_on">ٹیوننگ کے دوران اسکرین آن رکھیں</string>
+    <string name="set_tone">حوالہ آواز</string>
+    <string name="tone_pluck">چھیڑی ہوئی تار</string>
+    <string name="tone_sine">خالص</string>
+    <string name="set_naming">سُروں کے نام</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">Do Re Mi</string>
+    <string name="set_left">بائیں ہاتھ والا ہیڈ اسٹاک</string>
+    <string name="set_theme">تھیم</string>
+    <string name="theme_system">سسٹم</string>
+    <string name="theme_light">ہلکی</string>
+    <string name="theme_dark">گہری</string>
+    <string name="theme_black">سیاہ</string>
+    <string name="about">Plain Tuner · کوئی اشتہار نہیں · کوئی ٹریکنگ نہیں · اوپن سورس</string>
+</resources>

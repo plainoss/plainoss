@@ -1,0 +1,3 @@
+/* Generated from mic_body in ui/src/commonMain/composeResources. */
+"CFBundleDisplayName" = "Plain Tuner";
+"NSMicrophoneUsageDescription" = "Le son du micro est analysé en direct sur ce téléphone. Rien n’est enregistré ni envoyé.";

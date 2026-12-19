@@ -18,14 +18,15 @@ import app.plainoss.babymonitor.platform.EncryptedStore
 import app.plainoss.babymonitor.platform.Platform
 import app.plainoss.babymonitor.platform.PrefsStore
 import app.plainoss.babymonitor.session.AppController
-import app.plainoss.babymonitor.ui.AndroidAlertStrings
-import app.plainoss.babymonitor.ui.AndroidNoticeStrings
+import app.plainoss.babymonitor.ui.LocalizedAlertStrings
+import app.plainoss.babymonitor.ui.LocalizedNoticeStrings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 /** Owns the process-wide [AppController] and the Android platform layer. */
 class MonitorApplication : Application() {
@@ -36,9 +37,8 @@ class MonitorApplication : Application() {
         private set
     lateinit var notifier: AndroidNotifier
         private set
-    /** Texts of the ongoing notifications and their buttons, backed by Android string resources. */
-    lateinit var noticeStrings: AndroidNoticeStrings
-        private set
+    /** Texts of the ongoing notifications and their buttons, translated once loaded. */
+    val noticeStrings = LocalizedNoticeStrings()
     lateinit var sessionHost: AndroidSessionHost
         private set
     lateinit var permissions: AndroidPermissions
@@ -66,8 +66,9 @@ class MonitorApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         activities = ActivityTracker(this)
-        noticeStrings = AndroidNoticeStrings(this)
         notifier = AndroidNotifier(this, noticeStrings)
+        // Translated notification texts, also when the system restarts a session without showing the UI.
+        scope.launch { runCatching { LocalizedAlertStrings.load() } }
         sessionHost = AndroidSessionHost(this, notifier)
         permissions = AndroidPermissions(this, activities)
         media = AndroidMedia(this)
@@ -94,7 +95,7 @@ class MonitorApplication : Application() {
             serverUrl = BuildConfig.SIGNAL_URL,
             // Android keeps the parent's socket alive in a foreground service; no need for a silent call.
             keepCallInBackground = false,
-            strings = AndroidAlertStrings(this),
+            strings = LocalizedAlertStrings(),
         )
 
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {

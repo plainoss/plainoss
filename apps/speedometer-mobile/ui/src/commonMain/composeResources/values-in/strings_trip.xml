@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Trip summary (after stopping a trip) -->
+
+    <!-- Title of the summary right after a trip ends. -->
+    <string name="summary_title_new">Perjalanan selesai</string>
+    <!-- Title of a trip opened from history, or one that was saved automatically. -->
+    <string name="summary_title">Perjalanan</string>
+    <string name="summary_distance">Jarak</string>
+    <!-- Time from start to end, without manual pauses. -->
+    <string name="summary_duration">Durasi</string>
+    <!-- Time spent actually moving (stops at lights are not counted). -->
+    <string name="summary_moving">Waktu bergerak</string>
+    <string name="summary_average">Rata-rata</string>
+    <string name="summary_max">Maks</string>
+    <!-- Lowest to highest altitude of the trip, e.g. "412–530 m". -->
+    <string name="summary_altitude">Ketinggian</string>
+    <!-- Altitude range value. %1$s: lowest, %2$s: highest, %3$s: unit symbol such as "m". -->
+    <string name="summary_altitude_range">%1$s–%2$s %3$s</string>
+    <!-- Line under the stats when the speed alert was exceeded. %1$s: total time over the limit, e.g. "3:12". -->
+    <string name="summary_over_limit_time">Melebihi batas selama %1$s</string>
+    <!-- Keeps the trip in the on-device history. -->
+    <string name="summary_save">Simpan</string>
+    <!-- Throws the trip away (asks first). -->
+    <string name="summary_discard">Buang</string>
+    <!-- Removes a saved trip (asks first). -->
+    <string name="summary_delete">Hapus</string>
+    <!-- Keeps the trip after the user pressed Discard or Delete. -->
+    <string name="summary_keep">Simpan saja</string>
+    <!-- Title of the in-screen confirmation before discarding a just finished trip. -->
+    <string name="summary_discard_title">Buang perjalanan ini?</string>
+    <!-- Title of the in-screen confirmation before deleting a saved trip. -->
+    <string name="summary_delete_title">Hapus perjalanan ini?</string>
+    <!-- Body of the discard/delete confirmation. -->
+    <string name="summary_confirm_body">Perjalanan akan hilang dari ponsel ini. Tindakan ini tidak dapat diurungkan.</string>
+    <!-- Subtitle part for a trip that was saved automatically (ended from the notification or after a long stop). -->
+    <string name="summary_saved">Disimpan</string>
+    <!-- Title of the hint shown when the trip is too short to be worth keeping. -->
+    <string name="summary_trivial_title">Perjalanan sangat singkat</string>
+    <!-- Body of the short-trip hint. -->
+    <string name="summary_trivial_body">Kurang dari 50 m atau 10 detik bergerak. Mungkin tidak perlu disimpan.</string>
+    <!-- Shown on the summary when the "Save trip history" setting is off. -->
+    <string name="summary_history_off">Riwayat perjalanan nonaktif, jadi perjalanan ini tidak akan disimpan.</string>
+    <!-- Footer under the trip summary. -->
+    <string name="summary_on_device">Hanya disimpan di ponsel ini</string>
+    <!-- Shown when a trip from history could not be found (deleted elsewhere). -->
+    <string name="trip_not_found">Perjalanan ini sudah tidak ada di ponsel ini.</string>
+
+    <!-- Trip chart -->
+
+    <!-- Chart legend: the speed line. -->
+    <string name="chart_legend_speed">Kecepatan</string>
+    <!-- Chart legend: shaded band between the slowest and fastest speed in each moment. -->
+    <string name="chart_legend_range">Rentang</string>
+    <!-- Chart legend: red shading where the speed alert was exceeded. -->
+    <string name="chart_legend_over">Melebihi batas</string>
+    <!-- Chart legend: dashed line at the speed alert limit. -->
+    <string name="chart_legend_limit">Batas</string>
+    <!-- Label at the top speed marker on the chart. %1$s: speed number. -->
+    <string name="chart_max">Maks %1$s</string>
+    <!-- Label at the dashed limit line on the chart. %1$s: limit number. -->
+    <string name="chart_limit">batas %1$s</string>
+    <!-- Screen reader description of the chart. %1$s: top speed with unit, %2$s: time into the trip such as "12:30". -->
+    <string name="chart_description">Kecepatan dari waktu ke waktu. Kecepatan tertinggi %1$s, pada %2$s perjalanan.</string>
+    <!-- Appended to the chart description. %1$s: time over the limit such as "3:12". -->
+    <string name="chart_description_over">Melebihi batas selama %1$s.</string>
+    <!-- Shown instead of the chart when the trip has no speed samples. -->
+    <string name="chart_empty">Tidak ada kecepatan yang terekam</string>
+
+    <!-- Trip history -->
+
+    <string name="history_title">Riwayat</string>
+    <!-- Under the History title. -->
+    <string name="history_subtitle">Hanya di ponsel ini · tanpa akun, tanpa cloud</string>
+    <!-- Empty history: title. -->
+    <string name="history_empty_title">Belum ada perjalanan</string>
+    <!-- Empty history: body. -->
+    <string name="history_empty_body">Perjalanan yang selesai muncul di sini. Semuanya tetap di ponsel ini.</string>
+    <!-- Shown in history when the "Save trip history" setting is off. -->
+    <string name="history_off">Riwayat perjalanan nonaktif. Perjalanan baru tidak disimpan.</string>
+    <!-- Button in the History header that deletes every saved trip (asks first). -->
+    <string name="history_delete_all">Hapus semua</string>
+    <!-- Title of the in-screen confirmation before deleting all trips. %1$d: number of trips. -->
+    <plurals name="history_delete_all_title">
+        <item quantity="other">Hapus semua %1$d perjalanan?</item>
+    </plurals>
+    <!-- Small label under the max speed in a history row. %1$s: speed unit such as "km/h". Shown upper case. -->
+    <string name="history_max_label">Maks %1$s</string>
+    <!-- Second line of a history row. %1$s: distance with unit, %2$s: duration such as "23 min". -->
+    <string name="history_row">%1$s · %2$s</string>
+    <!-- Screen reader label of a history row. %1$s: date and time, %2$s: distance, %3$s: duration, %4$s: max speed with unit. -->
+    <string name="history_row_description">Perjalanan pada %1$s, %2$s, %3$s, kecepatan tertinggi %4$s</string>
+    <!-- Screen reader label of a history row that went over the speed alert. Same placeholders as history_row_description. -->
+    <string name="history_row_description_over">Perjalanan pada %1$s, %2$s, %3$s, kecepatan tertinggi %4$s, melebihi batas</string>
+    <!-- Screen reader action on a history row. -->
+    <string name="history_open">Buka perjalanan</string>
+
+    <!-- Dates and short durations -->
+
+    <!-- A date and a time together. %1$s: date such as "Tue, 3 Dec", %2$s: time such as "14:02". -->
+    <string name="trip_date_time">%1$s · %2$s</string>
+    <!-- A time range. %1$s: start time, %2$s: end time. -->
+    <string name="trip_time_range">%1$s–%2$s</string>
+    <!-- Short duration under an hour. %1$s: minutes. -->
+    <string name="duration_minutes">%1$s mnt</string>
+    <!-- Short duration of an hour or more. %1$s: hours, %2$s: minutes (two digits). -->
+    <string name="duration_hours_minutes">%1$s j %2$s mnt</string>
+    <!-- Short duration under a minute. %1$s: seconds. -->
+    <string name="duration_seconds">%1$s dtk</string>
+</resources>

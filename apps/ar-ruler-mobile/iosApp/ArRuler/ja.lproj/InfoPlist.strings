@@ -1,0 +1,4 @@
+/* Generated from camera_permission_body in ui/src/commonMain/composeResources; the photo text is iOS only. */
+"CFBundleDisplayName" = "AR Ruler";
+"NSCameraUsageDescription" = "実際の面にポイントを置くには、カメラへのアクセスを許可してください。カメラの映像が端末の外に送られることはありません。";
+"NSPhotoLibraryAddUsageDescription" = "「画像を保存」を選ぶと、測定写真を写真ライブラリに保存します。";

@@ -1,0 +1,4 @@
+/* Generated from camera_permission_body in ui/src/commonMain/composeResources; the photo text is iOS only. */
+"CFBundleDisplayName" = "AR Ruler";
+"NSCameraUsageDescription" = "असली सतहों पर पॉइंट लगाने के लिए कैमरा ऐक्सेस की अनुमति दें। कैमरे की तस्वीर इसी डिवाइस पर रहती है।";
+"NSPhotoLibraryAddUsageDescription" = "जब आप इमेज सेव करें चुनते हैं, तो माप की फ़ोटो आपकी फ़ोटो लाइब्रेरी में सेव करता है।";

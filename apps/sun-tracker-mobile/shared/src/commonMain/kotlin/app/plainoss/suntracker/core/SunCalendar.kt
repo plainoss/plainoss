@@ -8,51 +8,11 @@ import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.plus
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
-import kotlin.concurrent.atomics.AtomicReference
-import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.time.Instant
 
-/** Lock-free bounded copy-on-write map update helper for immutable/cached lookup tables. */
-@OptIn(ExperimentalAtomicApi::class)
-internal inline fun <K, V> AtomicReference<Map<K, V>>.getOrPutBounded(
-    key: K,
-    maxEntries: Int,
-    retainOnTrim: Int,
-    compute: () -> V,
-): V {
-    load()[key]?.let { return it }
-    val computed = compute()
-    while (true) {
-        val current = load()
-        current[key]?.let { return it }
-        val next = if (current.size >= maxEntries) {
-            buildMap {
-                current.entries.drop((current.size - retainOnTrim).coerceAtLeast(1)).forEach { put(it.key, it.value) }
-                put(key, computed)
-            }
-        } else {
-            current + (key to computed)
-        }
-        if (compareAndSet(current, next)) return computed
-    }
-}
-
 /** Calendar-aware helpers that tie the sun engine to a location's local time zone. */
-@OptIn(ExperimentalAtomicApi::class)
 object SunCalendar {
-    private const val MAX_ZONE_CACHE = 32
-    private const val MAX_DAY_CACHE = 24
-    private const val RETAIN_DAY_CACHE = 16
-
-    private data class DayKey(val epochDays: Long, val latBits: Long, val lonBits: Long, val zoneId: String)
-
-    private val zoneCache = AtomicReference<Map<String, TimeZone>>(emptyMap())
-    private val dayCache = AtomicReference<Map<DayKey, SunDay>>(emptyMap())
-
-    fun zone(zoneId: String): TimeZone =
-        zoneCache.getOrPutBounded(zoneId, MAX_ZONE_CACHE, MAX_ZONE_CACHE - 1) {
-            runCatching { TimeZone.of(zoneId) }.getOrDefault(TimeZone.UTC)
-        }
+    fun zone(zoneId: String): TimeZone = runCatching { TimeZone.of(zoneId) }.getOrDefault(TimeZone.UTC)
 
     fun localDateTime(epochMillis: Long, zoneId: String): LocalDateTime =
         Instant.fromEpochMilliseconds(epochMillis).toLocalDateTime(zone(zoneId))
@@ -68,11 +28,8 @@ object SunCalendar {
     }
 
     fun sunDay(date: LocalDate, latitude: Double, longitude: Double, zoneId: String): SunDay {
-        val key = DayKey(date.toEpochDays(), latitude.toRawBits(), longitude.toRawBits(), zoneId)
-        return dayCache.getOrPutBounded(key, MAX_DAY_CACHE, RETAIN_DAY_CACHE) {
-            val (start, end) = dayBounds(date, zoneId)
-            SunEvents.forDay(start, end, latitude, longitude)
-        }
+        val (start, end) = dayBounds(date, zoneId)
+        return SunEvents.forDay(start, end, latitude, longitude)
     }
 
     /** Keeps the local wall-clock time but moves to [date]; used when the user changes the day. */
@@ -105,16 +62,12 @@ object SunCalendar {
 
 enum class Season { MarchEquinox, JuneSolstice, SeptemberEquinox, DecemberSolstice }
 
-@OptIn(ExperimentalAtomicApi::class)
 object Seasons {
-    private const val MAX_SEASON_CACHE = 16
-    private val cache = AtomicReference<Map<Int, Map<Season, Long>>>(emptyMap())
-
     /**
      * Moments of the equinoxes and solstices in [year], found from the sun's declination:
      * equinoxes are its zero crossings, solstices its extremes. Accurate to a few minutes.
      */
-    fun forYear(year: Int): Map<Season, Long> = cache.getOrPutBounded(year, MAX_SEASON_CACHE, MAX_SEASON_CACHE / 2) {
+    fun forYear(year: Int): Map<Season, Long> {
         fun utc(month: Int, day: Int) = LocalDate(year, month, day).atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds()
         fun decl(t: Long) = SolarCalculator.position(t, 0.0, 0.0).declination
         fun zero(from: Long, to: Long): Long {
@@ -138,7 +91,7 @@ object Seasons {
             }
             return (lo + hi) / 2
         }
-        mapOf(
+        return mapOf(
             Season.MarchEquinox to zero(utc(3, 15), utc(3, 25)),
             Season.JuneSolstice to extreme(utc(6, 15), utc(6, 27), max = true),
             Season.SeptemberEquinox to zero(utc(9, 18), utc(9, 28)),

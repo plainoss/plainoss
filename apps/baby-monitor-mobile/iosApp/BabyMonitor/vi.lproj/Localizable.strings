@@ -1,0 +1,4 @@
+"qr.simulator" = "Camera không khả dụng trong trình mô phỏng.\nHãy dùng mã 6 chữ số.";
+"qr.denied" = "Quyền truy cập camera đang tắt.\nHãy cho phép trong Cài đặt hoặc dùng mã 6 chữ số.";
+"qr.no_camera" = "Không tìm thấy camera.\nHãy dùng mã 6 chữ số.";
+"qr.busy" = "Camera đang bận.\nHãy dùng mã 6 chữ số.";

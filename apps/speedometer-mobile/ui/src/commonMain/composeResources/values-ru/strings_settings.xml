@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Настройки</string>
+
+    <!-- Section header. -->
+    <string name="settings_display">Экран</string>
+    <string name="settings_units">Единицы</string>
+    <!-- Units option: knots spelled out (the chip elsewhere shows "kn"). -->
+    <string name="settings_unit_knots">узлы</string>
+    <!-- Small note under the units. -->
+    <string name="settings_gps_note">Скорость по GPS обычно немного ниже, чем на спидометре автомобиля: автомобильные спидометры намеренно завышают показания.</string>
+    <string name="settings_gauge_style">Вид спидометра</string>
+    <!-- Screen reader label of a gauge style choice. %1$s: style name such as "Dial". -->
+    <string name="settings_gauge_style_description">Вид «%1$s»</string>
+    <string name="settings_keep_screen_on">Не выключать экран</string>
+    <string name="settings_keep_screen_on_summary">Пока Speedometer открыт</string>
+    <string name="settings_true_black">Чистый чёрный</string>
+    <string name="settings_true_black_summary">Полностью чёрный фон, бережёт глаза на AMOLED ночью</string>
+    <!-- HUD = head-up display, the mirrored windshield mode. -->
+    <string name="settings_hud_boost">Яркость HUD</string>
+    <string name="settings_hud_boost_summary">Максимальная яркость в режиме лобового стекла</string>
+
+    <!-- Section header. -->
+    <string name="settings_driving">Вождение</string>
+    <string name="settings_alert">Оповещение о скорости</string>
+    <!-- Speed alert row summary when the alert is off. -->
+    <string name="settings_alert_off">Выкл.</string>
+    <!-- Speed alert row summary. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="settings_alert_vibrate_chime">%1$s · вибрация и звук</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_vibrate">%1$s · вибрация</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_chime">%1$s · звук</string>
+    <!-- Speed alert row summary when neither vibration nor chime is on (only the screen turns red). %1$s: limit with unit. -->
+    <string name="settings_alert_silent">%1$s · только на экране</string>
+    <string name="settings_auto_trip">Записывать поездки автоматически</string>
+    <string name="settings_auto_trip_summary">Начинается при движении, заканчивается при остановке</string>
+    <string name="settings_auto_pause">Автопауза</string>
+    <string name="settings_auto_pause_summary">Останавливать время на светофорах и в пробках</string>
+    <string name="settings_save_history">Сохранять историю поездок</string>
+    <string name="settings_save_history_summary">Хранить завершённые поездки на этом телефоне</string>
+
+    <!-- Section header for the floating speed display. Keep "Float" as the feature name. -->
+    <string name="settings_float">Float</string>
+    <!-- Title of the battery help card. -->
+    <string name="settings_float_battery_title">Чтобы Float не закрывался</string>
+    <!-- Body of the battery help card. -->
+    <string name="settings_float_battery_body">Некоторые телефоны закрывают фоновые приложения ради экономии батареи, из-за чего могут остановиться Float и запись поездки. В этом случае откройте настройки батареи для Speedometer и выберите «Без ограничений» (на некоторых телефонах: «Не оптимизировать»).</string>
+    <!-- Battery status line: the system may stop the app in the background. -->
+    <string name="settings_float_battery_optimized">Батарея: оптимизация</string>
+    <!-- Battery status line: the app is exempt from battery optimisation. -->
+    <string name="settings_float_battery_unrestricted">Батарея: без ограничений</string>
+    <!-- Button that opens the system settings page of this app. -->
+    <string name="settings_float_battery_open">Открыть настройки батареи</string>
+
+    <!-- Section header. -->
+    <string name="settings_about">О приложении</string>
+    <string name="settings_about_privacy">О приложении и конфиденциальность</string>
+    <!-- Summary of the About & privacy row. -->
+    <string name="settings_about_summary">Без рекламы, без аккаунта, ничего не покидает телефон</string>
+    <string name="settings_privacy">Местоположение определяется по GPS и обрабатывается на этом телефоне. Ничего никогда не загружается. Без рекламы, без отслеживания, без аккаунта. Поездки хранятся на устройстве, пока вы их не удалите.</string>
+    <!-- %1$s: version number such as 1.0.0. -->
+    <string name="settings_version">Версия %1$s</string>
+    <!-- Label before the license name. -->
+    <string name="settings_license">Лицензия</string>
+    <!-- Label before the source code address. -->
+    <string name="settings_source">Исходный код</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_expanded">Развёрнуто</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_collapsed">Свёрнуто</string>
+</resources>

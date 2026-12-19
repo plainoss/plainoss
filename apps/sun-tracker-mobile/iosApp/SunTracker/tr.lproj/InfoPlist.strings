@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Sun Tracker";
+"NSCameraUsageDescription" = "AR görünümü, kamera görüntüsünün üzerine güneşin yolunu çizer. Hiçbir şey kaydedilmez veya saklanmaz.";
+"NSLocationWhenInUseUsageDescription" = "Bulunduğunuz yerdeki güneş konumunu hesaplamak için konumunuz kullanılır. Konumunuz bu cihazda kalır.";
+"NSMotionUsageDescription" = "AR görünümü, telefonun nereye doğrultulduğunu bilmek için hareket sensörlerini kullanır.";

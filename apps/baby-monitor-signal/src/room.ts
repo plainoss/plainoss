@@ -4,12 +4,6 @@
 
 import { DurableObject } from "cloudflare:workers";
 import {
-  apnsConfigFromEnv,
-  sendApnsPush,
-  type ApnsConfig,
-  type PushAlertKind,
-} from "./apns";
-import {
   b64uDecode,
   claimTokenFromSecret,
   timingSafeEqualStr,
@@ -169,27 +163,6 @@ export interface ApproveInput extends SignedBy {
   pub: string;
 }
 
-export interface PushRegisterInput extends SignedBy {
-  roomId: string;
-  token: string;
-  sandbox: boolean;
-  armed: boolean;
-}
-
-export interface PushDeleteInput extends SignedBy {
-  roomId: string;
-}
-
-interface PushTokenRow {
-  deviceId: string;
-  token: string;
-  sandbox: number;
-  armed: number;
-  lostNotified: number;
-  updatedAt: number;
-  [key: string]: SqlStorageValue;
-}
-
 const SCHEMA = `
 CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);
 CREATE TABLE devices (
@@ -201,9 +174,6 @@ CREATE TABLE pending (
 CREATE TABLE invites (claimToken TEXT PRIMARY KEY, expiresAt INTEGER NOT NULL, createdAt INTEGER NOT NULL);
 CREATE TABLE nonces (nonce TEXT PRIMARY KEY, exp INTEGER NOT NULL);
 CREATE TABLE goodbyes (id TEXT PRIMARY KEY);
-CREATE TABLE push_tokens (
-  deviceId TEXT PRIMARY KEY, token TEXT NOT NULL, sandbox INTEGER NOT NULL,
-  armed INTEGER NOT NULL, lostNotified INTEGER NOT NULL DEFAULT 0, updatedAt INTEGER NOT NULL);
 `;
 
 interface Bucket {
@@ -220,20 +190,16 @@ export class Room extends DurableObject<Env> {
   /** Relay token buckets per socket (memory only: a woken object starts them full). */
   private readonly buckets = new WeakMap<WebSocket, Bucket>();
   private lastSweep = 0;
-  private pushTableEnsured = false;
   /** Overridable in tests. */
   turn: TurnConfig | null;
-  apns: ApnsConfig | null;
   livenessMs = LIVENESS_MS;
   sweepIntervalMs = SWEEP_INTERVAL_MS;
   iceFetch: FetchLike = (input, init) => fetch(input, init);
-  apnsFetch: FetchLike = (input, init) => fetch(input, init);
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     this.sql = ctx.storage.sql;
     this.turn = turnConfigFromEnv(env);
-    this.apns = apnsConfigFromEnv(env);
     // Answered by the runtime without waking the object.
     ctx.setWebSocketAutoResponse(
       new WebSocketRequestResponsePair("ping", "pong"),
@@ -335,30 +301,12 @@ export class Room extends DurableObject<Env> {
     this.lastTouch = now;
   }
 
-  private ensurePushTable(): void {
-    if (this.pushTableEnsured) return;
-    this.sql.exec(`CREATE TABLE IF NOT EXISTS push_tokens (
-      deviceId TEXT PRIMARY KEY, token TEXT NOT NULL, sandbox INTEGER NOT NULL,
-      armed INTEGER NOT NULL, lostNotified INTEGER NOT NULL DEFAULT 0, updatedAt INTEGER NOT NULL)`);
-    this.pushTableEnsured = true;
-  }
-
-  private hasArmedPushTokens(): boolean {
-    if (!this.exists()) return false;
-    this.ensurePushTable();
-    return (
-      this.sql
-        .exec("SELECT 1 FROM push_tokens WHERE armed = 1 LIMIT 1")
-        .toArray().length > 0
-    );
-  }
-
   /**
    * When the room next needs the alarm: the first waiting parent's expiry, the end of a room that never had a
-   * parent, 90 days after its last activity, or (when an armed push-token parent exists) the listening baby's
-   * liveness deadline (`baby.aliveAt + livenessMs`).
+   * parent, or 90 days after its last activity. Open sockets do not arm a periodic liveness alarm: sweeps run on
+   * connect, device listing, relayed messages (every 5 s), and on-demand `check` frames.
    */
-  private nextAlarm(now = Date.now()): number {
+  private nextAlarm(): number {
     const created = Number(this.getMeta("created") ?? 0);
     const lastActive = Number(this.getMeta("lastActive") ?? created);
     let due = lastActive + ROOM_TTL_MS;
@@ -368,23 +316,6 @@ export class Room extends DurableObject<Env> {
       .exec<{ t: number | null }>("SELECT MIN(expiresAt) AS t FROM pending")
       .one().t;
     if (pending !== null) due = Math.min(due, pending);
-    if (this.hasArmedPushTokens()) {
-      for (const ws of this.ctx.getWebSockets()) {
-        const att = this.socketIdentity(ws);
-        if (
-          !att ||
-          att.closing ||
-          !isOpen(ws) ||
-          att.role !== "baby" ||
-          !att.listening
-        )
-          continue;
-        due = Math.min(
-          due,
-          Math.max(now + 1, this.aliveAt(ws, att) + this.livenessMs + 1),
-        );
-      }
-    }
     return due;
   }
 
@@ -401,7 +332,6 @@ export class Room extends DurableObject<Env> {
     await this.ctx.storage.deleteAlarm();
     await this.ctx.storage.deleteAll();
     this.existsCache = false;
-    this.pushTableEnsured = false;
     this.lastTouch = 0;
     this.iceCache = null;
     if (roomId) await this.codes().revoke(roomId);
@@ -617,14 +547,9 @@ export class Room extends DurableObject<Env> {
         return fail(409, "conflict", "too many phones are waiting");
       const expiresAt = now + PENDING_TTL_MS;
       this.ctx.storage.transactionSync(() => {
-        this.ensurePushTable();
         if (member) {
           this.sql.exec("DELETE FROM devices WHERE id = ?", device.id);
           this.sql.exec("DELETE FROM goodbyes WHERE id = ?", device.id);
-          this.sql.exec(
-            "DELETE FROM push_tokens WHERE deviceId = ?",
-            device.id,
-          );
         }
         this.sql.exec("DELETE FROM invites WHERE claimToken = ?", claimToken);
         this.sql.exec(
@@ -755,66 +680,13 @@ export class Room extends DurableObject<Env> {
         log("room_deleted");
         return ok(204);
       }
-      this.ensurePushTable();
       this.sql.exec("DELETE FROM devices WHERE id = ?", target.id);
       this.sql.exec("DELETE FROM goodbyes WHERE id = ?", target.id);
-      this.sql.exec("DELETE FROM push_tokens WHERE deviceId = ?", target.id);
       for (const ws of this.ctx.getWebSockets(target.id))
         this.closeSocket(ws, CLOSE_UNPAIRED, "unpaired", "unpaired");
       this.touch(now);
       this.broadcastDevices();
       log("parent_removed");
-      return ok(204);
-    });
-  }
-
-  /** Registers or updates a parent device's APNs push token for background alerts. */
-  async registerPushToken(input: PushRegisterInput): Promise<Result> {
-    return this.guard(async () => {
-      const now = Date.now();
-      const { roomId, deviceId, token, sandbox, armed, ts, nonce } = input;
-      const device = await this.authDevice(
-        input,
-        `bm-push-v1|${roomId}|${deviceId}|${ts}|${nonce}|${token}|${sandbox ? 1 : 0}|${armed ? 1 : 0}`,
-        now,
-      );
-      if (device.role !== "parent")
-        return forbidden("only parent devices may register push tokens");
-      this.ensurePushTable();
-      this.sql.exec(
-        `INSERT INTO push_tokens (deviceId, token, sandbox, armed, lostNotified, updatedAt)
-         VALUES (?, ?, ?, ?, 0, ?)
-         ON CONFLICT (deviceId) DO UPDATE SET
-           token = excluded.token,
-           sandbox = excluded.sandbox,
-           armed = excluded.armed,
-           lostNotified = 0,
-           updatedAt = excluded.updatedAt`,
-        deviceId,
-        token,
-        sandbox ? 1 : 0,
-        armed ? 1 : 0,
-        now,
-      );
-      if (armed) await this.armAlarm(this.nextAlarm(now));
-      this.touch(now);
-      return ok(200, { ok: true });
-    });
-  }
-
-  /** Removes a parent device's APNs push token (e.g. when monitoring stops). */
-  async removePushToken(input: PushDeleteInput): Promise<Result> {
-    return this.guard(async () => {
-      const now = Date.now();
-      const { roomId, deviceId, ts, nonce } = input;
-      await this.authDevice(
-        input,
-        `bm-push-delete-v1|${roomId}|${deviceId}|${ts}|${nonce}`,
-        now,
-      );
-      this.ensurePushTable();
-      this.sql.exec("DELETE FROM push_tokens WHERE deviceId = ?", deviceId);
-      this.touch(now);
       return ok(204);
     });
   }
@@ -954,10 +826,6 @@ export class Room extends DurableObject<Env> {
     if (listening) {
       // A new session: whatever the last one said about leaving no longer holds.
       this.sql.exec("DELETE FROM goodbyes WHERE id = ?", deviceId);
-      if (device.role === "baby") {
-        this.ensurePushTable();
-        this.sql.exec("UPDATE push_tokens SET lostNotified = 0");
-      }
     } else if (before.listening) {
       // The session's socket gave way to one that doesn't listen: the session ended now.
       this.sessionEnded(deviceId, now, saidBye);
@@ -1062,19 +930,14 @@ export class Room extends DurableObject<Env> {
     if (!target) return;
 
     // Only what the phones need: the type, the addressing and the sealed box.
-    if (msg.box.length > 0) {
-      const out = JSON.stringify({
-        t,
-        from: sender.id,
-        to: target.id,
-        box: msg.box,
-      });
-      for (const peer of this.ctx.getWebSockets(target.id))
-        if (isOpen(peer)) sendRaw(peer, out);
-    }
-    if (t === "alert" && target.role === "parent") {
-      await this.sendPushIfArmed(target.id, "alert");
-    }
+    const out = JSON.stringify({
+      t,
+      from: sender.id,
+      to: target.id,
+      box: msg.box,
+    });
+    for (const peer of this.ctx.getWebSockets(target.id))
+      if (isOpen(peer)) sendRaw(peer, out);
     this.touch(Date.now());
   }
 
@@ -1188,27 +1051,18 @@ export class Room extends DurableObject<Env> {
   /**
    * Closes sockets that stopped pinging (the phone died or lost its network; TCP may take many minutes to notice),
    * so that "online" and "listening" mean a phone that is there now.
-   * Returns true if a listening baby session went stale without saying `leave` first.
    */
-  private sweep(now: number): boolean {
+  private sweep(now: number): void {
     this.lastSweep = now;
-    let babyDied = false;
     for (const ws of this.ctx.getWebSockets()) {
       if (!isOpen(ws)) continue;
       const identity = this.socketIdentity(ws);
       if (!identity || identity.closing) continue;
       const aliveAt = this.aliveAt(ws, identity);
       if (now - aliveAt <= this.livenessMs) continue;
-      if (
-        identity.role === "baby" &&
-        identity.listening &&
-        identity.bye !== true
-      )
-        babyDied = true;
       this.closeSocket(ws, CLOSE_STALE, "stale", "stale");
       this.ended(ws, identity, now, aliveAt);
     }
-    return babyDied;
   }
 
   /** Identity of a socket, from its attachment or (if that is gone) its tags. */
@@ -1372,90 +1226,11 @@ export class Room extends DurableObject<Env> {
     }
   }
 
-  // ------------------------------------------------------------ APNs push
-
-  private async sendPushIfArmed(
-    deviceId: string,
-    kind: PushAlertKind,
-  ): Promise<void> {
-    if (!this.apns || !this.exists()) return;
-    this.ensurePushTable();
-    const row =
-      this.sql
-        .exec<PushTokenRow>(
-          "SELECT * FROM push_tokens WHERE deviceId = ? AND armed = 1",
-          deviceId,
-        )
-        .toArray()[0] ?? null;
-    if (!row) return;
-    await this.deliverPush(row, kind);
-  }
-
-  private async pushConnectionLostToArmedParents(): Promise<void> {
-    if (!this.apns || !this.exists()) return;
-    this.ensurePushTable();
-    const rows = this.sql
-      .exec<PushTokenRow>(
-        "SELECT * FROM push_tokens WHERE armed = 1 AND lostNotified = 0",
-      )
-      .toArray();
-    if (rows.length === 0) return;
-    for (const row of rows) {
-      const delivered = await this.deliverPush(row, "connection_lost");
-      if (delivered) {
-        this.sql.exec(
-          "UPDATE push_tokens SET lostNotified = 1 WHERE deviceId = ?",
-          row.deviceId,
-        );
-      }
-    }
-  }
-
-  private async deliverPush(
-    row: PushTokenRow,
-    kind: PushAlertKind,
-  ): Promise<boolean> {
-    if (!this.apns) return false;
-    try {
-      const res = await sendApnsPush(
-        this.apns,
-        {
-          token: row.token,
-          sandbox: row.sandbox === 1,
-          kind,
-          roomId: this.roomId(),
-        },
-        this.apnsFetch,
-      );
-      if (res.invalidToken) {
-        this.sql.exec(
-          "DELETE FROM push_tokens WHERE deviceId = ? AND token = ?",
-          row.deviceId,
-          row.token,
-        );
-        log("apns_token_pruned", { status: res.status });
-        return false;
-      }
-      if (!res.ok) {
-        log("apns_failed", { status: res.status, kind });
-        return false;
-      }
-      log("apns_sent", { kind });
-      return true;
-    } catch (e) {
-      log("apns_error", {
-        kind,
-        reason: e instanceof Error ? e.message : "unknown",
-      });
-      return false;
-    }
-  }
-
   // ------------------------------------------------------------ alarm
 
   /**
-   * Expires waiting parents, sweeps dead nurseries for armed push parents, deletes a room that never had a parent
-   * after a day and any room 90 days after its last activity; otherwise re-arms itself for the next of those.
+   * Expires waiting parents, deletes a room that never had a parent after a day and any room 90 days after its
+   * last activity; otherwise re-arms itself for the next of those.
    */
   async alarm(): Promise<void> {
     if (!this.exists()) {
@@ -1463,8 +1238,7 @@ export class Room extends DurableObject<Env> {
       return;
     }
     const now = Date.now();
-    const babyDied = this.sweep(now);
-    if (babyDied) await this.pushConnectionLostToArmedParents();
+    this.sweep(now);
     if (this.purgePending(now)) this.sendPending();
     const created = Number(this.getMeta("created") ?? 0);
     const lastActive = Number(this.getMeta("lastActive") ?? created);
@@ -1478,7 +1252,7 @@ export class Room extends DurableObject<Env> {
       await this.destroy();
       log("room_unused");
     } else {
-      await this.ctx.storage.setAlarm(this.nextAlarm(now));
+      await this.ctx.storage.setAlarm(this.nextAlarm());
     }
   }
 }

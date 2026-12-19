@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Plain Tuner</string>
+    <string name="welcome_body">Сыграйте струну — и увидите, куда крутить колок.</string>
+    <string name="welcome_point_offline">Работает офлайн, без аккаунта</string>
+    <string name="welcome_point_ads">Никакой рекламы, никогда</string>
+    <string name="welcome_point_private">Звук анализируется на телефоне, не сохраняется и не отправляется</string>
+    <string name="welcome_start">Начать настройку</string>
+    <string name="welcome_mic_note">Сейчас телефон запросит доступ к микрофону.</string>
+    <string name="mic_title">Тюнеру нужно слышать вашу гитару</string>
+    <string name="mic_body">Звук с микрофона анализируется в реальном времени на этом телефоне. Ничего не записывается и никуда не отправляется.</string>
+    <string name="mic_allow">Разрешить микрофон</string>
+    <string name="mic_open_settings">Открыть настройки</string>
+    <string name="mic_blocked_note">Доступ к микрофону для этого приложения отключён. Включите его в настройках системы.</string>
+    <string name="mic_by_ear">Настроить на слух</string>
+    <string name="mic_unavailable">Микрофон занят или недоступен. Закройте другие приложения, которые его используют, и повторите попытку.</string>
+    <string name="retry">Повторить</string>
+</resources>

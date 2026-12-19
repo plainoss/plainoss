@@ -17,27 +17,7 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MapColorScheme
-import com.google.android.gms.maps.model.MapStyleOptions
 import kotlin.math.roundToInt
-
-private val NoPoiStreetsStyle = MapStyleOptions(
-    """[{"featureType":"poi","stylers":[{"visibility":"off"}]},{"featureType":"transit","stylers":[{"visibility":"off"}]}]""",
-)
-
-private val NoPoiDarkStyle = MapStyleOptions(
-    """
-    [
-      {"elementType":"geometry","stylers":[{"color":"#1d2334"}]},
-      {"elementType":"labels.text.fill","stylers":[{"color":"#9ba3ba"}]},
-      {"elementType":"labels.text.stroke","stylers":[{"color":"#141826"}]},
-      {"featureType":"poi","stylers":[{"visibility":"off"}]},
-      {"featureType":"transit","stylers":[{"visibility":"off"}]},
-      {"featureType":"road","elementType":"geometry","stylers":[{"color":"#2a324a"}]},
-      {"featureType":"road","elementType":"labels.text.fill","stylers":[{"color":"#8a92aa"}]},
-      {"featureType":"water","elementType":"geometry","stylers":[{"color":"#0e1424"}]}
-    ]
-    """.trimIndent(),
-)
 
 /** The live Google map; see [MapController]. */
 @Stable
@@ -125,17 +105,12 @@ class GoogleMapController : MapController {
             MapStyle.Streets -> {
                 map.mapType = GoogleMap.MAP_TYPE_NORMAL
                 map.mapColorScheme = MapColorScheme.LIGHT
-                map.setMapStyle(NoPoiStreetsStyle)
             }
             MapStyle.Dark -> {
                 map.mapType = GoogleMap.MAP_TYPE_NORMAL
                 map.mapColorScheme = MapColorScheme.DARK
-                map.setMapStyle(NoPoiDarkStyle)
             }
-            MapStyle.Satellite -> {
-                map.mapType = GoogleMap.MAP_TYPE_HYBRID
-                map.setMapStyle(null)
-            }
+            MapStyle.Satellite -> map.mapType = GoogleMap.MAP_TYPE_HYBRID
         }
     }
 

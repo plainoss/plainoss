@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Configurações</string>
+
+    <!-- Section header. -->
+    <string name="settings_display">Tela</string>
+    <string name="settings_units">Unidades</string>
+    <!-- Units option: knots spelled out (the chip elsewhere shows "kn"). -->
+    <string name="settings_unit_knots">nós</string>
+    <!-- Small note under the units. -->
+    <string name="settings_gps_note">A velocidade do GPS costuma ser um pouco menor que a do velocímetro do carro, que por padrão marca a mais.</string>
+    <string name="settings_gauge_style">Estilo do mostrador</string>
+    <!-- Screen reader label of a gauge style choice. %1$s: style name such as "Dial". -->
+    <string name="settings_gauge_style_description">Estilo de mostrador %1$s</string>
+    <string name="settings_keep_screen_on">Manter a tela ligada</string>
+    <string name="settings_keep_screen_on_summary">Enquanto o Speedometer estiver aberto</string>
+    <string name="settings_true_black">Preto puro</string>
+    <string name="settings_true_black_summary">Fundo totalmente preto, confortável no AMOLED à noite</string>
+    <!-- HUD = head-up display, the mirrored windshield mode. -->
+    <string name="settings_hud_boost">Brilho extra no HUD</string>
+    <string name="settings_hud_boost_summary">Brilho máximo no modo para-brisa</string>
+
+    <!-- Section header. -->
+    <string name="settings_driving">Direção</string>
+    <string name="settings_alert">Alerta de velocidade</string>
+    <!-- Speed alert row summary when the alert is off. -->
+    <string name="settings_alert_off">Desligado</string>
+    <!-- Speed alert row summary. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="settings_alert_vibrate_chime">%1$s · vibração e som</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_vibrate">%1$s · vibração</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_chime">%1$s · som</string>
+    <!-- Speed alert row summary when neither vibration nor chime is on (only the screen turns red). %1$s: limit with unit. -->
+    <string name="settings_alert_silent">%1$s · só na tela</string>
+    <string name="settings_auto_trip">Gravar viagens automaticamente</string>
+    <string name="settings_auto_trip_summary">Começa quando você se move e termina quando você para</string>
+    <string name="settings_auto_pause">Pausa automática</string>
+    <string name="settings_auto_pause_summary">Para o relógio em semáforos e no trânsito</string>
+    <string name="settings_save_history">Salvar histórico de viagens</string>
+    <string name="settings_save_history_summary">Guardar as viagens concluídas neste celular</string>
+
+    <!-- Section header for the floating speed display. Keep "Float" as the feature name. -->
+    <string name="settings_float">Float</string>
+    <!-- Title of the battery help card. -->
+    <string name="settings_float_battery_title">Manter o Float ativo</string>
+    <!-- Body of the battery help card. -->
+    <string name="settings_float_battery_body">Alguns celulares fecham apps em segundo plano para economizar bateria, o que pode parar o Float e a gravação de viagens. Se isso acontecer, abra as configurações de bateria do Speedometer e escolha Sem restrições (em alguns celulares: Não otimizar).</string>
+    <!-- Battery status line: the system may stop the app in the background. -->
+    <string name="settings_float_battery_optimized">Uso da bateria: otimizado</string>
+    <!-- Battery status line: the app is exempt from battery optimisation. -->
+    <string name="settings_float_battery_unrestricted">Uso da bateria: sem restrições</string>
+    <!-- Button that opens the system settings page of this app. -->
+    <string name="settings_float_battery_open">Abrir configurações de bateria</string>
+
+    <!-- Section header. -->
+    <string name="settings_about">Sobre</string>
+    <string name="settings_about_privacy">Sobre e privacidade</string>
+    <!-- Summary of the About & privacy row. -->
+    <string name="settings_about_summary">Sem anúncios, sem conta, nada sai do seu celular</string>
+    <string name="settings_privacy">A localização vem do GPS e é processada neste celular. Nada é enviado, nunca. Sem anúncios, sem rastreamento, sem conta. As viagens ficam no armazenamento do aparelho até você excluí-las.</string>
+    <!-- %1$s: version number such as 1.0.0. -->
+    <string name="settings_version">Versão %1$s</string>
+    <!-- Label before the license name. -->
+    <string name="settings_license">Licença</string>
+    <!-- Label before the source code address. -->
+    <string name="settings_source">Código-fonte</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_expanded">Expandido</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_collapsed">Recolhido</string>
+</resources>

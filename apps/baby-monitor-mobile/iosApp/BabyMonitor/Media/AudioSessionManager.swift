@@ -32,7 +32,7 @@ final class AudioSessionManager {
     static let didChangeRoute = Notification.Name("app.plainoss.babymonitor.audioSessionDidChangeRoute")
 
     enum Client: Hashable {
-        case nursery, parent, sound, chime, call
+        case nursery, parent, sound, call
     }
 
     private let session = AVAudioSession.sharedInstance()
@@ -74,10 +74,8 @@ final class AudioSessionManager {
     func acquireNow(_ client: Client) -> Bool {
         dispatchPrecondition(condition: .notOnQueue(.main))
         return locked {
-            let hadUrgent = clients.contains(where: { $0 != .chime })
             clients.insert(client)
-            let wantUrgent = clients.contains(where: { $0 != .chime })
-            if active && hadUrgent == wantUrgent { return true }
+            if active { return true }
             configure()
             do {
                 try session.setActive(true)
@@ -153,20 +151,14 @@ final class AudioSessionManager {
     }
 
     private func configure() {
-        let wantUrgent = clients.contains(where: { $0 != .chime })
         let options = self.options
         do {
-            if wantUrgent {
-                try session.setCategory(.playAndRecord, mode: .default, options: options)
-                try? session.setPreferredIOBufferDuration(0.02)
-                // Headphones and Bluetooth take over; without them it is the loudspeaker, never the earpiece.
-                try? session.overrideOutputAudioPort(.none)
-                if session.currentRoute.outputs.contains(where: { $0.portType == .builtInReceiver }) {
-                    try? session.overrideOutputAudioPort(.speaker)
-                }
-            } else {
-                // Gentle chimes when idle follow the Ring/Silent switch.
-                try session.setCategory(.ambient, mode: .default)
+            try session.setCategory(.playAndRecord, mode: .default, options: options)
+            try? session.setPreferredIOBufferDuration(0.02)
+            // Headphones and Bluetooth take over; without them it is the loudspeaker, never the earpiece.
+            try? session.overrideOutputAudioPort(.none)
+            if session.currentRoute.outputs.contains(where: { $0.portType == .builtInReceiver }) {
+                try? session.overrideOutputAudioPort(.speaker)
             }
         } catch {
             Log.audio.error("Audio session category failed: \(error.localizedDescription)")

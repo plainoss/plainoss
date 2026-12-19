@@ -18,6 +18,7 @@ import app.plainoss.babymonitor.session.ParentUi
 import app.plainoss.babymonitor.session.StatusNotice
 import app.plainoss.babymonitor.session.nurseryNotice
 import app.plainoss.babymonitor.session.parentNotice
+import app.plainoss.babymonitor.ui.LocalizedNoticeStrings
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -26,7 +27,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import java.util.Date
 
@@ -81,7 +81,7 @@ class NurseryService : MonitorService() {
         instance = this
         scope.launch {
             val ui = app.controller.state.flatMapLatest { it.nursery?.ui ?: flowOf(NurseryUi()) }
-            ui.map { u ->
+            combine(ui, LocalizedNoticeStrings.version) { u, _ ->
                 everConnected = everConnected || u.connected
                 nurseryNotice(u, app.sessionHost.babyName, app.noticeStrings, everConnected)
             }
@@ -136,7 +136,7 @@ class ParentService : MonitorService() {
         instance = this
         scope.launch {
             val ui = app.controller.state.flatMapLatest { it.parent?.ui ?: flowOf(ParentUi()) }
-            combine(ui, ticker) { u, _ -> notice(u) }
+            combine(ui, ticker, LocalizedNoticeStrings.version) { u, _, _ -> notice(u) }
                 .distinctUntilChanged()
                 .collect {
                     notice = it

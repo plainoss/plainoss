@@ -1,0 +1,3 @@
+/* Generated from mic_body in ui/src/commonMain/composeResources. */
+"CFBundleDisplayName" = "Plain Tuner";
+"NSMicrophoneUsageDescription" = "麥克風的聲音會在這支手機上即時分析，不會錄音，也不會傳送到任何地方。";

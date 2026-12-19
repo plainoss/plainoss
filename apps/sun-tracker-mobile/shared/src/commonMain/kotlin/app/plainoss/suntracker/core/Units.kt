@@ -1,6 +1,5 @@
 package app.plainoss.suntracker.core
 
-import kotlin.concurrent.Volatile
 import kotlin.math.abs
 import kotlin.math.pow
 import kotlin.math.roundToInt
@@ -51,7 +50,6 @@ data class FormatLabels(
 
 object Format {
     /** Replaced by the app with the device language's words. */
-    @Volatile
     var labels: FormatLabels = FormatLabels()
 
     fun compass(azimuth: Double): String = labels.compass16[((norm360(azimuth) / 22.5).roundToInt()) % 16]

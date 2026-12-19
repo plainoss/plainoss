@@ -1,0 +1,3 @@
+"NSMicrophoneUsageDescription" = "寶寶端手機會透過麥克風聆聽寶寶的聲音，以便向你發出提醒。在家長端手機上，只有按住「說話」時才會使用麥克風。";
+"NSCameraUsageDescription" = "相機用於掃描配對用的 QR 碼；在寶寶端手機上，則會在家長查看時顯示寶寶的畫面。";
+"NSLocalNetworkUsageDescription" = "兩支手機連上同一個 Wi-Fi 時，Baby Monitor 會讓它們直接連線。";

@@ -146,23 +146,19 @@ test("--app selects the Gradle project and is not passed to Gradle", () => {
       path.join("apps", "baby-monitor-mobile"),
     ),
   );
-  for (const app of [
-    "ar-ruler",
-    "sun-tracker",
-    "guitar-tuner",
-    "speedometer",
-    "baby-monitor",
-  ] as const) {
-    const checkArgs = wrapperArguments("p", "check", [], app);
-    assert.ok(
-      !checkArgs.some((arg) => arg.startsWith(":ui:")),
-      `${app} must not reference :ui: tasks`,
-    );
-    assert.ok(checkArgs.includes(":shared:jvmTest"));
-    assert.ok(checkArgs.includes(":androidApp:testDebugUnitTest"));
-    assert.ok(checkArgs.includes(":androidApp:lintDebug"));
-    assert.ok(checkArgs.includes(":androidApp:assembleDebug"));
-  }
+  assert.ok(
+    wrapperArguments("p", "check", [], "baby-monitor").includes(":ui:jvmTest"),
+  );
+  assert.ok(
+    wrapperArguments("p", "check", [], "baby-monitor").includes(
+      ":androidApp:testDebugUnitTest",
+    ),
+  );
+  assert.ok(
+    wrapperArguments("p", "check", [], "sun-tracker").includes(
+      ":ui:testAndroidHostTest",
+    ),
+  );
   assert.throws(() => projectFor("unknown"), /Unknown app/);
   assert.throws(() => selectApp(["--app"]), /needs a value/);
 });

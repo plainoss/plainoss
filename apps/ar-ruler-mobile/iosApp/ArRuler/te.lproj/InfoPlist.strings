@@ -1,0 +1,4 @@
+/* Generated from camera_permission_body in ui/src/commonMain/composeResources; the photo text is iOS only. */
+"CFBundleDisplayName" = "AR Ruler";
+"NSCameraUsageDescription" = "నిజమైన ఉపరితలాలపై పాయింట్‌లను ఉంచడానికి కెమెరా యాక్సెస్‌ను అనుమతించండి. కెమెరా చిత్రం ఈ పరికరం నుండి బయటికి వెళ్లదు.";
+"NSPhotoLibraryAddUsageDescription" = "మీరు చిత్రాన్ని సేవ్ చేయి ఎంచుకున్నప్పుడు కొలత ఫోటోలను మీ ఫోటో లైబ్రరీలో సేవ్ చేస్తుంది.";

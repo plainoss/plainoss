@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">설정</string>
+
+    <!-- Section header. -->
+    <string name="settings_display">디스플레이</string>
+    <string name="settings_units">단위</string>
+    <!-- Units option: knots spelled out (the chip elsewhere shows "kn"). -->
+    <string name="settings_unit_knots">노트</string>
+    <!-- Small note under the units. -->
+    <string name="settings_gps_note">GPS 속도는 보통 차량 속도계보다 조금 낮게 나옵니다. 차량 속도계는 원래 높게 표시되도록 설계되어 있습니다.</string>
+    <string name="settings_gauge_style">계기판 스타일</string>
+    <!-- Screen reader label of a gauge style choice. %1$s: style name such as "Dial". -->
+    <string name="settings_gauge_style_description">%1$s 계기판 스타일</string>
+    <string name="settings_keep_screen_on">화면 켜진 상태 유지</string>
+    <string name="settings_keep_screen_on_summary">Speedometer가 열려 있는 동안</string>
+    <string name="settings_true_black">완전한 검정</string>
+    <string name="settings_true_black_summary">순수한 검정 배경, 밤에 AMOLED 화면에 편안함</string>
+    <!-- HUD = head-up display, the mirrored windshield mode. -->
+    <string name="settings_hud_boost">HUD 밝기 높이기</string>
+    <string name="settings_hud_boost_summary">앞유리 모드에서 최대 밝기</string>
+
+    <!-- Section header. -->
+    <string name="settings_driving">주행</string>
+    <string name="settings_alert">속도 알림</string>
+    <!-- Speed alert row summary when the alert is off. -->
+    <string name="settings_alert_off">꺼짐</string>
+    <!-- Speed alert row summary. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="settings_alert_vibrate_chime">%1$s · 진동 및 알림음</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_vibrate">%1$s · 진동</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_chime">%1$s · 알림음</string>
+    <!-- Speed alert row summary when neither vibration nor chime is on (only the screen turns red). %1$s: limit with unit. -->
+    <string name="settings_alert_silent">%1$s · 화면에만 표시</string>
+    <string name="settings_auto_trip">주행 자동 기록</string>
+    <string name="settings_auto_trip_summary">움직이면 시작하고 멈추면 종료</string>
+    <string name="settings_auto_pause">자동 일시중지</string>
+    <string name="settings_auto_pause_summary">신호 대기와 정체 중에는 시간을 멈춤</string>
+    <string name="settings_save_history">주행 기록 저장</string>
+    <string name="settings_save_history_summary">끝난 주행을 이 휴대전화에 보관</string>
+
+    <!-- Section header for the floating speed display. Keep "Float" as the feature name. -->
+    <string name="settings_float">Float</string>
+    <!-- Title of the battery help card. -->
+    <string name="settings_float_battery_title">Float 계속 실행하기</string>
+    <!-- Body of the battery help card. -->
+    <string name="settings_float_battery_body">일부 휴대전화는 배터리를 아끼려고 백그라운드 앱을 종료하며, 이 때문에 Float와 주행 기록이 멈출 수 있습니다. 이런 경우 Speedometer의 배터리 설정을 열고 ‘제한 없음’(일부 휴대전화에서는 ‘최적화 안 함’)을 선택하세요.</string>
+    <!-- Battery status line: the system may stop the app in the background. -->
+    <string name="settings_float_battery_optimized">배터리 사용량: 최적화됨</string>
+    <!-- Battery status line: the app is exempt from battery optimisation. -->
+    <string name="settings_float_battery_unrestricted">배터리 사용량: 제한 없음</string>
+    <!-- Button that opens the system settings page of this app. -->
+    <string name="settings_float_battery_open">배터리 설정 열기</string>
+
+    <!-- Section header. -->
+    <string name="settings_about">정보</string>
+    <string name="settings_about_privacy">정보 및 개인정보 보호</string>
+    <!-- Summary of the About & privacy row. -->
+    <string name="settings_about_summary">광고 없음, 계정 없음, 어떤 데이터도 휴대전화 밖으로 나가지 않음</string>
+    <string name="settings_privacy">위치는 GPS에서 읽어 이 휴대전화에서 처리합니다. 어떤 것도 업로드하지 않습니다. 광고, 추적, 계정이 없습니다. 주행 기록은 삭제할 때까지 기기 저장공간에만 남습니다.</string>
+    <!-- %1$s: version number such as 1.0.0. -->
+    <string name="settings_version">버전 %1$s</string>
+    <!-- Label before the license name. -->
+    <string name="settings_license">라이선스</string>
+    <!-- Label before the source code address. -->
+    <string name="settings_source">소스 코드</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_expanded">펼쳐짐</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_collapsed">접힘</string>
+</resources>

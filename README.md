@@ -9,7 +9,7 @@ PlainOSS is a monorepo housing a collection of standalone, single-purpose utilit
 - **Multi-App Monorepo**: Each tool has independent web and native mobile projects, with platform releases built separately. Web apps deploy independently (e.g. `suntracker.plainoss.app`, `arruler.plainoss.app`).
 - **Core Separation**: Web mathematical engines live in `packages/core` with pure TypeScript and hermetic unit tests. Native apps keep portable Kotlin logic and tests in their Kotlin Multiplatform `shared` modules. Equivalent engines follow the same behavior and reference cases across both languages.
 - **Modern Web Standards**: Built using Google Chrome's `modern-web-guidance` and Web Baseline standards (native dialogs, popovers, container queries, CSS `:has()`, view transitions).
-- **Modern Mobile (Agent-Native MVI)**: Native apps share portable Kotlin state, math, and protocol engines (`shared/`) via Kotlin Multiplatform, paired with platform-native UIs: **Jetpack Compose** (Material 3) in `androidApp/` with **Roborazzi** visual regression tests, and **SwiftUI** (iOS 26 Liquid Glass) in `iosApp/` with **Icon Composer** (`AppIcon.icon`) and **SwiftUI snapshot tests** (`PlainOssSnapshotTesting`). Translations live canonically in `i18n/` and generate both Android `strings.xml` and Apple `.xcstrings`. [AR Ruler Mobile](apps/ar-ruler-mobile/README.md) adds native camera and ARCore/ARKit integration; [Sun Tracker Mobile](apps/sun-tracker-mobile/README.md) adds maps, sensor-based AR and a NOAA sun engine; [Speedometer Mobile](apps/speedometer-mobile/README.md) adds a filtered GPS speed engine, a floating overlay over other apps and a location foreground service, with no network permission; [Plain Tuner Mobile](apps/guitar-tuner-mobile/README.md) adds a pure Kotlin pitch engine with microphone-only access; [Baby Monitor Mobile](apps/baby-monitor-mobile/README.md) pairs two phones over WebRTC using on-device cry detection and [Baby Monitor Signal](apps/baby-monitor-signal/README.md), a zero-knowledge Cloudflare Worker signalling relay.
+- **Modern Mobile**: Native apps use Kotlin Multiplatform and Compose Multiplatform in `apps/<tool>-mobile`, sharing their Kotlin engines (`shared/`) and Compose UI (`ui/`) across Android (`androidApp/`) and iOS (`iosApp/`). [AR Ruler Mobile](apps/ar-ruler-mobile/README.md) adds native camera and ARCore/ARKit integration; [Sun Tracker Mobile](apps/sun-tracker-mobile/README.md) adds maps, sensor-based AR and a NOAA sun engine; [Speedometer Mobile](apps/speedometer-mobile/README.md) adds a filtered GPS speed engine, a floating overlay over other apps and a location foreground service, with no network permission; [Plain Tuner Mobile](apps/guitar-tuner-mobile/README.md) adds a pure Kotlin pitch engine with microphone-only access; [Baby Monitor Mobile](apps/baby-monitor-mobile/README.md) pairs two phones over WebRTC using on-device cry detection and [Baby Monitor Signal](apps/baby-monitor-signal/README.md), a zero-knowledge Cloudflare Worker signalling relay.
 
 - **Agent-Driven**: Structured for seamless collaboration with AI coding agents with sub-2s verification loops and strict typing.
 
@@ -20,16 +20,14 @@ plainoss/
 ├── apps/                       # Independent standalone Web, Worker & Mobile applications
 │   ├── web-<tool>/             # Vite + React web app
 │   ├── baby-monitor-signal/    # Cloudflare Worker signalling relay (TypeScript, Vitest)
-│   └── <tool>-mobile/          # Agent-Native KMP project
-│       ├── shared/src/         # Portable Kotlin MVI engine (commonMain / commonTest)
-│       ├── androidApp/         # Native Android Jetpack Compose UI, Roborazzi snapshots & platform APIs
-│       ├── iosApp/             # Native SwiftUI (iOS 26 Liquid Glass) host app, AppIcon.icon & snapshot tests
-│       ├── i18n/               # Canonical localized strings (generates Android XML & iOS xcstrings)
+│   └── <tool>-mobile/          # Kotlin Multiplatform + Compose Multiplatform project
+│       ├── shared/src/         # Portable Kotlin commonMain and commonTest
+│       ├── ui/src/             # Shared Compose Multiplatform UI and resources
+│       ├── androidApp/         # Native Android platform APIs and entry point
+│       ├── iosApp/             # Native iOS platform APIs and Xcode host app
 │       └── tools/              # App-specific scripts & store artwork
 ├── packages/                   # Shared packages
 │   ├── core/                   # 100% pure math/logic engines (Vitest)
-│   ├── kmp-foundation/         # Shared Kotlin Multiplatform utilities
-│   ├── ios-foundation/         # Shared SwiftUI design tokens (PlainOssUI) & snapshot harness (PlainOssSnapshotTesting)
 │   └── tsconfig/               # Shared TypeScript configuration
 ├── tools/                      # Cross-repo scaffolding, release & CI tooling
 └── .agents/                    # Agent blueprints & system standards
@@ -102,7 +100,7 @@ AR Ruler uses the permanent Play application ID `app.plainoss.arruler`. Pull req
 
 ## iOS releases
 
-Sun Tracker, AR Ruler, Guitar Tuner, Speedometer and Baby Monitor build signed App Store packages on `main` with `xcodebuild` and the App Store Connect API, upload them to TestFlight, and submit an already-tested build for review from a manual workflow. Every switch starts off. See [iOS releases](docs/ios-releases.md) for the pipeline and the one-time App Store Connect setup, and [Baby Monitor release runbook](docs/baby-monitor-release.md) for Baby Monitor's signalling Worker, APNs, and Live Activity details.
+Sun Tracker, AR Ruler, Guitar Tuner and Speedometer build signed App Store packages on `main` with `xcodebuild` and the App Store Connect API, upload them to TestFlight, and submit an already-tested build for review from a manual workflow. Every switch starts off. See [iOS releases](docs/ios-releases.md) for the pipeline and the one-time App Store Connect setup. Baby Monitor iOS builds are also checked on PRs via `verify-ios` (unsigned simulator build and tests); see [Baby Monitor release runbook](docs/baby-monitor-release.md).
 
 ## License
 

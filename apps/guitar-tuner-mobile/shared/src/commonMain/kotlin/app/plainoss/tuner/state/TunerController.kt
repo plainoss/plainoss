@@ -111,7 +111,6 @@ class TunerController(
                     // Pitch analysis runs on the DSP dispatcher; only finished states reach the collector.
                     audio.samples(CHUNK)
                         .mapNotNull { chunk ->
-                            restarts = 0
                             val tuningNow = engine.tuning
                             if (tracker == null || instrument != tuningNow.instrument) {
                                 instrument = tuningNow.instrument
@@ -143,6 +142,7 @@ class TunerController(
                                 t.reset()
                                 reading = reading.copy(hz = null)
                             }
+                            restarts = 0
                             // Publish under the lock so a reading can never overwrite a newer tuning change.
                             engineLock.withLock { engine.onReading(reading, now).also { _state.value = it } }
                         }
@@ -152,8 +152,8 @@ class TunerController(
                 } catch (e: kotlinx.coroutines.CancellationException) {
                     throw e
                 } catch (_: Exception) {
-                    // Tolerate multi-event route switches (e.g., Bluetooth HFP/A2DP transitions).
-                    if (restarts++ >= MAX_AUDIO_RESTARTS) {
+                    // One quiet retry covers an audio server restart or a route change.
+                    if (restarts++ >= 1) {
                         _problem.value = InputProblem.MicUnavailable
                         return@launch
                     }
@@ -168,11 +168,6 @@ class TunerController(
         if (listenJob?.isActive == true) stoppedAtMs = nowMs()
         listenJob?.cancel()
         listenJob = null
-        tones.stop()
-    }
-
-    /** Stops any currently ringing reference tone without interrupting mic listening. */
-    fun stopTone() {
         tones.stop()
     }
 
@@ -257,19 +252,6 @@ class TunerController(
         }
     }
 
-    /** Restores a previously deleted custom tuning (e.g. via Undo) without forcing selection unless [select] is true. */
-    fun restoreCustomTuning(tuning: Tuning, select: Boolean) {
-        val restored = tuning.copy(custom = true)
-        val list = _custom.value.filterNot { it.id == restored.id } + restored
-        _custom.value = list
-        scope.launch {
-            store.saveCustomTunings(list)
-            if (select) {
-                applySettings(persist = true) { it.copy(tuningId = restored.id) }
-            }
-        }
-    }
-
     /** Transforms the current settings under the engine lock; disk writes happen after releasing it. */
     private suspend fun applySettings(persist: Boolean, transform: suspend (TunerSettings) -> TunerSettings) {
         val saved = engineLock.withLock {
@@ -298,7 +280,6 @@ class TunerController(
         /** Extra quiet time after a tone for room echo and the tracker's attack. */
         const val TONE_ECHO_MS = 350L
         const val RESTART_DELAY_MS = 500L
-        const val MAX_AUDIO_RESTARTS = 3
         const val STALE_PROGRESS_MS = 120_000L
     }
 }

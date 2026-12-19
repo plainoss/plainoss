@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">الإعدادات</string>
+    <string name="back">رجوع</string>
+    <string name="save">حفظ</string>
+    <string name="done">تم</string>
+    <string name="ref_title">نغمات مرجعية</string>
+    <string name="ref_body">انقر على وتر لتسمع نغمته، ثم طابقها بأذنك.</string>
+    <string name="ref_use_mic">استخدام الميكروفون بدلًا من ذلك</string>
+    <string name="ref_hint">اضغط مطولًا على وتر في المدوزن لتسمع نغمته.</string>
+    <string name="set_a4">طبقة المرجع</string>
+    <string name="set_a4_desc">طابِق البيانو أو الفرقة. التردد المعياري 440 Hz، و432 و442 شائعان أيضًا.</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">خفض طبقة المرجع</string>
+    <string name="set_a4_raise">رفع طبقة المرجع</string>
+    <string name="set_display">طريقة العرض</string>
+    <string name="set_display_desc">المؤشر للدوزنة اليومية، والستروب للضبط الدقيق، والشاشة الكاملة للقراءة من بعيد، والمسار لرؤية الطبقة عبر الزمن.</string>
+    <string name="style_dial">المؤشر</string>
+    <string name="style_strobe">ستروب</string>
+    <string name="style_field">شاشة كاملة</string>
+    <string name="style_trace">المسار</string>
+    <string name="set_precision">الدقة</string>
+    <string name="set_precision_desc">مدى القرب الذي يُعد مضبوطًا. تناسب ±3 سنت معظم العازفين، و±1 لأعمال الضبط الدقيق.</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">الانتقال إلى الوتر التالي عند ضبطه</string>
+    <string name="set_advance_desc">في وضع «اختر الوتر».</string>
+    <string name="set_haptics">الاهتزاز عند الضبط</string>
+    <string name="set_lock_sound">صوت قصير عند الضبط</string>
+    <string name="set_keep_on">إبقاء الشاشة مضاءة أثناء الدوزنة</string>
+    <string name="set_tone">النغمة المرجعية</string>
+    <string name="tone_pluck">منقورة</string>
+    <string name="tone_sine">نقية</string>
+    <string name="set_naming">أسماء النوتات</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">دو ري مي</string>
+    <string name="set_left">رأس للعازف الأعسر</string>
+    <string name="set_theme">المظهر</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="theme_black">أسود</string>
+    <string name="about">Plain Tuner · بلا إعلانات · بلا تتبع · مفتوح المصدر</string>
+</resources>

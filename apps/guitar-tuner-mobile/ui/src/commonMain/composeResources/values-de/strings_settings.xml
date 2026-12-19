@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">Einstellungen</string>
+    <string name="back">Zurück</string>
+    <string name="save">Speichern</string>
+    <string name="done">Fertig</string>
+    <string name="ref_title">Referenztöne</string>
+    <string name="ref_body">Tippe auf eine Saite, um ihren Ton zu hören, und stimme dann nach Gehör.</string>
+    <string name="ref_use_mic">Stattdessen das Mikrofon nutzen</string>
+    <string name="ref_hint">Halte im Stimmgerät eine Saite gedrückt, um ihren Ton zu hören.</string>
+    <string name="set_a4">Kammerton</string>
+    <string name="set_a4_desc">Passe dich an Klavier oder Band an. 440 Hz ist Standard, 432 und 442 sind üblich.</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">Kammerton senken</string>
+    <string name="set_a4_raise">Kammerton erhöhen</string>
+    <string name="set_display">Anzeige</string>
+    <string name="set_display_desc">Zeiger für das tägliche Stimmen, Strobe für feine Einstellarbeiten, Fläche zum Ablesen aus der Ferne, Verlauf zeigt die Tonhöhe über die Zeit.</string>
+    <string name="style_dial">Zeiger</string>
+    <string name="style_strobe">Strobe</string>
+    <string name="style_field">Fläche</string>
+    <string name="style_trace">Verlauf</string>
+    <string name="set_precision">Genauigkeit</string>
+    <string name="set_precision_desc">Ab wann eine Saite als gestimmt gilt. ±3 Cent passt für die meisten, ±1 für Einstellarbeiten.</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">Bei gestimmter Saite zur nächsten wechseln</string>
+    <string name="set_advance_desc">Im Modus „Saite wählen“.</string>
+    <string name="set_haptics">Vibrieren, wenn gestimmt</string>
+    <string name="set_lock_sound">Kurzer Ton, wenn gestimmt</string>
+    <string name="set_keep_on">Bildschirm beim Stimmen anlassen</string>
+    <string name="set_tone">Referenzton</string>
+    <string name="tone_pluck">Gezupft</string>
+    <string name="tone_sine">Rein</string>
+    <string name="set_naming">Notennamen</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">Do Re Mi</string>
+    <string name="set_left">Kopfplatte für Linkshänder</string>
+    <string name="set_theme">Design</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="theme_black">Schwarz</string>
+    <string name="about">Plain Tuner · keine Werbung · kein Tracking · Open Source</string>
+</resources>

@@ -1,0 +1,3 @@
+"NSMicrophoneUsageDescription" = "赤ちゃん側のスマホは、赤ちゃんの声を聞いてお知らせするためにマイクを使います。親側のスマホでは、「話す」を押している間だけマイクを使います。";
+"NSCameraUsageDescription" = "カメラはペアリング用の QR コードの読み取りに使います。また赤ちゃん側のスマホでは、親が見ている間だけ赤ちゃんの様子を映します。";
+"NSLocalNetworkUsageDescription" = "2台のスマホが同じ Wi-Fi に接続しているとき、Baby Monitor はスマホ同士を直接つなぎます。";

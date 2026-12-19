@@ -299,7 +299,8 @@ public final class SignalApiClient: SignalApiServing, Sendable {
             nonce: nonce,
             sig: sig
         )
-        let data = try await send(path: "/v1/rooms/\(roomId)/join", method: "POST", body: try encoder.encode(body))
+        let safeRoomId = try Self.validatePathSegment(roomId)
+        let data = try await send(path: "/v1/rooms/\(safeRoomId)/join", method: "POST", body: try encoder.encode(body))
         return try decode(JoinResponse.self, from: data)
     }
 
@@ -329,8 +330,10 @@ public final class SignalApiClient: SignalApiServing, Sendable {
             nonce: nonce,
             sig: sig
         )
+        let safeRoomId = try Self.validatePathSegment(roomId)
+        let safeTargetId = try Self.validatePathSegment(targetId)
         let data = try await send(
-            path: "/v1/rooms/\(roomId)/devices/\(targetId)/approve",
+            path: "/v1/rooms/\(safeRoomId)/devices/\(safeTargetId)/approve",
             method: "POST",
             body: try encoder.encode(body)
         )
@@ -360,7 +363,9 @@ public final class SignalApiClient: SignalApiServing, Sendable {
             "x-bm-nonce": nonce,
             "x-bm-sig": sig,
         ]
-        _ = try await send(path: "/v1/rooms/\(roomId)/devices/\(targetId)", method: "DELETE", headers: headers)
+        let safeRoomId = try Self.validatePathSegment(roomId)
+        let safeTargetId = try Self.validatePathSegment(targetId)
+        _ = try await send(path: "/v1/rooms/\(safeRoomId)/devices/\(safeTargetId)", method: "DELETE", headers: headers)
     }
 
     public func listDevices(
@@ -378,7 +383,8 @@ public final class SignalApiClient: SignalApiServing, Sendable {
             "x-bm-nonce": nonce,
             "x-bm-sig": sig,
         ]
-        let data = try await send(path: "/v1/rooms/\(roomId)/devices", method: "GET", headers: headers)
+        let safeRoomId = try Self.validatePathSegment(roomId)
+        let data = try await send(path: "/v1/rooms/\(safeRoomId)/devices", method: "GET", headers: headers)
         return try decode(DevicesResponse.self, from: data)
     }
 
@@ -402,7 +408,8 @@ public final class SignalApiClient: SignalApiServing, Sendable {
             nonce: nonce,
             sig: sig
         )
-        _ = try await send(path: "/v1/rooms/\(roomId)/push-token", method: "POST", body: try encoder.encode(body))
+        let safeRoomId = try Self.validatePathSegment(roomId)
+        _ = try await send(path: "/v1/rooms/\(safeRoomId)/push-token", method: "POST", body: try encoder.encode(body))
     }
 
     /// Clears a device's registered APNs push token.
@@ -421,7 +428,21 @@ public final class SignalApiClient: SignalApiServing, Sendable {
             "x-bm-nonce": nonce,
             "x-bm-sig": sig,
         ]
-        _ = try await send(path: "/v1/rooms/\(roomId)/push-token", method: "DELETE", headers: headers)
+        let safeRoomId = try Self.validatePathSegment(roomId)
+        _ = try await send(path: "/v1/rooms/\(safeRoomId)/push-token", method: "DELETE", headers: headers)
+    }
+
+    private static func validatePathSegment(_ value: String) throws -> String {
+        guard !value.isEmpty, value.utf8.allSatisfy({ byte in
+            (byte >= 0x41 && byte <= 0x5A) // A-Z
+                || (byte >= 0x61 && byte <= 0x7A) // a-z
+                || (byte >= 0x30 && byte <= 0x39) // 0-9
+                || byte == 0x2D // -
+                || byte == 0x5F // _
+        }) else {
+            throw SignalApiError.invalidURL
+        }
+        return value
     }
 
     private func decode<T: Decodable>(_ type: T.Type, from data: Data) throws -> T {

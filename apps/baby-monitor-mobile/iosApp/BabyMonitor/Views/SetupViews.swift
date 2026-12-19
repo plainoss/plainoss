@@ -33,17 +33,28 @@ enum SetupQrGenerator {
 
 struct BreathingDotView: View {
     var color: Color = BabyPalette.accent
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var pulse = false
 
     var body: some View {
         Circle()
             .fill(color)
             .frame(width: 10, height: 10)
-            .scaleEffect(pulse ? 1.25 : 0.8)
-            .opacity(pulse ? 1.0 : 0.45)
+            .scaleEffect(reduceMotion ? 1.0 : (pulse ? 1.25 : 0.8))
+            .opacity(reduceMotion ? 1.0 : (pulse ? 1.0 : 0.45))
             .onAppear {
+                guard !reduceMotion else { return }
                 withAnimation(.easeInOut(duration: 1.0).repeatForever(autoreverses: true)) {
                     pulse = true
+                }
+            }
+            .onChange(of: reduceMotion) { _, newValue in
+                if newValue {
+                    pulse = false
+                } else {
+                    withAnimation(.easeInOut(duration: 1.0).repeatForever(autoreverses: true)) {
+                        pulse = true
+                    }
                 }
             }
     }

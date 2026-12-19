@@ -212,14 +212,14 @@ final class PersistedSessionStore: @unchecked Sendable {
     }
 
     func loadPairingCode() -> String {
-        defaults.get(key: Key.pairingCode) ?? ""
+        secrets.get(key: Key.pairingCode) ?? ""
     }
 
     func savePairingCode(_ code: String) {
         if code.isEmpty {
-            defaults.remove(key: Key.pairingCode)
+            secrets.remove(key: Key.pairingCode)
         } else {
-            defaults.put(key: Key.pairingCode, value: code)
+            secrets.put(key: Key.pairingCode, value: code)
         }
     }
 

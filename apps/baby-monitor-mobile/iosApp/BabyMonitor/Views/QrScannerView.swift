@@ -117,6 +117,7 @@ final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
                     self.sessionQueue.async { captureSession.startRunning() }
                 })
             }
+            if disposedLock.withLock({ $0 }) { return }
             captureSession.startRunning()
         }
     }

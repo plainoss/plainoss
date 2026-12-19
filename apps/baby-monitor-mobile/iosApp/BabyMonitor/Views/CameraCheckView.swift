@@ -14,6 +14,7 @@ struct CameraCheckView: View {
     @State private var useFrontCamera = false
     @State private var torchOn = false
     @State private var noCameraHardware = false
+    @State private var previousIdleTimerDisabled = false
 
     private static let autoCloseSeconds = 120
 
@@ -121,6 +122,7 @@ struct CameraCheckView: View {
             .padding(20)
         }
         .onAppear {
+            previousIdleTimerDisabled = UIApplication.shared.isIdleTimerDisabled
             UIApplication.shared.isIdleTimerDisabled = true
             if !cameraAllowed {
                 requestCameraPermission()
@@ -128,7 +130,7 @@ struct CameraCheckView: View {
         }
         .onDisappear {
             torchOn = false
-            UIApplication.shared.isIdleTimerDisabled = false
+            UIApplication.shared.isIdleTimerDisabled = previousIdleTimerDisabled
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active, IosPermissions.shared.has(.camera) {
@@ -194,7 +196,7 @@ private struct CameraCheckPreviewRepresentable: UIViewRepresentable {
         private let session = AVCaptureSession()
         private let sessionQueue = DispatchQueue(label: "app.plainoss.babymonitor.cameracheck")
         private var currentPosition: AVCaptureDevice.Position?
-        private var activeDevice: AVCaptureDevice?
+        nonisolated(unsafe) private var activeDevice: AVCaptureDevice?
         private weak var previewLayer: AVCaptureVideoPreviewLayer?
 
         func configure(
@@ -236,34 +238,31 @@ private struct CameraCheckPreviewRepresentable: UIViewRepresentable {
                     }
                     captureSession.addInput(input)
                     captureSession.commitConfiguration()
-                    nonisolated(unsafe) let chosenDevice = device
-                    DispatchQueue.main.async { [weak self] in
-                        self?.activeDevice = chosenDevice
-                    }
+                    self?.activeDevice = device
                     Self.applyTorch(device: device, on: shouldTorch)
                     if !captureSession.isRunning {
                         captureSession.startRunning()
                     }
                 }
-            } else if let device = activeDevice {
-                nonisolated(unsafe) let torchDevice = device
+            } else {
                 let shouldTorch = torch && !front
-                sessionQueue.async {
-                    Self.applyTorch(device: torchDevice, on: shouldTorch)
+                sessionQueue.async { [weak self] in
+                    guard let device = self?.activeDevice else { return }
+                    Self.applyTorch(device: device, on: shouldTorch)
                 }
             }
             #endif
         }
 
         func stop() {
-            nonisolated(unsafe) let device = activeDevice
             nonisolated(unsafe) let captureSession = self.session
-            sessionQueue.async {
-                if let device, device.hasTorch {
+            sessionQueue.async { [weak self] in
+                if let device = self?.activeDevice, device.hasTorch {
                     try? device.lockForConfiguration()
                     device.torchMode = .off
                     device.unlockForConfiguration()
                 }
+                self?.activeDevice = nil
                 if captureSession.isRunning {
                     captureSession.stopRunning()
                 }

@@ -11,12 +11,15 @@ final class PcmResampler: @unchecked Sendable {
         channels: 1,
         interleaved: true
     )!
+    private let lock = NSLock()
     private var converter: AVAudioConverter?
     private var inputFormat: AVAudioFormat?
 
     func convert(_ input: AVAudioPCMBuffer) -> Data? {
         guard input.frameLength > 0 else { return nil }
         let mono = Self.downmix(input)
+        lock.lock()
+        defer { lock.unlock() }
         if inputFormat != mono.format {
             inputFormat = mono.format
             converter = AVAudioConverter(from: mono.format, to: outputFormat)

@@ -115,6 +115,10 @@ final class SoundPlayer: @unchecked Sendable {
             return true
         } catch {
             AppLog.audio.error("Sound engine start failed: \(error.localizedDescription, privacy: .public)")
+            if alarmKind == nil && chimes == 0 && holdsSession {
+                holdsSession = false
+                AudioSessionManager.shared.releaseNow(.sound)
+            }
             return false
         }
     }

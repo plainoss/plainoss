@@ -140,7 +140,16 @@ final class AppModel {
         } else if let plist = Bundle.main.object(forInfoDictionaryKey: "BMServerURL") as? String,
                   let parsed = URL(string: plist),
                   !plist.isEmpty {
+            #if DEBUG
             configuredURL = parsed
+            #else
+            if parsed.scheme?.lowercased() == "https" {
+                configuredURL = parsed
+            } else {
+                AppLog.app.error("Ignoring non-https BMServerURL in release build")
+                configuredURL = Self.defaultServerURL
+            }
+            #endif
         } else {
             configuredURL = Self.defaultServerURL
         }
@@ -684,17 +693,17 @@ final class AppModel {
     }
 
     private func presentPendingPairing(_ pending: PendingDevice) {
-        if let invite = activeInvite,
-           let roomId = activeRoomId,
-           let pairKey = Pairing.pairKey(roomId: roomId, secret: invite.secret),
-           !Pairing.verifyJoinProof(
-               pairKey: pairKey,
-               roomId: roomId,
-               deviceId: pending.id,
-               pub: pending.pub,
-               proof: pending.proof
-           ) {
-            AppLog.app.error("Rejected pending pairing with invalid join proof")
+        guard let invite = activeInvite,
+              let roomId = activeRoomId,
+              let pairKey = Pairing.pairKey(roomId: roomId, secret: invite.secret),
+              Pairing.verifyJoinProof(
+                  pairKey: pairKey,
+                  roomId: roomId,
+                  deviceId: pending.id,
+                  pub: pending.pub,
+                  proof: pending.proof
+              ) else {
+            AppLog.app.error("Rejected pending pairing with missing invite or invalid join proof")
             return
         }
         pendingPairingDevice = pending

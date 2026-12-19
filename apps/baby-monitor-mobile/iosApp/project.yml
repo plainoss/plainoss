@@ -1,4 +1,5 @@
-# XcodeGen spec for the pure-Swift 6 iOS Baby Monitor app. After editing, regenerate and commit:
+# XcodeGen spec for the pure-Swift 6 iOS Baby Monitor app. BabyMonitor.xcodeproj is gitignored
+# and generated in CI via xcodegen (needsXcodegen: true). To regenerate locally after editing:
 #   cd iosApp && xcodegen generate
 name: BabyMonitor
 options:

@@ -5,6 +5,8 @@ struct SettingsView: View {
     @Bindable var model: AppModel
     @Environment(\.dismiss) private var dismiss
     @State private var showUnpairAllConfirm = false
+    @State private var pendingUnpairBabyPhone: BabyPhoneEntry?
+    @State private var pendingUnpairParentIndex: Int?
     @State private var renamingPhone: BabyPhoneEntry?
     @State private var renameDraft = ""
 
@@ -37,7 +39,7 @@ struct SettingsView: View {
                 }
             }
             .confirmationDialog(
-                L10n.tr("set_unpair_confirm"),
+                L10n.tr("set_unpair_nursery"),
                 isPresented: $showUnpairAllConfirm,
                 titleVisibility: .visible
             ) {
@@ -50,6 +52,37 @@ struct SettingsView: View {
                     dismiss()
                 }
                 Button(L10n.tr("cancel"), role: .cancel) {}
+            } message: {
+                Text(L10n.tr("set_unpair_confirm"))
+            }
+            .confirmationDialog(
+                L10n.tr("set_unpair_short"),
+                isPresented: Binding(
+                    get: { pendingUnpairBabyPhone != nil || pendingUnpairParentIndex != nil },
+                    set: {
+                        if !$0 {
+                            pendingUnpairBabyPhone = nil
+                            pendingUnpairParentIndex = nil
+                        }
+                    }
+                ),
+                titleVisibility: .visible
+            ) {
+                Button(L10n.tr("set_unpair_short"), role: .destructive) {
+                    if let target = pendingUnpairBabyPhone {
+                        model.removeBabyPhone(roomId: target.roomId)
+                    } else if let index = pendingUnpairParentIndex {
+                        model.unpairParentPhone(at: index)
+                    }
+                    pendingUnpairBabyPhone = nil
+                    pendingUnpairParentIndex = nil
+                }
+                Button(L10n.tr("cancel"), role: .cancel) {
+                    pendingUnpairBabyPhone = nil
+                    pendingUnpairParentIndex = nil
+                }
+            } message: {
+                Text(L10n.tr("set_unpair_confirm"))
             }
             .alert(
                 L10n.tr("set_rename"),
@@ -158,12 +191,16 @@ struct SettingsView: View {
                     }
                     .font(.subheadline)
                     .foregroundStyle(BabyPalette.muted)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
                     .buttonStyle(.borderless)
 
                     Button(L10n.tr("set_unpair_short"), role: .destructive) {
-                        model.removeBabyPhone(roomId: phone.roomId)
+                        pendingUnpairBabyPhone = phone
                     }
                     .font(.subheadline)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
                     .buttonStyle(.borderless)
                 }
             }
@@ -192,9 +229,11 @@ struct SettingsView: View {
                     Text(name)
                     Spacer()
                     Button(L10n.tr("set_unpair_short"), role: .destructive) {
-                        model.unpairParentPhone(at: index)
+                        pendingUnpairParentIndex = index
                     }
                     .font(.subheadline)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
                     .buttonStyle(.borderless)
                 }
             }

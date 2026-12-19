@@ -84,11 +84,13 @@ final class RtcPeer: NSObject {
                 }
             }
         }
+        guard !closed else { throw SignalApiError.invalidURL }
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             pc.setLocalDescription(LKRTCSessionDescription(type: .offer, sdp: sdpText)) { error in
                 if let error { continuation.resume(throwing: error) } else { continuation.resume() }
             }
         }
+        guard !closed else { throw SignalApiError.invalidURL }
         return sdpText
     }
 
@@ -99,6 +101,7 @@ final class RtcPeer: NSObject {
                 if let error { continuation.resume(throwing: error) } else { continuation.resume() }
             }
         }
+        guard !closed else { throw SignalApiError.invalidURL }
         configureNurseryTransceivers()
         let sdpText: String = try await withCheckedThrowingContinuation { continuation in
             pc.answer(for: Self.constraints) { sdp, error in
@@ -111,11 +114,13 @@ final class RtcPeer: NSObject {
                 }
             }
         }
+        guard !closed else { throw SignalApiError.invalidURL }
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             pc.setLocalDescription(LKRTCSessionDescription(type: .answer, sdp: sdpText)) { error in
                 if let error { continuation.resume(throwing: error) } else { continuation.resume() }
             }
         }
+        guard !closed else { throw SignalApiError.invalidURL }
         return sdpText
     }
 
@@ -126,6 +131,7 @@ final class RtcPeer: NSObject {
                 if let error { continuation.resume(throwing: error) } else { continuation.resume() }
             }
         }
+        guard !closed else { return }
         attachRemoteTracks()
     }
 

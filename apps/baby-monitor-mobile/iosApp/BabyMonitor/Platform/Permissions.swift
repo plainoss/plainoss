@@ -14,6 +14,7 @@ final class IosPermissions {
     static let shared = IosPermissions()
 
     private(set) var notificationsAllowed = false
+    private(set) var notificationAuthorizationStatus: UNAuthorizationStatus = .notDetermined
 
     init() {
         refreshNotifications()
@@ -21,10 +22,12 @@ final class IosPermissions {
 
     func refreshNotifications(_ completion: (@Sendable (Bool) -> Void)? = nil) {
         UNUserNotificationCenter.current().getNotificationSettings { settings in
-            let allowed = settings.authorizationStatus == .authorized
-                || settings.authorizationStatus == .provisional
-                || settings.authorizationStatus == .ephemeral
+            let status = settings.authorizationStatus
+            let allowed = status == .authorized
+                || status == .provisional
+                || status == .ephemeral
             Task { @MainActor in
+                self.notificationAuthorizationStatus = status
                 self.notificationsAllowed = allowed
                 completion?(allowed)
             }
@@ -59,6 +62,7 @@ final class IosPermissions {
         case .notifications:
             let granted = await PushNotificationManager.shared.requestAuthorization()
             notificationsAllowed = granted
+            refreshNotifications()
             return granted
         }
     }
@@ -70,7 +74,7 @@ final class IosPermissions {
         case .camera:
             return AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined
         case .notifications:
-            return false
+            return notificationAuthorizationStatus == .notDetermined
         }
     }
 

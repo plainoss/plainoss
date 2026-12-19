@@ -168,8 +168,8 @@ final class AudioSessionManager: @unchecked Sendable {
     }
 
     private func resume(attempt: Int = 0) {
-        let ok: Bool = locked {
-            guard !clients.isEmpty else { return true }
+        let shouldPost: Bool? = locked {
+            guard !clients.isEmpty else { return nil }
             configure()
             do {
                 try session.setActive(true)
@@ -180,6 +180,7 @@ final class AudioSessionManager: @unchecked Sendable {
                 return false
             }
         }
+        guard let ok = shouldPost else { return }
         if ok {
             NotificationCenter.default.post(name: Self.didResume, object: self)
         } else if attempt < 10 {

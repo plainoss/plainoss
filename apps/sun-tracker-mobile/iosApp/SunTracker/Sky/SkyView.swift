@@ -1,4 +1,5 @@
 import PlainOssUI
+import QuartzCore
 import SunTrackerCore
 import SwiftUI
 
@@ -15,7 +16,7 @@ struct SkyView: View {
     @Environment(\.windowWidthClass) private var widthClass
 
     @State private var laterPolarEvent: HorizonEvent?
-    @State private var glideTask: Task<Void, Never>?
+    @State private var glideDriver = SkyGlideDriver()
     @State private var cardUnderStatusBar = false
     @State private var skyScrolled = false
     @State private var isLandscape = false
@@ -85,8 +86,7 @@ struct SkyView: View {
             }
         }
         .onDisappear {
-            glideTask?.cancel()
-            glideTask = nil
+            glideDriver.cancel()
         }
     }
 
@@ -119,6 +119,7 @@ struct SkyView: View {
                             horizonRatio: 0.80,
                             bandHeight: max(48, skyPageHeight * 0.19),
                             scrimBottom: 240,
+                            horizonLabels: store.cachedHorizonLabels(for: state),
                             onArcTap: { target in glideTo(target) }
                         )
                         .frame(height: skyPageHeight + 28)
@@ -192,6 +193,7 @@ struct SkyView: View {
                     horizonRatio: 0.78,
                     bandHeight: max(56, geo.size.height * 0.22),
                     scrimBottom: 140,
+                    horizonLabels: store.cachedHorizonLabels(for: state),
                     onArcTap: { target in glideTo(target) }
                 )
                 .ignoresSafeArea(edges: [.top, .leading])
@@ -504,24 +506,73 @@ struct SkyView: View {
     }
 
     private func glideTo(_ targetMillis: Int64) {
-        glideTask?.cancel()
+        glideDriver.cancel()
         if reduceMotion {
             store.scrubTo(targetMillis)
             return
         }
-        let from = store.sun.epochMillis
-        glideTask = Task { @MainActor in
-            let steps = 28
-            for step in 1...steps {
-                try? await Task.sleep(for: .milliseconds(16))
-                guard !Task.isCancelled else { return }
-                let t = Double(step) / Double(steps)
-                let eased = t < 0.5 ? 2 * t * t : 1 - pow(-2 * t + 2, 2) / 2
-                let at = from + Int64((Double(targetMillis - from) * eased).rounded())
-                store.scrubTo(at)
-            }
-            store.scrubTo(targetMillis)
-            glideTask = nil
+        glideDriver.start(from: store.sun.epochMillis, to: targetMillis) { at in
+            store.scrubTo(at)
         }
+    }
+}
+
+@MainActor
+private final class SkyGlideLinkProxy: NSObject {
+    weak var owner: SkyGlideDriver?
+    @objc func tick(_ link: CADisplayLink) {
+        owner?.step(link)
+    }
+}
+
+/// 60–120 Hz CADisplayLink glide animator for tapping the sun arc on SkyCanvasView.
+@MainActor
+private final class SkyGlideDriver {
+    private static let duration: CFTimeInterval = 0.45
+    private var displayLink: CADisplayLink?
+    private let proxy = SkyGlideLinkProxy()
+    private var startTime: CFTimeInterval = 0
+    private var fromMillis: Int64 = 0
+    private var toMillis: Int64 = 0
+    private var onUpdate: ((Int64) -> Void)?
+
+    init() {
+        proxy.owner = self
+    }
+
+    func start(from: Int64, to: Int64, onUpdate: @escaping (Int64) -> Void) {
+        cancel()
+        if from == to {
+            onUpdate(to)
+            return
+        }
+        self.fromMillis = from
+        self.toMillis = to
+        self.onUpdate = onUpdate
+        self.startTime = CACurrentMediaTime()
+        let link = CADisplayLink(target: proxy, selector: #selector(SkyGlideLinkProxy.tick(_:)))
+        link.preferredFrameRateRange = CAFrameRateRange(minimum: 60, maximum: 120, preferred: 120)
+        link.add(to: .main, forMode: .common)
+        self.displayLink = link
+    }
+
+    func step(_ link: CADisplayLink) {
+        let elapsed = link.timestamp - startTime
+        let t = min(max(elapsed / Self.duration, 0.0), 1.0)
+        let eased = t < 0.5 ? 2 * t * t : 1 - pow(-2 * t + 2, 2) / 2
+        let at = fromMillis + Int64((Double(toMillis - fromMillis) * eased).rounded())
+        onUpdate?(at)
+        if t >= 1.0 {
+            let finish = onUpdate
+            let target = toMillis
+            cancel()
+            finish?(target)
+        }
+    }
+
+    func cancel() {
+        displayLink?.invalidate()
+        displayLink = nil
+        onUpdate = nil
     }
 }

@@ -11,6 +11,7 @@ struct SkyCanvasView: View {
     let horizonRatio: CGFloat
     let bandHeight: CGFloat
     let scrimBottom: CGFloat
+    var horizonLabels: [(Double, String)]? = nil
     let onArcTap: (Int64) -> Void
 
     @Environment(\.plainReduceMotion) private var reduceMotion
@@ -28,21 +29,45 @@ struct SkyCanvasView: View {
             (180.0, labels.south),
             (270.0, labels.west),
         ]
-        let horizonLabels: [(Double, String)] = skyDay.today.horizonEvents().map { ev in
+        let resolvedHorizonLabels: [(Double, String)] = horizonLabels ?? skyDay.today.horizonEvents().map { ev in
             let az = SolarCalculator.position(epochMillis: ev.epochMillis, latitude: place.point.latitude, longitude: place.point.longitude).azimuth
             return (az, SunCalendar.formatTime(epochMillis: ev.epochMillis, zoneId: place.zoneId))
         }
+        let zenith = Color(argb: palette.zenith)
+        let horizonColor = Color(argb: palette.horizon)
+        let starAlpha = palette.starAlpha
 
-        Group {
-            if shouldTwinkle {
-                TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
-                    let t = timeline.date.timeIntervalSinceReferenceDate
-                    let phase = (t.truncatingRemainder(dividingBy: 9.0) / 9.0) * 2.0 * Double.pi
-                    skyCanvas(twinklePhase: phase, cardinals: cardinals, horizonLabels: horizonLabels)
-                }
-            } else {
-                skyCanvas(twinklePhase: nil, cardinals: cardinals, horizonLabels: horizonLabels)
+        ZStack {
+            // 1. Static sky vertical gradient
+            Canvas { context, size in
+                guard size.width > 1, size.height > 1 else { return }
+                let horizonY = size.height * horizonRatio
+                let skyRect = CGRect(x: 0, y: 0, width: size.width, height: max(horizonY + 2, size.height))
+                context.fill(
+                    Path(skyRect),
+                    with: .linearGradient(
+                        Gradient(colors: [zenith, horizonColor]),
+                        startPoint: .zero,
+                        endPoint: CGPoint(x: 0, y: horizonY)
+                    )
+                )
             }
+
+            // 2. Stars (only this layer redraws at 30fps while twinkling)
+            if starAlpha > 0.01 {
+                if shouldTwinkle {
+                    TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
+                        let t = timeline.date.timeIntervalSinceReferenceDate
+                        let phase = (t.truncatingRemainder(dividingBy: 9.0) / 9.0) * 2.0 * Double.pi
+                        starsCanvas(starAlpha: starAlpha, twinklePhase: phase)
+                    }
+                } else {
+                    starsCanvas(starAlpha: starAlpha, twinklePhase: nil)
+                }
+            }
+
+            // 3–11. Glow, scrim, arc, sun disc, hills, windows, horizon/cardinal labels, edge marker
+            skyForegroundCanvas(cardinals: cardinals, horizonLabels: resolvedHorizonLabels)
         }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { canvasSize = $0 }
         .contentShape(Rectangle())
@@ -70,13 +95,29 @@ struct SkyCanvasView: View {
         .modifier(HorizonAccessibilityActions(sunrise: skyDay.today.sunrise, sunset: skyDay.today.sunset, onArcTap: onArcTap))
     }
 
-    private func skyCanvas(
-        twinklePhase: Double?,
+    private func starsCanvas(starAlpha: Double, twinklePhase: Double?) -> some View {
+        Canvas { context, size in
+            guard size.width > 1, size.height > 1 else { return }
+            let horizonY = size.height * horizonRatio
+            for star in SkyStars.field {
+                let sparkle = twinklePhase.map { 0.7 + 0.3 * sin(star.phase + $0 * Double(star.speed)) } ?? 0.85
+                let fade = 1.0 - star.y * 0.6
+                let alpha = clampDouble(starAlpha * sparkle * fade, 0.0, 1.0)
+                let sx = CGFloat(star.x) * size.width
+                let sy = CGFloat(star.y) * horizonY
+                let r = CGFloat(star.radiusPt)
+                context.fill(
+                    Path(ellipseIn: CGRect(x: sx - r, y: sy - r, width: r * 2, height: r * 2)),
+                    with: .color(.white.opacity(alpha))
+                )
+            }
+        }
+    }
+
+    private func skyForegroundCanvas(
         cardinals: [(Double, String)],
         horizonLabels: [(Double, String)]
     ) -> some View {
-        let zenith = Color(argb: palette.zenith)
-        let horizonColor = Color(argb: palette.horizon)
         let glowColor = Color(argb: palette.glow)
         let starAlpha = palette.starAlpha
         let isDark = palette.isDark
@@ -93,33 +134,6 @@ struct SkyCanvasView: View {
                 horizon: Double(horizonY)
             )
             let segments = SkyGeometry.arcSegments(track: skyDay.track, frame: frame)
-
-            // 1. Sky vertical gradient
-            let skyRect = CGRect(x: 0, y: 0, width: size.width, height: max(horizonY + 2, size.height))
-            context.fill(
-                Path(skyRect),
-                with: .linearGradient(
-                    Gradient(colors: [zenith, horizonColor]),
-                    startPoint: .zero,
-                    endPoint: CGPoint(x: 0, y: horizonY)
-                )
-            )
-
-            // 2. Stars
-            if starAlpha > 0.01 {
-                for star in SkyStars.field {
-                    let sparkle = twinklePhase.map { 0.7 + 0.3 * sin(star.phase + $0 * Double(star.speed)) } ?? 0.85
-                    let fade = 1.0 - star.y * 0.6
-                    let alpha = clampDouble(starAlpha * sparkle * fade, 0.0, 1.0)
-                    let sx = CGFloat(star.x) * size.width
-                    let sy = CGFloat(star.y) * horizonY
-                    let r = CGFloat(star.radiusPt)
-                    context.fill(
-                        Path(ellipseIn: CGRect(x: sx - r, y: sy - r, width: r * 2, height: r * 2)),
-                        with: .color(.white.opacity(alpha))
-                    )
-                }
-            }
 
             // 3. Sun glow
             let sunX = CGFloat(frame.x(azimuth: sun.azimuth))

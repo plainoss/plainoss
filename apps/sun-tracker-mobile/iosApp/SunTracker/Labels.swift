@@ -15,19 +15,35 @@ enum SunStrings {
         return String(format: format, locale: Locale.current, arguments: args)
     }
 
+    private static let formatLabelsLock = NSLock()
+    nonisolated(unsafe) private static var cachedFormatLabels: (localeId: String, labels: FormatLabels)?
+
     /// Current localized `FormatLabels` for `SunFormat`.
     static var formatLabels: FormatLabels {
+        let localeId = Locale.current.identifier
+        formatLabelsLock.lock()
+        if let hit = cachedFormatLabels, hit.localeId == localeId {
+            formatLabelsLock.unlock()
+            return hit.labels
+        }
+        formatLabelsLock.unlock()
+
         let compass = GeneratedStringArrays.formatCompassPoints
         let hours = raw("format_hours").replacingOccurrences(of: "%1$lld", with: "%1$d")
         let minutes = raw("format_minutes").replacingOccurrences(of: "%1$lld", with: "%1$d")
         let seconds = raw("format_seconds").replacingOccurrences(of: "%1$lld", with: "%1$d")
+        let resolved: FormatLabels
         guard compass.count == 16,
               hours.contains("%1$d"),
               minutes.contains("%1$d"),
               seconds.contains("%1$d") else {
             return .english
         }
-        return FormatLabels(compass16: compass, hours: hours, minutes: minutes, seconds: seconds)
+        resolved = FormatLabels(compass16: compass, hours: hours, minutes: minutes, seconds: seconds)
+        formatLabelsLock.lock()
+        cachedFormatLabels = (localeId, resolved)
+        formatLabelsLock.unlock()
+        return resolved
     }
 
     static func phase(_ phase: SunPhase) -> String {
@@ -233,14 +249,29 @@ enum SunStrings {
 /// Locale-aware CLDR skeleton date formatters matching Android's `DateFormat.getBestDateTimePattern`.
 enum SunDateFormat {
     private static let utc = TimeZone(secondsFromGMT: 0)!
+    private static let gregorian = Calendar(identifier: .gregorian)
+    private static let cacheLock = NSLock()
+    nonisolated(unsafe) private static var formatterCache: [String: DateFormatter] = [:]
+    nonisolated(unsafe) private static var monthSymbolsCache: [String: [String]] = [:]
 
     static func format(_ date: CalendarDate, skeleton: String, locale: Locale = .current) -> String {
-        let formatter = DateFormatter()
-        formatter.locale = locale
-        formatter.calendar = Calendar(identifier: .gregorian)
-        formatter.timeZone = utc
-        formatter.setLocalizedDateFormatFromTemplate(skeleton)
-        return formatter.string(from: date.toUtcNoonDate())
+        let key = "\(locale.identifier)|\(skeleton)"
+        cacheLock.lock()
+        let formatter: DateFormatter
+        if let cached = formatterCache[key] {
+            formatter = cached
+        } else {
+            let f = DateFormatter()
+            f.locale = locale
+            f.calendar = gregorian
+            f.timeZone = utc
+            f.setLocalizedDateFormatFromTemplate(skeleton)
+            formatterCache[key] = f
+            formatter = f
+        }
+        let result = formatter.string(from: date.toUtcNoonDate())
+        cacheLock.unlock()
+        return result
     }
 
     static func shortLabel(_ date: CalendarDate) -> String { format(date, skeleton: "EEEdMMM") }
@@ -250,9 +281,19 @@ enum SunDateFormat {
     static func weekdayDayLabel(_ date: CalendarDate) -> String { format(date, skeleton: "EEEd") }
 
     static func monthInitial(_ month: Int, locale: Locale = .current) -> String {
-        let formatter = DateFormatter()
-        formatter.locale = locale
-        let symbols = formatter.veryShortStandaloneMonthSymbols ?? formatter.shortStandaloneMonthSymbols ?? []
+        let localeId = locale.identifier
+        cacheLock.lock()
+        let symbols: [String]
+        if let cached = monthSymbolsCache[localeId] {
+            symbols = cached
+        } else {
+            let formatter = DateFormatter()
+            formatter.locale = locale
+            let resolved = formatter.veryShortStandaloneMonthSymbols ?? formatter.shortStandaloneMonthSymbols ?? []
+            monthSymbolsCache[localeId] = resolved
+            symbols = resolved
+        }
+        cacheLock.unlock()
         if month >= 1 && month <= symbols.count {
             return symbols[month - 1]
         }

@@ -1,4 +1,5 @@
 import PlainOssUI
+import QuartzCore
 import SunTrackerCore
 import SwiftUI
 
@@ -18,6 +19,7 @@ struct ArView: View {
     @State private var compassHintDismissed = false
     @State private var guiding = false
     @State private var pulse: Double = 0.0
+    @State private var pulseDriver = ArPulseDriver()
     @State private var guidanceTask: Task<Void, Never>?
     @State private var displayRotationDegrees: Int = 0
     @State private var bottomControlsHeight: CGFloat = 0
@@ -58,6 +60,8 @@ struct ArView: View {
             UIDevice.current.endGeneratingDeviceOrientationNotifications()
             guidanceTask?.cancel()
             guidanceTask = nil
+            pulseDriver.cancel()
+            pulse = 0.0
             cameraInterrupted = false
             if injectedPoses == nil {
                 motionSource.stop()
@@ -560,24 +564,79 @@ struct ArView: View {
 
     private func triggerFindSun() {
         guidanceTask?.cancel()
-        guidanceTask = Task { @MainActor in
-            guiding = true
-            for _ in 0..<3 {
-                for step in 0...35 {
+        guidanceTask = nil
+        guiding = true
+        pulseDriver.start(
+            onPulse: { value in pulse = value },
+            onComplete: {
+                pulse = 0.0
+                guidanceTask = Task { @MainActor in
+                    try? await Task.sleep(for: .seconds(4))
                     guard !Task.isCancelled else { return }
-                    pulse = Double(step) / 35.0
-                    try? await Task.sleep(for: .milliseconds(20))
+                    guiding = false
                 }
             }
-            pulse = 0.0
-            try? await Task.sleep(for: .seconds(4))
-            guiding = false
-        }
+        )
     }
 
     private func requestCamera() {
         Task { @MainActor in
             access = await IosCamera.requestPermission()
         }
+    }
+}
+
+@MainActor
+private final class ArPulseLinkProxy: NSObject {
+    weak var owner: ArPulseDriver?
+    @objc func tick(_ link: CADisplayLink) {
+        owner?.step(link)
+    }
+}
+
+/// 60–120 Hz CADisplayLink pulse animator for the "Find Sun" ring/arrow guidance.
+@MainActor
+private final class ArPulseDriver {
+    private static let cycleDuration: CFTimeInterval = 0.72
+    private static let cycles = 3
+    private var displayLink: CADisplayLink?
+    private let proxy = ArPulseLinkProxy()
+    private var startTime: CFTimeInterval = 0
+    private var onPulse: ((Double) -> Void)?
+    private var onComplete: (() -> Void)?
+
+    init() {
+        proxy.owner = self
+    }
+
+    func start(onPulse: @escaping (Double) -> Void, onComplete: @escaping () -> Void) {
+        cancel()
+        self.onPulse = onPulse
+        self.onComplete = onComplete
+        self.startTime = CACurrentMediaTime()
+        let link = CADisplayLink(target: proxy, selector: #selector(ArPulseLinkProxy.tick(_:)))
+        link.preferredFrameRateRange = CAFrameRateRange(minimum: 60, maximum: 120, preferred: 120)
+        link.add(to: .main, forMode: .common)
+        self.displayLink = link
+    }
+
+    func step(_ link: CADisplayLink) {
+        let elapsed = max(0, link.timestamp - startTime)
+        let total = Self.cycleDuration * Double(Self.cycles)
+        if elapsed >= total {
+            let done = onComplete
+            cancel()
+            done?()
+            return
+        }
+        let phase = (elapsed.truncatingRemainder(dividingBy: Self.cycleDuration)) / Self.cycleDuration
+        onPulse?(phase)
+    }
+
+    func cancel() {
+        displayLink?.invalidate()
+        displayLink = nil
+        onPulse = nil
+        onComplete = nil
     }
 }

@@ -143,6 +143,7 @@ public final class SunStore {
     @ObservationIgnored private var dayOverlayCache: (key: String, value: DayOverlay)?
     @ObservationIgnored private var sunPathCache: (key: String, value: SunPath)?
     @ObservationIgnored private var snapTargetsCache: (key: String, value: [Int64])?
+    @ObservationIgnored private var horizonLabelsCache: (key: String, value: [(Double, String)])?
 
     private static let tickMillis: Int64 = 15_000
 
@@ -386,5 +387,23 @@ public final class SunStore {
         let sorted = targets.sorted()
         snapTargetsCache = (key, sorted)
         return sorted
+    }
+
+    public func cachedHorizonLabels(for state: SunState) -> [(Double, String)] {
+        let key = dayCacheKey(for: state)
+        if let hit = horizonLabelsCache, hit.key == key {
+            return hit.value
+        }
+        let skyDay = cachedSkyDay(for: state)
+        let labels: [(Double, String)] = skyDay.today.horizonEvents().map { ev in
+            let az = SolarCalculator.position(
+                epochMillis: ev.epochMillis,
+                latitude: state.place.point.latitude,
+                longitude: state.place.point.longitude
+            ).azimuth
+            return (az, SunCalendar.formatTime(epochMillis: ev.epochMillis, zoneId: state.place.zoneId))
+        }
+        horizonLabelsCache = (key, labels)
+        return labels
     }
 }

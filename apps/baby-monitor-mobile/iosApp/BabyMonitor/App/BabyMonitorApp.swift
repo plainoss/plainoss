@@ -52,9 +52,29 @@ struct BabyMonitorApp: App {
                 case nil:
                     RoleChoiceView(model: model)
                 case .baby:
-                    NurseryView(model: model)
+                    switch model.setupStep {
+                    case .nurserySetup:
+                        NurserySetupView(model: model)
+                    case .nurseryPair:
+                        NurseryPairScreen(model: model)
+                    case let .nurseryPaired(parentName):
+                        NurseryPairedView(model: model, parentName: parentName)
+                    default:
+                        NurseryView(model: model)
+                    }
                 case .parent:
-                    ParentView(model: model)
+                    switch model.setupStep {
+                    case .parentScan:
+                        ParentScanView(model: model)
+                    case .parentCode:
+                        ParentCodeView(model: model)
+                    case let .parentWaiting(checkNumber):
+                        WaitingForApprovalView(model: model, checkNumber: checkNumber)
+                    case let .parentPaired(roomId):
+                        ParentPairedView(model: model, roomId: roomId)
+                    default:
+                        ParentView(model: model)
+                    }
                 }
             }
             .sheet(isPresented: $model.showPairing) {

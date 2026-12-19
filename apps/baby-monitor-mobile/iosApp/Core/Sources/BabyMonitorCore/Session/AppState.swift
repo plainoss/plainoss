@@ -47,8 +47,12 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var lowBatteryAlert: Bool
     public var hearEverything: Bool
     public var nightLightOn: Bool
+    public var nightLightLevel: Double
+    public var nightLightTorch: Bool
     public var dimNurseryScreen: Bool
     public var nightMode: NightMode
+    public var videoAutoStopMinutes: Int
+    public var showHears: Bool
 
     public init(
         alertMode: AlertMode = .crying,
@@ -57,8 +61,12 @@ public struct AppSettings: Codable, Equatable, Sendable {
         lowBatteryAlert: Bool = true,
         hearEverything: Bool = false,
         nightLightOn: Bool = false,
+        nightLightLevel: Double = 0.25,
+        nightLightTorch: Bool = false,
         dimNurseryScreen: Bool = true,
-        nightMode: NightMode = .auto
+        nightMode: NightMode = .auto,
+        videoAutoStopMinutes: Int = 10,
+        showHears: Bool = true
     ) {
         self.alertMode = alertMode
         self.gentleChime = gentleChime
@@ -66,8 +74,12 @@ public struct AppSettings: Codable, Equatable, Sendable {
         self.lowBatteryAlert = lowBatteryAlert
         self.hearEverything = hearEverything
         self.nightLightOn = nightLightOn
+        self.nightLightLevel = nightLightLevel
+        self.nightLightTorch = nightLightTorch
         self.dimNurseryScreen = dimNurseryScreen
         self.nightMode = nightMode
+        self.videoAutoStopMinutes = videoAutoStopMinutes
+        self.showHears = showHears
     }
 
     public init(from decoder: Decoder) throws {
@@ -78,7 +90,11 @@ public struct AppSettings: Codable, Equatable, Sendable {
         self.lowBatteryAlert = try container.decodeIfPresent(Bool.self, forKey: .lowBatteryAlert) ?? true
         self.hearEverything = try container.decodeIfPresent(Bool.self, forKey: .hearEverything) ?? false
         self.nightLightOn = try container.decodeIfPresent(Bool.self, forKey: .nightLightOn) ?? false
+        self.nightLightLevel = try container.decodeIfPresent(Double.self, forKey: .nightLightLevel) ?? 0.25
+        self.nightLightTorch = try container.decodeIfPresent(Bool.self, forKey: .nightLightTorch) ?? false
         self.dimNurseryScreen = try container.decodeIfPresent(Bool.self, forKey: .dimNurseryScreen) ?? true
         self.nightMode = try container.decodeIfPresent(NightMode.self, forKey: .nightMode) ?? .auto
+        self.videoAutoStopMinutes = try container.decodeIfPresent(Int.self, forKey: .videoAutoStopMinutes) ?? 10
+        self.showHears = try container.decodeIfPresent(Bool.self, forKey: .showHears) ?? true
     }
 }

@@ -370,4 +370,72 @@ final class PersistenceAndPairingTests: XCTestCase {
         model.handleSignalEvent(SignalEvent(type: "presence", rawText: #"{"t":"presence","id":"baby","online":false,"listening":false}"#))
         XCTAssertEqual(model.babyPhones.first?.status, .offline)
     }
+
+    func testSetupStepStateMachineMatchesAndroidFlow() async {
+        let api = MockSignalApiClient()
+        let socket = MockSignalSocket()
+        let store = PersistedSessionStore.inMemory()
+        let model = AppModel(
+            apiClient: api,
+            signalClient: socket,
+            sessionStore: store,
+            keyStore: MockDeviceKey(),
+            deviceId: Base64Url.encode(Data(repeating: 0x11, count: 16)),
+            deviceName: "Test Phone"
+        )
+
+        // Fresh baby phone routes to .nurserySetup
+        model.chooseRole(.baby)
+        XCTAssertEqual(model.setupStep, .nurserySetup)
+
+        // ensureRoomInvite must NOT eagerly call /v1/codes
+        model.setupStep = .nurseryPair
+        await model.ensureRoomInvite()
+        XCTAssertTrue(api.calls.contains("createRoom"))
+        XCTAssertFalse(api.calls.contains("issueCode"), "QR pairing must not eagerly call /v1/codes on appear")
+
+        // Only tapping "Show a code instead" calls /v1/codes
+        await model.requestPairingCode()
+        XCTAssertTrue(model.isCodeVisible)
+        XCTAssertTrue(api.calls.contains("issueCode"))
+        XCTAssertEqual(model.pairingCode, "654321")
+
+        // Check number formatting inserts space between 2nd and 3rd digit
+        XCTAssertEqual(AppModel.formatCheckNumber("4721"), "47 21")
+        XCTAssertEqual(AppModel.formatCheckNumber("0903"), "09 03")
+
+        // Fresh parent phone routes to .parentScan and does not mark notifications prompted immediately
+        model.returnToRoleChoice()
+        XCTAssertNil(model.setupStep)
+        model.chooseRole(.parent)
+        XCTAssertEqual(model.setupStep, .parentScan)
+        XCTAssertFalse(model.notificationPrompted)
+
+        // Unpairing last baby phone routes back to .parentScan
+        let roomId = Base64Url.encode(Data(repeating: 0xAA, count: 16))
+        model.babyPhones = [BabyPhoneEntry(roomId: roomId, name: "Crib", status: .listening, pairKey: Data(repeating: 0xBB, count: 32))]
+        model.activeRoomId = roomId
+        model.setupStep = nil
+        model.removeBabyPhone(roomId: roomId)
+        XCTAssertEqual(model.setupStep, .parentScan)
+        XCTAssertFalse(model.isMonitoring)
+
+        // Nursery paired persists across launches so returning baby phone skips setup
+        let babyModel = AppModel(
+            apiClient: api,
+            signalClient: socket,
+            sessionStore: store,
+            keyStore: MockDeviceKey(),
+            deviceId: Base64Url.encode(Data(repeating: 0x12, count: 16)),
+            deviceName: "Baby Test"
+        )
+        babyModel.chooseRole(.baby)
+        XCTAssertEqual(babyModel.setupStep, .nurserySetup)
+        babyModel.pairedParentNames = ["Anna's iPhone"]
+        babyModel.chooseRole(.baby)
+        XCTAssertNil(babyModel.setupStep)
+        babyModel.unpairAllBabyPhones()
+        XCTAssertTrue(babyModel.pairedParentNames.isEmpty)
+        XCTAssertEqual(babyModel.setupStep, .nurserySetup)
+    }
 }

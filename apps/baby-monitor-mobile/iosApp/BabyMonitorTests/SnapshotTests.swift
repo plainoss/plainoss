@@ -54,8 +54,10 @@ final class SnapshotTests: XCTestCase {
             ParentView(model: model)
         }
 
+        model.isMonitoring = true
         model.sessionState = .alert
         model.heard = .crying
+        model.alertStartedAtMs = Int64(Date().timeIntervalSince1970 * 1_000) - 42_000
         try captureBothDevices(name: "parent_alert") {
             ParentView(model: model)
         }

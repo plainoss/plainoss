@@ -3,6 +3,29 @@ import Foundation
 import Observation
 import UIKit
 
+enum SetupStep: Equatable {
+    case nurserySetup
+    case nurseryPair
+    case nurseryPaired(parentName: String)
+    case parentScan
+    case parentCode
+    case parentWaiting(checkNumber: String)
+    case parentPaired(roomId: String)
+}
+
+enum NurseryStopState: Equatable {
+    case listening
+    case stopping
+    case stopped
+    case unreachable
+}
+
+struct ParentStoppedState: Equatable {
+    let roomId: String
+    let nursery: NurseryStopState
+    let offerUntilMs: Int64
+}
+
 @MainActor
 @Observable
 final class AppModel {
@@ -11,6 +34,7 @@ final class AppModel {
     var role: AppRole? {
         didSet { persistIfNeeded { sessionStore.saveRole(role) } }
     }
+    var setupStep: SetupStep?
     var settings: AppSettings = AppSettings() {
         didSet {
             alertDetector.mode = settings.alertMode
@@ -41,9 +65,19 @@ final class AppModel {
     }
     var enteredCode: String = ""
     var isPairingBusy = false
+    var isCodeVisible = false
+    var isCodeLoading = false
+    var codeError: String?
     var pairingError: String?
     var activeInvite: PairingInvite? {
         didSet { persistIfNeeded { sessionStore.saveActiveInvite(activeInvite) } }
+    }
+    var pairedParentNames: [String] = [] {
+        didSet { persistIfNeeded { sessionStore.savePairedParentNames(pairedParentNames) } }
+    }
+    var hasPairedNursery: Bool { !pairedParentNames.isEmpty }
+    var notificationPrompted = false {
+        didSet { persistIfNeeded { sessionStore.saveNotificationPrompted(notificationPrompted) } }
     }
     var nightLog: NightLog = NightLog()
     var babyPhones: [BabyPhoneEntry] = [] {
@@ -53,6 +87,11 @@ final class AppModel {
         didSet { persistIfNeeded { sessionStore.saveActiveRoomId(activeRoomId) } }
     }
     var lastAlertText: String?
+    var alertStartedAtMs: Int64?
+    var isTestAlert = false
+    var stopOffer: ParentStoppedState?
+    var nightOverride = false
+    var nightOverrideUntilMs: Int64 = 0
     var apnsTokenHex: String? {
         didSet { persistIfNeeded { sessionStore.saveApnsTokenHex(apnsTokenHex) } }
     }
@@ -61,6 +100,8 @@ final class AppModel {
     var showTonight = false
     var showHearsSheet = false
     var showBabyPhonePicker = false
+    var showLightSheet = false
+    var showCameraCheck = false
 
     let keyStore: any DeviceKey
     let deviceId: String
@@ -73,11 +114,14 @@ final class AppModel {
     let heardTracker = HeardTracker()
     let howlGuard = HowlGuard()
 
+    static let stopOfferDurationMs: Int64 = 15_000
+
     private let preview: Bool
     private var isRestoring = false
     private let soundPlayer = SoundPlayer()
     private let previewKeyStore: DeviceKeyStore?
     private var snoozeTask: Task<Void, Never>?
+    private var stopOfferTask: Task<Void, Never>?
 
     init(
         serverURL: URL? = nil,
@@ -160,6 +204,8 @@ final class AppModel {
         pairingCode = sessionStore.loadPairingCode()
         inviteExpiresAt = sessionStore.loadInviteExpiresAt()
         apnsTokenHex = sessionStore.loadApnsTokenHex()
+        pairedParentNames = sessionStore.loadPairedParentNames()
+        notificationPrompted = sessionStore.loadNotificationPrompted()
     }
 
     private func persistIfNeeded(_ action: () -> Void) {
@@ -179,29 +225,213 @@ final class AppModel {
     func chooseRole(_ newRole: AppRole) {
         role = newRole
         pairingError = nil
+        codeError = nil
+        isCodeVisible = false
         waitingForApprovalCheck = nil
         if newRole == .parent {
             isMonitoring = false
-            if !preview {
-                Task {
-                    _ = await PushNotificationManager.shared.requestAuthorization()
-                    UIApplication.shared.registerForRemoteNotifications()
-                }
-            }
+            // Defer APNs permission prompt until ParentPaired "Done" (or entering ParentHome when already paired).
+            setupStep = babyPhones.isEmpty ? .parentScan : nil
         } else {
             if activeRoomId == nil {
                 activeRoomId = Base64Url.encode(DeviceCrypto.randomBytes(PairingInvite.roomIdBytes))
             }
+            setupStep = hasPairedNursery ? nil : .nurserySetup
+        }
+    }
+
+    func requestNotificationPermissionIfNeeded() {
+        guard !preview, !notificationPrompted else { return }
+        notificationPrompted = true
+        Task {
+            _ = await PushNotificationManager.shared.requestAuthorization()
+            UIApplication.shared.registerForRemoteNotifications()
+        }
+    }
+
+    func finishNurseryPaired(startListening: Bool) {
+        setupStep = nil
+        if startListening {
+            self.startListening()
+        }
+    }
+
+    func finishParentPaired(roomId: String, babyName: String) {
+        let trimmed = babyName.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmed.isEmpty, let idx = babyPhones.firstIndex(where: { $0.roomId == roomId }) {
+            babyPhones[idx].name = String(trimmed.prefix(40))
+        }
+        activeRoomId = roomId
+        setupStep = nil
+        requestNotificationPermissionIfNeeded()
+    }
+
+    func cancelParentJoin() {
+        waitingForApprovalCheck = nil
+        enteredCode = ""
+        pairingError = nil
+        if case .parentWaiting = setupStep {
+            setupStep = .parentScan
         }
     }
 
     func startMonitoring() {
         guard role == .parent, activeRoomId != nil else { return }
+        dismissStopOffer()
         isMonitoring = true
         let now = nowMs()
         nightLog.append(NightEvent(kind: .sessionStart, atMs: now), nowMs: now)
         connectSignal(listening: false)
         syncApnsToken()
+    }
+
+    func stopMonitoring() {
+        guard role == .parent else {
+            stopSession()
+            return
+        }
+        let roomId = activeRoomId
+        stopSession()
+        if let roomId {
+            let until = nowMs() + Self.stopOfferDurationMs
+            stopOffer = ParentStoppedState(roomId: roomId, nursery: .listening, offerUntilMs: until)
+            stopOfferTask?.cancel()
+            stopOfferTask = Task { [weak self] in
+                try? await Task.sleep(for: .milliseconds(Int(Self.stopOfferDurationMs)))
+                guard !Task.isCancelled else { return }
+                await MainActor.run {
+                    if self?.stopOffer?.nursery == .listening {
+                        self?.stopOffer = nil
+                    }
+                }
+            }
+        }
+    }
+
+    func stopNurseryFromOffer() {
+        guard let offer = stopOffer else { return }
+        stopOfferTask?.cancel()
+        stopOffer = ParentStoppedState(roomId: offer.roomId, nursery: .stopping, offerUntilMs: offer.offerUntilMs)
+        if preview {
+            stopOffer = ParentStoppedState(roomId: offer.roomId, nursery: .stopped, offerUntilMs: offer.offerUntilMs)
+            return
+        }
+        Task { [weak self] in
+            guard let self else { return }
+            let ok = self.isConnected
+            if let idx = self.babyPhones.firstIndex(where: { $0.roomId == offer.roomId }) {
+                self.babyPhones[idx].status = ok ? .notListening : .unreachable
+            }
+            self.stopOffer = ParentStoppedState(
+                roomId: offer.roomId,
+                nursery: ok ? .stopped : .unreachable,
+                offerUntilMs: offer.offerUntilMs
+            )
+            try? await Task.sleep(for: .seconds(5))
+            guard !Task.isCancelled else { return }
+            await MainActor.run {
+                if self.stopOffer?.roomId == offer.roomId, self.stopOffer?.nursery != .listening {
+                    self.stopOffer = nil
+                }
+            }
+        }
+    }
+
+    func dismissStopOffer() {
+        stopOfferTask?.cancel()
+        stopOfferTask = nil
+        stopOffer = nil
+    }
+
+    /// Night palette evaluation matching Android `App.kt:110-118`.
+    func isNightPaletteActive(now: Date = Date()) -> Bool {
+        let nowMsVal = Int64(now.timeIntervalSince1970 * 1_000)
+        if isMonitoring && nowMsVal < nightOverrideUntilMs {
+            return nightOverride
+        }
+        switch settings.nightMode {
+        case .on:
+            return isMonitoring
+        case .off:
+            return false
+        case .auto:
+            return isMonitoring && BabyThemeColors.isNightHour(date: now)
+        }
+    }
+
+    func toggleNightOverride() {
+        let currentlyNight = isNightPaletteActive()
+        nightOverride = !currentlyNight
+        // Keep override active until 7:00 a.m. next morning (or 12 hours max).
+        let cal = Calendar.current
+        let now = Date()
+        var comps = cal.dateComponents([.year, .month, .day], from: now)
+        comps.hour = 7
+        comps.minute = 0
+        let morning = cal.date(from: comps).flatMap { $0 > now ? $0 : cal.date(byAdding: .day, value: 1, to: $0) }
+        nightOverrideUntilMs = Int64((morning ?? now.addingTimeInterval(12 * 3_600)).timeIntervalSince1970 * 1_000)
+    }
+
+    func setNightLight(on: Bool, level: Double? = nil, torch: Bool = false) {
+        if !on && !torch {
+            settings.nightLightOn = false
+            settings.nightLightTorch = false
+            return
+        }
+        if torch {
+            settings.nightLightTorch = true
+            settings.nightLightOn = true
+            return
+        }
+        let clamped = max(0.05, min(1.0, level ?? settings.nightLightLevel))
+        settings.nightLightTorch = false
+        settings.nightLightLevel = clamped
+        settings.nightLightOn = true
+    }
+
+    func renameBabyPhone(roomId: String, name: String) {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let idx = babyPhones.firstIndex(where: { $0.roomId == roomId }) else { return }
+        babyPhones[idx].name = trimmed.isEmpty ? L10n.tr("mode_baby") : String(trimmed.prefix(40))
+    }
+
+    func unpairParentPhone(at index: Int) {
+        guard pairedParentNames.indices.contains(index) else { return }
+        pairedParentNames.remove(at: index)
+    }
+
+    func unpairAllParentPhones() {
+        pairedParentNames = []
+        activeInvite = nil
+        pairingCode = ""
+        inviteExpiresAt = nil
+        isCodeVisible = false
+        codeError = nil
+        setupStep = .nurserySetup
+    }
+
+    func testAlertSound() {
+        if settings.gentleChime {
+            soundPlayer.startAlarm(kind: .test)
+            Task { [weak self] in
+                try? await Task.sleep(for: .seconds(2))
+                await MainActor.run {
+                    if self?.sessionState != .alert {
+                        self?.soundPlayer.stopAlarm()
+                    }
+                }
+            }
+        } else {
+            soundPlayer.startAlarm(kind: .cry)
+            Task { [weak self] in
+                try? await Task.sleep(for: .seconds(2))
+                await MainActor.run {
+                    if self?.sessionState != .alert {
+                        self?.soundPlayer.stopAlarm()
+                    }
+                }
+            }
+        }
     }
 
     func handleAlertNotificationTap() {
@@ -215,6 +445,11 @@ final class AppModel {
 
     func returnToRoleChoice() {
         stopSession()
+        setupStep = nil
+        isCodeVisible = false
+        codeError = nil
+        pairingError = nil
+        waitingForApprovalCheck = nil
         role = nil
     }
 
@@ -238,6 +473,8 @@ final class AppModel {
         sessionState = .quiet
         heard = .quiet
         lastAlertText = nil
+        alertStartedAtMs = nil
+        isTestAlert = false
         cancelSnooze()
         soundPlayer.stopAlarm()
         Notifier.shared.clearAlert()
@@ -280,13 +517,15 @@ final class AppModel {
     }
 
     func triggerTestAlert() {
+        let now = nowMs()
         sessionState = .alert
         heard = .crying
+        alertStartedAtMs = now
+        isTestAlert = true
         let name = activeBabyName
         let title = L10n.tr("alert_test")
         let body = L10n.tr("alert_body")
         lastAlertText = title
-        let now = nowMs()
         nightLog.append(NightEvent(kind: .alert, atMs: now, note: name), nowMs: now)
         Notifier.shared.postAlert(title: title, body: body)
         soundPlayer.startAlarm(kind: .test)
@@ -296,6 +535,8 @@ final class AppModel {
         sessionState = .quiet
         heard = .quiet
         lastAlertText = nil
+        alertStartedAtMs = nil
+        isTestAlert = false
         soundPlayer.stopAlarm()
         Notifier.shared.clearAlert()
         let now = nowMs()
@@ -405,12 +646,14 @@ final class AppModel {
             }
         case "alert":
             guard !isSnoozed else { return }
+            let now = nowMs()
             sessionState = .alert
             heard = .crying
+            alertStartedAtMs = now
+            isTestAlert = false
             let title = L10n.tr("alert_crying", activeBabyName)
             let body = L10n.tr("alert_body")
             lastAlertText = title
-            let now = nowMs()
             nightLog.append(NightEvent(kind: .alert, atMs: now, note: activeBabyName), nowMs: now)
             Notifier.shared.postAlert(title: title, body: body)
             soundPlayer.startAlarm(kind: .cry)
@@ -469,6 +712,14 @@ final class AppModel {
            devices.contains(where: { $0.id == deviceId }) {
             waitingForApprovalCheck = nil
             showPairing = false
+            if let roomId = activeRoomId {
+                switch setupStep {
+                case .parentWaiting, .parentScan, .parentCode:
+                    setupStep = .parentPaired(roomId: roomId)
+                default:
+                    break
+                }
+            }
         }
         guard let roomId = activeRoomId,
               let baby = devices.first(where: { $0.role == .baby }) else { return }
@@ -487,8 +738,8 @@ final class AppModel {
 
     // MARK: - Pairing & Approval
 
-    /// Creates/reuses a room invite on the baby phone, calls `POST /v1/rooms` and `POST /v1/codes`.
-    func prepareInvite(forceNew: Bool = false) async {
+    /// Creates/reuses a room invite on the baby phone and calls `POST /v1/rooms` ONLY (does NOT eagerly call `/v1/codes`).
+    func ensureRoomInvite(forceNew: Bool = false) async {
         guard !isPairingBusy else { return }
         pairingError = nil
         isPairingBusy = true
@@ -518,14 +769,6 @@ final class AppModel {
                 key: keyStore,
                 claimToken: invite.claimToken
             )
-            let issued = try await apiClient.issueCode(
-                roomId: roomId,
-                deviceId: deviceId,
-                key: keyStore,
-                secret: Base64Url.encode(invite.secret)
-            )
-            pairingCode = issued.code
-            inviteExpiresAt = issued.expiresAt
             if !isConnected {
                 connectSignal(listening: isListening)
             }
@@ -534,10 +777,51 @@ final class AppModel {
         }
     }
 
+    /// Requests a 6-digit pairing code from `POST /v1/codes` on demand (when user taps "Show a code instead").
+    func requestPairingCode(refresh: Bool = false) async {
+        guard !isCodeLoading else { return }
+        isCodeVisible = true
+        codeError = nil
+        if !refresh, Pairing.normaliseCode(pairingCode).count == Pairing.codeLength {
+            return
+        }
+        guard let roomId = activeRoomId, let invite = activeInvite else {
+            codeError = L10n.tr("pair_code_failed")
+            return
+        }
+        isCodeLoading = true
+        defer { isCodeLoading = false }
+        do {
+            let issued = try await apiClient.issueCode(
+                roomId: roomId,
+                deviceId: deviceId,
+                key: keyStore,
+                secret: Base64Url.encode(invite.secret)
+            )
+            pairingCode = issued.code
+            inviteExpiresAt = issued.expiresAt
+        } catch {
+            codeError = L10n.tr("pair_code_failed")
+        }
+    }
+
+    /// Creates/reuses a room invite on the baby phone, calls `POST /v1/rooms` and `POST /v1/codes`.
+    func prepareInvite(forceNew: Bool = false) async {
+        await ensureRoomInvite(forceNew: forceNew)
+        guard pairingError == nil else { return }
+        isPairingBusy = true
+        defer { isPairingBusy = false }
+        await requestPairingCode(refresh: forceNew)
+        if codeError != nil && pairingError == nil {
+            pairingError = codeError
+        }
+    }
+
     func refreshInvite() {
         pairingCode = ""
         inviteExpiresAt = nil
-        Task { await prepareInvite(forceNew: true) }
+        codeError = nil
+        Task { await ensureRoomInvite(forceNew: true) }
     }
 
     /// Parent submits a 6-digit pairing code: claims it via `/v1/codes/claim` and joins the room.
@@ -644,7 +928,11 @@ final class AppModel {
         )
         upsertBabyPhone(roomId: invite.roomId, name: L10n.tr("mode_baby"), status: .checking, pairKey: pairKey)
         activeRoomId = invite.roomId
-        waitingForApprovalCheck = Pairing.checkNumber(proof: proof)
+        let check = Pairing.checkNumber(proof: proof)
+        waitingForApprovalCheck = check
+        if setupStep == .parentScan || setupStep == .parentCode {
+            setupStep = .parentWaiting(checkNumber: check)
+        }
         connectSignal(listening: false)
         syncApnsToken()
         return true
@@ -657,10 +945,21 @@ final class AppModel {
 
     func approvePendingPairing() {
         let pending = pendingPairingDevice
+        let approvedName = pendingPairingName ?? pending?.name ?? ""
         let roomId = activeRoomId
         pendingPairingCheck = nil
         pendingPairingName = nil
         pendingPairingDevice = nil
+        if let pending {
+            let label = approvedName.isEmpty ? pending.id : approvedName
+            if !pairedParentNames.contains(label) {
+                pairedParentNames.append(label)
+            }
+        }
+        if setupStep == .nurseryPair {
+            isCodeVisible = false
+            setupStep = .nurseryPaired(parentName: approvedName)
+        }
         guard let pending, let roomId else { return }
         let client = apiClient
         let id = deviceId
@@ -716,9 +1015,15 @@ final class AppModel {
             removeBabyPhone(roomId: id)
         }
         if role == .baby {
+            pairedParentNames = []
             activeInvite = nil
             pairingCode = ""
             inviteExpiresAt = nil
+            isCodeVisible = false
+            codeError = nil
+            setupStep = .nurserySetup
+        } else if role == .parent {
+            setupStep = .parentScan
         }
     }
 
@@ -729,6 +1034,9 @@ final class AppModel {
         }
         if activeRoomId == nil {
             isMonitoring = false
+            if role == .parent {
+                setupStep = .parentScan
+            }
         }
         let client = apiClient
         let id = deviceId
@@ -767,6 +1075,30 @@ final class AppModel {
 
     var activeBabyName: String {
         babyPhones.first(where: { $0.roomId == activeRoomId })?.name ?? L10n.tr("baby_default")
+    }
+
+    /// Formats a 4-digit check number as shown on both phones: `"4721"` → `"47 21"`.
+    static func formatCheckNumber(_ check: String) -> String {
+        let digits = check.filter(\.isNumber)
+        guard digits.count > 2 else { return digits }
+        var pairs: [String] = []
+        var idx = digits.startIndex
+        while idx < digits.endIndex {
+            let next = digits.index(idx, offsetBy: 2, limitedBy: digits.endIndex) ?? digits.endIndex
+            pairs.append(String(digits[idx..<next]))
+            idx = next
+        }
+        return pairs.joined(separator: " ")
+    }
+
+    /// A device name worth showing, or nil for technical ones like "sdk_gphone64_arm64" or a bare "iPhone".
+    static func friendlyName(_ name: String?) -> String? {
+        guard let name else { return nil }
+        let n = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        if n.isEmpty || n.contains("_") || n.lowercased().hasPrefix("sdk") { return nil }
+        let lower = n.lowercased()
+        if lower == "iphone" || lower == "ipad" || lower == "parent phone" { return nil }
+        return n
     }
 
     var formattedPairingCode: String {

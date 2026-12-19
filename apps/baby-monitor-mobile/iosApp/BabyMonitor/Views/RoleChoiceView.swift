@@ -8,27 +8,29 @@ struct RoleChoiceView: View {
     var body: some View {
         ZStack {
             BabyPalette.bg.ignoresSafeArea()
-            VStack(spacing: 28) {
-                Spacer(minLength: 16)
-                VStack(spacing: 12) {
-                    ZStack {
-                        Circle()
-                            .fill(BabyPalette.surfaceElevated)
-                            .frame(width: 84, height: 84)
-                        Image(systemName: "moon.stars.fill")
-                            .font(.system(size: 38))
-                            .foregroundStyle(BabyPalette.accent)
-                    }
+            VStack(alignment: .leading, spacing: 20) {
+                HStack(spacing: 10) {
+                    Image(systemName: "moon.stars.fill")
+                        .font(.system(size: 24))
+                        .foregroundStyle(BabyPalette.accent)
+                    Text(L10n.tr("app_name"))
+                        .font(.headline)
+                        .foregroundStyle(BabyPalette.fg)
+                }
+                .padding(.top, 10)
+
+                VStack(alignment: .leading, spacing: 10) {
                     Text(L10n.tr("role_title"))
                         .font(.largeTitle.weight(.bold))
                         .foregroundStyle(BabyPalette.fg)
                     Text(L10n.tr("role_subtitle"))
                         .font(.subheadline)
                         .foregroundStyle(BabyPalette.muted)
-                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+                .padding(.top, 8)
 
-                VStack(spacing: 16) {
+                VStack(spacing: 14) {
                     roleCard(
                         title: L10n.tr("mode_baby"),
                         subtitle: L10n.tr("role_nursery_hint"),
@@ -52,10 +54,13 @@ struct RoleChoiceView: View {
                     .font(.caption)
                     .foregroundStyle(BabyPalette.muted)
                     .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
                     .padding(.horizontal, 16)
             }
             .padding(.horizontal, 24)
-            .padding(.vertical, 32)
+            .padding(.vertical, 20)
+            .frame(maxWidth: 540)
+            .frame(maxWidth: .infinity)
         }
     }
 

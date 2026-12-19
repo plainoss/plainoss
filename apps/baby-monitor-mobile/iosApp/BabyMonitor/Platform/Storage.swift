@@ -125,10 +125,12 @@ final class PersistedSessionStore: @unchecked Sendable {
         static let settings = "settings"
         static let activeRoomId = "activeRoomId"
         static let babyPhones = "babyPhones"
+        static let pairedParentNames = "pairedParentNames"
         static let activeInvite = "activeInvite"
         static let apnsTokenHex = "apnsTokenHex"
         static let pairingCode = "pairingCode"
         static let inviteExpiresAt = "inviteExpiresAt"
+        static let notificationPrompted = "notificationPrompted"
         static func pairKey(_ roomId: String) -> String { "pairKey.\(roomId)" }
     }
 
@@ -231,6 +233,33 @@ final class PersistedSessionStore: @unchecked Sendable {
             defaults.put(key: Key.inviteExpiresAt, value: String(expiresAt))
         } else {
             defaults.remove(key: Key.inviteExpiresAt)
+        }
+    }
+
+    func loadPairedParentNames() -> [String] {
+        guard let raw = defaults.get(key: Key.pairedParentNames),
+              let data = raw.data(using: .utf8),
+              let decoded = try? decoder.decode([String].self, from: data) else {
+            return []
+        }
+        return decoded
+    }
+
+    func savePairedParentNames(_ names: [String]) {
+        guard let data = try? encoder.encode(names),
+              let raw = String(data: data, encoding: .utf8) else { return }
+        defaults.put(key: Key.pairedParentNames, value: raw)
+    }
+
+    func loadNotificationPrompted() -> Bool {
+        defaults.get(key: Key.notificationPrompted) == "1"
+    }
+
+    func saveNotificationPrompted(_ prompted: Bool) {
+        if prompted {
+            defaults.put(key: Key.notificationPrompted, value: "1")
+        } else {
+            defaults.remove(key: Key.notificationPrompted)
         }
     }
 

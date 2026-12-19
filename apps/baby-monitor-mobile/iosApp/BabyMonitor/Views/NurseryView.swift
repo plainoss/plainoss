@@ -24,7 +24,7 @@ struct NurseryView: View {
                 BabyPalette.bg.ignoresSafeArea()
                 if model.settings.nightLightOn {
                     RadialGradient(
-                        colors: [BabyPalette.nightLight.opacity(0.35), .clear],
+                        colors: [BabyPalette.nightLight.opacity(max(0.15, model.settings.nightLightLevel * 0.65)), .clear],
                         center: .center,
                         startRadius: 20,
                         endRadius: 320
@@ -46,6 +46,12 @@ struct NurseryView: View {
                 .padding(.vertical, 16)
                 .frame(maxWidth: 540)
             }
+        }
+        .sheet(isPresented: $model.showLightSheet) {
+            LightSheet(model: model)
+        }
+        .fullScreenCover(isPresented: $model.showCameraCheck) {
+            CameraCheckView()
         }
     }
 
@@ -134,35 +140,12 @@ struct NurseryView: View {
     }
 
     private func approvalCard(check: String) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(L10n.tr("approve_title", model.pendingPairingName ?? L10n.tr("mode_parent")))
-                .font(.headline)
-                .foregroundStyle(BabyPalette.fg)
-            Text(L10n.tr("approve_check", check))
-                .font(.subheadline)
-                .foregroundStyle(BabyPalette.muted)
-            HStack(spacing: 12) {
-                Button(L10n.tr("approve_deny")) {
-                    model.denyPendingPairing()
-                }
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .background(BabyPalette.surfaceElevated, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .foregroundStyle(BabyPalette.fg)
-
-                Button(L10n.tr("approve_allow")) {
-                    model.approvePendingPairing()
-                }
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .background(BabyPalette.ok, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .foregroundStyle(Color.black)
-                .fontWeight(.semibold)
-            }
-        }
-        .padding(16)
-        .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .strokeBorder(BabyPalette.divider, lineWidth: 1)
+        ParentApprovalCard(
+            name: model.pendingPairingName,
+            checkNumber: check,
+            viaCode: nil,
+            onAllow: { model.approvePendingPairing() },
+            onDeny: { model.denyPendingPairing() }
         )
     }
 
@@ -192,18 +175,35 @@ struct NurseryView: View {
     }
 
     private var controlRow: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 10) {
             Button {
-                model.settings.nightLightOn.toggle()
+                model.showLightSheet = true
             } label: {
                 VStack(spacing: 6) {
                     Image(systemName: model.settings.nightLightOn ? "lightbulb.fill" : "lightbulb")
                         .font(.title3)
                     Text(L10n.tr("act_glow"))
                         .font(.caption.weight(.medium))
+                        .lineLimit(1)
                 }
                 .frame(maxWidth: .infinity, minHeight: 68)
                 .foregroundStyle(model.settings.nightLightOn ? BabyPalette.accent : BabyPalette.fg)
+                .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            }
+
+            Button {
+                model.showCameraCheck = true
+            } label: {
+                VStack(spacing: 6) {
+                    Image(systemName: "video.fill")
+                        .font(.title3)
+                    Text(L10n.tr("camera_check"))
+                        .font(.caption.weight(.medium))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+                .frame(maxWidth: .infinity, minHeight: 68)
+                .foregroundStyle(BabyPalette.fg)
                 .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             }
 
@@ -215,6 +215,8 @@ struct NurseryView: View {
                         .font(.title3)
                     Text("Dim screen")
                         .font(.caption.weight(.medium))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 }
                 .frame(maxWidth: .infinity, minHeight: 68)
                 .foregroundStyle(BabyPalette.fg)
@@ -229,6 +231,8 @@ struct NurseryView: View {
                         .font(.title3)
                     Text(L10n.tr("alert_test"))
                         .font(.caption.weight(.medium))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 }
                 .frame(maxWidth: .infinity, minHeight: 68)
                 .foregroundStyle(BabyPalette.accent)

@@ -7,17 +7,27 @@ import UIKit
 
 // MARK: - Shared Onboarding Primitives
 
+@MainActor
 enum SetupQrGenerator {
+    private static let context = CIContext()
+    private static let filter = CIFilter.qrCodeGenerator()
+    private static var cachedPayload: String?
+    private static var cachedImage: UIImage?
+
     static func makeImage(from string: String) -> UIImage? {
-        let context = CIContext()
-        let filter = CIFilter.qrCodeGenerator()
+        if cachedPayload == string, let cachedImage {
+            return cachedImage
+        }
         filter.message = Data(string.utf8)
         filter.correctionLevel = "M"
         guard let output = filter.outputImage,
               let cg = context.createCGImage(output, from: output.extent) else {
             return nil
         }
-        return UIImage(cgImage: cg)
+        let image = UIImage(cgImage: cg)
+        cachedPayload = string
+        cachedImage = image
+        return image
     }
 }
 

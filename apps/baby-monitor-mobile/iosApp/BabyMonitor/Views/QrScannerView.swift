@@ -51,52 +51,69 @@ final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
     }
 
     private func configure() {
-        guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back)
-            ?? AVCaptureDevice.default(for: .video),
-              let input = try? AVCaptureDeviceInput(device: device) else {
-            showMessage(L10n.tr("scan_need_camera"))
-            return
-        }
-        let output = AVCaptureMetadataOutput()
-        session.beginConfiguration()
-        session.sessionPreset = .high
-        guard session.canAddInput(input), session.canAddOutput(output) else {
-            session.commitConfiguration()
-            showMessage(L10n.tr("scan_need_camera"))
-            return
-        }
-        session.addInput(input)
-        session.addOutput(output)
-        output.setMetadataObjectsDelegate(self, queue: .main)
-        output.metadataObjectTypes = output.availableMetadataObjectTypes.contains(.qr) ? [.qr] : []
-        session.commitConfiguration()
-
         let layer = AVCaptureVideoPreviewLayer(session: session)
         layer.videoGravity = .resizeAspectFill
         self.layer.insertSublayer(layer, at: 0)
         previewLayer = layer
-        let coordinator = AVCaptureDevice.RotationCoordinator(device: device, previewLayer: layer)
-        rotationCoordinator = coordinator
-        applyRotation(coordinator.videoRotationAngleForHorizonLevelPreview)
-        rotationObservation = coordinator.observe(\.videoRotationAngleForHorizonLevelPreview, options: [.new]) { [weak self] _, change in
-            guard let angle = change.newValue else { return }
-            Task { @MainActor [weak self] in
-                guard let self, !self.disposed else { return }
-                self.applyRotation(angle)
-            }
-        }
         setNeedsLayout()
 
-        let center = NotificationCenter.default
-        let captureSession = session
-        observers.append(center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
-            self?.sessionQueue.async { captureSession.stopRunning() }
-        })
-        observers.append(center.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { [weak self] _ in
-            guard let self, !self.disposed else { return }
-            self.sessionQueue.async { captureSession.startRunning() }
-        })
-        sessionQueue.async { captureSession.startRunning() }
+        nonisolated(unsafe) let captureSession = session
+        sessionQueue.async { [weak self] in
+            guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back)
+                ?? AVCaptureDevice.default(for: .video),
+                  let input = try? AVCaptureDeviceInput(device: device) else {
+                Task { @MainActor [weak self] in
+                    guard let self, !self.disposed else { return }
+                    self.previewLayer?.removeFromSuperlayer()
+                    self.previewLayer = nil
+                    self.showMessage(L10n.tr("scan_need_camera"))
+                }
+                return
+            }
+            let output = AVCaptureMetadataOutput()
+            captureSession.beginConfiguration()
+            captureSession.sessionPreset = .high
+            guard captureSession.canAddInput(input), captureSession.canAddOutput(output) else {
+                captureSession.commitConfiguration()
+                Task { @MainActor [weak self] in
+                    guard let self, !self.disposed else { return }
+                    self.previewLayer?.removeFromSuperlayer()
+                    self.previewLayer = nil
+                    self.showMessage(L10n.tr("scan_need_camera"))
+                }
+                return
+            }
+            captureSession.addInput(input)
+            captureSession.addOutput(output)
+            if let self {
+                output.setMetadataObjectsDelegate(self, queue: .main)
+            }
+            output.metadataObjectTypes = output.availableMetadataObjectTypes.contains(.qr) ? [.qr] : []
+            captureSession.commitConfiguration()
+            nonisolated(unsafe) let configuredDevice = device
+            Task { @MainActor [weak self] in
+                guard let self, !self.disposed, let layer = self.previewLayer else { return }
+                let coordinator = AVCaptureDevice.RotationCoordinator(device: configuredDevice, previewLayer: layer)
+                self.rotationCoordinator = coordinator
+                self.applyRotation(coordinator.videoRotationAngleForHorizonLevelPreview)
+                self.rotationObservation = coordinator.observe(\.videoRotationAngleForHorizonLevelPreview, options: [.new]) { [weak self] _, change in
+                    guard let angle = change.newValue else { return }
+                    Task { @MainActor [weak self] in
+                        guard let self, !self.disposed else { return }
+                        self.applyRotation(angle)
+                    }
+                }
+                let center = NotificationCenter.default
+                self.observers.append(center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
+                    self?.sessionQueue.async { captureSession.stopRunning() }
+                })
+                self.observers.append(center.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { [weak self] _ in
+                    guard let self, !self.disposed else { return }
+                    self.sessionQueue.async { captureSession.startRunning() }
+                })
+            }
+            captureSession.startRunning()
+        }
     }
 
     private func showMessage(_ text: String) {

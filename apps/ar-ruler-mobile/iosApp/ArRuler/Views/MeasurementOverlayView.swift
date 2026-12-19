@@ -83,10 +83,10 @@ public struct MeasurementOverlayView: View {
                 }
 
                 // Numbered anchor markers
-                for (index, pt) in overlayProjection.points.enumerated() {
-                    guard let pt else { continue }
-                    let p = pos(pt)
-                    if !useSceneKitGeometry {
+                if !useSceneKitGeometry {
+                    for (index, pt) in overlayProjection.points.enumerated() {
+                        guard let pt else { continue }
+                        let p = pos(pt)
                         context.fill(Path(ellipseIn: CGRect(x: p.x - 8, y: p.y - 8, width: 16, height: 16)), with: .color(RulerTheme.ink))
                         context.fill(Path(ellipseIn: CGRect(x: p.x - 5, y: p.y - 5, width: 10, height: 10)), with: .color(color))
                         if index == 0 && canCloseArea {
@@ -95,32 +95,32 @@ public struct MeasurementOverlayView: View {
                         if frame.selectedPointIndex == index {
                             context.stroke(Path(ellipseIn: CGRect(x: p.x - 14, y: p.y - 14, width: 28, height: 28)), with: .color(color), lineWidth: 2)
                         }
+                        let numText = Text("\(index + 1)")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(.white)
+                        context.draw(context.resolve(numText), at: CGPoint(x: p.x, y: p.y - 18), anchor: .bottom)
                     }
-                    let numText = Text("\(index + 1)")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(.white)
-                    context.draw(context.resolve(numText), at: CGPoint(x: p.x, y: p.y - 18), anchor: .bottom)
-                }
 
-                // Segment labels clamped to unobscured viewing area
-                let top = CGFloat(viewingArea.top) * scaleY
-                let bottom = CGFloat(viewingArea.bottom) * scaleY
-                if viewingArea.isValid && (bottom - top) >= 30 {
-                    for seg in cameraProjection.segments {
-                        guard let text = segmentTexts[seg.startIndex] else { continue }
-                        let a = pos(seg.start)
-                        let b = pos(seg.end)
-                        let mid = CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
-                        let resolved = context.resolve(
-                            Text(text)
-                                .font(.system(size: 15, weight: .medium))
-                                .foregroundStyle(.white)
-                        )
-                        let measured = resolved.measure(in: canvasSize)
-                        let halfW = min(measured.width, canvasSize.width) / 2
-                        let x = min(max(halfW + 4, mid.x), canvasSize.width - halfW - 4)
-                        let y = min(max(top + 22, mid.y - 16), bottom - 12)
-                        context.draw(resolved, at: CGPoint(x: x, y: y), anchor: .center)
+                    // Segment labels clamped to unobscured viewing area
+                    let top = CGFloat(viewingArea.top) * scaleY
+                    let bottom = CGFloat(viewingArea.bottom) * scaleY
+                    if viewingArea.isValid && (bottom - top) >= 30 {
+                        for seg in cameraProjection.segments {
+                            guard let text = segmentTexts[seg.startIndex] else { continue }
+                            let a = pos(seg.start)
+                            let b = pos(seg.end)
+                            let mid = CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
+                            let resolved = context.resolve(
+                                Text(text)
+                                    .font(.system(size: 15, weight: .medium))
+                                    .foregroundStyle(.white)
+                            )
+                            let measured = resolved.measure(in: canvasSize)
+                            let halfW = min(measured.width, canvasSize.width) / 2
+                            let x = min(max(halfW + 4, mid.x), canvasSize.width - halfW - 4)
+                            let y = min(max(top + 22, mid.y - 16), bottom - 12)
+                            context.draw(resolved, at: CGPoint(x: x, y: y), anchor: .center)
+                        }
                     }
                 }
             }

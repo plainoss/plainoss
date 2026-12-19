@@ -27,6 +27,12 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
     public var onPointAdded: (() -> Void)?
 
     public var mode: MeasurementMode = .distance
+    public var unit: DistanceUnit = .meters {
+        didSet {
+            guard unit != oldValue, running, let frame = latestFrame else { return }
+            syncSceneGeometry(frame: frame)
+        }
+    }
 
     /// The Simulator reports world tracking as supported but never delivers camera frames.
     public var isSupported: Bool {
@@ -62,6 +68,7 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
     private var freshAnchors: [String: Date] = [:]
 
     private var latestFrame: ARFrame?
+    private var lastCameraPosition: SIMD3<Float>?
     private var latestSize: CGSize = .zero
     private var running = false
     private var interrupted = false
@@ -330,14 +337,23 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
             ? raycast(pixelX: Float(size.width * scale / 2), pixelY: Float(size.height * scale / 2), frame: frame, sceneView: sceneView)
                 .flatMap { $0.isFinite ? $0 : nil }
             : nil
+        let cameraPos = Self.cameraPosition(from: frame)
+        lastCameraPosition = cameraPos
         sceneRenderer.update(
             mode: mode,
+            unit: unit,
             points: points,
             target: target,
             selectedPointIndex: selectedPointIndex,
             areaClosed: areaClosed,
-            tracking: cameraTracking && anchorsTracking
+            tracking: cameraTracking && anchorsTracking,
+            cameraPosition: cameraPos
         )
+    }
+
+    private static func cameraPosition(from frame: ARFrame) -> SIMD3<Float> {
+        let t = frame.camera.transform.columns.3
+        return SIMD3<Float>(t.x, t.y, t.z)
     }
 
     private func updateAnchorPositions(from frame: ARFrame) -> Set<String> {
@@ -476,13 +492,17 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
                 .flatMap { $0.isFinite ? $0 : nil }
             : nil
 
+        let cameraPos = Self.cameraPosition(from: frame)
+        lastCameraPosition = cameraPos
         sceneRenderer.update(
             mode: mode,
+            unit: unit,
             points: points,
             target: target,
             selectedPointIndex: selectedPointIndex,
             areaClosed: areaClosed,
-            tracking: cameraTracking && anchorsTracking
+            tracking: cameraTracking && anchorsTracking,
+            cameraPosition: cameraPos
         )
 
         let clipPoints: [ClipPoint?] = anchorOrder.map { id in
@@ -605,11 +625,13 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
     private func publishUnavailable(_ key: String) {
         sceneRenderer.update(
             mode: lastPublished.mode ?? mode,
+            unit: unit,
             points: lastPublished.points,
             target: nil,
             selectedPointIndex: lastPublished.selectedPointIndex,
             areaClosed: lastPublished.areaClosed,
-            tracking: false
+            tracking: false,
+            cameraPosition: lastCameraPosition
         )
         lastPublished = ArFrameSnapshot(
             points: lastPublished.points,
@@ -637,8 +659,8 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
 }
 
 /// Renders placed measurement dots, solid/preview segment cylinders, selection/close rings,
-/// and area fill polygons directly inside `ARSCNView.scene` so geometry locks to the exact
-/// same GPU render pass as the live camera feed.
+/// area fill polygons, and billboarded distance/badge labels directly inside `ARSCNView.scene`
+/// so all 3D geometry and typography lock to the exact same GPU render pass as the camera feed.
 @MainActor
 private final class MeasurementSceneRenderer {
     let rootNode = SCNNode()
@@ -647,6 +669,8 @@ private final class MeasurementSceneRenderer {
     private let segmentsNode = SCNNode()
     private let previewSegmentsNode = SCNNode()
     private let pointsNode = SCNNode()
+    private let staticLabelsNode = SCNNode()
+    private let previewLabelsNode = SCNNode()
 
     private let limeColor = UIColor(red: 0xD3 / 255.0, green: 0xF8 / 255.0, blue: 0x8B / 255.0, alpha: 1.0)
     private let mutedColor = UIColor(red: 0xB2 / 255.0, green: 0xBD / 255.0, blue: 0xB5 / 255.0, alpha: 1.0)
@@ -669,6 +693,7 @@ private final class MeasurementSceneRenderer {
 
     private struct StaticKey: Equatable {
         let mode: MeasurementMode
+        let unit: DistanceUnit
         let points: [Point3D]
         let selectedPointIndex: Int?
         let replacing: Bool
@@ -677,7 +702,67 @@ private final class MeasurementSceneRenderer {
         let canCloseArea: Bool
     }
 
+    private struct LabelStyleKey: Hashable {
+        let text: String
+        let isHighlighted: Bool
+        let isPreview: Bool
+        let isBadge: Bool
+    }
+
+    private struct CachedLabel {
+        let image: UIImage
+        let aspectRatio: CGFloat
+    }
+
+    private struct LabelEntry {
+        let key: LabelStyleKey
+        let position: SIMD3<Float>
+    }
+
+    private final class LabelNodeHandle {
+        let node: SCNNode
+        let plane: SCNPlane
+        let material: SCNMaterial
+        let isBadge: Bool
+        var key: LabelStyleKey
+
+        init(key: LabelStyleKey, cached: CachedLabel) {
+            self.key = key
+            self.isBadge = key.isBadge
+
+            let mat = SCNMaterial()
+            mat.lightingModel = .constant
+            mat.diffuse.contents = cached.image
+            mat.isDoubleSided = true
+            mat.readsFromDepthBuffer = false
+            mat.writesToDepthBuffer = false
+            self.material = mat
+
+            let plane = SCNPlane(width: cached.aspectRatio, height: 1.0)
+            plane.firstMaterial = mat
+            self.plane = plane
+
+            let node = SCNNode(geometry: plane)
+            node.renderingOrder = 20
+            let billboard = SCNBillboardConstraint()
+            billboard.freeAxes = .all
+            node.constraints = [billboard]
+            self.node = node
+        }
+
+        func update(key: LabelStyleKey, cached: CachedLabel) {
+            guard self.key != key else { return }
+            self.key = key
+            plane.width = cached.aspectRatio
+            plane.height = 1.0
+            material.diffuse.contents = cached.image
+        }
+    }
+
     private var lastStaticKey: StaticKey?
+    private var labelCache: [LabelStyleKey: CachedLabel] = [:]
+    private var staticLabelHandles: [LabelNodeHandle] = []
+    private var previewLabelHandles: [LabelNodeHandle] = []
 
     init() {
         inkMaterial = Self.makeUnlitMaterial(color: inkColor)
@@ -709,11 +794,15 @@ private final class MeasurementSceneRenderer {
         segmentsNode.renderingOrder = 10
         previewSegmentsNode.renderingOrder = 10
         pointsNode.renderingOrder = 11
+        staticLabelsNode.renderingOrder = 20
+        previewLabelsNode.renderingOrder = 20
 
         rootNode.addChildNode(fillNode)
         rootNode.addChildNode(segmentsNode)
         rootNode.addChildNode(previewSegmentsNode)
         rootNode.addChildNode(pointsNode)
+        rootNode.addChildNode(staticLabelsNode)
+        rootNode.addChildNode(previewLabelsNode)
     }
 
     func clear() {
@@ -723,28 +812,38 @@ private final class MeasurementSceneRenderer {
         segmentsNode.childNodes.forEach { $0.removeFromParentNode() }
         previewSegmentsNode.childNodes.forEach { $0.removeFromParentNode() }
         pointsNode.childNodes.forEach { $0.removeFromParentNode() }
+        staticLabelsNode.childNodes.forEach { $0.removeFromParentNode() }
+        previewLabelsNode.childNodes.forEach { $0.removeFromParentNode() }
+        staticLabelHandles.removeAll()
+        previewLabelHandles.removeAll()
         lastStaticKey = nil
         SCNTransaction.commit()
     }
 
     func update(
         mode: MeasurementMode,
+        unit: DistanceUnit,
         points: [Point3D],
         target: Point3D?,
         selectedPointIndex: Int?,
         areaClosed: Bool,
-        tracking: Bool
+        tracking: Bool,
+        cameraPosition: SIMD3<Float>?
     ) {
         SCNTransaction.begin()
         SCNTransaction.disableActions = true
         defer { SCNTransaction.commit() }
 
         guard !points.isEmpty else {
-            if lastStaticKey != nil || fillNode.geometry != nil || !previewSegmentsNode.childNodes.isEmpty {
+            if lastStaticKey != nil || fillNode.geometry != nil || !previewSegmentsNode.childNodes.isEmpty || !previewLabelHandles.isEmpty {
                 fillNode.geometry = nil
                 segmentsNode.childNodes.forEach { $0.removeFromParentNode() }
                 previewSegmentsNode.childNodes.forEach { $0.removeFromParentNode() }
                 pointsNode.childNodes.forEach { $0.removeFromParentNode() }
+                staticLabelsNode.childNodes.forEach { $0.removeFromParentNode() }
+                previewLabelsNode.childNodes.forEach { $0.removeFromParentNode() }
+                staticLabelHandles.removeAll()
+                previewLabelHandles.removeAll()
                 lastStaticKey = nil
             }
             return
@@ -774,9 +873,10 @@ private final class MeasurementSceneRenderer {
             || (mode.maximumPoints.map { points.count >= $0 } ?? false)
         let appending = selected == nil && target != nil && !points.isEmpty && !complete
 
-        // Rebuild placed dots & solid segments only when static state changes.
+        // Rebuild placed dots, solid segments, badges, and solid segment labels only when static state changes.
         let staticKey = StaticKey(
             mode: mode,
+            unit: unit,
             points: points,
             selectedPointIndex: selected,
             replacing: replacing,
@@ -799,22 +899,49 @@ private final class MeasurementSceneRenderer {
                 replacingSelected: replacing ? selected : nil,
                 material: solidMat
             )
+            rebuildStaticLabels(
+                mode: mode,
+                unit: unit,
+                points: points,
+                selected: selected,
+                replacingSelected: replacing ? selected : nil,
+                tracking: tracking
+            )
         }
 
-        // Update preview/moving segments every frame.
+        // Update preview/moving segments & preview distance labels every frame.
         previewSegmentsNode.childNodes.forEach { $0.removeFromParentNode() }
+        var previewLabelEntries: [LabelEntry] = []
         if replacing, let sel = selected {
             let step = (mode == .distance) ? 2 : 1
             var index = 0
             while index < points.count - 1 {
                 if sel == index || sel == index + 1 {
+                    let a = effectivePoints[index]
+                    let b = effectivePoints[index + 1]
                     addCylinder(
-                        from: effectivePoints[index],
-                        to: effectivePoints[index + 1],
+                        from: a,
+                        to: b,
                         radius: 0.0020,
                         material: previewMat,
                         to: previewSegmentsNode
                     )
+                    if mode == .distance || mode == .path {
+                        let dist = distance3D(a, b)
+                        if dist.isFinite, dist > 0.0005 {
+                            previewLabelEntries.append(
+                                LabelEntry(
+                                    key: LabelStyleKey(
+                                        text: formatDistance(dist, unit: unit),
+                                        isHighlighted: tracking,
+                                        isPreview: true,
+                                        isBadge: false
+                                    ),
+                                    position: Self.midpoint(a, b)
+                                )
+                            )
+                        }
+                    }
                 }
                 index += step
             }
@@ -838,13 +965,30 @@ private final class MeasurementSceneRenderer {
                 )
             }
             if appending, let tgt = target {
+                let start = points[points.count - 1]
                 addCylinder(
-                    from: points[points.count - 1],
+                    from: start,
                     to: tgt,
                     radius: 0.0018,
                     material: previewMat,
                     to: previewSegmentsNode
                 )
+                if mode == .distance || mode == .path {
+                    let dist = distance3D(start, tgt)
+                    if dist.isFinite, dist > 0.0005 {
+                        previewLabelEntries.append(
+                            LabelEntry(
+                                key: LabelStyleKey(
+                                    text: formatDistance(dist, unit: unit),
+                                    isHighlighted: tracking,
+                                    isPreview: true,
+                                    isBadge: false
+                                ),
+                                position: Self.midpoint(start, tgt)
+                            )
+                        )
+                    }
+                }
                 if mode == .area && points.count >= 2 {
                     addCylinder(
                         from: tgt,
@@ -857,6 +1001,14 @@ private final class MeasurementSceneRenderer {
                 effectivePoints.append(tgt)
             }
         }
+
+        syncLabelHandles(
+            entries: previewLabelEntries,
+            handles: &previewLabelHandles,
+            parent: previewLabelsNode
+        )
+
+        updateLabelScales(cameraPosition: cameraPosition)
 
         // Update area fill mesh.
         if mode == .area && effectivePoints.count >= 3 {
@@ -1004,6 +1156,201 @@ private final class MeasurementSceneRenderer {
         mat.readsFromDepthBuffer = false
         mat.writesToDepthBuffer = false
         return mat
+    }
+
+    private func rebuildStaticLabels(
+        mode: MeasurementMode,
+        unit: DistanceUnit,
+        points: [Point3D],
+        selected: Int?,
+        replacingSelected: Int?,
+        tracking: Bool
+    ) {
+        var entries: [LabelEntry] = []
+        entries.reserveCapacity(points.count * 2)
+
+        for (index, pt) in points.enumerated() {
+            let pos = SIMD3<Float>(Float(pt.x), Float(pt.y), Float(pt.z)) + SIMD3<Float>(0, 0.022, 0)
+            entries.append(
+                LabelEntry(
+                    key: LabelStyleKey(
+                        text: "\(index + 1)",
+                        isHighlighted: selected == index,
+                        isPreview: false,
+                        isBadge: true
+                    ),
+                    position: pos
+                )
+            )
+        }
+
+        if mode == .distance || mode == .path {
+            let step = (mode == .distance) ? 2 : 1
+            var index = 0
+            while index < points.count - 1 {
+                let skip = replacingSelected.map { $0 == index || $0 == index + 1 } ?? false
+                if !skip {
+                    let a = points[index]
+                    let b = points[index + 1]
+                    let dist = distance3D(a, b)
+                    if dist.isFinite, dist > 0.0005 {
+                        entries.append(
+                            LabelEntry(
+                                key: LabelStyleKey(
+                                    text: formatDistance(dist, unit: unit),
+                                    isHighlighted: tracking,
+                                    isPreview: false,
+                                    isBadge: false
+                                ),
+                                position: Self.midpoint(a, b)
+                            )
+                        )
+                    }
+                }
+                index += step
+            }
+        }
+
+        syncLabelHandles(entries: entries, handles: &staticLabelHandles, parent: staticLabelsNode)
+    }
+
+    private func syncLabelHandles(
+        entries: [LabelEntry],
+        handles: inout [LabelNodeHandle],
+        parent: SCNNode
+    ) {
+        for (index, entry) in entries.enumerated() {
+            let cached = cachedLabel(for: entry.key)
+            if index < handles.count, handles[index].isBadge == entry.key.isBadge {
+                handles[index].update(key: entry.key, cached: cached)
+                handles[index].node.simdPosition = entry.position
+            } else {
+                let handle = LabelNodeHandle(key: entry.key, cached: cached)
+                handle.node.simdPosition = entry.position
+                if index < handles.count {
+                    handles[index].node.removeFromParentNode()
+                    handles[index] = handle
+                } else {
+                    handles.append(handle)
+                }
+                parent.addChildNode(handle.node)
+            }
+        }
+        while handles.count > entries.count {
+            handles.removeLast().node.removeFromParentNode()
+        }
+    }
+
+    private func updateLabelScales(cameraPosition: SIMD3<Float>?) {
+        let defaultScale: Float = 0.036
+        func apply(to handles: [LabelNodeHandle]) {
+            for handle in handles {
+                let base: Float
+                if let cameraPosition {
+                    let dist = simd_length(handle.node.simdPosition - cameraPosition)
+                    base = min(max(dist * 0.045, 0.015), 0.14)
+                } else {
+                    base = defaultScale
+                }
+                let s = handle.isBadge ? base * 0.72 : base
+                handle.node.simdScale = SIMD3<Float>(repeating: s)
+            }
+        }
+        apply(to: staticLabelHandles)
+        apply(to: previewLabelHandles)
+    }
+
+    private func cachedLabel(for key: LabelStyleKey) -> CachedLabel {
+        if let existing = labelCache[key] {
+            return existing
+        }
+        if labelCache.count > 128 {
+            labelCache.removeAll(keepingCapacity: true)
+        }
+        let image = makeLabelImage(
+            text: key.text,
+            isHighlighted: key.isHighlighted,
+            isPreview: key.isPreview,
+            isBadge: key.isBadge
+        )
+        let size = image.size
+        let aspect = size.height > 0 ? max(size.width / size.height, 1.0) : 1.0
+        let cached = CachedLabel(image: image, aspectRatio: aspect)
+        labelCache[key] = cached
+        return cached
+    }
+
+    private func makeLabelImage(
+        text: String,
+        isHighlighted: Bool,
+        isPreview: Bool,
+        isBadge: Bool
+    ) -> UIImage {
+        let font: UIFont = isBadge
+            ? .monospacedDigitSystemFont(ofSize: 13, weight: .bold)
+            : .monospacedDigitSystemFont(ofSize: 15, weight: .semibold)
+        let textColor: UIColor = {
+            if isBadge {
+                return isHighlighted ? inkColor : .white
+            }
+            return isHighlighted ? limeColor : .white.withAlphaComponent(0.92)
+        }()
+
+        let attrs: [NSAttributedString.Key: Any] = [
+            .font: font,
+            .foregroundColor: textColor,
+        ]
+        let textSize = (text as NSString).size(withAttributes: attrs)
+        let horizontalPadding: CGFloat = isBadge ? 7 : 11
+        let verticalPadding: CGFloat = isBadge ? 4 : 6
+        let height = ceil(textSize.height + verticalPadding * 2)
+        let width = isBadge
+            ? max(height, ceil(textSize.width + horizontalPadding * 2))
+            : max(height * 1.4, ceil(textSize.width + horizontalPadding * 2))
+        let canvasSize = CGSize(width: width, height: height)
+
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 3.0
+        format.opaque = false
+        return UIGraphicsImageRenderer(size: canvasSize, format: format).image { _ in
+            let rect = CGRect(origin: .zero, size: canvasSize).insetBy(dx: 1, dy: 1)
+            let path = UIBezierPath(roundedRect: rect, cornerRadius: rect.height / 2)
+
+            let fillColor: UIColor = {
+                if isBadge {
+                    return isHighlighted ? limeColor : inkColor.withAlphaComponent(0.86)
+                }
+                return inkColor.withAlphaComponent(isPreview ? 0.78 : 0.88)
+            }()
+            fillColor.setFill()
+            path.fill()
+
+            let strokeColor: UIColor = {
+                if isBadge {
+                    return isHighlighted ? inkColor.withAlphaComponent(0.35) : UIColor.white.withAlphaComponent(0.34)
+                }
+                return isHighlighted
+                    ? limeColor.withAlphaComponent(isPreview ? 0.55 : 0.38)
+                    : UIColor.white.withAlphaComponent(0.24)
+            }()
+            strokeColor.setStroke()
+            path.lineWidth = isPreview ? 1.25 : 1.0
+            path.stroke()
+
+            let textOrigin = CGPoint(
+                x: (canvasSize.width - textSize.width) / 2,
+                y: (canvasSize.height - textSize.height) / 2
+            )
+            (text as NSString).draw(at: textOrigin, withAttributes: attrs)
+        }
+    }
+
+    private static func midpoint(_ a: Point3D, _ b: Point3D) -> SIMD3<Float> {
+        SIMD3<Float>(
+            Float((a.x + b.x) * 0.5),
+            Float((a.y + b.y) * 0.5),
+            Float((a.z + b.z) * 0.5)
+        )
     }
 }
 

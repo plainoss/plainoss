@@ -39,7 +39,10 @@ public final class RulerViewModel {
     }
 
     public var unit: DistanceUnit {
-        didSet { store.unit = unit }
+        didSet {
+            store.unit = unit
+            ar.unit = unit
+        }
     }
 
     public var angleUnit: AngleUnit {
@@ -130,6 +133,7 @@ public final class RulerViewModel {
         self.developerTools = developerTools ?? false
         #endif
         self.unit = resolvedStore.unit
+        self.ar.unit = resolvedStore.unit
         self.angleUnit = resolvedStore.angleUnit
         self.history = resolvedStore.loadHistory()
         self.historyLimit = resolvedStore.historyLimit

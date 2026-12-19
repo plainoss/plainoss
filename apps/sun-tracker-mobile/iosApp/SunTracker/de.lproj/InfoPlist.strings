@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Sun Tracker";
+"NSCameraUsageDescription" = "Die AR-Ansicht zeichnet den Sonnenverlauf über das Kamerabild. Nichts wird aufgenommen oder gespeichert.";
+"NSLocationWhenInUseUsageDescription" = "Dein Standort wird verwendet, um den Sonnenstand für deinen Ort zu berechnen. Er bleibt auf diesem Gerät.";
+"NSMotionUsageDescription" = "Die AR-Ansicht nutzt die Bewegungssensoren, um zu erkennen, wohin das Handy zeigt.";

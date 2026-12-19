@@ -2,14 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Time-sensitive alerts break through Focus; APNs & Universal Links support lock-screen wakeups. -->
+	<!-- Alerts break through Focus. Critical Alerts need Apple's approval; apply later (see the plan). -->
 	<key>com.apple.developer.usernotifications.time-sensitive</key>
 	<true/>
-	<key>aps-environment</key>
-	<string>development</string>
-	<key>com.apple.developer.associated-domains</key>
-	<array>
-		<string>applinks:babymonitor.plainoss.app</string>
-	</array>
 </dict>
 </plist>

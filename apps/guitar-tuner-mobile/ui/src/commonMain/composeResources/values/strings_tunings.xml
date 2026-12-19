@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tunings sheet -->
+    <string name="tuning_title">Tuning</string>
+    <string name="instrument_guitar">Guitar</string>
+    <string name="instrument_bass">Bass</string>
+    <string name="instrument_ukulele">Ukulele</string>
+    <string name="your_tunings">Your tunings</string>
+    <!-- Heading of the recently used tunings at the top of the tuning sheet -->
+    <string name="recent_tunings">Recent</string>
+    <string name="new_custom">New custom tuning</string>
+    <!-- %1$s tuning name -->
+    <string name="delete_tuning">Delete %1$s</string>
+
+    <!-- Preset tuning names -->
+    <string name="tuning_std">Standard</string>
+    <string name="tuning_dropd">Drop D</string>
+    <string name="tuning_half">Half step down</string>
+    <string name="tuning_dstd">D standard</string>
+    <string name="tuning_dropc">Drop C</string>
+    <string name="tuning_dadgad">DADGAD</string>
+    <string name="tuning_openg">Open G</string>
+    <string name="tuning_opend">Open D</string>
+    <string name="tuning_opene">Open E</string>
+    <string name="tuning_openc">Open C</string>
+    <string name="tuning_std7">7-string standard</string>
+    <string name="tuning_bass4">Standard 4-string</string>
+    <string name="tuning_bass5">Standard 5-string</string>
+    <string name="tuning_bass6">Standard 6-string</string>
+    <string name="tuning_bassdropd">Drop D</string>
+    <string name="tuning_basshalf">Half step down</string>
+    <string name="tuning_uke">Standard (high G)</string>
+    <string name="tuning_ukelow">Low G</string>
+    <string name="tuning_ukeD">D tuning</string>
+    <string name="tuning_ukebari">Baritone</string>
+
+    <!-- Custom tuning editor -->
+    <string name="custom_title">New tuning</string>
+    <string name="custom_name">Name</string>
+    <string name="custom_name_default">My tuning</string>
+    <string name="custom_strings">Strings, low to high</string>
+    <string name="custom_string_count">Number of strings</string>
+    <string name="custom_fewer">Remove a string</string>
+    <string name="custom_more">Add a string</string>
+    <!-- %1$d string number -->
+    <string name="custom_string">String %1$d</string>
+    <string name="custom_lower">Lower string %1$d</string>
+    <string name="custom_raise">Raise string %1$d</string>
+    <string name="custom_play">Play string %1$d</string>
+</resources>

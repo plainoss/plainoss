@@ -1,0 +1,3 @@
+"NSMicrophoneUsageDescription" = "Điện thoại phòng bé nghe bé để có thể cảnh báo bạn. Trên điện thoại của bố mẹ, micrô chỉ được dùng khi bạn giữ nút “Nói”.";
+"NSCameraUsageDescription" = "Camera dùng để quét mã QR ghép nối, và trên điện thoại phòng bé, camera cho bạn thấy bé khi bố mẹ đang xem.";
+"NSLocalNetworkUsageDescription" = "Baby Monitor kết nối trực tiếp hai điện thoại khi chúng dùng chung một mạng Wi-Fi.";

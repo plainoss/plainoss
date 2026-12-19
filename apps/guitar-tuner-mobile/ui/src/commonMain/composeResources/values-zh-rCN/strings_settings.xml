@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">设置</string>
+    <string name="back">返回</string>
+    <string name="save">保存</string>
+    <string name="done">完成</string>
+    <string name="ref_title">参考音</string>
+    <string name="ref_body">点按一根弦听它的音，再用耳朵对准。</string>
+    <string name="ref_use_mic">改用麦克风</string>
+    <string name="ref_hint">在调音界面长按一根弦即可听到它的音。</string>
+    <string name="set_a4">标准音高</string>
+    <string name="set_a4_desc">与钢琴或乐队保持一致。440 Hz 为标准，432 和 442 也很常用。</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">降低标准音高</string>
+    <string name="set_a4_raise">提高标准音高</string>
+    <string name="set_display">显示方式</string>
+    <string name="set_display_desc">表盘适合日常调音，频闪适合精细调校，全屏适合远距离查看，轨迹可查看音高随时间的变化。</string>
+    <string name="style_dial">表盘</string>
+    <string name="style_strobe">频闪</string>
+    <string name="style_field">全屏</string>
+    <string name="style_trace">轨迹</string>
+    <string name="set_precision">精度</string>
+    <string name="set_precision_desc">偏差多小算调准。±3 音分适合大多数人；精细调校用 ±1。</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">调准后自动切到下一根弦</string>
+    <string name="set_advance_desc">在“选弦”模式下。</string>
+    <string name="set_haptics">调准时振动</string>
+    <string name="set_lock_sound">调准时播放提示音</string>
+    <string name="set_keep_on">调音时保持屏幕常亮</string>
+    <string name="set_tone">参考音色</string>
+    <string name="tone_pluck">拨弦</string>
+    <string name="tone_sine">纯音</string>
+    <string name="set_naming">音名</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">Do Re Mi</string>
+    <string name="set_left">左手琴头</string>
+    <string name="set_theme">主题</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_black">纯黑</string>
+    <string name="about">Plain Tuner · 无广告 · 无跟踪 · 开源</string>
+</resources>

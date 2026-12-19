@@ -2,6 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<!-- Compose Multiplatform requires it to draw at 120 Hz on ProMotion iPhones. -->
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
@@ -14,6 +15,7 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<!-- The languages of the shared Compose strings (ui/src/commonMain/composeResources). -->
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>en</string>
@@ -55,7 +57,7 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Your location is used to compute where the sun is for the place you are. It stays on this device.</string>
 	<key>NSMotionUsageDescription</key>
-	<string>The AR view uses the motion sensors to know where this device is pointing.</string>
+	<string>The AR view uses the motion sensors to know where the phone is pointing.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

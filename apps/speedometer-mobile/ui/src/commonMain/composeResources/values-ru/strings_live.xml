@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live screen: top bar -->
+
+    <!-- GPS status pill while waiting for a fix. -->
+    <string name="gps_searching">Поиск</string>
+    <!-- GPS status pill while waiting for a fix. %1$s: satellites used, %2$s: satellites in view, e.g. "Searching · 4 of 11". -->
+    <string name="gps_searching_sats">Поиск · %1$s из %2$s</string>
+    <!-- GPS status pill with a good fix. %1$s: accuracy in metres, e.g. "GPS ±5 m". -->
+    <string name="gps_good">GPS ±%1$s м</string>
+    <!-- GPS status pill with an imprecise fix. %1$s: accuracy in metres. -->
+    <string name="gps_weak">Слабый GPS ±%1$s м</string>
+    <!-- GPS status pill when location is switched off in system settings. -->
+    <string name="gps_off">Геолокация выкл.</string>
+    <!-- Line under the speed when fixes stopped arriving (tunnel, indoors). -->
+    <string name="gps_signal_lost">Сигнал GPS потерян</string>
+    <!-- Line under the speed before the first fix. -->
+    <string name="gps_finding">Поиск спутников…</string>
+    <!-- Button under the speed when location is switched off; opens system location settings. -->
+    <string name="gps_turn_on">Включить геолокацию</string>
+    <!-- Screen reader label of the unit chip. %1$s: current unit, e.g. "km/h". -->
+    <string name="unit_chip_description">Единицы: %1$s. Изменить единицы.</string>
+    <!-- Screen reader label of the small vibration icon shown when the speed alert vibrates. -->
+    <string name="alert_indicator_vibrate">Оповещение с вибрацией</string>
+    <!-- Screen reader label of the small bell icon shown when the speed alert chimes. -->
+    <string name="alert_indicator_chime">Оповещение со звуком</string>
+
+    <!-- Live screen: gauge -->
+
+    <!-- Screen reader label of the gauge area. -->
+    <string name="gauge_description">Спидометр. Смахните в сторону, чтобы сменить вид, удерживайте, чтобы задать оповещение о скорости, смахните вверх для статистики.</string>
+    <!-- Screen reader action on the gauge. -->
+    <string name="gauge_set_alert">Задать оповещение о скорости</string>
+    <!-- Screen reader action on the gauge and the Stats handle. -->
+    <string name="gauge_show_stats">Показать статистику</string>
+    <!-- Gauge style names (settings and page dots). "Numeral" is giant digits. -->
+    <string name="gauge_numeral">Цифры</string>
+    <!-- Analog 270° dial gauge. -->
+    <string name="gauge_dial">Стрелка</string>
+    <!-- Aircraft-style vertical speed tape. -->
+    <string name="gauge_tape">Лента</string>
+    <!-- Calm colour glow that warms up near the limit. -->
+    <string name="gauge_ambient">Фон</string>
+    <!-- Screen reader label of a page dot. %1$s: gauge style name. -->
+    <string name="gauge_dot_description">Вид «%1$s»</string>
+    <!-- Label above the limit mark on the speed bar. %1$s: limit number. Short, upper case where the script has case. -->
+    <string name="limit_label">ЛИМИТ %1$s</string>
+    <!-- Red tag while over the speed alert limit. %1$s: how many units over, e.g. "+7 over". -->
+    <string name="over_by">+%1$s сверх</string>
+    <!-- Screen reader label of the speed bar while the alert is off. -->
+    <string name="limit_bar_off_description">Оповещение о скорости выключено. Задать оповещение.</string>
+    <!-- Screen reader label of the speed bar. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="limit_bar_description">Оповещение о скорости: %1$s. Изменить оповещение.</string>
+    <!-- Hint after tapping the screen in "Speed only" mode. -->
+    <string name="speed_only_hint">Смахните вверх для статистики и кнопок</string>
+    <!-- Spoken when the speed goes over the alert limit. %1$s: spoken speed, %2$s: spoken limit. -->
+    <string name="speak_over_limit">Превышение. %1$s, лимит %2$s.</string>
+    <!-- Spoken when no GPS speed is available. -->
+    <string name="speak_no_speed">Нет скорости GPS</string>
+
+    <!-- Live screen: bottom actions -->
+
+    <!-- Main button: shows the speed in a small display over other apps. Keep "Float" short; it is the feature name. -->
+    <string name="float_title">Float</string>
+    <!-- Subtitle of the Float button. -->
+    <string name="float_subtitle">Поверх приложений</string>
+    <!-- Subtitle of the Float button while Float is shown. -->
+    <string name="float_running">Работает</string>
+    <string name="float_description">Float: скорость поверх других приложений</string>
+    <!-- Head-up display button: mirrored speed to reflect in the windshield. Keep it very short. -->
+    <string name="hud_title">HUD</string>
+    <string name="hud_description">HUD: отзеркаленная скорость для лобового стекла</string>
+    <!-- Trip button while no trip records. -->
+    <string name="trip_start">Начать поездку</string>
+    <!-- Trip button title while a trip records. -->
+    <string name="trip_title">Поездка</string>
+    <!-- Badge on the Trip button when trips start automatically. Very short. -->
+    <string name="trip_auto_badge">Авто</string>
+    <!-- Trip button subtitle while idle. -->
+    <string name="trip_tap_to_record">Нажмите для записи</string>
+    <!-- Trip button subtitle while idle with automatic trips on. -->
+    <string name="trip_starts_when_moving">Начнётся при движении</string>
+    <!-- Trip button subtitle while paused. %1$s: distance so far, e.g. "3.4 km". -->
+    <string name="trip_paused_distance">Пауза · %1$s</string>
+    <!-- Screen reader label of the Trip button while idle. -->
+    <string name="trip_start_description">Начать запись поездки</string>
+    <!-- Screen reader label of the Trip button while recording. %1$s: distance so far. -->
+    <string name="trip_stop_description">Остановить поездку, записано %1$s</string>
+    <!-- Short message after a trip starts. -->
+    <string name="trip_started">Запись поездки начата</string>
+    <!-- Handle at the bottom that opens the stats sheet. -->
+    <string name="stats_handle">Статистика</string>
+
+    <!-- Stats sheet -->
+
+    <string name="stats_title">Эта поездка</string>
+    <!-- Badges next to the stats title: trip started automatically / recording / paused / not recording. Very short. -->
+    <string name="stats_badge_auto">Авто</string>
+    <string name="stats_badge_recording">Запись</string>
+    <string name="stats_badge_paused">Пауза</string>
+    <string name="stats_badge_off">Выкл.</string>
+    <!-- Opens the list of saved trips. -->
+    <string name="stats_history">История</string>
+    <string name="stats_settings">Настройки</string>
+    <string name="stats_last_90s">Последние 90 секунд</string>
+    <!-- %1$s: limit with unit, e.g. "limit 80 km/h". -->
+    <string name="stats_limit">лимит %1$s</string>
+    <!-- Screen reader label of the sparkline. %1$s: highest speed in the last 90 seconds, with unit. -->
+    <string name="sparkline_description">Скорость за последние 90 секунд, пик %1$s</string>
+    <!-- Max speed tile; "hold" tells the user a long-press resets it. -->
+    <string name="stats_max_hold">Макс. · удерж.</string>
+    <!-- Screen reader action that resets the max speed. -->
+    <string name="stats_reset_max">Сбросить максимум</string>
+    <string name="stats_max">Макс.</string>
+    <!-- Moving average speed, long label. -->
+    <string name="stats_average">Средняя</string>
+    <!-- Moving average speed, short label for the landscape side panel. -->
+    <string name="stats_avg">Сред.</string>
+    <string name="stats_distance">Расстояние</string>
+    <string name="stats_moving_time">Время в движении</string>
+    <!-- Moving time, short label for the landscape side panel. -->
+    <string name="stats_moving">В движении</string>
+    <string name="stats_altitude">Высота</string>
+    <string name="stats_heading">Курс</string>
+    <!-- Lifetime distance; it is never reset. -->
+    <string name="stats_odometer">Одометр · не сбрасывается</string>
+    <string name="stats_speed_only">Только скорость</string>
+    <string name="stats_speed_only_summary">Скрыть всё, кроме цифр</string>
+
+    <!-- Speed alert sheet -->
+
+    <string name="alert_title">Оповещение о скорости</string>
+    <!-- Shown instead of the limit number while the alert is off. -->
+    <string name="alert_off">Выкл.</string>
+    <!-- Screen reader label of the ruler dial. -->
+    <string name="alert_ruler">Ограничение скорости</string>
+    <string name="alert_lower">Уменьшить лимит на 1</string>
+    <string name="alert_raise">Увеличить лимит на 1</string>
+    <!-- Hint under the ruler dial: it moves in steps of 1 and settles on nearby multiples of 5. -->
+    <string name="alert_hint">Двигайте линейку · шаг 1, останавливается на кратных 5</string>
+    <string name="alert_vibrate">Вибрация</string>
+    <string name="alert_vibrate_summary">Два коротких импульса при превышении</string>
+    <string name="alert_chime">Звук</string>
+    <string name="alert_chime_summary">Мягкий сигнал, слышен поверх музыки</string>
+
+    <!-- Location permission, shown in place over a preview of the speed -->
+
+    <string name="location_intro">Ваша скорость по GPS.\nДанные не покидают телефон.</string>
+    <string name="location_allow">Разрешить геолокацию</string>
+    <string name="location_fine_print">Бесплатно и с открытым кодом · Без рекламы · Без аккаунта</string>
+    <string name="location_denied_title">Для скорости нужна геолокация</string>
+    <string name="location_denied_text">Speedometer определяет скорость по GPS, поэтому без геолокации ему нечего показать. Ваше местоположение никогда не покидает этот телефон.</string>
+    <string name="location_approximate_title">Нужна точная геолокация</string>
+    <string name="location_approximate_text">Приблизительное местоположение точно лишь до нескольких километров, этого мало для измерения скорости. Выберите «Точное», когда Android спросит.</string>
+
+    <!-- Live screen: Tape and Ambient gauges -->
+
+    <!-- Tape gauge: label over the speed predicted 10 seconds ahead. Very short; shown upper case. -->
+    <string name="tape_in_10_s">Через 10 с</string>
+    <!-- Tape gauge: label over the speed alert limit value. Very short; shown upper case. -->
+    <string name="tape_limit">Лимит</string>
+    <!-- Tape gauge: label over the altitude tape. %1$s: length unit symbol, e.g. "m" or "ft". Very short; shown upper case. -->
+    <string name="tape_altitude">Выс. · %1$s</string>
+    <!-- Screen reader label of the heading strip. %1$s: heading such as "284° W". -->
+    <string name="gauge_heading_description">Курс %1$s</string>
+    <!-- Screen reader label of the altitude readout. %1$s: altitude with unit such as "412 m". -->
+    <string name="gauge_altitude_description">Высота %1$s</string>
+    <!-- Ambient gauge: line under the speed when it equals the alert limit. -->
+    <string name="ambient_at_limit">На пределе</string>
+    <!-- Ambient gauge: line under the speed. %1$s: how many units (km/h, mph or knots) under the alert limit. -->
+    <plurals name="ambient_under_limit">
+        <item quantity="one">на %1$s ниже лимита</item>
+        <item quantity="few">на %1$s ниже лимита</item>
+        <item quantity="many">на %1$s ниже лимита</item>
+        <item quantity="other">на %1$s ниже лимита</item>
+    </plurals>
+    <!-- Ambient gauge: line under the speed. %1$s: how many units over the alert limit. -->
+    <plurals name="ambient_over_limit">
+        <item quantity="one">на %1$s выше лимита</item>
+        <item quantity="few">на %1$s выше лимита</item>
+        <item quantity="many">на %1$s выше лимита</item>
+        <item quantity="other">на %1$s выше лимита</item>
+    </plurals>
+    <!-- Line under the speed before the first fix. %1$s: satellites used, %2$s: satellites in view, e.g. "Finding satellites · 4 of 11". -->
+    <string name="gps_finding_sats">Поиск спутников · %1$s из %2$s</string>
+</resources>

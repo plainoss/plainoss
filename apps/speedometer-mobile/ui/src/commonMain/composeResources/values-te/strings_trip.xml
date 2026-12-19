@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Trip summary (after stopping a trip) -->
+
+    <!-- Title of the summary right after a trip ends. -->
+    <string name="summary_title_new">ట్రిప్ పూర్తయింది</string>
+    <!-- Title of a trip opened from history, or one that was saved automatically. -->
+    <string name="summary_title">ట్రిప్</string>
+    <string name="summary_distance">దూరం</string>
+    <!-- Time from start to end, without manual pauses. -->
+    <string name="summary_duration">వ్యవధి</string>
+    <!-- Time spent actually moving (stops at lights are not counted). -->
+    <string name="summary_moving">కదిలిన సమయం</string>
+    <string name="summary_average">సగటు</string>
+    <string name="summary_max">గరిష్ఠం</string>
+    <!-- Lowest to highest altitude of the trip, e.g. "412–530 m". -->
+    <string name="summary_altitude">ఎత్తు</string>
+    <!-- Altitude range value. %1$s: lowest, %2$s: highest, %3$s: unit symbol such as "m". -->
+    <string name="summary_altitude_range">%1$s–%2$s %3$s</string>
+    <!-- Line under the stats when the speed alert was exceeded. %1$s: total time over the limit, e.g. "3:12". -->
+    <string name="summary_over_limit_time">%1$s పాటు పరిమితి దాటింది</string>
+    <!-- Keeps the trip in the on-device history. -->
+    <string name="summary_save">సేవ్ చేయండి</string>
+    <!-- Throws the trip away (asks first). -->
+    <string name="summary_discard">విస్మరించండి</string>
+    <!-- Removes a saved trip (asks first). -->
+    <string name="summary_delete">తొలగించండి</string>
+    <!-- Keeps the trip after the user pressed Discard or Delete. -->
+    <string name="summary_keep">ఉంచండి</string>
+    <!-- Title of the in-screen confirmation before discarding a just finished trip. -->
+    <string name="summary_discard_title">ఈ ట్రిప్‌ను విస్మరించాలా?</string>
+    <!-- Title of the in-screen confirmation before deleting a saved trip. -->
+    <string name="summary_delete_title">ఈ ట్రిప్‌ను తొలగించాలా?</string>
+    <!-- Body of the discard/delete confirmation. -->
+    <string name="summary_confirm_body">ఇది ఈ ఫోన్ నుండి తొలగించబడుతుంది. దీన్ని రద్దు చేయడం సాధ్యం కాదు.</string>
+    <!-- Subtitle part for a trip that was saved automatically (ended from the notification or after a long stop). -->
+    <string name="summary_saved">సేవ్ చేయబడింది</string>
+    <!-- Title of the hint shown when the trip is too short to be worth keeping. -->
+    <string name="summary_trivial_title">చాలా చిన్న ట్రిప్</string>
+    <!-- Body of the short-trip hint. -->
+    <string name="summary_trivial_body">50 మీ. లేదా 10 సెకన్ల కదలిక కంటే తక్కువ. దీన్ని ఉంచాల్సిన అవసరం బహుశా లేదు.</string>
+    <!-- Shown on the summary when the "Save trip history" setting is off. -->
+    <string name="summary_history_off">ట్రిప్ చరిత్ర ఆఫ్‌లో ఉంది, కాబట్టి ఈ ట్రిప్ ఉంచబడదు.</string>
+    <!-- Footer under the trip summary. -->
+    <string name="summary_on_device">ఈ ఫోన్‌లో మాత్రమే స్టోర్ చేయబడింది</string>
+    <!-- Shown when a trip from history could not be found (deleted elsewhere). -->
+    <string name="trip_not_found">ఈ ట్రిప్ ఇప్పుడు ఈ ఫోన్‌లో లేదు.</string>
+
+    <!-- Trip chart -->
+
+    <!-- Chart legend: the speed line. -->
+    <string name="chart_legend_speed">వేగం</string>
+    <!-- Chart legend: shaded band between the slowest and fastest speed in each moment. -->
+    <string name="chart_legend_range">పరిధి</string>
+    <!-- Chart legend: red shading where the speed alert was exceeded. -->
+    <string name="chart_legend_over">పరిమితి దాటింది</string>
+    <!-- Chart legend: dashed line at the speed alert limit. -->
+    <string name="chart_legend_limit">పరిమితి</string>
+    <!-- Label at the top speed marker on the chart. %1$s: speed number. -->
+    <string name="chart_max">గరిష్ఠం %1$s</string>
+    <!-- Label at the dashed limit line on the chart. %1$s: limit number. -->
+    <string name="chart_limit">పరిమితి %1$s</string>
+    <!-- Screen reader description of the chart. %1$s: top speed with unit, %2$s: time into the trip such as "12:30". -->
+    <string name="chart_description">సమయంతో వేగం. గరిష్ఠ వేగం %1$s, ట్రిప్ ప్రారంభమైన %2$s తర్వాత.</string>
+    <!-- Appended to the chart description. %1$s: time over the limit such as "3:12". -->
+    <string name="chart_description_over">%1$s పాటు పరిమితి దాటింది.</string>
+    <!-- Shown instead of the chart when the trip has no speed samples. -->
+    <string name="chart_empty">వేగం ఏదీ రికార్డ్ కాలేదు</string>
+
+    <!-- Trip history -->
+
+    <string name="history_title">చరిత్ర</string>
+    <!-- Under the History title. -->
+    <string name="history_subtitle">ఈ ఫోన్‌లో మాత్రమే · ఖాతా లేదు, క్లౌడ్ లేదు</string>
+    <!-- Empty history: title. -->
+    <string name="history_empty_title">ఇంకా ట్రిప్‌లు లేవు</string>
+    <!-- Empty history: body. -->
+    <string name="history_empty_body">పూర్తయిన ట్రిప్‌లు ఇక్కడ కనిపిస్తాయి. అవి ఈ ఫోన్‌లోనే ఉంటాయి.</string>
+    <!-- Shown in history when the "Save trip history" setting is off. -->
+    <string name="history_off">ట్రిప్ చరిత్ర ఆఫ్‌లో ఉంది. కొత్త ట్రిప్‌లు సేవ్ చేయబడవు.</string>
+    <!-- Button in the History header that deletes every saved trip (asks first). -->
+    <string name="history_delete_all">అన్నీ తొలగించండి</string>
+    <!-- Title of the in-screen confirmation before deleting all trips. %1$d: number of trips. -->
+    <plurals name="history_delete_all_title">
+        <item quantity="one">%1$d ట్రిప్‌ను తొలగించాలా?</item>
+        <item quantity="other">మొత్తం %1$d ట్రిప్‌లను తొలగించాలా?</item>
+    </plurals>
+    <!-- Small label under the max speed in a history row. %1$s: speed unit such as "km/h". Shown upper case. -->
+    <string name="history_max_label">గరిష్ఠం %1$s</string>
+    <!-- Second line of a history row. %1$s: distance with unit, %2$s: duration such as "23 min". -->
+    <string name="history_row">%1$s · %2$s</string>
+    <!-- Screen reader label of a history row. %1$s: date and time, %2$s: distance, %3$s: duration, %4$s: max speed with unit. -->
+    <string name="history_row_description">%1$s నాటి ట్రిప్, %2$s, %3$s, గరిష్ఠ వేగం %4$s</string>
+    <!-- Screen reader label of a history row that went over the speed alert. Same placeholders as history_row_description. -->
+    <string name="history_row_description_over">%1$s నాటి ట్రిప్, %2$s, %3$s, గరిష్ఠ వేగం %4$s, పరిమితి దాటింది</string>
+    <!-- Screen reader action on a history row. -->
+    <string name="history_open">ట్రిప్‌ను తెరవండి</string>
+
+    <!-- Dates and short durations -->
+
+    <!-- A date and a time together. %1$s: date such as "Tue, 3 Dec", %2$s: time such as "14:02". -->
+    <string name="trip_date_time">%1$s · %2$s</string>
+    <!-- A time range. %1$s: start time, %2$s: end time. -->
+    <string name="trip_time_range">%1$s–%2$s</string>
+    <!-- Short duration under an hour. %1$s: minutes. -->
+    <string name="duration_minutes">%1$s ని</string>
+    <!-- Short duration of an hour or more. %1$s: hours, %2$s: minutes (two digits). -->
+    <string name="duration_hours_minutes">%1$s గం %2$s ని</string>
+    <!-- Short duration under a minute. %1$s: seconds. -->
+    <string name="duration_seconds">%1$s సె</string>
+</resources>

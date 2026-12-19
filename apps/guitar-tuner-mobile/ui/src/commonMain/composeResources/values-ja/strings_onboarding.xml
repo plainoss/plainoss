@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Plain Tuner</string>
+    <string name="welcome_body">弦を鳴らせば、ペグを回す向きがわかります。</string>
+    <string name="welcome_point_offline">オフラインで使え、アカウント不要</string>
+    <string name="welcome_point_ads">広告は一切なし</string>
+    <string name="welcome_point_private">音はスマートフォン上で解析され、保存も送信もされません</string>
+    <string name="welcome_start">チューニングを始める</string>
+    <string name="welcome_mic_note">次に、マイクへのアクセス許可を求められます。</string>
+    <string name="mic_title">ギターの音を聞くにはマイクが必要です</string>
+    <string name="mic_body">マイクの音はこのスマートフォン上でリアルタイムに解析されます。録音も送信も一切ありません。</string>
+    <string name="mic_allow">マイクを許可</string>
+    <string name="mic_open_settings">設定を開く</string>
+    <string name="mic_blocked_note">このアプリのマイクへのアクセスがオフになっています。システム設定でオンにしてください。</string>
+    <string name="mic_by_ear">耳でチューニングする</string>
+    <string name="mic_unavailable">マイクが使用中か、利用できません。マイクを使う他のアプリを閉じて、もう一度お試しください。</string>
+    <string name="retry">再試行</string>
+</resources>

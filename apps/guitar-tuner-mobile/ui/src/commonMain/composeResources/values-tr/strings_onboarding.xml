@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Plain Tuner</string>
+    <string name="welcome_body">Bir tel çalın. Hangi yöne çevireceğinizi görün.</string>
+    <string name="welcome_point_offline">Çevrimdışı çalışır, hesap gerekmez</string>
+    <string name="welcome_point_ads">Asla reklam yok</string>
+    <string name="welcome_point_private">Ses telefonunuzda analiz edilir; asla saklanmaz veya gönderilmez</string>
+    <string name="welcome_start">Akort etmeye başla</string>
+    <string name="welcome_mic_note">Şimdi telefonunuz mikrofon izni isteyecek.</string>
+    <string name="mic_title">Akort aletinin gitarınızı duyması gerekiyor</string>
+    <string name="mic_body">Mikrofon sesi bu telefonda anlık olarak analiz edilir. Hiçbir şey kaydedilmez veya bir yere gönderilmez.</string>
+    <string name="mic_allow">Mikrofona izin ver</string>
+    <string name="mic_open_settings">Ayarları aç</string>
+    <string name="mic_blocked_note">Bu uygulama için mikrofon erişimi kapalı. Sistem ayarlarından açın.</string>
+    <string name="mic_by_ear">Kulakla akort et</string>
+    <string name="mic_unavailable">Mikrofon meşgul veya kullanılamıyor. Mikrofonu kullanan diğer uygulamaları kapatıp tekrar deneyin.</string>
+    <string name="retry">Tekrar dene</string>
+</resources>

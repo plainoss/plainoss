@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "HUD" (head-up display) is the windshield mode: the phone lies under the windshield and
+         the glass reflects the mirrored speed. Keep "HUD" short; it is also a button label. -->
+
+    <!-- One-time hint, first line. Explains why the digits look backwards. -->
+    <string name="hud_hint_title">ہندسے الٹے ہیں تاکہ شیشے میں درست پڑھے جائیں</string>
+    <!-- One-time hint, second line. -->
+    <string name="hud_hint_text">فون کو ونڈ اسکرین کے نیچے سیدھا رکھیں · سیدھا کرنے کے لیے دو بار تھپتھپائیں</string>
+    <!-- Toggle button. Shown as "Mirror: on" / "Mirror: off". -->
+    <string name="hud_mirror_on">آئینہ: آن</string>
+    <string name="hud_mirror_off">آئینہ: آف</string>
+    <!-- Screen reader name of the mirror toggle. -->
+    <string name="hud_mirror">ہندسے الٹائیں</string>
+    <!-- Button that leaves the HUD. -->
+    <string name="hud_exit">HUD سے باہر نکلیں</string>
+    <!-- Short message after a double-tap turned mirroring on. -->
+    <string name="hud_mirrored">ونڈ اسکرین کے لیے الٹا دیا گیا</string>
+    <!-- Short message after a double-tap turned mirroring off. -->
+    <string name="hud_unmirrored">آئینہ آف · براہ راست پڑھنے کے لیے</string>
+    <!-- Screen reader label of the HUD area. -->
+    <string name="hud_area_description">ونڈ اسکرین HUD۔ کنٹرولز دکھانے کے لیے تھپتھپائیں۔</string>
+    <!-- Screen reader hint for tapping the HUD area. -->
+    <string name="hud_action_controls">HUD کنٹرولز دکھائیں</string>
+    <!-- Screen reader action that flips the mirroring (same as a double-tap). -->
+    <string name="hud_action_flip">آئینہ پلٹیں</string>
+</resources>

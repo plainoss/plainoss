@@ -200,16 +200,9 @@ object SpeedActions {
         return state.copy(trip = trip, autoStartArmed = false)
     }
 
-    /** Tap or long-press on Max. */
+    /** Long-press on Max. */
     fun resetMax(state: SpeedState): SpeedState =
         state.copy(trip = state.trip.copy(stats = state.trip.stats.copy(maxMps = 0.0, maxAtOffsetMs = null)))
-
-    /** Restores a previously reset Max speed if it still exceeds any new peak recorded since reset. */
-    fun restoreMax(state: SpeedState, maxMps: Double, maxAtOffsetMs: Long?): SpeedState {
-        val current = state.trip.stats
-        if (maxMps <= current.maxMps) return state
-        return state.copy(trip = state.trip.copy(stats = current.copy(maxMps = maxMps, maxAtOffsetMs = maxAtOffsetMs)))
-    }
 
     /** Sets the alert limit (m/s, snapped to a whole unit) or turns it off with null. */
     fun setLimit(state: SpeedState, limitMps: Double?): SpeedState =

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">Ayarlar</string>
+    <string name="back">Geri</string>
+    <string name="save">Kaydet</string>
+    <string name="done">Bitti</string>
+    <string name="ref_title">Referans sesler</string>
+    <string name="ref_body">Notasını duymak için bir tele dokunun, sonra kulakla eşleştirin.</string>
+    <string name="ref_use_mic">Mikrofonu kullan</string>
+    <string name="ref_hint">Notasını duymak için akort ekranında bir tele uzun basın.</string>
+    <string name="set_a4">Referans frekansı</string>
+    <string name="set_a4_desc">Piyanoya veya gruba uyun. 440 Hz standarttır; 432 ve 442 de yaygındır.</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">Referans frekansını düşür</string>
+    <string name="set_a4_raise">Referans frekansını yükselt</string>
+    <string name="set_display">Görünüm</string>
+    <string name="set_display_desc">Günlük akort için Kadran, ince ayar için Strobe, uzaktan okumak için Alan, perdeyi zaman içinde görmek için İz.</string>
+    <string name="style_dial">Kadran</string>
+    <string name="style_strobe">Strobe</string>
+    <string name="style_field">Alan</string>
+    <string name="style_trace">İz</string>
+    <string name="set_precision">Hassasiyet</string>
+    <string name="set_precision_desc">Ne kadar yakını akortlu sayılsın. ±3 cent çoğu müzisyene uyar; ince ayar için ±1.</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">Akort olunca sonraki tele geç</string>
+    <string name="set_advance_desc">Tel seç modunda.</string>
+    <string name="set_haptics">Akort olunca titreşim</string>
+    <string name="set_lock_sound">Akort olunca kısa ses</string>
+    <string name="set_keep_on">Akort ederken ekranı açık tut</string>
+    <string name="set_tone">Referans ses</string>
+    <string name="tone_pluck">Tel sesi</string>
+    <string name="tone_sine">Saf ton</string>
+    <string name="set_naming">Nota adları</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">Do Re Mi</string>
+    <string name="set_left">Solak klavye başı</string>
+    <string name="set_theme">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="theme_black">Siyah</string>
+    <string name="about">Plain Tuner · reklam yok · izleme yok · açık kaynak</string>
+</resources>

@@ -18,23 +18,6 @@ import app.plainoss.suntracker.geo.GeoPoint
 import com.google.android.gms.maps.GoogleMapOptions
 import com.google.android.gms.maps.MapView
 import com.google.android.gms.maps.MapsInitializer
-import com.google.android.gms.maps.model.MapStyleOptions
-
-/** Hides noisy commercial POIs and transit labels so the sun path and shadow overlay stay clear. */
-private val NoPoiMapStyle = MapStyleOptions(
-    """
-    [
-      {
-        "featureType": "poi",
-        "stylers": [{ "visibility": "off" }]
-      },
-      {
-        "featureType": "transit",
-        "stylers": [{ "visibility": "off" }]
-      }
-    ]
-    """.trimIndent(),
-)
 
 /**
  * A Google Maps [MapView] hosted in Compose. It follows the screen's lifecycle, reports camera
@@ -84,7 +67,6 @@ fun GoogleMapView(
                 isIndoorLevelPickerEnabled = false
             }
             map.isBuildingsEnabled = false
-            map.setMapStyle(NoPoiMapStyle)
             map.setOnCameraMoveListener(controller::onCameraChanged)
             map.setOnCameraIdleListener(controller::onCameraChanged)
             map.setOnMapLongClickListener { latLng ->

@@ -9,9 +9,13 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
@@ -19,10 +23,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import app.plainoss.babymonitor.ui.AndroidPlatformViews
 import app.plainoss.babymonitor.ui.BabyMonitorApp
 import app.plainoss.babymonitor.ui.BmTheme
-import app.plainoss.babymonitor.ui.Horizon
 import app.plainoss.babymonitor.ui.Moonlight
-import app.plainoss.babymonitor.ui.StopConfirmDialog
-import app.plainoss.babymonitor.ui.isNightTheme
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -39,11 +40,9 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) handleIntent(intent)
 
         setContent {
-            val state by app.controller.state.collectAsStateWithLifecycle()
-            val night = isNightTheme(state, app.controller.platform.device.nowMs())
             Box {
                 BabyMonitorApp(app.controller, AndroidPlatformViews)
-                BmTheme(if (night) Horizon else Moonlight) { StopConfirmation() }
+                BmTheme(Moonlight) { StopConfirmation() }
             }
         }
 
@@ -99,13 +98,19 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(Unit) { app.requestStop(false) }
             return
         }
-        StopConfirmDialog(
-            isParent = state.parent != null,
-            onConfirm = {
-                app.requestStop(false)
-                app.controller.stopSession()
+        AlertDialog(
+            onDismissRequest = { app.requestStop(false) },
+            title = { Text(stringResource(R.string.stop_confirm_title)) },
+            text = { Text(stringResource(if (state.parent != null) R.string.stop_confirm_text_parent else R.string.stop_confirm_text)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    app.requestStop(false)
+                    app.controller.stopSession()
+                }) { Text(stringResource(R.string.stop_confirm_yes)) }
             },
-            onDismiss = { app.requestStop(false) },
+            dismissButton = {
+                TextButton(onClick = { app.requestStop(false) }) { Text(stringResource(R.string.stop_confirm_no)) }
+            },
         )
     }
 

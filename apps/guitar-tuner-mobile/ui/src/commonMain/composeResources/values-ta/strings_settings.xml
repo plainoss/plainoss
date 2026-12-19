@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">அமைப்புகள்</string>
+    <string name="back">பின்செல்</string>
+    <string name="save">சேமி</string>
+    <string name="done">முடிந்தது</string>
+    <string name="ref_title">குறிப்பு ஒலிகள்</string>
+    <string name="ref_body">ஒரு கம்பியின் ஸ்வரத்தைக் கேட்க அதைத் தட்டுங்கள், பிறகு காதால் பொருத்துங்கள்.</string>
+    <string name="ref_use_mic">மைக்ரோஃபோனைப் பயன்படுத்து</string>
+    <string name="ref_hint">ஸ்வரத்தைக் கேட்க ட்யூனரில் ஒரு கம்பியை அழுத்திப் பிடியுங்கள்.</string>
+    <string name="set_a4">குறிப்பு பிட்ச்</string>
+    <string name="set_a4_desc">பியானோ அல்லது இசைக்குழுவுடன் பொருத்துங்கள். 440 Hz நிலையானது; 432, 442 ஆகியவையும் பொதுவானவை.</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">குறிப்பு பிட்சைக் குறை</string>
+    <string name="set_a4_raise">குறிப்பு பிட்சை உயர்த்து</string>
+    <string name="set_display">காட்சி</string>
+    <string name="set_display_desc">தினசரி ட்யூனிங்கிற்கு டயல், நுணுக்கமான அமைப்புக்கு ஸ்ட்ரோப், தொலைவிலிருந்து படிக்க ஃபீல்ட், காலப்போக்கில் பிட்சைப் பார்க்க ட்ரேஸ்.</string>
+    <string name="style_dial">டயல்</string>
+    <string name="style_strobe">ஸ்ட்ரோப்</string>
+    <string name="style_field">ஃபீல்ட்</string>
+    <string name="style_trace">ட்ரேஸ்</string>
+    <string name="set_precision">துல்லியம்</string>
+    <string name="set_precision_desc">எவ்வளவு நெருக்கமாக இருந்தால் ட்யூனில் உள்ளதாகக் கருதப்படும். பெரும்பாலானோருக்கு ±3 சென்ட்; நுணுக்க அமைப்புக்கு ±1.</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">ட்யூன் ஆனதும் அடுத்த கம்பிக்குச் செல்</string>
+    <string name="set_advance_desc">“கம்பி தேர்வு” பயன்முறையில்.</string>
+    <string name="set_haptics">ட்யூன் ஆனதும் அதிர்வு</string>
+    <string name="set_lock_sound">ட்யூன் ஆனதும் சிறு ஒலி</string>
+    <string name="set_keep_on">ட்யூன் செய்யும்போது திரையை இயக்கத்தில் வை</string>
+    <string name="set_tone">குறிப்பு ஒலி</string>
+    <string name="tone_pluck">மீட்டல்</string>
+    <string name="tone_sine">தூய ஒலி</string>
+    <string name="set_naming">ஸ்வரப் பெயர்கள்</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">Do Re Mi</string>
+    <string name="set_left">இடக்கை ஹெட்ஸ்டாக்</string>
+    <string name="set_theme">தீம்</string>
+    <string name="theme_system">சிஸ்டம்</string>
+    <string name="theme_light">வெளிர்</string>
+    <string name="theme_dark">இருண்ட</string>
+    <string name="theme_black">கருப்பு</string>
+    <string name="about">Plain Tuner · விளம்பரங்கள் இல்லை · கண்காணிப்பு இல்லை · ஓப்பன் சோர்ஸ்</string>
+</resources>

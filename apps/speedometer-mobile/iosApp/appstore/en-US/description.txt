@@ -5,7 +5,7 @@ That's the PlainOSS approach: simple tools, free and open source, without the un
 Open the app and your speed is there. No splash screen, no trial, no rating prompts. Large, steady digits in km/h, mph or knots, with a GPS indicator that tells you honestly when the signal is weak or still searching.
 
 HUD MODE
-Put the phone under the windshield at night and read your speed in the glass. The digits are mirrored, the screen stays at full brightness and stays awake. Tap the screen to show controls and switch the mirror off.
+Put the phone under the windshield at night and read your speed in the glass. The digits are mirrored, the screen stays at full brightness and stays awake. Double-tap to switch the mirror off.
 
 SPEED ALERT
 Set your own limit with a quick dial. Above it the number turns red, the edge pulses and the app can vibrate once and play a short chime. No nagging: the chime repeats at most every 30 seconds, and small wobbles around the limit don't set it off again.

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Cài đặt</string>
+
+    <!-- Section header. -->
+    <string name="settings_display">Hiển thị</string>
+    <string name="settings_units">Đơn vị</string>
+    <!-- Units option: knots spelled out (the chip elsewhere shows "kn"). -->
+    <string name="settings_unit_knots">hải lý/giờ</string>
+    <!-- Small note under the units. -->
+    <string name="settings_gps_note">Tốc độ GPS thường thấp hơn một chút so với đồng hồ tốc độ trên xe — đồng hồ xe được thiết kế để hiển thị cao hơn.</string>
+    <string name="settings_gauge_style">Kiểu đồng hồ</string>
+    <!-- Screen reader label of a gauge style choice. %1$s: style name such as "Dial". -->
+    <string name="settings_gauge_style_description">Kiểu đồng hồ %1$s</string>
+    <string name="settings_keep_screen_on">Giữ màn hình luôn bật</string>
+    <string name="settings_keep_screen_on_summary">Khi Speedometer đang mở</string>
+    <string name="settings_true_black">Đen tuyệt đối</string>
+    <string name="settings_true_black_summary">Nền đen hoàn toàn, dịu mắt trên AMOLED vào ban đêm</string>
+    <!-- HUD = head-up display, the mirrored windshield mode. -->
+    <string name="settings_hud_boost">Tăng độ sáng HUD</string>
+    <string name="settings_hud_boost_summary">Độ sáng tối đa ở chế độ kính chắn gió</string>
+
+    <!-- Section header. -->
+    <string name="settings_driving">Lái xe</string>
+    <string name="settings_alert">Cảnh báo tốc độ</string>
+    <!-- Speed alert row summary when the alert is off. -->
+    <string name="settings_alert_off">Tắt</string>
+    <!-- Speed alert row summary. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="settings_alert_vibrate_chime">%1$s · rung và âm báo</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_vibrate">%1$s · rung</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_chime">%1$s · âm báo</string>
+    <!-- Speed alert row summary when neither vibration nor chime is on (only the screen turns red). %1$s: limit with unit. -->
+    <string name="settings_alert_silent">%1$s · chỉ trên màn hình</string>
+    <string name="settings_auto_trip">Tự động ghi chuyến đi</string>
+    <string name="settings_auto_trip_summary">Bắt đầu khi bạn di chuyển, kết thúc khi bạn dừng</string>
+    <string name="settings_auto_pause">Tự động tạm dừng</string>
+    <string name="settings_auto_pause_summary">Dừng đồng hồ khi chờ đèn đỏ và kẹt xe</string>
+    <string name="settings_save_history">Lưu lịch sử chuyến đi</string>
+    <string name="settings_save_history_summary">Giữ các chuyến đi đã xong trên điện thoại này</string>
+
+    <!-- Section header for the floating speed display. Keep "Float" as the feature name. -->
+    <string name="settings_float">Float</string>
+    <!-- Title of the battery help card. -->
+    <string name="settings_float_battery_title">Giữ Float luôn chạy</string>
+    <!-- Body of the battery help card. -->
+    <string name="settings_float_battery_body">Một số điện thoại đóng ứng dụng chạy nền để tiết kiệm pin, có thể làm dừng Float và việc ghi chuyến đi. Nếu vậy, hãy mở cài đặt pin của Speedometer và chọn Không hạn chế (trên một số điện thoại: Không tối ưu hóa).</string>
+    <!-- Battery status line: the system may stop the app in the background. -->
+    <string name="settings_float_battery_optimized">Mức sử dụng pin: đã tối ưu hóa</string>
+    <!-- Battery status line: the app is exempt from battery optimisation. -->
+    <string name="settings_float_battery_unrestricted">Mức sử dụng pin: không hạn chế</string>
+    <!-- Button that opens the system settings page of this app. -->
+    <string name="settings_float_battery_open">Mở cài đặt pin</string>
+
+    <!-- Section header. -->
+    <string name="settings_about">Giới thiệu</string>
+    <string name="settings_about_privacy">Giới thiệu &amp; quyền riêng tư</string>
+    <!-- Summary of the About & privacy row. -->
+    <string name="settings_about_summary">Không quảng cáo, không tài khoản, không gì rời khỏi điện thoại</string>
+    <string name="settings_privacy">Vị trí được đọc từ GPS và xử lý trên điện thoại này. Không bao giờ tải bất cứ thứ gì lên. Không quảng cáo, không theo dõi, không tài khoản. Chuyến đi nằm trong bộ nhớ thiết bị cho đến khi bạn xóa.</string>
+    <!-- %1$s: version number such as 1.0.0. -->
+    <string name="settings_version">Phiên bản %1$s</string>
+    <!-- Label before the license name. -->
+    <string name="settings_license">Giấy phép</string>
+    <!-- Label before the source code address. -->
+    <string name="settings_source">Mã nguồn</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_expanded">Đã mở rộng</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_collapsed">Đã thu gọn</string>
+</resources>

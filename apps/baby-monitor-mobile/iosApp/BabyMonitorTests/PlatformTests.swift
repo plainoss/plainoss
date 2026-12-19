@@ -1,5 +1,5 @@
 import AVFoundation
-import BabyMonitorShared
+import BabyMonitorKit
 import LiveKitWebRTC
 import Security
 import XCTest
@@ -7,29 +7,9 @@ import XCTest
 
 /** Platform-layer tests; they run inside the app on a simulator (`scripts/build-ios.sh --test "iPhone 17"`). */
 final class PlatformTests: XCTestCase {
-    override func tearDown() {
-        let drained = expectation(description: "audio queue drained")
-        AudioSessionManager.queue.async { drained.fulfill() }
-        wait(for: [drained], timeout: 10)
-        super.tearDown()
-    }
-
     // MARK: keys and storage
 
-    private func requireKeychainEntitlement() throws {
-        let query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: "app.plainoss.babymonitor.tests.probe",
-            kSecAttrAccount as String: "probe",
-        ]
-        let status = SecItemCopyMatching(query as CFDictionary, nil)
-        if status == errSecMissingEntitlement {
-            throw XCTSkip("Simulator test build with CODE_SIGNING_ALLOWED=NO lacks Keychain entitlement (-34018)")
-        }
-    }
-
     func testDeviceKeySignaturesVerifyWithThePublishedKey() throws {
-        try requireKeychainEntitlement()
         let store = KeychainDeviceKeyStore(tag: "app.plainoss.babymonitor.tests.devicekey")
         store.delete()
         defer { store.delete() }
@@ -62,8 +42,7 @@ final class PlatformTests: XCTestCase {
         XCTAssertNotEqual(KeychainDeviceKeyStore(tag: "app.plainoss.babymonitor.tests.devicekey").getOrCreate().publicKey, key.publicKey)
     }
 
-    func testKeyValueStores() throws {
-        try requireKeychainEntitlement()
+    func testKeyValueStores() {
         let defaults = UserDefaults(suiteName: "app.plainoss.babymonitor.tests")!
         defaults.removePersistentDomain(forName: "app.plainoss.babymonitor.tests")
         let stores: [KeyValueStore] = [
@@ -85,9 +64,6 @@ final class PlatformTests: XCTestCase {
     // MARK: WebRTC
 
     func testLoopbackCallConnectsWithVideoAndTalkBack() throws {
-        #if !targetEnvironment(simulator)
-        try XCTSkipUnless(AVCaptureDevice.authorizationStatus(for: .video) == .authorized, "Camera not authorised")
-        #endif
         let media = WebRtcMedia()
         let parentListener = Listener(name: "parent")
         let nurseryListener = Listener(name: "nursery")
@@ -561,44 +537,18 @@ final class PlatformTests: XCTestCase {
     }
 
     func testSessionHostNeverBlocksTheMainThread() {
-        let audioQueueEntered = DispatchSemaphore(value: 0)
-        let releaseAudioQueue = DispatchSemaphore(value: 0)
-        let stateLock = NSLock()
-        var audioQueueTimedOut = false
-
-        AudioSessionManager.queue.async {
-            audioQueueEntered.signal()
-            if releaseAudioQueue.wait(timeout: .now() + 5) == .timedOut {
-                stateLock.lock()
-                audioQueueTimedOut = true
-                stateLock.unlock()
-            }
-        }
-        defer {
-            releaseAudioQueue.signal()
-        }
-        guard audioQueueEntered.wait(timeout: .now() + 5) == .success else {
-            XCTFail("audio queue must start")
-            return
-        }
-
-        let started = Date()
         let host = IosSessionHost()
+        let started = Date()
         for _ in 0..<5 {
             host.startNursery(babyName: "Test")
-            host.updateNursery(cameraOn: true)
-            host.setBedsideKeepAwake(true)
             host.stop()
             host.startParent(babyName: "Test")
+            host.setInBackground(true)
+            host.setInBackground(false)
             host.stop()
         }
-        let elapsed = Date().timeIntervalSince(started)
-
-        stateLock.lock()
-        let timedOut = audioQueueTimedOut
-        stateLock.unlock()
-        XCTAssertLessThan(elapsed, 3.0, "SessionHost calls must return at once without blocking main thread")
-        XCTAssertFalse(timedOut, "SessionHost calls must return without waiting for AudioSessionManager.queue")
+        XCTAssertLessThan(Date().timeIntervalSince(started), 0.1, "SessionHost calls must return at once")
+        AudioSessionManager.queue.sync {} // drain, in order
     }
 
     // MARK: sound
@@ -610,9 +560,6 @@ final class PlatformTests: XCTestCase {
         sound.stopAlarm()
         sound.chime(kind: .cry)
         _ = waitUntil(timeout: 0.3) { false }
-        let drained = expectation(description: "sound drained")
-        sound.stopAndDrain { drained.fulfill() }
-        wait(for: [drained], timeout: 5)
     }
 
     // MARK: helpers

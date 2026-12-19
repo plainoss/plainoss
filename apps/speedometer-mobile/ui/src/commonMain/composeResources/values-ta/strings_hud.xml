@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "HUD" (head-up display) is the windshield mode: the phone lies under the windshield and
+         the glass reflects the mirrored speed. Keep "HUD" short; it is also a button label. -->
+
+    <!-- One-time hint, first line. Explains why the digits look backwards. -->
+    <string name="hud_hint_title">கண்ணாடியில் சரியாகப் படிக்க எண்கள் தலைகீழாகக் காட்டப்படுகின்றன</string>
+    <!-- One-time hint, second line. -->
+    <string name="hud_hint_text">மொபைலை விண்ட்ஷீல்டின் கீழே தட்டையாக வைக்கவும் · தலைகீழை நீக்க இருமுறை தட்டவும்</string>
+    <!-- Toggle button. Shown as "Mirror: on" / "Mirror: off". -->
+    <string name="hud_mirror_on">பிரதிபலிப்பு: ஆன்</string>
+    <string name="hud_mirror_off">பிரதிபலிப்பு: ஆஃப்</string>
+    <!-- Screen reader name of the mirror toggle. -->
+    <string name="hud_mirror">எண்களைப் பிரதிபலி</string>
+    <!-- Button that leaves the HUD. -->
+    <string name="hud_exit">HUD-இலிருந்து வெளியேறு</string>
+    <!-- Short message after a double-tap turned mirroring on. -->
+    <string name="hud_mirrored">விண்ட்ஷீல்டுக்காகப் பிரதிபலிக்கப்பட்டது</string>
+    <!-- Short message after a double-tap turned mirroring off. -->
+    <string name="hud_unmirrored">பிரதிபலிப்பு ஆஃப் · நேரடியாகப் படிக்க</string>
+    <!-- Screen reader label of the HUD area. -->
+    <string name="hud_area_description">விண்ட்ஷீல்ட் HUD. கட்டுப்பாடுகளைக் காட்ட தட்டவும்.</string>
+    <!-- Screen reader hint for tapping the HUD area. -->
+    <string name="hud_action_controls">HUD கட்டுப்பாடுகளைக் காட்டு</string>
+    <!-- Screen reader action that flips the mirroring (same as a double-tap). -->
+    <string name="hud_action_flip">பிரதிபலிப்பை மாற்று</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">సెట్టింగ్‌లు</string>
+    <string name="back">వెనుకకు</string>
+    <string name="save">సేవ్ చేయండి</string>
+    <string name="done">పూర్తయింది</string>
+    <string name="ref_title">రిఫరెన్స్ స్వరాలు</string>
+    <string name="ref_body">తీగ స్వరాన్ని వినడానికి దాన్ని నొక్కండి, తర్వాత చెవితో సరిపోల్చండి.</string>
+    <string name="ref_use_mic">బదులుగా మైక్రోఫోన్ ఉపయోగించండి</string>
+    <string name="ref_hint">స్వరాన్ని వినడానికి ట్యూనర్‌లో తీగను నొక్కి పట్టుకోండి.</string>
+    <string name="set_a4">రిఫరెన్స్ పిచ్</string>
+    <string name="set_a4_desc">పియానో లేదా బ్యాండ్‌తో సరిపోల్చండి. 440 Hz ప్రామాణికం; 432, 442 కూడా సాధారణం.</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">రిఫరెన్స్ పిచ్ తగ్గించండి</string>
+    <string name="set_a4_raise">రిఫరెన్స్ పిచ్ పెంచండి</string>
+    <string name="set_display">డిస్‌ప్లే</string>
+    <string name="set_display_desc">రోజువారీ ట్యూనింగ్‌కు డయల్, సూక్ష్మ సెటప్‌కు స్ట్రోబ్, దూరం నుండి చదవడానికి ఫీల్డ్, కాలక్రమేణా పిచ్ చూడటానికి ట్రేస్.</string>
+    <string name="style_dial">డయల్</string>
+    <string name="style_strobe">స్ట్రోబ్</string>
+    <string name="style_field">ఫీల్డ్</string>
+    <string name="style_trace">ట్రేస్</string>
+    <string name="set_precision">ఖచ్చితత్వం</string>
+    <string name="set_precision_desc">ఎంత దగ్గరగా ఉంటే ట్యూన్‌లో ఉన్నట్టు. చాలామందికి ±3 సెంట్లు సరిపోతాయి; సెటప్ పనికి ±1.</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">ట్యూన్ అయ్యాక తర్వాతి తీగకు వెళ్లండి</string>
+    <string name="set_advance_desc">“తీగ ఎంపిక” మోడ్‌లో.</string>
+    <string name="set_haptics">ట్యూన్ అయినప్పుడు వైబ్రేట్ చేయండి</string>
+    <string name="set_lock_sound">ట్యూన్ అయినప్పుడు చిన్న శబ్దం</string>
+    <string name="set_keep_on">ట్యూనింగ్ సమయంలో స్క్రీన్ ఆన్‌లో ఉంచండి</string>
+    <string name="set_tone">రిఫరెన్స్ ధ్వని</string>
+    <string name="tone_pluck">మీటిన తీగ</string>
+    <string name="tone_sine">శుద్ధ ధ్వని</string>
+    <string name="set_naming">స్వర పేర్లు</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">Do Re Mi</string>
+    <string name="set_left">ఎడమచేతి హెడ్‌స్టాక్</string>
+    <string name="set_theme">థీమ్</string>
+    <string name="theme_system">సిస్టమ్</string>
+    <string name="theme_light">లైట్</string>
+    <string name="theme_dark">డార్క్</string>
+    <string name="theme_black">నలుపు</string>
+    <string name="about">Plain Tuner · ప్రకటనలు లేవు · ట్రాకింగ్ లేదు · ఓపెన్ సోర్స్</string>
+</resources>

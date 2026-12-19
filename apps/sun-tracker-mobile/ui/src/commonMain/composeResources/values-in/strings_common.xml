@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="format_hours">%1$d jam</string>
+    <string name="format_minutes">%1$d mnt</string>
+    <string name="format_seconds">%1$d dtk</string>
+    <string-array name="format_compass_points">
+        <item>U</item>
+        <item>UTL</item>
+        <item>TL</item>
+        <item>TTL</item>
+        <item>T</item>
+        <item>TTg</item>
+        <item>Tg</item>
+        <item>STg</item>
+        <item>S</item>
+        <item>SBD</item>
+        <item>BD</item>
+        <item>BBD</item>
+        <item>B</item>
+        <item>BBL</item>
+        <item>BL</item>
+        <item>UBL</item>
+    </string-array>
+</resources>

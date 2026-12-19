@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ar_status_starting">카메라를 시작하는 중…</string>
+    <string name="ar_status_updating">측정 결과를 업데이트하는 중…</string>
+    <string name="ar_status_permission_needed">AR로 측정하려면 카메라 권한이 필요합니다.</string>
+    <string name="ar_status_checking_support">AR 지원 여부를 확인하는 중…</string>
+    <string name="ar_status_install_services">측정을 시작하려면 Google Play Services for AR을 설치하세요.</string>
+    <string name="ar_status_find_surface">휴대전화를 천천히 움직여 표면을 찾으세요.</string>
+    <string name="ar_status_anchor_lost">찍은 점을 더 이상 추적할 수 없습니다. 그 점 쪽으로 돌아가거나 실행 취소를 탭하세요.</string>
+    <string name="ar_status_aim_textured">질감이 있는 표면을 조준하고 천천히 움직이세요.</string>
+    <string name="ar_status_point_selected">%1$s번 점 선택됨 · 조준한 뒤 이동을 탭하세요</string>
+    <string name="ar_status_surface_found">표면 감지됨 · +를 탭해 점을 찍으세요</string>
+
+    <string name="ar_error_unsupported">이 기기는 ARCore를 지원하지 않습니다. 샘플 측정 결과는 계속 둘러볼 수 있습니다.</string>
+    <string name="ar_error_unsupported_arkit">이 기기는 ARKit 월드 트래킹을 지원하지 않아 카메라로 측정할 수 없습니다.</string>
+    <string name="ar_error_check_failed">AR 지원 여부를 확인하지 못했습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
+    <string name="ar_error_install_declined">Google Play Services for AR이 필요합니다. 다시 시도를 탭해 설치하세요.</string>
+    <string name="ar_error_install_update">Google Play Services for AR을 설치하거나 업데이트한 뒤 다시 시도하세요.</string>
+    <string name="ar_error_app_too_old">Google Play Services for AR과 함께 사용하려면 이 앱을 업데이트해야 합니다.</string>
+    <string name="ar_error_camera_unavailable">카메라를 사용할 수 없습니다. 다른 카메라 앱을 닫고 다시 시도를 탭하세요.</string>
+    <string name="ar_error_camera_disabled">카메라 액세스가 사용 중지되어 있습니다. Android 설정에서 카메라 액세스를 허용한 뒤 다시 시도하세요.</string>
+    <string name="ar_error_start_failed">AR을 시작하지 못했습니다. 다시 시도를 탭하세요.</string>
+    <string name="ar_error_display_failed">카메라 화면을 초기화하지 못했습니다. 다시 시도를 탭하세요.</string>
+    <string name="ar_error_tracking_unrecoverable">추적을 복구하지 못했습니다. 다시 시도를 탭해 새 측정을 시작하세요.</string>
+    <string name="ar_error_tracking_interrupted">AR 추적이 중단되었습니다. 다시 시도를 탭해 새 측정을 시작하세요.</string>
+
+    <string name="ar_place_wait_tracking">추적이 복구될 때까지 기다린 뒤 점을 찍으세요.</string>
+    <string name="ar_place_no_surface">아직 이곳에서 표면을 찾지 못했습니다. 천천히 움직인 뒤 다시 시도하세요.</string>
+    <string name="ar_place_surface_lost">표면을 더 이상 추적할 수 없습니다. 기기를 움직이지 말고 다시 시도하세요.</string>
+    <string name="ar_place_limit_reached">AR의 점 개수 한도에 도달했습니다. 이 측정을 저장한 뒤 지우세요.</string>
+    <string name="ar_place_surface_changed">표면이 바뀌었습니다. 기기를 움직이지 말고 다시 시도하세요.</string>
+    <string name="ar_place_max_points">이 측정에는 점이 %1$s개 있습니다. 저장한 뒤 새 측정을 시작하세요.</string>
+
+    <string name="ar_tracking_light">빛이 더 필요합니다. 카메라 액세스가 사용 설정되어 있는지 확인하세요.</string>
+    <string name="ar_tracking_motion">휴대전화를 더 천천히 움직이세요.</string>
+    <string name="ar_tracking_features">질감이나 무늬가 더 많은 표면을 조준하세요.</string>
+    <string name="ar_tracking_camera_busy">다른 앱에서 카메라를 사용 중입니다. 계속하려면 이 앱으로 돌아오세요.</string>
+    <string name="ar_tracking_bad_state">추적이 끊겼습니다. 다시 시도를 탭해 AR을 다시 시작하세요.</string>
+
+    <string name="ar_camera_description">실시간 AR 카메라</string>
+</resources>

@@ -1,5 +1,5 @@
 plugins {
-    id("plainoss.kmp.apple.framework")
+    id("plainoss.kmp.shared")
     alias(libs.plugins.kotlin.serialization)
 }
 
@@ -13,7 +13,6 @@ kotlin {
             implementation(project(":kmp-foundation"))
             api(libs.kotlinx.coroutines.core)
             api(libs.kotlinx.serialization.json)
-            implementation(libs.kotlinx.datetime)
             implementation(libs.ktor.client.core)
             implementation(libs.ktor.client.websockets)
         }
@@ -35,16 +34,6 @@ kotlin {
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
-        }
-    }
-}
-
-skie {
-    features {
-        // Keep platform bridge enums (AlarmKind, Permission, PeerRole, PeerState) as classic ObjC/Kotlin enums
-        // so the 3,939-LOC Swift WebRTC/audio/camera layer compiles cleanly without enum-interop churn.
-        group("app.plainoss.babymonitor.platform") {
-            co.touchlab.skie.configuration.EnumInterop.Enabled(false)
         }
     }
 }

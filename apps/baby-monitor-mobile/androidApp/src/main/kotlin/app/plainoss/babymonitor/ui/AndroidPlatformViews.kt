@@ -15,10 +15,8 @@ import androidx.camera.view.PreviewView
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -37,41 +35,21 @@ import java.util.concurrent.Executors
 object AndroidPlatformViews : PlatformViews {
 
     @Composable
-    override fun VideoView(
-        handle: Any?,
-        modifier: Modifier,
-        onZoomChange: ((Float) -> Unit)?,
-        resetZoomToken: Int,
-        targetZoom: Float?,
-    ) {
+    override fun VideoView(handle: Any?, modifier: Modifier) {
         val video = handle as? AndroidVideoHandle
         if (video == null) {
             Box(modifier)
             return
         }
-        val latestZoomCallback by rememberUpdatedState(onZoomChange)
         key(video) {
-            var viewRef by remember { mutableStateOf<ZoomableVideoView?>(null) }
-            LaunchedEffect(resetZoomToken) {
-                if (resetZoomToken > 0) viewRef?.setZoomCenter(targetZoom ?: 1f)
-            }
             AndroidView(
                 modifier = modifier,
                 factory = { context ->
-                    ZoomableVideoView(context, video.eglContext, video.mirror).also {
-                        it.onZoomChange = { z -> latestZoomCallback?.invoke(z) }
-                        video.attach(it)
-                        viewRef = it
-                    }
-                },
-                update = { view ->
-                    view.onZoomChange = { z -> latestZoomCallback?.invoke(z) }
+                    ZoomableVideoView(context, video.eglContext, video.mirror).also { video.attach(it) }
                 },
                 onRelease = { renderer ->
-                    renderer.onZoomChange = null
                     video.detach(renderer)
                     renderer.release()
-                    if (viewRef === renderer) viewRef = null
                 },
             )
         }

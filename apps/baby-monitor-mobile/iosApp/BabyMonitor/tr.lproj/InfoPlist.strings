@@ -1,0 +1,3 @@
+"NSMicrophoneUsageDescription" = "Bebek odasındaki telefon, sizi uyarabilmek için bebeğinizi dinler. Ebeveyn telefonunda mikrofon yalnızca “Konuş” düğmesini basılı tuttuğunuzda kullanılır.";
+"NSCameraUsageDescription" = "Kamera eşleme QR kodunu tarar; bebek odasındaki telefonda ise bir ebeveyn izlerken bebeğinizi gösterir.";
+"NSLocalNetworkUsageDescription" = "Baby Monitor, iki telefon aynı Wi‑Fi ağındayken onları doğrudan bağlar.";

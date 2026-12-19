@@ -17,9 +17,9 @@ import app.plainoss.arruler.core.MeasurementRecord
 import app.plainoss.arruler.core.Point3D
 import org.json.JSONArray
 import org.json.JSONObject
-import app.plainoss.arruler.core.HistoryLimit.DEFAULT_RECORDS
-import app.plainoss.arruler.core.HistoryLimit.CHOICES as HISTORY_LIMITS
-import app.plainoss.arruler.core.HistoryLimit.MAX_RECORDS
+import app.plainoss.arruler.platform.MeasurementStore.Companion.DEFAULT_RECORDS
+import app.plainoss.arruler.platform.MeasurementStore.Companion.HISTORY_LIMITS
+import app.plainoss.arruler.platform.MeasurementStore.Companion.MAX_RECORDS
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive

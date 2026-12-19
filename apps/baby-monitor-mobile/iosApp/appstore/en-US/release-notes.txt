@@ -1,1 +1,0 @@
-First release for iPhone and iPad: private two-device baby monitor with on-device cry detection, live video on demand, talk-back, night light, and lock-screen alerts.

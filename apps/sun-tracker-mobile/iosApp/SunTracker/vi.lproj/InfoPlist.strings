@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Sun Tracker";
+"NSCameraUsageDescription" = "Chế độ AR vẽ đường đi của mặt trời lên hình ảnh camera. Không có gì được ghi lại hoặc lưu trữ.";
+"NSLocationWhenInUseUsageDescription" = "Vị trí của bạn được dùng để tính vị trí mặt trời tại nơi bạn đang ở. Dữ liệu này luôn ở trên thiết bị này.";
+"NSMotionUsageDescription" = "Chế độ AR sử dụng cảm biến chuyển động để biết điện thoại đang hướng về đâu.";

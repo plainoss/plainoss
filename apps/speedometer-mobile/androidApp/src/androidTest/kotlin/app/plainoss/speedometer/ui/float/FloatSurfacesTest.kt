@@ -21,7 +21,7 @@ import app.plainoss.speedometer.data.AppSettings
 import app.plainoss.speedometer.data.FloatShape
 import app.plainoss.speedometer.data.FloatSize
 import app.plainoss.speedometer.ui.Fixtures
-import app.plainoss.speedometer.gauge.GaugeModel
+import app.plainoss.speedometer.ui.gauge.GaugeModel
 import app.plainoss.speedometer.ui.theme.SpeedTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule

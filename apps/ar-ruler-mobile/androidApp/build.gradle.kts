@@ -1,6 +1,5 @@
 plugins {
     id("plainoss.android.app")
-    id("plainoss.android.roborazzi")
 }
 
 android {
@@ -27,27 +26,19 @@ android {
 }
 
 dependencies {
-    implementation(project(":shared"))
-    implementation(project(":kmp-foundation-compose"))
+    implementation(project(":ui"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(platform(libs.androidx.compose.bom))
+    // Storage, photo and sharing tests; the interface's UI tests live in :ui.
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.junit)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.google.arcore)
     debugImplementation(libs.androidx.compose.ui.tooling)
-
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.test.runner)
-    androidTestImplementation(libs.androidx.test.junit)
-    androidTestImplementation(libs.androidx.test.rules)
-    androidTestImplementation(libs.androidx.test.espresso.core)
-    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
-
-    testImplementation(kotlin("test-junit"))
-    testImplementation(libs.kotlinx.coroutines.test)
 }

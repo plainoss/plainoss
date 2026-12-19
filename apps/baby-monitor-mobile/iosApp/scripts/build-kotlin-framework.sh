@@ -1,11 +1,11 @@
 #!/bin/bash
-# Xcode build phase: builds the shared Kotlin code as the static BabyMonitorShared framework
+# Xcode build phase: builds the shared Kotlin code (engines + Compose UI) as the static BabyMonitorKit framework
 # for the active configuration, SDK and architectures, via Kotlin's embedAndSignAppleFrameworkForXcode task.
 # Set BM_SKIP_GRADLE=1 to reuse the last framework (fast Swift-only iterations).
 set -euo pipefail
 
 if [ "${BM_SKIP_GRADLE:-0}" = "1" ]; then
-  echo "BM_SKIP_GRADLE=1: reusing the existing BabyMonitorShared framework"
+  echo "BM_SKIP_GRADLE=1: reusing the existing BabyMonitorKit framework"
   exit 0
 fi
 
@@ -28,4 +28,4 @@ if [ -z "${JAVA_HOME:-}" ]; then
 fi
 
 cd "$SRCROOT/.."
-./gradlew --console=plain :shared:embedAndSignAppleFrameworkForXcode
+./gradlew --console=plain :ui:embedAndSignAppleFrameworkForXcode

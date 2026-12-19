@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Plain Tuner</string>
+    <string name="welcome_body">ایک تار چھیڑیں۔ دیکھیں کس طرف گھمانا ہے۔</string>
+    <string name="welcome_point_offline">آف لائن کام کرتا ہے، اکاؤنٹ کی ضرورت نہیں</string>
+    <string name="welcome_point_ads">کبھی کوئی اشتہار نہیں</string>
+    <string name="welcome_point_private">آواز کا تجزیہ آپ کے فون پر ہوتا ہے، اسے نہ کبھی محفوظ کیا جاتا ہے نہ بھیجا جاتا ہے</string>
+    <string name="welcome_start">ٹیوننگ شروع کریں</string>
+    <string name="welcome_mic_note">اس کے بعد آپ کا فون مائیکروفون تک رسائی مانگے گا۔</string>
+    <string name="mic_title">ٹیونر کو آپ کا گٹار سننا ہے</string>
+    <string name="mic_body">مائیکروفون کی آواز کا تجزیہ اسی فون پر براہِ راست ہوتا ہے۔ کچھ بھی ریکارڈ نہیں ہوتا اور نہ کہیں بھیجا جاتا ہے۔</string>
+    <string name="mic_allow">مائیکروفون کی اجازت دیں</string>
+    <string name="mic_open_settings">ترتیبات کھولیں</string>
+    <string name="mic_blocked_note">اس ایپ کے لیے مائیکروفون تک رسائی بند ہے۔ اسے سسٹم کی ترتیبات میں آن کریں۔</string>
+    <string name="mic_by_ear">اس کے بجائے کان سے ٹیون کریں</string>
+    <string name="mic_unavailable">مائیکروفون مصروف ہے یا دستیاب نہیں۔ اسے استعمال کرنے والی دوسری ایپس بند کر کے دوبارہ کوشش کریں۔</string>
+    <string name="retry">دوبارہ کوشش کریں</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ar_status_starting">కెమెరాను ప్రారంభిస్తోంది…</string>
+    <string name="ar_status_updating">కొలతను అప్‌డేట్ చేస్తోంది…</string>
+    <string name="ar_status_permission_needed">ARలో కొలవడానికి కెమెరా అనుమతి అవసరం.</string>
+    <string name="ar_status_checking_support">AR సపోర్ట్‌ను తనిఖీ చేస్తోంది…</string>
+    <string name="ar_status_install_services">కొలవడం ప్రారంభించడానికి Google Play Services for ARను ఇన్‌స్టాల్ చేయండి.</string>
+    <string name="ar_status_find_surface">ఉపరితలాన్ని కనుగొనడానికి మీ ఫోన్‌ను నెమ్మదిగా కదపండి.</string>
+    <string name="ar_status_anchor_lost">ఉంచిన పాయింట్ ట్రాకింగ్ కోల్పోయింది. దాని వైపు తిరిగి వెళ్లండి లేదా దాన్ని అన్‌డూ చేయండి.</string>
+    <string name="ar_status_aim_textured">ఆకృతి ఉన్న ఉపరితలం వైపు గురిపెట్టి నెమ్మదిగా కదపండి.</string>
+    <string name="ar_status_point_selected">పాయింట్ %1$s ఎంచుకోబడింది · గురిపెట్టి “జరపండి” ట్యాప్ చేయండి</string>
+    <string name="ar_status_surface_found">ఉపరితలం కనుగొనబడింది · పాయింట్ ఉంచడానికి + ట్యాప్ చేయండి</string>
+    <string name="ar_error_unsupported">ఈ పరికరం ARCoreను సపోర్ట్ చేయదు. మీరు ఇప్పటికీ నమూనా కొలతలను చూడవచ్చు.</string>
+    <string name="ar_error_unsupported_arkit">ఈ పరికరం ARKit వరల్డ్ ట్రాకింగ్‌ను సపోర్ట్ చేయదు, కాబట్టి కెమెరాతో కొలవలేదు.</string>
+    <string name="ar_error_check_failed">AR సపోర్ట్‌ను తనిఖీ చేయలేకపోయింది. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="ar_error_install_declined">Google Play Services for AR అవసరం. దాన్ని ఇన్‌స్టాల్ చేయడానికి “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి.</string>
+    <string name="ar_error_install_update">Google Play Services for ARను ఇన్‌స్టాల్ లేదా అప్‌డేట్ చేసి, ఆపై మళ్లీ ప్రయత్నించండి.</string>
+    <string name="ar_error_app_too_old">Google Play Services for ARతో పనిచేయడానికి ఈ యాప్‌ను అప్‌డేట్ చేయాలి.</string>
+    <string name="ar_error_camera_unavailable">కెమెరా అందుబాటులో లేదు. ఇతర కెమెరా యాప్‌లను మూసివేసి “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి.</string>
+    <string name="ar_error_camera_disabled">కెమెరా యాక్సెస్ నిలిపివేయబడింది. Android సెట్టింగ్‌లలో కెమెరా యాక్సెస్‌ను అనుమతించి, ఆపై మళ్లీ ప్రయత్నించండి.</string>
+    <string name="ar_error_start_failed">ARను ప్రారంభించలేకపోయింది. “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి.</string>
+    <string name="ar_error_display_failed">కెమెరా డిస్‌ప్లేను ప్రారంభించలేకపోయింది. “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి.</string>
+    <string name="ar_error_tracking_unrecoverable">ట్రాకింగ్ కోలుకోలేకపోయింది. కొత్త కొలతను ప్రారంభించడానికి “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి.</string>
+    <string name="ar_error_tracking_interrupted">AR ట్రాకింగ్‌కు అంతరాయం కలిగింది. కొత్త కొలతను ప్రారంభించడానికి “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి.</string>
+    <string name="ar_place_wait_tracking">పాయింట్ ఉంచే ముందు ట్రాకింగ్ కోలుకునే వరకు వేచి ఉండండి.</string>
+    <string name="ar_place_no_surface">ఇక్కడ ఇంకా ఉపరితలం లేదు. నెమ్మదిగా కదిపి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="ar_place_surface_lost">ఉపరితలం ట్రాకింగ్ నుండి బయటికి వెళ్లింది. ఫోన్‌ను స్థిరంగా పట్టుకుని మళ్లీ ప్రయత్నించండి.</string>
+    <string name="ar_place_limit_reached">AR పాయింట్ పరిమితిని చేరుకుంది. ఈ కొలతను సేవ్ చేసి, ఆపై క్లియర్ చేయండి.</string>
+    <string name="ar_place_surface_changed">ఉపరితలం మారింది. ఫోన్‌ను స్థిరంగా పట్టుకుని మళ్లీ ప్రయత్నించండి.</string>
+    <string name="ar_place_max_points">ఈ కొలతలో %1$s పాయింట్‌లు ఉన్నాయి. దాన్ని సేవ్ చేసి, కొత్తది ప్రారంభించండి.</string>
+    <string name="ar_tracking_light">మరింత వెలుతురు అవసరం. కెమెరా యాక్సెస్ ఆన్‌లో ఉందో లేదో తనిఖీ చేయండి.</string>
+    <string name="ar_tracking_motion">మీ ఫోన్‌ను మరింత నెమ్మదిగా కదపండి.</string>
+    <string name="ar_tracking_features">ఎక్కువ ఆకృతి లేదా వివరాలు ఉన్న ఉపరితలం వైపు గురిపెట్టండి.</string>
+    <string name="ar_tracking_camera_busy">మరో యాప్ కెమెరాను ఉపయోగిస్తోంది. కొనసాగించడానికి ఇక్కడికి తిరిగి రండి.</string>
+    <string name="ar_tracking_bad_state">ట్రాకింగ్ కోల్పోయింది. ARను పునఃప్రారంభించడానికి “మళ్లీ ప్రయత్నించండి” ట్యాప్ చేయండి.</string>
+    <string name="ar_camera_description">లైవ్ AR కెమెరా</string>
+</resources>

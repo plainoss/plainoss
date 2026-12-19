@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live screen: top bar -->
+
+    <!-- GPS status pill while waiting for a fix. -->
+    <string name="gps_searching">खोज रहा है</string>
+    <!-- GPS status pill while waiting for a fix. %1$s: satellites used, %2$s: satellites in view, e.g. "Searching · 4 of 11". -->
+    <string name="gps_searching_sats">खोज रहा है · %2$s में से %1$s</string>
+    <!-- GPS status pill with a good fix. %1$s: accuracy in metres, e.g. "GPS ±5 m". -->
+    <string name="gps_good">GPS ±%1$s मी</string>
+    <!-- GPS status pill with an imprecise fix. %1$s: accuracy in metres. -->
+    <string name="gps_weak">कमज़ोर GPS ±%1$s मी</string>
+    <!-- GPS status pill when location is switched off in system settings. -->
+    <string name="gps_off">जगह की जानकारी बंद है</string>
+    <!-- Line under the speed when fixes stopped arriving (tunnel, indoors). -->
+    <string name="gps_signal_lost">GPS सिग्नल नहीं मिल रहा</string>
+    <!-- Line under the speed before the first fix. -->
+    <string name="gps_finding">सैटेलाइट खोजे जा रहे हैं…</string>
+    <!-- Button under the speed when location is switched off; opens system location settings. -->
+    <string name="gps_turn_on">जगह की जानकारी चालू करें</string>
+    <!-- Screen reader label of the unit chip. %1$s: current unit, e.g. "km/h". -->
+    <string name="unit_chip_description">इकाई %1$s। इकाई बदलें।</string>
+    <!-- Screen reader label of the small vibration icon shown when the speed alert vibrates. -->
+    <string name="alert_indicator_vibrate">अलर्ट पर वाइब्रेशन</string>
+    <!-- Screen reader label of the small bell icon shown when the speed alert chimes. -->
+    <string name="alert_indicator_chime">अलर्ट पर आवाज़</string>
+
+    <!-- Live screen: gauge -->
+
+    <!-- Screen reader label of the gauge area. -->
+    <string name="gauge_description">स्पीड गेज। स्टाइल के लिए दाएं-बाएं स्वाइप करें, स्पीड अलर्ट सेट करने के लिए दबाकर रखें, आंकड़ों के लिए ऊपर स्वाइप करें।</string>
+    <!-- Screen reader action on the gauge. -->
+    <string name="gauge_set_alert">स्पीड अलर्ट सेट करें</string>
+    <!-- Screen reader action on the gauge and the Stats handle. -->
+    <string name="gauge_show_stats">आंकड़े दिखाएं</string>
+    <!-- Gauge style names (settings and page dots). "Numeral" is giant digits. -->
+    <string name="gauge_numeral">अंक</string>
+    <!-- Analog 270° dial gauge. -->
+    <string name="gauge_dial">डायल</string>
+    <!-- Aircraft-style vertical speed tape. -->
+    <string name="gauge_tape">टेप</string>
+    <!-- Calm colour glow that warms up near the limit. -->
+    <string name="gauge_ambient">रंग</string>
+    <!-- Screen reader label of a page dot. %1$s: gauge style name. -->
+    <string name="gauge_dot_description">%1$s गेज</string>
+    <!-- Label above the limit mark on the speed bar. %1$s: limit number. Short, upper case where the script has case. -->
+    <string name="limit_label">सीमा %1$s</string>
+    <!-- Red tag while over the speed alert limit. %1$s: how many units over, e.g. "+7 over". -->
+    <string name="over_by">+%1$s ज़्यादा</string>
+    <!-- Screen reader label of the speed bar while the alert is off. -->
+    <string name="limit_bar_off_description">स्पीड अलर्ट बंद है। स्पीड अलर्ट सेट करें।</string>
+    <!-- Screen reader label of the speed bar. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="limit_bar_description">स्पीड अलर्ट %1$s पर। स्पीड अलर्ट बदलें।</string>
+    <!-- Hint after tapping the screen in "Speed only" mode. -->
+    <string name="speed_only_hint">आंकड़ों और कंट्रोल के लिए ऊपर स्वाइप करें</string>
+    <!-- Spoken when the speed goes over the alert limit. %1$s: spoken speed, %2$s: spoken limit. -->
+    <string name="speak_over_limit">सीमा पार। %1$s, सीमा %2$s।</string>
+    <!-- Spoken when no GPS speed is available. -->
+    <string name="speak_no_speed">GPS स्पीड नहीं है</string>
+
+    <!-- Live screen: bottom actions -->
+
+    <!-- Main button: shows the speed in a small display over other apps. Keep "Float" short; it is the feature name. -->
+    <string name="float_title">Float</string>
+    <!-- Subtitle of the Float button. -->
+    <string name="float_subtitle">ऐप्स के ऊपर</string>
+    <!-- Subtitle of the Float button while Float is shown. -->
+    <string name="float_running">चल रहा है</string>
+    <string name="float_description">Float: दूसरे ऐप्स के ऊपर स्पीड दिखाएं</string>
+    <!-- Head-up display button: mirrored speed to reflect in the windshield. Keep it very short. -->
+    <string name="hud_title">HUD</string>
+    <string name="hud_description">HUD: विंडशील्ड के लिए उल्टी स्पीड</string>
+    <!-- Trip button while no trip records. -->
+    <string name="trip_start">ट्रिप शुरू करें</string>
+    <!-- Trip button title while a trip records. -->
+    <string name="trip_title">ट्रिप</string>
+    <!-- Badge on the Trip button when trips start automatically. Very short. -->
+    <string name="trip_auto_badge">ऑटो</string>
+    <!-- Trip button subtitle while idle. -->
+    <string name="trip_tap_to_record">रिकॉर्ड करने के लिए टैप करें</string>
+    <!-- Trip button subtitle while idle with automatic trips on. -->
+    <string name="trip_starts_when_moving">चलने पर शुरू होगी</string>
+    <!-- Trip button subtitle while paused. %1$s: distance so far, e.g. "3.4 km". -->
+    <string name="trip_paused_distance">रुकी हुई · %1$s</string>
+    <!-- Screen reader label of the Trip button while idle. -->
+    <string name="trip_start_description">ट्रिप रिकॉर्ड करना शुरू करें</string>
+    <!-- Screen reader label of the Trip button while recording. %1$s: distance so far. -->
+    <string name="trip_stop_description">ट्रिप रोकें, %1$s रिकॉर्ड हुआ</string>
+    <!-- Short message after a trip starts. -->
+    <string name="trip_started">ट्रिप रिकॉर्डिंग शुरू हुई</string>
+    <!-- Handle at the bottom that opens the stats sheet. -->
+    <string name="stats_handle">आंकड़े</string>
+
+    <!-- Stats sheet -->
+
+    <string name="stats_title">यह ट्रिप</string>
+    <!-- Badges next to the stats title: trip started automatically / recording / paused / not recording. Very short. -->
+    <string name="stats_badge_auto">ऑटो</string>
+    <string name="stats_badge_recording">रिकॉर्ड</string>
+    <string name="stats_badge_paused">रुकी</string>
+    <string name="stats_badge_off">बंद</string>
+    <!-- Opens the list of saved trips. -->
+    <string name="stats_history">इतिहास</string>
+    <string name="stats_settings">सेटिंग</string>
+    <string name="stats_last_90s">पिछले 90 सेकंड</string>
+    <!-- %1$s: limit with unit, e.g. "limit 80 km/h". -->
+    <string name="stats_limit">सीमा %1$s</string>
+    <!-- Screen reader label of the sparkline. %1$s: highest speed in the last 90 seconds, with unit. -->
+    <string name="sparkline_description">पिछले 90 सेकंड की स्पीड, सबसे ज़्यादा %1$s</string>
+    <!-- Max speed tile; "hold" tells the user a long-press resets it. -->
+    <string name="stats_max_hold">अधिकतम · दबाकर रखें</string>
+    <!-- Screen reader action that resets the max speed. -->
+    <string name="stats_reset_max">अधिकतम रीसेट करें</string>
+    <string name="stats_max">अधिकतम</string>
+    <!-- Moving average speed, long label. -->
+    <string name="stats_average">औसत</string>
+    <!-- Moving average speed, short label for the landscape side panel. -->
+    <string name="stats_avg">औसत</string>
+    <string name="stats_distance">दूरी</string>
+    <string name="stats_moving_time">चलने का समय</string>
+    <!-- Moving time, short label for the landscape side panel. -->
+    <string name="stats_moving">चलना</string>
+    <string name="stats_altitude">ऊंचाई</string>
+    <string name="stats_heading">दिशा</string>
+    <!-- Lifetime distance; it is never reset. -->
+    <string name="stats_odometer">ओडोमीटर · कभी रीसेट नहीं होता</string>
+    <string name="stats_speed_only">सिर्फ़ स्पीड</string>
+    <string name="stats_speed_only_summary">संख्या के अलावा सब छिपाएं</string>
+
+    <!-- Speed alert sheet -->
+
+    <string name="alert_title">स्पीड अलर्ट</string>
+    <!-- Shown instead of the limit number while the alert is off. -->
+    <string name="alert_off">बंद</string>
+    <!-- Screen reader label of the ruler dial. -->
+    <string name="alert_ruler">स्पीड सीमा</string>
+    <string name="alert_lower">सीमा 1 कम करें</string>
+    <string name="alert_raise">सीमा 1 बढ़ाएं</string>
+    <!-- Hint under the ruler dial: it moves in steps of 1 and settles on nearby multiples of 5. -->
+    <string name="alert_hint">रूलर खींचें · एक-एक करके चलता है, पास के 5 के गुणज पर रुकता है</string>
+    <string name="alert_vibrate">वाइब्रेट</string>
+    <string name="alert_vibrate_summary">सीमा पार करने पर दो छोटे वाइब्रेशन</string>
+    <string name="alert_chime">आवाज़</string>
+    <string name="alert_chime_summary">हल्की आवाज़, संगीत के ऊपर भी सुनाई देती है</string>
+
+    <!-- Location permission, shown in place over a preview of the speed -->
+
+    <string name="location_intro">आपकी स्पीड, GPS से।\nकुछ भी आपके फ़ोन से बाहर नहीं जाता।</string>
+    <string name="location_allow">जगह की जानकारी की अनुमति दें</string>
+    <string name="location_fine_print">मुफ़्त और ओपन सोर्स · कोई विज्ञापन नहीं · कोई खाता नहीं</string>
+    <string name="location_denied_title">स्पीड के लिए आपकी जगह की जानकारी ज़रूरी है</string>
+    <string name="location_denied_text">Speedometer स्पीड GPS से पढ़ता है, इसलिए जगह की जानकारी के बिना उसके पास दिखाने को कुछ नहीं है। आपकी जगह इस फ़ोन से कभी बाहर नहीं जाती।</string>
+    <string name="location_approximate_title">स्पीड के लिए सटीक जगह ज़रूरी है</string>
+    <string name="location_approximate_text">अनुमानित जगह सिर्फ़ कुछ किलोमीटर तक सही होती है, जो स्पीड मापने के लिए काफ़ी नहीं है। Android पूछे, तो “सटीक” चुनें।</string>
+
+    <!-- Live screen: Tape and Ambient gauges -->
+
+    <!-- Tape gauge: label over the speed predicted 10 seconds ahead. Very short; shown upper case. -->
+    <string name="tape_in_10_s">10 से. में</string>
+    <!-- Tape gauge: label over the speed alert limit value. Very short; shown upper case. -->
+    <string name="tape_limit">सीमा</string>
+    <!-- Tape gauge: label over the altitude tape. %1$s: length unit symbol, e.g. "m" or "ft". Very short; shown upper case. -->
+    <string name="tape_altitude">ऊंचाई · %1$s</string>
+    <!-- Screen reader label of the heading strip. %1$s: heading such as "284° W". -->
+    <string name="gauge_heading_description">दिशा %1$s</string>
+    <!-- Screen reader label of the altitude readout. %1$s: altitude with unit such as "412 m". -->
+    <string name="gauge_altitude_description">ऊंचाई %1$s</string>
+    <!-- Ambient gauge: line under the speed when it equals the alert limit. -->
+    <string name="ambient_at_limit">सीमा पर</string>
+    <!-- Ambient gauge: line under the speed. %1$s: how many units (km/h, mph or knots) under the alert limit. -->
+    <plurals name="ambient_under_limit">
+        <item quantity="one">सीमा से %1$s कम</item>
+        <item quantity="other">सीमा से %1$s कम</item>
+    </plurals>
+    <!-- Ambient gauge: line under the speed. %1$s: how many units over the alert limit. -->
+    <plurals name="ambient_over_limit">
+        <item quantity="one">सीमा से %1$s ज़्यादा</item>
+        <item quantity="other">सीमा से %1$s ज़्यादा</item>
+    </plurals>
+    <!-- Line under the speed before the first fix. %1$s: satellites used, %2$s: satellites in view, e.g. "Finding satellites · 4 of 11". -->
+    <string name="gps_finding_sats">सैटेलाइट खोजे जा रहे हैं · %2$s में से %1$s</string>
+</resources>

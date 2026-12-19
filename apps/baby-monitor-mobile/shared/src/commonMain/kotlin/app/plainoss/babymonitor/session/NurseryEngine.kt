@@ -354,12 +354,7 @@ class NurseryEngine(
         notAlerted.clear()
         val l = link
         // A monitoring parent whose channel is closed right now gets it when it opens again, if the cry still goes on.
-        for (parent in (l?.readyPeers.orEmpty() + monitoring).distinct()) {
-            if (l?.send(parent, alert) != true) {
-                notAlerted += parent
-                l?.sendAlertPushHint(parent)
-            }
-        }
+        for (parent in (l?.readyPeers.orEmpty() + monitoring).distinct()) if (l?.send(parent, alert) != true) notAlerted += parent
         sendStatus(force = true)
     }
 

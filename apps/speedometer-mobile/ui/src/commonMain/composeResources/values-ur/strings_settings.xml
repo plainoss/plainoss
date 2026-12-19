@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">ترتیبات</string>
+
+    <!-- Section header. -->
+    <string name="settings_display">ڈسپلے</string>
+    <string name="settings_units">اکائیاں</string>
+    <!-- Units option: knots spelled out (the chip elsewhere shows "kn"). -->
+    <string name="settings_unit_knots">kn</string>
+    <!-- Small note under the units. -->
+    <string name="settings_gps_note">GPS رفتار عموماً آپ کی گاڑی کے اسپیڈومیٹر سے تھوڑی کم ہوتی ہے، کیونکہ گاڑی کے اسپیڈومیٹر جان بوجھ کر زیادہ دکھاتے ہیں۔</string>
+    <string name="settings_gauge_style">گیج کا انداز</string>
+    <!-- Screen reader label of a gauge style choice. %1$s: style name such as "Dial". -->
+    <string name="settings_gauge_style_description">%1$s گیج کا انداز</string>
+    <string name="settings_keep_screen_on">اسکرین آن رکھیں</string>
+    <string name="settings_keep_screen_on_summary">جب تک Speedometer کھلا ہو</string>
+    <string name="settings_true_black">مکمل سیاہ</string>
+    <string name="settings_true_black_summary">خالص سیاہ پس منظر، رات میں AMOLED کے لیے آرام دہ</string>
+    <!-- HUD = head-up display, the mirrored windshield mode. -->
+    <string name="settings_hud_boost">HUD چمک بڑھائیں</string>
+    <string name="settings_hud_boost_summary">ونڈ اسکرین موڈ میں پوری چمک</string>
+
+    <!-- Section header. -->
+    <string name="settings_driving">ڈرائیونگ</string>
+    <string name="settings_alert">رفتار الرٹ</string>
+    <!-- Speed alert row summary when the alert is off. -->
+    <string name="settings_alert_off">آف</string>
+    <!-- Speed alert row summary. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="settings_alert_vibrate_chime">%1$s · وائبریٹ اور گھنٹی</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_vibrate">%1$s · وائبریٹ</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_chime">%1$s · گھنٹی</string>
+    <!-- Speed alert row summary when neither vibration nor chime is on (only the screen turns red). %1$s: limit with unit. -->
+    <string name="settings_alert_silent">%1$s · صرف اسکرین پر</string>
+    <string name="settings_auto_trip">ٹرپس خود بخود ریکارڈ کریں</string>
+    <string name="settings_auto_trip_summary">چلنے پر شروع، رکنے پر ختم</string>
+    <string name="settings_auto_pause">خودکار وقفہ</string>
+    <string name="settings_auto_pause_summary">سگنل اور ٹریفک میں گھڑی روکیں</string>
+    <string name="settings_save_history">ٹرپ ہسٹری محفوظ کریں</string>
+    <string name="settings_save_history_summary">مکمل ٹرپس اس فون پر رکھیں</string>
+
+    <!-- Section header for the floating speed display. Keep "Float" as the feature name. -->
+    <string name="settings_float">Float</string>
+    <!-- Title of the battery help card. -->
+    <string name="settings_float_battery_title">Float چلتا رکھیں</string>
+    <!-- Body of the battery help card. -->
+    <string name="settings_float_battery_body">کچھ فون بیٹری بچانے کے لیے پس منظر میں ایپس بند کر دیتے ہیں، جس سے Float اور ٹرپ ریکارڈنگ رک سکتی ہے۔ ایسا ہو تو Speedometer کی بیٹری ترتیبات کھولیں اور ”غیر محدود“ منتخب کریں (کچھ فونز پر: ”آپٹمائز نہ کریں“)۔</string>
+    <!-- Battery status line: the system may stop the app in the background. -->
+    <string name="settings_float_battery_optimized">بیٹری کا استعمال: آپٹمائزڈ</string>
+    <!-- Battery status line: the app is exempt from battery optimisation. -->
+    <string name="settings_float_battery_unrestricted">بیٹری کا استعمال: غیر محدود</string>
+    <!-- Button that opens the system settings page of this app. -->
+    <string name="settings_float_battery_open">بیٹری ترتیبات کھولیں</string>
+
+    <!-- Section header. -->
+    <string name="settings_about">تعارف</string>
+    <string name="settings_about_privacy">تعارف اور رازداری</string>
+    <!-- Summary of the About & privacy row. -->
+    <string name="settings_about_summary">کوئی اشتہار نہیں، کوئی اکاؤنٹ نہیں، کچھ بھی فون سے باہر نہیں جاتا</string>
+    <string name="settings_privacy">مقام GPS سے پڑھا جاتا ہے اور اسی فون پر پروسیس ہوتا ہے۔ کچھ بھی کبھی اپ لوڈ نہیں ہوتا۔ کوئی اشتہار نہیں، کوئی ٹریکنگ نہیں، کوئی اکاؤنٹ نہیں۔ ٹرپس آلے کے اسٹوریج میں رہتے ہیں جب تک آپ انہیں حذف نہ کریں۔</string>
+    <!-- %1$s: version number such as 1.0.0. -->
+    <string name="settings_version">ورژن %1$s</string>
+    <!-- Label before the license name. -->
+    <string name="settings_license">لائسنس</string>
+    <!-- Label before the source code address. -->
+    <string name="settings_source">سورس کوڈ</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_expanded">پھیلا ہوا</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_collapsed">سمٹا ہوا</string>
+</resources>

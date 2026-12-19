@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Sun Tracker";
+"NSCameraUsageDescription" = "The AR view draws the sun's path over the camera image. Nothing is recorded or saved.";
+"NSLocationWhenInUseUsageDescription" = "Your location is used to compute where the sun is for the place you are. It stays on this device.";
+"NSMotionUsageDescription" = "The AR view uses the motion sensors to know where the phone is pointing.";

@@ -6,12 +6,12 @@ type ThemePref = "auto" | "light" | "dark";
 const THEME_KEY = "plainoss-theme";
 
 const ICONS = {
-  brand: `<svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-    <rect width="24" height="24" rx="6" fill="currentColor"/>
-    <rect x="5" y="5" width="5.5" height="5.5" rx="1.25" fill="var(--bg)"/>
-    <rect x="13.5" y="5" width="5.5" height="5.5" rx="1.25" fill="var(--bg)" opacity=".65"/>
-    <rect x="5" y="13.5" width="5.5" height="5.5" rx="1.25" fill="var(--bg)" opacity=".65"/>
-    <rect x="13.5" y="13.5" width="5.5" height="5.5" rx="1.25" fill="var(--bg)" opacity=".35"/>
+  brand: `<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="8" fill="currentColor"/>
+    <rect x="7" y="7" width="7" height="7" rx="1.5" fill="var(--bg)"/>
+    <rect x="18" y="7" width="7" height="7" rx="1.5" fill="var(--bg)" opacity=".65"/>
+    <rect x="7" y="18" width="7" height="7" rx="1.5" fill="var(--bg)" opacity=".65"/>
+    <rect x="18" y="18" width="7" height="7" rx="1.5" fill="var(--bg)" opacity=".35"/>
   </svg>`,
   play: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M4.5 3.6c-.3.3-.5.8-.5 1.4v14c0 .6.2 1.1.5 1.4l.1.1 7.9-7.9v-.2L4.6 3.5l-.1.1zm10.6 10.6-2.6-2.6v-.2l2.6-2.6.1.1 3.1 1.8c.9.5.9 1.3 0 1.8l-3.1 1.8-.1-.1zM5.6 21l9.5-5.4-2.1-2.1L5.6 21zm0-18L13 10.5l2.1-2.1L5.6 3z"/>
@@ -25,14 +25,14 @@ const ICONS = {
   globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
     <circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>
   </svg>`,
-  check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M5 12.5 9.5 17 19 7.5"/>
+  check: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4.5 10.5 8 14l7.5-7.5"/>
   </svg>`,
-  arrowRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M5 12h14M13 6l6 6-6 6"/>
+  arrowRight: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 10h12M11 5l5 5-5 5"/>
   </svg>`,
-  arrowLeft: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M19 12H5M11 6l-6 6 6 6"/>
+  arrowLeft: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M16 10H4M9 5l-5 5 5 5"/>
   </svg>`,
 };
 
@@ -56,22 +56,6 @@ function readStoredTheme(): ThemePref {
 
 let currentTheme: ThemePref = readStoredTheme();
 
-function syncThemeColor(pref: ThemePref): void {
-  const isDark =
-    pref === "dark" ||
-    (pref === "auto" &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches);
-  let meta = document.querySelector<HTMLMetaElement>(
-    'meta[name="theme-color"]',
-  );
-  if (!meta) {
-    meta = document.createElement("meta");
-    meta.name = "theme-color";
-    document.head.appendChild(meta);
-  }
-  meta.content = isDark ? "#0c0e10" : "#f6f6f3";
-}
-
 function applyTheme(pref: ThemePref): void {
   currentTheme = pref;
   if (pref === "auto") {
@@ -79,7 +63,6 @@ function applyTheme(pref: ThemePref): void {
   } else {
     document.documentElement.setAttribute("data-theme", pref);
   }
-  syncThemeColor(pref);
   try {
     if (pref === "auto") {
       localStorage.removeItem(THEME_KEY);
@@ -91,14 +74,6 @@ function applyTheme(pref: ThemePref): void {
   }
 }
 
-window
-  .matchMedia?.("(prefers-color-scheme: dark)")
-  .addEventListener?.("change", () => {
-    if (currentTheme === "auto") {
-      syncThemeColor("auto");
-    }
-  });
-
 function nextTheme(pref: ThemePref): ThemePref {
   if (pref === "auto") return "dark";
   if (pref === "dark") return "light";
@@ -106,9 +81,9 @@ function nextTheme(pref: ThemePref): ThemePref {
 }
 
 function themeLabel(pref: ThemePref): string {
-  if (pref === "dark") return "Theme: dark";
-  if (pref === "light") return "Theme: light";
-  return "Theme: system";
+  if (pref === "dark") return "Theme: Dark";
+  if (pref === "light") return "Theme: Light";
+  return "Theme: System";
 }
 
 function normalizePath(pathname: string): string {
@@ -162,41 +137,42 @@ function renderOverview(): string {
     const cardClass = isLastOdd ? "app-card featured-wide" : "app-card";
     return `
       <article class="${cardClass}">
-        <div
+        <a
           class="card-stage"
+          href="/${app.slug}"
+          data-route="/${app.slug}"
           style="--stage-bg:${app.stageBg};--stage-accent:${app.stageAccent}"
+          aria-label="Inspect ${escapeHtml(app.name)} screenshots and details"
         >
           ${
             first
               ? `<div class="phone-frame primary">
-                  <img src="${first.src}" alt="${escapeHtml(first.alt)}" width="${first.width}" height="${first.height}" loading="${index < 2 ? "eager" : "lazy"}" />
+                  <img src="${first.src}" alt="${escapeHtml(first.alt)}" loading="${index < 2 ? "eager" : "lazy"}" />
                 </div>`
               : ""
           }
           ${
             second
               ? `<div class="phone-frame secondary">
-                  <img src="${second.src}" alt="" width="${second.width}" height="${second.height}" loading="lazy" />
+                  <img src="${second.src}" alt="" loading="lazy" />
                 </div>`
               : ""
           }
-        </div>
+        </a>
         <div class="card-body">
           <div class="card-top">
             <img class="app-icon" src="${app.icon}" alt="" width="48" height="48" />
             <div class="card-title-group">
-              <h2 class="card-title">${escapeHtml(app.name)}</h2>
+              <h2 class="card-title">
+                <a href="/${app.slug}" data-route="/${app.slug}">${escapeHtml(app.name)}</a>
+              </h2>
               <p class="platform-line">${escapeHtml(app.platforms.join(", "))}</p>
             </div>
-            <a class="card-detail-link" href="/${app.slug}" data-route="/${app.slug}">
-              <span>Details</span><span class="sr-only"> for ${escapeHtml(app.name)}</span>
-              ${ICONS.arrowRight}
-            </a>
           </div>
           <p class="card-desc">${escapeHtml(app.tagline)}</p>
           <div class="card-actions">
             <a
-              class="btn"
+              class="btn btn-primary"
               href="${app.playStoreUrl}"
               target="_blank"
               rel="noopener noreferrer"
@@ -212,6 +188,10 @@ function renderOverview(): string {
             >
               ${ICONS.github}
               <span>GitHub</span>
+            </a>
+            <a class="btn btn-ghost" href="/${app.slug}" data-route="/${app.slug}">
+              <span>Details</span>
+              ${ICONS.arrowRight}
             </a>
           </div>
         </div>
@@ -251,7 +231,7 @@ function renderDetail(app: PlainOssApp): string {
           data-shot-index="${idx}"
           aria-label="Enlarge screenshot ${idx + 1} of ${app.screenshots.length}: ${escapeHtml(shot.caption)}"
         >
-          <img src="${shot.src}" alt="${escapeHtml(shot.alt)}" width="${shot.width}" height="${shot.height}" loading="${idx < 3 ? "eager" : "lazy"}" />
+          <img src="${shot.src}" alt="${escapeHtml(shot.alt)}" loading="${idx < 3 ? "eager" : "lazy"}" />
         </button>
         <figcaption class="shot-caption">${escapeHtml(shot.caption)}</figcaption>
       </figure>
@@ -274,19 +254,13 @@ function renderDetail(app: PlainOssApp): string {
     )
     .join("");
 
-  const iosAction = app.appStoreUrl
-    ? `<a class="btn" href="${app.appStoreUrl}" target="_blank" rel="noopener noreferrer">${ICONS.apple}<span>App Store</span></a>`
-    : "";
-
-  const iosStatus = app.appStoreUrl
-    ? ""
-    : `<p class="ios-status">${ICONS.apple}<span>iOS coming soon</span></p>`;
+  const iosButton = app.appStoreUrl
+    ? `<a class="btn btn-primary" href="${app.appStoreUrl}" target="_blank" rel="noopener noreferrer">${ICONS.apple}<span>App Store</span></a>`
+    : `<span class="btn btn-soon">${ICONS.apple}<span>iOS coming soon</span></span>`;
 
   const webButton = app.webAppUrl
     ? `<a class="btn" href="${app.webAppUrl}" target="_blank" rel="noopener noreferrer">${ICONS.globe}<span>Web app</span></a>`
     : "";
-
-  const firstShot = app.screenshots[0];
 
   return `
     <main id="main" tabindex="-1">
@@ -316,7 +290,7 @@ function renderDetail(app: PlainOssApp): string {
               ${ICONS.play}
               <span>Get on Google Play</span>
             </a>
-            ${iosAction}
+            ${iosButton}
             <a
               class="btn"
               href="${app.githubUrl}"
@@ -328,16 +302,12 @@ function renderDetail(app: PlainOssApp): string {
             </a>
             ${webButton}
           </div>
-          ${iosStatus}
         </section>
 
         <section class="gallery-section" aria-labelledby="shots-heading">
           <h2 class="section-heading" id="shots-heading">Screenshots</h2>
           <div
             class="gallery-track"
-            tabindex="0"
-            role="region"
-            aria-label="${escapeHtml(app.name)} screenshots"
             style="--stage-bg:${app.stageBg};--stage-accent:${app.stageAccent}"
           >
             ${shots}
@@ -377,22 +347,15 @@ function renderDetail(app: PlainOssApp): string {
     <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
       <div class="lightbox-inner">
         <div class="lightbox-top">
-          <span class="lightbox-title" id="lightbox-title"></span>
+          <span class="lightbox-title" id="lightbox-title" aria-live="polite" aria-atomic="true"></span>
           <button type="button" class="btn" id="lightbox-close">Close</button>
         </div>
-        <img
-          class="lightbox-img"
-          id="lightbox-img"
-          alt=""
-          width="${firstShot?.width ?? 600}"
-          height="${firstShot?.height ?? 1304}"
-        />
+        <img class="lightbox-img" id="lightbox-img" alt="" />
         <div class="lightbox-foot">
           <button type="button" class="btn" id="lightbox-prev">Previous</button>
-          <span class="lightbox-count" id="lightbox-count"></span>
+          <span class="lightbox-count" id="lightbox-count" aria-live="polite" aria-atomic="true"></span>
           <button type="button" class="btn" id="lightbox-next">Next</button>
         </div>
-        <span class="sr-only" id="lightbox-status" aria-live="polite" aria-atomic="true"></span>
       </div>
     </dialog>
   `;
@@ -426,7 +389,6 @@ function wireLightbox(app: PlainOssApp): void {
   const img = document.getElementById("lightbox-img") as HTMLImageElement;
   const title = document.getElementById("lightbox-title") as HTMLElement;
   const count = document.getElementById("lightbox-count") as HTMLElement;
-  const status = document.getElementById("lightbox-status") as HTMLElement;
   const closeBtn = document.getElementById(
     "lightbox-close",
   ) as HTMLButtonElement;
@@ -441,12 +403,8 @@ function wireLightbox(app: PlainOssApp): void {
     if (!shot) return;
     img.src = shot.src;
     img.alt = shot.alt;
-    img.width = shot.width;
-    img.height = shot.height;
-    img.style.aspectRatio = `${shot.width} / ${shot.height}`;
     title.textContent = shot.caption;
     count.textContent = `${activeIndex + 1} / ${app.screenshots.length}`;
-    status.textContent = `${shot.caption}, ${activeIndex + 1} of ${app.screenshots.length}`;
   }
 
   document

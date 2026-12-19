@@ -135,11 +135,6 @@ data class Settings(
 ) {
     val alerts: AlertMode get() = runCatching { AlertMode.valueOf(alertMode) }.getOrDefault(AlertMode.CRYING)
     val style: AlertStyle get() = runCatching { AlertStyle.valueOf(alertStyle) }.getOrDefault(AlertStyle.LOUD)
-
-    companion object {
-        /** Canonical video auto-stop options (minutes) shared across Android and iOS. */
-        val VIDEO_AUTO_STOP_OPTIONS: List<Int> = listOf(5, 10, 20)
-    }
 }
 
 /** Typed access to what the app keeps on the phone. Nothing here leaves the phone. */

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live screen: top bar -->
+
+    <!-- GPS status pill while waiting for a fix. -->
+    <string name="gps_searching">Buscando</string>
+    <!-- GPS status pill while waiting for a fix. %1$s: satellites used, %2$s: satellites in view, e.g. "Searching · 4 of 11". -->
+    <string name="gps_searching_sats">Buscando · %1$s de %2$s</string>
+    <!-- GPS status pill with a good fix. %1$s: accuracy in metres, e.g. "GPS ±5 m". -->
+    <string name="gps_good">GPS ±%1$s m</string>
+    <!-- GPS status pill with an imprecise fix. %1$s: accuracy in metres. -->
+    <string name="gps_weak">GPS fraco ±%1$s m</string>
+    <!-- GPS status pill when location is switched off in system settings. -->
+    <string name="gps_off">Localização desativada</string>
+    <!-- Line under the speed when fixes stopped arriving (tunnel, indoors). -->
+    <string name="gps_signal_lost">Sinal de GPS perdido</string>
+    <!-- Line under the speed before the first fix. -->
+    <string name="gps_finding">Procurando satélites…</string>
+    <!-- Button under the speed when location is switched off; opens system location settings. -->
+    <string name="gps_turn_on">Ativar localização</string>
+    <!-- Screen reader label of the unit chip. %1$s: current unit, e.g. "km/h". -->
+    <string name="unit_chip_description">Unidade %1$s. Mudar unidade.</string>
+    <!-- Screen reader label of the small vibration icon shown when the speed alert vibrates. -->
+    <string name="alert_indicator_vibrate">O alerta vibra</string>
+    <!-- Screen reader label of the small bell icon shown when the speed alert chimes. -->
+    <string name="alert_indicator_chime">O alerta toca um som</string>
+
+    <!-- Live screen: gauge -->
+
+    <!-- Screen reader label of the gauge area. -->
+    <string name="gauge_description">Velocímetro. Deslize para os lados para trocar o estilo, toque e segure para definir o alerta de velocidade, deslize para cima para ver as estatísticas.</string>
+    <!-- Screen reader action on the gauge. -->
+    <string name="gauge_set_alert">Definir alerta de velocidade</string>
+    <!-- Screen reader action on the gauge and the Stats handle. -->
+    <string name="gauge_show_stats">Mostrar estatísticas</string>
+    <!-- Gauge style names (settings and page dots). "Numeral" is giant digits. -->
+    <string name="gauge_numeral">Números</string>
+    <!-- Analog 270° dial gauge. -->
+    <string name="gauge_dial">Ponteiro</string>
+    <!-- Aircraft-style vertical speed tape. -->
+    <string name="gauge_tape">Fita</string>
+    <!-- Calm colour glow that warms up near the limit. -->
+    <string name="gauge_ambient">Ambiente</string>
+    <!-- Screen reader label of a page dot. %1$s: gauge style name. -->
+    <string name="gauge_dot_description">Mostrador %1$s</string>
+    <!-- Label above the limit mark on the speed bar. %1$s: limit number. Short, upper case where the script has case. -->
+    <string name="limit_label">LIMITE %1$s</string>
+    <!-- Red tag while over the speed alert limit. %1$s: how many units over, e.g. "+7 over". -->
+    <string name="over_by">+%1$s acima</string>
+    <!-- Screen reader label of the speed bar while the alert is off. -->
+    <string name="limit_bar_off_description">Alerta de velocidade desativado. Definir alerta de velocidade.</string>
+    <!-- Screen reader label of the speed bar. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="limit_bar_description">Alerta de velocidade em %1$s. Mudar alerta de velocidade.</string>
+    <!-- Hint after tapping the screen in "Speed only" mode. -->
+    <string name="speed_only_hint">Deslize para cima para ver estatísticas e controles</string>
+    <!-- Spoken when the speed goes over the alert limit. %1$s: spoken speed, %2$s: spoken limit. -->
+    <string name="speak_over_limit">Acima do limite. %1$s, limite %2$s.</string>
+    <!-- Spoken when no GPS speed is available. -->
+    <string name="speak_no_speed">Sem velocidade do GPS</string>
+
+    <!-- Live screen: bottom actions -->
+
+    <!-- Main button: shows the speed in a small display over other apps. Keep "Float" short; it is the feature name. -->
+    <string name="float_title">Float</string>
+    <!-- Subtitle of the Float button. -->
+    <string name="float_subtitle">Sobre apps</string>
+    <!-- Subtitle of the Float button while Float is shown. -->
+    <string name="float_running">Ativo</string>
+    <string name="float_description">Float: mostrar a velocidade sobre outros apps</string>
+    <!-- Head-up display button: mirrored speed to reflect in the windshield. Keep it very short. -->
+    <string name="hud_title">HUD</string>
+    <string name="hud_description">HUD: velocidade espelhada para o para-brisa</string>
+    <!-- Trip button while no trip records. -->
+    <string name="trip_start">Iniciar viagem</string>
+    <!-- Trip button title while a trip records. -->
+    <string name="trip_title">Viagem</string>
+    <!-- Badge on the Trip button when trips start automatically. Very short. -->
+    <string name="trip_auto_badge">Auto</string>
+    <!-- Trip button subtitle while idle. -->
+    <string name="trip_tap_to_record">Toque para gravar</string>
+    <!-- Trip button subtitle while idle with automatic trips on. -->
+    <string name="trip_starts_when_moving">Começa quando você se move</string>
+    <!-- Trip button subtitle while paused. %1$s: distance so far, e.g. "3.4 km". -->
+    <string name="trip_paused_distance">Pausada · %1$s</string>
+    <!-- Screen reader label of the Trip button while idle. -->
+    <string name="trip_start_description">Começar a gravar uma viagem</string>
+    <!-- Screen reader label of the Trip button while recording. %1$s: distance so far. -->
+    <string name="trip_stop_description">Parar viagem, %1$s gravados</string>
+    <!-- Short message after a trip starts. -->
+    <string name="trip_started">Gravação da viagem iniciada</string>
+    <!-- Handle at the bottom that opens the stats sheet. -->
+    <string name="stats_handle">Estatísticas</string>
+
+    <!-- Stats sheet -->
+
+    <string name="stats_title">Esta viagem</string>
+    <!-- Badges next to the stats title: trip started automatically / recording / paused / not recording. Very short. -->
+    <string name="stats_badge_auto">Auto</string>
+    <string name="stats_badge_recording">Grav.</string>
+    <string name="stats_badge_paused">Pausada</string>
+    <string name="stats_badge_off">Desligada</string>
+    <!-- Opens the list of saved trips. -->
+    <string name="stats_history">Histórico</string>
+    <string name="stats_settings">Configurações</string>
+    <string name="stats_last_90s">Últimos 90 segundos</string>
+    <!-- %1$s: limit with unit, e.g. "limit 80 km/h". -->
+    <string name="stats_limit">limite %1$s</string>
+    <!-- Screen reader label of the sparkline. %1$s: highest speed in the last 90 seconds, with unit. -->
+    <string name="sparkline_description">Velocidade nos últimos 90 segundos, pico de %1$s</string>
+    <!-- Max speed tile; "hold" tells the user a long-press resets it. -->
+    <string name="stats_max_hold">Máx. · segure</string>
+    <!-- Screen reader action that resets the max speed. -->
+    <string name="stats_reset_max">Zerar máxima</string>
+    <string name="stats_max">Máx.</string>
+    <!-- Moving average speed, long label. -->
+    <string name="stats_average">Média</string>
+    <!-- Moving average speed, short label for the landscape side panel. -->
+    <string name="stats_avg">Méd.</string>
+    <string name="stats_distance">Distância</string>
+    <string name="stats_moving_time">Tempo em movimento</string>
+    <!-- Moving time, short label for the landscape side panel. -->
+    <string name="stats_moving">Em mov.</string>
+    <string name="stats_altitude">Altitude</string>
+    <string name="stats_heading">Direção</string>
+    <!-- Lifetime distance; it is never reset. -->
+    <string name="stats_odometer">Hodômetro · nunca zera</string>
+    <string name="stats_speed_only">Só velocidade</string>
+    <string name="stats_speed_only_summary">Esconder tudo, menos o número</string>
+
+    <!-- Speed alert sheet -->
+
+    <string name="alert_title">Alerta de velocidade</string>
+    <!-- Shown instead of the limit number while the alert is off. -->
+    <string name="alert_off">Desligado</string>
+    <!-- Screen reader label of the ruler dial. -->
+    <string name="alert_ruler">Limite de velocidade</string>
+    <string name="alert_lower">Baixar o limite em 1</string>
+    <string name="alert_raise">Subir o limite em 1</string>
+    <!-- Hint under the ruler dial: it moves in steps of 1 and settles on nearby multiples of 5. -->
+    <string name="alert_hint">Arraste a régua · anda de 1 em 1, para nos múltiplos de 5</string>
+    <string name="alert_vibrate">Vibrar</string>
+    <string name="alert_vibrate_summary">Duas vibrações curtas quando você passar do limite</string>
+    <string name="alert_chime">Som</string>
+    <string name="alert_chime_summary">Um tom suave, toca por cima da música</string>
+
+    <!-- Location permission, shown in place over a preview of the speed -->
+
+    <string name="location_intro">Sua velocidade, pelo GPS.\nNada sai do seu celular.</string>
+    <string name="location_allow">Permitir localização</string>
+    <string name="location_fine_print">Gratuito e de código aberto · Sem anúncios · Sem conta</string>
+    <string name="location_denied_title">A velocidade precisa da sua localização</string>
+    <string name="location_denied_text">O Speedometer lê a velocidade do GPS, então sem localização não há nada para mostrar. Sua posição nunca sai deste celular.</string>
+    <string name="location_approximate_title">A velocidade precisa da localização exata</string>
+    <string name="location_approximate_text">A localização aproximada só tem precisão de alguns quilômetros, o que é impreciso demais para medir a velocidade. Escolha “Exata” quando o Android perguntar.</string>
+
+    <!-- Live screen: Tape and Ambient gauges -->
+
+    <!-- Tape gauge: label over the speed predicted 10 seconds ahead. Very short; shown upper case. -->
+    <string name="tape_in_10_s">Em 10 s</string>
+    <!-- Tape gauge: label over the speed alert limit value. Very short; shown upper case. -->
+    <string name="tape_limit">Limite</string>
+    <!-- Tape gauge: label over the altitude tape. %1$s: length unit symbol, e.g. "m" or "ft". Very short; shown upper case. -->
+    <string name="tape_altitude">Alt. · %1$s</string>
+    <!-- Screen reader label of the heading strip. %1$s: heading such as "284° W". -->
+    <string name="gauge_heading_description">Direção %1$s</string>
+    <!-- Screen reader label of the altitude readout. %1$s: altitude with unit such as "412 m". -->
+    <string name="gauge_altitude_description">Altitude %1$s</string>
+    <!-- Ambient gauge: line under the speed when it equals the alert limit. -->
+    <string name="ambient_at_limit">No limite</string>
+    <!-- Ambient gauge: line under the speed. %1$s: how many units (km/h, mph or knots) under the alert limit. -->
+    <plurals name="ambient_under_limit">
+        <item quantity="one">%1$s abaixo do limite</item>
+        <item quantity="many">%1$s abaixo do limite</item>
+        <item quantity="other">%1$s abaixo do limite</item>
+    </plurals>
+    <!-- Ambient gauge: line under the speed. %1$s: how many units over the alert limit. -->
+    <plurals name="ambient_over_limit">
+        <item quantity="one">%1$s acima do limite</item>
+        <item quantity="many">%1$s acima do limite</item>
+        <item quantity="other">%1$s acima do limite</item>
+    </plurals>
+    <!-- Line under the speed before the first fix. %1$s: satellites used, %2$s: satellites in view, e.g. "Finding satellites · 4 of 11". -->
+    <string name="gps_finding_sats">Procurando satélites · %1$s de %2$s</string>
+</resources>

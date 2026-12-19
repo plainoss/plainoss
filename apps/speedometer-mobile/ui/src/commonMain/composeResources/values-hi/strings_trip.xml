@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Trip summary (after stopping a trip) -->
+
+    <!-- Title of the summary right after a trip ends. -->
+    <string name="summary_title_new">ट्रिप पूरी हुई</string>
+    <!-- Title of a trip opened from history, or one that was saved automatically. -->
+    <string name="summary_title">ट्रिप</string>
+    <string name="summary_distance">दूरी</string>
+    <!-- Time from start to end, without manual pauses. -->
+    <string name="summary_duration">अवधि</string>
+    <!-- Time spent actually moving (stops at lights are not counted). -->
+    <string name="summary_moving">चलने का समय</string>
+    <string name="summary_average">औसत</string>
+    <string name="summary_max">अधिकतम</string>
+    <!-- Lowest to highest altitude of the trip, e.g. "412–530 m". -->
+    <string name="summary_altitude">ऊंचाई</string>
+    <!-- Altitude range value. %1$s: lowest, %2$s: highest, %3$s: unit symbol such as "m". -->
+    <string name="summary_altitude_range">%1$s–%2$s %3$s</string>
+    <!-- Line under the stats when the speed alert was exceeded. %1$s: total time over the limit, e.g. "3:12". -->
+    <string name="summary_over_limit_time">%1$s तक सीमा से ज़्यादा</string>
+    <!-- Keeps the trip in the on-device history. -->
+    <string name="summary_save">सेव करें</string>
+    <!-- Throws the trip away (asks first). -->
+    <string name="summary_discard">हटाएं</string>
+    <!-- Removes a saved trip (asks first). -->
+    <string name="summary_delete">मिटाएं</string>
+    <!-- Keeps the trip after the user pressed Discard or Delete. -->
+    <string name="summary_keep">रखें</string>
+    <!-- Title of the in-screen confirmation before discarding a just finished trip. -->
+    <string name="summary_discard_title">यह ट्रिप हटाएं?</string>
+    <!-- Title of the in-screen confirmation before deleting a saved trip. -->
+    <string name="summary_delete_title">यह ट्रिप मिटाएं?</string>
+    <!-- Body of the discard/delete confirmation. -->
+    <string name="summary_confirm_body">यह इस फ़ोन से हट जाएगी। इसे वापस नहीं लाया जा सकता।</string>
+    <!-- Subtitle part for a trip that was saved automatically (ended from the notification or after a long stop). -->
+    <string name="summary_saved">सेव की गई</string>
+    <!-- Title of the hint shown when the trip is too short to be worth keeping. -->
+    <string name="summary_trivial_title">बहुत छोटी ट्रिप</string>
+    <!-- Body of the short-trip hint. -->
+    <string name="summary_trivial_body">50 मी या 10 सेकंड से कम चलना। शायद इसे रखने की ज़रूरत नहीं है।</string>
+    <!-- Shown on the summary when the "Save trip history" setting is off. -->
+    <string name="summary_history_off">ट्रिप इतिहास बंद है, इसलिए यह ट्रिप नहीं रखी जाएगी।</string>
+    <!-- Footer under the trip summary. -->
+    <string name="summary_on_device">सिर्फ़ इस फ़ोन पर सेव</string>
+    <!-- Shown when a trip from history could not be found (deleted elsewhere). -->
+    <string name="trip_not_found">यह ट्रिप अब इस फ़ोन पर नहीं है।</string>
+
+    <!-- Trip chart -->
+
+    <!-- Chart legend: the speed line. -->
+    <string name="chart_legend_speed">स्पीड</string>
+    <!-- Chart legend: shaded band between the slowest and fastest speed in each moment. -->
+    <string name="chart_legend_range">दायरा</string>
+    <!-- Chart legend: red shading where the speed alert was exceeded. -->
+    <string name="chart_legend_over">सीमा से ज़्यादा</string>
+    <!-- Chart legend: dashed line at the speed alert limit. -->
+    <string name="chart_legend_limit">सीमा</string>
+    <!-- Label at the top speed marker on the chart. %1$s: speed number. -->
+    <string name="chart_max">अधिकतम %1$s</string>
+    <!-- Label at the dashed limit line on the chart. %1$s: limit number. -->
+    <string name="chart_limit">सीमा %1$s</string>
+    <!-- Screen reader description of the chart. %1$s: top speed with unit, %2$s: time into the trip such as "12:30". -->
+    <string name="chart_description">समय के साथ स्पीड। सबसे ज़्यादा स्पीड %1$s, ट्रिप के %2$s पर।</string>
+    <!-- Appended to the chart description. %1$s: time over the limit such as "3:12". -->
+    <string name="chart_description_over">%1$s तक सीमा से ज़्यादा।</string>
+    <!-- Shown instead of the chart when the trip has no speed samples. -->
+    <string name="chart_empty">कोई स्पीड रिकॉर्ड नहीं हुई</string>
+
+    <!-- Trip history -->
+
+    <string name="history_title">इतिहास</string>
+    <!-- Under the History title. -->
+    <string name="history_subtitle">सिर्फ़ इस फ़ोन पर · कोई खाता नहीं, कोई क्लाउड नहीं</string>
+    <!-- Empty history: title. -->
+    <string name="history_empty_title">अभी कोई ट्रिप नहीं</string>
+    <!-- Empty history: body. -->
+    <string name="history_empty_body">पूरी हुई ट्रिप यहां दिखती हैं। वे इसी फ़ोन पर रहती हैं।</string>
+    <!-- Shown in history when the "Save trip history" setting is off. -->
+    <string name="history_off">ट्रिप इतिहास बंद है। नई ट्रिप सेव नहीं होतीं।</string>
+    <!-- Button in the History header that deletes every saved trip (asks first). -->
+    <string name="history_delete_all">सभी मिटाएं</string>
+    <!-- Title of the in-screen confirmation before deleting all trips. %1$d: number of trips. -->
+    <plurals name="history_delete_all_title">
+        <item quantity="one">%1$d ट्रिप मिटाएं?</item>
+        <item quantity="other">सभी %1$d ट्रिप मिटाएं?</item>
+    </plurals>
+    <!-- Small label under the max speed in a history row. %1$s: speed unit such as "km/h". Shown upper case. -->
+    <string name="history_max_label">अधिकतम %1$s</string>
+    <!-- Second line of a history row. %1$s: distance with unit, %2$s: duration such as "23 min". -->
+    <string name="history_row">%1$s · %2$s</string>
+    <!-- Screen reader label of a history row. %1$s: date and time, %2$s: distance, %3$s: duration, %4$s: max speed with unit. -->
+    <string name="history_row_description">%1$s की ट्रिप, %2$s, %3$s, सबसे ज़्यादा स्पीड %4$s</string>
+    <!-- Screen reader label of a history row that went over the speed alert. Same placeholders as history_row_description. -->
+    <string name="history_row_description_over">%1$s की ट्रिप, %2$s, %3$s, सबसे ज़्यादा स्पीड %4$s, सीमा पार की</string>
+    <!-- Screen reader action on a history row. -->
+    <string name="history_open">ट्रिप खोलें</string>
+
+    <!-- Dates and short durations -->
+
+    <!-- A date and a time together. %1$s: date such as "Tue, 3 Dec", %2$s: time such as "14:02". -->
+    <string name="trip_date_time">%1$s · %2$s</string>
+    <!-- A time range. %1$s: start time, %2$s: end time. -->
+    <string name="trip_time_range">%1$s–%2$s</string>
+    <!-- Short duration under an hour. %1$s: minutes. -->
+    <string name="duration_minutes">%1$s मि</string>
+    <!-- Short duration of an hour or more. %1$s: hours, %2$s: minutes (two digits). -->
+    <string name="duration_hours_minutes">%1$s घं %2$s मि</string>
+    <!-- Short duration under a minute. %1$s: seconds. -->
+    <string name="duration_seconds">%1$s से</string>
+</resources>

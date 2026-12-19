@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">設定</string>
+    <string name="back">戻る</string>
+    <string name="save">保存</string>
+    <string name="done">完了</string>
+    <string name="ref_title">基準音</string>
+    <string name="ref_body">弦をタップして音を聞き、耳で合わせます。</string>
+    <string name="ref_use_mic">マイクを使う</string>
+    <string name="ref_hint">チューナー画面で弦を長押しすると音を聞けます。</string>
+    <string name="set_a4">基準ピッチ</string>
+    <string name="set_a4_desc">ピアノやバンドに合わせます。標準は 440 Hz、432 や 442 もよく使われます。</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">基準ピッチを下げる</string>
+    <string name="set_a4_raise">基準ピッチを上げる</string>
+    <string name="set_display">表示</string>
+    <string name="set_display_desc">普段のチューニングにはメーター、精密な調整にはストロボ、離れて見るならフィールド、ピッチの変化を追うならトレース。</string>
+    <string name="style_dial">メーター</string>
+    <string name="style_strobe">ストロボ</string>
+    <string name="style_field">フィールド</string>
+    <string name="style_trace">トレース</string>
+    <string name="set_precision">精度</string>
+    <string name="set_precision_desc">どこまで近ければ合っているとみなすか。多くの人は ±3 セント、調整作業には ±1。</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">合ったら次の弦へ進む</string>
+    <string name="set_advance_desc">「弦を選択」モードで有効です。</string>
+    <string name="set_haptics">合ったら振動</string>
+    <string name="set_lock_sound">合ったら短い音を鳴らす</string>
+    <string name="set_keep_on">チューニング中は画面をオンのままにする</string>
+    <string name="set_tone">基準音の音色</string>
+    <string name="tone_pluck">弦の音</string>
+    <string name="tone_sine">純音</string>
+    <string name="set_naming">音名</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">ドレミ</string>
+    <string name="set_left">左利き用ヘッド</string>
+    <string name="set_theme">テーマ</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="theme_black">ブラック</string>
+    <string name="about">Plain Tuner · 広告なし · トラッキングなし · オープンソース</string>
+</resources>

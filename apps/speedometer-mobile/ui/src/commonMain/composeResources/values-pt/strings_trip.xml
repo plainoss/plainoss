@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Trip summary (after stopping a trip) -->
+
+    <!-- Title of the summary right after a trip ends. -->
+    <string name="summary_title_new">Viagem concluída</string>
+    <!-- Title of a trip opened from history, or one that was saved automatically. -->
+    <string name="summary_title">Viagem</string>
+    <string name="summary_distance">Distância</string>
+    <!-- Time from start to end, without manual pauses. -->
+    <string name="summary_duration">Duração</string>
+    <!-- Time spent actually moving (stops at lights are not counted). -->
+    <string name="summary_moving">Tempo em movimento</string>
+    <string name="summary_average">Média</string>
+    <string name="summary_max">Máx.</string>
+    <!-- Lowest to highest altitude of the trip, e.g. "412–530 m". -->
+    <string name="summary_altitude">Altitude</string>
+    <!-- Altitude range value. %1$s: lowest, %2$s: highest, %3$s: unit symbol such as "m". -->
+    <string name="summary_altitude_range">%1$s–%2$s %3$s</string>
+    <!-- Line under the stats when the speed alert was exceeded. %1$s: total time over the limit, e.g. "3:12". -->
+    <string name="summary_over_limit_time">Acima do limite por %1$s</string>
+    <!-- Keeps the trip in the on-device history. -->
+    <string name="summary_save">Salvar</string>
+    <!-- Throws the trip away (asks first). -->
+    <string name="summary_discard">Descartar</string>
+    <!-- Removes a saved trip (asks first). -->
+    <string name="summary_delete">Excluir</string>
+    <!-- Keeps the trip after the user pressed Discard or Delete. -->
+    <string name="summary_keep">Manter</string>
+    <!-- Title of the in-screen confirmation before discarding a just finished trip. -->
+    <string name="summary_discard_title">Descartar esta viagem?</string>
+    <!-- Title of the in-screen confirmation before deleting a saved trip. -->
+    <string name="summary_delete_title">Excluir esta viagem?</string>
+    <!-- Body of the discard/delete confirmation. -->
+    <string name="summary_confirm_body">Ela será apagada deste celular. Não é possível desfazer.</string>
+    <!-- Subtitle part for a trip that was saved automatically (ended from the notification or after a long stop). -->
+    <string name="summary_saved">Salva</string>
+    <!-- Title of the hint shown when the trip is too short to be worth keeping. -->
+    <string name="summary_trivial_title">Viagem muito curta</string>
+    <!-- Body of the short-trip hint. -->
+    <string name="summary_trivial_body">Menos de 50 m ou 10 segundos em movimento. Provavelmente não vale a pena guardar.</string>
+    <!-- Shown on the summary when the "Save trip history" setting is off. -->
+    <string name="summary_history_off">O histórico de viagens está desativado, então esta viagem não será guardada.</string>
+    <!-- Footer under the trip summary. -->
+    <string name="summary_on_device">Guardada só neste celular</string>
+    <!-- Shown when a trip from history could not be found (deleted elsewhere). -->
+    <string name="trip_not_found">Esta viagem não está mais neste celular.</string>
+
+    <!-- Trip chart -->
+
+    <!-- Chart legend: the speed line. -->
+    <string name="chart_legend_speed">Velocidade</string>
+    <!-- Chart legend: shaded band between the slowest and fastest speed in each moment. -->
+    <string name="chart_legend_range">Faixa</string>
+    <!-- Chart legend: red shading where the speed alert was exceeded. -->
+    <string name="chart_legend_over">Acima do limite</string>
+    <!-- Chart legend: dashed line at the speed alert limit. -->
+    <string name="chart_legend_limit">Limite</string>
+    <!-- Label at the top speed marker on the chart. %1$s: speed number. -->
+    <string name="chart_max">Máx. %1$s</string>
+    <!-- Label at the dashed limit line on the chart. %1$s: limit number. -->
+    <string name="chart_limit">limite %1$s</string>
+    <!-- Screen reader description of the chart. %1$s: top speed with unit, %2$s: time into the trip such as "12:30". -->
+    <string name="chart_description">Velocidade ao longo do tempo. Velocidade máxima %1$s, aos %2$s da viagem.</string>
+    <!-- Appended to the chart description. %1$s: time over the limit such as "3:12". -->
+    <string name="chart_description_over">Acima do limite por %1$s.</string>
+    <!-- Shown instead of the chart when the trip has no speed samples. -->
+    <string name="chart_empty">Nenhuma velocidade registrada</string>
+
+    <!-- Trip history -->
+
+    <string name="history_title">Histórico</string>
+    <!-- Under the History title. -->
+    <string name="history_subtitle">Só neste celular · sem conta, sem nuvem</string>
+    <!-- Empty history: title. -->
+    <string name="history_empty_title">Nenhuma viagem ainda</string>
+    <!-- Empty history: body. -->
+    <string name="history_empty_body">As viagens concluídas aparecem aqui. Elas ficam neste celular.</string>
+    <!-- Shown in history when the "Save trip history" setting is off. -->
+    <string name="history_off">O histórico de viagens está desativado. Novas viagens não são salvas.</string>
+    <!-- Button in the History header that deletes every saved trip (asks first). -->
+    <string name="history_delete_all">Excluir tudo</string>
+    <!-- Title of the in-screen confirmation before deleting all trips. %1$d: number of trips. -->
+    <plurals name="history_delete_all_title">
+        <item quantity="one">Excluir %1$d viagem?</item>
+        <item quantity="many">Excluir todas as %1$d viagens?</item>
+        <item quantity="other">Excluir todas as %1$d viagens?</item>
+    </plurals>
+    <!-- Small label under the max speed in a history row. %1$s: speed unit such as "km/h". Shown upper case. -->
+    <string name="history_max_label">Máx. %1$s</string>
+    <!-- Second line of a history row. %1$s: distance with unit, %2$s: duration such as "23 min". -->
+    <string name="history_row">%1$s · %2$s</string>
+    <!-- Screen reader label of a history row. %1$s: date and time, %2$s: distance, %3$s: duration, %4$s: max speed with unit. -->
+    <string name="history_row_description">Viagem em %1$s, %2$s, %3$s, velocidade máxima %4$s</string>
+    <!-- Screen reader label of a history row that went over the speed alert. Same placeholders as history_row_description. -->
+    <string name="history_row_description_over">Viagem em %1$s, %2$s, %3$s, velocidade máxima %4$s, acima do limite</string>
+    <!-- Screen reader action on a history row. -->
+    <string name="history_open">Abrir viagem</string>
+
+    <!-- Dates and short durations -->
+
+    <!-- A date and a time together. %1$s: date such as "Tue, 3 Dec", %2$s: time such as "14:02". -->
+    <string name="trip_date_time">%1$s · %2$s</string>
+    <!-- A time range. %1$s: start time, %2$s: end time. -->
+    <string name="trip_time_range">%1$s–%2$s</string>
+    <!-- Short duration under an hour. %1$s: minutes. -->
+    <string name="duration_minutes">%1$s min</string>
+    <!-- Short duration of an hour or more. %1$s: hours, %2$s: minutes (two digits). -->
+    <string name="duration_hours_minutes">%1$s h %2$s min</string>
+    <!-- Short duration under a minute. %1$s: seconds. -->
+    <string name="duration_seconds">%1$s s</string>
+</resources>

@@ -1,0 +1,3 @@
+"NSMicrophoneUsageDescription" = "Ponsel bayi mendengarkan bayi Anda agar bisa memberi peringatan. Di ponsel orang tua, mikrofon hanya dipakai saat Anda menahan Bicara.";
+"NSCameraUsageDescription" = "Kamera memindai kode QR untuk menyambungkan, dan di ponsel bayi kamera menampilkan bayi Anda saat orang tua melihat.";
+"NSLocalNetworkUsageDescription" = "Baby Monitor menghubungkan kedua ponsel secara langsung saat keduanya berada di Wi-Fi yang sama.";

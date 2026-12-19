@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common actions -->
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="done">Done</string>
+
+    <!-- Reference tones (tune by ear) -->
+    <string name="ref_title">Reference tones</string>
+    <string name="ref_body">Tap a string to hear its note, then match it by ear.</string>
+    <string name="ref_use_mic">Use the microphone instead</string>
+    <string name="ref_hint">Long-press a string on the tuner to hear its note.</string>
+
+    <!-- Settings -->
+    <string name="set_a4">Reference pitch</string>
+    <string name="set_a4_desc">Match a piano or band. 440 Hz is standard; 432 and 442 are common.</string>
+    <!-- %1$d frequency in Hz -->
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">Lower reference pitch</string>
+    <string name="set_a4_raise">Raise reference pitch</string>
+    <string name="set_display">Display</string>
+    <string name="set_display_desc">Dial for everyday tuning, Strobe for fine setup work, Field to read from a distance, Trace to see pitch over time.</string>
+    <string name="style_dial">Dial</string>
+    <string name="style_strobe">Strobe</string>
+    <string name="style_field">Field</string>
+    <string name="style_trace">Trace</string>
+    <string name="set_precision">Precision</string>
+    <string name="set_precision_desc">How close counts as in tune. ±3 cents suits most players; ±1 for setup work.</string>
+    <!-- %1$d cents -->
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">Move to the next string when in tune</string>
+    <string name="set_advance_desc">In Pick string mode.</string>
+    <string name="set_haptics">Vibrate when in tune</string>
+    <string name="set_lock_sound">Short sound when in tune</string>
+    <string name="set_keep_on">Keep screen on while tuning</string>
+    <string name="set_tone">Reference tone</string>
+    <string name="tone_pluck">Plucked</string>
+    <string name="tone_sine">Pure</string>
+    <string name="set_naming">Note names</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">Do Re Mi</string>
+    <string name="set_left">Left-handed headstock</string>
+    <string name="set_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_black">Black</string>
+    <string name="about">Plain Tuner · no ads · no tracking · open source</string>
+</resources>

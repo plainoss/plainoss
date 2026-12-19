@@ -55,7 +55,6 @@ data class DeviceInfo(
 @Serializable data class JoinRequest(val claimToken: String, val device: DeviceInfo, val proof: String, val ts: Long, val nonce: String, val sig: String)
 /** The baby phone admits a waiting parent phone (exactly the key it showed). */
 @Serializable data class ApproveRequest(val deviceId: String, val pub: String, val ts: Long, val nonce: String, val sig: String)
-@Serializable data class PushTokenRequest(val token: String, val sandbox: Boolean, val armed: Boolean, val ts: Long, val nonce: String, val sig: String)
 /**
  * A room's devices as a paired device sees them without connecting (same fields as in [Welcome]); for a device still
  * waiting for the baby phone's approval, only [pending] and when the wait ends.

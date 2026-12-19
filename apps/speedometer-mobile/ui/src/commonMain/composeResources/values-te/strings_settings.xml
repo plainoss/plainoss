@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">సెట్టింగ్‌లు</string>
+
+    <!-- Section header. -->
+    <string name="settings_display">డిస్‌ప్లే</string>
+    <string name="settings_units">యూనిట్‌లు</string>
+    <!-- Units option: knots spelled out (the chip elsewhere shows "kn"). -->
+    <string name="settings_unit_knots">నాట్‌లు</string>
+    <!-- Small note under the units. -->
+    <string name="settings_gps_note">GPS వేగం సాధారణంగా మీ కారు స్పీడోమీటర్ కంటే కొంచెం తక్కువగా ఉంటుంది — కారు స్పీడోమీటర్‌లు డిజైన్ ప్రకారమే కొంచెం ఎక్కువగా చూపిస్తాయి.</string>
+    <string name="settings_gauge_style">గేజ్ స్టైల్</string>
+    <!-- Screen reader label of a gauge style choice. %1$s: style name such as "Dial". -->
+    <string name="settings_gauge_style_description">%1$s గేజ్ స్టైల్</string>
+    <string name="settings_keep_screen_on">స్క్రీన్‌ను ఆన్‌లో ఉంచండి</string>
+    <string name="settings_keep_screen_on_summary">Speedometer తెరిచి ఉన్నప్పుడు</string>
+    <string name="settings_true_black">పూర్తి నలుపు</string>
+    <string name="settings_true_black_summary">పూర్తిగా నలుపు బ్యాక్‌గ్రౌండ్, రాత్రిపూట AMOLEDకి అనుకూలం</string>
+    <!-- HUD = head-up display, the mirrored windshield mode. -->
+    <string name="settings_hud_boost">HUD ప్రకాశం పెంపు</string>
+    <string name="settings_hud_boost_summary">విండ్‌షీల్డ్ మోడ్‌లో పూర్తి ప్రకాశం</string>
+
+    <!-- Section header. -->
+    <string name="settings_driving">డ్రైవింగ్</string>
+    <string name="settings_alert">వేగ హెచ్చరిక</string>
+    <!-- Speed alert row summary when the alert is off. -->
+    <string name="settings_alert_off">ఆఫ్</string>
+    <!-- Speed alert row summary. %1$s: limit with unit, e.g. "80 km/h". -->
+    <string name="settings_alert_vibrate_chime">%1$s · వైబ్రేషన్, శబ్దం</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_vibrate">%1$s · వైబ్రేషన్</string>
+    <!-- Speed alert row summary. %1$s: limit with unit. -->
+    <string name="settings_alert_chime">%1$s · శబ్దం</string>
+    <!-- Speed alert row summary when neither vibration nor chime is on (only the screen turns red). %1$s: limit with unit. -->
+    <string name="settings_alert_silent">%1$s · స్క్రీన్‌పై మాత్రమే</string>
+    <string name="settings_auto_trip">ట్రిప్‌లను ఆటోమేటిక్‌గా రికార్డ్ చేయండి</string>
+    <string name="settings_auto_trip_summary">కదిలినప్పుడు ప్రారంభమై, ఆగినప్పుడు ముగుస్తుంది</string>
+    <string name="settings_auto_pause">ఆటో-పాజ్</string>
+    <string name="settings_auto_pause_summary">సిగ్నల్స్ వద్ద, ట్రాఫిక్‌లో సమయాన్ని ఆపుతుంది</string>
+    <string name="settings_save_history">ట్రిప్ చరిత్రను సేవ్ చేయండి</string>
+    <string name="settings_save_history_summary">పూర్తయిన ట్రిప్‌లను ఈ ఫోన్‌లో ఉంచండి</string>
+
+    <!-- Section header for the floating speed display. Keep "Float" as the feature name. -->
+    <string name="settings_float">Float</string>
+    <!-- Title of the battery help card. -->
+    <string name="settings_float_battery_title">Floatను రన్ అవుతూ ఉంచండి</string>
+    <!-- Body of the battery help card. -->
+    <string name="settings_float_battery_body">కొన్ని ఫోన్‌లు బ్యాటరీని ఆదా చేయడానికి బ్యాక్‌గ్రౌండ్‌లోని యాప్‌లను మూసివేస్తాయి, దీని వల్ల Float, ట్రిప్ రికార్డింగ్ ఆగిపోవచ్చు. అలా జరిగితే, Speedometer బ్యాటరీ సెట్టింగ్‌లను తెరిచి “పరిమితం చేయనిది” ఎంచుకోండి (కొన్ని ఫోన్‌లలో: “ఆప్టిమైజ్ చేయవద్దు”).</string>
+    <!-- Battery status line: the system may stop the app in the background. -->
+    <string name="settings_float_battery_optimized">బ్యాటరీ వినియోగం: ఆప్టిమైజ్ చేయబడింది</string>
+    <!-- Battery status line: the app is exempt from battery optimisation. -->
+    <string name="settings_float_battery_unrestricted">బ్యాటరీ వినియోగం: పరిమితం చేయనిది</string>
+    <!-- Button that opens the system settings page of this app. -->
+    <string name="settings_float_battery_open">బ్యాటరీ సెట్టింగ్‌లను తెరవండి</string>
+
+    <!-- Section header. -->
+    <string name="settings_about">పరిచయం</string>
+    <string name="settings_about_privacy">పరిచయం &amp; గోప్యత</string>
+    <!-- Summary of the About & privacy row. -->
+    <string name="settings_about_summary">ప్రకటనలు లేవు, ఖాతా లేదు, ఏదీ ఫోన్ నుండి బయటకు వెళ్లదు</string>
+    <string name="settings_privacy">లొకేషన్ GPS నుండి చదవబడి ఈ ఫోన్‌లోనే ప్రాసెస్ చేయబడుతుంది. ఏదీ ఎప్పటికీ అప్‌లోడ్ చేయబడదు. ప్రకటనలు లేవు, ట్రాకింగ్ లేదు, ఖాతా లేదు. మీరు తొలగించే వరకు ట్రిప్‌లు పరికరంలోని స్టోరేజ్‌లోనే ఉంటాయి.</string>
+    <!-- %1$s: version number such as 1.0.0. -->
+    <string name="settings_version">వెర్షన్ %1$s</string>
+    <!-- Label before the license name. -->
+    <string name="settings_license">లైసెన్స్</string>
+    <!-- Label before the source code address. -->
+    <string name="settings_source">సోర్స్ కోడ్</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_expanded">విస్తరించబడింది</string>
+    <!-- Screen reader state of the expandable About & privacy row. -->
+    <string name="settings_collapsed">కుదించబడింది</string>
+</resources>

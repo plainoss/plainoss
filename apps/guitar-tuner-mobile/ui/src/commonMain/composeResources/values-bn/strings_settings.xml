@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">সেটিংস</string>
+    <string name="back">ফিরে যান</string>
+    <string name="save">সেভ করুন</string>
+    <string name="done">হয়ে গেছে</string>
+    <string name="ref_title">রেফারেন্স টোন</string>
+    <string name="ref_body">কোনো তারে ট্যাপ করে তার সুর শুনুন, তারপর কানে শুনে মেলান।</string>
+    <string name="ref_use_mic">মাইক্রোফোন ব্যবহার করুন</string>
+    <string name="ref_hint">টিউনারে কোনো তার চেপে ধরে রাখলে তার সুর শুনতে পাবেন।</string>
+    <string name="set_a4">রেফারেন্স পিচ</string>
+    <string name="set_a4_desc">পিয়ানো বা ব্যান্ডের সাথে মেলান। 440 Hz মানক; 432 ও 442-ও প্রচলিত।</string>
+    <string name="set_a4_value">A4 = %1$d Hz</string>
+    <string name="set_a4_lower">রেফারেন্স পিচ কমান</string>
+    <string name="set_a4_raise">রেফারেন্স পিচ বাড়ান</string>
+    <string name="set_display">ডিসপ্লে</string>
+    <string name="set_display_desc">রোজকার টিউনিংয়ে ডায়াল, সূক্ষ্ম সেটআপে স্ট্রোব, দূর থেকে পড়তে ফিল্ড, সময়ের সাথে পিচ দেখতে ট্রেস।</string>
+    <string name="style_dial">ডায়াল</string>
+    <string name="style_strobe">স্ট্রোব</string>
+    <string name="style_field">ফিল্ড</string>
+    <string name="style_trace">ট্রেস</string>
+    <string name="set_precision">নির্ভুলতা</string>
+    <string name="set_precision_desc">কতটা কাছে হলে টিউন ধরা হবে। বেশিরভাগের জন্য ±3 সেন্ট; সেটআপের জন্য ±1।</string>
+    <string name="precision_value">±%1$d¢</string>
+    <string name="set_advance">টিউন হলে পরের তারে যান</string>
+    <string name="set_advance_desc">“তার বাছাই” মোডে।</string>
+    <string name="set_haptics">টিউন হলে ভাইব্রেট করুন</string>
+    <string name="set_lock_sound">টিউন হলে ছোট শব্দ</string>
+    <string name="set_keep_on">টিউনিংয়ের সময় স্ক্রিন চালু রাখুন</string>
+    <string name="set_tone">রেফারেন্স টোনের শব্দ</string>
+    <string name="tone_pluck">তারের মতো</string>
+    <string name="tone_sine">বিশুদ্ধ</string>
+    <string name="set_naming">সুরের নাম</string>
+    <string name="naming_english">C D E … B</string>
+    <string name="naming_german">C D E … H</string>
+    <string name="naming_solfege">Do Re Mi</string>
+    <string name="set_left">বাঁহাতি হেডস্টক</string>
+    <string name="set_theme">থিম</string>
+    <string name="theme_system">সিস্টেম</string>
+    <string name="theme_light">লাইট</string>
+    <string name="theme_dark">ডার্ক</string>
+    <string name="theme_black">কালো</string>
+    <string name="about">Plain Tuner · বিজ্ঞাপন নেই · ট্র্যাকিং নেই · ওপেন সোর্স</string>
+</resources>

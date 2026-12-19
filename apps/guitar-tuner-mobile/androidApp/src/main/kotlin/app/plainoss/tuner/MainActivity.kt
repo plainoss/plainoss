@@ -26,11 +26,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
-import app.plainoss.tuner.state.MicAccess
 import app.plainoss.tuner.state.ThemeChoice
-import app.plainoss.tuner.state.TunerRoute
-import app.plainoss.tuner.state.TunerUiAction
+import app.plainoss.tuner.ui.MicAccess
 import app.plainoss.tuner.ui.TunerApp
+import app.plainoss.tuner.ui.rememberTunerNav
 
 class MainActivity : ComponentActivity() {
     private val viewModel: TunerViewModel by viewModels()
@@ -72,15 +71,20 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         autoAsked = savedInstanceState?.getBoolean(AUTO_ASKED) == true
         enableEdgeToEdge()
-        val store = viewModel.store
+        val controller = viewModel.controller
         setContent {
-            val state by store.state.collectAsStateWithLifecycle()
-            val settings = state.settings
+            val settings by controller.settings.collectAsStateWithLifecycle()
+            val loaded by controller.loaded.collectAsStateWithLifecycle()
             val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
             val foreground = lifecycle.isAtLeast(Lifecycle.State.STARTED)
+            val nav = rememberTunerNav()
 
             // Permission can change in system settings while the app is in the background.
             LaunchedEffect(foreground) { if (foreground) refreshMic() }
+            // Returning users with an expired one-time grant are asked once per launch.
+            LaunchedEffect(loaded, settings.onboarded, mic) {
+                if (loaded && settings.onboarded && mic == MicAccess.CanAsk && !autoAsked) askMic()
+            }
             val dark = when (settings.theme) {
                 ThemeChoice.System -> isSystemInDarkTheme()
                 ThemeChoice.Light -> false
@@ -94,14 +98,13 @@ class MainActivity : ComponentActivity() {
                 if (settings.keepScreenOn && foreground) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             }
-            BackHandler(enabled = state.screen != TunerRoute.Tuner) {
-                store.dispatch(TunerUiAction.NavigateBack)
-            }
+            BackHandler(enabled = nav.canGoBack) { nav.back() }
 
             TunerApp(
-                store = store,
+                controller = controller,
                 mic = mic,
                 foreground = foreground,
+                nav = nav,
                 onRequestMic = ::askMic,
                 onOpenSystemSettings = {
                     startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))

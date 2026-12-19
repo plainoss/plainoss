@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Plain Tuner</string>
+    <string name="welcome_body">Petik senar. Lihat ke arah mana harus diputar.</string>
+    <string name="welcome_point_offline">Bisa offline, tanpa akun</string>
+    <string name="welcome_point_ads">Tanpa iklan, selamanya</string>
+    <string name="welcome_point_private">Suara dianalisis di ponsel Anda dan tidak pernah disimpan atau dikirim</string>
+    <string name="welcome_start">Mulai menyetem</string>
+    <string name="welcome_mic_note">Selanjutnya, ponsel Anda akan meminta akses mikrofon.</string>
+    <string name="mic_title">Tuner perlu mendengar gitar Anda</string>
+    <string name="mic_body">Suara mikrofon dianalisis langsung di ponsel ini. Tidak ada yang direkam atau dikirim ke mana pun.</string>
+    <string name="mic_allow">Izinkan mikrofon</string>
+    <string name="mic_open_settings">Buka setelan</string>
+    <string name="mic_blocked_note">Akses mikrofon dinonaktifkan untuk aplikasi ini. Aktifkan di setelan sistem.</string>
+    <string name="mic_by_ear">Setem dengan telinga saja</string>
+    <string name="mic_unavailable">Mikrofon sedang dipakai atau tidak tersedia. Tutup aplikasi lain yang memakainya, lalu coba lagi.</string>
+    <string name="retry">Coba lagi</string>
+</resources>

@@ -9,11 +9,20 @@ interface MobileTool {
   toolClean: string;
 }
 
-const wrapperFiles = [
+// Reuse the repository's verified Gradle toolchain, shared convention plugins,
+// and central version catalog instead of maintaining a second wrapper binary or
+// a separately versioned copy of the Android setup.
+const referenceFiles = [
+  "settings.gradle.kts",
+  "build.gradle.kts",
+  "gradle.properties",
   "gradlew",
   "gradlew.bat",
   "gradle/wrapper/gradle-wrapper.jar",
   "gradle/wrapper/gradle-wrapper.properties",
+  "shared/build.gradle.kts",
+  "androidApp/build.gradle.kts",
+  "androidApp/proguard-rules.pro",
 ];
 
 const sharedReferenceFiles = [
@@ -21,15 +30,13 @@ const sharedReferenceFiles = [
   "mobile-build-logic/build.gradle.kts",
   "mobile-build-logic/gradle/libs.versions.toml",
   "packages/kmp-foundation/build.gradle.kts",
-  "packages/kmp-foundation/compose/build.gradle.kts",
-  "packages/ios-foundation/Package.swift",
 ];
 
 export function validateMobileTemplate(rootDir: string): void {
-  for (const relativeFile of wrapperFiles) {
+  for (const relativeFile of referenceFiles) {
     const source = path.join(rootDir, "apps/ar-ruler-mobile", relativeFile);
     if (!fs.existsSync(source)) {
-      throw new Error(`Missing Gradle wrapper reference: ${source}`);
+      throw new Error(`Missing native scaffold reference: ${source}`);
     }
   }
   for (const relativeFile of sharedReferenceFiles) {
@@ -45,7 +52,7 @@ export function scaffoldMobile(tool: MobileTool): void {
   const mobileDir = path.join(rootDir, "apps", `${toolKebab}-mobile`);
   const packageName = `app.plainoss.${toolClean}`;
   const packagePath = packageName.replaceAll(".", "/");
-  const wrapperSourceDir = path.join(rootDir, "apps/ar-ruler-mobile");
+  const referenceDir = path.join(rootDir, "apps/ar-ruler-mobile");
 
   function write(relativeFile: string, content: string): void {
     const destination = path.join(mobileDir, relativeFile);
@@ -53,321 +60,56 @@ export function scaffoldMobile(tool: MobileTool): void {
     fs.writeFileSync(destination, content);
   }
 
-  for (const relativeFile of wrapperFiles) {
-    const source = path.join(wrapperSourceDir, relativeFile);
+  for (const relativeFile of referenceFiles) {
+    const source = path.join(referenceDir, relativeFile);
     const destination = path.join(mobileDir, relativeFile);
     fs.mkdirSync(path.dirname(destination), { recursive: true });
-    fs.copyFileSync(source, destination);
+    if (relativeFile.endsWith(".jar")) {
+      fs.copyFileSync(source, destination);
+      continue;
+    }
+    let content = fs
+      .readFileSync(source, "utf8")
+      .replaceAll("app.plainoss.arruler", packageName)
+      .replaceAll('"ar-ruler-mobile"', `"${toolKebab}-mobile"`)
+      .replace("common measurement tests", "common logic tests");
+    if (relativeFile === "settings.gradle.kts") {
+      const updated = content
+        .replace(
+          /^include\([^\n]*\)$/m,
+          'include(":shared", ":androidApp", ":kmp-foundation")',
+        )
+        .split("\n")
+        .filter(
+          (line) => !/project\(":kmp-foundation-(ui|testing)"\)/.test(line),
+        )
+        .join("\n");
+      if (updated === content) {
+        throw new Error(
+          `Unexpected settings.gradle.kts format in ${source}: could not update module includes`,
+        );
+      }
+      content = updated;
+    }
+    if (relativeFile === "androidApp/build.gradle.kts") {
+      content = content
+        .replace(
+          'implementation(project(":ui"))',
+          'implementation(project(":shared"))',
+        )
+        .split("\n")
+        .filter(
+          (line) =>
+            !/interface's UI tests live in :ui|manifestPlaceholders\["arCore|libs\.(google\.arcore|androidx\.core\.ktx|androidx\.lifecycle\.|androidx\.compose\.ui\.tooling\.preview)/.test(
+              line,
+            ),
+        )
+        .join("\n")
+        .replace(/\n\s*buildTypes\s*\{\s*debug\s*\{\s*\}\s*\}\n/g, "\n");
+    }
+    fs.writeFileSync(destination, content);
   }
   fs.chmodSync(path.join(mobileDir, "gradlew"), 0o755);
-
-  write(
-    "settings.gradle.kts",
-    `pluginManagement {
-    includeBuild("../../mobile-build-logic")
-    repositories {
-        google()
-        mavenCentral()
-        gradlePluginPortal()
-    }
-}
-
-dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-    repositories {
-        google()
-        mavenCentral()
-    }
-    versionCatalogs {
-        create("libs") {
-            from(files("../../mobile-build-logic/gradle/libs.versions.toml"))
-        }
-    }
-}
-
-rootProject.name = "${toolKebab}-mobile"
-
-include(":shared", ":androidApp", ":kmp-foundation", ":kmp-foundation-compose")
-project(":kmp-foundation").projectDir = file("../../packages/kmp-foundation")
-project(":kmp-foundation-compose").projectDir = file("../../packages/kmp-foundation/compose")
-`,
-  );
-
-  write(
-    "build.gradle.kts",
-    `// Convention plugins and versions live in ../../mobile-build-logic.\n`,
-  );
-
-  write(
-    "gradle.properties",
-    `org.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8
-org.gradle.configuration-cache=true
-org.gradle.caching=true
-org.gradle.parallel=true
-android.useAndroidX=true
-kotlin.code.style=official
-`,
-  );
-
-  write(
-    "shared/build.gradle.kts",
-    `plugins {
-    id("plainoss.kmp.apple.framework")
-}
-
-kotlin {
-    android {
-        namespace = "${packageName}.shared"
-    }
-
-    sourceSets {
-        commonTest.dependencies {
-            implementation(libs.kotlinx.coroutines.test)
-        }
-    }
-}
-`,
-  );
-
-  write(
-    `shared/src/commonMain/kotlin/${packagePath}/core/${toolPascal}.kt`,
-    `package ${packageName}.core
-
-/** Portable calculation logic shared by Android and iOS. */
-fun compute${toolPascal}(input: Double): Double = input
-`,
-  );
-
-  write(
-    `shared/src/commonMain/kotlin/${packagePath}/mvi/${toolPascal}Store.kt`,
-    `package ${packageName}.mvi
-
-import app.plainoss.foundation.mvi.BaseStore
-import app.plainoss.foundation.mvi.NoEffect
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import ${packageName}.core.compute${toolPascal}
-
-data class ${toolPascal}State(
-    val inputText: String = "10",
-    val result: Double? = compute${toolPascal}(10.0),
-)
-
-sealed interface ${toolPascal}Action {
-    data class SetInput(val text: String) : ${toolPascal}Action
-}
-
-class ${toolPascal}Store(
-    scope: CoroutineScope,
-) : BaseStore<${toolPascal}State, ${toolPascal}Action, NoEffect>(${toolPascal}State(), scope) {
-    constructor() : this(CoroutineScope(SupervisorJob() + Dispatchers.Default))
-    override fun handle(action: ${toolPascal}Action) {
-        when (action) {
-            is ${toolPascal}Action.SetInput -> {
-                val parsed = action.text.toDoubleOrNull()?.takeIf { it.isFinite() }
-                updateState {
-                    it.copy(
-                        inputText = action.text,
-                        result = parsed?.let(::compute${toolPascal}),
-                    )
-                }
-            }
-        }
-    }
-}
-`,
-  );
-
-  write(
-    `shared/src/commonTest/kotlin/${packagePath}/core/${toolPascal}Test.kt`,
-    `package ${packageName}.core
-
-import app.plainoss.foundation.mvi.NoEffect
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.test.runTest
-import ${packageName}.mvi.${toolPascal}Action
-import ${packageName}.mvi.${toolPascal}Store
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertNull
-
-class ${toolPascal}Test {
-    @Test
-    fun computesCorrectly() {
-        assertEquals(42.0, compute${toolPascal}(42.0))
-    }
-
-    @Test
-    fun storeUpdatesComputedResult() = runTest {
-        val store = ${toolPascal}Store(CoroutineScope(coroutineContext + SupervisorJob()))
-        store.dispatch(${toolPascal}Action.SetInput("25"))
-        assertEquals(25.0, store.state.value.result)
-
-        store.dispatch(${toolPascal}Action.SetInput("abc"))
-        assertNull(store.state.value.result)
-        assertEquals(NoEffect, NoEffect)
-        store.close()
-    }
-}
-`,
-  );
-
-  // Canonical i18n source + synchronized initial en outputs.
-  const enI18n = {
-    locale: "en",
-    entries: {
-      app_name: {
-        kind: "string",
-        common: toolTitle,
-        translatable: false,
-      },
-      tagline: {
-        kind: "string",
-        common: "Free, ad-free utility by PlainOSS",
-      },
-      input_label: {
-        kind: "string",
-        common: "Input value",
-      },
-      input_hint: {
-        kind: "string",
-        common: "Calculated on your device",
-      },
-      input_error: {
-        kind: "string",
-        common: "Enter a valid number",
-      },
-      result_value: {
-        kind: "string",
-        common: "Result: %1$s",
-      },
-      result_empty: {
-        kind: "string",
-        common: "Result: —",
-      },
-    },
-  };
-  write("i18n/en.json", `${JSON.stringify(enI18n, null, 2)}\n`);
-
-  write(
-    "androidApp/src/main/res/resources.properties",
-    "unqualifiedResLocale=en-US\n",
-  );
-
-  write(
-    "androidApp/src/main/res/values/strings.xml",
-    `<?xml version="1.0" encoding="utf-8"?>
-<!-- Generated by tools/i18n/generate_strings.py; do not edit directly. -->
-<resources>
-    <string name="app_name" translatable="false">${toolTitle}</string>
-    <string name="tagline">Free, ad-free utility by PlainOSS</string>
-    <string name="input_label">Input value</string>
-    <string name="input_hint">Calculated on your device</string>
-    <string name="input_error">Enter a valid number</string>
-    <string name="result_value">Result: %1$s</string>
-    <string name="result_empty">Result: —</string>
-</resources>
-`,
-  );
-
-  const xcstrings = {
-    sourceLanguage: "en",
-    strings: {
-      app_name: {
-        shouldTranslate: false,
-        localizations: {
-          en: { stringUnit: { state: "translated", value: toolTitle } },
-        },
-      },
-      tagline: {
-        localizations: {
-          en: {
-            stringUnit: {
-              state: "translated",
-              value: "Free, ad-free utility by PlainOSS",
-            },
-          },
-        },
-      },
-      input_label: {
-        localizations: {
-          en: { stringUnit: { state: "translated", value: "Input value" } },
-        },
-      },
-      input_hint: {
-        localizations: {
-          en: {
-            stringUnit: {
-              state: "translated",
-              value: "Calculated on your device",
-            },
-          },
-        },
-      },
-      input_error: {
-        localizations: {
-          en: {
-            stringUnit: { state: "translated", value: "Enter a valid number" },
-          },
-        },
-      },
-      result_value: {
-        localizations: {
-          en: { stringUnit: { state: "translated", value: "Result: %1$@" } },
-        },
-      },
-      result_empty: {
-        localizations: {
-          en: { stringUnit: { state: "translated", value: "Result: —" } },
-        },
-      },
-    },
-    version: "1.0",
-  };
-  write(
-    `iosApp/${toolPascal}/Localizable.xcstrings`,
-    `${JSON.stringify(xcstrings, null, 2)}\n`,
-  );
-
-  write(
-    "androidApp/build.gradle.kts",
-    `plugins {
-    id("plainoss.android.app")
-    id("plainoss.android.roborazzi")
-}
-
-android {
-    namespace = "${packageName}"
-
-    defaultConfig {
-        applicationId = "${packageName}"
-        targetSdk = 36
-    }
-}
-
-dependencies {
-    implementation(project(":shared"))
-    implementation(project(":kmp-foundation-compose"))
-    implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
-    implementation(libs.androidx.lifecycle.runtime.compose)
-    implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.compose.ui)
-    implementation(libs.androidx.compose.foundation)
-    implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.ui.tooling.preview)
-    debugImplementation(libs.androidx.compose.ui.tooling)
-}
-`,
-  );
-
-  write(
-    "androidApp/proguard-rules.pro",
-    `# Keep rules for ${toolTitle} release builds.\n`,
-  );
 
   write(
     "androidApp/src/main/res/xml/data_extraction_rules.xml",
@@ -392,6 +134,29 @@ dependencies {
   );
 
   write(
+    `shared/src/commonMain/kotlin/${packagePath}/core/${toolPascal}.kt`,
+    `package ${packageName}.core
+
+/** Portable calculation logic shared by Android and a future iOS app. */
+fun compute${toolPascal}(input: Double): Double = input
+`,
+  );
+  write(
+    `shared/src/commonTest/kotlin/${packagePath}/core/${toolPascal}Test.kt`,
+    `package ${packageName}.core
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+class ${toolPascal}Test {
+    @Test
+    fun computesCorrectly() {
+        assertEquals(42.0, compute${toolPascal}(42.0))
+    }
+}
+`,
+  );
+  write(
     "androidApp/src/main/AndroidManifest.xml",
     `<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -400,7 +165,7 @@ dependencies {
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"
         android:icon="@drawable/ic_tool"
-        android:label="@string/app_name"
+        android:label="${toolTitle}"
         android:supportsRtl="true"
         android:theme="@style/Theme.PlainTool">
         <activity android:name=".MainActivity" android:exported="true">
@@ -413,7 +178,6 @@ dependencies {
 </manifest>
 `,
   );
-
   write(
     "androidApp/src/main/res/values/styles.xml",
     `<?xml version="1.0" encoding="utf-8"?>
@@ -426,7 +190,6 @@ dependencies {
 </resources>
 `,
   );
-
   write(
     "androidApp/src/main/res/drawable/ic_tool.xml",
     `<?xml version="1.0" encoding="utf-8"?>
@@ -438,7 +201,6 @@ dependencies {
 </vector>
 `,
   );
-
   write(
     `androidApp/src/main/kotlin/${packagePath}/MainActivity.kt`,
     `package ${packageName}
@@ -466,92 +228,61 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import ${packageName}.mvi.${toolPascal}Action
-import ${packageName}.mvi.${toolPascal}State
-import ${packageName}.mvi.${toolPascal}Store
+import ${packageName}.core.compute${toolPascal}
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val store = remember { ${toolPascal}Store() }
-            val state by store.state.collectAsStateWithLifecycle()
-            ${toolPascal}Screen(
-                state = state,
-                onInputChanged = { store.dispatch(${toolPascal}Action.SetInput(it)) },
-            )
-        }
-    }
-}
-
-@Composable
-fun ${toolPascal}Screen(
-    state: ${toolPascal}State,
-    onInputChanged: (String) -> Unit,
-    darkTheme: Boolean = isSystemInDarkTheme(),
-) {
-    val context = LocalContext.current
-    val colors = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-    } else {
-        if (darkTheme) darkColorScheme() else lightColorScheme()
-    }
-    MaterialTheme(colorScheme = colors) {
-        Scaffold { insets ->
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(insets)
-                    .verticalScroll(rememberScrollState())
-                    .padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                Column(
-                    modifier = Modifier.widthIn(max = 640.dp).fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.app_name),
-                        style = MaterialTheme.typography.headlineLarge,
-                    )
-                    Text(
-                        text = stringResource(R.string.tagline),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    OutlinedTextField(
-                        value = state.inputText,
-                        onValueChange = onInputChanged,
-                        label = { Text(stringResource(R.string.input_label)) },
-                        supportingText = {
-                            Text(
-                                stringResource(
-                                    if (state.result == null) R.string.input_error else R.string.input_hint,
-                                ),
+            val dark = isSystemInDarkTheme()
+            val context = LocalContext.current
+            val colors = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            } else {
+                if (dark) darkColorScheme() else lightColorScheme()
+            }
+            MaterialTheme(colorScheme = colors) {
+                var input by rememberSaveable { mutableStateOf("10") }
+                val number = input.toDoubleOrNull()?.takeIf { it.isFinite() }
+                Scaffold { insets ->
+                    Column(
+                        modifier = Modifier.fillMaxSize().padding(insets)
+                            .verticalScroll(rememberScrollState()).padding(24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                    ) {
+                        Column(
+                            modifier = Modifier.widthIn(max = 640.dp).fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(16.dp),
+                        ) {
+                            Text("${toolTitle}", style = MaterialTheme.typography.headlineLarge)
+                            Text("Free, ad-free utility by PlainOSS", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            OutlinedTextField(
+                                value = input,
+                                onValueChange = { input = it },
+                                label = { Text("Input value") },
+                                supportingText = { Text(if (number == null) "Enter a valid number" else "Calculated on your device") },
+                                isError = number == null,
+                                singleLine = true,
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                                modifier = Modifier.fillMaxWidth(),
                             )
-                        },
-                        isError = state.result == null,
-                        singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    Text(
-                        text = state.result?.let {
-                            stringResource(R.string.result_value, it.toString())
-                        } ?: stringResource(R.string.result_empty),
-                        style = MaterialTheme.typography.titleLarge,
-                    )
+                            Text(
+                                text = number?.let { "Result: \$\{compute${toolPascal}(it)}" } ?: "Result: —",
+                                style = MaterialTheme.typography.titleLarge,
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -559,420 +290,6 @@ fun ${toolPascal}Screen(
 }
 `,
   );
-
-  write(
-    "androidApp/src/test/resources/robolectric.properties",
-    `sdk=35
-graphicsMode=NATIVE
-`,
-  );
-
-  write(
-    `androidApp/src/test/kotlin/${packagePath}/SnapshotTest.kt`,
-    `package ${packageName}
-
-import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onRoot
-import com.github.takahirom.roborazzi.captureRoboImage
-import org.junit.Rule
-import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.GraphicsMode
-import ${packageName}.mvi.${toolPascal}State
-
-@RunWith(RobolectricTestRunner::class)
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
-class SnapshotTest {
-    @get:Rule
-    val composeRule = createComposeRule()
-
-    @Test
-    fun capturesMainScreenLight() {
-        composeRule.setContent {
-            ${toolPascal}Screen(
-                state = ${toolPascal}State(),
-                onInputChanged = {},
-                darkTheme = false,
-            )
-        }
-        composeRule.onRoot().captureRoboImage()
-    }
-}
-`,
-  );
-
-  // iOS App (SwiftUI + PlainOssUI + SKIE static framework + XcodeGen + AppIcon.icon)
-  write(
-    "iosApp/ExportOptions.plist",
-    `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-	<key>method</key>
-	<string>app-store-connect</string>
-	<key>signingStyle</key>
-	<string>automatic</string>
-	<key>uploadSymbols</key>
-	<true/>
-</dict>
-</plist>
-`,
-  );
-
-  write(
-    "iosApp/project.yml",
-    `name: ${toolPascal}
-options:
-  bundleIdPrefix: app.plainoss
-  deploymentTarget:
-    iOS: "17.0"
-  createIntermediateGroups: true
-  developmentLanguage: en
-  fileTypes:
-    icon:
-      file: true
-packages:
-  PlainOssUI:
-    path: ../../../packages/ios-foundation
-settings:
-  base:
-    MARKETING_VERSION: "0.1.0"
-    CURRENT_PROJECT_VERSION: "1"
-    SWIFT_VERSION: "5.0"
-    DEVELOPMENT_TEAM: ""
-    CODE_SIGN_STYLE: Automatic
-    TARGETED_DEVICE_FAMILY: "1,2"
-    ENABLE_USER_SCRIPT_SANDBOXING: NO
-    DEAD_CODE_STRIPPING: YES
-targets:
-  ${toolPascal}:
-    type: application
-    platform: iOS
-    sources:
-      - path: ${toolPascal}
-        excludes:
-          - "**/*.md"
-    dependencies:
-      - package: PlainOssUI
-        product: PlainOssUI
-    preBuildScripts:
-      - name: Build ${toolPascal}Kit
-        basedOnDependencyAnalysis: false
-        shell: /bin/bash
-        script: |
-          if [ "YES" = "$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED" ]; then
-            echo "Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED=YES"
-            exit 0
-          fi
-          if [ -z "$JAVA_HOME" ]; then
-            for candidate in \
-              "/Applications/Android Studio.app/Contents/jbr/Contents/Home" \
-              /opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home \
-              /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home \
-              /opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home; do
-              if [ -x "$candidate/bin/java" ]; then export JAVA_HOME="$candidate"; break; fi
-            done
-          fi
-          cd "$SRCROOT/.."
-          ./gradlew :shared:embedAndSignAppleFrameworkForXcode
-    settings:
-      base:
-        PRODUCT_NAME: ${toolPascal}
-        PRODUCT_BUNDLE_IDENTIFIER: ${packageName}
-        INFOPLIST_FILE: ${toolPascal}/Info.plist
-        GENERATE_INFOPLIST_FILE: NO
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        FRAMEWORK_SEARCH_PATHS:
-          - "$(inherited)"
-          - "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
-        OTHER_LDFLAGS:
-          - "$(inherited)"
-          - "-framework"
-          - "${toolPascal}Kit"
-          - "-lc++"
-        SUPPORTS_MACCATALYST: NO
-        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
-  ${toolPascal}Tests:
-    type: bundle.unit-test
-    platform: iOS
-    sources:
-      - path: ${toolPascal}Tests
-    dependencies:
-      - target: ${toolPascal}
-      - package: PlainOssUI
-        product: PlainOssSnapshotTesting
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: ${packageName}.tests
-        GENERATE_INFOPLIST_FILE: YES
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/${toolPascal}.app/${toolPascal}"
-        BUNDLE_LOADER: "$(TEST_HOST)"
-        FRAMEWORK_SEARCH_PATHS:
-          - "$(inherited)"
-          - "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
-schemes:
-  ${toolPascal}:
-    build:
-      targets:
-        ${toolPascal}: all
-        ${toolPascal}Tests: [test]
-    run:
-      config: Debug
-    test:
-      config: Debug
-      targets:
-        - ${toolPascal}Tests
-    archive:
-      config: Release
-`,
-  );
-
-  write(
-    `iosApp/${toolPascal}/Info.plist`,
-    `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-	<key>CFBundleDevelopmentRegion</key>
-	<string>en</string>
-	<key>CFBundleDisplayName</key>
-	<string>${toolTitle}</string>
-	<key>CFBundleExecutable</key>
-	<string>$(EXECUTABLE_NAME)</string>
-	<key>CFBundleIdentifier</key>
-	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
-	<key>CFBundleInfoDictionaryVersion</key>
-	<string>6.0</string>
-	<key>CFBundleName</key>
-	<string>$(PRODUCT_NAME)</string>
-	<key>CFBundlePackageType</key>
-	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
-	<key>CFBundleShortVersionString</key>
-	<string>$(MARKETING_VERSION)</string>
-	<key>CFBundleVersion</key>
-	<string>$(CURRENT_PROJECT_VERSION)</string>
-	<key>CFBundleLocalizations</key>
-	<array>
-		<string>en</string>
-	</array>
-	<key>LSRequiresIPhoneOS</key>
-	<true/>
-	<key>ITSAppUsesNonExemptEncryption</key>
-	<false/>
-	<key>UILaunchScreen</key>
-	<dict/>
-	<key>UISupportedInterfaceOrientations</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
-	<key>UISupportedInterfaceOrientations~ipad</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationPortraitUpsideDown</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
-</dict>
-</plist>
-`,
-  );
-
-  write(
-    `iosApp/${toolPascal}/PrivacyInfo.xcprivacy`,
-    `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-	<key>NSPrivacyAccessedAPITypes</key>
-	<array/>
-	<key>NSPrivacyCollectedDataTypes</key>
-	<array/>
-	<key>NSPrivacyTracking</key>
-	<false/>
-	<key>NSPrivacyTrackingDomains</key>
-	<array/>
-</dict>
-</plist>
-`,
-  );
-
-  write(
-    `iosApp/${toolPascal}/AppIcon.icon/Assets/glyph.svg`,
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <rect x="272" y="272" width="480" height="480" rx="112" fill="#FFFFFF"/>
-</svg>
-`,
-  );
-
-  write(
-    `iosApp/${toolPascal}/AppIcon.icon/icon.json`,
-    `{
-  "fill": {
-    "linear-gradient": [
-      "extended-srgb:0.15,0.45,0.95,1.0",
-      "extended-srgb:0.08,0.24,0.72,1.0"
-    ],
-    "orientation": {
-      "start": { "x": 0.5, "y": 0 },
-      "stop": { "x": 0.5, "y": 1 }
-    }
-  },
-  "groups": [
-    {
-      "layers": [
-        {
-          "image-name": "glyph.svg",
-          "name": "glyph"
-        }
-      ],
-      "shadow": {
-        "kind": "layer-color",
-        "opacity": 0.3
-      },
-      "translucency": {
-        "enabled": true,
-        "value": 0.5
-      }
-    }
-  ],
-  "supported-platforms": {
-    "squares": "shared"
-  }
-}
-`,
-  );
-
-  write(
-    `iosApp/${toolPascal}/${toolPascal}App.swift`,
-    `import PlainOssUI
-import SwiftUI
-import ${toolPascal}Kit
-
-@main
-struct ${toolPascal}App: App {
-    @State private var observer: StoreObserver<${toolPascal}State>
-
-    private let store: ${toolPascal}Store
-
-    init() {
-        let store = ${toolPascal}Store()
-        self.store = store
-        _observer = State(
-            initialValue: StoreObserver(
-                initialState: store.state.value,
-                states: store.state
-            )
-        )
-    }
-
-    var body: some Scene {
-        WindowGroup {
-            ContentView(
-                state: observer.state,
-                onInputChanged: { text in
-                    store.dispatch(action: ${toolPascal}ActionSetInput(text: text))
-                }
-            )
-        }
-    }
-}
-`,
-  );
-
-  write(
-    `iosApp/${toolPascal}/ContentView.swift`,
-    `import PlainOssUI
-import SwiftUI
-import ${toolPascal}Kit
-
-struct ContentView: View {
-    let state: ${toolPascal}State
-    let onInputChanged: (String) -> Void
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text(String(localized: "app_name"))
-                    .font(.largeTitle.bold())
-                Text(String(localized: "tagline"))
-                    .foregroundStyle(.secondary)
-
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(String(localized: "input_label"))
-                        .font(.subheadline.weight(.medium))
-                    TextField(
-                        "",
-                        text: Binding(
-                            get: { state.inputText },
-                            set: { onInputChanged($0) }
-                        )
-                    )
-                    .keyboardType(.decimalPad)
-                    .textFieldStyle(.roundedBorder)
-
-                    Text(
-                        state.result == nil
-                            ? String(localized: "input_error")
-                            : String(localized: "input_hint")
-                    )
-                    .font(.footnote)
-                    .foregroundStyle(state.result == nil ? .red : .secondary)
-                }
-                .padding()
-                .plainGlassSurface()
-
-                Text(resultText)
-                    .font(.title2.weight(.semibold))
-            }
-            .padding(24)
-            .readableWidth()
-        }
-        .background(Color(.systemGroupedBackground))
-    }
-
-    private var resultText: String {
-        guard let value = state.result?.doubleValue else {
-            return String(localized: "result_empty")
-        }
-        let format = String(localized: "result_value")
-        return String(format: format, "\\(value)")
-    }
-}
-`,
-  );
-
-  write(
-    `iosApp/${toolPascal}Tests/SnapshotTests.swift`,
-    `import PlainOssSnapshotTesting
-import SwiftUI
-import XCTest
-@testable import ${toolPascal}
-import ${toolPascal}Kit
-
-final class SnapshotTests: XCTestCase {
-    @MainActor
-    func testAppStoreAndAccessibilitySnapshots() throws {
-        let state = ${toolPascal}State(inputText: "10", result: KotlinDouble(value: 10.0))
-        for device in SnapshotDevice.allCases {
-            for preset in SnapshotPreset.standardMatrix {
-                try SnapshotHarness.capture(
-                    name: "${toolKebab}",
-                    device: device,
-                    preset: preset,
-                    testCase: self
-                ) {
-                    ContentView(state: state, onInputChanged: { _ in })
-                }
-            }
-        }
-    }
-}
-`,
-  );
-
   write(
     ".gitignore",
     `.gradle/
@@ -983,29 +300,34 @@ local.properties
 *.iml
 *.apk
 *.aab
-iosApp/*.xcodeproj/
-iosApp/DerivedData/
 `,
   );
-
   write(
     "README.md",
     `# ${toolTitle} Mobile
 
-Agent-native Kotlin Multiplatform app with shared MVI core logic in \`shared/\`, Jetpack Compose Material 3 + Roborazzi in \`androidApp/\`, and native SwiftUI (iOS 17+ / iOS 26 Liquid Glass via \`PlainOssUI\`) + XcodeGen in \`iosApp/\`.
+Android-first Kotlin Multiplatform app with a native Compose Material 3 interface. The shared module contains portable calculation logic and common Kotlin tests; Android platform code stays in androidApp. No Node dependencies are required to build this mobile project.
 
-## Verification
+## Build
+
+Install JDK 17 or 21 and Android SDK Platform 37. Set ANDROID_HOME to the SDK directory, or create an untracked local.properties containing sdk.dir=/absolute/path/to/Android/sdk. Select the same JDK as Android Studio's Gradle JDK.
+
+Run from this directory (use gradlew.bat on Windows):
 
 \`\`\`bash
-# Canonical strings check
-python3 ../../tools/i18n/generate_strings.py --check --app .
-
-# Android tests, Roborazzi snapshots, lint, and release bundle
-./gradlew :shared:jvmTest :androidApp:testDebugUnitTest :androidApp:verifyRoborazziDebug :androidApp:lintRelease :androidApp:assembleDebug
-
-# iOS Xcode project & tests
-cd iosApp && xcodegen generate
+./gradlew :shared:jvmTest :androidApp:lintDebug :androidApp:assembleDebug
+./gradlew :androidApp:installDebug
 \`\`\`
+
+The debug APK is written to androidApp/build/outputs/apk/debug/androidApp-debug.apk. Release application ID: ${packageName}; debug ID: ${packageName}.debug. Minimum Android version: 8.0 (API 26).
+
+## Development
+
+- Implement reusable Kotlin logic in shared/src/commonMain and tests in shared/src/commonTest. Keep behavior aligned with the web engine in packages/core/src/${toolKebab}.
+- Build platform interactions and Compose UI in androidApp. Native projects run independently of the repository's pnpm/Turbo web commands.
+- Add iOS targets/frameworks to shared and an iOS app when ready; Android builds do not need Xcode.
+
+The scaffolder copies the verified Gradle wrapper from ar-ruler-mobile, wires in mobile-build-logic and packages/kmp-foundation, and excludes AR-specific dependencies. This app has no camera permission, ARCore dependency, telemetry, or network permission by default.
 `,
   );
 }

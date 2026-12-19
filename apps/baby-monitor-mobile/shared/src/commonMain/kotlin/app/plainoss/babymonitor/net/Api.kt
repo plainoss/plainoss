@@ -18,7 +18,6 @@ import app.plainoss.babymonitor.protocol.ExpiresResponse
 import app.plainoss.babymonitor.protocol.JoinRequest
 import app.plainoss.babymonitor.protocol.PendingDevice
 import app.plainoss.babymonitor.protocol.ProtocolJson
-import app.plainoss.babymonitor.protocol.PushTokenRequest
 import app.plainoss.babymonitor.signal.WsConnection
 import app.plainoss.babymonitor.signal.WsFactory
 import app.plainoss.babymonitor.signal.WsListener
@@ -30,7 +29,6 @@ import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.post
-import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
@@ -106,10 +104,6 @@ interface SignalBackend {
     suspend fun removeDevice(roomId: String, key: DeviceKey, signerId: String, targetId: String)
     /** The room's devices, read without connecting (so it never touches this device's session socket). */
     suspend fun devices(roomId: String, key: DeviceKey, deviceId: String): DevicesResponse
-    /** Registers or updates this parent phone's APNs push token for background alerts in [roomId]. */
-    suspend fun registerPushToken(roomId: String, key: DeviceKey, deviceId: String, token: String, sandbox: Boolean, armed: Boolean) {}
-    /** Removes this parent phone's APNs push token from [roomId]. */
-    suspend fun unregisterPushToken(roomId: String, key: DeviceKey, deviceId: String) {}
     /**
      * A signed WebSocket URL. [listening]: the socket of a running session (the baby phone listening, a parent
      * monitoring); any other (pairing, a one-off stop) makes this phone count as connected but not listening.
@@ -196,34 +190,6 @@ class SignalApi(
         val response = client.get("$baseUrl/v1/rooms/$roomId/devices") { signedHeaders(deviceId, ts, nonce, sig) }
         if (!response.status.isSuccess()) throw response.toError()
         ProtocolJson.decodeFromString(DevicesResponse.serializer(), response.bodyAsText())
-    }
-
-    override suspend fun registerPushToken(
-        roomId: String,
-        key: DeviceKey,
-        deviceId: String,
-        token: String,
-        sandbox: Boolean,
-        armed: Boolean,
-    ): Unit = signed { ts ->
-        val nonce = randomId()
-        val sig = key.sign(Pairing.pushRegisterString(roomId, deviceId, ts, nonce, token, sandbox, armed))
-        val response = client.put("$baseUrl/v1/rooms/$roomId/devices/$deviceId/push") {
-            contentType(ContentType.Application.Json)
-            setBody(ProtocolJson.encodeToString(PushTokenRequest.serializer(), PushTokenRequest(token, sandbox, armed, ts, nonce, sig)))
-        }
-        if (!response.status.isSuccess()) throw response.toError()
-    }
-
-    override suspend fun unregisterPushToken(roomId: String, key: DeviceKey, deviceId: String): Unit = signed { ts ->
-        val nonce = randomId()
-        val sig = key.sign(Pairing.pushDeleteString(roomId, deviceId, ts, nonce))
-        val response = client.delete("$baseUrl/v1/rooms/$roomId/devices/$deviceId/push") {
-            signedHeaders(deviceId, ts, nonce, sig)
-        }
-        if (response.status.isSuccess() || response.status.value == 404) return@signed
-        val error = response.toError()
-        if (!error.unpaired) throw error
     }
 
     private fun io.ktor.client.request.HttpRequestBuilder.signedHeaders(deviceId: String, ts: Long, nonce: String, sig: String) {

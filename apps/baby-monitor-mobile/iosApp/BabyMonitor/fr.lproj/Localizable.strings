@@ -1,0 +1,4 @@
+"qr.simulator" = "La caméra n'est pas disponible dans le simulateur.\nUtilisez plutôt le code à 6 chiffres.";
+"qr.denied" = "L'accès à la caméra est désactivé.\nAutorisez-le dans Réglages ou utilisez le code à 6 chiffres.";
+"qr.no_camera" = "Aucune caméra détectée.\nUtilisez plutôt le code à 6 chiffres.";
+"qr.busy" = "La caméra est occupée.\nUtilisez plutôt le code à 6 chiffres.";

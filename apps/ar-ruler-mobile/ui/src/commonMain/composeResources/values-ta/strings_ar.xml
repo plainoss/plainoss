@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ar_status_starting">கேமராவைத் தொடங்குகிறது…</string>
+    <string name="ar_status_updating">அளவீட்டைப் புதுப்பிக்கிறது…</string>
+    <string name="ar_status_permission_needed">AR-இல் அளக்க கேமரா அனுமதி தேவை.</string>
+    <string name="ar_status_checking_support">AR ஆதரவைச் சரிபார்க்கிறது…</string>
+    <string name="ar_status_install_services">அளக்கத் தொடங்க, Google Play Services for AR-ஐ நிறுவவும்.</string>
+    <string name="ar_status_find_surface">மேற்பரப்பைக் கண்டறிய, மொபைலை மெதுவாக நகர்த்தவும்.</string>
+    <string name="ar_status_anchor_lost">வைத்த புள்ளியின் டிராக்கிங் இழக்கப்பட்டது. அதை நோக்கித் திரும்பிச் செல்லவும் அல்லது அதைச் செயல்தவிர்க்கவும்.</string>
+    <string name="ar_status_aim_textured">அமைப்புள்ள மேற்பரப்பை நோக்கிக் காட்டி, மெதுவாக நகர்த்தவும்.</string>
+    <string name="ar_status_point_selected">புள்ளி %1$s தேர்ந்தெடுக்கப்பட்டது · நோக்கிக் காட்டி, “நகர்த்து” என்பதைத் தட்டவும்</string>
+    <string name="ar_status_surface_found">மேற்பரப்பு கண்டறியப்பட்டது · புள்ளியை வைக்க + தட்டவும்</string>
+    <string name="ar_error_unsupported">இந்தச் சாதனம் ARCore-ஐ ஆதரிக்கவில்லை. இருந்தாலும் மாதிரி அளவீடுகளைப் பார்க்கலாம்.</string>
+    <string name="ar_error_unsupported_arkit">இந்தச் சாதனம் ARKit உலகக் கண்காணிப்பை ஆதரிக்கவில்லை, எனவே கேமராவால் அளவிட முடியாது.</string>
+    <string name="ar_error_check_failed">AR ஆதரவைச் சரிபார்க்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="ar_error_install_declined">Google Play Services for AR தேவை. அதை நிறுவ, “மீண்டும் முயல்க” என்பதைத் தட்டவும்.</string>
+    <string name="ar_error_install_update">Google Play Services for AR-ஐ நிறுவவும் அல்லது புதுப்பிக்கவும், பிறகு மீண்டும் முயலவும்.</string>
+    <string name="ar_error_app_too_old">Google Play Services for AR உடன் செயல்பட, இந்த ஆப்ஸைப் புதுப்பிக்க வேண்டும்.</string>
+    <string name="ar_error_camera_unavailable">கேமரா கிடைக்கவில்லை. மற்ற கேமரா ஆப்ஸை மூடிவிட்டு, “மீண்டும் முயல்க” என்பதைத் தட்டவும்.</string>
+    <string name="ar_error_camera_disabled">கேமரா அணுகல் முடக்கப்பட்டுள்ளது. Android அமைப்புகளில் கேமரா அணுகலை அனுமதித்து, பிறகு மீண்டும் முயலவும்.</string>
+    <string name="ar_error_start_failed">AR-ஐத் தொடங்க முடியவில்லை. “மீண்டும் முயல்க” என்பதைத் தட்டவும்.</string>
+    <string name="ar_error_display_failed">கேமரா காட்சியைத் தொடங்க முடியவில்லை. “மீண்டும் முயல்க” என்பதைத் தட்டவும்.</string>
+    <string name="ar_error_tracking_unrecoverable">டிராக்கிங்கை மீட்டெடுக்க முடியவில்லை. புதிய அளவீட்டைத் தொடங்க, “மீண்டும் முயல்க” என்பதைத் தட்டவும்.</string>
+    <string name="ar_error_tracking_interrupted">AR டிராக்கிங் தடைபட்டது. புதிய அளவீட்டைத் தொடங்க, “மீண்டும் முயல்க” என்பதைத் தட்டவும்.</string>
+    <string name="ar_place_wait_tracking">புள்ளியை வைப்பதற்கு முன், டிராக்கிங் மீளும் வரை காத்திருக்கவும்.</string>
+    <string name="ar_place_no_surface">இங்கே இன்னும் மேற்பரப்பு இல்லை. மெதுவாக நகர்த்தி மீண்டும் முயலவும்.</string>
+    <string name="ar_place_surface_lost">மேற்பரப்பு டிராக்கிங்கிலிருந்து விலகியது. அசையாமல் பிடித்து மீண்டும் முயலவும்.</string>
+    <string name="ar_place_limit_reached">AR புள்ளி வரம்பை எட்டிவிட்டது. இந்த அளவீட்டைச் சேமித்து, பிறகு அதை அழிக்கவும்.</string>
+    <string name="ar_place_surface_changed">மேற்பரப்பு மாறியது. அசையாமல் பிடித்து மீண்டும் முயலவும்.</string>
+    <string name="ar_place_max_points">இந்த அளவீட்டில் %1$s புள்ளிகள் உள்ளன. அதைச் சேமித்து, புதியதைத் தொடங்கவும்.</string>
+    <string name="ar_tracking_light">கூடுதல் வெளிச்சம் தேவை. கேமரா அணுகல் இயக்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும்.</string>
+    <string name="ar_tracking_motion">மொபைலை இன்னும் மெதுவாக நகர்த்தவும்.</string>
+    <string name="ar_tracking_features">அதிக அமைப்பு அல்லது விவரங்கள் உள்ள மேற்பரப்பை நோக்கிக் காட்டவும்.</string>
+    <string name="ar_tracking_camera_busy">வேறொரு ஆப்ஸ் கேமராவைப் பயன்படுத்துகிறது. தொடர, இங்கே திரும்பவும்.</string>
+    <string name="ar_tracking_bad_state">டிராக்கிங் இழக்கப்பட்டது. AR-ஐ மீண்டும் தொடங்க, “மீண்டும் முயல்க” என்பதைத் தட்டவும்.</string>
+    <string name="ar_camera_description">நேரலை AR கேமரா</string>
+</resources>

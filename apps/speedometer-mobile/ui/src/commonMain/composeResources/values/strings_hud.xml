@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "HUD" (head-up display) is the windshield mode: the phone lies under the windshield and
+         the glass reflects the mirrored speed. Keep "HUD" short; it is also a button label. -->
+
+    <!-- One-time hint, first line. Explains why the digits look backwards. -->
+    <string name="hud_hint_title">Digits are mirrored so they read correctly in the glass</string>
+    <!-- One-time hint, second line. -->
+    <string name="hud_hint_text">Lay the phone flat under the windshield · double-tap to un-mirror</string>
+    <!-- Toggle button. Shown as "Mirror: on" / "Mirror: off". -->
+    <string name="hud_mirror_on">Mirror: on</string>
+    <string name="hud_mirror_off">Mirror: off</string>
+    <!-- Screen reader name of the mirror toggle. -->
+    <string name="hud_mirror">Mirror digits</string>
+    <!-- Button that leaves the HUD. -->
+    <string name="hud_exit">Exit HUD</string>
+    <!-- Short message after a double-tap turned mirroring on. -->
+    <string name="hud_mirrored">Mirrored for the windshield</string>
+    <!-- Short message after a double-tap turned mirroring off. -->
+    <string name="hud_unmirrored">Mirror off · for reading directly</string>
+    <!-- Screen reader label of the HUD area. -->
+    <string name="hud_area_description">Windshield HUD. Tap to show controls.</string>
+    <!-- Screen reader hint for tapping the HUD area. -->
+    <string name="hud_action_controls">Show HUD controls</string>
+    <!-- Screen reader action that flips the mirroring (same as a double-tap). -->
+    <string name="hud_action_flip">Flip mirror</string>
+</resources>

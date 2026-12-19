@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import app.plainoss.suntracker.data.PlaceStore
 import app.plainoss.suntracker.platform.AndroidPlaceLookup
 import app.plainoss.suntracker.platform.AndroidSunPlatform
 import app.plainoss.suntracker.platform.LocalSunPlatform
@@ -22,7 +23,7 @@ import app.plainoss.suntracker.ui.theme.SunTheme
 class MainActivity : ComponentActivity() {
     private val viewModel: SunViewModel by viewModels {
         viewModelFactory {
-            initializer { SunViewModel(SettingsStore.get(applicationContext), AndroidPlaceLookup(applicationContext)) }
+            initializer { SunViewModel(PlaceStore(SettingsStore.get(applicationContext)), AndroidPlaceLookup(applicationContext)) }
         }
     }
 

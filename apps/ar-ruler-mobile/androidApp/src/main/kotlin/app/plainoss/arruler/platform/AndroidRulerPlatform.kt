@@ -18,8 +18,10 @@ import app.plainoss.arruler.R
 import app.plainoss.arruler.ar.ArController
 import app.plainoss.arruler.core.MeasurementRecord
 import app.plainoss.arruler.measurementImageShareIntent
+import app.plainoss.arruler.resources.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.getString
 
 /** The shared interface's view of Android, for one activity. */
 @Stable
@@ -68,6 +70,6 @@ private class AndroidSharing(
 
     override suspend fun sharePhoto(record: MeasurementRecord) {
         val intent = withContext(Dispatchers.IO) { measurementImageShareIntent(activity, store, record) }
-        activity.startActivity(Intent.createChooser(intent, activity.getString(R.string.share_photo_chooser)))
+        activity.startActivity(Intent.createChooser(intent, getString(Res.string.share_photo_chooser)))
     }
 }

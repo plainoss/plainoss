@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App name shown on the welcome screen. -->
+    <string name="app_title">Plain Tuner</string>
+
+    <!-- Welcome (first launch) -->
+    <string name="welcome_body">Play a string. See which way to turn.</string>
+    <string name="welcome_point_offline">Works offline, no account</string>
+    <string name="welcome_point_ads">No ads, ever</string>
+    <string name="welcome_point_private">Sound is analysed on your phone and never stored or sent</string>
+    <string name="welcome_start">Start tuning</string>
+    <string name="welcome_mic_note">Next, your phone asks for microphone access.</string>
+
+    <!-- Microphone permission refused or unavailable -->
+    <string name="mic_title">The tuner needs to hear your guitar</string>
+    <string name="mic_body">Microphone sound is analysed live on this phone. Nothing is recorded or sent anywhere.</string>
+    <string name="mic_allow">Allow microphone</string>
+    <string name="mic_open_settings">Open settings</string>
+    <string name="mic_blocked_note">Microphone access is turned off for this app. Turn it on in system settings.</string>
+    <string name="mic_by_ear">Tune by ear instead</string>
+    <string name="mic_unavailable">The microphone is busy or unavailable. Close other apps that use it and try again.</string>
+    <string name="retry">Try again</string>
+</resources>

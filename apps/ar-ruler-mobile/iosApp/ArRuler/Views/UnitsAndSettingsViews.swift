@@ -11,35 +11,45 @@ public struct UnitsSheetView: View {
 
     public var body: some View {
         NavigationStack {
-            List(DistanceUnit.allCases) { unit in
-                Button {
-                    selectedUnit = unit
-                    dismiss()
-                } label: {
-                    HStack {
-                        VStack(alignment: .leading) {
-                            Text(RulerViewModel.unitLocalizedName(unit))
-                                .foregroundStyle(RulerTheme.onSurface)
-                            Text(unit.symbol)
-                                .font(.caption)
-                                .foregroundStyle(RulerTheme.muted)
-                        }
-                        Spacer()
-                        if unit == selectedUnit {
-                            Image(systemName: "checkmark")
-                                .foregroundStyle(RulerTheme.lime)
+            VStack(spacing: 0) {
+                Text(L10n.string("unit_sheet_subtitle", default: "Your choice is saved for next time."))
+                    .font(.subheadline)
+                    .foregroundStyle(RulerTheme.muted)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
+                    .padding(.bottom, 4)
+
+                List(DistanceUnit.allCases) { unit in
+                    Button {
+                        selectedUnit = unit
+                        dismiss()
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: unit == selectedUnit ? "largecircle.fill.circle" : "circle")
+                                .font(.title3)
+                                .foregroundStyle(unit == selectedUnit ? RulerTheme.lime : RulerTheme.muted)
+                            VStack(alignment: .leading) {
+                                Text(RulerViewModel.unitLocalizedName(unit))
+                                    .foregroundStyle(RulerTheme.onSurface)
+                                Text(unit.symbol)
+                                    .font(.caption)
+                                    .foregroundStyle(RulerTheme.muted)
+                            }
+                            Spacer()
                         }
                     }
+                    .accessibilityAddTraits(unit == selectedUnit ? .isSelected : [])
+                    .listRowBackground(RulerTheme.ink)
                 }
-                .listRowBackground(RulerTheme.ink)
+                .scrollContentBackground(.hidden)
             }
-            .scrollContentBackground(.hidden)
             .background(RulerTheme.panel.ignoresSafeArea())
             .navigationTitle(L10n.string("unit_sheet_title", default: "Measurement units"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(L10n.string("common_ok", default: "Done")) { dismiss() }
+                    Button(L10n.string("common_done", default: "Done")) { dismiss() }
                         .foregroundStyle(RulerTheme.lime)
                 }
             }
@@ -176,7 +186,7 @@ public struct SettingsSheetView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(L10n.string("common_ok", default: "Done")) { dismiss() }
+                    Button(L10n.string("common_done", default: "Done")) { dismiss() }
                         .foregroundStyle(RulerTheme.lime)
                 }
             }

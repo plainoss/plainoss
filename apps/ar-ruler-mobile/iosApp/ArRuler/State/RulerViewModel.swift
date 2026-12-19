@@ -561,12 +561,6 @@ public final class RulerViewModel {
         if !frame.tracking || !frame.anchorsTracking {
             return localizedFrameStatus()
         }
-        switch frame.statusKey {
-        case "ar_place_wait_tracking", "ar_place_no_surface", "ar_place_max_points", "ar_status_aim_textured":
-            return localizedFrameStatus()
-        default:
-            break
-        }
         if let selected = selectedPoint {
             return L10n.format("measure_guide_move_point", default: "Move point %@: aim, then tap Move", "\(selected + 1)")
         }

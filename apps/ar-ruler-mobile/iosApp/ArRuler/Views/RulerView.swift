@@ -281,16 +281,18 @@ public struct RulerView: View {
                         cameraTop = newValue
                     }
 
-                    Spacer()
-
                     // Camera permission or unavailable fallback card
                     if !viewModel.isPractice && (!viewModel.cameraGranted || viewModel.cameraErrorKey != nil) {
-                        ScrollView(.vertical, showsIndicators: false) {
-                            cameraFallbackCard
-                                .frame(maxWidth: .infinity)
-                                .padding(.horizontal, 24)
-                                .padding(.vertical, 8)
+                        GeometryReader { scrollGeo in
+                            ScrollView(.vertical, showsIndicators: false) {
+                                cameraFallbackCard
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.horizontal, 24)
+                                    .padding(.vertical, 8)
+                                    .frame(minHeight: scrollGeo.size.height)
+                            }
                         }
+                    } else {
                         Spacer()
                     }
 

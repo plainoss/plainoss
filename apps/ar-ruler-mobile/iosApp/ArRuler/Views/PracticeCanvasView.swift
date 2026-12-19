@@ -115,7 +115,13 @@ public struct PracticeCanvasView: View {
                     let a = project(snapshot.points[seg.startIndex])
                     let b = project(snapshot.points[seg.endIndex])
                     let mid = CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
-                    let text = formatDistance(seg.length, unit: unit)
+                    let text = L10n.format(
+                        "measure_segment_label",
+                        default: "%@–%@: %@",
+                        "\(seg.startIndex + 1)",
+                        "\(seg.endIndex + 1)",
+                        formatDistance(seg.length, unit: unit)
+                    )
                     context.draw(
                         Text(text).font(.system(size: 13, weight: .semibold)).foregroundStyle(.white),
                         at: CGPoint(x: mid.x, y: mid.y - 12),
@@ -146,6 +152,14 @@ public struct PracticeCanvasView: View {
                         anchor: anchor
                     )
                 }
+
+                // Target reticle
+                let t = project(target)
+                context.stroke(
+                    Path(ellipseIn: CGRect(x: t.x - 13, y: t.y - 13, width: 26, height: 26)),
+                    with: .color(RulerTheme.lime.opacity(0.7)),
+                    lineWidth: 1
+                )
 
                 // Grid label
                 let gridText = L10n.format(

@@ -106,22 +106,25 @@ final class ArRulerTests: XCTestCase {
         XCTAssertTrue(area.contains(ViewportPoint(x: 645, y: 1398)))
     }
 
-    func testInstructionTextSurfacesTransientPlacementMessagesAndArgs() {
+    func testInstructionTextOnlyOverridesStatusWhenNotTracking() {
         let (vm, dir, suite) = makeIsolatedViewModel()
         defer { cleanup(dir, suite) }
 
+        // While tracking, frame.statusKey does not override guidance (matches Android RulerApp.kt:868-888).
         vm.frame = ArFrameSnapshot(
             tracking: true,
             statusKey: "ar_place_no_surface",
             anchorsTracking: true,
             mode: .distance
         )
-        let noSurface = vm.instructionText()
-        XCTAssertTrue(noSurface.lowercased().contains("surface"), "Expected no-surface message, got: \(noSurface)")
-        XCTAssertFalse(noSurface.contains("tap +"), "Should not overwrite transient placement message with generic surface-found text")
+        XCTAssertEqual(
+            vm.instructionText(),
+            L10n.string("measure_guide_find_surface", default: "Move slowly over a textured surface")
+        )
 
+        // When tracking is lost, frame.statusKey (including formatted args) is returned.
         vm.frame = ArFrameSnapshot(
-            tracking: true,
+            tracking: false,
             statusKey: "ar_place_max_points",
             statusArgs: ["128"],
             anchorsTracking: true,

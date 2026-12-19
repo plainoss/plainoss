@@ -68,28 +68,27 @@ public struct HistorySheetView: View {
                         .padding(32)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                     } else {
-                        List {
-                            Section {
-                                HStack {
-                                    Button(L10n.string("history_share_all", default: "Share all")) {
-                                        MeasurementSharing.shareText(allShareText)
-                                    }
-                                    .foregroundStyle(RulerTheme.lime)
-                                    Spacer()
-                                    Button(L10n.string("history_copy_all", default: "Copy all")) {
-                                        viewModel.copyText(allShareText)
-                                    }
-                                    .foregroundStyle(RulerTheme.lime)
-                                    Spacer()
-                                    Button(L10n.string("history_clear", default: "Clear"), role: .destructive) {
-                                        viewModel.showClearHistoryConfirm = true
-                                    }
-                                }
-                                .font(.subheadline.weight(.medium))
-                                .buttonStyle(.borderless)
-                                .listRowBackground(Color.clear)
+                        HStack {
+                            Button(L10n.string("history_share_all", default: "Share all text")) {
+                                MeasurementSharing.shareText(allShareText)
                             }
+                            .foregroundStyle(RulerTheme.lime)
+                            Spacer()
+                            Button(L10n.string("history_copy_all", default: "Copy all")) {
+                                viewModel.copyText(allShareText)
+                            }
+                            .foregroundStyle(RulerTheme.lime)
+                            Spacer()
+                            Button(L10n.string("history_clear", default: "Clear history"), role: .destructive) {
+                                viewModel.showClearHistoryConfirm = true
+                            }
+                        }
+                        .font(.subheadline.weight(.medium))
+                        .buttonStyle(.borderless)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 8)
 
+                        List {
                             ForEach(viewModel.history) { record in
                                 HistoryRowView(
                                     record: record,
@@ -118,7 +117,7 @@ public struct HistorySheetView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(L10n.string("common_ok", default: "Done")) { dismiss() }
+                    Button(L10n.string("common_done", default: "Done")) { dismiss() }
                         .foregroundStyle(RulerTheme.lime)
                 }
             }
@@ -197,8 +196,8 @@ private struct HistoryRowView: View {
                         Button(action: onViewPhoto) {
                             Image(uiImage: photoImage)
                                 .resizable()
-                                .scaledToFill()
-                                .frame(maxWidth: .infinity, maxHeight: 150)
+                                .scaledToFit()
+                                .frame(maxWidth: .infinity, maxHeight: 220)
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
                         .buttonStyle(.plain)
@@ -259,24 +258,38 @@ private struct HistoryRowView: View {
             .font(.caption)
             .foregroundStyle(RulerTheme.muted)
 
-            HStack(spacing: 14) {
-                Button(L10n.string("history_rename", default: "Rename"), action: onRename)
-                if record.hasPhoto {
-                    Button(L10n.string("share_photo", default: "Share photo"), action: onSharePhoto)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 14) {
+                    Button(L10n.string("history_rename", default: "Rename"), action: onRename)
+                    if record.hasPhoto {
+                        Button(L10n.string("share_photo", default: "Share photo"), action: onSharePhoto)
+                    }
+                    Button(L10n.string("share_text", default: "Share text"), action: onShareText)
+                    Button(L10n.string("common_copy", default: "Copy"), action: onCopy)
+                    Spacer()
+                    Button(role: .destructive, action: onDelete) {
+                        Image(systemName: "xmark")
+                    }
+                    .accessibilityLabel(L10n.format("history_delete_description", default: "Delete %@", record.formatted))
                 }
-                Spacer()
-                Button(action: onCopy) {
-                    Image(systemName: "doc.on.doc")
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 14) {
+                        Button(L10n.string("history_rename", default: "Rename"), action: onRename)
+                        if record.hasPhoto {
+                            Button(L10n.string("share_photo", default: "Share photo"), action: onSharePhoto)
+                        }
+                        Spacer()
+                        Button(role: .destructive, action: onDelete) {
+                            Image(systemName: "xmark")
+                        }
+                        .accessibilityLabel(L10n.format("history_delete_description", default: "Delete %@", record.formatted))
+                    }
+                    HStack(spacing: 14) {
+                        Button(L10n.string("share_text", default: "Share text"), action: onShareText)
+                        Button(L10n.string("common_copy", default: "Copy"), action: onCopy)
+                        Spacer()
+                    }
                 }
-                .accessibilityLabel(L10n.string("common_copy", default: "Copy"))
-                Button(action: onShareText) {
-                    Image(systemName: "square.and.arrow.up")
-                }
-                .accessibilityLabel(L10n.string("share_text", default: "Share text"))
-                Button(role: .destructive, action: onDelete) {
-                    Image(systemName: "trash")
-                }
-                .accessibilityLabel(L10n.format("history_delete_description", default: "Delete %@", record.formatted))
             }
             .font(.subheadline)
             .foregroundStyle(RulerTheme.muted)
@@ -310,7 +323,7 @@ private struct HistoryPhotoModalView: View {
                 VStack(spacing: 12) {
                     Text(subtitle)
                         .font(.subheadline)
-                        .foregroundStyle(RulerTheme.muted)
+                        .foregroundStyle(RulerTheme.lime)
                         .padding(.top, 8)
 
                     Spacer(minLength: 0)
@@ -360,14 +373,13 @@ private struct HistoryPhotoModalView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(L10n.string("common_ok", default: "Done")) { dismiss() }
+                    Button(L10n.string("common_done", default: "Done")) { dismiss() }
                         .foregroundStyle(RulerTheme.lime)
                         .accessibilityLabel(L10n.string("history_close_photo", default: "Close photo"))
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button(L10n.string("share_photo", default: "Share"), action: onShare)
-                        .foregroundStyle(photoImage != nil ? RulerTheme.lime : RulerTheme.muted.opacity(0.4))
-                        .disabled(photoImage == nil)
+                        .foregroundStyle(RulerTheme.lime)
                 }
             }
         }

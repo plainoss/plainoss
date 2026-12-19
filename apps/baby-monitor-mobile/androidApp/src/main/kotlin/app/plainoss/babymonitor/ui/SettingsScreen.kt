@@ -8,12 +8,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -155,12 +157,23 @@ fun SettingsScreen(
                 onAddParentPhone?.let { TextLink("+ " + stringResource(R.string.add_parent_phone), it) }
                 var confirmAll by remember { mutableStateOf(false) }
                 if (confirmAll) {
-                    Body(stringResource(R.string.set_unpair_confirm), color = Bm.c.fg)
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        SecondaryButton(stringResource(R.string.cancel), { confirmAll = false }, Modifier.weight(1f))
-                        PrimaryButton(stringResource(R.string.set_unpair_nursery), { controller.deleteNurseryRoom(); confirmAll = false }, Modifier.weight(1f))
-                    }
-                } else if (room.parents.isNotEmpty()) {
+                    AlertDialog(
+                        onDismissRequest = { confirmAll = false },
+                        title = { Text(stringResource(R.string.set_unpair_nursery)) },
+                        text = { Text(stringResource(R.string.set_unpair_confirm)) },
+                        confirmButton = {
+                            TextButton(onClick = { controller.deleteNurseryRoom(); confirmAll = false }) {
+                                Text(stringResource(R.string.set_unpair_nursery), color = Bm.c.alert)
+                            }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { confirmAll = false }) {
+                                Text(stringResource(R.string.cancel))
+                            }
+                        },
+                    )
+                }
+                if (room.parents.isNotEmpty()) {
                     SecondaryButton(stringResource(R.string.set_unpair_nursery), { confirmAll = true })
                 }
             }
@@ -228,11 +241,21 @@ private fun PairedPhoneRow(
             }
         }
         if (confirm) {
-            Small(stringResource(R.string.set_unpair_confirm))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                SecondaryButton(stringResource(R.string.cancel), { confirm = false }, Modifier.weight(1f))
-                PrimaryButton(stringResource(R.string.set_unpair_short), { confirm = false; onUnpair() }, Modifier.weight(1f))
-            }
+            AlertDialog(
+                onDismissRequest = { confirm = false },
+                title = { Text(stringResource(R.string.set_unpair_short)) },
+                text = { Text(stringResource(R.string.set_unpair_confirm)) },
+                confirmButton = {
+                    TextButton(onClick = { confirm = false; onUnpair() }) {
+                        Text(stringResource(R.string.set_unpair_short), color = Bm.c.alert)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { confirm = false }) {
+                        Text(stringResource(R.string.cancel))
+                    }
+                },
+            )
         }
     }
 }

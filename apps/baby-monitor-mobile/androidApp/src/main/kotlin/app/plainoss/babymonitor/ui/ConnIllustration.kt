@@ -43,13 +43,19 @@ enum class ConnLook {
 fun ConnIllustration(look: ConnLook, tint: Color, modifier: Modifier = Modifier) {
     val c = Bm.c
     val still = reducedMotion()
-    val t = rememberInfiniteTransition()
-    val flowAnim by t.animateFloat(0f, 1f, infiniteRepeatable(tween(1400, easing = LinearEasing)))
-    val pulseAnim by t.animateFloat(0f, 1f, infiniteRepeatable(tween(1600), RepeatMode.Reverse))
-    val zsAnim by t.animateFloat(0f, 1f, infiniteRepeatable(tween(3200, easing = LinearEasing)))
-    val flow = if (still) 0.5f else flowAnim
-    val pulse = if (still) 1f else pulseAnim
-    val zs = if (still) 0.35f else zsAnim
+    val flow: Float
+    val pulse: Float
+    val zs: Float
+    if (still) {
+        flow = 0.5f
+        pulse = 1f
+        zs = 0.35f
+    } else {
+        val t = rememberInfiniteTransition()
+        flow = t.animateFloat(0f, 1f, infiniteRepeatable(tween(1400, easing = LinearEasing))).value
+        pulse = t.animateFloat(0f, 1f, infiniteRepeatable(tween(1600), RepeatMode.Reverse)).value
+        zs = t.animateFloat(0f, 1f, infiniteRepeatable(tween(3200, easing = LinearEasing))).value
+    }
 
     Canvas(modifier) {
         val s = size.width / 260f // design on a 260×180 grid

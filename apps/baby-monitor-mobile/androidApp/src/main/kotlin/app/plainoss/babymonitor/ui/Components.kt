@@ -144,12 +144,17 @@ fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modi
 
 @Composable
 fun TextLink(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, color: Color = Bm.c.accent) {
-    Text(
-        text,
-        modifier.clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button, onClick = onClick).padding(horizontal = 10.dp, vertical = 10.dp),
-        style = MaterialTheme.typography.labelLarge,
-        color = color,
-    )
+    Box(
+        modifier
+            .heightIn(min = 48.dp)
+            .widthIn(min = 48.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, style = MaterialTheme.typography.labelLarge, color = color)
+    }
 }
 
 @Composable
@@ -215,7 +220,7 @@ fun Segmented(options: List<String>, selected: Int, onSelect: (Int) -> Unit, mod
             Box(
                 Modifier
                     .weight(1f)
-                    .heightIn(min = 44.dp)
+                    .heightIn(min = 48.dp)
                     .clip(RoundedCornerShape(50))
                     .background(bg)
                     .clickable(role = Role.Tab) { onSelect(i) }
@@ -313,9 +318,15 @@ fun HoldButton(text: String, onHeld: () -> Unit, modifier: Modifier = Modifier, 
 
 private val Bm_alertFill = Color(0x66FF8F7A)
 
-/** A slow breathing dot, for the nursery night screen. */
+/** A slow breathing dot, for the nursery night screen; steady with reduced motion. */
 @Composable
 fun BreathingDot(color: Color, modifier: Modifier = Modifier) {
+    if (reducedMotion()) {
+        Canvas(modifier.size(28.dp)) {
+            drawCircle(color.copy(alpha = 0.85f), radius = 7.dp.toPx())
+        }
+        return
+    }
     val t = rememberInfiniteTransition()
     val s by t.animateFloat(1f, 1.8f, infiniteRepeatable(tween(2000), RepeatMode.Reverse))
     val a by t.animateFloat(0.85f, 0.35f, infiniteRepeatable(tween(2000), RepeatMode.Reverse))

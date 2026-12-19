@@ -78,8 +78,10 @@ object Pairing {
         Crypto.hmacSha256(pairKey, "$PROOF_LABEL|$roomId|$deviceId|$pub".encodeToByteArray()).b64u()
 
     fun verifyJoinProof(pairKey: ByteArray, roomId: String, deviceId: String, pub: String, proof: String): Boolean {
+        if (pairKey.isEmpty() || roomId.isBlank() || deviceId.isBlank() || pub.isBlank()) return false
         val given = proof.fromB64u() ?: return false
-        return constantTimeEquals(given, joinProof(pairKey, roomId, deviceId, pub).fromB64u()!!)
+        val expected = joinProof(pairKey, roomId, deviceId, pub).fromB64u() ?: return false
+        return given.size == expected.size && constantTimeEquals(given, expected)
     }
 
     /**

@@ -46,6 +46,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
@@ -253,6 +254,13 @@ fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views
             InSessionPairSheet(controller, onClose = { pairSheet = false; wokeAt = device.nowMs() })
         }
         if (cameraCheck) BmTheme(Moonlight) {
+            val torchWasOn = remember { ui.light.torch }
+            val latestLight by rememberUpdatedState(ui.light)
+            DisposableEffect(Unit) {
+                onDispose {
+                    if (!torchWasOn && latestLight.torch) engine.setLight(latestLight.copy(torch = false))
+                }
+            }
             CameraCheck(
                 controller, views, ui.frontCamera, onFlip = { engine.setFrontCamera(!ui.frontCamera) },
                 torch = ui.light.torch, onTorch = { engine.setLight(ui.light.copy(torch = !ui.light.torch)) },
@@ -321,8 +329,12 @@ private fun NurseryStatus(
  */
 @Composable
 private fun GlowLight(level: Float) {
-    val t = rememberInfiniteTransition()
-    val a by t.animateFloat(0.9f, 1f, infiniteRepeatable(tween(6000), RepeatMode.Reverse))
+    val a = if (reducedMotion()) {
+        1f
+    } else {
+        val t = rememberInfiniteTransition()
+        t.animateFloat(0.9f, 1f, infiniteRepeatable(tween(6000), RepeatMode.Reverse)).value
+    }
     Box(
         Modifier.fillMaxSize().alpha(a).drawBehind {
             drawRect(Color(0xFFFF9A4A).copy(alpha = 0.55f + 0.35f * level))

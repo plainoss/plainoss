@@ -324,7 +324,7 @@ fun ParentSessionScreen(controller: AppController, engine: ParentEngine, views: 
 @Composable
 fun RoundIcon(icon: BmIcon, label: String, onClick: () -> Unit, tint: Color = Bm.c.muted, background: Color = Bm.c.surface) {
     Box(
-        Modifier.size(44.dp).clip(CircleShape).background(background).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label },
+        Modifier.size(48.dp).clip(CircleShape).background(background).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) { Icon(icon, tint, 20.dp) }
 }

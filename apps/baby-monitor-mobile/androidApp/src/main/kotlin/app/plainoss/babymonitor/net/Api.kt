@@ -1,5 +1,6 @@
 package app.plainoss.babymonitor.net
 
+import app.plainoss.babymonitor.BuildConfig
 import app.plainoss.babymonitor.core.b64u
 import app.plainoss.babymonitor.core.randomId
 import app.plainoss.babymonitor.pairing.DeviceKey
@@ -121,6 +122,12 @@ class SignalApi(
     private val client: HttpClient,
     private val clock: ServerClock,
 ) : SignalBackend {
+    init {
+        if (!BuildConfig.DEBUG) {
+            require(baseUrl.startsWith("https://")) { "Release server URL must use https://" }
+        }
+    }
+
     /**
      * Runs a signed request with the server's time; if the server says the clock is off, once more with its time.
      * Each run signs anew (a new timestamp and nonce).
@@ -157,10 +164,11 @@ class SignalApi(
     }
 
     override suspend fun join(invite: PairingInvite, key: DeviceKey, deviceId: String, name: String, proof: String): Long = signed { ts ->
+        val safeRoom = requirePathSegment(invite.roomId, "roomId")
         val nonce = randomId()
-        val sig = key.sign(Pairing.joinString(invite.roomId, deviceId, ts, nonce, invite.claimToken, proof))
+        val sig = key.sign(Pairing.joinString(safeRoom, deviceId, ts, nonce, invite.claimToken, proof))
         val text = post(
-            "/v1/rooms/${invite.roomId}/join",
+            "/v1/rooms/$safeRoom/join",
             JoinRequest(invite.claimToken, DeviceInfo(deviceId, key.publicKey, name), proof, ts, nonce, sig),
             JoinRequest.serializer(),
         )
@@ -168,25 +176,30 @@ class SignalApi(
     }
 
     override suspend fun approve(roomId: String, key: DeviceKey, deviceId: String, target: PendingDevice): Unit = signed { ts ->
+        val safeRoom = requirePathSegment(roomId, "roomId")
+        val safeTarget = requirePathSegment(target.id, "targetId")
         val nonce = randomId()
-        val sig = key.sign(Pairing.approveString(roomId, deviceId, ts, nonce, target.id, target.pub))
-        post("/v1/rooms/$roomId/devices/${target.id}/approve", ApproveRequest(deviceId, target.pub, ts, nonce, sig), ApproveRequest.serializer())
+        val sig = key.sign(Pairing.approveString(safeRoom, deviceId, ts, nonce, safeTarget, target.pub))
+        post("/v1/rooms/$safeRoom/devices/$safeTarget/approve", ApproveRequest(deviceId, target.pub, ts, nonce, sig), ApproveRequest.serializer())
         Unit
     }
 
     override suspend fun removeDevice(roomId: String, key: DeviceKey, signerId: String, targetId: String): Unit = signed { ts ->
+        val safeRoom = requirePathSegment(roomId, "roomId")
+        val safeTarget = requirePathSegment(targetId, "targetId")
         val nonce = randomId()
-        val sig = key.sign(Pairing.deleteString(roomId, signerId, ts, nonce, targetId))
-        val response = client.delete("$baseUrl/v1/rooms/$roomId/devices/$targetId") { signedHeaders(signerId, ts, nonce, sig) }
+        val sig = key.sign(Pairing.deleteString(safeRoom, signerId, ts, nonce, safeTarget))
+        val response = client.delete("$baseUrl/v1/rooms/$safeRoom/devices/$safeTarget") { signedHeaders(signerId, ts, nonce, sig) }
         if (response.status.isSuccess() || response.status.value == 404) return@signed
         val error = response.toError()
         if (!error.unpaired) throw error
     }
 
     override suspend fun devices(roomId: String, key: DeviceKey, deviceId: String): DevicesResponse = signed { ts ->
+        val safeRoom = requirePathSegment(roomId, "roomId")
         val nonce = randomId()
-        val sig = key.sign(Pairing.devicesString(roomId, deviceId, ts, nonce))
-        val response = client.get("$baseUrl/v1/rooms/$roomId/devices") { signedHeaders(deviceId, ts, nonce, sig) }
+        val sig = key.sign(Pairing.devicesString(safeRoom, deviceId, ts, nonce))
+        val response = client.get("$baseUrl/v1/rooms/$safeRoom/devices") { signedHeaders(deviceId, ts, nonce, sig) }
         if (!response.status.isSuccess()) throw response.toError()
         ProtocolJson.decodeFromString(DevicesResponse.serializer(), response.bodyAsText())
     }
@@ -200,12 +213,26 @@ class SignalApi(
 
     /** A freshly signed WebSocket URL; each connection attempt needs a new one. */
     override fun wsUrl(roomId: String, key: DeviceKey, deviceId: String, listening: Boolean): String {
+        val safeRoom = requirePathSegment(roomId, "roomId")
         val ts = clock.now()
         val nonce = randomId()
-        val sig = key.sign(Pairing.wsString(roomId, deviceId, ts, nonce, listening))
-        val ws = baseUrl.replaceFirst("https://", "wss://").replaceFirst("http://", "ws://")
+        val sig = key.sign(Pairing.wsString(safeRoom, deviceId, ts, nonce, listening))
+        val ws = when {
+            baseUrl.startsWith("https://") -> "wss://" + baseUrl.removePrefix("https://")
+            BuildConfig.DEBUG && baseUrl.startsWith("http://") -> "ws://" + baseUrl.removePrefix("http://")
+            else -> throw IllegalArgumentException("Unsupported server URL scheme")
+        }
         val l = if (listening) 1 else 0
-        return "$ws/v1/rooms/$roomId/ws?device=${deviceId.encodeURLParameter()}&ts=$ts&nonce=$nonce&sig=$sig&listening=$l"
+        return "$ws/v1/rooms/$safeRoom/ws?device=${deviceId.encodeURLParameter()}&ts=$ts&nonce=$nonce&sig=$sig&listening=$l"
+    }
+
+    private fun requirePathSegment(value: String, name: String): String {
+        require(value.isNotEmpty() && BASE64URL_SEGMENT.matches(value)) { "Invalid $name" }
+        return value
+    }
+
+    private companion object {
+        val BASE64URL_SEGMENT = Regex("^[A-Za-z0-9_-]+$")
     }
 
     private suspend fun <T> post(path: String, body: T, serializer: KSerializer<T>): String {

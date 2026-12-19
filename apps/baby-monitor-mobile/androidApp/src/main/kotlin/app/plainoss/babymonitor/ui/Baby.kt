@@ -71,7 +71,7 @@ fun BabyIllustration(
     val zs: Float
     val tears: Float
     val blinkT: Float
-    if (animate) {
+    if (animate && !reducedMotion()) {
         val t = rememberInfiniteTransition()
         breath = t.animateFloat(0f, (2 * PI).toFloat(), infiniteRepeatable(tween(3800, easing = LinearEasing))).value
         fast = t.animateFloat(0f, (2 * PI).toFloat(), infiniteRepeatable(tween(480, easing = LinearEasing))).value

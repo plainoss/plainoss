@@ -278,7 +278,7 @@ fun StopPill(onClick: () -> Unit) {
     val c = Bm.c
     Row(
         Modifier
-            .height(44.dp)
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(50))
             .background(c.alert.copy(alpha = 0.2f))
             .border(1.dp, c.alert.copy(alpha = 0.6f), RoundedCornerShape(50))

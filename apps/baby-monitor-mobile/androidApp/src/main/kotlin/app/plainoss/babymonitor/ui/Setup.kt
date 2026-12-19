@@ -37,6 +37,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -768,8 +769,9 @@ private fun PreSessionCameraCheck(controller: AppController, views: PlatformView
     val media = controller.platform.media
     var front by remember { mutableStateOf(controller.store.settings.frontCamera) }
     var torch by remember { mutableStateOf(false) }
+    val latestTorch by rememberUpdatedState(torch)
     LaunchedEffect(Unit) { media.setCameraFacing(front) }
-    DisposableEffect(Unit) { onDispose { if (torch) media.setTorch(false) } }
+    DisposableEffect(Unit) { onDispose { if (latestTorch) media.setTorch(false) } }
     CameraCheck(
         controller, views, front,
         onFlip = {

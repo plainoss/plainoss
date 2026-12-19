@@ -58,13 +58,11 @@ fun clipSegmentToViewport(
     if (scale == 0.0) return null
     val start = a.dividedBy(scale)
     val end = b.dividedBy(scale)
-    val startDistances = start.planeDistances()
-    val endDistances = end.planeDistances()
     var entering = 0.0
     var leaving = 1.0
-    for (index in startDistances.indices) {
-        val from = startDistances[index]
-        val to = endDistances[index]
+    for (plane in 0..5) {
+        val from = start.planeDistance(plane)
+        val to = end.planeDistance(plane)
         if (from < 0.0 && to < 0.0) return null
         if (from < 0.0) {
             entering = maxOf(entering, from / (from - to))
@@ -137,9 +135,7 @@ private fun ClipPoint.isFinite(): Boolean =
 private fun ClipPoint.dividedBy(scale: Double) =
     ClipPoint(x / scale, y / scale, z / scale, w / scale)
 
-/** Signed distances to left, right, bottom, top, near, and far homogeneous planes. */
-private fun ClipPoint.planeDistances() = doubleArrayOf(w + x, w - x, w + y, w - y, w + z, w - z)
-
+/** Signed distance to left, right, bottom, top, near, or far homogeneous plane. */
 private fun ClipPoint.planeDistance(plane: Int) =
     when (plane) {
         0 -> w + x

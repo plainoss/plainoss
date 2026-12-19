@@ -165,34 +165,55 @@ fun RulerApp(
                 minOf(cameraBottom * viewportScaleY, frame.height.toDouble()),
             )
         val minimumLineLength = with(LocalDensity.current) { 6.dp.toPx().toDouble() }
+        val fullViewport =
+            ViewportRect(0.0, 0.0, frame.width.toDouble(), frame.height.toDouble())
         val overlayProjection =
-            remember(frame, mode, hasPreview, minimumLineLength) {
-                projectMeasurement(
-                    mode = mode,
-                    points = if (frame.mode == mode) frame.clipPoints else emptyList(),
-                    width = frame.width,
-                    height = frame.height,
-                    target = if (frame.mode == mode) frame.targetClipPoint else null,
-                    preview = hasPreview,
-                    selectedPointIndex = selectedPoint,
-                    minimumLengthPixels = minimumLineLength,
-                    areaClosed = snapshot.areaClosed,
-                )
+            remember(practice, frame, mode, hasPreview, minimumLineLength, selectedPoint, snapshot.areaClosed) {
+                if (practice) {
+                    MeasurementProjection(emptyList(), emptyList(), isOutsideView = false, isEdgeOn = false)
+                } else {
+                    projectMeasurement(
+                        mode = mode,
+                        points = if (frame.mode == mode) frame.clipPoints else emptyList(),
+                        width = frame.width,
+                        height = frame.height,
+                        target = if (frame.mode == mode) frame.targetClipPoint else null,
+                        preview = hasPreview,
+                        selectedPointIndex = selectedPoint,
+                        minimumLengthPixels = minimumLineLength,
+                        areaClosed = snapshot.areaClosed,
+                    )
+                }
             }
         val cameraProjection =
-            remember(frame, mode, hasPreview, viewingArea, minimumLineLength) {
-                projectMeasurement(
-                    mode = mode,
-                    points = if (frame.mode == mode) frame.clipPoints else emptyList(),
-                    width = frame.width,
-                    height = frame.height,
-                    target = if (frame.mode == mode) frame.targetClipPoint else null,
-                    preview = hasPreview,
-                    selectedPointIndex = selectedPoint,
-                    viewingArea = viewingArea,
-                    minimumLengthPixels = minimumLineLength,
-                    areaClosed = snapshot.areaClosed,
-                )
+            remember(
+                practice,
+                frame,
+                mode,
+                hasPreview,
+                viewingArea,
+                fullViewport,
+                overlayProjection,
+                minimumLineLength,
+                selectedPoint,
+                snapshot.areaClosed,
+            ) {
+                if (practice || viewingArea == fullViewport) {
+                    overlayProjection
+                } else {
+                    projectMeasurement(
+                        mode = mode,
+                        points = if (frame.mode == mode) frame.clipPoints else emptyList(),
+                        width = frame.width,
+                        height = frame.height,
+                        target = if (frame.mode == mode) frame.targetClipPoint else null,
+                        preview = hasPreview,
+                        selectedPointIndex = selectedPoint,
+                        viewingArea = viewingArea,
+                        minimumLengthPixels = minimumLineLength,
+                        areaClosed = snapshot.areaClosed,
+                    )
+                }
             }
         val measurementNotice =
             when {

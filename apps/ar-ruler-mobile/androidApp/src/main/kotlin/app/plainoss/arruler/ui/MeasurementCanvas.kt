@@ -63,7 +63,12 @@ internal fun MeasurementOverlay(
     val currentArea by rememberUpdatedState(viewingArea)
     val currentSelect by rememberUpdatedState(onSelect)
     val currentPlace by rememberUpdatedState(onPlace)
-    val textMeasurer = rememberTextMeasurer()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val textMeasurer = rememberTextMeasurer(cacheSize = 64)
+    val fillPath = remember { Path() }
+    val previewPathEffect = remember(density) {
+        with(density) { PathEffect.dashPathEffect(floatArrayOf(8.dp.toPx(), 5.dp.toPx())) }
+    }
     Canvas(
         modifier.pointerInput(Unit) {
             detectTapGestures { tap ->
@@ -83,8 +88,12 @@ internal fun MeasurementOverlay(
             }
         }
     ) {
-        drawMeasurement(frame, mode, projection, cameraProjection, viewingArea, segmentTexts,
-            areaClosed, canCloseArea, textMeasurer, FontWeight.Medium)
+        drawMeasurement(
+            frame, mode, projection, cameraProjection, viewingArea, segmentTexts,
+            areaClosed, canCloseArea, textMeasurer, FontWeight.Medium,
+            fillPath = fillPath,
+            previewPathEffect = previewPathEffect,
+        )
     }
 }
 
@@ -103,6 +112,8 @@ fun DrawScope.drawMeasurement(
     canCloseArea: Boolean,
     textMeasurer: TextMeasurer,
     labelWeight: FontWeight,
+    fillPath: Path? = null,
+    previewPathEffect: PathEffect? = null,
 ) {
     if (frame.width <= 0 || frame.height <= 0 || frame.mode != mode) return
     val scaleX = size.width / frame.width
@@ -112,33 +123,43 @@ fun DrawScope.drawMeasurement(
     val top = (viewingArea.top * scaleY).toFloat()
     val bottom = (viewingArea.bottom * scaleY).toFloat()
     val color = if (frame.tracking && frame.anchorsTracking) Lime else Muted
+    val previewStrokeWidth = 2.dp.toPx()
+    val solidStrokeWidth = 3.dp.toPx()
+    var resolvedDashEffect: PathEffect? = previewPathEffect
     // The UI is drawn above this canvas. Keep the stroke continuous beneath its panels
     // and padding; only the physical camera viewport clips the rendered geometry.
     clipRect {
         val points = projection.points
         if (mode == MeasurementMode.AREA && projection.fillPolygon.size >= 3) {
-            val polygon = projection.fillPolygon.map(::position)
-            val path =
-                Path().apply {
-                    moveTo(polygon.first().x, polygon.first().y)
-                    polygon.drop(1).forEach { lineTo(it.x, it.y) }
-                    close()
+            val polygon = projection.fillPolygon
+            val path = (fillPath ?: Path()).apply {
+                reset()
+                val first = polygon[0]
+                moveTo((first.x * scaleX).toFloat(), (first.y * scaleY).toFloat())
+                for (i in 1 until polygon.size) {
+                    val vertex = polygon[i]
+                    lineTo((vertex.x * scaleX).toFloat(), (vertex.y * scaleY).toFloat())
                 }
+                close()
+            }
             drawPath(path, color.copy(alpha = if (areaClosed) .26f else .18f))
         }
         // Segment visibility is independent of endpoint marker visibility. The shared
         // projector clips in 3D before perspective division, only at the camera frustum.
         projection.segments.forEach { segment ->
+            val dashEffect =
+                if (segment.isPreview) {
+                    resolvedDashEffect
+                        ?: PathEffect.dashPathEffect(floatArrayOf(8.dp.toPx(), 5.dp.toPx()))
+                            .also { resolvedDashEffect = it }
+                } else null
             drawLine(
                 color = if (segment.isPreview) color.copy(alpha = .8f) else color,
                 start = position(segment.start),
                 end = position(segment.end),
-                strokeWidth = (if (segment.isPreview) 2.dp else 3.dp).toPx(),
+                strokeWidth = if (segment.isPreview) previewStrokeWidth else solidStrokeWidth,
                 cap = StrokeCap.Round,
-                pathEffect =
-                    if (segment.isPreview)
-                        PathEffect.dashPathEffect(floatArrayOf(8.dp.toPx(), 5.dp.toPx()))
-                    else null,
+                pathEffect = dashEffect,
             )
         }
         points.forEachIndexed { index, point ->
@@ -214,7 +235,7 @@ internal fun PracticeCanvas(
     onSelect: (Int) -> Unit,
     onTap: (Point3D) -> Unit,
 ) {
-    val textMeasurer = rememberTextMeasurer()
+    val textMeasurer = rememberTextMeasurer(cacheSize = 64)
     val canvasDescription = stringResource(R.string.dev_practice_canvas_description)
     // Resolved in composition, not in the draw pass.
     val segmentLabels = snapshot.segments.map { segment ->

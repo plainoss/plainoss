@@ -104,8 +104,15 @@ internal fun HistorySheet(
                 items(records, key = { it.id }) { record ->
                     Surface(shape = RoundedCornerShape(20.dp), color = Ink) {
                         Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                            Box(Modifier.fillMaxWidth().clickable(enabled = record.hasPhoto,
-                                onClickLabel = stringResource(R.string.history_open_photo), onClick = { viewing = record.id })) {
+                            Box(
+                                Modifier.fillMaxWidth()
+                                    .heightIn(min = 48.dp)
+                                    .clickable(
+                                        enabled = record.hasPhoto,
+                                        onClickLabel = stringResource(R.string.history_open_photo),
+                                        onClick = { viewing = record.id },
+                                    )
+                            ) {
                                 HistoryPhoto(record)
                             }
                             Row(

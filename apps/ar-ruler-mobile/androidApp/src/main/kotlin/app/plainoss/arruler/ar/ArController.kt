@@ -97,6 +97,22 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
     private val projection = FloatArray(16)
     private val view = FloatArray(16)
     private val viewProjection = FloatArray(16)
+    private val planeNormal = FloatArray(3)
+    private val pendingFrame = AtomicReference<PendingFrame?>(null)
+    private val framePostPending = AtomicBoolean(false)
+    private val deliverPendingFrame = Runnable {
+        framePostPending.set(false)
+        val pending = pendingFrame.getAndSet(null) ?: return@Runnable
+        if (
+            !destroyed &&
+                sessionRunning &&
+                !errorPending.get() &&
+                pending.revision == commandRevision.get()
+        ) {
+            lastPublished = pending.snapshot
+            onFrame?.invoke(pending.snapshot)
+        }
+    }
 
     @Volatile private var session: Session? = null
     @Volatile private var sessionRunning = false
@@ -115,9 +131,7 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
     private var selectedPointIndex: Int? = null
     private var areaClosed = false
     private var commandMode = MeasurementMode.DISTANCE
-    private var lastFrameDelivery = 0L
     private var lastPublished: ArFrame = ArFrame()
-    private var forceFrame = true
     private var placementMessage: UiText? = null
     private var placementMessageUntil = 0L
     private val checkAvailabilityAgain = Runnable {
@@ -181,6 +195,9 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
         if (destroyed) return
         pause()
         destroyed = true
+        pendingFrame.set(null)
+        main.removeCallbacks(deliverPendingFrame)
+        framePostPending.set(false)
         onFrame = null
         onError = null
         onPointAdded = null
@@ -385,6 +402,9 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
         val wasRunning = sessionRunning
         sessionRunning = false
         commandRevision.incrementAndGet()
+        pendingFrame.set(null)
+        main.removeCallbacks(deliverPendingFrame)
+        framePostPending.set(false)
         // This order is required by ARCore: first stop calls to update(), then pause the session.
         if (surfaceRunning) {
             surface?.onPause()
@@ -403,7 +423,6 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
             backgroundReady = true
             textureSession = null
             displayGeometryDirty = true
-            forceFrame = true
         } catch (error: RuntimeException) {
             failRendering(R.string.ar_error_display_failed, "Could not initialize the camera display", error)
         }
@@ -414,7 +433,6 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
         this.height = height
         GLES20.glViewport(0, 0, width, height)
         displayGeometryDirty = true
-        forceFrame = true
     }
 
     override fun onDrawFrame(gl: GL10?) {
@@ -456,9 +474,6 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
             processCommands(frame, cameraTracking)
             val anchorsTracking = anchors.all { it.trackingState == TrackingState.TRACKING }
             val now = SystemClock.uptimeMillis()
-            if (captureRequest.get() == null && !forceFrame && now - lastFrameDelivery < FRAME_INTERVAL_MS) return
-            forceFrame = false
-            lastFrameDelivery = now
             val points = anchors.map { it.pose.toPoint() }
             val target =
                 if (cameraTracking) findHit(frame, width / 2f, height / 2f)?.hitPose?.toPoint()
@@ -521,16 +536,9 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
                         else Result.failure(IllegalStateException("Camera changed during capture")))
                 }
             }
-            main.post {
-                if (
-                    !destroyed &&
-                        sessionRunning &&
-                        !errorPending.get() &&
-                        frameRevision == commandRevision.get()
-                ) {
-                    lastPublished = snapshot
-                    onFrame?.invoke(snapshot)
-                }
+            pendingFrame.set(PendingFrame(frameRevision, snapshot))
+            if (framePostPending.compareAndSet(false, true)) {
+                main.post(deliverPendingFrame)
             }
         } catch (error: CameraNotAvailableException) {
             failRendering(
@@ -618,7 +626,6 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
                         previous.detach()
                         selectedPointIndex = null
                         placementMessage = null
-                        forceFrame = true
                         main.post { if (!destroyed && sessionRunning) onPointAdded?.invoke() }
                         continue
                     }
@@ -639,7 +646,6 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
                     main.post { if (!destroyed && sessionRunning) onPointAdded?.invoke() }
                 }
             }
-            forceFrame = true
         }
     }
 
@@ -662,10 +668,10 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
         }
 
     private fun isInFrontOfPlane(plane: Pose, camera: Pose): Boolean {
-        val normal = plane.getTransformedAxis(1, 1f)
-        return (camera.tx() - plane.tx()) * normal[0] +
-            (camera.ty() - plane.ty()) * normal[1] +
-            (camera.tz() - plane.tz()) * normal[2] > 0f
+        plane.getTransformedAxis(1, 1f, planeNormal, 0)
+        return (camera.tx() - plane.tx()) * planeNormal[0] +
+            (camera.ty() - plane.ty()) * planeNormal[1] +
+            (camera.tz() - plane.tz()) * planeNormal[2] > 0f
     }
 
     private fun project(point: ClipPoint?): ScreenPoint {
@@ -685,7 +691,6 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
     private fun showPlacementMessage(message: UiText) {
         placementMessage = message
         placementMessageUntil = SystemClock.uptimeMillis() + 2_000L
-        forceFrame = true
     }
 
     private fun trackingMessage(camera: Camera): UiText =
@@ -775,9 +780,10 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
         data object CloseArea : Command
     }
 
+    private data class PendingFrame(val revision: Long, val snapshot: ArFrame)
+
     private companion object {
         const val TAG = "ArRuler"
-        const val FRAME_INTERVAL_MS = 50L
         const val MAX_AVAILABILITY_CHECKS = 40
         const val MAX_ANCHORS = 128
     }

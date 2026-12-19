@@ -353,7 +353,7 @@ private fun PageDots(current: GaugeStyle, onSelect: (GaugeStyle) -> Unit) {
             val label = stringResource(R.string.gauge_dot_description, stringResource(style.labelRes()))
             Box(
                 Modifier
-                    .size(width = 36.dp, height = 48.dp)
+                    .size(48.dp)
                     .clickable { onSelect(style) }
                     .semantics {
                         contentDescription = label
@@ -383,7 +383,10 @@ private fun StatusLine(ui: SpeedUi, onOpenLocationSettings: () -> Unit) {
     val state = ui.speed
     Box(Modifier.fillMaxWidth().heightIn(min = 24.dp).testTag(STATUS_LINE_TAG), contentAlignment = Alignment.Center) {
         when {
-            ui.location == LocationGate.Off -> TextButton(onClick = onOpenLocationSettings) {
+            ui.location == LocationGate.Off -> TextButton(
+                onClick = onOpenLocationSettings,
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
                 Text(stringResource(R.string.gps_turn_on), color = colors.amber, fontSize = 14.sp)
             }
             state.lastFix == null -> {

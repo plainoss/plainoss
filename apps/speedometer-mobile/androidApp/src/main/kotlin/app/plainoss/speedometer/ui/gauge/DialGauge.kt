@@ -66,6 +66,7 @@ fun DialGauge(model: GaugeModel, modifier: Modifier = Modifier, digitsTag: Strin
     val format = rememberSpeedFormat()
     val density = LocalDensity.current
     val reduced = rememberReducedMotion()
+    val tickPaths = remember { DialPaths() }
     val measurer = rememberTextMeasurer(cacheSize = 64)
 
     val needle = remember { Animatable(model.speedMps?.let { model.unit.fromMps(it).toFloat() } ?: 0f) }
@@ -119,12 +120,12 @@ fun DialGauge(model: GaugeModel, modifier: Modifier = Modifier, digitsTag: Strin
             val fraction = (needle.value / fullScale).coerceIn(-0.01f, 1.02f)
             val limitFraction = limit?.let { (it / fullScale).coerceIn(0f, 1f) }
             drawArcs(c, u, fraction, limitFraction, accent, colors.track, colors.red)
-            drawTicks(c, u, model, fullScale, limit, labels, measurer, labelStyle, colors.red, colors.muted)
+            drawTicks(c, u, model, fullScale, limit, labels, measurer, labelStyle, colors.red, colors.muted, tickPaths)
             if (limitFraction != null && limitText != null) {
-                drawLimitMarker(c, u, limitFraction, colors.red)
+                drawLimitMarker(c, u, limitFraction, colors.red, tickPaths.marker)
                 drawLimitSign(c, u, limitText, measurer, signStyle, colors.background, colors.red)
             }
-            drawNeedle(c, u, GaugeMath.dialAngle(fraction), accent)
+            drawNeedle(c, u, GaugeMath.dialAngle(fraction), accent, tickPaths.needle)
             drawCircle(colors.surface1, HUB_R * u, c)
             drawCircle(colors.line, HUB_R * u, c, style = Stroke(1f * u))
         }
@@ -196,6 +197,15 @@ private fun DrawScope.drawArcs(c: Offset, u: Float, fraction: Float, limitFracti
     arc(c, r, GaugeMath.DIAL_START_DEG, GaugeMath.DIAL_SWEEP_DEG * fraction.coerceIn(0f, 1f), accent, w)
 }
 
+private class DialPaths {
+    val majorTicks = Path()
+    val minorTicks = Path()
+    val hotMajorTicks = Path()
+    val hotMinorTicks = Path()
+    val marker = Path()
+    val needle = Path()
+}
+
 private fun DrawScope.drawTicks(
     c: Offset,
     u: Float,
@@ -207,36 +217,50 @@ private fun DrawScope.drawTicks(
     labelStyle: TextStyle,
     red: Color,
     muted: Color,
+    paths: DialPaths,
 ) {
+    paths.majorTicks.rewind()
+    paths.minorTicks.rewind()
+    paths.hotMajorTicks.rewind()
+    paths.hotMinorTicks.rewind()
     for (tick in model.scale.ticks) {
         if (tick.value > fullScale + 0.01f) break
         val angle = GaugeMath.dialAngle(tick.value / fullScale)
         val hot = limit != null && tick.value >= limit
-        val color = when {
-            hot -> red.copy(alpha = if (tick.major) 0.9f else 0.7f)
-            tick.major -> MAJOR_TICK
-            else -> MINOR_TICK
-        }
         val inner = if (tick.major) 114f else 121f
-        drawLine(color, polar(c, inner * u, angle), polar(c, 127f * u, angle), (if (tick.major) 1.8f else 1f) * u)
+        val from = polar(c, inner * u, angle)
+        val to = polar(c, 127f * u, angle)
+        val targetPath = when {
+            hot && tick.major -> paths.hotMajorTicks
+            hot -> paths.hotMinorTicks
+            tick.major -> paths.majorTicks
+            else -> paths.minorTicks
+        }
+        targetPath.moveTo(from.x, from.y)
+        targetPath.lineTo(to.x, to.y)
         val label = labels[tick.value] ?: continue
         val layout = measurer.measure(label, labelStyle.copy(color = if (hot) red else muted))
         val at = polar(c, 100f * u, angle)
         drawText(layout, topLeft = Offset(at.x - layout.size.width / 2f, at.y - layout.size.height / 2f))
     }
+    val majorStroke = Stroke(1.8f * u)
+    val minorStroke = Stroke(1f * u)
+    if (!paths.minorTicks.isEmpty) drawPath(paths.minorTicks, MINOR_TICK, style = minorStroke)
+    if (!paths.majorTicks.isEmpty) drawPath(paths.majorTicks, MAJOR_TICK, style = majorStroke)
+    if (!paths.hotMinorTicks.isEmpty) drawPath(paths.hotMinorTicks, red.copy(alpha = 0.7f), style = minorStroke)
+    if (!paths.hotMajorTicks.isEmpty) drawPath(paths.hotMajorTicks, red.copy(alpha = 0.9f), style = majorStroke)
 }
 
-private fun DrawScope.drawLimitMarker(c: Offset, u: Float, limitFraction: Float, red: Color) {
+private fun DrawScope.drawLimitMarker(c: Offset, u: Float, limitFraction: Float, red: Color, path: Path) {
     val angle = GaugeMath.dialAngle(limitFraction)
-    val path = Path().apply {
-        val a = polar(c, 143f * u, angle - 2.6f)
-        val b = polar(c, 143f * u, angle + 2.6f)
-        val tip = polar(c, 134f * u, angle)
-        moveTo(a.x, a.y)
-        lineTo(b.x, b.y)
-        lineTo(tip.x, tip.y)
-        close()
-    }
+    path.rewind()
+    val a = polar(c, 143f * u, angle - 2.6f)
+    val b = polar(c, 143f * u, angle + 2.6f)
+    val tip = polar(c, 134f * u, angle)
+    path.moveTo(a.x, a.y)
+    path.lineTo(b.x, b.y)
+    path.lineTo(tip.x, tip.y)
+    path.close()
     drawPath(path, red)
 }
 
@@ -249,15 +273,14 @@ private fun DrawScope.drawLimitSign(c: Offset, u: Float, text: String, measurer:
     drawText(layout, topLeft = Offset(at.x - layout.size.width / 2f, at.y - layout.size.height / 2f))
 }
 
-private fun DrawScope.drawNeedle(c: Offset, u: Float, angle: Float, color: Color) {
+private fun DrawScope.drawNeedle(c: Offset, u: Float, angle: Float, color: Color, path: Path) {
     rotate(angle, pivot = c) {
-        val path = Path().apply {
-            moveTo(c.x + HUB_R * u - 2f * u, c.y - 2.8f * u)
-            lineTo(c.x + 124f * u, c.y - 0.8f * u)
-            quadraticTo(c.x + 126f * u, c.y, c.x + 124f * u, c.y + 0.8f * u)
-            lineTo(c.x + HUB_R * u - 2f * u, c.y + 2.8f * u)
-            close()
-        }
+        path.rewind()
+        path.moveTo(c.x + HUB_R * u - 2f * u, c.y - 2.8f * u)
+        path.lineTo(c.x + 124f * u, c.y - 0.8f * u)
+        path.quadraticTo(c.x + 126f * u, c.y, c.x + 124f * u, c.y + 0.8f * u)
+        path.lineTo(c.x + HUB_R * u - 2f * u, c.y + 2.8f * u)
+        path.close()
         drawPath(path, color)
     }
 }

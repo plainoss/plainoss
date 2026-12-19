@@ -52,6 +52,7 @@ import app.plainoss.speedometer.ui.components.AppIcons
 import app.plainoss.speedometer.ui.components.Badge
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
 import app.plainoss.speedometer.ui.format.uppercase
+import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
 import androidx.compose.ui.res.stringResource
@@ -291,7 +292,7 @@ private fun CompactTripButton(state: SpeedState, onClick: () -> Unit, modifier: 
 @Composable
 private fun RecordDot(recording: Boolean, live: Boolean, padStart: Boolean = true) {
     val colors = SpeedTheme.colors
-    val alpha = if (live) {
+    val alpha = if (live && !rememberReducedMotion()) {
         val transition = rememberInfiniteTransition(label = "rec-blink")
         val value by transition.animateFloat(1f, 0.25f, infiniteRepeatable(tween(800), RepeatMode.Reverse), label = "rec-alpha")
         value

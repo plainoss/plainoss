@@ -1,6 +1,7 @@
 package app.plainoss.speedometer.ui.gauge
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
@@ -30,12 +31,13 @@ fun SpeedBar(
     squareEnds: Boolean = false,
 ) {
     val colors = SpeedTheme.colors
+    val reduced = rememberReducedMotion()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val blank = model.speedMps == null || model.dimmed
     val value = model.speedMps?.let { model.unit.fromMps(it) }
     val target = FloatStyle.bar(value, model.limit, model.scale.fullScale, blank)
-    val fill by animateFloatAsState(target.fill, tween(SPEED_TWEEN_MS), label = "speedbar-fill")
-    val over by animateFloatAsState(target.over, tween(SPEED_TWEEN_MS), label = "speedbar-over")
+    val fill by animateFloatAsState(target.fill, if (reduced) snap() else tween(SPEED_TWEEN_MS), label = "speedbar-fill")
+    val over by animateFloatAsState(target.over, if (reduced) snap() else tween(SPEED_TWEEN_MS), label = "speedbar-over")
     Canvas(modifier) {
         val barH = barHeight.toPx()
         val top = size.height - barH

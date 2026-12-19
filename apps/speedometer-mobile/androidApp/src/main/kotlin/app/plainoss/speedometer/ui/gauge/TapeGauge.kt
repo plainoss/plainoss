@@ -69,6 +69,7 @@ fun TapeGauge(model: GaugeModel, modifier: Modifier = Modifier, digitsTag: Strin
     val format = rememberSpeedFormat()
     val density = LocalDensity.current
     val reduced = rememberReducedMotion()
+    val paths = remember { TapePaths() }
     val measurer = rememberTextMeasurer(cacheSize = 96)
 
     val speedValue = model.speedMps?.let { model.unit.fromMps(it).toFloat() }
@@ -141,19 +142,19 @@ fun TapeGauge(model: GaugeModel, modifier: Modifier = Modifier, digitsTag: Strin
         Canvas(Modifier.fillMaxSize().clearAndSetSemantics { }) {
             // Instrument graphics: canvases are not mirrored, so the tapes read the same in RTL.
             if (geo.headingH > 0) {
-                drawHeadingStrip(geo, heading.value, model.headingDeg != null && !model.headingStale, compass, headingText, format::int, measurer, style.copy(fontSize = 12.5.dp.fixed()), colors)
+                drawHeadingStrip(geo, heading.value, model.headingDeg != null && !model.headingStale, compass, headingText, format::int, measurer, style.copy(fontSize = 12.5.dp.fixed()), colors, paths)
             }
             if (!compact) {
                 drawLabel(measurer, unitLabel, smallLabel, Offset(geo.dp * 2, geo.headingH + geo.dp))
                 drawLabel(measurer, altLabel, smallLabel, Offset(size.width - geo.altW, geo.headingH + geo.dp))
             }
-            drawSpeedTape(geo, tape.value, base, model.limit, predicted, format::int, measurer, style.copy(fontSize = labelSize), colors, blank)
-            if (geo.altW > 0) drawAltTape(geo, alt.value, altUnit, altValue != null, format::int, measurer, style.copy(fontSize = 12.dp.fixed()), colors)
+            drawSpeedTape(geo, tape.value, base, model.limit, predicted, format::int, measurer, style.copy(fontSize = labelSize), colors, blank, paths)
+            if (geo.altW > 0) drawAltTape(geo, alt.value, altUnit, altValue != null, format::int, measurer, style.copy(fontSize = 12.dp.fixed()), colors, paths)
             if (!compact) {
                 drawMiddle(geo, in10Label, predicted?.let { format.int(it.roundToInt()) } ?: SpeedFormat.BLANK, limitLabel, model.limit?.let { format.int(it) } ?: SpeedFormat.BLANK, overText, measurer, smallLabel, style.copy(fontSize = 18.dp.fixed()), colors)
             }
             // Readout box last, over the tape.
-            drawReadoutBox(geo, boxStroke, colors.background)
+            drawReadoutBox(geo, boxStroke, colors.background, paths.readoutBox)
             if (!blank) {
                 val digitStyle = style.copy(fontWeight = FontWeight.SemiBold, fontSize = (boxH * 0.74f).fixed(), color = digitsColor, letterSpacing = (-0.5).dp.fixed())
                 val layout = measurer.measure(format.int(shown), digitStyle)
@@ -162,7 +163,7 @@ fun TapeGauge(model: GaugeModel, modifier: Modifier = Modifier, digitsTag: Strin
             }
             if (geo.altW > 0) {
                 val altText = altValue?.let { format.int(it.roundToInt()) } ?: SpeedFormat.BLANK
-                drawAltBox(geo, altText, measurer, style.copy(fontSize = 17.dp.fixed(), color = if (altValue != null) colors.ink else colors.dim), colors)
+                drawAltBox(geo, altText, measurer, style.copy(fontSize = 17.dp.fixed(), color = if (altValue != null) colors.ink else colors.dim), colors, paths.altBox)
             }
         }
 
@@ -220,6 +221,18 @@ private fun DrawScope.drawLabel(measurer: TextMeasurer, text: String, style: Tex
     drawText(measurer.measure(text, style), topLeft = at)
 }
 
+private class TapePaths {
+    val speedMajor = Path()
+    val speedMinor = Path()
+    val barber = Path()
+    val readoutBox = Path()
+    val altMajor = Path()
+    val altMinor = Path()
+    val altBox = Path()
+    val headingMajor = Path()
+    val headingMinor = Path()
+}
+
 private fun DrawScope.drawSpeedTape(
     g: TapeGeometry,
     value: Float,
@@ -231,6 +244,7 @@ private fun DrawScope.drawSpeedTape(
     labelStyle: TextStyle,
     colors: SpeedColors,
     blank: Boolean,
+    paths: TapePaths,
 ) {
     val top = g.tapeTop
     val bottom = size.height
@@ -246,21 +260,26 @@ private fun DrawScope.drawSpeedTape(
         if (limit != null) {
             val bandTop = top
             val bandBottom = y(limit.toDouble()).coerceAtMost(bottom)
-            if (bandBottom > bandTop) drawBarber(Rect(right - 7 * g.dp, bandTop, right, bandBottom), colors.red)
+            if (bandBottom > bandTop) drawBarber(Rect(right - 7 * g.dp, bandTop, right, bandBottom), colors.red, paths.barber)
         }
+        paths.speedMajor.rewind()
+        paths.speedMinor.rewind()
         val ticks = GaugeMath.tapeTicks(value.toDouble(), span / 2 + base.labelStep, base.minorStep)
         for (v in ticks) {
             val yy = y(v.toDouble())
             val major = v % base.majorStep == 0
             val hot = limit != null && v >= limit
-            val tickColor = if (major) MAJOR_TICK else MINOR_TICK
             val len = if (major) 16 * g.dp else 9 * g.dp
-            drawLine(tickColor, Offset(right - 7 * g.dp - len, yy), Offset(right - 7 * g.dp, yy), (if (major) 1.6f else 1.1f) * g.dp)
+            val tickPath = if (major) paths.speedMajor else paths.speedMinor
+            tickPath.moveTo(right - 7 * g.dp - len, yy)
+            tickPath.lineTo(right - 7 * g.dp, yy)
             if (v % base.labelStep == 0) {
                 val layout = measurer.measure(digits(v), labelStyle.copy(color = if (hot) colors.red else MAJOR_TICK))
                 drawText(layout, topLeft = Offset(right - 7 * g.dp - len - 6 * g.dp - layout.size.width, yy - layout.size.height / 2f))
             }
         }
+        if (!paths.speedMinor.isEmpty) drawPath(paths.speedMinor, MINOR_TICK, style = Stroke(1.1f * g.dp))
+        if (!paths.speedMajor.isEmpty) drawPath(paths.speedMajor, MAJOR_TICK, style = Stroke(1.6f * g.dp))
     }
     drawRoundRect(colors.line, Offset(0f, top), Size(right, h), radius, style = Stroke(g.dp))
     // Trend vector: where the speed will be in 10 s, along the tape's right edge.
@@ -275,39 +294,37 @@ private fun DrawScope.drawSpeedTape(
 }
 
 /** Red/dark diagonal stripes, the aviation "barber pole" above the limit. */
-private fun DrawScope.drawBarber(rect: Rect, red: Color) {
+private fun DrawScope.drawBarber(rect: Rect, red: Color, path: Path) {
     clipRect(rect.left, rect.top, rect.right, rect.bottom) {
         drawRect(BARBER_DARK, rect.topLeft, rect.size)
+        path.rewind()
         val step = rect.width * 1.4f
         var y = rect.top - rect.width
         while (y < rect.bottom + rect.width) {
-            val path = Path().apply {
-                moveTo(rect.left, y + rect.width)
-                lineTo(rect.right, y)
-                lineTo(rect.right, y + step / 2)
-                lineTo(rect.left, y + rect.width + step / 2)
-                close()
-            }
-            drawPath(path, red)
+            path.moveTo(rect.left, y + rect.width)
+            path.lineTo(rect.right, y)
+            path.lineTo(rect.right, y + step / 2)
+            path.lineTo(rect.left, y + rect.width + step / 2)
+            path.close()
             y += step
         }
+        if (!path.isEmpty) drawPath(path, red)
     }
 }
 
-private fun DrawScope.drawReadoutBox(g: TapeGeometry, stroke: Color, fill: Color) {
+private fun DrawScope.drawReadoutBox(g: TapeGeometry, stroke: Color, fill: Color, path: Path) {
     val cy = g.centerY(size.height)
     val half = g.boxH / 2
     val notch = minOf(half * 0.45f, 10 * g.dp)
-    val path = Path().apply {
-        moveTo(4 * g.dp, cy - half)
-        lineTo(g.boxRight, cy - half)
-        lineTo(g.boxRight, cy - notch)
-        lineTo(g.boxRight + 12 * g.dp, cy)
-        lineTo(g.boxRight, cy + notch)
-        lineTo(g.boxRight, cy + half)
-        lineTo(4 * g.dp, cy + half)
-        close()
-    }
+    path.rewind()
+    path.moveTo(4 * g.dp, cy - half)
+    path.lineTo(g.boxRight, cy - half)
+    path.lineTo(g.boxRight, cy - notch)
+    path.lineTo(g.boxRight + 12 * g.dp, cy)
+    path.lineTo(g.boxRight, cy + notch)
+    path.lineTo(g.boxRight, cy + half)
+    path.lineTo(4 * g.dp, cy + half)
+    path.close()
     drawPath(path, fill)
     drawPath(path, stroke, style = Stroke(1.6f * g.dp))
 }
@@ -321,6 +338,7 @@ private fun DrawScope.drawAltTape(
     measurer: TextMeasurer,
     style: TextStyle,
     colors: SpeedColors,
+    paths: TapePaths,
 ) {
     val left = size.width - g.altW
     val top = g.tapeTop
@@ -332,34 +350,40 @@ private fun DrawScope.drawAltTape(
     drawRoundRect(colors.surface1, Offset(left, top), Size(g.altW, h), radius)
     if (known) {
         clipRect(left, top, size.width, size.height) {
+            paths.altMajor.rewind()
+            paths.altMinor.rewind()
             for (v in GaugeMath.tapeTicks(value.toDouble(), span / 2 + major, minor, floor = Int.MIN_VALUE / 2)) {
                 val yy = cy - ((v - value) * k).toFloat()
                 val isMajor = v % major == 0
-                drawLine(if (isMajor) MAJOR_TICK else MINOR_TICK, Offset(left, yy), Offset(left + (if (isMajor) 12 else 7) * g.dp, yy), 1.2f * g.dp)
+                val tickPath = if (isMajor) paths.altMajor else paths.altMinor
+                tickPath.moveTo(left, yy)
+                tickPath.lineTo(left + (if (isMajor) 12 else 7) * g.dp, yy)
                 if (isMajor) {
                     val layout = measurer.measure(digits(v), style.copy(color = colors.muted))
                     drawText(layout, topLeft = Offset(left + 16 * g.dp, yy - layout.size.height / 2f))
                 }
             }
+            val stroke = Stroke(1.2f * g.dp)
+            if (!paths.altMinor.isEmpty) drawPath(paths.altMinor, MINOR_TICK, style = stroke)
+            if (!paths.altMajor.isEmpty) drawPath(paths.altMajor, MAJOR_TICK, style = stroke)
         }
     }
     drawRoundRect(colors.line, Offset(left, top), Size(g.altW, h), radius, style = Stroke(g.dp))
 }
 
-private fun DrawScope.drawAltBox(g: TapeGeometry, text: String, measurer: TextMeasurer, style: TextStyle, colors: SpeedColors) {
+private fun DrawScope.drawAltBox(g: TapeGeometry, text: String, measurer: TextMeasurer, style: TextStyle, colors: SpeedColors, path: Path) {
     val left = size.width - g.altW
     val cy = g.centerY(size.height)
     val half = minOf(g.boxH * 0.36f, 18 * g.dp)
-    val path = Path().apply {
-        moveTo(left - 10 * g.dp, cy)
-        lineTo(left, cy - 7 * g.dp)
-        lineTo(left, cy - half)
-        lineTo(size.width - 2 * g.dp, cy - half)
-        lineTo(size.width - 2 * g.dp, cy + half)
-        lineTo(left, cy + half)
-        lineTo(left, cy + 7 * g.dp)
-        close()
-    }
+    path.rewind()
+    path.moveTo(left - 10 * g.dp, cy)
+    path.lineTo(left, cy - 7 * g.dp)
+    path.lineTo(left, cy - half)
+    path.lineTo(size.width - 2 * g.dp, cy - half)
+    path.lineTo(size.width - 2 * g.dp, cy + half)
+    path.lineTo(left, cy + half)
+    path.lineTo(left, cy + 7 * g.dp)
+    path.close()
     drawPath(path, colors.background)
     drawPath(path, colors.ink, style = Stroke(1.4f * g.dp))
     val layout = measurer.measure(text, style)
@@ -408,6 +432,7 @@ private fun DrawScope.drawHeadingStrip(
     measurer: TextMeasurer,
     style: TextStyle,
     colors: SpeedColors,
+    paths: TapePaths,
 ) {
     val stripH = g.headingH - 30 * g.dp
     val w = size.width
@@ -417,18 +442,17 @@ private fun DrawScope.drawHeadingStrip(
     val alpha = if (fresh) 1f else 0.45f
     drawRoundRect(colors.surface1, Offset.Zero, Size(w, stripH), radius)
     clipRect(0f, 0f, w, stripH) {
+        paths.headingMajor.rewind()
+        paths.headingMinor.rewind()
         val from = ((heading - HEADING_SPAN_DEG / 2) / 5).toInt() * 5 - 5
         val to = (heading + HEADING_SPAN_DEG / 2).toInt() + 5
         var d = from
         while (d <= to) {
             val x = cx + (d - heading) * pxPerDeg
             val major = d % 15 == 0
-            drawLine(
-                (if (major) MAJOR_TICK else MINOR_TICK).copy(alpha = alpha),
-                Offset(x, stripH - (if (major) 10 else 6) * g.dp),
-                Offset(x, stripH),
-                1.2f * g.dp,
-            )
+            val tickPath = if (major) paths.headingMajor else paths.headingMinor
+            tickPath.moveTo(x, stripH - (if (major) 10 else 6) * g.dp)
+            tickPath.lineTo(x, stripH)
             if (d % 30 == 0) {
                 val n = GaugeMath.wrapDeg(d)
                 val cardinal = if (n % 90 == 0) compass.getOrNull(n / 45) else null
@@ -444,6 +468,9 @@ private fun DrawScope.drawHeadingStrip(
             }
             d += 5
         }
+        val stroke = Stroke(1.2f * g.dp)
+        if (!paths.headingMinor.isEmpty) drawPath(paths.headingMinor, MINOR_TICK.copy(alpha = alpha), style = stroke)
+        if (!paths.headingMajor.isEmpty) drawPath(paths.headingMajor, MAJOR_TICK.copy(alpha = alpha), style = stroke)
     }
     drawRoundRect(colors.line, Offset.Zero, Size(w, stripH), radius, style = Stroke(g.dp))
     drawLine(colors.amber, Offset(cx, stripH - 14 * g.dp), Offset(cx, stripH + 2 * g.dp), 2 * g.dp)

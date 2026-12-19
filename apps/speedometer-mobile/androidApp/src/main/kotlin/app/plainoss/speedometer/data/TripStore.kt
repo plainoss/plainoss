@@ -35,51 +35,66 @@ class TripStore(
     val trips: StateFlow<List<StoredTrip>?> = _trips.asStateFlow()
 
     /** Reads the folder and publishes [trips]. */
-    suspend fun refresh(): List<StoredTrip> {
-        update { }
-        return _trips.value.orEmpty()
+    suspend fun refresh(): List<StoredTrip> = withContext(io) {
+        mutex.withLock {
+            loadAll().also { _trips.value = it }
+        }
     }
 
     /** Saves [summary], prunes to the newest [keep] trips and returns the new id. */
-    suspend fun save(summary: TripSummary): String = update {
-        fs.createDirectories(dir)
-        var key = summary.startEpochMs.coerceAtLeast(0)
-        while (fs.exists(fileFor(key.toString()))) key++
-        val target = fileFor(key.toString())
-        val temp = dir / (target.name + ".tmp")
-        try {
-            fs.write(temp) { writeUtf8(TripCodec.encode(summary)) }
-            fs.atomicMove(temp, target)
-        } catch (e: IOException) {
-            fs.delete(temp, mustExist = false)
-            throw e
+    suspend fun save(summary: TripSummary): String = withContext(io) {
+        mutex.withLock {
+            fs.createDirectories(dir)
+            var key = summary.startEpochMs.coerceAtLeast(0)
+            while (fs.exists(fileFor(key.toString()))) key++
+            val id = key.toString()
+            val target = fileFor(id)
+            val temp = dir / (target.name + ".tmp")
+            try {
+                fs.write(temp) { writeUtf8(TripCodec.encode(summary)) }
+                fs.atomicMove(temp, target)
+            } catch (e: IOException) {
+                fs.delete(temp, mustExist = false)
+                throw e
+            }
+            files().drop(keep).forEach { (_, file) -> fs.delete(file, mustExist = false) }
+            val current = _trips.value
+            _trips.value = if (current != null) {
+                (current + StoredTrip(id, summary))
+                    .sortedByDescending { it.id.toLongOrNull() ?: 0L }
+                    .take(keep)
+            } else {
+                loadAll()
+            }
+            id
         }
-        files().drop(keep).forEach { (_, file) -> fs.delete(file, mustExist = false) }
-        key.toString()
     }
 
     suspend fun load(id: String): TripSummary? = withContext(io) {
         mutex.withLock { readFile(fileFor(id)) }
     }
 
-    suspend fun delete(id: String) {
-        update { fs.delete(fileFor(id), mustExist = false) }
-    }
-
-    suspend fun deleteAll() {
-        update { files().forEach { (_, file) -> fs.delete(file, mustExist = false) } }
-    }
-
-    /** Runs [block] under the lock on the IO context, then publishes the folder's trips. */
-    private suspend fun <T> update(block: () -> T): T = withContext(io) {
+    suspend fun delete(id: String) = withContext(io) {
         mutex.withLock {
-            try {
-                block()
-            } finally {
-                _trips.value = files().mapNotNull { (key, file) -> readFile(file)?.let { StoredTrip(key.toString(), it) } }
+            fs.delete(fileFor(id), mustExist = false)
+            val current = _trips.value
+            _trips.value = if (current != null) {
+                current.filterNot { it.id == id }
+            } else {
+                loadAll()
             }
         }
     }
+
+    suspend fun deleteAll() = withContext(io) {
+        mutex.withLock {
+            files().forEach { (_, file) -> fs.delete(file, mustExist = false) }
+            _trips.value = emptyList()
+        }
+    }
+
+    private fun loadAll(): List<StoredTrip> =
+        files().mapNotNull { (key, file) -> readFile(file)?.let { StoredTrip(key.toString(), it) } }
 
     private fun readFile(file: Path): TripSummary? =
         try {

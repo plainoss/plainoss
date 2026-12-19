@@ -7,6 +7,7 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -49,6 +50,7 @@ import app.plainoss.speedometer.state.SpeedState
 import app.plainoss.speedometer.ui.components.AppIcons
 import app.plainoss.speedometer.ui.format.SpeedFormat
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
+import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
 import kotlin.math.roundToInt
@@ -92,12 +94,17 @@ fun GpsPill(state: SpeedState, gate: LocationGate, modifier: Modifier = Modifier
             flash = false
         }
     }
+    val reduced = rememberReducedMotion()
     val background by animateColorAsState(
         if (flash) colors.green else colors.surface1,
-        tween(if (flash) 160 else 900),
+        if (reduced) snap() else tween(if (flash) 160 else 900),
         label = "gps-pill-flash",
     )
-    val border by animateColorAsState(if (flash) colors.green else colors.line, tween(if (flash) 160 else 900), label = "gps-pill-border")
+    val border by animateColorAsState(
+        if (flash) colors.green else colors.line,
+        if (reduced) snap() else tween(if (flash) 160 else 900),
+        label = "gps-pill-border",
+    )
     val textColor = when {
         flash -> ON_GREEN
         tone == PillTone.Warn && gate == LocationGate.Off -> colors.amber
@@ -152,7 +159,7 @@ private const val LOCK_FLASH_MS = 1_200L
 @Composable
 private fun PillDot(tone: PillTone, flash: Boolean = false) {
     val colors = SpeedTheme.colors
-    val alpha = if (tone == PillTone.Searching) {
+    val alpha = if (tone == PillTone.Searching && !rememberReducedMotion()) {
         val transition = rememberInfiniteTransition(label = "gps-blink")
         val value by transition.animateFloat(1f, 0.2f, infiniteRepeatable(tween(600), RepeatMode.Reverse), label = "gps-blink-alpha")
         value

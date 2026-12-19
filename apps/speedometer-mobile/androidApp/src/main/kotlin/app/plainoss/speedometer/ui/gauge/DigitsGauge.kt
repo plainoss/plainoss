@@ -159,7 +159,10 @@ fun animatedSpeed(target: Int?): Int {
 @Composable
 internal fun animatedColor(target: Color): Color {
     val anim = remember { Animatable(target) }
-    LaunchedEffect(target) { anim.animateTo(target, tween(SPEED_TWEEN_MS)) }
+    val reduced = rememberReducedMotion()
+    LaunchedEffect(target, reduced) {
+        if (reduced) anim.snapTo(target) else anim.animateTo(target, tween(SPEED_TWEEN_MS))
+    }
     return anim.value
 }
 

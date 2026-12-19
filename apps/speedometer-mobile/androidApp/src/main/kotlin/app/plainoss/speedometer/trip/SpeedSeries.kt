@@ -46,7 +46,15 @@ data class SpeedSeries(
     }
 
     /** Highest speed seen in the series; 0 when empty. */
-    val peakMps: Double get() = points.maxOfOrNull { it.maxMps } ?: 0.0
+    val peakMps: Double
+        get() {
+            var peak = 0.0
+            for (i in points.indices) {
+                val v = points[i].maxMps
+                if (v > peak) peak = v
+            }
+            return peak
+        }
 
     /** Adds a speed sample at [elapsedMs]; samples older than the newest bucket are ignored. */
     fun add(elapsedMs: Long, mps: Double): SpeedSeries {

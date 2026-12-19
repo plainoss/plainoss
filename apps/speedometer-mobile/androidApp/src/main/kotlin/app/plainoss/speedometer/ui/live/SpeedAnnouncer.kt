@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.unit.dp
 import app.plainoss.speedometer.state.SpeedState
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
+import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.theme.SpeedTheme
 import androidx.compose.ui.res.stringResource
 
@@ -86,8 +87,14 @@ fun SpeedAnnouncer(state: SpeedState, modifier: Modifier = Modifier) {
 fun OverLimitEdge(active: Boolean, modifier: Modifier = Modifier) {
     if (!active) return
     val red = SpeedTheme.colors.red
-    val transition = rememberInfiniteTransition(label = "edge")
-    val alpha by transition.animateFloat(0.18f, 0.42f, infiniteRepeatable(tween(800), RepeatMode.Reverse), label = "edge-alpha")
+    val reduced = rememberReducedMotion()
+    val alpha = if (reduced) {
+        0.28f
+    } else {
+        val transition = rememberInfiniteTransition(label = "edge")
+        val value by transition.animateFloat(0.18f, 0.42f, infiniteRepeatable(tween(800), RepeatMode.Reverse), label = "edge-alpha")
+        value
+    }
     Canvas(modifier.fillMaxSize()) {
         val depth = 40.dp.toPx()
         val glow = red.copy(alpha = alpha)

@@ -39,6 +39,7 @@ import app.plainoss.speedometer.gauge.GaugeScale
 import app.plainoss.speedometer.ui.gauge.DigitsGauge
 import app.plainoss.speedometer.ui.gauge.GaugeModel
 import app.plainoss.speedometer.ui.gauge.LimitBar
+import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
 import kotlin.math.roundToInt
@@ -57,8 +58,13 @@ fun SpeedPreview(unit: SpeedUnit, modifier: Modifier = Modifier) {
         SpeedUnit.MPH -> 50
         SpeedUnit.KNOTS -> 40
     }
-    val transition = rememberInfiniteTransition(label = "preview")
-    val wobble by transition.animateFloat(-1f, 1f, infiniteRepeatable(tween(2600), RepeatMode.Reverse), label = "preview-speed")
+    val wobble = if (rememberReducedMotion()) {
+        0f
+    } else {
+        val transition = rememberInfiniteTransition(label = "preview")
+        val value by transition.animateFloat(-1f, 1f, infiniteRepeatable(tween(2600), RepeatMode.Reverse), label = "preview-speed")
+        value
+    }
     val speed = (limit * (0.6f + 0.06f * wobble)).roundToInt()
     val model = GaugeModel(
         speed = speed,

@@ -33,10 +33,10 @@ class TripCheckpointStore(
     suspend fun readFinished(): TripSummary? = read(FINISHED)?.let(TripCodec::decode)
 
     /** Saves [checkpoint], or deletes the file for null. */
-    suspend fun writeActive(checkpoint: TripCheckpoint?) = write(ACTIVE, checkpoint?.let(TripCheckpointCodec::encode))
+    suspend fun writeActive(checkpoint: TripCheckpoint?) = write(ACTIVE) { checkpoint?.let(TripCheckpointCodec::encode) }
 
     /** Saves [summary], or deletes the file for null. */
-    suspend fun writeFinished(summary: TripSummary?) = write(FINISHED, summary?.let(TripCodec::encode))
+    suspend fun writeFinished(summary: TripSummary?) = write(FINISHED) { summary?.let(TripCodec::encode) }
 
     private suspend fun read(name: String): String? = withContext(io) {
         mutex.withLock {
@@ -49,8 +49,9 @@ class TripCheckpointStore(
         }
     }
 
-    private suspend fun write(name: String, text: String?) = withContext(io) {
+    private suspend fun write(name: String, encode: () -> String?) = withContext(io) {
         mutex.withLock {
+            val text = encode()
             val target = dir / name
             if (text == null) {
                 fs.delete(target, mustExist = false)

@@ -23,6 +23,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
+import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.theme.NumeralFamily
 import app.plainoss.speedometer.ui.theme.SpeedTheme
 import kotlin.math.abs
@@ -78,18 +80,24 @@ fun RulerDial(
     val colors = SpeedTheme.colors
     val format = rememberSpeedFormat()
     val haptic = LocalHapticFeedback.current
+    val reduced = rememberReducedMotion()
     val scope = rememberCoroutineScope()
     val measurer = rememberTextMeasurer()
+    val paths = remember { RulerPaths() }
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     var position by remember { mutableFloatStateOf(value.toFloat()) }
     var dragging by remember { mutableStateOf(false) }
     var emitted by remember { mutableIntStateOf(value) }
     val pxPerUnit = with(androidx.compose.ui.platform.LocalDensity.current) { 7.dp.toPx() }
 
-    LaunchedEffect(value) {
+    LaunchedEffect(value, reduced) {
         emitted = value
         if (!dragging && position.roundToInt() != value) {
-            animate(position, value.toFloat(), animationSpec = spring(dampingRatio = 0.8f)) { v, _ -> position = v }
+            if (reduced) {
+                position = value.toFloat()
+            } else {
+                animate(position, value.toFloat(), animationSpec = spring(dampingRatio = 0.8f)) { v, _ -> position = v }
+            }
         }
     }
 
@@ -119,9 +127,14 @@ fun RulerDial(
                 onDragStopped = {
                     val target = rulerDetent(position).coerceIn(range)
                     emit(target)
-                    scope.launch {
-                        animate(position, target.toFloat(), animationSpec = spring(dampingRatio = 0.7f)) { v, _ -> position = v }
+                    if (reduced) {
+                        position = target.toFloat()
                         dragging = false
+                    } else {
+                        scope.launch {
+                            animate(position, target.toFloat(), animationSpec = spring(dampingRatio = 0.7f)) { v, _ -> position = v }
+                            dragging = false
+                        }
                     }
                 },
             )
@@ -147,20 +160,28 @@ fun RulerDial(
         val from = maxOf(0, floor(position - halfUnits).toInt())
         val to = ceil(position + halfUnits).toInt()
         val labelStyle = TextStyle(fontFamily = NumeralFamily, fontSize = 13.sp, color = colors.muted, fontFeatureSettings = "tnum")
+        paths.majorTicks.rewind()
+        paths.midTicks.rewind()
+        paths.minorTicks.rewind()
         for (v in from..to) {
             val dx = (v - position) * pxPerUnit
             val x = if (rtl) centre - dx else centre + dx
-            val (height, color) = when {
-                v % 10 == 0 -> 28.dp.toPx() to Color(0xFF9AA4A8)
-                v % 5 == 0 -> 20.dp.toPx() to Color(0xFF6C767C)
-                else -> 12.dp.toPx() to Color(0xFF4A5258)
+            val (height, targetPath) = when {
+                v % 10 == 0 -> 28.dp.toPx() to paths.majorTicks
+                v % 5 == 0 -> 20.dp.toPx() to paths.midTicks
+                else -> 12.dp.toPx() to paths.minorTicks
             }
-            drawLine(color, Offset(x, baseline - height), Offset(x, baseline), strokeWidth = 1.5.dp.toPx())
+            targetPath.moveTo(x, baseline - height)
+            targetPath.lineTo(x, baseline)
             if (v % 10 == 0) {
                 val layout = measurer.measure(format.int(v), labelStyle)
                 drawText(layout, topLeft = Offset(x - layout.size.width / 2f, size.height - 4.dp.toPx() - layout.size.height))
             }
         }
+        val tickStroke = Stroke(width = 1.5.dp.toPx())
+        if (!paths.minorTicks.isEmpty) drawPath(paths.minorTicks, Color(0xFF4A5258), style = tickStroke)
+        if (!paths.midTicks.isEmpty) drawPath(paths.midTicks, Color(0xFF6C767C), style = tickStroke)
+        if (!paths.majorTicks.isEmpty) drawPath(paths.majorTicks, Color(0xFF9AA4A8), style = tickStroke)
         // Soft fade at both ends, like a drum.
         val fade = size.width * 0.18f
         drawRect(Brush.horizontalGradient(listOf(colors.surface1, colors.surface1.copy(alpha = 0f)), 0f, fade), size = Size(fade, size.height))
@@ -172,12 +193,18 @@ fun RulerDial(
         // Amber centre line with a small pointer.
         val w = 3.dp.toPx()
         drawRoundRect(colors.amber, Offset(centre - w / 2, 8.dp.toPx()), Size(w, baseline - 8.dp.toPx() + 4.dp.toPx()), CornerRadius(w / 2))
-        val tri = Path().apply {
-            moveTo(centre - 6.5.dp.toPx(), 6.dp.toPx())
-            lineTo(centre + 6.5.dp.toPx(), 6.dp.toPx())
-            lineTo(centre, 13.dp.toPx())
-            close()
-        }
-        drawPath(tri, colors.amber)
+        paths.pointer.rewind()
+        paths.pointer.moveTo(centre - 6.5.dp.toPx(), 6.dp.toPx())
+        paths.pointer.lineTo(centre + 6.5.dp.toPx(), 6.dp.toPx())
+        paths.pointer.lineTo(centre, 13.dp.toPx())
+        paths.pointer.close()
+        drawPath(paths.pointer, colors.amber)
     }
+}
+
+private class RulerPaths {
+    val majorTicks = Path()
+    val midTicks = Path()
+    val minorTicks = Path()
+    val pointer = Path()
 }

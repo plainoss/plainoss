@@ -5,6 +5,7 @@ import app.plainoss.speedometer.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -60,6 +61,7 @@ import app.plainoss.speedometer.state.SpeedState
 import app.plainoss.speedometer.ui.gauge.DigitsGauge
 import app.plainoss.speedometer.ui.gauge.GaugeModel
 import app.plainoss.speedometer.ui.gauge.SpeedBar
+import app.plainoss.speedometer.ui.gauge.rememberReducedMotion
 import app.plainoss.speedometer.ui.theme.LocalSpeedColors
 import app.plainoss.speedometer.ui.theme.SpeedTheme
 import kotlinx.coroutines.delay
@@ -98,11 +100,12 @@ fun HudScreen(
 ) {
     val base = SpeedTheme.colors
     val colors = if (boost) base.copy(ink = Color.White) else base
+    val reduced = rememberReducedMotion()
     val model = GaugeModel.from(state)
     var mirrored by rememberSaveable { mutableStateOf(true) }
     val flip by animateFloatAsState(
         if (mirrored) -1f else 1f,
-        spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow),
+        if (reduced) snap() else spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow),
         label = "hud-flip",
     )
 
@@ -116,7 +119,11 @@ fun HudScreen(
         delay(a11y?.calculateRecommendedTimeoutMillis(CONTROLS_MS, containsText = true, containsControls = true) ?: CONTROLS_MS)
         controlsBright = false
     }
-    val controlsAlpha by animateFloatAsState(if (controlsBright) 1f else CONTROLS_REST_ALPHA, tween(350), label = "hud-controls")
+    val controlsAlpha by animateFloatAsState(
+        if (controlsBright) 1f else CONTROLS_REST_ALPHA,
+        if (reduced) snap() else tween(350),
+        label = "hud-controls",
+    )
 
     // One-time hint.
     var hintStarted by rememberSaveable { mutableStateOf(false) }

@@ -199,6 +199,7 @@ public struct RulerView: View {
                         segmentTexts: segmentTexts(for: preview, unit: unit),
                         areaClosed: snapshot.areaClosed,
                         canCloseArea: snapshot.canCloseArea && selectedPoint == nil,
+                        useSceneKitGeometry: viewModel.ar.isSupported,
                         onSelect: { idx in
                             if idx == 0 && viewModel.snapshot.canCloseArea && viewModel.selectedPoint == nil {
                                 viewModel.closeArea()
@@ -478,6 +479,7 @@ public struct RulerView: View {
                 }
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(RulerTheme.lime)
+                .frame(minHeight: 44)
             }
 
             if viewModel.developerTools {
@@ -486,6 +488,7 @@ public struct RulerView: View {
                 }
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(RulerTheme.lime)
+                .frame(minHeight: 44)
             }
         }
         .padding(24)

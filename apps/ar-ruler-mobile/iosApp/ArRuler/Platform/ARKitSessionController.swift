@@ -1,5 +1,6 @@
 import ARKit
 import AVFoundation
+import os
 import SwiftUI
 import UIKit
 import ArRulerCore
@@ -10,7 +11,7 @@ import ArRulerCore
 @MainActor
 public final class ARKitSessionController: NSObject, ARSessionDelegate {
     private static let anchorName = "measurement-point"
-    private static let frameIntervalSeconds: TimeInterval = 0.05
+    private static let frameIntervalSeconds: TimeInterval = 0.016
     private static let maxAnchors = 128
     private static let freshAnchorGraceSeconds: TimeInterval = 1.0
     private static let placementMessageSeconds: TimeInterval = 2.0
@@ -47,11 +48,13 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
         scnView.automaticallyUpdatesLighting = false
         scnView.session.delegate = self
         scnView.isAccessibilityElement = false
+        scnView.scene.rootNode.addChildNode(sceneRenderer.rootNode)
         return scnView
     }()
 
     private var sceneView: ARSCNView? { view as? ARSCNView }
     private var scale: CGFloat { view.contentScaleFactor > 0 ? view.contentScaleFactor : 1 }
+    private let sceneRenderer = MeasurementSceneRenderer()
 
     private var anchors: [String: ARAnchor] = [:]
     private var anchorOrder: [String] = []
@@ -72,6 +75,7 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
     private var placementMessageArgs: [String] = []
     private var placementMessageUntil: Date?
     private var pendingCapture: ((Result<CapturePayload, Error>) -> Void)?
+    private let frameDispatchInFlight = OSAllocatedUnfairLock(initialState: false)
 
     public func resume() {
         guard !running else { return }
@@ -129,7 +133,7 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
             return
         }
         guard (0...pixelW).contains(pixelX), (0...pixelH).contains(pixelY) else { return }
-        guard let hit = raycast(pixelX: pixelX, pixelY: pixelY, sceneView: sceneView) else {
+        guard let hit = raycast(pixelX: pixelX, pixelY: pixelY, frame: frame, sceneView: sceneView) else {
             showPlacementMessage("ar_place_no_surface")
             publish(frame)
             return
@@ -237,7 +241,16 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
     // MARK: - ARSessionDelegate
 
     nonisolated public func session(_ session: ARSession, didUpdate frame: ARFrame) {
+        let shouldDispatch = frameDispatchInFlight.withLock { inFlight -> Bool in
+            if inFlight { return false }
+            inFlight = true
+            return true
+        }
+        guard shouldDispatch else { return }
         Task { @MainActor [weak self] in
+            defer {
+                self?.frameDispatchInFlight.withLock { $0 = false }
+            }
             self?.handleFrame(frame)
         }
     }
@@ -297,19 +310,75 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
         }
 
         if pendingCapture == nil, let last = lastDelivery, Date().timeIntervalSince(last) < Self.frameIntervalSeconds {
+            syncSceneGeometry(frame: frame)
             return
         }
         publish(frame)
     }
 
-    private func raycast(pixelX: Float, pixelY: Float, sceneView: ARSCNView) -> Point3D? {
-        guard let frame = sceneView.session.currentFrame, case .normal = frame.camera.trackingState else {
+    private func syncSceneGeometry(frame: ARFrame) {
+        guard let sceneView else { return }
+        syncMode()
+        let size = view.bounds.size
+        guard size.width > 0, size.height > 0 else { return }
+        let cameraTracking = isTracking(frame)
+        let now = Date()
+        let trackedAnchorIDs = updateAnchorPositions(from: frame)
+        let anchorsTracking = areAnchorsTracked(trackedAnchorIDs: trackedAnchorIDs, now: now)
+        let points = anchorOrder.compactMap { positions[$0] }
+        let target = cameraTracking
+            ? raycast(pixelX: Float(size.width * scale / 2), pixelY: Float(size.height * scale / 2), frame: frame, sceneView: sceneView)
+                .flatMap { $0.isFinite ? $0 : nil }
+            : nil
+        sceneRenderer.update(
+            mode: mode,
+            points: points,
+            target: target,
+            selectedPointIndex: selectedPointIndex,
+            areaClosed: areaClosed,
+            tracking: cameraTracking && anchorsTracking
+        )
+    }
+
+    private func updateAnchorPositions(from frame: ARFrame) -> Set<String> {
+        var trackedAnchorIDs = Set<String>()
+        if !anchorOrder.isEmpty {
+            trackedAnchorIDs.reserveCapacity(anchorOrder.count)
+            for anchor in frame.anchors where anchor.name == Self.anchorName {
+                let id = anchor.identifier.uuidString
+                trackedAnchorIDs.insert(id)
+                if positions[id] != nil {
+                    let t = anchor.transform.columns.3
+                    positions[id] = Point3D(x: Double(t.x), y: Double(t.y), z: Double(t.z))
+                }
+            }
+        }
+        return trackedAnchorIDs
+    }
+
+    private func areAnchorsTracked(trackedAnchorIDs: Set<String>, now: Date) -> Bool {
+        anchorOrder.allSatisfy { id in
+            if trackedAnchorIDs.contains(id) { return true }
+            if let added = freshAnchors[id] {
+                return now.timeIntervalSince(added) < Self.freshAnchorGraceSeconds
+            }
+            return false
+        }
+    }
+
+    private func raycast(pixelX: Float, pixelY: Float, frame: ARFrame, sceneView: ARSCNView) -> Point3D? {
+        guard case .normal = frame.camera.trackingState else {
             return nil
         }
-        let point = CGPoint(x: CGFloat(pixelX) / scale, y: CGFloat(pixelY) / scale)
+        let size = view.bounds.size
+        guard size.width > 0, size.height > 0 else { return nil }
+        let orientation = view.window?.windowScene?.interfaceOrientation ?? .portrait
+        let viewPoint = CGPoint(x: CGFloat(pixelX) / scale, y: CGFloat(pixelY) / scale)
+        let normalizedViewPoint = CGPoint(x: viewPoint.x / size.width, y: viewPoint.y / size.height)
+        let imagePoint = normalizedViewPoint.applying(frame.displayTransform(for: orientation, viewportSize: size).inverted())
         for target in Self.raycastTargets {
-            guard let query = sceneView.raycastQuery(from: point, allowing: target, alignment: .any),
-                  let hit = sceneView.session.raycast(query).first else {
+            let query = frame.raycastQuery(from: imagePoint, allowing: target, alignment: .any)
+            guard let hit = sceneView.session.raycast(query).first else {
                 continue
             }
             let t = hit.worldTransform.columns.3
@@ -377,18 +446,7 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
 
         let cameraTracking = isTracking(frame)
         let now = Date()
-        var trackedAnchorIDs = Set<String>()
-        if !anchorOrder.isEmpty {
-            trackedAnchorIDs.reserveCapacity(anchorOrder.count)
-            for anchor in frame.anchors where anchor.name == Self.anchorName {
-                let id = anchor.identifier.uuidString
-                trackedAnchorIDs.insert(id)
-                if positions[id] != nil {
-                    let t = anchor.transform.columns.3
-                    positions[id] = Point3D(x: Double(t.x), y: Double(t.y), z: Double(t.z))
-                }
-            }
-        }
+        let trackedAnchorIDs = updateAnchorPositions(from: frame)
         func isTracked(_ id: String) -> Bool {
             if trackedAnchorIDs.contains(id) { return true }
             if let added = freshAnchors[id] {
@@ -396,7 +454,7 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
             }
             return false
         }
-        let anchorsTracking = anchorOrder.allSatisfy(isTracked)
+        let anchorsTracking = areAnchorsTracked(trackedAnchorIDs: trackedAnchorIDs, now: now)
         let points = anchorOrder.compactMap { positions[$0] }
 
         let orientation = view.window?.windowScene?.interfaceOrientation ?? .portrait
@@ -414,9 +472,18 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
         ]
 
         let target = cameraTracking
-            ? raycast(pixelX: Float(size.width * scale / 2), pixelY: Float(size.height * scale / 2), sceneView: sceneView)
+            ? raycast(pixelX: Float(size.width * scale / 2), pixelY: Float(size.height * scale / 2), frame: frame, sceneView: sceneView)
                 .flatMap { $0.isFinite ? $0 : nil }
             : nil
+
+        sceneRenderer.update(
+            mode: mode,
+            points: points,
+            target: target,
+            selectedPointIndex: selectedPointIndex,
+            areaClosed: areaClosed,
+            tracking: cameraTracking && anchorsTracking
+        )
 
         let clipPoints: [ClipPoint?] = anchorOrder.map { id in
             guard cameraTracking, isTracked(id), let pt = positions[id] else { return nil }
@@ -465,9 +532,15 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
 
         if let callback = pendingCapture {
             pendingCapture = nil
-            if cameraTracking && anchorsTracking && selectedPointIndex == nil,
-               let data = sceneView.snapshot().jpegData(compressionQuality: 0.92), !data.isEmpty {
-                callback(.success(CapturePayload(frame: snapshot, jpegData: data)))
+            if cameraTracking && anchorsTracking && selectedPointIndex == nil {
+                sceneRenderer.rootNode.isHidden = true
+                let data = sceneView.snapshot().jpegData(compressionQuality: 0.92)
+                sceneRenderer.rootNode.isHidden = false
+                if let data, !data.isEmpty {
+                    callback(.success(CapturePayload(frame: snapshot, jpegData: data)))
+                } else {
+                    callback(.failure(NSError(domain: "ARKit", code: 4, userInfo: [NSLocalizedDescriptionKey: "Could not capture the camera"])))
+                }
             } else {
                 callback(.failure(NSError(domain: "ARKit", code: 4, userInfo: [NSLocalizedDescriptionKey: "Could not capture the camera"])))
             }
@@ -512,6 +585,7 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
         selectedPointIndex = nil
         areaClosed = false
         placementMessageKey = nil
+        sceneRenderer.clear()
     }
 
     private func showPlacementMessage(_ key: String, args: [String] = []) {
@@ -529,6 +603,14 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
     }
 
     private func publishUnavailable(_ key: String) {
+        sceneRenderer.update(
+            mode: lastPublished.mode ?? mode,
+            points: lastPublished.points,
+            target: nil,
+            selectedPointIndex: lastPublished.selectedPointIndex,
+            areaClosed: lastPublished.areaClosed,
+            tracking: false
+        )
         lastPublished = ArFrameSnapshot(
             points: lastPublished.points,
             projectedPoints: lastPublished.projectedPoints.map { ScreenPoint(x: $0.x, y: $0.y, visible: false) },
@@ -551,6 +633,377 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
     private func reportError(_ key: String) {
         publishUnavailable(key)
         onError?(key)
+    }
+}
+
+/// Renders placed measurement dots, solid/preview segment cylinders, selection/close rings,
+/// and area fill polygons directly inside `ARSCNView.scene` so geometry locks to the exact
+/// same GPU render pass as the live camera feed.
+@MainActor
+private final class MeasurementSceneRenderer {
+    let rootNode = SCNNode()
+
+    private let fillNode = SCNNode()
+    private let segmentsNode = SCNNode()
+    private let previewSegmentsNode = SCNNode()
+    private let pointsNode = SCNNode()
+
+    private let limeColor = UIColor(red: 0xD3 / 255.0, green: 0xF8 / 255.0, blue: 0x8B / 255.0, alpha: 1.0)
+    private let mutedColor = UIColor(red: 0xB2 / 255.0, green: 0xBD / 255.0, blue: 0xB5 / 255.0, alpha: 1.0)
+    private let inkColor = UIColor(red: 0x10 / 255.0, green: 0x15 / 255.0, blue: 0x12 / 255.0, alpha: 1.0)
+
+    private let inkMaterial: SCNMaterial
+    private let limeMaterial: SCNMaterial
+    private let mutedMaterial: SCNMaterial
+    private let limePreviewMaterial: SCNMaterial
+    private let mutedPreviewMaterial: SCNMaterial
+    private let limeFillOpenMaterial: SCNMaterial
+    private let limeFillClosedMaterial: SCNMaterial
+    private let mutedFillOpenMaterial: SCNMaterial
+    private let mutedFillClosedMaterial: SCNMaterial
+
+    private let outerDotGeometry: SCNSphere
+    private let innerDotGeometry: SCNSphere
+    private let selectionRingGeometry: SCNTorus
+    private let closeRingGeometry: SCNTorus
+
+    private struct StaticKey: Equatable {
+        let mode: MeasurementMode
+        let points: [Point3D]
+        let selectedPointIndex: Int?
+        let replacing: Bool
+        let areaClosed: Bool
+        let tracking: Bool
+        let canCloseArea: Bool
+    }
+
+    private var lastStaticKey: StaticKey?
+
+    init() {
+        inkMaterial = Self.makeUnlitMaterial(color: inkColor)
+        limeMaterial = Self.makeUnlitMaterial(color: limeColor)
+        mutedMaterial = Self.makeUnlitMaterial(color: mutedColor)
+        limePreviewMaterial = Self.makeUnlitMaterial(color: limeColor.withAlphaComponent(0.78))
+        mutedPreviewMaterial = Self.makeUnlitMaterial(color: mutedColor.withAlphaComponent(0.78))
+        limeFillOpenMaterial = Self.makeUnlitMaterial(color: limeColor.withAlphaComponent(0.16), doubleSided: true)
+        limeFillClosedMaterial = Self.makeUnlitMaterial(color: limeColor.withAlphaComponent(0.24), doubleSided: true)
+        mutedFillOpenMaterial = Self.makeUnlitMaterial(color: mutedColor.withAlphaComponent(0.14), doubleSided: true)
+        mutedFillClosedMaterial = Self.makeUnlitMaterial(color: mutedColor.withAlphaComponent(0.20), doubleSided: true)
+
+        outerDotGeometry = SCNSphere(radius: 0.009)
+        outerDotGeometry.segmentCount = 16
+        outerDotGeometry.firstMaterial = inkMaterial
+
+        innerDotGeometry = SCNSphere(radius: 0.006)
+        innerDotGeometry.segmentCount = 16
+
+        selectionRingGeometry = SCNTorus(ringRadius: 0.017, pipeRadius: 0.0018)
+        selectionRingGeometry.ringSegmentCount = 24
+        selectionRingGeometry.pipeSegmentCount = 8
+
+        closeRingGeometry = SCNTorus(ringRadius: 0.022, pipeRadius: 0.0020)
+        closeRingGeometry.ringSegmentCount = 28
+        closeRingGeometry.pipeSegmentCount = 8
+
+        fillNode.renderingOrder = 5
+        segmentsNode.renderingOrder = 10
+        previewSegmentsNode.renderingOrder = 10
+        pointsNode.renderingOrder = 11
+
+        rootNode.addChildNode(fillNode)
+        rootNode.addChildNode(segmentsNode)
+        rootNode.addChildNode(previewSegmentsNode)
+        rootNode.addChildNode(pointsNode)
+    }
+
+    func clear() {
+        SCNTransaction.begin()
+        SCNTransaction.disableActions = true
+        fillNode.geometry = nil
+        segmentsNode.childNodes.forEach { $0.removeFromParentNode() }
+        previewSegmentsNode.childNodes.forEach { $0.removeFromParentNode() }
+        pointsNode.childNodes.forEach { $0.removeFromParentNode() }
+        lastStaticKey = nil
+        SCNTransaction.commit()
+    }
+
+    func update(
+        mode: MeasurementMode,
+        points: [Point3D],
+        target: Point3D?,
+        selectedPointIndex: Int?,
+        areaClosed: Bool,
+        tracking: Bool
+    ) {
+        SCNTransaction.begin()
+        SCNTransaction.disableActions = true
+        defer { SCNTransaction.commit() }
+
+        guard !points.isEmpty else {
+            if lastStaticKey != nil || fillNode.geometry != nil || !previewSegmentsNode.childNodes.isEmpty {
+                fillNode.geometry = nil
+                segmentsNode.childNodes.forEach { $0.removeFromParentNode() }
+                previewSegmentsNode.childNodes.forEach { $0.removeFromParentNode() }
+                pointsNode.childNodes.forEach { $0.removeFromParentNode() }
+                lastStaticKey = nil
+            }
+            return
+        }
+
+        let solidMat = tracking ? limeMaterial : mutedMaterial
+        let previewMat = tracking ? limePreviewMaterial : mutedPreviewMaterial
+        let fillMat: SCNMaterial = {
+            if tracking {
+                return areaClosed ? limeFillClosedMaterial : limeFillOpenMaterial
+            } else {
+                return areaClosed ? mutedFillClosedMaterial : mutedFillOpenMaterial
+            }
+        }()
+
+        let selected = selectedPointIndex.flatMap { points.indices.contains($0) ? $0 : nil }
+        let canCloseArea = mode == .area && !areaClosed && points.count >= 3 && selected == nil
+        let replacing = selected != nil && target != nil
+        var effectivePoints = points
+        if replacing, let sel = selected, let tgt = target {
+            effectivePoints[sel] = tgt
+        }
+
+        let complete =
+            (mode == .distance && points.count % 2 == 0)
+            || (mode == .area && areaClosed)
+            || (mode.maximumPoints.map { points.count >= $0 } ?? false)
+        let appending = selected == nil && target != nil && !points.isEmpty && !complete
+
+        // Rebuild placed dots & solid segments only when static state changes.
+        let staticKey = StaticKey(
+            mode: mode,
+            points: points,
+            selectedPointIndex: selected,
+            replacing: replacing,
+            areaClosed: areaClosed,
+            tracking: tracking,
+            canCloseArea: canCloseArea
+        )
+        if staticKey != lastStaticKey {
+            lastStaticKey = staticKey
+            rebuildPoints(
+                points: points,
+                selected: selected,
+                canCloseArea: canCloseArea,
+                material: solidMat
+            )
+            rebuildSolidSegments(
+                mode: mode,
+                points: points,
+                areaClosed: areaClosed,
+                replacingSelected: replacing ? selected : nil,
+                material: solidMat
+            )
+        }
+
+        // Update preview/moving segments every frame.
+        previewSegmentsNode.childNodes.forEach { $0.removeFromParentNode() }
+        if replacing, let sel = selected {
+            let step = (mode == .distance) ? 2 : 1
+            var index = 0
+            while index < points.count - 1 {
+                if sel == index || sel == index + 1 {
+                    addCylinder(
+                        from: effectivePoints[index],
+                        to: effectivePoints[index + 1],
+                        radius: 0.0020,
+                        material: previewMat,
+                        to: previewSegmentsNode
+                    )
+                }
+                index += step
+            }
+            if mode == .area && points.count >= 3 && (sel == 0 || sel == points.count - 1) {
+                addCylinder(
+                    from: effectivePoints[points.count - 1],
+                    to: effectivePoints[0],
+                    radius: 0.0020,
+                    material: previewMat,
+                    to: previewSegmentsNode
+                )
+            }
+        } else {
+            if mode == .area && points.count >= 3 && !areaClosed && !appending {
+                addCylinder(
+                    from: points[points.count - 1],
+                    to: points[0],
+                    radius: 0.0018,
+                    material: previewMat,
+                    to: previewSegmentsNode
+                )
+            }
+            if appending, let tgt = target {
+                addCylinder(
+                    from: points[points.count - 1],
+                    to: tgt,
+                    radius: 0.0018,
+                    material: previewMat,
+                    to: previewSegmentsNode
+                )
+                if mode == .area && points.count >= 2 {
+                    addCylinder(
+                        from: tgt,
+                        to: points[0],
+                        radius: 0.0018,
+                        material: previewMat,
+                        to: previewSegmentsNode
+                    )
+                }
+                effectivePoints.append(tgt)
+            }
+        }
+
+        // Update area fill mesh.
+        if mode == .area && effectivePoints.count >= 3 {
+            fillNode.geometry = makePolygonGeometry(points: effectivePoints, material: fillMat)
+        } else {
+            fillNode.geometry = nil
+        }
+    }
+
+    private func rebuildPoints(
+        points: [Point3D],
+        selected: Int?,
+        canCloseArea: Bool,
+        material: SCNMaterial
+    ) {
+        pointsNode.childNodes.forEach { $0.removeFromParentNode() }
+        innerDotGeometry.firstMaterial = material
+        selectionRingGeometry.firstMaterial = material
+        closeRingGeometry.firstMaterial = material
+
+        for (index, pt) in points.enumerated() {
+            let holder = SCNNode()
+            holder.simdPosition = SIMD3(Float(pt.x), Float(pt.y), Float(pt.z))
+
+            let outer = SCNNode(geometry: outerDotGeometry)
+            outer.renderingOrder = 11
+            holder.addChildNode(outer)
+
+            let inner = SCNNode(geometry: innerDotGeometry)
+            inner.renderingOrder = 12
+            holder.addChildNode(inner)
+
+            if index == 0 && canCloseArea {
+                holder.addChildNode(makeBillboardRing(geometry: closeRingGeometry))
+            }
+            if selected == index {
+                holder.addChildNode(makeBillboardRing(geometry: selectionRingGeometry))
+            }
+            pointsNode.addChildNode(holder)
+        }
+    }
+
+    private func rebuildSolidSegments(
+        mode: MeasurementMode,
+        points: [Point3D],
+        areaClosed: Bool,
+        replacingSelected: Int?,
+        material: SCNMaterial
+    ) {
+        segmentsNode.childNodes.forEach { $0.removeFromParentNode() }
+        let step = (mode == .distance) ? 2 : 1
+        var index = 0
+        while index < points.count - 1 {
+            let skip = replacingSelected.map { $0 == index || $0 == index + 1 } ?? false
+            if !skip {
+                addCylinder(
+                    from: points[index],
+                    to: points[index + 1],
+                    radius: 0.0028,
+                    material: material,
+                    to: segmentsNode
+                )
+            }
+            index += step
+        }
+        if mode == .area && points.count >= 3 && areaClosed {
+            let skip = replacingSelected.map { $0 == 0 || $0 == points.count - 1 } ?? false
+            if !skip {
+                addCylinder(
+                    from: points[points.count - 1],
+                    to: points[0],
+                    radius: 0.0028,
+                    material: material,
+                    to: segmentsNode
+                )
+            }
+        }
+    }
+
+    private func addCylinder(
+        from a: Point3D,
+        to b: Point3D,
+        radius: CGFloat,
+        material: SCNMaterial,
+        to parent: SCNNode
+    ) {
+        let start = SIMD3<Float>(Float(a.x), Float(a.y), Float(a.z))
+        let end = SIMD3<Float>(Float(b.x), Float(b.y), Float(b.z))
+        let delta = end - start
+        let length = simd_length(delta)
+        guard length.isFinite, length > 0.0005 else { return }
+
+        let cylinder = SCNCylinder(radius: radius, height: CGFloat(length))
+        cylinder.radialSegmentCount = 12
+        cylinder.firstMaterial = material
+
+        let node = SCNNode(geometry: cylinder)
+        node.renderingOrder = 10
+        node.simdPosition = (start + end) * 0.5
+        let dir = delta / length
+        let up = SIMD3<Float>(0, 1, 0)
+        if simd_dot(up, dir) < -0.9999 {
+            node.simdOrientation = simd_quatf(angle: .pi, axis: SIMD3<Float>(1, 0, 0))
+        } else {
+            node.simdOrientation = simd_quatf(from: up, to: dir)
+        }
+        parent.addChildNode(node)
+    }
+
+    private func makeBillboardRing(geometry: SCNGeometry) -> SCNNode {
+        let billboard = SCNNode()
+        let constraint = SCNBillboardConstraint()
+        constraint.freeAxes = .all
+        billboard.constraints = [constraint]
+
+        let ring = SCNNode(geometry: geometry)
+        ring.eulerAngles.x = .pi / 2
+        ring.renderingOrder = 12
+        billboard.addChildNode(ring)
+        return billboard
+    }
+
+    private func makePolygonGeometry(points: [Point3D], material: SCNMaterial) -> SCNGeometry? {
+        guard points.count >= 3 else { return nil }
+        let vertices = points.map { SCNVector3(Float($0.x), Float($0.y), Float($0.z)) }
+        var indices: [Int32] = []
+        indices.reserveCapacity((points.count - 2) * 3)
+        for i in 1..<(points.count - 1) {
+            indices.append(0)
+            indices.append(Int32(i))
+            indices.append(Int32(i + 1))
+        }
+        let source = SCNGeometrySource(vertices: vertices)
+        let element = SCNGeometryElement(indices: indices, primitiveType: .triangles)
+        let geometry = SCNGeometry(sources: [source], elements: [element])
+        geometry.firstMaterial = material
+        return geometry
+    }
+
+    private static func makeUnlitMaterial(color: UIColor, doubleSided: Bool = false) -> SCNMaterial {
+        let mat = SCNMaterial()
+        mat.lightingModel = .constant
+        mat.diffuse.contents = color
+        mat.isDoubleSided = doubleSided
+        mat.readsFromDepthBuffer = false
+        mat.writesToDepthBuffer = false
+        return mat
     }
 }
 

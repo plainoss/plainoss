@@ -12,6 +12,7 @@ public struct MeasurementOverlayView: View {
     public let segmentTexts: [Int: String]
     public let areaClosed: Bool
     public let canCloseArea: Bool
+    public let useSceneKitGeometry: Bool
     public let onSelect: (Int) -> Void
     public let onPlace: (Float, Float) -> Void
 
@@ -24,6 +25,7 @@ public struct MeasurementOverlayView: View {
         segmentTexts: [Int: String],
         areaClosed: Bool,
         canCloseArea: Bool,
+        useSceneKitGeometry: Bool = false,
         onSelect: @escaping (Int) -> Void,
         onPlace: @escaping (Float, Float) -> Void
     ) {
@@ -35,6 +37,7 @@ public struct MeasurementOverlayView: View {
         self.segmentTexts = segmentTexts
         self.areaClosed = areaClosed
         self.canCloseArea = canCloseArea
+        self.useSceneKitGeometry = useSceneKitGeometry
         self.onSelect = onSelect
         self.onPlace = onPlace
     }
@@ -52,42 +55,46 @@ public struct MeasurementOverlayView: View {
 
                 let color = (frame.tracking && frame.anchorsTracking) ? RulerTheme.lime : RulerTheme.muted
 
-                // Filled polygon for area mode
-                if mode == .area && overlayProjection.fillPolygon.count >= 3 {
-                    var path = Path()
-                    path.move(to: pos(overlayProjection.fillPolygon[0]))
-                    for p in overlayProjection.fillPolygon.dropFirst() {
-                        path.addLine(to: pos(p))
+                if !useSceneKitGeometry {
+                    // Filled polygon for area mode
+                    if mode == .area && overlayProjection.fillPolygon.count >= 3 {
+                        var path = Path()
+                        path.move(to: pos(overlayProjection.fillPolygon[0]))
+                        for p in overlayProjection.fillPolygon.dropFirst() {
+                            path.addLine(to: pos(p))
+                        }
+                        path.closeSubpath()
+                        context.fill(path, with: .color(color.opacity(areaClosed ? 0.26 : 0.18)))
                     }
-                    path.closeSubpath()
-                    context.fill(path, with: .color(color.opacity(areaClosed ? 0.26 : 0.18)))
-                }
 
-                // Segments
-                let solidStroke = StrokeStyle(lineWidth: 3, lineCap: .round)
-                let previewStroke = StrokeStyle(lineWidth: 2, lineCap: .round, dash: [8, 5])
-                for seg in overlayProjection.segments {
-                    var line = Path()
-                    line.move(to: pos(seg.start))
-                    line.addLine(to: pos(seg.end))
-                    context.stroke(
-                        line,
-                        with: .color(seg.isPreview ? color.opacity(0.8) : color),
-                        style: seg.isPreview ? previewStroke : solidStroke
-                    )
+                    // Segments
+                    let solidStroke = StrokeStyle(lineWidth: 3, lineCap: .round)
+                    let previewStroke = StrokeStyle(lineWidth: 2, lineCap: .round, dash: [8, 5])
+                    for seg in overlayProjection.segments {
+                        var line = Path()
+                        line.move(to: pos(seg.start))
+                        line.addLine(to: pos(seg.end))
+                        context.stroke(
+                            line,
+                            with: .color(seg.isPreview ? color.opacity(0.8) : color),
+                            style: seg.isPreview ? previewStroke : solidStroke
+                        )
+                    }
                 }
 
                 // Numbered anchor markers
                 for (index, pt) in overlayProjection.points.enumerated() {
                     guard let pt else { continue }
                     let p = pos(pt)
-                    context.fill(Path(ellipseIn: CGRect(x: p.x - 8, y: p.y - 8, width: 16, height: 16)), with: .color(RulerTheme.ink))
-                    context.fill(Path(ellipseIn: CGRect(x: p.x - 5, y: p.y - 5, width: 10, height: 10)), with: .color(color))
-                    if index == 0 && canCloseArea {
-                        context.stroke(Path(ellipseIn: CGRect(x: p.x - 18, y: p.y - 18, width: 36, height: 36)), with: .color(color), lineWidth: 2)
-                    }
-                    if frame.selectedPointIndex == index {
-                        context.stroke(Path(ellipseIn: CGRect(x: p.x - 14, y: p.y - 14, width: 28, height: 28)), with: .color(color), lineWidth: 2)
+                    if !useSceneKitGeometry {
+                        context.fill(Path(ellipseIn: CGRect(x: p.x - 8, y: p.y - 8, width: 16, height: 16)), with: .color(RulerTheme.ink))
+                        context.fill(Path(ellipseIn: CGRect(x: p.x - 5, y: p.y - 5, width: 10, height: 10)), with: .color(color))
+                        if index == 0 && canCloseArea {
+                            context.stroke(Path(ellipseIn: CGRect(x: p.x - 18, y: p.y - 18, width: 36, height: 36)), with: .color(color), lineWidth: 2)
+                        }
+                        if frame.selectedPointIndex == index {
+                            context.stroke(Path(ellipseIn: CGRect(x: p.x - 14, y: p.y - 14, width: 28, height: 28)), with: .color(color), lineWidth: 2)
+                        }
                     }
                     let numText = Text("\(index + 1)")
                         .font(.system(size: 12, weight: .semibold))

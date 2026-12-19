@@ -83,6 +83,10 @@ struct ArView: View {
                 }
                 if injectedPoses == nil { motionSource.start() }
             } else if phase == .background {
+                guidanceTask?.cancel()
+                guidanceTask = nil
+                pulseDriver.cancel()
+                pulse = 0.0
                 if injectedPoses == nil { motionSource.stop() }
             }
         }

@@ -82,8 +82,9 @@ public final class SpeedStores: @unchecked Sendable {
 
     private static func ensureExcludedDirectory(_ url: URL) {
         var dir = url
-        guard !FileManager.default.fileExists(atPath: dir.path) else { return }
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        if !FileManager.default.fileExists(atPath: dir.path) {
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        }
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
         try? dir.setResourceValues(values)

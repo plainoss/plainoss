@@ -337,7 +337,7 @@ struct LiveView: View {
             Text(L10n.string("gps_turn_on", default: "Turn on location"))
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(palette.amber)
-                .frame(minHeight: 36)
+                .frame(minWidth: 44, minHeight: 44)
                 .padding(.horizontal, 12)
         }
         .buttonStyle(.plain)

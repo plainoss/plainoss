@@ -15,6 +15,7 @@ struct SkyCanvasView: View {
     let onArcTap: (Int64) -> Void
 
     @Environment(\.plainReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
     @State private var canvasSize: CGSize = .zero
 
     private static let discHiddenAltitude = -1.5
@@ -56,7 +57,7 @@ struct SkyCanvasView: View {
             // 2. Stars (only this layer redraws at 30fps while twinkling)
             if starAlpha > 0.01 {
                 if shouldTwinkle {
-                    TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
+                    TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: scenePhase != .active)) { timeline in
                         let t = timeline.date.timeIntervalSinceReferenceDate
                         let phase = (t.truncatingRemainder(dividingBy: 9.0) / 9.0) * 2.0 * Double.pi
                         starsCanvas(starAlpha: starAlpha, twinklePhase: phase)

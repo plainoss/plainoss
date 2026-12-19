@@ -195,6 +195,10 @@ struct LocationSearchSheetView: View {
         case .idle: "place_location_idle"
         }
         return Button {
+            if store.locating == .permissionMissing {
+                IosCamera.openAppSettings()
+                return
+            }
             waitingForLocationFrom = store.sun.place
             sawLocating = false
             onRequestLocation()

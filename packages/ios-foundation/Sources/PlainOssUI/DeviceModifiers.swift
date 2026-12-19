@@ -1,9 +1,26 @@
 import SwiftUI
 import UIKit
 
+@MainActor
+private enum IdleTimerGuard {
+    private static var refCount = 0
+
+    static func acquire() {
+        refCount += 1
+        UIApplication.shared.isIdleTimerDisabled = true
+    }
+
+    static func release() {
+        refCount = max(0, refCount - 1)
+        UIApplication.shared.isIdleTimerDisabled = refCount > 0
+    }
+}
+
 /// Prevents the system display from dimming or sleeping while `active` is true.
+/// Reference-counted so dismissing a modal/sheet never clobbers an underlying screen's keep-awake state.
 public struct KeepScreenOnModifier: ViewModifier {
     private let active: Bool
+    @State private var isHolding = false
 
     public init(active: Bool = true) {
         self.active = active
@@ -12,14 +29,25 @@ public struct KeepScreenOnModifier: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .onAppear {
-                UIApplication.shared.isIdleTimerDisabled = active
+                update(active)
             }
             .onChange(of: active) { _, newValue in
-                UIApplication.shared.isIdleTimerDisabled = newValue
+                update(newValue)
             }
             .onDisappear {
-                UIApplication.shared.isIdleTimerDisabled = false
+                update(false)
             }
+    }
+
+    @MainActor
+    private func update(_ shouldHold: Bool) {
+        guard shouldHold != isHolding else { return }
+        isHolding = shouldHold
+        if shouldHold {
+            IdleTimerGuard.acquire()
+        } else {
+            IdleTimerGuard.release()
+        }
     }
 }
 

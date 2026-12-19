@@ -87,14 +87,31 @@ export class WebXREngine {
   public hoveredHandleIndex: number | null = null;
   public suppressTapUntil: number = 0;
 
-  private readonly prefersReducedMotion: boolean;
+  private prefersReducedMotion: boolean;
+  private reducedMotionQuery: MediaQueryList | null = null;
+  private readonly handleReducedMotionChange = (
+    event: MediaQueryListEvent,
+  ): void => {
+    this.prefersReducedMotion = event.matches;
+  };
 
   constructor(canvas: HTMLCanvasElement, callbacks: XREngineCallbacks) {
     this.callbacks = callbacks;
-    this.prefersReducedMotion =
+    if (
       typeof window !== "undefined" &&
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      typeof window.matchMedia === "function"
+    ) {
+      this.reducedMotionQuery = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      );
+      this.prefersReducedMotion = this.reducedMotionQuery.matches;
+      this.reducedMotionQuery.addEventListener?.(
+        "change",
+        this.handleReducedMotionChange,
+      );
+    } else {
+      this.prefersReducedMotion = false;
+    }
 
     const gl =
       canvas.getContext("webgl2", {

@@ -1,21 +1,58 @@
 import PlainOssUI
 import SunTrackerCore
 import SwiftUI
+import UIKit
 
 @main
 struct SunTrackerApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @State private var store = SunStore()
+    @State private var darkBehindStatusBar = true
 
     var body: some Scene {
         WindowGroup {
-            SunRootView(store: store)
-                .onChange(of: scenePhase) { _, phase in
-                    if phase == .active {
-                        store.onResume()
-                    }
+            StatusBarHostedRoot(statusBarStyle: darkBehindStatusBar ? .lightContent : .darkContent) {
+                SunRootView(store: store) { darkBehind in
+                    darkBehindStatusBar = darkBehind
                 }
+            }
+            .ignoresSafeArea()
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active {
+                    store.onResume()
+                }
+            }
         }
+    }
+}
+
+private final class StatusBarHostingController<Content: View>: UIHostingController<Content> {
+    var statusBarStyle: UIStatusBarStyle = .default {
+        didSet {
+            if statusBarStyle != oldValue {
+                setNeedsStatusBarAppearanceUpdate()
+            }
+        }
+    }
+
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        statusBarStyle
+    }
+}
+
+private struct StatusBarHostedRoot<Content: View>: UIViewControllerRepresentable {
+    let statusBarStyle: UIStatusBarStyle
+    let content: () -> Content
+
+    func makeUIViewController(context: Context) -> StatusBarHostingController<Content> {
+        let controller = StatusBarHostingController(rootView: content())
+        controller.statusBarStyle = statusBarStyle
+        return controller
+    }
+
+    func updateUIViewController(_ uiViewController: StatusBarHostingController<Content>, context: Context) {
+        uiViewController.rootView = content()
+        uiViewController.statusBarStyle = statusBarStyle
     }
 }
 
@@ -23,12 +60,27 @@ struct SunRootView: View {
     let store: SunStore
     var injectedPoses: PoseProviding? = nil
     var injectedInitialCameraAccess: CameraAccess? = nil
+    var onStatusBarDarkBehind: ((Bool) -> Void)? = nil
 
     @State private var selectedTab: SunTab = .sky
     @State private var showingSearch = false
     @State private var toastMessage: String?
+    @State private var skyDarkBehind = true
 
     @Environment(\.colorScheme) private var colorScheme
+
+    private var activeStatusBarDarkBehind: Bool {
+        guard store.ready else { return colorScheme == .dark }
+        switch selectedTab {
+        case .sky:
+            return skyDarkBehind
+        case .map:
+            let style = MapStyle.resolve(store.mapStyle)
+            return style == .dark || style == .satellite
+        case .ar:
+            return true
+        }
+    }
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -39,7 +91,8 @@ struct SunRootView: View {
                     SkyView(
                         store: store,
                         onOpenSearch: { showingSearch = true },
-                        onRequestLocation: { store.requestLocationAndLocate() }
+                        onRequestLocation: { store.requestLocationAndLocate() },
+                        onStatusBarDarkBehind: { skyDarkBehind = $0 }
                     )
                     .tabItem {
                         Label(SunStrings.localized("tab_sky"), systemImage: "sun.max.fill")
@@ -83,6 +136,12 @@ struct SunRootView: View {
         }
         .observeReduceMotion()
         .adaptiveWindowWidthClass()
+        .onAppear {
+            onStatusBarDarkBehind?(activeStatusBarDarkBehind)
+        }
+        .onChange(of: activeStatusBarDarkBehind) { _, newValue in
+            onStatusBarDarkBehind?(newValue)
+        }
         .sheet(isPresented: $showingSearch) {
             LocationSearchSheetView(
                 store: store,

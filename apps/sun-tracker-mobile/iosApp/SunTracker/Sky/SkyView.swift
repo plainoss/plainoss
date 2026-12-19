@@ -9,12 +9,15 @@ struct SkyView: View {
     let store: SunStore
     let onOpenSearch: () -> Void
     let onRequestLocation: () -> Void
+    var onStatusBarDarkBehind: ((Bool) -> Void)? = nil
 
     @Environment(\.plainReduceMotion) private var reduceMotion
     @Environment(\.windowWidthClass) private var widthClass
 
     @State private var laterPolarEvent: HorizonEvent?
     @State private var glideTask: Task<Void, Never>?
+    @State private var cardUnderStatusBar = false
+    @State private var isLandscape = false
 
     var body: some View {
         let state = store.sun
@@ -26,30 +29,44 @@ struct SkyView: View {
             events: skyDay.horizonEvents + (laterPolarEvent.map { [$0] } ?? []),
             fromMillis: state.epochMillis
         )
+        let statusBarDarkBehind = palette.isDark || (!isLandscape && cardUnderStatusBar)
 
         GeometryReader { geo in
+            // Require >= 560pt width so narrow iPad multitasking windows stay in single-column layout.
             let landscape = geo.size.width > geo.size.height && geo.size.width >= 560
-            if landscape {
-                landscapeLayout(
-                    geo: geo,
-                    state: state,
-                    sun: sun,
-                    skyDay: skyDay,
-                    palette: palette,
-                    ink: ink,
-                    nextEvent: nextEvent
-                )
-            } else {
-                portraitLayout(
-                    geo: geo,
-                    state: state,
-                    sun: sun,
-                    skyDay: skyDay,
-                    palette: palette,
-                    ink: ink,
-                    nextEvent: nextEvent
-                )
+            Group {
+                if landscape {
+                    landscapeLayout(
+                        geo: geo,
+                        state: state,
+                        sun: sun,
+                        skyDay: skyDay,
+                        palette: palette,
+                        ink: ink,
+                        nextEvent: nextEvent
+                    )
+                } else {
+                    portraitLayout(
+                        geo: geo,
+                        state: state,
+                        sun: sun,
+                        skyDay: skyDay,
+                        palette: palette,
+                        ink: ink,
+                        nextEvent: nextEvent
+                    )
+                }
             }
+            .onAppear {
+                isLandscape = landscape
+                onStatusBarDarkBehind?(palette.isDark || (!landscape && cardUnderStatusBar))
+            }
+            .onChange(of: landscape) { _, newValue in
+                isLandscape = newValue
+            }
+        }
+        .onChange(of: statusBarDarkBehind) { _, newValue in
+            onStatusBarDarkBehind?(newValue)
         }
         .task(id: "\(state.place.key)|\(state.date)") {
             let todayNextEmpty = skyDay.next.horizonEvents().isEmpty
@@ -120,6 +137,11 @@ struct SkyView: View {
 
                     skyDetailsCard(state: state, skyDay: skyDay, nextEvent: nextEvent)
                         .offset(y: -28)
+                        .onGeometryChange(for: Bool.self) { proxy in
+                            proxy.frame(in: .global).minY <= topSafe
+                        } action: { under in
+                            cardUnderStatusBar = under
+                        }
                         .padding(.bottom, dockEstimate - 20)
                 }
             }
@@ -174,9 +196,10 @@ struct SkyView: View {
                         if store.isFallbackPlace {
                             fallbackPlaceCard(place: state.place, palette: SkyColors(zenith: 0xFF0B0F1E, horizon: 0xFF0B0F1E, glow: 0xFF0B0F1E, starAlpha: 1, isDark: true), ink: SunPaletteColors.panelContent)
                                 .padding(.top, 8)
+                        } else {
+                            skyHero(state: state, sun: sun, ink: SunPaletteColors.panelContent)
+                                .padding(.top, 8)
                         }
-                        skyHero(state: state, sun: sun, ink: SunPaletteColors.panelContent)
-                            .padding(.top, store.isFallbackPlace ? 4 : 8)
                         skyDetailsCard(state: state, skyDay: skyDay, nextEvent: nextEvent)
                             .padding(.bottom, 132)
                     }

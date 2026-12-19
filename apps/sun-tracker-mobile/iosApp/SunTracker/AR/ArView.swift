@@ -211,7 +211,7 @@ struct ArView: View {
                 // Top HUD + Direction line + Hints
                 VStack(spacing: 8) {
                     if landscape {
-                        HStack(spacing: 8) {
+                        FlowHStack(spacing: 8, rowSpacing: 8, horizontalAlignment: .center) {
                             arHudPill(state: state)
                             sunDirectionLine(sun: sun)
                         }
@@ -242,9 +242,17 @@ struct ArView: View {
                 if aligning {
                     let realSun = SolarCalculator.position(epochMillis: store.nowMillis(), latitude: state.latitude, longitude: state.longitude)
                     let sunUp = realSun.altitude >= HeadingAlignment.minSunAltitude && poses.available
-                    alignPanel(sunUp: sunUp, realSunAzimuth: realSun.azimuth)
-                        .padding(.horizontal, 16)
-                        .padding(.top, landscape ? 0 : 150)
+                    if landscape {
+                        // Beside the crosshair in landscape, clear of the center and bottom controls.
+                        alignPanel(sunUp: sunUp, realSunAzimuth: realSun.azimuth, maxWidth: 300)
+                            .padding(.trailing, 16)
+                            .padding(.bottom, 96)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
+                    } else {
+                        alignPanel(sunUp: sunUp, realSunAzimuth: realSun.azimuth)
+                            .padding(.horizontal, 16)
+                            .padding(.top, 150)
+                    }
                 }
 
                 // Bottom controls + TimeRibbon + DateBar
@@ -440,7 +448,7 @@ struct ArView: View {
         }
     }
 
-    private func alignPanel(sunUp: Bool, realSunAzimuth: Double) -> some View {
+    private func alignPanel(sunUp: Bool, realSunAzimuth: Double, maxWidth: CGFloat = 420) -> some View {
         let offset = poses.headingOffset
         return VStack(spacing: 10) {
             Text(SunStrings.localized(sunUp ? "ar_align_instructions" : "ar_align_needs_sun"))
@@ -489,7 +497,7 @@ struct ArView: View {
             }
         }
         .padding(16)
-        .frame(maxWidth: 420)
+        .frame(maxWidth: maxWidth)
         .background(SunPaletteColors.hudBackground, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
 

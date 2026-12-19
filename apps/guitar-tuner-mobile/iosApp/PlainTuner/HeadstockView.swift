@@ -336,6 +336,7 @@ private struct RackPegCard: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
         .accessibilityAddTraits(isActive ? [.isButton, .isSelected] : [.isButton])
+        .accessibilityAction(named: TunerStrings.localized("ref_title"), onPlay)
     }
 }
 
@@ -467,6 +468,7 @@ private struct PegButton: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
         .accessibilityAddTraits(isActive ? [.isButton, .isSelected] : [.isButton])
+        .accessibilityAction(named: TunerStrings.localized("ref_title"), onPlay)
     }
 }
 
@@ -513,29 +515,61 @@ private struct PegRowHeadstock: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if expanded && horizontalCompact {
-            HStack(spacing: 8) {
-                ForEach(order, id: \.self) { idx in
-                    let midi = tuning.notes[idx]
-                    let number = tuning.stringNumber(idx)
-                    let noteName = naming.name(midi)
-                    let hzText = TunerDisplayMath.hzText(Pitches.hz(midi, a4: Double(a4)))
-                    let isDone = idx < done.count && done[idx]
-                    let isActive = active == idx
+            if count > 6 {
+                GeometryReader { geo in
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(order, id: \.self) { idx in
+                                let midi = tuning.notes[idx]
+                                let number = tuning.stringNumber(idx)
+                                let noteName = naming.name(midi)
+                                let hzText = TunerDisplayMath.hzText(Pitches.hz(midi, a4: Double(a4)))
+                                let isDone = idx < done.count && done[idx]
+                                let isActive = active == idx
 
-                    RackPegCard(
-                        noteName: noteName,
-                        hzText: hzText,
-                        number: number,
-                        isDone: isDone,
-                        isActive: isActive,
-                        label: TunerStrings.stringA11y(number: number, noteName: noteName, done: isDone),
-                        onSelect: { onSelect(idx) },
-                        onPlay: { onPlay(idx) }
-                    )
-                    .frame(maxWidth: .infinity, minHeight: 88, maxHeight: 124)
+                                RackPegCard(
+                                    noteName: noteName,
+                                    hzText: hzText,
+                                    number: number,
+                                    isDone: isDone,
+                                    isActive: isActive,
+                                    label: TunerStrings.stringA11y(number: number, noteName: noteName, done: isDone),
+                                    onSelect: { onSelect(idx) },
+                                    onPlay: { onPlay(idx) }
+                                )
+                                .frame(width: 96, height: min(124, max(88, geo.size.height)))
+                            }
+                        }
+                        .frame(minWidth: geo.size.width, minHeight: geo.size.height)
+                    }
+                    .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                HStack(spacing: 8) {
+                    ForEach(order, id: \.self) { idx in
+                        let midi = tuning.notes[idx]
+                        let number = tuning.stringNumber(idx)
+                        let noteName = naming.name(midi)
+                        let hzText = TunerDisplayMath.hzText(Pitches.hz(midi, a4: Double(a4)))
+                        let isDone = idx < done.count && done[idx]
+                        let isActive = active == idx
+
+                        RackPegCard(
+                            noteName: noteName,
+                            hzText: hzText,
+                            number: number,
+                            isDone: isDone,
+                            isActive: isActive,
+                            label: TunerStrings.stringA11y(number: number, noteName: noteName, done: isDone),
+                            onSelect: { onSelect(idx) },
+                            onPlay: { onPlay(idx) }
+                        )
+                        .frame(maxWidth: .infinity, minHeight: 88, maxHeight: 124)
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
             GeometryReader { geo in
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -586,6 +620,7 @@ private struct PegRowHeadstock: View {
                             .accessibilityElement(children: .ignore)
                             .accessibilityLabel(TunerStrings.stringA11y(number: number, noteName: noteName, done: isDone))
                             .accessibilityAddTraits(isActive ? [.isButton, .isSelected] : [.isButton])
+                            .accessibilityAction(named: TunerStrings.localized("ref_title")) { onPlay(idx) }
                         }
                     }
                     .frame(minWidth: geo.size.width)

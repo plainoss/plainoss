@@ -1,6 +1,9 @@
 import PlainOssUI
 import SwiftUI
 import TunerCore
+#if canImport(UIKit)
+import UIKit
+#endif
 
 struct TunerView: View {
     let tuning: Tuning
@@ -104,7 +107,7 @@ struct TunerView: View {
                     .padding(.top, 8)
 
                 if widthClass == .compact && (showListeningPill || nonDefaultA4) {
-                    HStack(spacing: 8) {
+                    FlowHStack(horizontalSpacing: 8, verticalSpacing: 6) {
                         if showListeningPill {
                             LiveListeningPillSlot(live: live)
                         }
@@ -113,8 +116,8 @@ struct TunerView: View {
                                 onAction(.navigate(to: .settings))
                             }
                         }
-                        Spacer(minLength: 0)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, 6)
                 }
 
@@ -267,18 +270,10 @@ struct TunerView: View {
                 lockBaselineReady = true
                 return
             }
-            if newLock > lastLock {
-                if reduceMotion {
-                    lockFlash = 1
-                    Task { @MainActor in
-                        try? await Task.sleep(for: .milliseconds(250))
-                        lockFlash = 0
-                    }
-                } else {
-                    lockFlash = 1
-                    withAnimation(.easeOut(duration: 0.45)) {
-                        lockFlash = 0
-                    }
+            if newLock > lastLock && !reduceMotion {
+                lockFlash = 1
+                withAnimation(.easeOut(duration: 0.45)) {
+                    lockFlash = 0
                 }
             }
             lastLock = newLock
@@ -718,15 +713,92 @@ private struct A4BadgeView: View {
     }
 }
 
+private struct FlowHStack: Layout {
+    var horizontalSpacing: CGFloat = 8
+    var verticalSpacing: CGFloat = 6
+
+    private struct Row {
+        var indices: [Int] = []
+        var sizes: [CGSize] = []
+        var width: CGFloat = 0
+        var height: CGFloat = 0
+    }
+
+    private func makeRows(maxWidth: CGFloat, subviews: Subviews) -> [Row] {
+        var rows: [Row] = []
+        var current = Row()
+        let itemProposal = ProposedViewSize(width: maxWidth.isFinite ? maxWidth : nil, height: nil)
+        for index in subviews.indices {
+            let size = subviews[index].sizeThatFits(itemProposal)
+            let nextWidth = current.indices.isEmpty
+                ? size.width
+                : current.width + horizontalSpacing + size.width
+            if !current.indices.isEmpty && maxWidth.isFinite && nextWidth > maxWidth {
+                rows.append(current)
+                current = Row()
+            }
+            if !current.indices.isEmpty {
+                current.width += horizontalSpacing
+            }
+            current.indices.append(index)
+            current.sizes.append(size)
+            current.width += size.width
+            current.height = max(current.height, size.height)
+        }
+        if !current.indices.isEmpty {
+            rows.append(current)
+        }
+        return rows
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let maxWidth = proposal.width ?? .infinity
+        let rows = makeRows(maxWidth: maxWidth, subviews: subviews)
+        let height = rows.reduce(CGFloat(0)) { $0 + $1.height }
+            + CGFloat(max(0, rows.count - 1)) * verticalSpacing
+        let width = proposal.width ?? rows.map(\.width).max() ?? 0
+        return CGSize(width: width, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let rows = makeRows(maxWidth: bounds.width, subviews: subviews)
+        var y = bounds.minY
+        for row in rows {
+            var x = bounds.minX
+            for (idx, size) in zip(row.indices, row.sizes) {
+                let centerY = y + row.height / 2
+                subviews[idx].place(
+                    at: CGPoint(x: x, y: centerY),
+                    anchor: .leading,
+                    proposal: ProposedViewSize(size)
+                )
+                x += size.width + horizontalSpacing
+            }
+            y += row.height + verticalSpacing
+        }
+    }
+}
+
+@MainActor
+private func postAccessibilityAnnouncement(_ message: String) {
+    #if canImport(UIKit)
+    UIAccessibility.post(notification: .announcement, argument: message)
+    #endif
+}
+
 private struct UndoBannerView: View {
     let tuning: Tuning
     let onUndo: () -> Void
 
     @Environment(\.tunerColors) private var colors
 
+    private var message: String {
+        TunerStrings.formatted("deleted_tuning", TunerStrings.tuningName(tuning))
+    }
+
     var body: some View {
         HStack(spacing: 8) {
-            Text(TunerStrings.formatted("deleted_tuning", TunerStrings.tuningName(tuning)))
+            Text(message)
                 .font(.system(size: 13))
                 .foregroundStyle(colors.onSurface)
                 .lineLimit(1)
@@ -745,6 +817,12 @@ private struct UndoBannerView: View {
                 .strokeBorder(colors.track.opacity(0.5), lineWidth: 1)
         )
         .frame(maxWidth: 480)
+        .onAppear {
+            postAccessibilityAnnouncement(message)
+        }
+        .onChange(of: tuning.id) { _, _ in
+            postAccessibilityAnnouncement(message)
+        }
     }
 }
 
@@ -808,6 +886,7 @@ private struct ProblemBannerView: View {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .strokeBorder(colors.isDark ? .clear : colors.track.opacity(0.45), lineWidth: 1)
         )
+        .frame(maxWidth: 640)
         .padding(.top, 10)
     }
 }
@@ -818,6 +897,18 @@ private struct DoneBannerView: View {
     let onAgain: () -> Void
 
     @Environment(\.tunerColors) private var colors
+
+    private var title: String {
+        TunerStrings.doneTitle(stringsCount: tuning.strings)
+    }
+
+    private var subtitle: String {
+        TunerStrings.doneSubtitle(tuning: tuning, a4: a4)
+    }
+
+    private var announcement: String {
+        "\(title). \(subtitle)"
+    }
 
     var body: some View {
         HStack(spacing: 12) {
@@ -831,10 +922,10 @@ private struct DoneBannerView: View {
             .frame(width: 40, height: 40)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(TunerStrings.doneTitle(stringsCount: tuning.strings))
+                Text(title)
                     .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(colors.onSurface)
-                Text(TunerStrings.doneSubtitle(tuning: tuning, a4: a4))
+                Text(subtitle)
                     .font(.system(size: 12))
                     .foregroundStyle(colors.muted)
             }
@@ -855,6 +946,12 @@ private struct DoneBannerView: View {
         )
         .frame(maxWidth: 480)
         .padding(.horizontal, 16)
+        .onAppear {
+            postAccessibilityAnnouncement(announcement)
+        }
+        .onChange(of: announcement) { _, newValue in
+            postAccessibilityAnnouncement(newValue)
+        }
     }
 }
 

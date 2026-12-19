@@ -102,7 +102,7 @@
   - Deleting a custom tuning shows an inline `"Deleted <name>"` Undo snackbar/toast that restores both the custom tuning and selection.
   - Non-default A4 (`a4 != 440`) shows a tappable `"A4 = <hz> Hz"` badge opening Settings.
 - **4 Pitch Displays:** `Dial` (animated needle + ticks + tolerances + readout + hint), `Strobe` (smooth velocity proportional to `cents`, `strobe_still`/`strobe_left`/`strobe_right` hints), `Field` (full-field color + horizontal level bar), `Trace` (240-hop scrolling cents graph with tolerance band).
-- **Controls & Secondary Screens:** `Headstock` peg strip (tap = Pick string, long-press = play reference tone, left-handed flip, `allDone` banner + "Tune again"), Tuning picker sheet (Instrument tabs + Recent + Presets + Custom tunings), Custom tuning editor (4–12 / 4–6 / 4 strings, +/- semitones, play string, save), Reference tones sheet, Settings sheet.
+- **Controls & Secondary Screens:** `Headstock` peg strip (tap = Pick string, long-press = play reference tone, left-handed flip, `allDone` banner + "Tune again"), Tuning picker modal sheet (`TuningsSheet`: Instrument tabs + Recent + Presets + Custom tunings), Custom tuning editor (4–12 / 4–6 / 4 strings, +/- semitones, play string, save), Reference tones screen (full-screen push/route), Settings screen (full-screen push/route). Only `TuningsSheet` is presented as a modal sheet.
 - **Reduced Motion & Accessibility:** Respect system Reduce Motion; full RTL support while keeping musical note readout and pitch graphs left-to-right (`LTR`).
 
 ### Platform Specifics
@@ -110,3 +110,12 @@
 - **Android:** `AudioRecord` prefers `MediaRecorder.AudioSource.VOICE_RECOGNITION` with `MIC` fallback and explicitly disables AGC/NS/AEC; persists settings via `DataStore`; native `LocalView.current.keepScreenOn`; Jetpack Compose M3 + native `res/values*/strings*.xml`.
 - **iOS:** `AVAudioSession` (`.playAndRecord`, `.measurement`, `.defaultToSpeaker`); `AVAudioEngine` input tap using a pre-allocated lock-free ring buffer (zero real-time thread allocations) + `AVAudioPlayerNode` for reference tones; `UserDefaults` persistence; `UIApplication.shared.isIdleTimerDisabled`; `SwiftUI` + `PlainOssUI` (`iOS 17+` with iOS 26 Liquid Glass).
   - Smooth 120 Hz needle/level bar animation (`Animatable` `Shape`/view transform or `TimelineView` spring) and incremental `Strobe` phase integration (`phase += clampedCents * 1.1 * dt`).
+
+### Intentional Platform Exceptions & Legacy Notes
+
+- **iPad Studio Dual-View Rack:** On iOS canvases with `width >= 660 && height >= 620`, `TunerView` renders a dual-view studio layout with the primary pitch meter, stability trace, quick tuning chips, mode picker, and expanded headstock/rack cards simultaneously.
+- **iPad haptics:** `set_haptics` is hidden in Settings on iPad (no Taptic Engine).
+- **Nullable initial `MicAccess?`:** On iOS, microphone permission state starts as `nil` (`MicAccess?`) while the initial status is resolved asynchronously, avoiding a premature permission banner flash.
+- **`TuningsSheet` presentation:** iOS presents `TuningsSheet` with `[.medium, .large]` detents and a toolbar **Done** button (Android uses `ModalBottomSheet` with `skipPartiallyExpanded = true` and scrim/swipe dismissal).
+- **No deep links:** Neither platform registers custom URL schemes or App Links/Universal Links.
+- **Unused legacy fields:** Legacy onboarding/navigation fields (`onboarded`, `CompleteOnboarding`, `returnTo`) remain unused under the zero-docs first-open flow.

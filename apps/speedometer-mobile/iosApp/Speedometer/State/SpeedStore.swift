@@ -26,6 +26,7 @@ public final class SpeedStore {
     private var lastChimes = 0
     private var lastSavedOdometerM = 0.0
     private var tickTask: Task<Void, Never>?
+    private let ioQueue = DispatchQueue(label: "speedometer.io", qos: .utility)
     private var isForeground = false
     private let isPreviewOrTest: Bool
 
@@ -95,7 +96,7 @@ public final class SpeedStore {
         tickTask = nil
         locationFeed.stopUpdating()
         UIApplication.shared.isIdleTimerDisabled = false
-        persistCheckpoint()
+        persistCheckpoint(synchronous: true)
         persistOdometerIfNeeded(force: true)
     }
 
@@ -174,7 +175,10 @@ public final class SpeedStore {
     public func endTrip() {
         let end = SpeedActions.endTrip(state, nowMs: nowMs(), nowEpochMs: IosLocationFeed.epochMs())
         applyState(end.state)
-        stores.writeActiveCheckpoint(nil)
+        let stores = self.stores
+        ioQueue.sync {
+            stores.writeActiveCheckpoint(nil)
+        }
         if let summary = end.summary {
             activeSummary = summary
             stores.writeFinishedSummary(summary)
@@ -184,8 +188,14 @@ public final class SpeedStore {
     public func saveActiveSummary() {
         guard let summary = activeSummary else { return }
         if prefs.saveHistory {
-            stores.saveTrip(summary)
-            trips = stores.loadTrips()
+            let id = stores.saveTrip(summary)
+            var next = trips
+            next.append(StoredTrip(id: id, summary: summary))
+            next.sort { (Int64($0.id) ?? 0) > (Int64($1.id) ?? 0) }
+            if next.count > SpeedStores.maxTrips {
+                next.removeLast(next.count - SpeedStores.maxTrips)
+            }
+            trips = next
         }
         dismissActiveSummary()
     }
@@ -197,7 +207,7 @@ public final class SpeedStore {
 
     public func deleteTrip(id: String) {
         stores.deleteTrip(id: id)
-        trips = stores.loadTrips()
+        trips.removeAll { $0.id == id }
     }
 
     public func deleteAllTrips() {
@@ -241,7 +251,7 @@ public final class SpeedStore {
                 self.applyState(SpeedActions.onTick(self.state, nowMs: IosLocationFeed.uptimeMs()))
                 tickCount += 1
                 if tickCount % 15 == 0 {
-                    self.persistCheckpoint()
+                    self.persistCheckpoint(synchronous: false)
                 }
             }
         }
@@ -259,13 +269,20 @@ public final class SpeedStore {
         }
     }
 
-    private func persistCheckpoint() {
+    private func persistCheckpoint(synchronous: Bool = true) {
         guard !isPreviewOrTest else { return }
-        if state.trip.status != .idle {
-            let ckpt = SpeedActions.checkpoint(state, nowMs: nowMs(), nowEpochMs: IosLocationFeed.epochMs())
-            stores.writeActiveCheckpoint(ckpt)
+        let ckpt: TripCheckpoint? = state.trip.status != .idle
+            ? SpeedActions.checkpoint(state, nowMs: nowMs(), nowEpochMs: IosLocationFeed.epochMs())
+            : nil
+        let stores = self.stores
+        if synchronous {
+            ioQueue.sync {
+                stores.writeActiveCheckpoint(ckpt)
+            }
         } else {
-            stores.writeActiveCheckpoint(nil)
+            ioQueue.async {
+                stores.writeActiveCheckpoint(ckpt)
+            }
         }
     }
 

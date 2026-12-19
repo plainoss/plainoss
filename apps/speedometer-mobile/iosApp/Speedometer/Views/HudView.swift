@@ -16,6 +16,7 @@ struct HudView: View {
     @State private var flipToast: String?
     @State private var toastTask: Task<Void, Never>?
     @State private var controlsTask: Task<Void, Never>?
+    @State private var hintTask: Task<Void, Never>?
 
     private var state: SpeedState { store.state }
     private var speedText: String {
@@ -144,8 +145,10 @@ struct HudView: View {
             if !store.prefs.hudHintSeen {
                 store.prefs.hudHintSeen = true
                 showHint = true
-                Task { @MainActor in
+                hintTask?.cancel()
+                hintTask = Task { @MainActor in
                     try? await Task.sleep(for: .seconds(4.0))
+                    guard !Task.isCancelled else { return }
                     withAnimation { showHint = false }
                 }
             }
@@ -165,6 +168,7 @@ struct HudView: View {
         .onDisappear {
             toastTask?.cancel()
             controlsTask?.cancel()
+            hintTask?.cancel()
             UIApplication.shared.isIdleTimerDisabled = store.prefs.keepScreenOn
             restoreBrightness()
         }
@@ -172,8 +176,9 @@ struct HudView: View {
     }
 
     private var hudSpeedBar: some View {
-        let fraction = state.displaySpeedMps.map { scale.fraction($0) } ?? 0.0
-        let limitFrac = state.settings.limitMps.map { scale.fraction($0) }
+        let currentScale = scale
+        let fraction = state.displaySpeedMps.map { currentScale.fraction($0) } ?? 0.0
+        let limitFrac = state.settings.limitMps.map { currentScale.fraction($0) }
         let barColor: Color = (state.alert.over && !state.dimmed)
             ? palette.red
             : (state.dimmed ? palette.dim : palette.amber)

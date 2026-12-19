@@ -88,27 +88,32 @@ struct TapeGaugeView: View {
                             }
                         }
 
+                        var majorPath = Path()
+                        var minorPath = Path()
+                        let labelFont = Font.system(.callout, weight: .semibold).monospacedDigit()
+
                         for v in startInt...endInt {
                             let x = midX + (Double(v) - centerVal) * pxPerUnit
                             guard x >= -20, x <= size.width + 20 else { continue }
                             let isMajor = v % 10 == 0
                             let isMid = v % 5 == 0
                             let tickH: CGFloat = isMajor ? 28 : (isMid ? 18 : 10)
-                            var tick = Path()
-                            tick.move(to: CGPoint(x: x, y: size.height - tickH))
-                            tick.addLine(to: CGPoint(x: x, y: size.height))
-                            context.stroke(
-                                tick,
-                                with: .color(isMajor ? palette.ink : palette.muted.opacity(0.55)),
-                                lineWidth: isMajor ? 2.2 : 1.1
-                            )
+                            let p1 = CGPoint(x: x, y: size.height - tickH)
+                            let p2 = CGPoint(x: x, y: size.height)
                             if isMajor {
+                                majorPath.move(to: p1)
+                                majorPath.addLine(to: p2)
                                 let label = Text("\(v)")
-                                    .font(.system(.callout, weight: .semibold).monospacedDigit())
+                                    .font(labelFont)
                                     .foregroundStyle(limitInUnit.map { Double(v) >= $0 } == true ? palette.red : palette.ink)
                                 context.draw(label, at: CGPoint(x: x, y: 28), anchor: .center)
+                            } else {
+                                minorPath.move(to: p1)
+                                minorPath.addLine(to: p2)
                             }
                         }
+                        context.stroke(minorPath, with: .color(palette.muted.opacity(0.55)), lineWidth: 1.1)
+                        context.stroke(majorPath, with: .color(palette.ink), lineWidth: 2.2)
 
                         // Center cursor line
                         var cursor = Path()

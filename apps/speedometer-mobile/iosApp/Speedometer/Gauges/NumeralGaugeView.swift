@@ -20,15 +20,12 @@ struct NumeralGaugeView: View {
         return palette.ink
     }
 
-    private var scale: GaugeScale {
-        GaugeScale.forSpeeds(
+    var body: some View {
+        let scale = GaugeScale.forSpeeds(
             unit: state.settings.unit,
             recentMaxMps: max(state.recent.peakMps, state.tripStats.maxMps),
             limitMps: state.settings.limitMps
         )
-    }
-
-    var body: some View {
         GeometryReader { geo in
             let maxSize = min(geo.size.width * 0.62, geo.size.height * 0.56)
             VStack(spacing: 16) {
@@ -73,7 +70,7 @@ struct NumeralGaugeView: View {
                 Button {
                     (onTapLimit ?? onLongPressSpeed)()
                 } label: {
-                    limitBar
+                    limitBar(scale: scale)
                         .contentShape(Rectangle())
                         .frame(minHeight: 44)
                 }
@@ -92,7 +89,7 @@ struct NumeralGaugeView: View {
         }
     }
 
-    private var limitBar: some View {
+    private func limitBar(scale: GaugeScale) -> some View {
         let fraction = state.displaySpeedMps.map { scale.fraction($0) } ?? 0.0
         let limitFrac = state.settings.limitMps.map { scale.fraction($0) }
         let barColor: Color = (state.alert.over && !state.dimmed)

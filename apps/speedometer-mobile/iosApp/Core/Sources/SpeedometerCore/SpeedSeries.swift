@@ -52,7 +52,7 @@ public struct SpeedSeries: Sendable, Equatable {
         self.points = points
     }
 
-    public var peakMps: Double { points.map(\.maxMps).max() ?? 0.0 }
+    public var peakMps: Double { points.max(by: { $0.maxMps < $1.maxMps })?.maxMps ?? 0.0 }
 
     public func add(elapsedMs: Int64, mps: Double) -> SpeedSeries {
         let offset = elapsedMs - originMs

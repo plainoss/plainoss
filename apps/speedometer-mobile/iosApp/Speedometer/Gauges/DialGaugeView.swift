@@ -9,22 +9,6 @@ struct DialGaugeView: View {
     @Environment(\.speedPalette) private var palette
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private var scale: GaugeScale {
-        GaugeScale.forSpeeds(
-            unit: state.settings.unit,
-            recentMaxMps: max(state.recent.peakMps, state.tripStats.maxMps),
-            limitMps: state.settings.limitMps
-        )
-    }
-
-    private var fraction: Double {
-        state.displaySpeedMps.map { scale.fraction($0) } ?? 0.0
-    }
-
-    private var limitFraction: Double? {
-        state.settings.limitMps.map { scale.fraction($0) }
-    }
-
     private var speedText: String {
         state.displaySpeed.map(String.init) ?? SpeedFormatting.blank
     }
@@ -36,6 +20,15 @@ struct DialGaugeView: View {
     }
 
     var body: some View {
+        let scale = GaugeScale.forSpeeds(
+            unit: state.settings.unit,
+            recentMaxMps: max(state.recent.peakMps, state.tripStats.maxMps),
+            limitMps: state.settings.limitMps
+        )
+        let fraction = state.displaySpeedMps.map { scale.fraction($0) } ?? 0.0
+        let limitFraction = state.settings.limitMps.map { scale.fraction($0) }
+        let accent = accentColor
+
         GeometryReader { geo in
             let diameter = min(geo.size.width * 0.88, geo.size.height * 0.84)
             let center = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2)
@@ -57,7 +50,7 @@ struct DialGaugeView: View {
                     if fraction > 0.001 {
                         var activePath = Path()
                         activePath.addArc(center: c, radius: arcR, startAngle: startAngle, endAngle: .degrees(135 + sweep * fraction), clockwise: false)
-                        context.stroke(activePath, with: .color(accentColor), style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                        context.stroke(activePath, with: .color(accent), style: StrokeStyle(lineWidth: 10, lineCap: .round))
                     }
 
                     // Limit zone marker
@@ -75,30 +68,42 @@ struct DialGaugeView: View {
                         context.stroke(tick, with: .color(palette.red), style: StrokeStyle(lineWidth: 3, lineCap: .round))
                     }
 
-                    // Ticks & labels
-                    for tick in scale.ticks {
-                        let f = Double(tick.value) / Double(scale.fullScale)
+                    // Ticks & labels (batched paths, zero tick-array allocation)
+                    var majorPath = Path()
+                    var minorPath = Path()
+                    let fullScaleD = Double(scale.fullScale)
+                    let outer = arcR - 12
+                    let majorInner = arcR - 26
+                    let minorInner = arcR - 19
+                    let labelR = arcR - max(42, radius * 0.165)
+                    let labelFont = Font.system(size: max(11, radius * 0.085), weight: .semibold).monospacedDigit()
+
+                    for value in stride(from: 0, through: scale.fullScale, by: scale.minorStep) {
+                        let f = Double(value) / fullScaleD
                         let rad = (135 + sweep * f) * .pi / 180.0
-                        let outer = arcR - 12
-                        let inner = tick.major ? arcR - 26 : arcR - 19
-                        let p1 = CGPoint(x: c.x + cos(rad) * inner, y: c.y + sin(rad) * inner)
-                        let p2 = CGPoint(x: c.x + cos(rad) * outer, y: c.y + sin(rad) * outer)
-                        var line = Path()
-                        line.move(to: p1); line.addLine(to: p2)
-                        context.stroke(
-                            line,
-                            with: .color(tick.major ? palette.ink.opacity(0.85) : palette.muted.opacity(0.45)),
-                            lineWidth: tick.major ? 2.5 : 1.2
-                        )
-                        if tick.labelled {
-                            let lr = arcR - max(42, radius * 0.165)
-                            let lp = CGPoint(x: c.x + cos(rad) * lr, y: c.y + sin(rad) * lr)
-                            let text = Text("\(tick.value)")
-                                .font(.system(size: max(11, radius * 0.085), weight: .semibold).monospacedDigit())
+                        let cosR = cos(rad)
+                        let sinR = sin(rad)
+                        let isMajor = value % scale.majorStep == 0
+                        let inner = isMajor ? majorInner : minorInner
+                        let p1 = CGPoint(x: c.x + cosR * inner, y: c.y + sinR * inner)
+                        let p2 = CGPoint(x: c.x + cosR * outer, y: c.y + sinR * outer)
+                        if isMajor {
+                            majorPath.move(to: p1)
+                            majorPath.addLine(to: p2)
+                        } else {
+                            minorPath.move(to: p1)
+                            minorPath.addLine(to: p2)
+                        }
+                        if value % scale.labelStep == 0 {
+                            let lp = CGPoint(x: c.x + cosR * labelR, y: c.y + sinR * labelR)
+                            let text = Text("\(value)")
+                                .font(labelFont)
                                 .foregroundStyle(palette.muted)
                             context.draw(text, at: lp, anchor: .center)
                         }
                     }
+                    context.stroke(minorPath, with: .color(palette.muted.opacity(0.45)), lineWidth: 1.2)
+                    context.stroke(majorPath, with: .color(palette.ink.opacity(0.85)), lineWidth: 2.5)
 
                     // Needle
                     let needleRad = (135 + sweep * fraction) * .pi / 180.0
@@ -107,7 +112,7 @@ struct DialGaugeView: View {
                     var needle = Path()
                     needle.move(to: tail)
                     needle.addLine(to: tip)
-                    context.stroke(needle, with: .color(accentColor), style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                    context.stroke(needle, with: .color(accent), style: StrokeStyle(lineWidth: 4, lineCap: .round))
                 }
                 .animation(reduceMotion ? nil : .easeOut(duration: 0.25), value: fraction)
 

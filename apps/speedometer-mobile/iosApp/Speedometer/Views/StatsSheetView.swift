@@ -3,6 +3,8 @@ import SpeedometerCore
 import UIKit
 
 struct StatsSheetView: View {
+    private static let resetHaptic = UIImpactFeedbackGenerator(style: .medium)
+
     let store: SpeedStore
     var onHistory: (() -> Void)? = nil
     var onSettings: (() -> Void)? = nil
@@ -46,7 +48,7 @@ struct StatsSheetView: View {
                             hint: L10n.string("stats_max_hold", default: "Max · hold")
                         )
                         .onLongPressGesture {
-                            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                            Self.resetHaptic.impactOccurred()
                             store.resetMax()
                         }
 
@@ -171,7 +173,8 @@ struct StatsSheetView: View {
 
     private var sparklineCard: some View {
         let points = state.recent.points
-        let peak = max(state.recent.peakMps, state.settings.limitMps ?? 0.0, 10.0)
+        let recentPeak = state.recent.peakMps
+        let peak = max(recentPeak, state.settings.limitMps ?? 0.0, 10.0)
         return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Text(L10n.string("stats_last_90s", default: "Last 90 seconds"))
@@ -186,7 +189,7 @@ struct StatsSheetView: View {
                         .foregroundStyle(palette.red.opacity(0.85))
                 }
                 Spacer()
-                Text("\(unit.display(state.recent.peakMps)) \(SpeedFormatting.unitSymbol(unit))")
+                Text("\(unit.display(recentPeak)) \(SpeedFormatting.unitSymbol(unit))")
                     .font(.caption.weight(.semibold).monospacedDigit())
                     .foregroundStyle(palette.amber)
             }

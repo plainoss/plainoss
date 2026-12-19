@@ -561,12 +561,13 @@ private final class SkyGlideDriver {
         let t = min(max(elapsed / Self.duration, 0.0), 1.0)
         let eased = t < 0.5 ? 2 * t * t : 1 - pow(-2 * t + 2, 2) / 2
         let at = fromMillis + Int64((Double(toMillis - fromMillis) * eased).rounded())
-        onUpdate?(at)
         if t >= 1.0 {
             let finish = onUpdate
             let target = toMillis
             cancel()
             finish?(target)
+        } else {
+            onUpdate?(at)
         }
     }
 

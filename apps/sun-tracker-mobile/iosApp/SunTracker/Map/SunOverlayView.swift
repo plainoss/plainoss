@@ -116,11 +116,14 @@ struct SunOverlayView: View {
         halo: Color,
         font: Font
     ) {
+        let center = pt(point)
+        let haloResolved = context.resolve(Text(text).font(font).foregroundStyle(halo.opacity(0.85)))
         let resolved = context.resolve(Text(text).font(font).foregroundStyle(color))
-        context.drawLayer { layer in
-            layer.addFilter(.shadow(color: halo, radius: 3, x: 0, y: 0))
-            layer.draw(resolved, at: pt(point), anchor: .center)
-        }
+        context.draw(haloResolved, at: CGPoint(x: center.x - 1, y: center.y - 1), anchor: .center)
+        context.draw(haloResolved, at: CGPoint(x: center.x + 1, y: center.y - 1), anchor: .center)
+        context.draw(haloResolved, at: CGPoint(x: center.x - 1, y: center.y + 1), anchor: .center)
+        context.draw(haloResolved, at: CGPoint(x: center.x + 1, y: center.y + 1), anchor: .center)
+        context.draw(resolved, at: center, anchor: .center)
     }
 
     private func drawCompassRing(

@@ -141,11 +141,13 @@ struct ArOverlayView: View {
         color: Color,
         font: Font
     ) {
+        let shadow = context.resolve(Text(text).font(font).foregroundStyle(.black.opacity(0.65)))
         let resolved = context.resolve(Text(text).font(font).foregroundStyle(color))
-        context.drawLayer { layer in
-            layer.addFilter(.shadow(color: .black.opacity(0.8), radius: 3, x: 0, y: 0))
-            layer.draw(resolved, at: point, anchor: .center)
-        }
+        context.draw(shadow, at: CGPoint(x: point.x - 1, y: point.y - 1), anchor: .center)
+        context.draw(shadow, at: CGPoint(x: point.x + 1, y: point.y - 1), anchor: .center)
+        context.draw(shadow, at: CGPoint(x: point.x - 1, y: point.y + 1), anchor: .center)
+        context.draw(shadow, at: CGPoint(x: point.x + 1, y: point.y + 1), anchor: .center)
+        context.draw(resolved, at: point, anchor: .center)
     }
 
     private func drawPaintedSky(

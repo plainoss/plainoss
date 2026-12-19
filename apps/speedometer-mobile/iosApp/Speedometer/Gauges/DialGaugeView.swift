@@ -114,7 +114,6 @@ struct DialGaugeView: View {
                     needle.addLine(to: tip)
                     context.stroke(needle, with: .color(accent), style: StrokeStyle(lineWidth: 4, lineCap: .round))
                 }
-                .animation(reduceMotion ? nil : .easeOut(duration: 0.25), value: fraction)
 
                 // Center digital readout
                 VStack(spacing: 4) {

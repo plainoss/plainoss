@@ -175,6 +175,9 @@ class TunerStore(
                     controller.stopTone()
                     navState.value = NavState(current = cur.returnTo, returnTo = TunerRoute.Tuner)
                 } else if (cur.current != TunerRoute.Tuner) {
+                    if (cur.current == TunerRoute.CustomTuning) {
+                        controller.stopTone()
+                    }
                     navState.value = NavState(current = TunerRoute.Tuner, returnTo = TunerRoute.Tuner)
                 }
             }

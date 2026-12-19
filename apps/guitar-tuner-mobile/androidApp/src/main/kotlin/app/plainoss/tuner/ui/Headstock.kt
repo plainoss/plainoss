@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -89,23 +91,39 @@ private fun ThreePlusThree(
         val ys = listOf(28.dp, 80.dp, 132.dp)
         fun sideX(left: Boolean) = if (left) pegX else w - pegX
         val bassLeft = !leftHanded
+        // Static headstock silhouette and nut cached separately from active/done string lines.
+        Spacer(
+            Modifier.fillMaxSize().drawWithCache {
+                val nutY = size.height - 8.dp.toPx()
+                val half = size.width * 0.13f
+                val mid = size.width / 2
+                val body = Path().apply {
+                    moveTo(mid - half * 0.85f, nutY)
+                    lineTo(mid - half * 1.05f, 44.dp.toPx())
+                    quadraticTo(mid - half * 1.1f, 4.dp.toPx(), mid, 2.dp.toPx())
+                    quadraticTo(mid + half * 1.1f, 4.dp.toPx(), mid + half * 1.05f, 44.dp.toPx())
+                    lineTo(mid + half * 0.85f, nutY)
+                    close()
+                }
+                val bodyFill = if (c.isDark) c.surface else c.surface2
+                val bodyStroke = Stroke(1.5.dp.toPx())
+                val nutL = mid - half * 0.7f
+                val nutR = mid + half * 0.7f
+                val nutPad = 4.dp.toPx()
+                val nutStroke = 5.dp.toPx()
+                onDrawBehind {
+                    drawPath(body, bodyFill)
+                    drawPath(body, c.track, style = bodyStroke)
+                    drawLine(Color(0xFFC9C2B0), Offset(nutL - nutPad, nutY), Offset(nutR + nutPad, nutY), nutStroke, cap = StrokeCap.Round)
+                }
+            },
+        )
         Canvas(Modifier.fillMaxSize()) {
             val nutY = size.height - 8.dp.toPx()
             val half = size.width * 0.13f
             val mid = size.width / 2
-            val body = Path().apply {
-                moveTo(mid - half * 0.85f, nutY)
-                lineTo(mid - half * 1.05f, 44.dp.toPx())
-                quadraticTo(mid - half * 1.1f, 4.dp.toPx(), mid, 2.dp.toPx())
-                quadraticTo(mid + half * 1.1f, 4.dp.toPx(), mid + half * 1.05f, 44.dp.toPx())
-                lineTo(mid + half * 0.85f, nutY)
-                close()
-            }
-            drawPath(body, if (c.isDark) c.surface else c.surface2)
-            drawPath(body, c.track, style = Stroke(1.5.dp.toPx()))
             val nutL = mid - half * 0.7f
             val nutR = mid + half * 0.7f
-            drawLine(Color(0xFFC9C2B0), Offset(nutL - 4.dp.toPx(), nutY), Offset(nutR + 4.dp.toPx(), nutY), 5.dp.toPx(), cap = StrokeCap.Round)
             fun drawString(index: Int, slot: Int, left: Boolean) {
                 val postX = if (left) mid - half * 0.75f else mid + half * 0.75f
                 val y = ys[slot].toPx()
@@ -145,9 +163,11 @@ private fun Peg(
     checkLeft: Boolean,
 ) {
     val c = LocalTunerColors.current
+    val reducedMotion = rememberReducedMotion()
     val isDone = done.getOrElse(index) { false }
     val isActive = index == active
-    val fill by animateColorAsState(if (isDone) c.tuned.copy(alpha = 0.22f).compositeOverSurface(c.surface2) else c.surface2, label = "peg")
+    val targetFill = if (isDone) c.tuned.copy(alpha = 0.22f).compositeOverSurface(c.surface2) else c.surface2
+    val fill = if (reducedMotion) targetFill else animateColorAsState(targetFill, label = "peg").value
     val midi = tuning.notes[index]
     val number = tuning.stringNumber(index)
     val description = if (isDone) stringResource(R.string.a11y_string_done, number, naming.name(midi))
@@ -177,14 +197,19 @@ private fun Peg(
             }
         }
         if (isDone) {
-            Canvas(Modifier.size(14.dp).offset(x = if (checkLeft) (-22).dp else 56.dp, y = 17.dp)) {
-                val p = Path().apply {
-                    moveTo(0f, size.height * 0.55f)
-                    lineTo(size.width * 0.38f, size.height * 0.9f)
-                    lineTo(size.width, size.height * 0.15f)
-                }
-                drawPath(p, c.tuned, style = Stroke(2.2.dp.toPx(), cap = StrokeCap.Round))
-            }
+            Spacer(
+                Modifier.size(14.dp).offset(x = if (checkLeft) (-22).dp else 56.dp, y = 17.dp).drawWithCache {
+                    val p = Path().apply {
+                        moveTo(0f, size.height * 0.55f)
+                        lineTo(size.width * 0.38f, size.height * 0.9f)
+                        lineTo(size.width, size.height * 0.15f)
+                    }
+                    val stroke = Stroke(2.2.dp.toPx(), cap = StrokeCap.Round)
+                    onDrawBehind {
+                        drawPath(p, c.tuned, style = stroke)
+                    }
+                },
+            )
         }
     }
 }
@@ -249,17 +274,22 @@ private fun PegRow(
                         Text("$number", color = c.muted, fontSize = 10.sp)
                     }
                     if (isDone) {
-                        Canvas(Modifier.align(Alignment.TopEnd).size(18.dp)) {
-                            val pad = 5.dp.toPx()
-                            val w = size.width - 2 * pad
-                            val h = size.height - 2 * pad
-                            val p = Path().apply {
-                                moveTo(pad, pad + h * 0.55f)
-                                lineTo(pad + w * 0.38f, pad + h * 0.9f)
-                                lineTo(pad + w, pad + h * 0.15f)
-                            }
-                            drawPath(p, c.tuned, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round))
-                        }
+                        Spacer(
+                            Modifier.align(Alignment.TopEnd).size(18.dp).drawWithCache {
+                                val pad = 5.dp.toPx()
+                                val w = size.width - 2 * pad
+                                val h = size.height - 2 * pad
+                                val p = Path().apply {
+                                    moveTo(pad, pad + h * 0.55f)
+                                    lineTo(pad + w * 0.38f, pad + h * 0.9f)
+                                    lineTo(pad + w, pad + h * 0.15f)
+                                }
+                                val stroke = Stroke(2.dp.toPx(), cap = StrokeCap.Round)
+                                onDrawBehind {
+                                    drawPath(p, c.tuned, style = stroke)
+                                }
+                            },
+                        )
                     }
                 }
             }

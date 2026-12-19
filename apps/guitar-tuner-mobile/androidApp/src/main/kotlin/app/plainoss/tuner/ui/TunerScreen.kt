@@ -146,7 +146,9 @@ internal fun TunerScreen(
     val flash = remember { Animatable(0f) }
     var lastLock by rememberSaveable { mutableIntStateOf(state.lockCount) }
     LaunchedEffect(state.lockCount, reducedMotion) {
-        if (state.lockCount > lastLock && !reducedMotion) {
+        if (reducedMotion) {
+            flash.snapTo(0f)
+        } else if (state.lockCount > lastLock) {
             flash.snapTo(1f)
             flash.animateTo(0f, tween(450))
         }
@@ -384,7 +386,7 @@ private fun A4Badge(a4: Int, onClick: () -> Unit) {
 private fun TuningChip(tuning: Tuning, settings: TunerSettings, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val c = LocalTunerColors.current
     Row(
-        modifier.defaultMinSize(minHeight = 44.dp)
+        modifier.defaultMinSize(minHeight = 48.dp)
             .clip(RoundedCornerShape(50))
             .background(c.surface)
             .then(if (!c.isDark) Modifier.border(1.dp, c.track.copy(alpha = 0.4f), RoundedCornerShape(50)) else Modifier)
@@ -484,10 +486,12 @@ private fun TuningsSheet(
                     Row(Modifier.horizontalScroll(rememberScrollState()).padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         recent.forEach { t ->
                             Column(
-                                Modifier.clip(RoundedCornerShape(14.dp))
+                                Modifier.heightIn(min = 48.dp)
+                                    .clip(RoundedCornerShape(14.dp))
                                     .background(c.surface2)
                                     .clickable(role = Role.Button) { onPick(t) }
                                     .padding(horizontal = 14.dp, vertical = 9.dp),
+                                verticalArrangement = Arrangement.Center,
                             ) {
                                 Text(tuningName(t), color = c.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                                 Text(t.notes.joinToString(" ") { naming.letter(NoteName.of(it).pitchClass) }, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = c.muted)
@@ -552,6 +556,7 @@ private fun TuningRow(t: Tuning, selected: Boolean, naming: NoteNaming, onPick: 
     val c = LocalTunerColors.current
     Row(
         Modifier.fillMaxWidth()
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(if (selected) c.surface2 else c.surface)
             .clickable(role = Role.RadioButton, onClick = { onPick(t) })
@@ -592,6 +597,6 @@ private fun DoneBanner(tuning: Tuning, a4: Int, onAgain: () -> Unit) {
             Text(pluralStringResource(R.plurals.done_title, tuning.strings, tuning.strings), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = c.onSurface)
             Text(stringResource(R.string.done_subtitle, tuningName(tuning), a4), color = c.muted, fontSize = 12.sp)
         }
-        TextButton(onClick = onAgain) { Text(stringResource(R.string.tune_again)) }
+        TextButton(onClick = onAgain, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.tune_again)) }
     }
 }

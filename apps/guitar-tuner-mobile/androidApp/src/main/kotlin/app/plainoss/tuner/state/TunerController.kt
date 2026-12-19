@@ -15,6 +15,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlin.concurrent.Volatile
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -73,6 +74,7 @@ class TunerController(
     val loaded: StateFlow<Boolean> = _loaded.asStateFlow()
 
     private var listenJob: Job? = null
+    private var toneJob: Job? = null
 
     /**
      * Until this time the microphone hears the app's own reference tone or lock blip; readings
@@ -168,11 +170,13 @@ class TunerController(
         if (listenJob?.isActive == true) stoppedAtMs = nowMs()
         listenJob?.cancel()
         listenJob = null
-        tones.stop()
+        stopTone()
     }
 
     /** Stops any currently ringing reference tone without interrupting mic listening. */
     fun stopTone() {
+        toneJob?.cancel()
+        toneJob = null
         tones.stop()
     }
 
@@ -216,12 +220,14 @@ class TunerController(
     fun playNote(midi: Int) {
         val s = _settings.value
         val hz = Pitches.hz(midi, s.a4.toDouble())
-        scope.launch(dspDispatcher) {
+        toneJob?.cancel()
+        toneJob = scope.launch(dspDispatcher) {
             val seconds = if (s.tone == ToneKind.Pluck) 3.0 else 2.5
             val samples = when (s.tone) {
                 ToneKind.Pluck -> ToneSynth.pluck(hz, tones.sampleRate, seconds)
                 ToneKind.Sine -> ToneSynth.sine(hz, tones.sampleRate, seconds)
             }
+            ensureActive()
             playMuted(samples, seconds)
         }
     }
@@ -229,7 +235,12 @@ class TunerController(
     /** Short confirmation blip when a string locks, if enabled. */
     fun playLockSound() {
         if (!_settings.value.lockSound) return
-        scope.launch(dspDispatcher) { playMuted(ToneSynth.sine(1760.0, tones.sampleRate, 0.09), 0.09) }
+        toneJob?.cancel()
+        toneJob = scope.launch(dspDispatcher) {
+            val samples = ToneSynth.sine(1760.0, tones.sampleRate, 0.09)
+            ensureActive()
+            playMuted(samples, 0.09)
+        }
     }
 
     private fun playMuted(samples: FloatArray, seconds: Double) {

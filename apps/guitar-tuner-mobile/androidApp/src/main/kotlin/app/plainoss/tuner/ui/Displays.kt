@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -32,10 +33,14 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -172,6 +177,13 @@ internal fun Hint(text: String, color: Color, modifier: Modifier = Modifier, sty
 private const val HINT_MIN_SP = 11f
 private const val HINT_LINE = 1.25f
 
+private val DIAL_TICKS = ((-50..-15 step 5) + (-10..10) + (15..50 step 5)).toIntArray()
+private val DIAL_LABELS = arrayOf(-50 to "−50", -10 to "−10", 10 to "+10", 50 to "+50")
+private val DIAL_ACCIDENTALS = arrayOf(-1 to "♭", 1 to "♯")
+private val STROBE_BAND_WIDTHS_DP = floatArrayOf(10f, 20f, 40f)
+private val TRACE_GRID_VALUES = intArrayOf(-50, -25, 0, 25, 50)
+private val TRACE_GRID_LABELS = arrayOf("−50", "−25", "0", "+25", "+50")
+
 private fun Modifier.describe(m: DisplayModel) = clearAndSetSemantics {
     contentDescription = m.description
     liveRegion = LiveRegionMode.Polite
@@ -189,65 +201,110 @@ fun DialDisplay(m: DisplayModel, modifier: Modifier = Modifier) {
     } else {
         animateFloatAsState(target, spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow), label = "needle").value
     }
-    val labelStyle = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = c.muted)
+    val labelStyle = remember(c.muted) { TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = c.muted) }
+    val accidentalStyle = remember(c.muted) { TextStyle(fontFamily = FontFamily.Monospace, fontSize = 16.sp, color = c.muted) }
+    val measurer = rememberTextMeasurer()
+    val labelLayouts = remember(measurer, labelStyle) {
+        DIAL_LABELS.map { (cents, text) -> cents to measurer.measure(text, labelStyle) }
+    }
+    val accidentalLayouts = remember(measurer, accidentalStyle) {
+        DIAL_ACCIDENTALS.map { (side, text) -> side to measurer.measure(text, accidentalStyle) }
+    }
     Column(modifier.describe(m), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         LtrContent { NoteReadout(m.reading, m.naming, color, size = if (m.compact) 64f else 96f) }
         // Takes up to its preferred height but shrinks so the readout and hint stay visible.
         LtrContent {
-            val measurer = rememberTextMeasurer()
-            Canvas(
+            Box(
                 Modifier.weight(1f, fill = false)
                     .fillMaxWidth()
                     .widthIn(max = 360.dp)
                     .height(if (m.compact) 130.dp else 176.dp)
                     .padding(horizontal = 12.dp),
             ) {
-                val cx = size.width / 2
-                val cy = size.height - 14.dp.toPx()
-                val r = minOf(size.width / 2 - 28.dp.toPx(), size.height - 38.dp.toPx())
-                if (r <= 24.dp.toPx()) return@Canvas
-                fun polar(cents: Float, radius: Float): Offset {
-                    val a = TunerDisplayMath.dialAngle(cents) * PI.toFloat() / 180f
-                    return Offset(cx + radius * sin(a), cy - radius * cos(a))
-                }
-                val tol = m.toleranceCents.toFloat()
-                val tolDeg = TunerDisplayMath.dialAngle(tol)
-                drawArc(
-                    c.tuned.copy(alpha = 0.38f),
-                    startAngle = -90f - tolDeg,
-                    sweepAngle = 2 * tolDeg,
-                    useCenter = false,
-                    topLeft = Offset(cx - r - 5.dp.toPx(), cy - r - 5.dp.toPx()),
-                    size = Size(2 * (r + 5.dp.toPx()), 2 * (r + 5.dp.toPx())),
-                    style = Stroke(6.dp.toPx(), cap = StrokeCap.Round),
+                // Static dial face cached separately so only the needle redraws per audio tick.
+                Spacer(
+                    Modifier.fillMaxSize().drawWithCache {
+                        val cx = size.width / 2
+                        val cy = size.height - 14.dp.toPx()
+                        val r = minOf(size.width / 2 - 28.dp.toPx(), size.height - 38.dp.toPx())
+                        if (r <= 24.dp.toPx()) {
+                            return@drawWithCache onDrawBehind {}
+                        }
+                        fun polar(cents: Float, radius: Float): Offset {
+                            val a = TunerDisplayMath.dialAngle(cents) * PI.toFloat() / 180f
+                            return Offset(cx + radius * sin(a), cy - radius * cos(a))
+                        }
+                        val tolDeg = TunerDisplayMath.dialAngle(m.toleranceCents.toFloat())
+                        val arcTopLeft = Offset(cx - r - 5.dp.toPx(), cy - r - 5.dp.toPx())
+                        val arcSize = Size(2 * (r + 5.dp.toPx()), 2 * (r + 5.dp.toPx()))
+                        val arcStroke = Stroke(6.dp.toPx(), cap = StrokeCap.Round)
+                        val arcColor = c.tuned.copy(alpha = 0.38f)
+                        val majorLen = 18.dp.toPx()
+                        val midLen = 11.dp.toPx()
+                        val minorLen = 6.dp.toPx()
+                        val majorW = 2.dp.toPx()
+                        val minorW = 1.5.dp.toPx()
+                        val tickCount = DIAL_TICKS.size
+                        val tickStarts = Array(tickCount) { Offset.Zero }
+                        val tickEnds = Array(tickCount) { Offset.Zero }
+                        val tickMajor = BooleanArray(tickCount)
+                        for (i in 0 until tickCount) {
+                            val t = DIAL_TICKS[i]
+                            val major = abs(t) == 0 || abs(t) == 10 || abs(t) == 50
+                            val inner = r - when {
+                                major -> majorLen
+                                t % 5 == 0 -> midLen
+                                else -> minorLen
+                            }
+                            tickStarts[i] = polar(t.toFloat(), r)
+                            tickEnds[i] = polar(t.toFloat(), inner)
+                            tickMajor[i] = major
+                        }
+                        val labelRadius = r + 18.dp.toPx()
+                        val labelPositions = labelLayouts.map { (cents, layout) ->
+                            val p = polar(cents.toFloat(), labelRadius)
+                            layout to Offset(p.x - layout.size.width / 2, p.y - layout.size.height / 2)
+                        }
+                        val endRad = 70f * PI.toFloat() / 180f
+                        val endRadius = r + 2.dp.toPx()
+                        val accidentalPositions = accidentalLayouts.map { (side, layout) ->
+                            val px = cx + side * endRadius * sin(endRad)
+                            val py = cy - endRadius * cos(endRad)
+                            layout to Offset(px - layout.size.width / 2, py - layout.size.height / 2)
+                        }
+                        onDrawBehind {
+                            drawArc(
+                                arcColor,
+                                startAngle = -90f - tolDeg,
+                                sweepAngle = 2 * tolDeg,
+                                useCenter = false,
+                                topLeft = arcTopLeft,
+                                size = arcSize,
+                                style = arcStroke,
+                            )
+                            for (i in 0 until tickCount) {
+                                val major = tickMajor[i]
+                                drawLine(if (major) c.muted else c.track, tickStarts[i], tickEnds[i], if (major) majorW else minorW)
+                            }
+                            for ((layout, pos) in labelPositions) {
+                                drawText(layout, topLeft = pos)
+                            }
+                            for ((layout, pos) in accidentalPositions) {
+                                drawText(layout, topLeft = pos)
+                            }
+                        }
+                    },
                 )
-                val ticks = (-50..-15 step 5) + (-10..10) + (15..50 step 5)
-                for (t in ticks) {
-                    val major = abs(t) == 0 || abs(t) == 10 || abs(t) == 50
-                    val inner = r - when {
-                        major -> 18.dp.toPx()
-                        t % 5 == 0 -> 11.dp.toPx()
-                        else -> 6.dp.toPx()
+                Canvas(Modifier.fillMaxSize()) {
+                    val cx = size.width / 2
+                    val cy = size.height - 14.dp.toPx()
+                    val r = minOf(size.width / 2 - 28.dp.toPx(), size.height - 38.dp.toPx())
+                    if (r <= 24.dp.toPx()) return@Canvas
+                    rotate(angle, pivot = Offset(cx, cy)) {
+                        drawLine(color, Offset(cx, cy), Offset(cx, cy - r + 4.dp.toPx()), 3.5.dp.toPx(), cap = StrokeCap.Round)
                     }
-                    drawLine(if (major) c.muted else c.track, polar(t.toFloat(), r), polar(t.toFloat(), inner), if (major) 2.dp.toPx() else 1.5.dp.toPx())
+                    drawCircle(color, 7.dp.toPx(), Offset(cx, cy))
                 }
-                listOf(-50 to "−50", -10 to "−10", 10 to "+10", 50 to "+50").forEach { (t, label) ->
-                    val layout = measurer.measure(label, labelStyle)
-                    val p = polar(t.toFloat(), r + 18.dp.toPx())
-                    drawText(layout, topLeft = Offset(p.x - layout.size.width / 2, p.y - layout.size.height / 2))
-                }
-                val endRad = 70f * PI.toFloat() / 180f
-                val endRadius = r + 2.dp.toPx()
-                listOf(-1 to "♭", 1 to "♯").forEach { (side, label) ->
-                    val layout = measurer.measure(label, labelStyle.copy(fontSize = 16.sp))
-                    val px = cx + side * endRadius * sin(endRad)
-                    val py = cy - endRadius * cos(endRad)
-                    drawText(layout, topLeft = Offset(px - layout.size.width / 2, py - layout.size.height / 2))
-                }
-                rotate(angle, pivot = Offset(cx, cy)) {
-                    drawLine(color, Offset(cx, cy), Offset(cx, cy - r + 4.dp.toPx()), 3.5.dp.toPx(), cap = StrokeCap.Round)
-                }
-                drawCircle(color, 7.dp.toPx(), Offset(cx, cy))
             }
         }
         LtrContent { Readout(m, color) }
@@ -266,6 +323,7 @@ fun StrobeDisplay(m: DisplayModel, modifier: Modifier = Modifier) {
     val color = animatedStateColor(m.reading.state, reducedMotion)
     val latest by rememberUpdatedState(m.reading)
     val phase = remember { mutableFloatStateOf(0f) }
+    val stripePath = remember { Path() }
     // Animate only while there is sound; a silent strobe stands still and costs no frames.
     LaunchedEffect(m.reading.hasSignal, reducedMotion) {
         if (!m.reading.hasSignal || reducedMotion) return@LaunchedEffect
@@ -295,15 +353,24 @@ fun StrobeDisplay(m: DisplayModel, modifier: Modifier = Modifier) {
                 drawRect(c.surface)
                 val alpha = if (m.reading.hasSignal) 0.95f else 0.18f
                 val bandH = size.height / 3
-                listOf(10.dp.toPx(), 20.dp.toPx(), 40.dp.toPx()).forEachIndexed { i, w ->
+                val bandPad = 6.dp.toPx()
+                val rectH = bandH - 2 * bandPad
+                val currentPhase = phase.floatValue
+                stripePath.reset()
+                for (i in STROBE_BAND_WIDTHS_DP.indices) {
+                    val w = STROBE_BAND_WIDTHS_DP[i].dp.toPx()
+                    val period = 2f * w
                     val speedMul = 1 shl i
-                    val shift = ((phase.floatValue * speedMul).dp.toPx()) % (2 * w)
-                    var x = -2 * w + shift
+                    val shift = ((currentPhase * speedMul).dp.toPx()) % period
+                    val top = i * bandH + bandPad
+                    val bottom = top + rectH
+                    var x = -period + shift
                     while (x < size.width + w) {
-                        drawRect(color.copy(alpha = alpha), Offset(x, i * bandH + 6.dp.toPx()), Size(w, bandH - 12.dp.toPx()))
-                        x += 2 * w
+                        stripePath.addRect(Rect(x, top, x + w, bottom))
+                        x += period
                     }
                 }
+                drawPath(stripePath, color.copy(alpha = alpha))
                 if (glow > 0.01f) {
                     drawRoundRect(c.tuned.copy(alpha = glow), style = Stroke(3.dp.toPx()), cornerRadius = CornerRadius(16.dp.toPx()))
                 }
@@ -337,16 +404,32 @@ fun FieldDisplay(m: DisplayModel, modifier: Modifier = Modifier) {
     val fg = c.onSurface
     Box(modifier.describe(m).clip(RoundedCornerShape(28.dp)).background(c.background).background(animBg)) {
         LtrContent {
-            Canvas(Modifier.fillMaxSize()) {
-                val y = size.height / 2
-                val dash = 10.dp.toPx()
-                var x = 18.dp.toPx()
-                while (x < size.width - 18.dp.toPx()) {
-                    drawLine(fg.copy(alpha = 0.4f), Offset(x, y), Offset(x + dash * 0.6f, y), 2.dp.toPx())
-                    x += dash
+            Box(Modifier.fillMaxSize()) {
+                // Static dashed center line cached separately from the moving level line.
+                Spacer(
+                    Modifier.fillMaxSize().drawWithCache {
+                        val y = size.height / 2
+                        val margin = 18.dp.toPx()
+                        val dash = 10.dp.toPx()
+                        val effect = PathEffect.dashPathEffect(floatArrayOf(dash * 0.6f, dash * 0.4f))
+                        val dashColor = fg.copy(alpha = 0.4f)
+                        val strokeW = 2.dp.toPx()
+                        onDrawBehind {
+                            drawLine(
+                                dashColor,
+                                Offset(margin, y),
+                                Offset(size.width - margin, y),
+                                strokeWidth = strokeW,
+                                pathEffect = effect,
+                            )
+                        }
+                    },
+                )
+                Canvas(Modifier.fillMaxSize()) {
+                    val y = size.height / 2
+                    val ly = (y + level.dp.toPx()).coerceIn(12.dp.toPx(), size.height - 12.dp.toPx())
+                    drawLine(fg.copy(alpha = if (r.hasSignal) 0.95f else 0.3f), Offset(8.dp.toPx(), ly), Offset(size.width - 8.dp.toPx(), ly), 5.dp.toPx(), cap = StrokeCap.Round)
                 }
-                val ly = (y + level.dp.toPx()).coerceIn(12.dp.toPx(), size.height - 12.dp.toPx())
-                drawLine(fg.copy(alpha = if (r.hasSignal) 0.95f else 0.3f), Offset(8.dp.toPx(), ly), Offset(size.width - 8.dp.toPx(), ly), 5.dp.toPx(), cap = StrokeCap.Round)
             }
         }
         Column(
@@ -381,7 +464,14 @@ fun TraceDisplay(m: DisplayModel, modifier: Modifier = Modifier) {
     val c = LocalTunerColors.current
     val reducedMotion = rememberReducedMotion()
     val color = animatedStateColor(m.reading.state, reducedMotion)
-    val labelStyle = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = c.muted)
+    val labelStyle = remember(c.muted) { TextStyle(fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = c.muted) }
+    val measurer = rememberTextMeasurer()
+    val gridLayouts = remember(measurer, labelStyle) {
+        TRACE_GRID_LABELS.map { measurer.measure(it, labelStyle) }
+    }
+    val tunedPath = remember { Path() }
+    val flatPath = remember { Path() }
+    val sharpPath = remember { Path() }
     Column(modifier.describe(m).padding(horizontal = 16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         LtrContent {
             Row(Modifier.fillMaxWidth().widthIn(max = 420.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.SpaceBetween) {
@@ -393,8 +483,7 @@ fun TraceDisplay(m: DisplayModel, modifier: Modifier = Modifier) {
             }
         }
         LtrContent {
-            val measurer = rememberTextMeasurer()
-            Canvas(
+            Box(
                 Modifier.weight(1f, fill = false)
                     .padding(vertical = 10.dp)
                     .fillMaxWidth()
@@ -402,41 +491,82 @@ fun TraceDisplay(m: DisplayModel, modifier: Modifier = Modifier) {
                     .height(if (m.compact) 150.dp else 260.dp)
                     .clip(RoundedCornerShape(16.dp)),
             ) {
-                drawRect(c.surface)
-                val left = 32.dp.toPx()
-                val right = size.width - 8.dp.toPx()
-                val half = size.height / 2 - 12.dp.toPx()
-                fun yOf(cents: Float) = size.height / 2 - cents.coerceIn(-50f, 50f) / 50f * half
-                val tol = m.toleranceCents.toFloat()
-                drawRect(c.tuned.copy(alpha = 0.14f), Offset(left, yOf(tol)), Size(right - left, yOf(-tol) - yOf(tol)))
-                for (g in listOf(-50, -25, 0, 25, 50)) {
-                    drawLine(c.onSurface.copy(alpha = if (g == 0) 0.25f else 0.07f), Offset(left, yOf(g.toFloat())), Offset(right, yOf(g.toFloat())), 1.dp.toPx())
-                    val label = measurer.measure(if (g > 0) "+$g" else if (g < 0) "−${-g}" else "0", labelStyle)
-                    drawText(label, topLeft = Offset(left - 5.dp.toPx() - label.size.width, yOf(g.toFloat()) - label.size.height / 2))
-                }
-                val h = m.history
-                val n = h.size
-                if (n > 1) {
-                    val step = (right - left) / (TunerDisplayMath.HISTORY_SIZE - 1)
-                    var prev: Offset? = null
-                    for (i in 0 until n) {
-                        val v = h[i]
-                        if (v.isNaN()) {
-                            prev = null
-                            continue
-                        }
-                        val p = Offset(right - (n - 1 - i) * step, yOf(v))
-                        prev?.let {
-                            val segColor = when {
-                                abs(v) <= tol -> c.tuned
-                                v < 0 -> c.flat
-                                else -> c.sharp
+                // Static surface, tolerance band, grid lines and labels cached separately from the curve.
+                Spacer(
+                    Modifier.fillMaxSize().drawWithCache {
+                        val left = 32.dp.toPx()
+                        val right = size.width - 8.dp.toPx()
+                        val midY = size.height / 2
+                        val half = midY - 12.dp.toPx()
+                        fun yOf(cents: Float) = midY - cents.coerceIn(-50f, 50f) / 50f * half
+                        val tol = m.toleranceCents.toFloat()
+                        val tolTop = yOf(tol)
+                        val tolHeight = yOf(-tol) - tolTop
+                        val tolColor = c.tuned.copy(alpha = 0.14f)
+                        val labelGap = 5.dp.toPx()
+                        val strokeW = 1.dp.toPx()
+                        val zeroColor = c.onSurface.copy(alpha = 0.25f)
+                        val gridColor = c.onSurface.copy(alpha = 0.07f)
+                        val gridYs = FloatArray(TRACE_GRID_VALUES.size) { i -> yOf(TRACE_GRID_VALUES[i].toFloat()) }
+                        onDrawBehind {
+                            drawRect(c.surface)
+                            drawRect(tolColor, Offset(left, tolTop), Size(right - left, tolHeight))
+                            for (i in TRACE_GRID_VALUES.indices) {
+                                val gy = gridYs[i]
+                                val isZero = TRACE_GRID_VALUES[i] == 0
+                                drawLine(if (isZero) zeroColor else gridColor, Offset(left, gy), Offset(right, gy), strokeW)
+                                val layout = gridLayouts[i]
+                                drawText(layout, topLeft = Offset(left - labelGap - layout.size.width, gy - layout.size.height / 2))
                             }
-                            drawLine(segColor, it, p, 2.2.dp.toPx(), cap = StrokeCap.Round)
                         }
-                        prev = p
+                    },
+                )
+                Canvas(Modifier.fillMaxSize()) {
+                    val left = 32.dp.toPx()
+                    val right = size.width - 8.dp.toPx()
+                    val midY = size.height / 2
+                    val half = midY - 12.dp.toPx()
+                    fun yOf(cents: Float) = midY - cents.coerceIn(-50f, 50f) / 50f * half
+                    val tol = m.toleranceCents.toFloat()
+                    val h = m.history
+                    val n = h.size
+                    if (n > 1) {
+                        val step = (right - left) / (TunerDisplayMath.HISTORY_SIZE - 1)
+                        tunedPath.reset()
+                        flatPath.reset()
+                        sharpPath.reset()
+                        var prevX = 0f
+                        var prevY = 0f
+                        var hasPrev = false
+                        for (i in 0 until n) {
+                            val v = h[i]
+                            if (v.isNaN()) {
+                                hasPrev = false
+                                continue
+                            }
+                            val px = right - (n - 1 - i) * step
+                            val py = yOf(v)
+                            if (hasPrev) {
+                                val targetPath = when {
+                                    abs(v) <= tol -> tunedPath
+                                    v < 0 -> flatPath
+                                    else -> sharpPath
+                                }
+                                targetPath.moveTo(prevX, prevY)
+                                targetPath.lineTo(px, py)
+                            }
+                            prevX = px
+                            prevY = py
+                            hasPrev = true
+                        }
+                        val curveStroke = Stroke(2.2.dp.toPx(), cap = StrokeCap.Round)
+                        drawPath(tunedPath, c.tuned, style = curveStroke)
+                        drawPath(flatPath, c.flat, style = curveStroke)
+                        drawPath(sharpPath, c.sharp, style = curveStroke)
+                        if (m.reading.hasSignal && !h[n - 1].isNaN()) {
+                            drawCircle(color, 5.dp.toPx(), Offset(right, yOf(h[n - 1])))
+                        }
                     }
-                    if (m.reading.hasSignal && !h[n - 1].isNaN()) drawCircle(color, 5.dp.toPx(), Offset(right, yOf(h[n - 1])))
                 }
             }
         }

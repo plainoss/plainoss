@@ -270,7 +270,7 @@ private fun Setting(title: String, description: String?, content: @Composable Co
 private fun Toggle(title: String, description: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
     val c = LocalTunerColors.current
     Row(
-        Modifier.fillMaxWidth().clickable(role = Role.Switch) { onChange(!checked) }.padding(horizontal = 20.dp, vertical = 12.dp),
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Switch) { onChange(!checked) }.padding(horizontal = 20.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {

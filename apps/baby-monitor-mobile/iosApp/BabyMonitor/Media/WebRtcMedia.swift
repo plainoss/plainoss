@@ -42,6 +42,13 @@ final class WebRtcMedia {
             audioProcessingModule: nil
         )
         self.factory.audioDeviceModule.observer = observer
+        // Never Apple's Voice Processing I/O: WebRTC's software processing does echo cancellation (see
+        // nurseryProcessing). Left allowed, the ADM re-enables VPIO when it recreates its engine after a route
+        // change, which switches the session to voiceChat mode (processed, quieter audio) and flips back and forth.
+        let vpResult = self.factory.audioDeviceModule.setPlatformVoiceProcessingAllowed(false)
+        if vpResult != 0 {
+            AppLog.audio.error("Disallowing platform voice processing failed: \(vpResult)")
+        }
     }
 
     func createPeer(config: PeerConfig, listener: any PeerListener) -> RtcPeer {

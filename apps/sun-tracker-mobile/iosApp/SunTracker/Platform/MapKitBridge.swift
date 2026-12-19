@@ -140,13 +140,19 @@ final class MapKitController {
         map.currentStyle = style
         switch SunTrackerCore.MapStyle.resolve(style) {
         case .streets:
-            map.preferredConfiguration = MKStandardMapConfiguration()
+            let config = MKStandardMapConfiguration()
+            config.pointOfInterestFilter = .excludingAll
+            map.preferredConfiguration = config
             map.overrideUserInterfaceStyle = .light
         case .dark:
-            map.preferredConfiguration = MKStandardMapConfiguration()
+            let config = MKStandardMapConfiguration()
+            config.pointOfInterestFilter = .excludingAll
+            map.preferredConfiguration = config
             map.overrideUserInterfaceStyle = .dark
         case .satellite:
-            map.preferredConfiguration = MKHybridMapConfiguration()
+            let config = MKHybridMapConfiguration()
+            config.pointOfInterestFilter = .excludingAll
+            map.preferredConfiguration = config
             map.overrideUserInterfaceStyle = .unspecified
         }
     }

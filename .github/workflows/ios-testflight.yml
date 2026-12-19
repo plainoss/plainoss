@@ -29,6 +29,8 @@ permissions:
 env:
   # Pinned to match the local toolchain; macos-26 also ships older Xcode 26.x releases.
   XCODE_APP: /Applications/Xcode_26.6.app
+  XCODEGEN_VERSION: "2.46.0"
+  XCODEGEN_SHA256: 4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806
 
 jobs:
   build:
@@ -62,6 +64,26 @@ jobs:
         run: |
           sudo xcode-select --switch "$XCODE_APP"
           xcodebuild -version
+      - name: Cache XcodeGen
+        if: steps.artifact.outputs.reused != 'true'
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/xcodegen-${{ env.XCODEGEN_VERSION }}
+          key: xcodegen-${{ runner.os }}-${{ runner.arch }}-${{ env.XCODEGEN_VERSION }}-${{ env.XCODEGEN_SHA256 }}
+      - name: Install pinned XcodeGen
+        if: steps.artifact.outputs.reused != 'true'
+        shell: bash
+        run: |
+          xcodegen_dir="$HOME/.cache/xcodegen-$XCODEGEN_VERSION"
+          xcodegen="$xcodegen_dir/xcodegen/bin/xcodegen"
+          if [[ ! -x "$xcodegen" ]]; then
+            mkdir -p "$xcodegen_dir"
+            curl --fail --location --silent --show-error --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" \
+              "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
+            echo "$XCODEGEN_SHA256  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 --check
+            unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$xcodegen_dir"
+          fi
+          echo "$xcodegen_dir/xcodegen/bin" >> "$GITHUB_PATH"
       - uses: actions/setup-python@v7
         if: steps.artifact.outputs.reused != 'true'
         with:

@@ -22,6 +22,7 @@
 		53746E6F1CCA7FFEF28D40F0 /* ShadowPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B17450001206D65716DEF72 /* ShadowPanelView.swift */; };
 		55E4B08EF395C2802AB19D44 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 228F5987242082A047235A3B /* Assets.xcassets */; };
 		5F386FC296675D0C348A867C /* SunStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B093873CAA45692FA4574EEE /* SunStore.swift */; };
+		6037A3D5D7D38E3509C28350 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = FE2E485521E2F743711506DC /* AppIcon.icon */; };
 		6BAD781D6824CADBDF3C2B50 /* TimeRibbonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E32E8517B0741AE2B8764CB9 /* TimeRibbonView.swift */; };
 		7080581317F38E83E35B79DC /* SunTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3128C11F21256E0C9956897 /* SunTrackerApp.swift */; };
 		78EEA35FDFA976C2AAAAC438 /* SunTrackerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35C04BA856E723A246121E89 /* SunTrackerTests.swift */; };
@@ -85,6 +86,7 @@
 		E875CA4F6743631719EABE7D /* Labels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Labels.swift; sourceTree = "<group>"; };
 		F3128C11F21256E0C9956897 /* SunTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunTrackerApp.swift; sourceTree = "<group>"; };
 		F9B1C89C0FE8AF17E8C3BBCF /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		FE2E485521E2F743711506DC /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -181,6 +183,7 @@
 		99797D8D5C2F1B692ACEDFC4 /* SunTracker */ = {
 			isa = PBXGroup;
 			children = (
+				FE2E485521E2F743711506DC /* AppIcon.icon */,
 				228F5987242082A047235A3B /* Assets.xcassets */,
 				57D5D3B90036743DDBEB7EAD /* GeneratedStringArrays.swift */,
 				B68421044007A74A185C4552 /* Info.plist */,
@@ -374,6 +377,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6037A3D5D7D38E3509C28350 /* AppIcon.icon in Resources */,
 				55E4B08EF395C2802AB19D44 /* Assets.xcassets in Resources */,
 				E381FD99F0DDB56A5F462E57 /* InfoPlist.xcstrings in Resources */,
 				D2A39FBB8648911ECEC8C98C /* Localizable.xcstrings in Resources */,

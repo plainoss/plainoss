@@ -24,6 +24,7 @@
 		799E294F29A01CB0D6B33B0C /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 0C17F224D6BB82518D211E69 /* Localizable.xcstrings */; };
 		7DCCD9ACD02CB85DA17982E4 /* CaptureRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EEA6DE01139328C37EB108E /* CaptureRowView.swift */; };
 		8358158CDD6FF20C2AA4F7CB /* HistorySheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDC7B517081FDC5FA22BB6A6 /* HistorySheetView.swift */; };
+		8D55369C86F67CE1B477FDDB /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 8308CB4181D261660441867E /* AppIcon.icon */; };
 		AEDF4AAAD746EA3F2122818A /* MeasurementPhotoRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4D7167BA1B35EA6FF86C9F2 /* MeasurementPhotoRenderer.swift */; };
 		B0700FB26505C7A3F07BFF03 /* MeasurementOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 727295B11D3A5AE2A60CBC8B /* MeasurementOverlayView.swift */; };
 		B1AF2D0015C9ACFAC2B2B94C /* RulerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C299C5C54FA7FA0667303DF /* RulerView.swift */; };
@@ -58,6 +59,7 @@
 		7EEA6DE01139328C37EB108E /* CaptureRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureRowView.swift; sourceTree = "<group>"; };
 		81C3A36C01B50CCC71DD305A /* MetricCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricCardView.swift; sourceTree = "<group>"; };
 		82D4A395E478B373FB398CBA /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		8308CB4181D261660441867E /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		892971BA353B73822B3C6D3C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		89F3EB9D312352493A0635E9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		96CAF4620047A9D59B252F4B /* ios-foundation */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "ios-foundation"; path = "../../../packages/ios-foundation"; sourceTree = SOURCE_ROOT; };
@@ -122,6 +124,7 @@
 		5864BB05F75DA4D6ABD19816 /* ArRuler */ = {
 			isa = PBXGroup;
 			children = (
+				8308CB4181D261660441867E /* AppIcon.icon */,
 				F1896EADDC0EBBA0F603076F /* ArRulerApp.swift */,
 				1FD211148259C0B65AB91ECA /* Assets.xcassets */,
 				89F3EB9D312352493A0635E9 /* Info.plist */,
@@ -296,6 +299,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8D55369C86F67CE1B477FDDB /* AppIcon.icon in Resources */,
 				3C5EE322FBFFAA0E13E71109 /* Assets.xcassets in Resources */,
 				F0DAE58418B8D47776574E62 /* InfoPlist.xcstrings in Resources */,
 				799E294F29A01CB0D6B33B0C /* Localizable.xcstrings in Resources */,

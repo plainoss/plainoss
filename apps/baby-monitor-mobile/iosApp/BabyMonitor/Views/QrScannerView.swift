@@ -8,6 +8,8 @@ final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
     private let session = AVCaptureSession()
     private let sessionQueue = DispatchQueue(label: "app.plainoss.babymonitor.scanner")
     private var previewLayer: AVCaptureVideoPreviewLayer?
+    private var rotationCoordinator: AVCaptureDevice.RotationCoordinator?
+    private var rotationObservation: NSKeyValueObservation?
     private var lastCode: String?
     private var lastCodeAt = Date.distantPast
     private var disposed = false
@@ -73,6 +75,16 @@ final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
         layer.videoGravity = .resizeAspectFill
         self.layer.insertSublayer(layer, at: 0)
         previewLayer = layer
+        let coordinator = AVCaptureDevice.RotationCoordinator(device: device, previewLayer: layer)
+        rotationCoordinator = coordinator
+        applyRotation(coordinator.videoRotationAngleForHorizonLevelPreview)
+        rotationObservation = coordinator.observe(\.videoRotationAngleForHorizonLevelPreview, options: [.new]) { [weak self] _, change in
+            guard let angle = change.newValue else { return }
+            Task { @MainActor [weak self] in
+                guard let self, !self.disposed else { return }
+                self.applyRotation(angle)
+            }
+        }
         setNeedsLayout()
 
         let center = NotificationCenter.default
@@ -106,6 +118,11 @@ final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
         ])
     }
 
+    private func applyRotation(_ angle: CGFloat) {
+        guard let conn = previewLayer?.connection, conn.isVideoRotationAngleSupported(angle) else { return }
+        conn.videoRotationAngle = angle
+    }
+
     override func layoutSubviews() {
         super.layoutSubviews()
         previewLayer?.frame = bounds
@@ -133,6 +150,9 @@ final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
 
     func dispose() {
         disposed = true
+        rotationObservation?.invalidate()
+        rotationObservation = nil
+        rotationCoordinator = nil
         observers.forEach { NotificationCenter.default.removeObserver($0) }
         observers.removeAll()
         let captureSession = session

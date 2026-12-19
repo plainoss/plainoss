@@ -14,6 +14,7 @@
 		54E3F4408E030D697E604B38 /* GeneratedStringArrays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75D51981CC672F889EB73941 /* GeneratedStringArrays.swift */; };
 		61B14A7CB884FCD7CBF1A431 /* PlainOssUI in Frameworks */ = {isa = PBXBuildFile; productRef = B3CC575492BC9FB582229CD9 /* PlainOssUI */; };
 		6457798BF56FB8A3EEFAE181 /* StatsSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B18ABC18B5E8798466B77180 /* StatsSheetView.swift */; };
+		685694134B04548C4A39A1DB /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 6A8B422B3FC7E40A64C5F850 /* AppIcon.icon */; };
 		715F7056B6740378378A17A4 /* DialGaugeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87BBC1CE0701971637FF0383 /* DialGaugeView.swift */; };
 		74F1C9658CAB61F5FB7A88ED /* NumeralGaugeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFD0DC5E94F5F9D547750E59 /* NumeralGaugeView.swift */; };
 		94F9DDF4A74C82E9AD27CD10 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E3A1806C380D7D53DE64D7EA /* InfoPlist.xcstrings */; };
@@ -58,6 +59,7 @@
 		4DCE611D2541B57A8A25B53C /* SpeedometerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedometerApp.swift; sourceTree = "<group>"; };
 		568D70D01FB384A3E5D15C5C /* Core */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Core; path = Core; sourceTree = SOURCE_ROOT; };
 		6864010CB2D54C210A69A649 /* AlertSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertSheetView.swift; sourceTree = "<group>"; };
+		6A8B422B3FC7E40A64C5F850 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		71D4574281BEBD04AF5E1D7D /* IosAlertSink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IosAlertSink.swift; sourceTree = "<group>"; };
 		75D51981CC672F889EB73941 /* GeneratedStringArrays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneratedStringArrays.swift; sourceTree = "<group>"; };
 		7AAFF73636327B0C1C53250C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -140,6 +142,7 @@
 		80CD2A570358B5940A501222 /* Speedometer */ = {
 			isa = PBXGroup;
 			children = (
+				6A8B422B3FC7E40A64C5F850 /* AppIcon.icon */,
 				2AAB8050385BA71678643558 /* Assets.xcassets */,
 				75D51981CC672F889EB73941 /* GeneratedStringArrays.swift */,
 				A326368C5A145C5258429CAD /* Info.plist */,
@@ -310,6 +313,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				685694134B04548C4A39A1DB /* AppIcon.icon in Resources */,
 				0F5DF9951150CBEABEE92252 /* Assets.xcassets in Resources */,
 				94F9DDF4A74C82E9AD27CD10 /* InfoPlist.xcstrings in Resources */,
 				EDF09B2EF29A74CDFD4D5A69 /* Localizable.xcstrings in Resources */,

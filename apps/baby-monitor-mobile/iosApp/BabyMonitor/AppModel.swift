@@ -767,7 +767,6 @@ final class AppModel {
             invite = existing
         } else {
             invite = PairingInvite.create(roomId: roomId)
-            activeInvite = invite
         }
 
         do {
@@ -778,6 +777,7 @@ final class AppModel {
                 key: keyStore,
                 claimToken: invite.claimToken
             )
+            activeInvite = invite
             if !isConnected {
                 connectSignal(listening: isListening)
             }

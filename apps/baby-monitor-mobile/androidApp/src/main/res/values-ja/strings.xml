@@ -338,4 +338,9 @@
     <string name="set_phone_name_label">スマホの名前</string>
     <string name="set_night_mode_body">夜間の見守り中に画面を暗い赤黒表示にします。</string>
     <string name="set_fullscreen_limited">ロック画面のアラームがオフです</string>
+    <string name="dim_screen">画面を暗くする</string>
+    <string name="resume_baby_phone">赤ちゃん用スマホを再開</string>
+    <string name="resume_parent_phone">親用スマホを再開</string>
+    <string name="banner_check_camera">ペアリング完了。ベビーベッド全体が映るようカメラを確認してください。</string>
+    <string name="banner_rename_baby">ペアリング完了。必要であればこのスマホに名前を付けられます。</string>
 </resources>

@@ -13,6 +13,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -31,10 +32,8 @@ sealed interface Route {
     data object Mode : Route
     data object NurserySetup : Route
     data object NurseryPair : Route
-    data class NurseryPaired(val parentName: String) : Route
     data object ParentScan : Route
     data object ParentCode : Route
-    data class ParentPaired(val roomId: String) : Route
     data object NurseryHome : Route
     data object ParentHome : Route
     data object Settings : Route
@@ -82,6 +81,21 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
     LaunchedEffect(running) {
         val mode = app.mode
         if (running && mode != null) nav.replaceAll(modeStack(mode, app))
+    }
+
+    // Option B post-pairing banners (dismissible, shown directly on the active screen instead of interstitials).
+    var showCameraCheckBanner by remember { mutableStateOf(false) }
+    var renameBannerRoomId by remember { mutableStateOf<String?>(null) }
+    var notificationPrompted by remember { mutableStateOf(false) }
+
+    // Deferred notification permission (Parent): only after a room is paired and the user enters ParentHome / ParentSession.
+    LaunchedEffect(nav.top, app.pairings.parents.isNotEmpty(), app.parent != null) {
+        val onParentActive = (nav.top == Route.ParentHome || app.parent != null) && app.pairings.parents.isNotEmpty()
+        if (onParentActive && !notificationPrompted) {
+            notificationPrompted = true
+            val perms = controller.platform.permissions
+            if (!perms.has(Permission.NOTIFICATIONS)) perms.ask(Permission.NOTIFICATIONS)
+        }
     }
 
     // Sent to the start screen with a baby phone (a session that found it not listening ended) while the mode screen
@@ -146,34 +160,66 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
             val nursery = app.nursery
             val parent = app.parent
             when {
-                nursery != null -> NurserySessionScreen(controller, nursery, views)
-                parent != null -> ParentSessionScreen(controller, parent, views)
+                nursery != null -> NurserySessionScreen(
+                    controller, nursery, views,
+                    showCameraCheckBanner = showCameraCheckBanner,
+                    onDismissCameraCheckBanner = { showCameraCheckBanner = false },
+                )
+                parent != null -> ParentSessionScreen(
+                    controller, parent, views,
+                    renameBannerRoomId = renameBannerRoomId,
+                    onDismissRenameBanner = { renameBannerRoomId = null },
+                )
                 else -> AnimatedContent(nav.top, transitionSpec = { fadeIn() togetherWith fadeOut() }) { route ->
                     when (route) {
                         Route.Mode -> ModeScreen(
-                            onBaby = { chooseMode(PhoneMode.BABY) }, onParent = { chooseMode(PhoneMode.PARENT) },
+                            onBaby = { chooseMode(PhoneMode.BABY) },
+                            onParent = { chooseMode(PhoneMode.PARENT) },
+                            hasBabyPairing = app.pairings.nursery != null,
+                            hasParentPairing = app.pairings.parents.isNotEmpty(),
+                            onResumeBaby = {
+                                scope.launch {
+                                    controller.setMode(PhoneMode.BABY)
+                                    val perms = controller.platform.permissions
+                                    if (!perms.has(Permission.MICROPHONE)) {
+                                        nav.replaceAll(listOf(Route.Mode, Route.NurserySetup))
+                                    } else {
+                                        controller.startNursery()
+                                    }
+                                }
+                            },
+                            onResumeParent = { chooseMode(PhoneMode.PARENT) },
                             interrupted = app.interrupted, now = now,
                             onStartAgain = ::startAgain, onDismissInterrupted = controller::dismissInterrupted,
                         )
                         Route.NurserySetup -> NurserySetupScreen(controller, onDone = { nav.replaceTop(Route.NurseryPair) }, onBack = { nav.back() })
                         Route.NurseryPair -> NurseryPairScreen(
                             controller,
-                            onPaired = { name -> nav.replaceAll(listOf(Route.Mode, Route.NurseryHome, Route.NurseryPaired(name))) },
+                            onPaired = { _ ->
+                                showCameraCheckBanner = true
+                                controller.startNursery()
+                            },
                             onBack = { nav.back() },
                         )
-                        is Route.NurseryPaired -> NurseryPairedScreen(controller, views, route.parentName, onStart = { controller.startNursery() })
                         Route.ParentScan -> ParentScanScreen(
                             controller, views,
                             onTypeCode = { nav.go(Route.ParentCode) },
-                            onPaired = { roomId -> nav.replaceAll(listOf(Route.Mode, Route.ParentHome, Route.ParentPaired(roomId))) },
+                            onPaired = { roomId ->
+                                controller.pickBabyPhone(roomId)
+                                renameBannerRoomId = roomId
+                                nav.replaceAll(modeStack(PhoneMode.PARENT, controller.state.value))
+                            },
                             onBack = { nav.back() },
                         )
                         Route.ParentCode -> ParentCodeScreen(
                             controller,
                             onScan = { nav.back() },
-                            onPaired = { roomId -> nav.replaceAll(listOf(Route.Mode, Route.ParentHome, Route.ParentPaired(roomId))) },
+                            onPaired = { roomId ->
+                                controller.pickBabyPhone(roomId)
+                                renameBannerRoomId = roomId
+                                nav.replaceAll(modeStack(PhoneMode.PARENT, controller.state.value))
+                            },
                         )
-                        is Route.ParentPaired -> ParentPairedScreen(controller, route.roomId, onDone = { nav.replaceAll(modeStack(PhoneMode.PARENT, controller.state.value)) })
                         Route.NurseryHome -> NurseryHomeScreen(
                             controller, views,
                             onBack = { nav.back() },
@@ -185,6 +231,8 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
                             onBack = { nav.back() },
                             onSettings = { nav.go(Route.Settings) },
                             onAdd = { nav.go(Route.ParentScan) },
+                            renameBannerRoomId = renameBannerRoomId,
+                            onDismissRenameBanner = { renameBannerRoomId = null },
                         )
                         Route.Settings -> SettingsScreen(
                             controller, onBack = { nav.back() },

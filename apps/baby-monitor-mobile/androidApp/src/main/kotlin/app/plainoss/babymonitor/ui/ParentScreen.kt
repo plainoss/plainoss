@@ -36,10 +36,19 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -120,7 +129,13 @@ fun numberRepeats(names: List<String>): List<String> {
 
 /** The parent phone during a session. */
 @Composable
-fun ParentSessionScreen(controller: AppController, engine: ParentEngine, views: PlatformViews) {
+fun ParentSessionScreen(
+    controller: AppController,
+    engine: ParentEngine,
+    views: PlatformViews,
+    renameBannerRoomId: String? = null,
+    onDismissRenameBanner: () -> Unit = {},
+) {
     val ui by engine.ui.collectAsState()
     val device = controller.platform.device
     var now by remember { mutableStateOf(device.nowMs()) }
@@ -244,6 +259,9 @@ fun ParentSessionScreen(controller: AppController, engine: ParentEngine, views: 
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             ParentTopBar(title, babyPhone, onSettings = { showSettings = true }, onStop = controller::stopSession, onMoon = toggleNight, onSwitch = onSwitch)
+            if (renameBannerRoomId != null) {
+                RenameBabyBanner(controller = controller, roomId = renameBannerRoomId, onDismiss = onDismissRenameBanner)
+            }
             Banners(ui)
             // The one flexible area: the screen never scrolls, the baby (or the video) takes the room that's left.
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -327,6 +345,64 @@ fun RoundIcon(icon: BmIcon, label: String, onClick: () -> Unit, tint: Color = Bm
         Modifier.size(48.dp).clip(CircleShape).background(background).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) { Icon(icon, tint, 20.dp) }
+}
+
+@Composable
+fun RenameBabyBanner(controller: AppController, roomId: String, onDismiss: () -> Unit) {
+    var editing by remember { mutableStateOf(false) }
+    var draft by remember(roomId) { mutableStateOf(controller.store.pairings.parent(roomId)?.babyName ?: "") }
+    val focus = LocalFocusManager.current
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp)
+            .clip(MaterialTheme.shapes.medium)
+            .background(Bm.c.surface2)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(stringResource(R.string.banner_rename_baby), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Bm.c.fg)
+        TextLink(stringResource(R.string.set_rename), { editing = true })
+        RoundIcon(BmIcon.CLOSE, stringResource(R.string.interrupted_dismiss), onDismiss, tint = Bm.c.muted, background = Bm.c.surface)
+    }
+    if (editing) {
+        AlertDialog(
+            onDismissRequest = { editing = false },
+            title = { Text(stringResource(R.string.baby_name_label)) },
+            text = {
+                OutlinedTextField(
+                    value = draft,
+                    onValueChange = { draft = it.take(40) },
+                    label = { Text(stringResource(R.string.baby_name_label)) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = {
+                        focus.clearFocus()
+                        controller.setBabyName(roomId, draft)
+                        editing = false
+                        onDismiss()
+                    }),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.medium,
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = Bm.c.accent, unfocusedBorderColor = Bm.c.surface2,
+                        focusedLabelColor = Bm.c.accent, cursorColor = Bm.c.accent,
+                    ),
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    controller.setBabyName(roomId, draft)
+                    editing = false
+                    onDismiss()
+                }) { Text(stringResource(R.string.save)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { editing = false }) { Text(stringResource(R.string.cancel)) }
+            },
+        )
+    }
 }
 
 @Composable

@@ -28,7 +28,8 @@ final class PcmResampler: @unchecked Sendable {
         guard let converter else { return nil }
         let capacity = AVAudioFrameCount(Double(mono.frameLength) * Self.outputRate / mono.format.sampleRate) + 32
         guard let out = AVAudioPCMBuffer(pcmFormat: outputFormat, frameCapacity: capacity) else { return nil }
-        var fed = false
+        nonisolated(unsafe) var fed = false
+        nonisolated(unsafe) let inputBuffer = mono
         var error: NSError?
         let status = converter.convert(to: out, error: &error) { _, inputStatus in
             if fed {
@@ -37,7 +38,7 @@ final class PcmResampler: @unchecked Sendable {
             }
             fed = true
             inputStatus.pointee = .haveData
-            return mono
+            return inputBuffer
         }
         guard status != .error, out.frameLength > 0, let samples = out.int16ChannelData else { return nil }
         return Data(bytes: samples[0], count: Int(out.frameLength) * 2)

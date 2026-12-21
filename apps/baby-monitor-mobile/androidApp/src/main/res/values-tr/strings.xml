@@ -338,4 +338,9 @@
     <string name="set_phone_name_label">Telefon adı</string>
     <string name="set_night_mode_body">Gece izlerken loş kırmızı-siyah ekran.</string>
     <string name="set_fullscreen_limited">Kilit ekranı alarmları kapalı</string>
+    <string name="dim_screen">Ekranı karart</string>
+    <string name="resume_baby_phone">Bebek telefonuna devam et</string>
+    <string name="resume_parent_phone">Ebeveyn telefonuna devam et</string>
+    <string name="banner_check_camera">Eşleştirildi. Beşiğin tamamının görünmesi için kamerayı kontrol edin.</string>
+    <string name="banner_rename_baby">Eşleştirildi. İsterseniz bu telefona bir ad verebilirsiniz.</string>
 </resources>

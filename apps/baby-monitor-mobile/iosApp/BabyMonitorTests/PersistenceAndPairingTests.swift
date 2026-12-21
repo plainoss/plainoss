@@ -92,6 +92,7 @@ private actor MockSignalSocket: SignalSocketServing {
     private(set) var isConnected = false
     private(set) var connectCount = 0
     private(set) var disconnectCount = 0
+    private(set) var sentSealed: [(type: String, to: String, box: String)] = []
 
     func connect(
         roomId: String,
@@ -106,7 +107,17 @@ private actor MockSignalSocket: SignalSocketServing {
         onStateChange(true)
     }
 
-    func sendSealed(type: String, to peerId: String, box: String) async throws {}
+    func sendSealed(type: String, to peerId: String, box: String) async throws {
+        sentSealed.append((type: type, to: peerId, box: box))
+    }
+
+    func drainSealed() -> [(type: String, to: String, box: String)] {
+        let copy = sentSealed
+        sentSealed.removeAll()
+        return copy
+    }
+
+    func sendCheck() async {}
     func sendLeave() async {}
 
     func disconnect() {
@@ -434,8 +445,159 @@ final class PersistenceAndPairingTests: XCTestCase {
         babyModel.pairedParentNames = ["Anna's iPhone"]
         babyModel.chooseRole(.baby)
         XCTAssertNil(babyModel.setupStep)
+
+        // Option B: 1-tap resumeRole(.parent) enters ParentView and starts monitoring immediately
+        let resumeParentSocket = MockSignalSocket()
+        let resumeParent = AppModel(
+            apiClient: api,
+            signalClient: resumeParentSocket,
+            sessionStore: store,
+            keyStore: MockDeviceKey(),
+            deviceId: Base64Url.encode(Data(repeating: 0x13, count: 16)),
+            deviceName: "Parent Resume"
+        )
+        resumeParent.babyPhones = [BabyPhoneEntry(roomId: roomId, name: "Crib", status: .listening, pairKey: Data(repeating: 0xBB, count: 32))]
+        resumeParent.activeRoomId = roomId
+        resumeParent.resumeRole(.parent)
+        XCTAssertEqual(resumeParent.role, .parent)
+        XCTAssertNil(resumeParent.setupStep)
+        XCTAssertTrue(resumeParent.isMonitoring)
+
+        // Option B: baby approval during .nurseryPair skips NurseryPaired, shows camera check banner, and starts listening
+        let pairRoomId = Base64Url.encode(Data(repeating: 0x44, count: 16))
+        let pairInvite = PairingInvite.create(roomId: pairRoomId)
+        let pairKey = Pairing.pairKey(roomId: pairRoomId, secret: pairInvite.secret)!
+        let parentKey = MockDeviceKey()
+        let parentDevId = Base64Url.encode(Data(repeating: 0x45, count: 16))
+        let proof = Pairing.joinProof(pairKey: pairKey, roomId: pairRoomId, deviceId: parentDevId, pub: parentKey.publicKey)
+        babyModel.activeRoomId = pairRoomId
+        babyModel.activeInvite = pairInvite
+        babyModel.setupStep = .nurseryPair
+        babyModel.isCodeVisible = true
+        babyModel.handleSignalEvent(SignalEvent(
+            type: "pending",
+            rawText: #"{"t":"pending","devices":[{"id":"\#(parentDevId)","name":"Parent iPhone","pub":"\#(parentKey.publicKey)","proof":"\#(proof)","expiresAt":1750000600000}]}"#
+        ))
+        babyModel.approvePendingPairing()
+        try? await Task.sleep(for: .milliseconds(50))
+        XCTAssertNil(babyModel.setupStep)
+        XCTAssertFalse(babyModel.isCodeVisible)
+        XCTAssertTrue(babyModel.showCameraCheckBanner)
+        XCTAssertTrue(babyModel.isListening)
+
         babyModel.unpairAllBabyPhones()
         XCTAssertTrue(babyModel.pairedParentNames.isEmpty)
         XCTAssertEqual(babyModel.setupStep, .nurserySetup)
+
+        // Option B: parent approval during .parentWaiting skips ParentPaired and sets renameBannerRoomId
+        let waitParent = AppModel(
+            apiClient: api,
+            signalClient: MockSignalSocket(),
+            sessionStore: PersistedSessionStore.inMemory(),
+            keyStore: MockDeviceKey(),
+            deviceId: parentDevId,
+            deviceName: "Parent Wait"
+        )
+        waitParent.role = .parent
+        waitParent.activeRoomId = pairRoomId
+        waitParent.waitingForApprovalCheck = "1234"
+        waitParent.setupStep = .parentWaiting(checkNumber: "1234")
+        waitParent.handleSignalEvent(SignalEvent(
+            type: "devices",
+            rawText: #"{"t":"devices","devices":[{"id":"\#(parentDevId)","role":"parent","name":"Parent Wait","online":true,"listening":false}]}"#
+        ))
+        XCTAssertNil(waitParent.setupStep)
+        XCTAssertNil(waitParent.waitingForApprovalCheck)
+        XCTAssertEqual(waitParent.renameBannerRoomId, pairRoomId)
+    }
+
+    func testPeerLinkHandshakeStatusSettingsAlertAndUnpair() async throws {
+        let roomId = Base64Url.encode(Data(repeating: 0xAB, count: 16))
+        let invite = PairingInvite.create(roomId: roomId)
+        let pairKey = try XCTUnwrap(Pairing.pairKey(roomId: roomId, secret: invite.secret))
+        let babyId = "baby-dev-1"
+        let parentId = "parent-dev-1"
+
+        let babyApi = MockSignalApiClient()
+        let babySocket = MockSignalSocket()
+        let baby = AppModel(
+            apiClient: babyApi,
+            signalClient: babySocket,
+            sessionStore: PersistedSessionStore.inMemory(),
+            keyStore: MockDeviceKey(),
+            deviceId: babyId,
+            deviceName: "Nursery"
+        )
+        baby.role = .baby
+        baby.activeRoomId = roomId
+        baby.activeInvite = invite
+        baby.isListening = true
+
+        let parentApi = MockSignalApiClient()
+        let parentSocket = MockSignalSocket()
+        let parent = AppModel(
+            apiClient: parentApi,
+            signalClient: parentSocket,
+            sessionStore: PersistedSessionStore.inMemory(),
+            keyStore: MockDeviceKey(),
+            deviceId: parentId,
+            deviceName: "Parent"
+        )
+        parent.role = .parent
+        parent.activeRoomId = roomId
+        parent.babyPhones = [BabyPhoneEntry(roomId: roomId, name: "Crib", status: .offline, pairKey: pairKey)]
+        parent.settings.alertMode = .anySound
+
+        // Simulate welcome on both sides to initiate PeerLink 3-step handshake.
+        let welcomeJson = """
+        {"t":"welcome","you":"\(babyId)","role":"baby","devices":[{"id":"\(babyId)","role":"baby","name":"Nursery","online":true,"listening":true},{"id":"\(parentId)","role":"parent","name":"Parent","online":true,"listening":false}],"pending":[],"iceServers":[]}
+        """
+        baby.handleSignalEvent(SignalEvent(type: "welcome", rawText: welcomeJson))
+        parent.handleSignalEvent(SignalEvent(type: "welcome", rawText: welcomeJson))
+
+        // Pump sealed envelopes between baby and parent until quiescent.
+        for _ in 0..<6 {
+            try? await Task.sleep(for: .milliseconds(25))
+            let fromBaby = await babySocket.drainSealed()
+            let fromParent = await parentSocket.drainSealed()
+            if fromBaby.isEmpty && fromParent.isEmpty { break }
+            for f in fromBaby {
+                parent.handleSignalEvent(SignalEvent(type: f.type, from: babyId, to: f.to, box: f.box, rawText: #"{"t":"\#(f.type)"}"#))
+            }
+            for f in fromParent {
+                baby.handleSignalEvent(SignalEvent(type: f.type, from: parentId, to: f.to, box: f.box, rawText: #"{"t":"\#(f.type)"}"#))
+            }
+        }
+
+        XCTAssertEqual(parent.babyPhones.first?.status, .listening)
+        XCTAssertEqual(baby.settings.alertMode, .anySound, "Parent settings must sync over sealed channel when opened")
+
+        // Unauthenticated alert envelope is dropped.
+        parent.handleSignalEvent(SignalEvent(type: "alert", from: babyId, to: parentId, box: "invalid", rawText: #"{"t":"alert"}"#))
+        XCTAssertEqual(parent.sessionState, .quiet)
+
+        // Test alert from baby propagates over sealed channel to parent.
+        baby.triggerTestAlert()
+        try? await Task.sleep(for: .milliseconds(25))
+        for f in await babySocket.drainSealed() {
+            parent.handleSignalEvent(SignalEvent(type: f.type, from: babyId, to: f.to, box: f.box, rawText: #"{"t":"\#(f.type)"}"#))
+        }
+        XCTAssertEqual(parent.sessionState, .alert)
+        XCTAssertTrue(parent.isTestAlert)
+
+        // Parent night light command updates baby.
+        parent.setNightLight(on: true, level: 0.6, torch: false)
+        try? await Task.sleep(for: .milliseconds(25))
+        for f in await parentSocket.drainSealed() {
+            baby.handleSignalEvent(SignalEvent(type: f.type, from: parentId, to: f.to, box: f.box, rawText: #"{"t":"\#(f.type)"}"#))
+        }
+        XCTAssertTrue(baby.settings.nightLightOn)
+        XCTAssertEqual(baby.settings.nightLightLevel, 0.6, accuracy: 0.01)
+
+        // unpairParentPhone calls removeDevice with stored device ID from welcome.
+        baby.pairedParentNames = ["Parent"]
+        baby.unpairParentPhone(at: 0)
+        try? await Task.sleep(for: .milliseconds(30))
+        XCTAssertEqual(babyApi.lastRemovedTarget, parentId)
     }
 }

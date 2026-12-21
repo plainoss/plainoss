@@ -152,10 +152,26 @@ fun ParentStateScreen(
             ) {
                 ConnIllustration(conn.look(), tint, Modifier.size(260.dp, 180.dp))
                 // Which phone is which, so "the baby phone" in the text points at the picture.
-                Row(Modifier.width(260.dp)) {
-                    Text(stringResource(R.string.mode_baby), Modifier.width(110.dp), style = MaterialTheme.typography.labelMedium, color = Bm.c.muted, textAlign = TextAlign.Center)
-                    Spacer(Modifier.weight(1f))
-                    Text(stringResource(R.string.conn_label_this), Modifier.width(110.dp), style = MaterialTheme.typography.labelMedium, color = Bm.c.muted, textAlign = TextAlign.Center)
+                Row(
+                    Modifier.widthIn(min = 260.dp, max = 320.dp).fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(
+                        stringResource(R.string.mode_baby),
+                        Modifier.weight(1f),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = Bm.c.muted,
+                        textAlign = TextAlign.Center,
+                        maxLines = 2,
+                    )
+                    Text(
+                        stringResource(R.string.conn_label_this),
+                        Modifier.weight(1f),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = Bm.c.muted,
+                        textAlign = TextAlign.Center,
+                        maxLines = 2,
+                    )
                 }
                 Spacer(Modifier.height(20.dp))
                 StateCopy(conn, ui, now, tint)

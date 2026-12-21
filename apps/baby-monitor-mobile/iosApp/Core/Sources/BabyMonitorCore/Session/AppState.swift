@@ -84,7 +84,21 @@ public struct AppSettings: Codable, Equatable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alertMode = try container.decodeIfPresent(AlertMode.self, forKey: .alertMode) ?? .crying
+        if let rawMode = try container.decodeIfPresent(String.self, forKey: .alertMode) {
+            if let mode = AlertMode(rawValue: rawMode) {
+                self.alertMode = mode
+            } else {
+                // Accept legacy uppercase persisted values.
+                switch rawMode {
+                case "CRYING": self.alertMode = .crying
+                case "BABY_SOUNDS": self.alertMode = .babySounds
+                case "ANY_SOUND": self.alertMode = .anySound
+                default: self.alertMode = .crying
+                }
+            }
+        } else {
+            self.alertMode = .crying
+        }
         self.gentleChime = try container.decodeIfPresent(Bool.self, forKey: .gentleChime) ?? false
         self.linkAlarmEnabled = try container.decodeIfPresent(Bool.self, forKey: .linkAlarmEnabled) ?? true
         self.lowBatteryAlert = try container.decodeIfPresent(Bool.self, forKey: .lowBatteryAlert) ?? true

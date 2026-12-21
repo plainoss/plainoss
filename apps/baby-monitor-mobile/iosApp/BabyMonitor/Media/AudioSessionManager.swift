@@ -30,24 +30,27 @@ final class AudioSessionManager: @unchecked Sendable {
             object: session,
             queue: nil
         ) { [weak self] note in
+            guard let self else { return }
             let type = (note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt)
                 .flatMap(AVAudioSession.InterruptionType.init(rawValue:))
-            Self.queue.async { self?.onInterruption(type) }
+            Self.queue.async { self.onInterruption(type) }
         })
         observers.append(center.addObserver(
             forName: AVAudioSession.mediaServicesWereResetNotification,
             object: session,
             queue: nil
         ) { [weak self] _ in
-            Self.queue.async { self?.onMediaServicesReset() }
+            guard let self else { return }
+            Self.queue.async { self.onMediaServicesReset() }
         })
         observers.append(center.addObserver(
             forName: AVAudioSession.routeChangeNotification,
             object: session,
             queue: nil
         ) { [weak self] note in
+            guard let self else { return }
             let reason = (note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt).map { "\($0)" } ?? "?"
-            Self.queue.async { self?.onRouteChange(reason) }
+            Self.queue.async { self.onRouteChange(reason) }
         })
     }
 

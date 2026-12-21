@@ -340,6 +340,7 @@
     "set_phone_name_label": "اسم الهاتف",
     "set_night_mode_body": "شاشة سوداء وحمراء خافتة أثناء المراقبة ليلاً.",
     "set_fullscreen_limited": "إنذارات شاشة القفل متوقفة",
+    "dim_screen": "تعتيم الشاشة",
     "NSMicrophoneUsageDescription": {
       "ios": "يستمع هاتف غرفة الطفل إلى طفلك لينبّهك. أما على هاتف الوالدين فلا يُستخدم الميكروفون إلا أثناء الضغط المطوّل على «تحدّث»."
     },
@@ -348,6 +349,10 @@
     },
     "NSLocalNetworkUsageDescription": {
       "ios": "يربط Baby Monitor الهاتفين مباشرة عندما يكونان على شبكة Wi‑Fi نفسها."
-    }
+    },
+    "resume_baby_phone": "متابعة هاتف الطفل",
+    "resume_parent_phone": "متابعة هاتف الوالدين",
+    "banner_check_camera": "تم الاقتران. تحقق من زاوية الكاميرا لتظهر كامل السرير.",
+    "banner_rename_baby": "تم الاقتران. يمكنك تسمية هاتف الطفل هذا إذا أردت."
   }
 }

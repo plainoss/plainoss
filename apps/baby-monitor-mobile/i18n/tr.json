@@ -340,6 +340,7 @@
     "set_phone_name_label": "Telefon adı",
     "set_night_mode_body": "Gece izlerken loş kırmızı-siyah ekran.",
     "set_fullscreen_limited": "Kilit ekranı alarmları kapalı",
+    "dim_screen": "Ekranı karart",
     "NSMicrophoneUsageDescription": {
       "ios": "Bebek odasındaki telefon, sizi uyarabilmek için bebeğinizi dinler. Ebeveyn telefonunda mikrofon yalnızca “Konuş” düğmesini basılı tuttuğunuzda kullanılır."
     },
@@ -348,6 +349,10 @@
     },
     "NSLocalNetworkUsageDescription": {
       "ios": "Baby Monitor, iki telefon aynı Wi‑Fi ağındayken onları doğrudan bağlar."
-    }
+    },
+    "resume_baby_phone": "Bebek telefonuna devam et",
+    "resume_parent_phone": "Ebeveyn telefonuna devam et",
+    "banner_check_camera": "Eşleştirildi. Beşiğin tamamının görünmesi için kamerayı kontrol edin.",
+    "banner_rename_baby": "Eşleştirildi. İsterseniz bu telefona bir ad verebilirsiniz."
   }
 }

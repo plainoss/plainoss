@@ -98,7 +98,8 @@ struct VectorParityTests {
         let json = try loadJSON("alert_detector.json")
         let scenarios = json["scenarios"] as! [[String: Any]]
         for sc in scenarios {
-            let mode = try #require(AlertMode(rawValue: sc["mode"] as! String))
+            let modeRaw = sc["mode"] as! String
+            let mode = try #require(Self.alertModeFromVector(modeRaw))
             let detector = AlertDetector(mode: mode)
             let steps = sc["steps"] as! [[String: Any]]
             for st in steps {
@@ -111,7 +112,7 @@ struct VectorParityTests {
                 )
                 let expectedChange = (st["expectedChange"] as? String).flatMap(AlertDetector.Change.init(rawValue:))
                 #expect(change == expectedChange)
-                #expect(detector.state == AlertDetector.State(rawValue: st["expectedState"] as! String))
+                #expect(detector.state == Self.sessionStateFromVector(st["expectedState"] as! String))
             }
         }
     }
@@ -185,7 +186,7 @@ struct VectorParityTests {
                 arr[Int(k)!] = v.floatValue
             }
             let cs = ClassifierScores(scores: arr)
-            #expect(cs.heard == Heard(rawValue: c["expectedHeard"] as! String))
+            #expect(cs.heard == Self.heardFromVector(c["expectedHeard"] as! String))
             #expect(abs(cs.cry - (c["expectedCry"] as! NSNumber).floatValue) < 1e-4)
             #expect(abs(cs.baby - (c["expectedBaby"] as! NSNumber).floatValue) < 1e-4)
         }
@@ -194,8 +195,25 @@ struct VectorParityTests {
             #expect(abs(SoundCategories.roundScore(r["input"]!.floatValue) - r["expected"]!.floatValue) < 1e-4)
         }
     }
-}
+    private static func alertModeFromVector(_ raw: String) -> AlertMode? {
+        switch raw {
+        case "CRYING", "crying": return .crying
+        case "BABY_SOUNDS", "baby": return .babySounds
+        case "ANY_SOUND", "sound": return .anySound
+        default: return nil
+        }
+    }
 
-private extension AlertDetector {
-    typealias State = SessionState
+    private static func sessionStateFromVector(_ raw: String) -> SessionState? {
+        switch raw {
+        case "QUIET", "quiet": return .quiet
+        case "STIRRING", "stirring": return .stirring
+        case "ALERT", "alert": return .alert
+        default: return nil
+        }
+    }
+
+    private static func heardFromVector(_ raw: String) -> Heard? {
+        Heard(rawValue: raw.lowercased())
+    }
 }

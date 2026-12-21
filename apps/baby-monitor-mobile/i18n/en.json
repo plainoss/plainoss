@@ -57,7 +57,7 @@
     },
     "stop_confirm_text_parent": {
       "kind": "string",
-      "common": "This phone stops listening. The baby phone keeps listening unless you stop it too.",
+      "common": "This phone disconnects. The baby phone keeps listening unless you stop it too.",
       "platforms": ["android"],
       "androidFile": "strings.xml"
     },
@@ -309,7 +309,7 @@
     },
     "paired_nursery_body": {
       "kind": "string",
-      "common": "Your phone is connected. These phones will find each other every night from now on, at home or away.",
+      "common": "Your phone is paired. These phones will find each other every night from now on, at home or away.",
       "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
@@ -837,7 +837,7 @@
     },
     "alert_body": {
       "kind": "string",
-      "common": "Tap to listen",
+      "common": "Tap to open",
       "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
@@ -1119,13 +1119,13 @@
     },
     "nursery_no_parent": {
       "kind": "string",
-      "common": "No parent phone listening",
+      "common": "No parent connected",
       "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
     "nursery_no_parent_hint": {
       "kind": "string",
-      "common": "Open Baby Monitor on your phone and tap Start.",
+      "common": "Open Baby Monitor on your parent phone and tap Connect.",
       "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
@@ -1389,7 +1389,7 @@
     },
     "ntf_live": {
       "kind": "string",
-      "common": "Listening live",
+      "common": "Audio live",
       "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
@@ -1599,7 +1599,7 @@
     },
     "home_listen_to": {
       "kind": "string",
-      "common": "Listen to %1$s",
+      "common": "Connect to %1$s",
       "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
@@ -1773,13 +1773,13 @@
     },
     "listened_by": {
       "kind": "string",
-      "common": "Listened to by",
+      "common": "Connected to",
       "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
     "ntf_listened_by": {
       "kind": "string",
-      "common": "Listened to by %1$s",
+      "common": "Connected to %1$s",
       "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
@@ -1821,7 +1821,7 @@
     },
     "approve_title": {
       "kind": "string",
-      "common": "%1$s wants to listen",
+      "common": "%1$s wants to pair",
       "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
@@ -2023,6 +2023,12 @@
       "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
+    "dim_screen": {
+      "kind": "string",
+      "common": "Dim screen",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
     "NSMicrophoneUsageDescription": {
       "kind": "string",
       "ios": "The baby phone listens for your baby so it can alert you. On the parent phone the microphone is used only while you hold Talk.",
@@ -2040,6 +2046,30 @@
       "ios": "Baby Monitor connects the two phones directly when they are on the same Wi-Fi.",
       "platforms": ["ios"],
       "table": "InfoPlist"
+    },
+    "resume_baby_phone": {
+      "kind": "string",
+      "common": "Resume Baby phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "resume_parent_phone": {
+      "kind": "string",
+      "common": "Resume Parent phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "banner_check_camera": {
+      "kind": "string",
+      "common": "Paired. Check the camera angle so the whole cot is visible.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "banner_rename_baby": {
+      "kind": "string",
+      "common": "Paired. Add a name for this baby phone if you like.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
     }
   }
 }

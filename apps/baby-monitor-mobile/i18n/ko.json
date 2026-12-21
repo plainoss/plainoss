@@ -340,6 +340,7 @@
     "set_phone_name_label": "휴대폰 이름",
     "set_night_mode_body": "밤에 모니터링할 때 어두운 붉은색 화면을 사용해요.",
     "set_fullscreen_limited": "잠금 화면 경보가 꺼져 있어요",
+    "dim_screen": "화면 어둡게",
     "NSMicrophoneUsageDescription": {
       "ios": "아기 쪽 휴대폰은 아기 소리를 듣고 알림을 보내기 위해 마이크를 사용합니다. 부모 휴대폰에서는 ‘말하기’를 누르고 있는 동안에만 마이크를 사용합니다."
     },
@@ -348,6 +349,10 @@
     },
     "NSLocalNetworkUsageDescription": {
       "ios": "두 휴대폰이 같은 Wi-Fi에 연결되어 있으면 Baby Monitor가 두 휴대폰을 직접 연결합니다."
-    }
+    },
+    "resume_baby_phone": "아기 폰 이어하기",
+    "resume_parent_phone": "부모 폰 이어하기",
+    "banner_check_camera": "페어링 완료. 아기 침대 전체가 보이도록 카메라를 확인하세요.",
+    "banner_rename_baby": "페어링 완료. 원하면 이 아기 폰의 이름을 지정하세요."
   }
 }

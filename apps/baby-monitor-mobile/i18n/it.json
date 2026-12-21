@@ -340,6 +340,7 @@
     "set_phone_name_label": "Nome del telefono",
     "set_night_mode_body": "Schermo rosso-nero attenuato durante il monitoraggio notturno.",
     "set_fullscreen_limited": "Gli allarmi sulla schermata di blocco sono disattivati",
+    "dim_screen": "Attenua schermo",
     "NSMicrophoneUsageDescription": {
       "ios": "Il telefono della cameretta ascolta il tuo bimbo per poterti avvisare. Sul telefono del genitore il microfono viene usato solo mentre tieni premuto “Parla”."
     },
@@ -348,6 +349,10 @@
     },
     "NSLocalNetworkUsageDescription": {
       "ios": "Baby Monitor collega direttamente i due telefoni quando sono sulla stessa rete Wi‑Fi."
-    }
+    },
+    "resume_baby_phone": "Riprendi telefono bambino",
+    "resume_parent_phone": "Riprendi telefono genitore",
+    "banner_check_camera": "Abbinato. Controlla la fotocamera per inquadrare tutto il lettino.",
+    "banner_rename_baby": "Abbinato. Se vuoi, assegna un nome a questo telefono."
   }
 }

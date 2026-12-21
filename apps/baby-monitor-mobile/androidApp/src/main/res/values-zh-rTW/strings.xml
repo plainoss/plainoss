@@ -338,4 +338,9 @@
     <string name="set_phone_name_label">手機名稱</string>
     <string name="set_night_mode_body">夜間看護時使用柔和的黑紅低亮介面。</string>
     <string name="set_fullscreen_limited">鎖定畫面警報已關閉</string>
+    <string name="dim_screen">調暗螢幕</string>
+    <string name="resume_baby_phone">繼續使用寶寶手機</string>
+    <string name="resume_parent_phone">繼續使用家長手機</string>
+    <string name="banner_check_camera">已配對。請檢查鏡頭角度，確保能看到整張嬰兒床。</string>
+    <string name="banner_rename_baby">已配對。如有需要，可為此寶寶手機命名。</string>
 </resources>

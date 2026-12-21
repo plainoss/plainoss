@@ -113,7 +113,7 @@ final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
                     self?.sessionQueue.async { captureSession.stopRunning() }
                 })
                 self.observers.append(center.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { [weak self] _ in
-                    guard let self, !self.disposed else { return }
+                    guard let self, !disposedLock.withLock({ $0 }) else { return }
                     self.sessionQueue.async { captureSession.startRunning() }
                 })
             }
@@ -179,7 +179,7 @@ final class QrScannerView: UIView, AVCaptureMetadataOutputObjectsDelegate {
         rotationCoordinator = nil
         observers.forEach { NotificationCenter.default.removeObserver($0) }
         observers.removeAll()
-        let captureSession = session
+        nonisolated(unsafe) let captureSession = session
         sessionQueue.async {
             if captureSession.isRunning { captureSession.stopRunning() }
         }

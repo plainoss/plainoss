@@ -11,17 +11,35 @@ import app.plainoss.babymonitor.pairing.BoxKeys
 import app.plainoss.babymonitor.pairing.Direction
 import app.plainoss.babymonitor.pairing.Pairing
 import app.plainoss.babymonitor.pairing.PairingInvite
+import app.plainoss.babymonitor.protocol.Alert
+import app.plainoss.babymonitor.protocol.AlertEnd
 import app.plainoss.babymonitor.protocol.AlertMode
+import app.plainoss.babymonitor.protocol.Answer
+import app.plainoss.babymonitor.protocol.Bye
+import app.plainoss.babymonitor.protocol.Codec
+import app.plainoss.babymonitor.protocol.Command
+import app.plainoss.babymonitor.protocol.Hangup
 import app.plainoss.babymonitor.protocol.Heard
+import app.plainoss.babymonitor.protocol.Hello
+import app.plainoss.babymonitor.protocol.Ice
+import app.plainoss.babymonitor.protocol.Offer
+import app.plainoss.babymonitor.protocol.ProtocolJson
+import app.plainoss.babymonitor.protocol.Role
 import app.plainoss.babymonitor.protocol.SessionState
+import app.plainoss.babymonitor.protocol.SettingsMsg
+import app.plainoss.babymonitor.protocol.Status
 import app.plainoss.babymonitor.session.HowlGuard
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.json.JSONObject
 import java.io.File
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
+import kotlin.test.assertIs
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class VectorParityTest {
@@ -178,5 +196,84 @@ class VectorParityTest {
             val r = rounds.getJSONObject(i)
             assertTrue(abs(SoundCategories.roundScore(r.getDouble("input").toFloat()) - r.getDouble("expected").toFloat()) < 1e-4f)
         }
+    }
+
+    @Test
+    fun protocolMessagesVectors() {
+        val json = loadVector("protocol_messages.json")
+
+        val expectedRelayTypes = mapOf(
+            "hello" to Codec.typeOf(Hello(rx = "r")),
+            "offer" to Codec.typeOf(Offer(sdp = "s", session = "1")),
+            "answer" to Codec.typeOf(Answer(sdp = "s", session = "1")),
+            "ice" to Codec.typeOf(Ice(session = "1", candidate = "c")),
+            "hangup" to Codec.typeOf(Hangup(session = "1")),
+            "status" to Codec.typeOf(Status()),
+            "alert" to Codec.typeOf(Alert(startedAt = 1L)),
+            "alert_end" to Codec.typeOf(AlertEnd(startedAt = 1L, endedAt = 2L)),
+            "cmd" to Codec.typeOf(Command(name = Command.VIDEO, on = true)),
+            "settings" to Codec.typeOf(SettingsMsg()),
+            "bye" to Codec.typeOf(Bye()),
+        )
+        val validRoles = Role.entries.map {
+            ProtocolJson.encodeToJsonElement(Role.serializer(), it).jsonPrimitive.content
+        }.toSet()
+        val relaySenders = json.getJSONObject("relaySenders")
+        val vectorTypes = relaySenders.keys().asSequence().toSet()
+        assertEquals(expectedRelayTypes.keys, vectorTypes)
+        for ((type, wireType) in expectedRelayTypes) {
+            assertEquals(type, wireType)
+            val senders = relaySenders.getJSONArray(type)
+            assertTrue(senders.length() > 0, "relaySenders[$type] must not be empty")
+            for (i in 0 until senders.length()) {
+                assertTrue(senders.getString(i) in validRoles, "Invalid role ${senders.getString(i)} for $type")
+            }
+        }
+
+        // SessionState wire strings match Android Messages.kt exactly.
+        val sessionStates = json.getJSONArray("sessionStates")
+        val vectorStates = (0 until sessionStates.length()).map { sessionStates.getString(it) }
+        val androidStates = SessionState.entries.map {
+            ProtocolJson.encodeToJsonElement(Status.serializer(), Status(state = it)).jsonObject["state"]!!.jsonPrimitive.content
+        }
+        assertEquals(androidStates, vectorStates)
+
+        // Heard wire strings match Android Messages.kt exactly.
+        val heardCategories = json.getJSONArray("heardCategories")
+        val vectorHeard = (0 until heardCategories.length()).map { heardCategories.getString(it) }
+        val androidHeard = Heard.entries.map {
+            ProtocolJson.encodeToJsonElement(Heard.serializer(), it).jsonPrimitive.content
+        }
+        assertEquals(androidHeard, vectorHeard)
+
+        // AlertMode wire strings: intentional delta — vector uses "any" while Android Messages.kt uses "sound".
+        val alertModes = json.getJSONArray("alertModes")
+        val vectorAlertModes = (0 until alertModes.length()).map { alertModes.getString(it) }
+        val androidAlertModes = AlertMode.entries.map {
+            ProtocolJson.encodeToJsonElement(AlertMode.serializer(), it).jsonPrimitive.content
+        }
+        assertEquals(listOf("crying", "baby", "sound"), androidAlertModes)
+        assertEquals(listOf("crying", "baby", "any"), vectorAlertModes)
+        assertEquals(
+            androidAlertModes.map { if (it == "sound") "any" else it },
+            vectorAlertModes,
+        )
+
+        // Sample statusPayload decodes with ignoreUnknownKeys = true for shared fields.
+        // Intentional delta: vector uses heard/nightLight/alertMode/ts while Android Status uses
+        // hears/glowLevel/torch/since.
+        val samples = json.getJSONObject("samples")
+        val statusSample = JSONObject(samples.getJSONObject("statusPayload").toString()).put("t", "status")
+        val decodedStatus = assertIs<Status>(Codec.decode(statusSample.toString()))
+        assertEquals(SessionState.QUIET, decodedStatus.state)
+        assertEquals(84, decodedStatus.battery)
+        assertEquals(true, decodedStatus.charging)
+        assertEquals(false, decodedStatus.camera)
+        assertNull(decodedStatus.hears)
+
+        // Intentional delta: sample alertPayload uses {id, kind, ts}, whereas Android Alert requires
+        // {mode, test, level, startedAt}.
+        val alertSample = JSONObject(samples.getJSONObject("alertPayload").toString()).put("t", "alert")
+        assertNull(Codec.decode(alertSample.toString()))
     }
 }

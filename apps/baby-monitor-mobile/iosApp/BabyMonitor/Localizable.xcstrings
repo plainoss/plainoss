@@ -5686,7 +5686,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your phone is connected. These phones will find each other every night from now on, at home or away."
+            "value": "Your phone is paired. These phones will find each other every night from now on, at home or away."
           }
         },
         "ar": {
@@ -5704,7 +5704,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Handy ist verbunden. Ab jetzt finden sich die beiden Handys jede Nacht von selbst, zu Hause oder unterwegs."
+            "value": "Dein Handy ist gekoppelt. Ab jetzt finden sich die beiden Handys jede Nacht von selbst, zu Hause oder unterwegs."
           }
         },
         "es": {
@@ -18182,7 +18182,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap to listen"
+            "value": "Tap to open"
           }
         },
         "ar": {
@@ -18200,7 +18200,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zum Zuhören tippen"
+            "value": "Zum Öffnen tippen"
           }
         },
         "es": {
@@ -24856,7 +24856,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No parent phone listening"
+            "value": "No parent connected"
           }
         },
         "ar": {
@@ -24874,7 +24874,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kein Eltern-Handy hört zu"
+            "value": "Kein Eltern-Handy verbunden"
           }
         },
         "es": {
@@ -24998,7 +24998,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Baby Monitor on your phone and tap Start."
+            "value": "Open Baby Monitor on your parent phone and tap Connect."
           }
         },
         "ar": {
@@ -25016,7 +25016,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne Baby Monitor auf deinem Handy und tippe auf „Starten“."
+            "value": "Öffne Baby Monitor auf deinem Eltern-Handy und tippe auf „Verbinden“."
           }
         },
         "es": {
@@ -31246,7 +31246,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Listening live"
+            "value": "Audio live"
           }
         },
         "ar": {
@@ -31264,7 +31264,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Live zuhören"
+            "value": "Ton live"
           }
         },
         "es": {
@@ -36216,7 +36216,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Listen to %1$@"
+            "value": "Connect to %1$@"
           }
         },
         "ar": {
@@ -36234,7 +36234,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Auf %1$@ hören"
+            "value": "Mit %1$@ verbinden"
           }
         },
         "es": {
@@ -40334,7 +40334,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Listened to by"
+            "value": "Connected to"
           }
         },
         "ar": {
@@ -40352,7 +40352,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hören gerade zu"
+            "value": "Verbunden mit"
           }
         },
         "es": {
@@ -40476,7 +40476,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Listened to by %1$@"
+            "value": "Connected to %1$@"
           }
         },
         "ar": {
@@ -40494,7 +40494,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hören gerade zu: %1$@"
+            "value": "Verbunden mit %1$@"
           }
         },
         "es": {
@@ -41470,7 +41470,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ wants to listen"
+            "value": "%1$@ wants to pair"
           }
         },
         "ar": {
@@ -41488,7 +41488,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ möchte zuhören"
+            "value": "%1$@ möchte koppeln"
           }
         },
         "es": {
@@ -46289,6 +46289,716 @@
           "stringUnit": {
             "state": "translated",
             "value": "鎖定畫面警報已關閉"
+          }
+        }
+      }
+    },
+    "dim_screen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dim screen"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعتيم الشاشة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "স্ক্রিন ম্লান করুন"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildschirm dimmen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atenuar pantalla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assombrir l’écran"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्क्रीन डिम करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redupkan layar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attenua schermo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面を暗くする"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면 어둡게"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्क्रीन मंद करा"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escurecer tela"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escurecer tela"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escurecer tela"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Затемнить экран"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "திரையை மங்கலாக்கு"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "స్క్రీన్‌ను డిమ్ చేయండి"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekranı karart"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسکرین مدھم کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Làm tối màn hình"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调暗屏幕"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "調暗螢幕"
+          }
+        }
+      }
+    },
+    "resume_baby_phone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume Baby phone"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة هاتف الطفل"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শিশুর ফোন চালু করুন"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kinderzimmer-Handy fortsetzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar teléfono del bebé"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre le téléphone bébé"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बच्चे का फ़ोन जारी रखें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lanjutkan ponsel bayi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprendi telefono bambino"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "赤ちゃん用スマホを再開"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아기 폰 이어하기"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बाळाचा फोन सुरू ठेवा"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retomar telefone do bebê"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retomar telefone do bebê"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retomar telefone do bebê"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжить телефон малыша"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "குழந்தை ஃபோனைத் தொடரவும்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "బిడ్డ ఫోన్‌ను కొనసాగించండి"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bebek telefonuna devam et"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بچے کا فون جاری رکھیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiếp tục điện thoại bé"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续使用宝宝手机"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續使用寶寶手機"
+          }
+        }
+      }
+    },
+    "resume_parent_phone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume Parent phone"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة هاتف الوالدين"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অভিভাবকের ফোন চালু করুন"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eltern-Handy fortsetzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar teléfono de padres"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre le téléphone parent"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पैरेंट फ़ोन जारी रखें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lanjutkan ponsel orang tua"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprendi telefono genitore"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "親用スマホを再開"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "부모 폰 이어하기"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पालकांचा फोन सुरू ठेवा"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retomar telefone dos pais"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retomar telefone dos pais"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retomar telefone dos pais"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжить телефон родителя"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பெற்றோர் ஃபோனைத் தொடரவும்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "తల్లిదండ్రుల ఫోన్‌ను కొనసాగించండి"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ebeveyn telefonuna devam et"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "والدین کا فون جاری رکھیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiếp tục điện thoại bố mẹ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续使用家长手机"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續使用家長手機"
+          }
+        }
+      }
+    },
+    "banner_check_camera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paired. Check the camera angle so the whole cot is visible."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الاقتران. تحقق من زاوية الكاميرا لتظهر كامل السرير."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পেয়ার হয়েছে। পুরো বিছানা দেখা যাচ্ছে কি না তা ক্যামেরায় দেখে নিন।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gekoppelt. Prüfe die Kamera, damit das ganze Bettchen im Bild ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vinculado. Comprueba la cámara para que se vea toda la cuna."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Associé. Vérifiez la caméra pour voir tout le lit."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पेयर हो गया। कैमरा जांच लें ताकि पूरा पालना दिखे।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tersanding. Periksa kamera agar seluruh tempat tidur terlihat."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbinato. Controlla la fotocamera per inquadrare tutto il lettino."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペアリング完了。ベビーベッド全体が映るようカメラを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "페어링 완료. 아기 침대 전체가 보이도록 카메라를 확인하세요."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पेअर झाले. संपूर्ण पाळणा दिसतोय का ते कॅमेरा तपासून पाहा."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhado. Verifique a câmera para mostrar todo o berço."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhado. Verifique a câmera para mostrar todo o berço."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhado. Verifique a câmera para mostrar todo o berço."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сопряжено. Проверьте камеру, чтобы была видна вся кроватка."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இணைக்கப்பட்டது. தொட்டில் முழுவதும் தெரிகிறதா என கேமராவைச் சரிபார்க்கவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పెయిర్ అయింది. తొట్టె మొత్తం కనిపించేలా కెమెరాను చెక్ చేయండి."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşleştirildi. Beşiğin tamamının görünmesi için kamerayı kontrol edin."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پیئر ہو گیا۔ کیمرہ چیک کریں تاکہ پورا پالنا نظر آئے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã ghép đôi. Kiểm tra camera để thấy toàn bộ cũi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已配对。请检查摄像头角度，确保能看到整张婴儿床。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已配對。請檢查鏡頭角度，確保能看到整張嬰兒床。"
+          }
+        }
+      }
+    },
+    "banner_rename_baby": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paired. Add a name for this baby phone if you like."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الاقتران. يمكنك تسمية هاتف الطفل هذا إذا أردت."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পেয়ার হয়েছে। চাইলে এই শিশুর ফোনের একটি নাম দিন।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gekoppelt. Gib diesem Kinderzimmer-Handy bei Bedarf einen Namen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vinculado. Ponle un nombre a este teléfono si quieres."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Associé. Vous pouvez nommer ce téléphone bébé."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पेयर हो गया। चाहें तो इस फ़ोन को एक नाम दें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tersanding. Beri nama ponsel bayi ini jika mau."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbinato. Se vuoi, assegna un nome a questo telefono."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペアリング完了。必要であればこのスマホに名前を付けられます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "페어링 완료. 원하면 이 아기 폰의 이름을 지정하세요."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पेअर झाले. हवे असल्यास या फोनला नाव द्या."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhado. Dê um nome a este telefone se quiser."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhado. Dê um nome a este telefone se quiser."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhado. Dê um nome a este telefone se quiser."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сопряжено. При желании дайте этому телефону имя."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இணைக்கப்பட்டது. விரும்பினால் இந்த ஃபோனுக்குப் பெயர் வைக்கலாம்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పెయిర్ అయింది. కావాలంటే ఈ ఫోన్‌కు ఒక పేరు పెట్టండి."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşleştirildi. İsterseniz bu telefona bir ad verebilirsiniz."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پیئر ہو گیا۔ چاہیں تو اس فون کا نام رکھ لیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã ghép đôi. Bạn có thể đặt tên cho điện thoại này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已配对。如有需要，可为此宝宝手机命名。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已配對。如有需要，可為此寶寶手機命名。"
           }
         }
       }

@@ -340,6 +340,7 @@
     "set_phone_name_label": "スマホの名前",
     "set_night_mode_body": "夜間の見守り中に画面を暗い赤黒表示にします。",
     "set_fullscreen_limited": "ロック画面のアラームがオフです",
+    "dim_screen": "画面を暗くする",
     "NSMicrophoneUsageDescription": {
       "ios": "赤ちゃん側のスマホは、赤ちゃんの声を聞いてお知らせするためにマイクを使います。親側のスマホでは、「話す」を押している間だけマイクを使います。"
     },
@@ -348,6 +349,10 @@
     },
     "NSLocalNetworkUsageDescription": {
       "ios": "2台のスマホが同じ Wi-Fi に接続しているとき、Baby Monitor はスマホ同士を直接つなぎます。"
-    }
+    },
+    "resume_baby_phone": "赤ちゃん用スマホを再開",
+    "resume_parent_phone": "親用スマホを再開",
+    "banner_check_camera": "ペアリング完了。ベビーベッド全体が映るようカメラを確認してください。",
+    "banner_rename_baby": "ペアリング完了。必要であればこのスマホに名前を付けられます。"
   }
 }

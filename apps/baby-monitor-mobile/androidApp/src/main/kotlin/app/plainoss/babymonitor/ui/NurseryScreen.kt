@@ -81,10 +81,19 @@ import androidx.compose.ui.res.stringResource
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views: PlatformViews) {
+fun NurserySessionScreen(
+    controller: AppController,
+    engine: NurseryEngine,
+    views: PlatformViews,
+    showCameraCheckBanner: Boolean = false,
+    onDismissCameraCheckBanner: () -> Unit = {},
+) {
     val ui by engine.ui.collectAsState()
     val device = controller.platform.device
     var wokeAt by remember { mutableLongStateOf(device.nowMs()) }
+    LaunchedEffect(showCameraCheckBanner) {
+        if (showCameraCheckBanner) wokeAt = device.nowMs()
+    }
     var tick by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -231,6 +240,34 @@ fun NurserySessionScreen(controller: AppController, engine: NurseryEngine, views
                         HoldButton(stringResource(R.string.nursery_hold_to_stop), onHeld = { controller.stopSession() })
                     }
                 }
+            }
+        }
+        if (showCameraCheckBanner && requests.isEmpty() && !cameraCheck) BmTheme(Moonlight) {
+            Row(
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .windowInsetsPadding(WindowInsets.safeDrawing)
+                    .padding(16.dp)
+                    .widthIn(max = 480.dp)
+                    .fillMaxWidth()
+                    .clip(MaterialTheme.shapes.medium)
+                    .background(Bm.c.surface2)
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(BmIcon.CAMERA, Bm.c.accent, 22.dp)
+                Text(
+                    stringResource(R.string.banner_check_camera),
+                    Modifier.weight(1f),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Bm.c.fg,
+                )
+                TextLink(stringResource(R.string.camera_check), {
+                    onDismissCameraCheckBanner()
+                    cameraCheck = true
+                })
+                RoundIcon(BmIcon.CLOSE, stringResource(R.string.interrupted_dismiss), onDismissCameraCheckBanner, tint = Bm.c.muted, background = Bm.c.surface)
             }
         }
         if (requests.isNotEmpty() && !cameraCheck) BmTheme(Moonlight) {

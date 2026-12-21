@@ -340,8 +340,13 @@
     "set_phone_name_label": "Nome do celular",
     "set_night_mode_body": "Tela vermelho-escura suave durante o monitoramento à noite.",
     "set_fullscreen_limited": "Alertas na tela de bloqueio desativados",
+    "dim_screen": "Escurecer tela",
     "NSMicrophoneUsageDescription": "O celular do bebê escuta seu bebê para poder alertar você. No celular dos pais, o microfone só é usado enquanto você segura “Falar”.",
     "NSCameraUsageDescription": "A câmera escaneia o QR code de pareamento e, no celular do bebê, mostra seu bebê enquanto um responsável assiste.",
-    "NSLocalNetworkUsageDescription": "O Baby Monitor conecta os dois celulares diretamente quando estão na mesma rede Wi‑Fi."
+    "NSLocalNetworkUsageDescription": "O Baby Monitor conecta os dois celulares diretamente quando estão na mesma rede Wi‑Fi.",
+    "resume_baby_phone": "Retomar telefone do bebê",
+    "resume_parent_phone": "Retomar telefone dos pais",
+    "banner_check_camera": "Emparelhado. Verifique a câmera para mostrar todo o berço.",
+    "banner_rename_baby": "Emparelhado. Dê um nome a este telefone se quiser."
   }
 }

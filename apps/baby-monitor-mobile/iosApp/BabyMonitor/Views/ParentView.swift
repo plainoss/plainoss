@@ -4,6 +4,8 @@ import SwiftUI
 
 struct ParentView: View {
     @Bindable var model: AppModel
+    @State private var renamingBannerRoomId: String?
+    @State private var renameDraft = ""
 
     private var palette: BabyThemeColors {
         BabyThemeColors.palette(night: model.isNightPaletteActive())
@@ -31,6 +33,9 @@ struct ParentView: View {
             ScrollView {
                 VStack(spacing: 20) {
                     header
+                    if let roomId = model.renameBannerRoomId {
+                        renameBabyBanner(roomId: roomId)
+                    }
                     if let offer = model.stopOffer, !model.isMonitoring {
                         StopOfferBanner(
                             offer: offer,
@@ -43,6 +48,12 @@ struct ParentView: View {
                         ParentStateCard(kind: stateCard, name: model.activeBabyName, palette: palette) {
                             model.showPairing = true
                         }
+                    }
+                    if model.isVideoActive && model.remoteVideoTrack != nil {
+                        VideoTrackRepresentable(handle: model.remoteVideoTrack)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 240)
+                            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                     }
                     monitorHero
                     if model.howlCutDb > 0 {
@@ -88,6 +99,72 @@ struct ParentView: View {
         .onAppear {
             model.requestNotificationPermissionIfNeeded()
         }
+        .alert(
+            L10n.tr("set_rename"),
+            isPresented: Binding(
+                get: { renamingBannerRoomId != nil },
+                set: { if !$0 { renamingBannerRoomId = nil } }
+            )
+        ) {
+            TextField(L10n.tr("baby_name_label"), text: $renameDraft)
+                .textInputAutocapitalization(.words)
+            Button(L10n.tr("save")) {
+                if let target = renamingBannerRoomId {
+                    model.renameBabyPhone(roomId: target, name: renameDraft)
+                    if model.renameBannerRoomId == target {
+                        model.renameBannerRoomId = nil
+                    }
+                }
+                renamingBannerRoomId = nil
+            }
+            Button(L10n.tr("cancel"), role: .cancel) {
+                renamingBannerRoomId = nil
+            }
+        }
+    }
+
+    private func renameBabyBanner(roomId: String) -> some View {
+        HStack(alignment: .center, spacing: 10) {
+            Image(systemName: "pencil")
+                .font(.subheadline)
+                .foregroundStyle(palette.accent)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(L10n.tr("banner_rename_baby"))
+                    .font(.footnote)
+                    .foregroundStyle(palette.fg)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button {
+                    let existing = model.babyPhones.first(where: { $0.roomId == roomId })?.name ?? ""
+                    renameDraft = (existing == L10n.tr("mode_baby")) ? "" : existing
+                    renamingBannerRoomId = roomId
+                } label: {
+                    Text(L10n.tr("set_rename"))
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(palette.accent)
+                }
+                .buttonStyle(.plain)
+            }
+            Spacer(minLength: 0)
+            Button {
+                model.renameBannerRoomId = nil
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(palette.muted)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L10n.tr("cancel"))
+        }
+        .padding(.leading, 14)
+        .padding(.trailing, 4)
+        .padding(.vertical, 8)
+        .background(palette.surfaceElevated, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .strokeBorder(palette.accent.opacity(0.32), lineWidth: 1)
+        )
     }
 
     private var stateBannerKind: ParentStateKind? {
@@ -314,7 +391,7 @@ struct ParentView: View {
     private var controlsGrid: some View {
         HStack(spacing: 12) {
             Button {
-                model.isTalking.toggle()
+                model.toggleTalk()
             } label: {
                 VStack(spacing: 6) {
                     Image(systemName: model.isTalking ? "mic.fill" : "mic")
@@ -332,7 +409,7 @@ struct ParentView: View {
             }
 
             Button {
-                model.isVideoActive.toggle()
+                model.toggleVideo()
             } label: {
                 VStack(spacing: 6) {
                     Image(systemName: model.isVideoActive ? "video.fill" : "video")
@@ -472,14 +549,21 @@ private struct AlertOverlayView: View {
             VStack(spacing: 16) {
                 Spacer(minLength: 12)
 
-                ZStack {
-                    Circle()
-                        .fill(palette.alert.opacity(0.20))
-                        .frame(width: 190, height: 190)
-                        .overlay(Circle().strokeBorder(palette.alert, lineWidth: 3))
-                    Image(systemName: "bell.and.waves.left.and.right.fill")
-                        .font(.system(size: 64, weight: .semibold))
-                        .foregroundStyle(palette.alert)
+                if model.isVideoActive && model.remoteVideoTrack != nil {
+                    VideoTrackRepresentable(handle: model.remoteVideoTrack)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 220)
+                        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                } else {
+                    ZStack {
+                        Circle()
+                            .fill(palette.alert.opacity(0.20))
+                            .frame(width: 190, height: 190)
+                            .overlay(Circle().strokeBorder(palette.alert, lineWidth: 3))
+                        Image(systemName: "bell.and.waves.left.and.right.fill")
+                            .font(.system(size: 64, weight: .semibold))
+                            .foregroundStyle(palette.alert)
+                    }
                 }
 
                 Text(titleText)
@@ -504,7 +588,7 @@ private struct AlertOverlayView: View {
                         title: L10n.tr("act_watch"),
                         active: model.isVideoActive
                     ) {
-                        model.isVideoActive.toggle()
+                        model.toggleVideo()
                     }
                     alertActionTile(
                         icon: model.isTalking ? "mic.fill" : "mic",
@@ -512,7 +596,7 @@ private struct AlertOverlayView: View {
                         active: model.isTalking,
                         hint: L10n.tr("light_hold")
                     ) {
-                        model.isTalking.toggle()
+                        model.toggleTalk()
                     }
                     alertActionTile(
                         icon: model.settings.nightLightOn ? "lightbulb.fill" : "lightbulb",

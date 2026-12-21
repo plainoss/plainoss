@@ -57,8 +57,6 @@ struct BabyMonitorApp: App {
                         NurserySetupView(model: model)
                     case .nurseryPair:
                         NurseryPairScreen(model: model)
-                    case let .nurseryPaired(parentName):
-                        NurseryPairedView(model: model, parentName: parentName)
                     default:
                         NurseryView(model: model)
                     }
@@ -70,8 +68,6 @@ struct BabyMonitorApp: App {
                         ParentCodeView(model: model)
                     case let .parentWaiting(checkNumber):
                         WaitingForApprovalView(model: model, checkNumber: checkNumber)
-                    case let .parentPaired(roomId):
-                        ParentPairedView(model: model, roomId: roomId)
                     default:
                         ParentView(model: model)
                     }

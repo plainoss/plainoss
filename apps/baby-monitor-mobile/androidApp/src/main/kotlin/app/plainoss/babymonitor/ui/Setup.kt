@@ -25,8 +25,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -64,11 +62,6 @@ import app.plainoss.babymonitor.session.RunningSession
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import io.github.alexzhirkevich.qrose.rememberQrCodePainter
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
@@ -84,6 +77,10 @@ import androidx.compose.ui.res.stringResource
 fun ModeScreen(
     onBaby: () -> Unit,
     onParent: () -> Unit,
+    hasBabyPairing: Boolean = false,
+    hasParentPairing: Boolean = false,
+    onResumeBaby: () -> Unit = onBaby,
+    onResumeParent: () -> Unit = onParent,
     interrupted: RunningSession? = null,
     now: Long = 0,
     onStartAgain: () -> Unit = {},
@@ -95,6 +92,15 @@ fun ModeScreen(
             Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium, color = Bm.c.fg)
         }
         interrupted?.let { InterruptedNote(it, now, onStartAgain, onDismissInterrupted) }
+        if (interrupted == null && (hasBabyPairing || hasParentPairing)) {
+            VSpace(12.dp)
+            if (hasBabyPairing) {
+                ChoiceCard(BmIcon.CRIB, stringResource(R.string.resume_baby_phone), stringResource(R.string.paired_title), onResumeBaby)
+            }
+            if (hasParentPairing) {
+                ChoiceCard(BmIcon.EAR, stringResource(R.string.resume_parent_phone), stringResource(R.string.paired_title), onResumeParent)
+            }
+        }
         VSpace(18.dp)
         Text(stringResource(R.string.role_title), style = MaterialTheme.typography.headlineLarge, color = Bm.c.fg)
         Body(stringResource(R.string.role_subtitle))
@@ -145,14 +151,13 @@ fun ModeHeader(icon: BmIcon, title: String, onBack: () -> Unit, onSettings: () -
 
 private data class PermStep(val permission: Permission, val icon: BmIcon, val title: Int, val body: Int, val required: Boolean)
 
-/** Explains each permission before the system asks; the microphone is required, the rest optional. */
+/** Explains the required microphone permission before the system asks; camera is requested just-in-time. */
 @Composable
 fun NurserySetupScreen(controller: AppController, onDone: () -> Unit, onBack: () -> Unit = {}) {
     val perms = controller.platform.permissions
     val steps = remember {
         listOf(
             PermStep(Permission.MICROPHONE, BmIcon.MIC, R.string.perm_mic_title, R.string.perm_mic_body, true),
-            PermStep(Permission.CAMERA, BmIcon.CAMERA, R.string.perm_camera_title, R.string.perm_camera_body, false),
         ).filter { !perms.has(it.permission) }
     }
     var index by remember { mutableIntStateOf(0) }
@@ -338,30 +343,6 @@ private fun QrFrame(content: @Composable () -> Unit) {
     }
 }
 
-@Composable
-fun NurseryPairedScreen(controller: AppController, views: PlatformViews, parentName: String, onStart: () -> Unit) {
-    var check by remember { mutableStateOf(false) }
-    if (check) return PreSessionCameraCheck(controller, views) { check = false }
-    Screen(scroll = false) {
-        Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            VSpace(8.dp)
-            SuccessBadge()
-            Title(if (friendlyName(parentName) != null) stringResource(R.string.paired_with, parentName) else stringResource(R.string.paired_title))
-            Body(stringResource(R.string.paired_nursery_body))
-            ReliabilityCard(controller)
-            Tips()
-        }
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            SecondaryButton(stringResource(R.string.camera_check), { check = true })
-            PrimaryButton(stringResource(R.string.start_listening), onStart)
-            Small(stringResource(R.string.not_medical), Modifier.fillMaxWidth(), align = TextAlign.Center)
-        }
-    }
-}
-
 /**
  * Android only: asks to lift battery limits so the OS doesn't pause monitoring overnight. Hidden once allowed
  * (and on iOS, which has no such setting).
@@ -385,26 +366,6 @@ fun ReliabilityCard(controller: AppController) {
         }
         Body(stringResource(R.string.perm_battery_body))
         SecondaryButton(stringResource(R.string.perm_allow), { perms.requestBatteryExemption() })
-    }
-}
-
-@Composable
-private fun SuccessBadge() {
-    Box(Modifier.size(76.dp).clip(CircleShape).background(Bm.c.ok), contentAlignment = Alignment.Center) {
-        Icon(BmIcon.CHECK, Bm.c.bg, 38.dp)
-    }
-}
-
-@Composable
-private fun Tips() {
-    Card {
-        Text(stringResource(R.string.setup_tips_title), style = MaterialTheme.typography.titleMedium, color = Bm.c.fg)
-        listOf(R.string.tip_place, R.string.tip_power).forEach {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(Modifier.padding(top = 8.dp).size(6.dp).clip(CircleShape).background(Bm.c.accent))
-                Body(stringResource(it))
-            }
-        }
     }
 }
 
@@ -677,53 +638,6 @@ fun ParentCodeScreen(controller: AppController, onScan: () -> Unit, onPaired: (r
             }
         }
         TextLink(stringResource(R.string.code_scan_instead), onScan, Modifier.align(Alignment.CenterHorizontally))
-    }
-}
-
-@Composable
-fun ParentPairedScreen(controller: AppController, roomId: String, onDone: () -> Unit) {
-    val focus = LocalFocusManager.current
-    var name by remember { mutableStateOf(controller.store.pairings.parent(roomId)?.babyName ?: "") }
-    val scope = rememberCoroutineScope()
-    val perms = controller.platform.permissions
-    Screen(scroll = false) {
-        Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            VSpace(8.dp)
-            SuccessBadge()
-            Title(stringResource(R.string.paired_title))
-            Body(stringResource(R.string.paired_parent_body))
-            OutlinedTextField(
-                value = name,
-                onValueChange = { name = it.take(40) },
-                label = { Text(stringResource(R.string.baby_name_label)) },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Bm.c.accent, unfocusedBorderColor = Bm.c.surface2,
-                    focusedLabelColor = Bm.c.accent, cursorColor = Bm.c.accent,
-                ),
-            )
-            ReliabilityCard(controller)
-        }
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            // On to the start screen with this baby phone, which offers Start once it listens (it rarely does yet: it was
-            // just on its pairing screen).
-            PrimaryButton(stringResource(R.string.done), {
-                controller.setBabyName(roomId, name)
-                controller.pickBabyPhone(roomId)
-                scope.launch {
-                    if (!perms.has(Permission.NOTIFICATIONS)) perms.ask(Permission.NOTIFICATIONS)
-                    onDone()
-                }
-            })
-            Small(stringResource(R.string.not_medical), Modifier.fillMaxWidth(), align = TextAlign.Center)
-        }
     }
 }
 

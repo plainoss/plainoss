@@ -338,4 +338,9 @@
     <string name="set_phone_name_label">Tên điện thoại</string>
     <string name="set_night_mode_body">Màn hình đỏ-đen dịu mắt khi theo dõi ban đêm.</string>
     <string name="set_fullscreen_limited">Báo động màn hình khóa đang tắt</string>
+    <string name="dim_screen">Làm tối màn hình</string>
+    <string name="resume_baby_phone">Tiếp tục điện thoại bé</string>
+    <string name="resume_parent_phone">Tiếp tục điện thoại bố mẹ</string>
+    <string name="banner_check_camera">Đã ghép đôi. Kiểm tra camera để thấy toàn bộ cũi.</string>
+    <string name="banner_rename_baby">Đã ghép đôi. Bạn có thể đặt tên cho điện thoại này.</string>
 </resources>

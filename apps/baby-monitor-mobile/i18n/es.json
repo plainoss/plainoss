@@ -340,6 +340,7 @@
     "set_phone_name_label": "Nombre del teléfono",
     "set_night_mode_body": "Pantalla rojo y negro tenue al vigilar de noche.",
     "set_fullscreen_limited": "Las alarmas en la pantalla de bloqueo están desactivadas",
+    "dim_screen": "Atenuar pantalla",
     "NSMicrophoneUsageDescription": {
       "ios": "El teléfono del bebé escucha a tu bebé para poder avisarte. En el teléfono de los padres, el micrófono solo se usa mientras mantienes presionado «Hablar»."
     },
@@ -348,6 +349,10 @@
     },
     "NSLocalNetworkUsageDescription": {
       "ios": "Baby Monitor conecta los dos teléfonos directamente cuando están en la misma red Wi‑Fi."
-    }
+    },
+    "resume_baby_phone": "Continuar teléfono del bebé",
+    "resume_parent_phone": "Continuar teléfono de padres",
+    "banner_check_camera": "Vinculado. Comprueba la cámara para que se vea toda la cuna.",
+    "banner_rename_baby": "Vinculado. Ponle un nombre a este teléfono si quieres."
   }
 }

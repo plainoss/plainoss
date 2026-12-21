@@ -1,16 +1,15 @@
 import BabyMonitorCore
 import Foundation
+import LiveKitWebRTC
 import Observation
 import UIKit
 
 enum SetupStep: Equatable {
     case nurserySetup
     case nurseryPair
-    case nurseryPaired(parentName: String)
     case parentScan
     case parentCode
     case parentWaiting(checkNumber: String)
-    case parentPaired(roomId: String)
 }
 
 enum NurseryStopState: Equatable {
@@ -49,6 +48,15 @@ final class AppModel {
     var isTalking = false
     var isVideoActive = false
     var isConnected = false
+    var remoteVideoTrack: Any?
+    var nurseryProblem: NurseryProblem?
+    var nurserySinceMs: Int64 = 0
+    var nurseryBattery: Int?
+    var nurseryCharging: Bool?
+    var nurseryCanFlip = false
+    var nurseryHasTorch = false
+    var nurseryFront = false
+    var pairedParentDeviceIds: [String: String] = [:]
     var howlCutDb: Float = 0
     var batteryPercent: Int = 100
     var isCharging = false
@@ -102,6 +110,8 @@ final class AppModel {
     var showBabyPhonePicker = false
     var showLightSheet = false
     var showCameraCheck = false
+    var showCameraCheckBanner = false
+    var renameBannerRoomId: String?
 
     let keyStore: any DeviceKey
     let deviceId: String
@@ -113,8 +123,10 @@ final class AppModel {
     let alertDetector = AlertDetector()
     let heardTracker = HeardTracker()
     let howlGuard = HowlGuard()
+    let roomLevel = RoomLevel()
 
     static let stopOfferDurationMs: Int64 = 15_000
+    private static let statusHeartbeatSeconds = 10
 
     private let preview: Bool
     private var isRestoring = false
@@ -122,6 +134,20 @@ final class AppModel {
     private let previewKeyStore: DeviceKeyStore?
     private var snoozeTask: Task<Void, Never>?
     private var stopOfferTask: Task<Void, Never>?
+    private var statusHeartbeatTask: Task<Void, Never>?
+    private var peerLink: PeerLink?
+    private var peerLinkRole: DeviceRole?
+    private var peerLinkRoomId: String?
+    private var iceServers: [IceServer] = []
+    private var babyPeerId: String?
+    private var webRtcMedia: WebRtcMedia?
+    private var nurseryMic: NurseryMic?
+    private var rtcPeers: [String: RtcPeer] = [:]
+    private var rtcSessions: [String: String] = [:]
+    private var rtcBridges: [String: AppPeerListener] = [:]
+    private var activeAlertStartedAtMs: Int64?
+    private var lastRoomSamplesBuffer = Data()
+    private var pcmFrameAccum: [Float] = []
 
     init(
         serverURL: URL? = nil,
@@ -249,6 +275,30 @@ final class AppModel {
         }
     }
 
+    func resumeRole(_ newRole: AppRole) {
+        role = newRole
+        pairingError = nil
+        codeError = nil
+        isCodeVisible = false
+        waitingForApprovalCheck = nil
+        if newRole == .baby {
+            if activeRoomId == nil {
+                activeRoomId = Base64Url.encode(DeviceCrypto.randomBytes(PairingInvite.roomIdBytes))
+            }
+            if !IosPermissions.shared.has(.microphone) {
+                setupStep = .nurserySetup
+            } else {
+                setupStep = nil
+                startListening()
+            }
+        } else {
+            setupStep = nil
+            if activeRoomId != nil {
+                startMonitoring()
+            }
+        }
+    }
+
     func requestNotificationPermissionIfNeeded() {
         guard !preview, !notificationPrompted else { return }
         notificationPrompted = true
@@ -256,23 +306,6 @@ final class AppModel {
             _ = await PushNotificationManager.shared.requestAuthorization()
             UIApplication.shared.registerForRemoteNotifications()
         }
-    }
-
-    func finishNurseryPaired(startListening: Bool) {
-        setupStep = nil
-        if startListening {
-            self.startListening()
-        }
-    }
-
-    func finishParentPaired(roomId: String, babyName: String) {
-        let trimmed = babyName.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !trimmed.isEmpty, let idx = babyPhones.firstIndex(where: { $0.roomId == roomId }) {
-            babyPhones[idx].name = String(trimmed.prefix(40))
-        }
-        activeRoomId = roomId
-        setupStep = nil
-        requestNotificationPermissionIfNeeded()
     }
 
     func cancelParentJoin() {
@@ -327,7 +360,7 @@ final class AppModel {
         }
         Task { [weak self] in
             guard let self else { return }
-            let ok = self.isConnected
+            let ok = self.sendToBaby(.cmd(CommandMsg(name: CommandMsg.stopSession, on: true)))
             if let idx = self.babyPhones.firstIndex(where: { $0.roomId == offer.roomId }) {
                 self.babyPhones[idx].status = ok ? .notListening : .unreachable
             }
@@ -385,17 +418,34 @@ final class AppModel {
         if !on && !torch {
             settings.nightLightOn = false
             settings.nightLightTorch = false
-            return
-        }
-        if torch {
+        } else if torch {
             settings.nightLightTorch = true
             settings.nightLightOn = true
-            return
+        } else {
+            let clamped = max(0.05, min(1.0, level ?? settings.nightLightLevel))
+            settings.nightLightTorch = false
+            settings.nightLightLevel = clamped
+            settings.nightLightOn = true
         }
-        let clamped = max(0.05, min(1.0, level ?? settings.nightLightLevel))
-        settings.nightLightTorch = false
-        settings.nightLightLevel = clamped
-        settings.nightLightOn = true
+        if role == .parent {
+            let lvl = settings.nightLightOn ? Float(settings.nightLightLevel) : 0
+            _ = sendToBaby(.cmd(CommandMsg(
+                name: CommandMsg.glow,
+                on: settings.nightLightOn,
+                level: lvl,
+                torch: settings.nightLightTorch
+            )))
+        } else if role == .baby {
+            webRtcMedia?.setTorch(on: settings.nightLightTorch)
+            broadcastStatusToParents()
+        }
+    }
+
+    func setAlertMode(_ mode: AlertMode) {
+        settings.alertMode = mode
+        if role == .parent {
+            _ = sendToBaby(.settings(SettingsMsg(alertMode: mode)))
+        }
     }
 
     func renameBabyPhone(roomId: String, name: String) {
@@ -406,11 +456,25 @@ final class AppModel {
 
     func unpairParentPhone(at index: Int) {
         guard pairedParentNames.indices.contains(index) else { return }
-        pairedParentNames.remove(at: index)
+        let label = pairedParentNames.remove(at: index)
+        let targetId = pairedParentDeviceIds.removeValue(forKey: label)
+        if let targetId, let roomId = activeRoomId {
+            peerLink?.forget(peerId: targetId)
+            closeRtcPeer(for: targetId)
+            let client = apiClient
+            let id = deviceId
+            let key = keyStore
+            Task {
+                try? await client.removeDevice(roomId: roomId, deviceId: id, key: key, targetId: targetId)
+            }
+        }
     }
 
     func unpairAllParentPhones() {
         pairedParentNames = []
+        pairedParentDeviceIds = [:]
+        peerLink?.reset()
+        closeAllRtcPeers()
         activeInvite = nil
         pairingCode = ""
         inviteExpiresAt = nil
@@ -455,6 +519,8 @@ final class AppModel {
     func returnToRoleChoice() {
         stopSession()
         setupStep = nil
+        showCameraCheckBanner = false
+        renameBannerRoomId = nil
         isCodeVisible = false
         codeError = nil
         pairingError = nil
@@ -465,20 +531,44 @@ final class AppModel {
     func startListening() {
         isListening = true
         sessionState = .quiet
+        nurseryProblem = nil
         let now = nowMs()
+        nurserySinceMs = now
         nightLog.append(NightEvent(kind: .sessionStart, atMs: now), nowMs: now)
         if activeRoomId == nil {
             activeRoomId = Base64Url.encode(DeviceCrypto.randomBytes(PairingInvite.roomIdBytes))
         }
+        if !preview {
+            startNurseryAudioPipeline()
+        }
         connectSignal(listening: true)
     }
 
+    func stopListening() {
+        stopSession()
+    }
+
     func stopSession() {
+        let wasConnected = isConnected
+        if wasConnected, let link = peerLink {
+            for peerId in link.readyPeers {
+                if let frame = link.seal(.bye(ByeMsg()), to: peerId) {
+                    sendSealedFrame(frame)
+                }
+            }
+        }
+        stopStatusHeartbeat()
+        stopNurseryAudioPipeline()
+        closeAllRtcPeers()
+        peerLink?.reset()
         isListening = false
         isMonitoring = false
         isDimmed = false
         isTalking = false
         isVideoActive = false
+        remoteVideoTrack = nil
+        nurseryProblem = nil
+        activeAlertStartedAtMs = nil
         sessionState = .quiet
         heard = .quiet
         lastAlertText = nil
@@ -536,6 +626,9 @@ final class AppModel {
         let body = L10n.tr("alert_body")
         lastAlertText = title
         nightLog.append(NightEvent(kind: .alert, atMs: now, note: name), nowMs: now)
+        if role == .baby {
+            broadcastToParents(.alert(AlertMsg(mode: settings.alertMode, test: true, level: 0, startedAt: now)))
+        }
         Notifier.shared.postAlert(title: title, body: body)
         soundPlayer.startAlarm(kind: .test)
     }
@@ -589,6 +682,349 @@ final class AppModel {
 
     // MARK: - Signaling
 
+    func toggleVideo() {
+        setVideo(enabled: !isVideoActive)
+    }
+
+    func setVideo(enabled: Bool) {
+        isVideoActive = enabled
+        guard role == .parent else { return }
+        guard let babyId = resolvedBabyPeerId() else {
+            if !enabled { remoteVideoTrack = nil }
+            return
+        }
+        if enabled {
+            if rtcPeers[babyId] == nil {
+                startParentOffer(to: babyId, talk: isTalking, video: true)
+            } else {
+                _ = sendToBaby(.cmd(CommandMsg(name: CommandMsg.video, on: true)))
+            }
+        } else {
+            _ = sendToBaby(.cmd(CommandMsg(name: CommandMsg.video, on: false)))
+            remoteVideoTrack = nil
+            if !isTalking {
+                if let session = rtcSessions[babyId] {
+                    _ = sendToBaby(.hangup(HangupMsg(session: session)))
+                }
+                closeRtcPeer(for: babyId)
+            }
+        }
+    }
+
+    func toggleTalk() {
+        setTalking(enabled: !isTalking)
+    }
+
+    func setTalking(enabled: Bool) {
+        isTalking = enabled
+        guard role == .parent else { return }
+        guard let babyId = resolvedBabyPeerId() else { return }
+        _ = sendToBaby(.cmd(CommandMsg(name: CommandMsg.talk, on: enabled)))
+        if enabled && rtcPeers[babyId] == nil {
+            startParentOffer(to: babyId, talk: true, video: isVideoActive)
+        } else {
+            rtcPeers[babyId]?.setTalking(enabled)
+        }
+    }
+
+    func flipNurseryCamera(front: Bool) {
+        if role == .parent {
+            _ = sendToBaby(.cmd(CommandMsg(name: CommandMsg.camera, on: true, front: front)))
+        } else if role == .baby {
+            webRtcMedia?.setCameraFacing(front: front)
+            nurseryFront = front
+            broadcastStatusToParents()
+        }
+    }
+
+    private func currentPairKey() -> Data? {
+        guard let roomId = activeRoomId else { return nil }
+        if role == .baby {
+            guard let invite = activeInvite, invite.roomId == roomId else { return nil }
+            return Pairing.pairKey(roomId: roomId, secret: invite.secret)
+        } else if role == .parent {
+            return babyPhones.first(where: { $0.roomId == roomId })?.pairKey
+        }
+        return nil
+    }
+
+    private func ensurePeerLink() -> PeerLink? {
+        guard let appRole = role, let roomId = activeRoomId else { return nil }
+        let deviceRole: DeviceRole = (appRole == .baby) ? .baby : .parent
+        if let existing = peerLink, peerLinkRole == deviceRole, peerLinkRoomId == roomId {
+            return existing
+        }
+        guard let pairKey = currentPairKey() else { return nil }
+        let link = PeerLink(role: deviceRole) { _ in pairKey }
+        self.peerLink = link
+        self.peerLinkRole = deviceRole
+        self.peerLinkRoomId = roomId
+        return link
+    }
+
+    private func resolvedBabyPeerId() -> String? {
+        if let babyPeerId, peerLink?.isReady(peerId: babyPeerId) == true {
+            return babyPeerId
+        }
+        return peerLink?.readyPeers.first
+    }
+
+    private func sendSealedFrame(_ frame: PeerLink.SealedFrame) {
+        let client = signalClient
+        Task {
+            try? await client.sendSealed(type: frame.type, to: frame.to, box: frame.box)
+        }
+    }
+
+    @discardableResult
+    private func sendToBaby(_ message: PeerMessage) -> Bool {
+        guard let link = ensurePeerLink(),
+              let peerId = resolvedBabyPeerId(),
+              let frame = link.seal(message, to: peerId) else {
+            return false
+        }
+        sendSealedFrame(frame)
+        return true
+    }
+
+    private func broadcastToParents(_ message: PeerMessage) {
+        guard role == .baby, let link = ensurePeerLink() else { return }
+        for peerId in link.readyPeers {
+            if let frame = link.seal(message, to: peerId) {
+                sendSealedFrame(frame)
+            }
+        }
+    }
+
+    private func currentStatusMsg() -> StatusMsg {
+        refreshBattery()
+        let cams = webRtcMedia?.cameras
+        return StatusMsg(
+            level: 0,
+            state: sessionState,
+            battery: batteryPercent,
+            charging: isCharging,
+            camera: rtcPeers.values.contains(where: { $0.sendsVideo }),
+            talk: false,
+            since: nurserySinceMs,
+            glowLevel: settings.nightLightOn ? Float(settings.nightLightLevel) : 0,
+            torch: settings.nightLightTorch,
+            front: nurseryFront,
+            canFlip: (cams?.hasBack == true && cams?.hasFront == true),
+            hasTorch: cams?.hasTorch ?? false,
+            torchLeftS: 0,
+            problem: nurseryProblem,
+            hears: heard,
+            top: Array(heardTracker.top.prefix(HeardSound.topCount))
+        )
+    }
+
+    private func broadcastStatusToParents() {
+        guard role == .baby else { return }
+        broadcastToParents(.status(currentStatusMsg()))
+    }
+
+    private func startStatusHeartbeat() {
+        statusHeartbeatTask?.cancel()
+        statusHeartbeatTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(Self.statusHeartbeatSeconds))
+                guard !Task.isCancelled else { break }
+                await MainActor.run {
+                    guard let self, self.role == .baby, self.isListening else { return }
+                    self.broadcastStatusToParents()
+                }
+            }
+        }
+    }
+
+    private func stopStatusHeartbeat() {
+        statusHeartbeatTask?.cancel()
+        statusHeartbeatTask = nil
+    }
+
+    // MARK: - Nursery Audio & Detection
+
+    private func ensureWebRtcMedia() -> WebRtcMedia {
+        if let media = webRtcMedia { return media }
+        let media = WebRtcMedia()
+        self.webRtcMedia = media
+        return media
+    }
+
+    private func startNurseryAudioPipeline() {
+        let media = ensureWebRtcMedia()
+        let mic = nurseryMic ?? NurseryMic()
+        self.nurseryMic = mic
+        pcmFrameAccum.removeAll(keepingCapacity: true)
+        do {
+            try mic.start { [weak self] scores in
+                Task { @MainActor [weak self] in
+                    self?.handleClassifierScores(scores)
+                }
+            }
+            nurseryProblem = nil
+        } catch {
+            AppLog.audio.error("YAMNet failed to load; degrading with detection problem: \(error.localizedDescription, privacy: .public)")
+            nurseryProblem = .detection
+        }
+        let level = roomLevel
+        media.inputTap.setSink { [weak mic] pcm in
+            level.addSamples(pcm16Data: pcm)
+            mic?.ingest(pcm16Data: pcm)
+        }
+    }
+
+    private func stopNurseryAudioPipeline() {
+        webRtcMedia?.inputTap.setSink(nil)
+        nurseryMic?.stop()
+    }
+
+    private func handleClassifierScores(_ scores: ClassifierScores) {
+        guard role == .baby, isListening else { return }
+        let now = nowMs()
+        heardTracker.add(scores: scores, nowMs: now)
+        heard = heardTracker.heard
+        let newSeconds = roomLevel.takeSeconds()
+        if let change = alertDetector.add(scores: scores, newSeconds: newSeconds, nowMs: now) {
+            switch change {
+            case .started:
+                sessionState = .alert
+                alertStartedAtMs = now
+                activeAlertStartedAtMs = now
+                isTestAlert = false
+                nightLog.append(NightEvent(kind: .alert, atMs: now, note: activeBabyName), nowMs: now)
+                broadcastToParents(.alert(AlertMsg(mode: settings.alertMode, test: false, level: 0, startedAt: now)))
+            case .ended:
+                let started = activeAlertStartedAtMs ?? alertStartedAtMs ?? now
+                activeAlertStartedAtMs = nil
+                sessionState = .quiet
+                nightLog.append(NightEvent(kind: .alertEnd, atMs: now), nowMs: now)
+                broadcastToParents(.alertEnd(AlertEndMsg(
+                    startedAt: started,
+                    endedAt: now,
+                    mode: settings.alertMode,
+                    test: false,
+                    held: false,
+                    missed: false
+                )))
+            }
+        } else if alertDetector.state != sessionState && sessionState != .alert {
+            sessionState = alertDetector.state
+        }
+    }
+
+    // MARK: - WebRTC Peer Management
+
+    private func makePeerListener(for peerId: String) -> AppPeerListener {
+        let bridge = AppPeerListener(peerId: peerId) { [weak self] event in
+            self?.handleRtcPeerEvent(peerId: peerId, event: event)
+        }
+        rtcBridges[peerId] = bridge
+        return bridge
+    }
+
+    private func handleRtcPeerEvent(peerId: String, event: AppPeerListener.Event) {
+        guard let link = ensurePeerLink() else { return }
+        switch event {
+        case .ice(let mid, let index, let candidate):
+            let session = rtcSessions[peerId] ?? ""
+            let msg = PeerMessage.ice(IceMsg(session: session, candidate: candidate, sdpMid: mid, sdpMLineIndex: Int(index)))
+            if let frame = link.seal(msg, to: peerId) {
+                sendSealedFrame(frame)
+            }
+        case .remoteVideo(let active):
+            if role == .parent {
+                remoteVideoTrack = active ? rtcPeers[peerId]?.remoteVideo : nil
+            }
+        case .connectionState(let state):
+            if state == .disconnected || state == .failed || state == .closed {
+                if role == .parent && rtcPeers[peerId] != nil {
+                    remoteVideoTrack = nil
+                }
+            }
+        case .negotiationNeeded:
+            if role == .parent, let peer = rtcPeers[peerId] {
+                Task { [weak self] in
+                    guard let self else { return }
+                    guard let sdp = try? await peer.createOffer() else { return }
+                    let session = self.rtcSessions[peerId] ?? UUID().uuidString
+                    self.rtcSessions[peerId] = session
+                    if let frame = self.ensurePeerLink()?.seal(.offer(OfferMsg(sdp: sdp, session: session)), to: peerId) {
+                        self.sendSealedFrame(frame)
+                    }
+                }
+            }
+        }
+    }
+
+    private func startParentOffer(to babyId: String, talk: Bool, video: Bool) {
+        guard !preview else { return }
+        let media = ensureWebRtcMedia()
+        let bridge = makePeerListener(for: babyId)
+        let peer = media.createPeer(config: PeerConfig(role: .parent, iceServers: iceServers), listener: bridge)
+        let session = UUID().uuidString
+        rtcPeers[babyId] = peer
+        rtcSessions[babyId] = session
+        if talk {
+            peer.setTalking(true)
+        }
+        Task { [weak self] in
+            guard let self else { return }
+            do {
+                let sdp = try await peer.createOffer()
+                guard let link = self.ensurePeerLink(),
+                      let frame = link.seal(.offer(OfferMsg(sdp: sdp, session: session)), to: babyId) else { return }
+                self.sendSealedFrame(frame)
+                if video {
+                    _ = self.sendToBaby(.cmd(CommandMsg(name: CommandMsg.video, on: true)))
+                }
+            } catch {
+                AppLog.audio.error("Failed to create WebRTC offer: \(error.localizedDescription, privacy: .public)")
+            }
+        }
+    }
+
+    private func handleIncomingOffer(_ offer: OfferMsg, from peerId: String) {
+        guard role == .baby, !preview else { return }
+        closeRtcPeer(for: peerId)
+        let media = ensureWebRtcMedia()
+        let bridge = makePeerListener(for: peerId)
+        let peer = media.createPeer(config: PeerConfig(role: .nursery, iceServers: iceServers), listener: bridge)
+        rtcPeers[peerId] = peer
+        rtcSessions[peerId] = offer.session
+        Task { [weak self] in
+            guard let self else { return }
+            do {
+                let answerSdp = try await peer.answer(remoteOfferSdp: offer.sdp)
+                guard let link = self.ensurePeerLink(),
+                      let frame = link.seal(.answer(AnswerMsg(sdp: answerSdp, session: offer.session)), to: peerId) else { return }
+                self.sendSealedFrame(frame)
+            } catch {
+                AppLog.audio.error("Failed to answer WebRTC offer: \(error.localizedDescription, privacy: .public)")
+            }
+        }
+    }
+
+    private func closeRtcPeer(for peerId: String) {
+        rtcPeers.removeValue(forKey: peerId)?.close()
+        rtcSessions.removeValue(forKey: peerId)
+        rtcBridges.removeValue(forKey: peerId)
+        if role == .parent, babyPeerId == peerId {
+            remoteVideoTrack = nil
+        }
+    }
+
+    private func closeAllRtcPeers() {
+        for peer in rtcPeers.values {
+            peer.close()
+        }
+        rtcPeers.removeAll()
+        rtcSessions.removeAll()
+        rtcBridges.removeAll()
+        remoteVideoTrack = nil
+    }
+
     func connectSignal(listening: Bool) {
         guard let roomId = activeRoomId, !roomId.isEmpty else { return }
         let client = signalClient
@@ -618,6 +1054,10 @@ final class AppModel {
         }
     }
 
+    private static let relayedTypes: Set<String> = [
+        "hello", "status", "alert", "alert_end", "cmd", "settings", "offer", "answer", "ice", "hangup", "bye",
+    ]
+
     func handleSignalEvent(_ event: SignalEvent) {
         guard let data = event.rawText.data(using: .utf8),
               let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else {
@@ -632,19 +1072,31 @@ final class AppModel {
                 presentPendingPairing(pending)
             }
         case "welcome", "devices":
+            if event.type == "welcome",
+               let rawIce = json["iceServers"] as? [[String: Any]],
+               let iceData = try? JSONSerialization.data(withJSONObject: rawIce),
+               let parsedIce = try? JSONDecoder().decode([IceServer].self, from: iceData) {
+                iceServers = parsedIce
+            }
             if let rawDevices = json["devices"] as? [[String: Any]],
                let devData = try? JSONSerialization.data(withJSONObject: rawDevices),
                let devices = try? JSONDecoder().decode([RoomDevice].self, from: devData) {
                 applyRoomDevices(devices)
+                if event.type == "welcome" {
+                    startPeerHandshakes(for: devices)
+                }
             }
             if event.type == "welcome", let rawPending = json["pending"] as? [[String: Any]] {
                 applyPendingDevices(rawPending)
             }
         case "presence":
-            if let online = json["online"] as? Bool,
+            let peerId = json["id"] as? String
+            let online = (json["online"] as? Bool) ?? false
+            let listening = (json["listening"] as? Bool) ?? false
+            if role == .parent,
                let roomId = activeRoomId,
                let idx = babyPhones.firstIndex(where: { $0.roomId == roomId }) {
-                let listening = (json["listening"] as? Bool) ?? false
+                if let peerId { babyPeerId = peerId }
                 if online && listening {
                     babyPhones[idx].status = .listening
                 } else if online {
@@ -653,26 +1105,200 @@ final class AppModel {
                     babyPhones[idx].status = .offline
                 }
             }
-        case "alert":
-            guard !isSnoozed else { return }
+            if let peerId {
+                let reachable = (role == .parent) ? (online && listening) : online
+                if reachable {
+                    if let link = ensurePeerLink(), let hello = link.startPeer(id: peerId) {
+                        sendSealedFrame(hello)
+                    }
+                } else {
+                    peerLink?.forget(peerId: peerId)
+                    closeRtcPeer(for: peerId)
+                }
+            }
+        default:
+            guard Self.relayedTypes.contains(event.type),
+                  let from = event.from,
+                  let box = event.box,
+                  let link = ensurePeerLink() else {
+                // Drop unsealed or unknown relayed envelopes.
+                return
+            }
+            switch link.receive(type: event.type, from: from, box: box) {
+            case .hello(let reply, let didOpen):
+                if let reply {
+                    sendSealedFrame(reply)
+                }
+                if didOpen {
+                    handlePeerChannelOpened(peerId: from)
+                }
+            case .message(let type, let plaintext):
+                guard let msg = PeerMessage.decode(type: type, data: plaintext) else { return }
+                handlePeerMessage(msg, from: from)
+            case .rejected(let rejectedFrom):
+                AppLog.app.error("Rejected unauthenticated envelope from \(rejectedFrom, privacy: .public)")
+            case .dropped:
+                break
+            }
+        }
+    }
+
+    private func startPeerHandshakes(for devices: [RoomDevice]) {
+        guard let link = ensurePeerLink() else { return }
+        link.reset()
+        for dev in devices where dev.id != deviceId {
+            if role == .baby && dev.role == .parent && dev.online {
+                if let hello = link.startPeer(id: dev.id) {
+                    sendSealedFrame(hello)
+                }
+            } else if role == .parent && dev.role == .baby {
+                babyPeerId = dev.id
+                if dev.online && (dev.listening ?? false) {
+                    if let hello = link.startPeer(id: dev.id) {
+                        sendSealedFrame(hello)
+                    }
+                }
+            }
+        }
+    }
+
+    private func handlePeerChannelOpened(peerId: String) {
+        if role == .baby {
+            if let frame = ensurePeerLink()?.seal(.status(currentStatusMsg()), to: peerId) {
+                sendSealedFrame(frame)
+            }
+            if isListening {
+                startStatusHeartbeat()
+            }
+        } else if role == .parent {
+            babyPeerId = peerId
+            if let roomId = activeRoomId {
+                if let idx = babyPhones.firstIndex(where: { $0.roomId == roomId }) {
+                    babyPhones[idx].status = .listening
+                }
+                if case .parentWaiting = setupStep {
+                    waitingForApprovalCheck = nil
+                    showPairing = false
+                    renameBannerRoomId = roomId
+                    setupStep = nil
+                }
+            }
+            _ = sendToBaby(.settings(SettingsMsg(alertMode: settings.alertMode)))
+            if isMonitoring {
+                _ = sendToBaby(.cmd(CommandMsg(name: CommandMsg.screen, on: true)))
+                _ = sendToBaby(.cmd(CommandMsg(name: CommandMsg.hears, on: settings.showHears)))
+            }
+        }
+    }
+
+    private func handlePeerMessage(_ msg: PeerMessage, from peerId: String) {
+        switch msg {
+        case .status(let status):
+            guard role == .parent else { return }
+            sessionState = status.state
+            if let h = status.hears {
+                heard = h
+            }
+            nurseryProblem = status.problem
+            nurserySinceMs = status.since
+            if status.battery >= 0 {
+                nurseryBattery = status.battery
+                nurseryCharging = status.charging
+            }
+            nurseryCanFlip = status.canFlip
+            nurseryHasTorch = status.hasTorch
+            nurseryFront = status.front
+            settings.nightLightOn = status.glowLevel > 0 || status.torch
+            if status.glowLevel > 0 {
+                settings.nightLightLevel = Double(status.glowLevel)
+            }
+            settings.nightLightTorch = status.torch
+            if let roomId = activeRoomId,
+               let idx = babyPhones.firstIndex(where: { $0.roomId == roomId }) {
+                babyPhones[idx].status = .listening
+            }
+        case .alert(let alert):
+            guard role == .parent, !isSnoozed else { return }
             let now = nowMs()
             sessionState = .alert
             heard = .crying
-            alertStartedAtMs = now
-            isTestAlert = false
-            let title = L10n.tr("alert_crying", activeBabyName)
+            alertStartedAtMs = alert.startedAt > 0 ? alert.startedAt : now
+            isTestAlert = alert.test
+            let title = alert.test ? L10n.tr("alert_test") : L10n.tr("alert_crying", activeBabyName)
             let body = L10n.tr("alert_body")
             lastAlertText = title
             nightLog.append(NightEvent(kind: .alert, atMs: now, note: activeBabyName), nowMs: now)
             Notifier.shared.postAlert(title: title, body: body)
-            soundPlayer.startAlarm(kind: .cry)
-        case "alert_end":
+            soundPlayer.startAlarm(kind: alert.test ? .test : .cry)
+        case .alertEnd:
+            guard role == .parent else { return }
             acknowledgeAlert()
-        case "bye", "leave":
-            if let roomId = activeRoomId,
+        case .cmd(let cmd):
+            guard role == .baby else { return }
+            handleNurseryCommand(cmd, from: peerId)
+        case .settings(let s):
+            guard role == .baby else { return }
+            settings.alertMode = s.alertMode
+        case .offer(let offer):
+            handleIncomingOffer(offer, from: peerId)
+        case .answer(let answer):
+            guard role == .parent else { return }
+            if let peer = rtcPeers[peerId] {
+                Task {
+                    try? await peer.setRemoteAnswer(sdp: answer.sdp)
+                }
+            }
+        case .ice(let ice):
+            rtcPeers[peerId]?.addIceCandidate(
+                sdpMid: ice.sdpMid,
+                sdpMLineIndex: Int32(ice.sdpMLineIndex),
+                candidate: ice.candidate
+            )
+        case .hangup:
+            closeRtcPeer(for: peerId)
+            if role == .parent {
+                isVideoActive = false
+            }
+        case .bye:
+            peerLink?.forget(peerId: peerId)
+            closeRtcPeer(for: peerId)
+            if role == .parent,
+               let roomId = activeRoomId,
                let idx = babyPhones.firstIndex(where: { $0.roomId == roomId }) {
                 babyPhones[idx].status = .offline
             }
+        case .hello:
+            break
+        }
+    }
+
+    private func handleNurseryCommand(_ cmd: CommandMsg, from peerId: String) {
+        switch cmd.name {
+        case CommandMsg.video:
+            rtcPeers[peerId]?.setSendVideo(cmd.on)
+            broadcastStatusToParents()
+        case CommandMsg.glow:
+            if let torch = cmd.torch {
+                settings.nightLightTorch = torch
+                webRtcMedia?.setTorch(on: torch)
+            }
+            if let level = cmd.level, level > 0 {
+                settings.nightLightLevel = Double(max(0.05, min(1.0, level)))
+            }
+            settings.nightLightOn = cmd.on || settings.nightLightTorch
+            broadcastStatusToParents()
+        case CommandMsg.camera:
+            if let front = cmd.front {
+                nurseryFront = front
+                webRtcMedia?.setCameraFacing(front: front)
+                broadcastStatusToParents()
+            }
+        case CommandMsg.stopSession:
+            if cmd.on {
+                stopSession()
+            }
+        case CommandMsg.hears, CommandMsg.screen, CommandMsg.talk, CommandMsg.alarm:
+            broadcastStatusToParents()
         default:
             break
         }
@@ -716,6 +1342,12 @@ final class AppModel {
     }
 
     private func applyRoomDevices(_ devices: [RoomDevice]) {
+        if role == .baby {
+            for dev in devices where dev.role == .parent {
+                let label = dev.name.isEmpty ? dev.id : dev.name
+                pairedParentDeviceIds[label] = dev.id
+            }
+        }
         if role == .parent,
            waitingForApprovalCheck != nil,
            devices.contains(where: { $0.id == deviceId }) {
@@ -724,7 +1356,8 @@ final class AppModel {
             if let roomId = activeRoomId {
                 switch setupStep {
                 case .parentWaiting, .parentScan, .parentCode:
-                    setupStep = .parentPaired(roomId: roomId)
+                    renameBannerRoomId = roomId
+                    setupStep = nil
                 default:
                     break
                 }
@@ -732,6 +1365,7 @@ final class AppModel {
         }
         guard let roomId = activeRoomId,
               let baby = devices.first(where: { $0.role == .baby }) else { return }
+        babyPeerId = baby.id
         if let idx = babyPhones.firstIndex(where: { $0.roomId == roomId }) {
             babyPhones[idx].name = baby.name
             babyPhones[idx].lastSeenMs = baby.lastSeen
@@ -953,27 +1587,20 @@ final class AppModel {
     }
 
     func approvePendingPairing() {
-        let pending = pendingPairingDevice
-        let approvedName = pendingPairingName ?? pending?.name ?? ""
-        let roomId = activeRoomId
+        guard let pending = pendingPairingDevice, let roomId = activeRoomId else {
+            pendingPairingCheck = nil
+            pendingPairingName = nil
+            pendingPairingDevice = nil
+            return
+        }
+        let approvedName = pendingPairingName ?? pending.name
         pendingPairingCheck = nil
         pendingPairingName = nil
         pendingPairingDevice = nil
-        if let pending {
-            let label = approvedName.isEmpty ? pending.id : approvedName
-            if !pairedParentNames.contains(label) {
-                pairedParentNames.append(label)
-            }
-        }
-        if setupStep == .nurseryPair {
-            isCodeVisible = false
-            setupStep = .nurseryPaired(parentName: approvedName)
-        }
-        guard let pending, let roomId else { return }
         let client = apiClient
         let id = deviceId
         let key = keyStore
-        Task {
+        Task { [weak self] in
             do {
                 _ = try await client.approveDevice(
                     roomId: roomId,
@@ -982,8 +1609,24 @@ final class AppModel {
                     targetId: pending.id,
                     targetPub: pending.pub
                 )
+                guard let self else { return }
+                let label = approvedName.isEmpty ? pending.id : approvedName
+                self.pairedParentDeviceIds[label] = pending.id
+                if !self.pairedParentNames.contains(label) {
+                    self.pairedParentNames.append(label)
+                }
+                if self.setupStep == .nurseryPair {
+                    self.isCodeVisible = false
+                    self.showCameraCheckBanner = true
+                    self.setupStep = nil
+                    self.startListening()
+                }
             } catch {
-                pairingError = Self.describeError(error)
+                guard let self else { return }
+                self.pairingError = Self.describeError(error)
+                self.pendingPairingDevice = pending
+                self.pendingPairingName = approvedName
+                self.pendingPairingCheck = Pairing.checkNumber(proof: pending.proof)
             }
         }
     }
@@ -1038,6 +1681,9 @@ final class AppModel {
 
     func removeBabyPhone(roomId: String) {
         babyPhones.removeAll { $0.roomId == roomId }
+        if renameBannerRoomId == roomId {
+            renameBannerRoomId = nil
+        }
         if activeRoomId == roomId {
             activeRoomId = babyPhones.first?.roomId
         }
@@ -1188,5 +1834,63 @@ final class AppModel {
 
     private func nowMs() -> Int64 {
         Int64(Date().timeIntervalSince1970 * 1_000)
+    }
+}
+
+@MainActor
+private final class AppPeerListener: PeerListener {
+    enum Event {
+        case ice(sdpMid: String?, sdpMLineIndex: Int32, candidate: String)
+        case connectionState(LKRTCPeerConnectionState)
+        case negotiationNeeded
+        case remoteVideo(active: Bool)
+    }
+
+    let peerId: String
+    private let handler: (Event) -> Void
+
+    init(peerId: String, handler: @escaping (Event) -> Void) {
+        self.peerId = peerId
+        self.handler = handler
+    }
+
+    func onIceCandidate(sdpMid: String?, sdpMLineIndex: Int32, candidate: String) {
+        handler(.ice(sdpMid: sdpMid, sdpMLineIndex: sdpMLineIndex, candidate: candidate))
+    }
+
+    func onConnectionState(_ state: LKRTCPeerConnectionState) {
+        handler(.connectionState(state))
+    }
+
+    func onNegotiationNeeded() {
+        handler(.negotiationNeeded)
+    }
+
+    func onRemoteVideo(active: Bool) {
+        handler(.remoteVideo(active: active))
+    }
+}
+
+private extension RoomLevel {
+    /// Converts 16 kHz mono Int16 PCM chunks into 20 ms (320-sample) RMS dBFS frames for `RoomLevel.addFrame(db:)`.
+    func addSamples(pcm16Data: Data) {
+        let frameSamples = 320 // 20 ms at 16 kHz -> 50 frames/sec
+        let total = pcm16Data.count / 2
+        guard total >= frameSamples else { return }
+        pcm16Data.withUnsafeBytes { raw in
+            guard let ptr = raw.bindMemory(to: Int16.self).baseAddress else { return }
+            var offset = 0
+            while offset + frameSamples <= total {
+                var sumSq: Float = 0
+                for i in 0..<frameSamples {
+                    let s = Float(ptr[offset + i]) / Float(Int16.max)
+                    sumSq += s * s
+                }
+                let rms = (sumSq / Float(frameSamples)).squareRoot()
+                let db: Float = rms > 1e-6 ? 20 * log10f(rms) : -120
+                addFrame(db: db)
+                offset += frameSamples
+            }
+        }
     }
 }

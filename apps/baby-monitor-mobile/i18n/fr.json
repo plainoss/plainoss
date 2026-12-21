@@ -340,6 +340,7 @@
     "set_phone_name_label": "Nom du téléphone",
     "set_night_mode_body": "Écran rouge et noir tamisé pendant la surveillance de nuit.",
     "set_fullscreen_limited": "Les alarmes sur l'écran verrouillé sont désactivées",
+    "dim_screen": "Assombrir l’écran",
     "NSMicrophoneUsageDescription": {
       "ios": "Le téléphone bébé écoute votre bébé pour pouvoir vous alerter. Sur le téléphone parent, le micro n’est utilisé que pendant que vous maintenez « Parler »."
     },
@@ -348,6 +349,10 @@
     },
     "NSLocalNetworkUsageDescription": {
       "ios": "Baby Monitor connecte directement les deux téléphones lorsqu’ils sont sur le même réseau Wi‑Fi."
-    }
+    },
+    "resume_baby_phone": "Reprendre le téléphone bébé",
+    "resume_parent_phone": "Reprendre le téléphone parent",
+    "banner_check_camera": "Associé. Vérifiez la caméra pour voir tout le lit.",
+    "banner_rename_baby": "Associé. Vous pouvez nommer ce téléphone bébé."
   }
 }

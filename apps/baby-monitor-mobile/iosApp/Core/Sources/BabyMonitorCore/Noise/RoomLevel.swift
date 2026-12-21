@@ -1,6 +1,6 @@
 import Foundation
 
-public final class RoomLevel {
+public final class RoomLevel: @unchecked Sendable {
     public static let framesPerSecond = 50
     public static let loudPart: Float = 0.9
     public static let floorPart: Float = 0.1

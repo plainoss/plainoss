@@ -374,13 +374,6 @@ struct NurserySetupView: View {
                     bodyKey: "perm_mic_body",
                     required: true
                 ),
-                PermStep(
-                    id: .camera,
-                    icon: "video.fill",
-                    titleKey: "perm_camera_title",
-                    bodyKey: "perm_camera_body",
-                    required: false
-                ),
             ]
             steps = all.filter { !IosPermissions.shared.has($0.id) }
             if steps.isEmpty {
@@ -596,85 +589,7 @@ struct NurseryPairContent: View {
     }
 }
 
-// MARK: - 3. NurseryPairedView
-
-struct NurseryPairedView: View {
-    @Bindable var model: AppModel
-    let parentName: String
-
-    private var titleText: String {
-        if let friendly = AppModel.friendlyName(parentName) {
-            return L10n.tr("paired_with", friendly)
-        }
-        return L10n.tr("paired_title")
-    }
-
-    var body: some View {
-        ZStack {
-            BabyPalette.bg.ignoresSafeArea()
-            VStack(spacing: 14) {
-                ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 14) {
-                        SuccessBadgeView()
-                            .padding(.top, 8)
-                        Text(titleText)
-                            .font(.largeTitle.weight(.bold))
-                            .foregroundStyle(BabyPalette.fg)
-                        Text(L10n.tr("paired_nursery_body"))
-                            .font(.body)
-                            .foregroundStyle(BabyPalette.muted)
-
-                        VStack(alignment: .leading, spacing: 12) {
-                            Text(L10n.tr("setup_tips_title"))
-                                .font(.headline)
-                                .foregroundStyle(BabyPalette.fg)
-                            tipRow(L10n.tr("tip_place"))
-                            tipRow(L10n.tr("tip_power"))
-                        }
-                        .padding(18)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-
-                VStack(spacing: 10) {
-                    SecondarySetupButton(title: L10n.tr("camera_check")) {
-                        model.showCameraCheck = true
-                    }
-                    PrimarySetupButton(title: L10n.tr("start_listening")) {
-                        model.finishNurseryPaired(startListening: true)
-                    }
-                    Text(L10n.tr("not_medical"))
-                        .font(.caption)
-                        .foregroundStyle(BabyPalette.muted)
-                        .multilineTextAlignment(.center)
-                }
-            }
-            .padding(.horizontal, 24)
-            .padding(.vertical, 20)
-            .frame(maxWidth: 540)
-            .frame(maxWidth: .infinity)
-        }
-        .fullScreenCover(isPresented: $model.showCameraCheck) {
-            CameraCheckView()
-        }
-    }
-
-    private func tipRow(_ text: String) -> some View {
-        HStack(alignment: .top, spacing: 10) {
-            Circle()
-                .fill(BabyPalette.accent)
-                .frame(width: 6, height: 6)
-                .padding(.top, 7)
-            Text(text)
-                .font(.subheadline)
-                .foregroundStyle(BabyPalette.muted)
-        }
-    }
-}
-
-// MARK: - 4. ParentScanView (Full-screen QR scanner default)
+// MARK: - 3. ParentScanView (Full-screen QR scanner default)
 
 struct ParentScanView: View {
     @Bindable var model: AppModel
@@ -976,79 +891,6 @@ struct WaitingForApprovalView: View {
             .padding(.horizontal, 24)
             .frame(maxWidth: 540)
             .frame(maxWidth: .infinity)
-        }
-    }
-}
-
-// MARK: - 7. ParentPairedView
-
-struct ParentPairedView: View {
-    @Bindable var model: AppModel
-    let roomId: String
-    @State private var babyName = ""
-    @FocusState private var nameFocused: Bool
-
-    var body: some View {
-        ZStack {
-            BabyPalette.bg.ignoresSafeArea()
-            VStack(spacing: 14) {
-                ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 14) {
-                        SuccessBadgeView()
-                            .padding(.top, 8)
-                        Text(L10n.tr("paired_title"))
-                            .font(.largeTitle.weight(.bold))
-                            .foregroundStyle(BabyPalette.fg)
-                        Text(L10n.tr("paired_parent_body"))
-                            .font(.body)
-                            .foregroundStyle(BabyPalette.muted)
-
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(L10n.tr("baby_name_label"))
-                                .font(.caption)
-                                .foregroundStyle(BabyPalette.muted)
-                            TextField(L10n.tr("baby_name_label"), text: $babyName)
-                                .textInputAutocapitalization(.words)
-                                .submitLabel(.done)
-                                .focused($nameFocused)
-                                .padding(14)
-                                .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                        .strokeBorder(nameFocused ? BabyPalette.accent : BabyPalette.divider, lineWidth: 1.5)
-                                )
-                                .foregroundStyle(BabyPalette.fg)
-                                .onChange(of: babyName) { _, newValue in
-                                    if newValue.count > 40 {
-                                        babyName = String(newValue.prefix(40))
-                                    }
-                                }
-                        }
-                        .padding(.top, 4)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-
-                VStack(spacing: 10) {
-                    PrimarySetupButton(title: L10n.tr("done")) {
-                        model.finishParentPaired(roomId: roomId, babyName: babyName)
-                    }
-                    Text(L10n.tr("not_medical"))
-                        .font(.caption)
-                        .foregroundStyle(BabyPalette.muted)
-                        .multilineTextAlignment(.center)
-                }
-            }
-            .padding(.horizontal, 24)
-            .padding(.vertical, 20)
-            .frame(maxWidth: 540)
-            .frame(maxWidth: .infinity)
-        }
-        .onAppear {
-            let existing = model.babyPhones.first(where: { $0.roomId == roomId })?.name ?? ""
-            if existing != L10n.tr("mode_baby") {
-                babyName = existing
-            }
         }
     }
 }

@@ -17,17 +17,22 @@ Baby Monitor turns two phones into an end-to-end encrypted baby monitor with no 
 
 ### 1.1 Navigation & Screen Contract
 
-- **Always launch on role choice:** Relaunches never auto-restore directly into Parent or Nursery; paired rooms, paired parent names, active room selection, invites, settings, and APNs tokens remain persisted. The role choice screen shows the top brand header (`Baby Monitor`) above the Baby phone and Parent phone cards.
-- **Unpaired first-run routing (`modeStack` parity):**
-  - **Baby phone (unpaired):** `RoleChoice` → `NurserySetup` (sequential mic required + optional camera pre-permission explainers, skipping already-granted permissions) → **`NurseryPair`** (full-screen **"Scan this with your phone"** QR card; 6-digit code stays **hidden** until `"Show a code instead"` is tapped — never eagerly fetched on appear) → full-screen approval takeover (spaced 4-digit check `"47 21"`, Allow/Deny) → **`NurseryPaired`** (tips, `"Check camera"`, `"Start listening"`) → `NurseryView`.
-  - **Parent phone (unpaired):** `RoleChoice` → **`ParentScan`** (full-screen live QR scanner default with corner overlay, retry + Open Settings on deny, `"Type the code instead"`) → `ParentCode` (6 digit boxes, auto-submit on 6th digit) → **`WaitingForApproval`** (spaced 4-digit check `"47 21"`, Cancel) → **`ParentPaired`** (optional baby name field, `"Done"`) → `ParentView`.
+- **Always launch on role choice:** Relaunches never auto-restore directly into Parent or Nursery; paired rooms, paired parent names, active room selection, invites, settings, and APNs tokens remain persisted. The role choice screen shows the top brand header (`Baby Monitor`) above the Baby phone and Parent phone cards. When a role is already paired, a 1-tap **Resume Baby phone** (`resume_baby_phone`) or **Resume Parent phone** (`resume_parent_phone`) card appears at the top (when no interrupted-session notice is shown).
+- **Streamlined first-run routing (Option B, `modeStack` parity):**
+  - **Baby phone (unpaired):** `RoleChoice` → `NurserySetup` (microphone pre-permission explainer **only** if not yet granted; camera is **not** requested upfront — it is asked **just-in-time** when tapping **Check camera** or **Watch**) → **`NurseryPair`** (full-screen **"Scan this with your phone"** QR card; 6-digit code stays **hidden** until `"Show a code instead"` is tapped — never eagerly fetched on appear) → full-screen approval takeover (spaced 4-digit check `"47 21"`, Allow/Deny). Tapping **Allow** skips any separate `NurseryPaired` / `Ready / Start listening` interstitial, starts listening immediately, and opens `NurseryView` with a dismissible **Check camera** banner (`banner_check_camera` + `camera_check`).
+  - **Parent phone (unpaired):** `RoleChoice` → **`ParentScan`** (full-screen live QR scanner default with corner overlay, retry + Open Settings on deny, `"Type the code instead"`) → `ParentCode` (6 digit boxes, auto-submit on 6th digit) → **`WaitingForApproval`** (spaced 4-digit check `"47 21"`, Cancel). Approval skips any separate `ParentPaired` interstitial and opens `ParentHome` / `ParentView` immediately with a dismissible **Rename** banner (`banner_rename_baby` + `set_rename`).
   - Unpairing the last phone routes back to `NurserySetup` (Baby) or `ParentScan` (Parent). In-session `"Add another phone"` reuses the same pairing content inside a modal sheet.
-- **Deferred notification permission (Parent):** iOS must **not** prompt for APNs notification permission immediately on tapping `Parent phone`. Permission is requested only when finishing `ParentPaired` (`"Done"`) or entering `ParentView` with an already-paired room and `!notificationPrompted`.
-- **Explicit Start gate & post-stop offer (Parent):** Choosing `Parent phone` does not silently open a signaling WebSocket. When a paired room exists, Parent presents an explicit **Start** action before monitoring connects. Stopping monitoring shows a timed `StopOffer` banner allowing the user to stop the baby phone remotely.
+- **Terminology contract (one verb per concept):**
+  - **Paired** — saved cryptographic trust between phones (e.g., `paired_title`, `paired_nursery_body`, `approve_title`: `"%1$s wants to pair"`).
+  - **Connected** — live signaling/media link between phones (e.g., `nursery_no_parent`: `"No parent connected"`, `ntf_listened_by`: `"Connected to %1$s"`, `nursery_no_parent_hint`: `"Open Baby Monitor on your parent phone and tap Connect."`, `listened_by`: `"Connected to"`, `home_listen_to`: `"Connect to %1$s"`).
+  - **Listening** — nursery microphone & on-device sound detection active (`nursery_listening`, `bp_not_listening`).
+  - **Alerts on / Paused** — parent alert state (`mode_alerts`, `alert_snooze`, `ntf_paused_until`).
+- **Deferred notification permission (Parent):** Neither platform prompts for notification permission immediately on tapping `Parent phone` when unpaired. Permission is requested only once a paired room exists and the user enters `ParentHome` / `ParentView` with `!notificationPrompted`.
+- **Explicit Start gate & post-stop offer (Parent):** Choosing `Parent phone` does not silently open a signaling WebSocket. When a paired room exists, Parent presents an explicit **Connect** / **Start** action before monitoring connects. Stopping monitoring shows a timed `StopOffer` banner allowing the user to stop the baby phone remotely.
 - **Full-screen `AlertOverlay` & Snooze vs Acknowledge:** Active alerts take over `ParentView` with an opaque red-gradient overlay, live `"for %s"` timer, `Watch`/`Talk`/`Light` tiles, **I'm going** (`acknowledgeAlert`, silences alert and logs `alertEnd`), **Pause alerts 5 min** (`snoozeAlerts(minutes: 5)`, suppresses alerts for 5 min with cancellable timer), and **Stop monitoring**.
-- **Nursery controls & state cards:** Both Nursery and Parent open a modal **`LightSheet`** (Off / Soft / Bright / hold-to-activate Flashlight + brightness slider) rather than a bare boolean toggle. `CameraCheckView` provides a live preview (flip, torch, 2-min auto-close, simulator fallback) from `NurseryPaired` and `NurseryView`. `ParentView` surfaces `ParentStateCard` states (`unpaired`, `ready`, `offline`, `checking`, `notListening`, `unreachable`).
+- **Nursery controls & state cards:** Both Nursery and Parent open a modal **`LightSheet`** (Off / Soft / Bright / hold-to-activate Flashlight + brightness slider) rather than a bare boolean toggle. `CameraCheckView` provides a live preview (flip, torch, 2-min auto-close, simulator fallback) with just-in-time camera permission from `NurseryHome`, `NurseryView`, and the post-pair banner. `ParentView` surfaces `ParentStateCard` states (`unpaired`, `ready`, `offline`, `checking`, `notListening`, `unreachable`).
 - **Role-aware Settings & multi-baby switching:** Parent `babyPhonesSection` rows open `BabyPhoneSheet` to switch between paired rooms. `SettingsView` is reachable from both Parent and Nursery headers and shows role-specific sections (Parent: `Alert me for`, `Alerts` incl. alert style/test, `Video` auto-off, `Display` night colours + show hears, `Baby phones` with rename/unpair; Baby: `Parent phones` with unpair/unpair all; Both: `About` privacy/safety).
-- **`night_colours` theme vs nursery glow light vs OLED dim:** `night_colours` / `set_night_mode` controls the Parent monitor night color theme (`Moonlight` vs true-black red-shifted `Horizon`, `auto` / `on` / `off` + Moon override button). `light_title` / `act_glow` controls the Nursery glow light (`nightLightOn`, level, torch). OLED screen dimming on Nursery is labeled separately (`Dim screen`).
+- **`night_colours` theme vs nursery glow light vs OLED dim:** `night_colours` / `set_night_mode` controls the Parent monitor night color theme (`Moonlight` vs true-black red-shifted `Horizon`, `auto` / `on` / `off` + Moon override button). `light_title` / `act_glow` controls the Nursery glow light (`nightLightOn`, level, torch). OLED screen dimming on Nursery uses the canonical `dim_screen` key (`"Dim screen"`).
 - **APNs delegate timing & tap routing:** `UNUserNotificationCenter.current().delegate` is installed during app launch (`didFinishLaunchingWithOptions`), not lazily on permission request. Tapping a time-sensitive alert notification routes to Parent view and starts monitoring if a paired room is present.
 
 ---
@@ -113,6 +118,16 @@ All relayed messages carry `box` sealed under the pair key; server inspects only
 - `settings` (`parent` → `baby`)
 - `bye` (`baby`, `parent`) — **never rate-limited**
 
+Android `Messages.kt` wire enum strings (all lowercase):
+
+- `Role`: `"baby"`, `"parent"`
+- `SessionState`: `"quiet"`, `"stirring"`, `"alert"`
+- `AlertMode`: `"crying"`, `"baby"`, `"sound"` (`protocol_messages.json` currently lists `"any"` instead of `"sound"`)
+- `Heard`: `"quiet"`, `"crying"`, `"baby"`, `"talking"`, `"music"`, `"breathing"`, `"coughing"`, `"noise"`
+- `NurseryProblem`: `"microphone"`, `"detection"`
+
+> **Vector delta note (`protocol_messages.json`):** `samples.statusPayload` uses `heard`/`nightLight`/`alertMode`/`ts` while Android `Status` uses `hears`/`glowLevel`/`torch`/`since`. `samples.alertPayload` uses `id`/`kind`/`ts` while Android `Alert` requires `startedAt` (`mode`, `test`, `level`, `startedAt`). `samples.pushTokenRequest` is iOS APNs-only.
+
 ### 3.3 APNs Push Fallback (iOS Parent)
 
 - Worker secrets (optional; disabled cleanly when unset): `APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_PRIVATE_KEY` (PKCS#8 EC P-256 PEM), `APNS_BUNDLE_ID`, `APNS_USE_SANDBOX`.
@@ -134,7 +149,7 @@ Golden vectors: `specs/baby-monitor/vectors/alert_detector.json`, `specs/baby-mo
 - Output: 521 AudioSet independent sigmoid scores (`SoundCategories.CLASSES = 521`).
 - `cry = max(score[19], score[20])` (`Crying, sobbing` / `Baby cry, infant cry`).
 - `baby = max(score[i] for i in [4, 14, 15, 21, 22, 1, 10, 29, 66])`.
-- Category precedence (`PRESENT = 0.2`): `CRYING` first if `cry >= 0.2`, else highest of `BABY`, `TALKING`, `MUSIC`, `BREATHING`, `COUGHING`, `NOISE` (excluding `BACKGROUND`) reaching `0.2`, else `QUIET`.
+- Category precedence (`PRESENT = 0.2`): `"crying"` (`CRYING`) first if `cry >= 0.2`, else highest of `"baby"` (`BABY`), `"talking"` (`TALKING`), `"music"` (`MUSIC`), `"breathing"` (`BREATHING`), `"coughing"` (`COUGHING`), `"noise"` (`NOISE`) (excluding `BACKGROUND`) reaching `0.2`, else `"quiet"` (`QUIET`).
 - Displayed top classes: rounded to steps of `0.05`, dropping `0.0`, keeping top `HeardSound.TOP`.
 - `HeardTracker`: holds non-quiet category for `3,000 ms`; top list is never held.
 
@@ -147,9 +162,9 @@ Golden vectors: `specs/baby-monitor/vectors/alert_detector.json`, `specs/baby-mo
 ### 4.3 AlertDetector
 
 - `WINDOW_MS = 500`, `CRY_THRESHOLD = 0.2`, `CRY_SPREAD_MS = 1500`, `CRY_WITHIN_MS = 2500`, `BABY_THRESHOLD = 0.15`, `LOUDER_DB = 15.0`, `NEED = 2`, `OF = 3`, `QUIET_TO_END_MS = 8000`, `STIR_MS = 3000`.
-- `CRYING`: two cry hits within `2,500 ms` separated by at least `1,500 ms`.
-- `BABY_SOUNDS`: `CRYING` rule OR `>= 2` baby hits among windows at `now`, `now - 1000`, `now - 2000` (each within `< 250 ms`).
-- `ANY_SOUND`: `>= 2` of the last `3` emitted seconds `>= 15.0 dB` above usual level.
+- `"crying"` (`CRYING`): two cry hits within `2,500 ms` separated by at least `1,500 ms`.
+- `"baby"` (`BABY_SOUNDS`): `"crying"` rule OR `>= 2` baby hits among windows at `now`, `now - 1000`, `now - 2000` (each within `< 250 ms`).
+- `"sound"` (`ANY_SOUND`): `>= 2` of the last `3` emitted seconds `>= 15.0 dB` above usual level.
 - End alert when no hit for `>= 8,000 ms`; clears recent buffers.
 
 ### 4.4 HowlDetector & HowlGuard

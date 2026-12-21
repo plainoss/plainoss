@@ -33,6 +33,9 @@ struct NurseryView: View {
                 }
                 VStack(spacing: 20) {
                     header
+                    if model.showCameraCheckBanner {
+                        cameraCheckBanner
+                    }
                     Spacer(minLength: 8)
                     statusCircle
                     if let check = model.pendingPairingCheck {
@@ -98,6 +101,49 @@ struct NurseryView: View {
                 .accessibilityLabel(L10n.tr("settings"))
             }
         }
+    }
+
+    private var cameraCheckBanner: some View {
+        HStack(alignment: .center, spacing: 10) {
+            Image(systemName: "video.fill")
+                .font(.subheadline)
+                .foregroundStyle(BabyPalette.accent)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(L10n.tr("banner_check_camera"))
+                    .font(.footnote)
+                    .foregroundStyle(BabyPalette.fg)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button {
+                    model.showCameraCheck = true
+                    model.showCameraCheckBanner = false
+                } label: {
+                    Text(L10n.tr("camera_check"))
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(BabyPalette.accent)
+                }
+                .buttonStyle(.plain)
+            }
+            Spacer(minLength: 0)
+            Button {
+                model.showCameraCheckBanner = false
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(BabyPalette.muted)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L10n.tr("cancel"))
+        }
+        .padding(.leading, 14)
+        .padding(.trailing, 4)
+        .padding(.vertical, 8)
+        .background(BabyPalette.surfaceElevated, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .strokeBorder(BabyPalette.accent.opacity(0.32), lineWidth: 1)
+        )
     }
 
     private var statusCircle: some View {
@@ -213,7 +259,7 @@ struct NurseryView: View {
                 VStack(spacing: 6) {
                     Image(systemName: "moon.zzz.fill")
                         .font(.title3)
-                    Text("Dim screen")
+                    Text(L10n.tr("dim_screen"))
                         .font(.caption.weight(.medium))
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)

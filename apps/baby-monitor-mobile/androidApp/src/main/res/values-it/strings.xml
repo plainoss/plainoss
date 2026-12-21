@@ -338,4 +338,9 @@
     <string name="set_phone_name_label">Nome del telefono</string>
     <string name="set_night_mode_body">Schermo rosso-nero attenuato durante il monitoraggio notturno.</string>
     <string name="set_fullscreen_limited">Gli allarmi sulla schermata di blocco sono disattivati</string>
+    <string name="dim_screen">Attenua schermo</string>
+    <string name="resume_baby_phone">Riprendi telefono bambino</string>
+    <string name="resume_parent_phone">Riprendi telefono genitore</string>
+    <string name="banner_check_camera">Abbinato. Controlla la fotocamera per inquadrare tutto il lettino.</string>
+    <string name="banner_rename_baby">Abbinato. Se vuoi, assegna un nome a questo telefono.</string>
 </resources>

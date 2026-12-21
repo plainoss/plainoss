@@ -340,6 +340,7 @@
     "set_phone_name_label": "Nama ponsel",
     "set_night_mode_body": "Layar merah-hitam redup saat memantau di malam hari.",
     "set_fullscreen_limited": "Alarm layar kunci nonaktif",
+    "dim_screen": "Redupkan layar",
     "NSMicrophoneUsageDescription": {
       "ios": "Ponsel bayi mendengarkan bayi Anda agar bisa memberi peringatan. Di ponsel orang tua, mikrofon hanya dipakai saat Anda menahan Bicara."
     },
@@ -348,6 +349,10 @@
     },
     "NSLocalNetworkUsageDescription": {
       "ios": "Baby Monitor menghubungkan kedua ponsel secara langsung saat keduanya berada di Wi-Fi yang sama."
-    }
+    },
+    "resume_baby_phone": "Lanjutkan ponsel bayi",
+    "resume_parent_phone": "Lanjutkan ponsel orang tua",
+    "banner_check_camera": "Tersanding. Periksa kamera agar seluruh tempat tidur terlihat.",
+    "banner_rename_baby": "Tersanding. Beri nama ponsel bayi ini jika mau."
   }
 }

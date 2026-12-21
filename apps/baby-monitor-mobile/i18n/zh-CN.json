@@ -340,6 +340,7 @@
     "set_phone_name_label": "手机名称",
     "set_night_mode_body": "夜间看护时使用柔和的黑红低亮界面。",
     "set_fullscreen_limited": "锁屏警报已关闭",
+    "dim_screen": "调暗屏幕",
     "NSMicrophoneUsageDescription": {
       "ios": "宝宝端手机通过麦克风聆听宝宝的声音，以便向你发出提醒。在家长端手机上，只有按住“说话”时才会使用麦克风。"
     },
@@ -348,6 +349,10 @@
     },
     "NSLocalNetworkUsageDescription": {
       "ios": "两台手机连接同一 Wi-Fi 时，Baby Monitor 会让它们直接相连。"
-    }
+    },
+    "resume_baby_phone": "继续使用宝宝手机",
+    "resume_parent_phone": "继续使用家长手机",
+    "banner_check_camera": "已配对。请检查摄像头角度，确保能看到整张婴儿床。",
+    "banner_rename_baby": "已配对。如有需要，可为此宝宝手机命名。"
   }
 }

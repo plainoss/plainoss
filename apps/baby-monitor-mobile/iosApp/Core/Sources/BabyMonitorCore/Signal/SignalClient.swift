@@ -28,6 +28,7 @@ public protocol SignalSocketServing: Actor {
         onStateChange: @escaping @Sendable (Bool) -> Void
     ) throws
     func sendSealed(type: String, to peerId: String, box: String) async throws
+    func sendCheck() async
     func sendLeave() async
     func disconnect()
 }
@@ -127,6 +128,11 @@ public actor SignalWebSocketClient: SignalSocketServing {
         let data = try JSONSerialization.data(withJSONObject: envelope)
         guard let text = String(data: data, encoding: .utf8) else { return }
         try await task.send(.string(text))
+    }
+
+    public func sendCheck() async {
+        guard let task else { return }
+        try? await task.send(.string(#"{"t":"check"}"#))
     }
 
     public func sendLeave() async {

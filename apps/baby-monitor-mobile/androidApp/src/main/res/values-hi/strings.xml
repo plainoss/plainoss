@@ -338,4 +338,9 @@
     <string name="set_phone_name_label">फ़ोन का नाम</string>
     <string name="set_night_mode_body">रात में निगरानी के समय हल्की लाल-काली स्क्रीन।</string>
     <string name="set_fullscreen_limited">लॉक-स्क्रीन अलार्म बंद हैं</string>
+    <string name="dim_screen">स्क्रीन डिम करें</string>
+    <string name="resume_baby_phone">बच्चे का फ़ोन जारी रखें</string>
+    <string name="resume_parent_phone">पैरेंट फ़ोन जारी रखें</string>
+    <string name="banner_check_camera">पेयर हो गया। कैमरा जांच लें ताकि पूरा पालना दिखे।</string>
+    <string name="banner_rename_baby">पेयर हो गया। चाहें तो इस फ़ोन को एक नाम दें।</string>
 </resources>

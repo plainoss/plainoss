@@ -338,4 +338,9 @@
     <string name="set_phone_name_label">ফোনের নাম</string>
     <string name="set_night_mode_body">রাতে নজরদারির সময় হালকা লাল-কালো স্ক্রিন।</string>
     <string name="set_fullscreen_limited">লক-স্ক্রিন অ্যালার্ম বন্ধ আছে</string>
+    <string name="dim_screen">স্ক্রিন ম্লান করুন</string>
+    <string name="resume_baby_phone">শিশুর ফোন চালু করুন</string>
+    <string name="resume_parent_phone">অভিভাবকের ফোন চালু করুন</string>
+    <string name="banner_check_camera">পেয়ার হয়েছে। পুরো বিছানা দেখা যাচ্ছে কি না তা ক্যামেরায় দেখে নিন।</string>
+    <string name="banner_rename_baby">পেয়ার হয়েছে। চাইলে এই শিশুর ফোনের একটি নাম দিন।</string>
 </resources>

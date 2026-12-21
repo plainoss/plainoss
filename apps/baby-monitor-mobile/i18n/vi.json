@@ -340,6 +340,7 @@
     "set_phone_name_label": "Tên điện thoại",
     "set_night_mode_body": "Màn hình đỏ-đen dịu mắt khi theo dõi ban đêm.",
     "set_fullscreen_limited": "Báo động màn hình khóa đang tắt",
+    "dim_screen": "Làm tối màn hình",
     "NSMicrophoneUsageDescription": {
       "ios": "Điện thoại phòng bé nghe bé để có thể cảnh báo bạn. Trên điện thoại của bố mẹ, micrô chỉ được dùng khi bạn giữ nút “Nói”."
     },
@@ -348,6 +349,10 @@
     },
     "NSLocalNetworkUsageDescription": {
       "ios": "Baby Monitor kết nối trực tiếp hai điện thoại khi chúng dùng chung một mạng Wi-Fi."
-    }
+    },
+    "resume_baby_phone": "Tiếp tục điện thoại bé",
+    "resume_parent_phone": "Tiếp tục điện thoại bố mẹ",
+    "banner_check_camera": "Đã ghép đôi. Kiểm tra camera để thấy toàn bộ cũi.",
+    "banner_rename_baby": "Đã ghép đôi. Bạn có thể đặt tên cho điện thoại này."
   }
 }

@@ -338,4 +338,9 @@
     <string name="set_phone_name_label">Nama ponsel</string>
     <string name="set_night_mode_body">Layar merah-hitam redup saat memantau di malam hari.</string>
     <string name="set_fullscreen_limited">Alarm layar kunci nonaktif</string>
+    <string name="dim_screen">Redupkan layar</string>
+    <string name="resume_baby_phone">Lanjutkan ponsel bayi</string>
+    <string name="resume_parent_phone">Lanjutkan ponsel orang tua</string>
+    <string name="banner_check_camera">Tersanding. Periksa kamera agar seluruh tempat tidur terlihat.</string>
+    <string name="banner_rename_baby">Tersanding. Beri nama ponsel bayi ini jika mau.</string>
 </resources>

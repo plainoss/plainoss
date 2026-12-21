@@ -31,6 +31,24 @@ struct RoleChoiceView: View {
                 .padding(.top, 8)
 
                 VStack(spacing: 14) {
+                    if model.hasPairedNursery {
+                        resumeCard(
+                            title: L10n.tr("resume_baby_phone"),
+                            icon: "play.fill",
+                            tint: BabyPalette.accent
+                        ) {
+                            model.resumeRole(.baby)
+                        }
+                    }
+                    if !model.babyPhones.isEmpty {
+                        resumeCard(
+                            title: L10n.tr("resume_parent_phone"),
+                            icon: "play.fill",
+                            tint: BabyPalette.ok
+                        ) {
+                            model.resumeRole(.parent)
+                        }
+                    }
                     roleCard(
                         title: L10n.tr("mode_baby"),
                         subtitle: L10n.tr("role_nursery_hint"),
@@ -62,6 +80,42 @@ struct RoleChoiceView: View {
             .frame(maxWidth: 540)
             .frame(maxWidth: .infinity)
         }
+    }
+
+    private func resumeCard(
+        title: String,
+        icon: String,
+        tint: Color,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                ZStack {
+                    Circle()
+                        .fill(tint.opacity(0.20))
+                        .frame(width: 40, height: 40)
+                    Image(systemName: icon)
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(tint)
+                }
+                Text(title)
+                    .font(.headline)
+                    .foregroundStyle(BabyPalette.fg)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(tint)
+            }
+            .padding(.horizontal, 18)
+            .padding(.vertical, 14)
+            .frame(minHeight: 56)
+            .background(tint.opacity(0.10), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .strokeBorder(tint.opacity(0.42), lineWidth: 1.5)
+            )
+        }
+        .buttonStyle(.plain)
     }
 
     private func roleCard(

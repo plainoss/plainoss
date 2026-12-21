@@ -66,6 +66,7 @@
     "test_alert": "Tocar um alerta de teste",
     "test_alert_sent": "Alerta de teste enviado ao seu celular",
     "start_listening": "Começar a escutar",
+    "stop_listening": "Parar de escutar",
     "not_medical": "Não é um dispositivo médico. Não monitora a respiração e não substitui as práticas de sono seguro.",
     "home_nursery_title": "Celular do bebê",
     "home_nursery_body": "Comece antes de sair do quarto. A tela escurece e continua escutando.",

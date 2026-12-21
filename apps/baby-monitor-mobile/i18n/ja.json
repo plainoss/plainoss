@@ -66,6 +66,7 @@
     "test_alert": "テストアラートを鳴らす",
     "test_alert_sent": "お手元のスマホにテストアラートを送りました",
     "start_listening": "聞き始める",
+    "stop_listening": "聞くのを止める",
     "not_medical": "医療機器ではありません。呼吸は監視せず、安全な睡眠環境づくりの代わりにはなりません。",
     "home_nursery_title": "赤ちゃん側のスマホ",
     "home_nursery_body": "部屋を出る前に開始してください。画面は暗くなり、そのまま音を聞き続けます。",

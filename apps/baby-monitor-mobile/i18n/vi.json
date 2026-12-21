@@ -66,6 +66,7 @@
     "test_alert": "Phát cảnh báo thử",
     "test_alert_sent": "Đã gửi cảnh báo thử đến điện thoại của bạn",
     "start_listening": "Bắt đầu nghe",
+    "stop_listening": "Dừng nghe",
     "not_medical": "Đây không phải thiết bị y tế. Ứng dụng không theo dõi nhịp thở và không thay thế các biện pháp ngủ an toàn.",
     "home_nursery_title": "Điện thoại phòng bé",
     "home_nursery_body": "Hãy bắt đầu trước khi rời phòng. Màn hình sẽ tối đi và vẫn tiếp tục nghe.",

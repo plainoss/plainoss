@@ -66,6 +66,7 @@
     "test_alert": "Lancer une alerte test",
     "test_alert_sent": "Alerte test envoyée à votre téléphone",
     "start_listening": "Démarrer l'écoute",
+    "stop_listening": "Arrêter l'écoute",
     "not_medical": "Ce n'est pas un dispositif médical. Il ne surveille pas la respiration et ne remplace pas les règles de couchage sûr.",
     "home_nursery_title": "Téléphone bébé",
     "home_nursery_body": "Démarrez avant de quitter la chambre. L'écran s'assombrit et l'écoute continue.",

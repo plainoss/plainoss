@@ -64,6 +64,7 @@
     <string name="test_alert">Testalarm abspielen</string>
     <string name="test_alert_sent">Testalarm an dein Handy gesendet</string>
     <string name="start_listening">Zuhören starten</string>
+    <string name="stop_listening">Zuhören beenden</string>
     <string name="not_medical">Kein Medizinprodukt. Die App überwacht nicht die Atmung und ersetzt keine sichere Schlafumgebung.</string>
     <string name="home_nursery_title">Kinderzimmer-Handy</string>
     <string name="home_nursery_body">Starte, bevor du das Zimmer verlässt. Der Bildschirm wird dunkel, das Handy hört weiter zu.</string>

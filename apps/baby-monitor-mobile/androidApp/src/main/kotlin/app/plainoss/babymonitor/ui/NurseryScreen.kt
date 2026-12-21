@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
@@ -36,8 +37,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -57,8 +60,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -77,7 +82,7 @@ import androidx.compose.ui.res.stringResource
 
 /**
  * The nursery phone during a session: almost black, so it doesn't light up the room. A tap wakes the controls
- * for ten seconds; stopping needs a long press so a curious toddler can't end the session.
+ * for ten seconds; stopping opens a confirmation dialog so a curious toddler can't accidentally end the session.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -106,6 +111,7 @@ fun NurserySessionScreen(
     var cameraCheck by remember { mutableStateOf(false) }
     var pairSheet by remember { mutableStateOf(false) }
     var testSent by remember { mutableStateOf(false) }
+    var showStopConfirm by remember { mutableStateOf(false) }
     LaunchedEffect(testSent) {
         if (testSent) {
             delay(6_000)
@@ -237,7 +243,28 @@ fun NurserySessionScreen(
                                 color = Moonlight.muted,
                             )
                         }
-                        HoldButton(stringResource(R.string.nursery_hold_to_stop), onHeld = { controller.stopSession() })
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .clip(RoundedCornerShape(50))
+                                .background(Moonlight.alert.copy(alpha = 0.14f))
+                                .border(1.dp, Moonlight.alert.copy(alpha = 0.55f), RoundedCornerShape(50))
+                                .clickable(role = Role.Button) {
+                                    wokeAt = device.nowMs()
+                                    showStopConfirm = true
+                                }
+                                .padding(horizontal = 20.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                        ) {
+                            Icon(BmIcon.STOP, Moonlight.alert, 18.dp)
+                            Text(
+                                stringResource(R.string.stop_listening),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = Moonlight.alert,
+                            )
+                        }
                     }
                 }
             }
@@ -302,6 +329,32 @@ fun NurserySessionScreen(
                 controller, views, ui.frontCamera, onFlip = { engine.setFrontCamera(!ui.frontCamera) },
                 torch = ui.light.torch, onTorch = { engine.setLight(ui.light.copy(torch = !ui.light.torch)) },
                 onClose = { cameraCheck = false; wokeAt = device.nowMs() },
+            )
+        }
+        if (showStopConfirm) BmTheme(Moonlight) {
+            AlertDialog(
+                onDismissRequest = {
+                    showStopConfirm = false
+                    wokeAt = device.nowMs()
+                },
+                title = { Text(stringResource(R.string.stop_confirm_title)) },
+                text = { Text(stringResource(R.string.stop_confirm_text)) },
+                confirmButton = {
+                    TextButton(onClick = {
+                        showStopConfirm = false
+                        controller.stopSession()
+                    }) {
+                        Text(stringResource(R.string.stop_confirm_yes), color = Moonlight.alert)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = {
+                        showStopConfirm = false
+                        wokeAt = device.nowMs()
+                    }) {
+                        Text(stringResource(R.string.stop_confirm_no))
+                    }
+                },
             )
         }
     }

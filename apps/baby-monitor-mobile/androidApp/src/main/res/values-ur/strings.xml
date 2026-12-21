@@ -64,6 +64,7 @@
     <string name="test_alert">آزمائشی الرٹ چلائیں</string>
     <string name="test_alert_sent">آزمائشی الرٹ آپ کے فون پر بھیج دیا گیا</string>
     <string name="start_listening">سننا شروع کریں</string>
+    <string name="stop_listening">سننا بند کریں</string>
     <string name="not_medical">یہ طبی آلہ نہیں ہے۔ یہ سانس کی نگرانی نہیں کرتا اور محفوظ نیند کی احتیاطوں کا متبادل نہیں ہے۔</string>
     <string name="home_nursery_title">بچے کے کمرے والا فون</string>
     <string name="home_nursery_body">کمرے سے نکلنے سے پہلے شروع کریں۔ اسکرین بند ہو جائے گی اور سننا جاری رہے گا۔</string>

@@ -4,6 +4,7 @@ import SwiftUI
 
 struct NurseryView: View {
     @Bindable var model: AppModel
+    @State private var showStopConfirm = false
 
     var body: some View {
         ZStack {
@@ -44,6 +45,7 @@ struct NurseryView: View {
                     infoBadges
                     Spacer()
                     controlRow
+                    primaryActionButton
                 }
                 .padding(.horizontal, 24)
                 .padding(.vertical, 16)
@@ -55,6 +57,18 @@ struct NurseryView: View {
         }
         .fullScreenCover(isPresented: $model.showCameraCheck) {
             CameraCheckView()
+        }
+        .confirmationDialog(
+            L10n.tr("stop_confirm_title"),
+            isPresented: $showStopConfirm,
+            titleVisibility: .visible
+        ) {
+            Button(L10n.tr("stop_confirm_yes"), role: .destructive) {
+                model.stopSession()
+            }
+            Button(L10n.tr("stop_confirm_no"), role: .cancel) {}
+        } message: {
+            Text(L10n.tr("stop_confirm_text"))
         }
     }
 
@@ -162,11 +176,13 @@ struct NurseryView: View {
                 Text(model.isListening ? L10n.tr("nursery_listening") : L10n.tr("start_listening"))
                     .font(.headline)
                     .foregroundStyle(BabyPalette.fg)
-                Text(model.isListening ? L10n.tr("nursery_hold_to_stop") : L10n.tr("home_nursery_ready"))
-                    .font(.caption)
-                    .foregroundStyle(BabyPalette.muted)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 20)
+                if !model.isListening {
+                    Text(L10n.tr("home_nursery_ready"))
+                        .font(.caption)
+                        .foregroundStyle(BabyPalette.muted)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 20)
+                }
             }
         }
         .contentShape(Circle())
@@ -175,14 +191,9 @@ struct NurseryView: View {
                 model.startListening()
             }
         }
-        .onLongPressGesture(minimumDuration: 1.0) {
-            if model.isListening {
-                model.stopSession()
-            }
-        }
         .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityLabel(model.isListening ? L10n.tr("nursery_hold_to_stop") : L10n.tr("start_listening"))
+        .accessibilityAddTraits(model.isListening ? [] : .isButton)
+        .accessibilityLabel(model.isListening ? L10n.tr("nursery_listening") : L10n.tr("start_listening"))
     }
 
     private func approvalCard(check: String) -> some View {
@@ -284,6 +295,37 @@ struct NurseryView: View {
                 .foregroundStyle(BabyPalette.accent)
                 .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             }
+        }
+    }
+
+    @ViewBuilder
+    private var primaryActionButton: some View {
+        if model.isListening {
+            Button {
+                showStopConfirm = true
+            } label: {
+                Label(L10n.tr("stop_listening"), systemImage: "stop.fill")
+                    .font(.headline)
+                    .foregroundStyle(BabyPalette.alert)
+                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .background(BabyPalette.alert.opacity(0.14), in: Capsule())
+                    .overlay(
+                        Capsule()
+                            .strokeBorder(BabyPalette.alert.opacity(0.55), lineWidth: 1)
+                    )
+            }
+            .buttonStyle(.plain)
+        } else {
+            Button {
+                model.startListening()
+            } label: {
+                Label(L10n.tr("start_listening"), systemImage: "mic.fill")
+                    .font(.headline)
+                    .foregroundStyle(BabyPalette.accentInk)
+                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .background(BabyPalette.accent, in: Capsule())
+            }
+            .buttonStyle(.plain)
         }
     }
 }

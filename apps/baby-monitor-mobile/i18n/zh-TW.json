@@ -66,6 +66,7 @@
     "test_alert": "播放測試提醒",
     "test_alert_sent": "測試提醒已傳送到你的手機",
     "start_listening": "開始聆聽",
+    "stop_listening": "停止聆聽",
     "not_medical": "本 App 不是醫療器材。它不會監測呼吸，也無法取代安全睡眠的做法。",
     "home_nursery_title": "寶寶端手機",
     "home_nursery_body": "離開房間前開始。螢幕會變暗，並持續聆聽。",

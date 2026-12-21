@@ -66,6 +66,7 @@
     "test_alert": "Test uyarısı çal",
     "test_alert_sent": "Test uyarısı telefonunuza gönderildi",
     "start_listening": "Dinlemeye başla",
+    "stop_listening": "Dinlemeyi durdur",
     "not_medical": "Tıbbi bir cihaz değildir. Nefes almayı izlemez ve güvenli uyku önlemlerinin yerini tutmaz.",
     "home_nursery_title": "Bebek odası telefonu",
     "home_nursery_body": "Odadan çıkmadan önce başlatın. Ekran kararır ve dinlemeye devam eder.",

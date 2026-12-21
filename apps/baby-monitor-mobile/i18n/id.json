@@ -66,6 +66,7 @@
     "test_alert": "Putar peringatan uji",
     "test_alert_sent": "Peringatan uji dikirim ke ponsel Anda",
     "start_listening": "Mulai mendengarkan",
+    "stop_listening": "Berhenti mendengarkan",
     "not_medical": "Bukan alat medis. Aplikasi ini tidak memantau napas dan tidak menggantikan kebiasaan tidur yang aman.",
     "home_nursery_title": "Ponsel bayi",
     "home_nursery_body": "Mulai sebelum Anda keluar kamar. Layar akan gelap dan tetap mendengarkan.",

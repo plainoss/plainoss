@@ -46,13 +46,13 @@
     "stop_confirm_title": {
       "kind": "string",
       "common": "Stop monitoring?",
-      "platforms": ["android"],
+      "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
     "stop_confirm_text": {
       "kind": "string",
       "common": "The parent phones will no longer hear the nursery.",
-      "platforms": ["android"],
+      "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
     "stop_confirm_text_parent": {
@@ -64,13 +64,13 @@
     "stop_confirm_yes": {
       "kind": "string",
       "common": "Stop",
-      "platforms": ["android"],
+      "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
     "stop_confirm_no": {
       "kind": "string",
       "common": "Keep listening",
-      "platforms": ["android"],
+      "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },
     "role_title": {
@@ -376,6 +376,12 @@
     "start_listening": {
       "kind": "string",
       "common": "Start listening",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "stop_listening": {
+      "kind": "string",
+      "common": "Stop listening",
       "platforms": ["android", "ios"],
       "androidFile": "strings.xml"
     },

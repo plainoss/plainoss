@@ -64,6 +64,7 @@
     <string name="test_alert">播放测试提醒</string>
     <string name="test_alert_sent">测试提醒已发送到你的手机</string>
     <string name="start_listening">开始聆听</string>
+    <string name="stop_listening">停止聆听</string>
     <string name="not_medical">本应用不是医疗设备。它不监测呼吸，也不能替代安全睡眠措施。</string>
     <string name="home_nursery_title">宝宝端手机</string>
     <string name="home_nursery_body">离开房间前开始。屏幕会变暗，并持续聆听。</string>

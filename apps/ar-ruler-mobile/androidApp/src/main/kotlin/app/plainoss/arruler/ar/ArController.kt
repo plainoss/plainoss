@@ -92,6 +92,9 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
     private val commands = ConcurrentLinkedQueue<Command>()
     private val commandRevision = AtomicLong(0L)
     private val anchors = mutableListOf<Anchor>()
+    private val clearedAnchors = mutableListOf<Anchor>()
+    private var clearedAreaClosed = false
+    private var clearedMode: MeasurementMode? = null
     private val background = CameraBackground()
     private val errorPending = AtomicBoolean(false)
     private val projection = FloatArray(16)
@@ -269,6 +272,11 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
                 areaClosed = false,
             )
         }
+    }
+
+    override fun restoreCleared() {
+        if (destroyed) return
+        enqueue(Command.RestoreCleared)
     }
 
     override fun requestSelectPoint(index: Int) {
@@ -559,13 +567,37 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
     private fun processCommands(frame: Frame, cameraTracking: Boolean) {
         val currentMode = mode
         if (commandMode != currentMode) {
+            detachClearedAnchors()
             areaClosed = false
             commandMode = currentMode
         }
         while (true) {
             when (val command = commands.poll() ?: return) {
-                Command.Clear -> detachAnchors()
+                Command.Clear -> {
+                    detachClearedAnchors()
+                    if (anchors.isNotEmpty()) {
+                        clearedAnchors.addAll(anchors)
+                        clearedAreaClosed = areaClosed
+                        clearedMode = currentMode
+                        anchors.clear()
+                    }
+                    selectedPointIndex = null
+                    areaClosed = false
+                    placementMessage = null
+                }
+                Command.RestoreCleared -> {
+                    if (anchors.isEmpty() && clearedAnchors.isNotEmpty() && clearedMode == currentMode) {
+                        anchors.addAll(clearedAnchors)
+                        areaClosed = clearedAreaClosed
+                        clearedAnchors.clear()
+                        clearedAreaClosed = false
+                        clearedMode = null
+                        selectedPointIndex = null
+                        placementMessage = null
+                    }
+                }
                 Command.Undo -> {
+                    detachClearedAnchors()
                     selectedPointIndex = null
                     if (currentMode == MeasurementMode.AREA && areaClosed) {
                         areaClosed = false
@@ -642,6 +674,7 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
                         continue
                     }
                     anchors.add(anchor)
+                    detachClearedAnchors()
                     placementMessage = null
                     main.post { if (!destroyed && sessionRunning) onPointAdded?.invoke() }
                 }
@@ -680,7 +713,15 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
         return ScreenPoint(projected.x.toFloat(), projected.y.toFloat())
     }
 
+    private fun detachClearedAnchors() {
+        clearedAnchors.forEach { runCatching { it.detach() } }
+        clearedAnchors.clear()
+        clearedAreaClosed = false
+        clearedMode = null
+    }
+
     private fun detachAnchors() {
+        detachClearedAnchors()
         anchors.forEach(Anchor::detach)
         anchors.clear()
         selectedPointIndex = null
@@ -715,6 +756,7 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
         // on the GL thread, then close it only after rendering has stopped. Camera contention uses
         // the non-resetting path so temporarily switching apps preserves the measurement.
         if (resetSession) {
+            detachClearedAnchors()
             anchors.forEach { runCatching { it.detach() } }
             anchors.clear()
             selectedPointIndex = null
@@ -776,6 +818,8 @@ class ArController(private val activity: Activity) : GLSurfaceView.Renderer, ArS
         data object Undo : Command
 
         data object Clear : Command
+
+        data object RestoreCleared : Command
 
         data object CloseArea : Command
     }

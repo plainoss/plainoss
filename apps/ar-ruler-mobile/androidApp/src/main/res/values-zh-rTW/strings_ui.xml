@@ -4,6 +4,8 @@
     <string name="common_cancel">取消</string>
     <string name="common_copy">複製</string>
     <string name="common_ok">確定</string>
+    <string name="common_done">完成</string>
+    <string name="common_more_actions">更多動作</string>
     <string name="mode_distance">距離</string>
     <string name="mode_path">路徑</string>
     <string name="mode_area">面積</string>
@@ -66,6 +68,7 @@
     <string name="measure_move_point_label">移動點</string>
     <string name="measure_move_point_description">移動第 %1$s 個點</string>
     <string name="measure_reopen_area">取消封閉區域</string>
+    <string name="measure_reopen">重新開啟</string>
     <string name="measure_undo_description">復原上一個點</string>
     <string name="measure_undo">復原</string>
     <string name="measure_move_to_target">將所選的點移到準星位置</string>
@@ -74,6 +77,7 @@
     <string name="measure_move">移動</string>
     <string name="measure_clear_description">清除測量</string>
     <string name="measure_clear">清除</string>
+    <string name="measure_cleared">已清除</string>
     <string name="measure_notice_paused_ready">追蹤已暫停 · 正在顯示上次的測量結果</string>
     <string name="measure_notice_paused_aim">追蹤已暫停 · 請重新對準測量點</string>
     <string name="measure_notice_outside_view">線段超出畫面 · 請重新對準你的測量點</string>
@@ -97,19 +101,19 @@
     <string name="measure_saving">儲存中…</string>
     <string name="measure_photo_path_total">路徑總長：%1$s</string>
     <string name="measure_photo_summary">%1$s：%2$s</string>
-    <string name="history_title">你的測量紀錄</string>
+    <string name="history_title">已儲存的測量紀錄</string>
     <string name="history_subtitle_no_limit">儲存在這部裝置上 · %1$s · 請在設定中選擇上限</string>
     <string name="history_subtitle">儲存在這部裝置上 · %1$s/%2$s</string>
-    <string name="history_empty_title">這裡還空空的</string>
+    <string name="history_empty_title">沒有已儲存的測量</string>
     <string name="history_empty_body">儲存測量後，就能在這裡找到。</string>
-    <string name="history_share_all">分享所有文字</string>
+    <string name="history_share_all">全部分享</string>
     <string name="history_copy_all">全部複製</string>
     <string name="history_clear">清除歷史紀錄</string>
     <string name="history_open_photo">開啟測量照片</string>
     <string name="history_rename">重新命名</string>
     <string name="history_rename_title">重新命名測量紀錄</string>
     <string name="history_rename_label">名稱</string>
-    <string name="history_rename_save">儲存名稱</string>
+    <string name="history_rename_save">儲存</string>
     <plurals name="history_record_summary">
         <item quantity="other">%1$s · %2$s 個點</item>
     </plurals>
@@ -136,7 +140,7 @@
     <string name="share_photo_clip_label">測量照片</string>
     <string name="share_photo_error_title">無法分享照片</string>
     <string name="share_photo_error_body">無法取得或準備照片。你仍可以用文字分享測量結果。</string>
-    <string name="settings_title">依你的方式使用</string>
+    <string name="settings_title">設定</string>
     <string name="settings_subtitle">簡單的工具，沒有多餘的東西。</string>
     <string name="settings_arcore_notice">相機測量功能使用由 Google 提供的 Google Play Services for AR (ARCore)。該服務受 Google 隱私權政策規範。</string>
     <string name="settings_google_privacy">Google 隱私權政策</string>
@@ -154,7 +158,7 @@
     <plurals name="settings_limit_confirm_body">
         <item quantity="other">這會刪除 %1$s 筆較早的測量紀錄及其照片。</item>
     </plurals>
-    <string name="settings_limit_confirm_action">刪除較早的紀錄</string>
+    <string name="settings_limit_confirm_action">刪除較早的測量</string>
     <string name="settings_angle_units">角度單位</string>
     <string name="settings_guidance_title">使用小提示</string>
     <string name="settings_guidance_body">在光線充足、有紋理的地板、桌面或牆面上緩慢移動手機。準星變成綠色後，對準起點並按 +。移到下一個點，重複相同步驟。\n\n「距離」以兩個點為一組：完成一段距離後，按兩次 + 即可再新增一段，不會清除第一段。「儲存」會將所有已完成的距離一起儲存在一張照片中。儲存前，請完成目前這一組，或用「復原」移除它的起點。「路徑」會新增相連的線段，每段都標有長度；結果面板會顯示總長。測量「面積」時，請在同一個平面上依序放置至少三個角點，然後輕觸第一個點或「封閉區域」。填滿的形狀會保持半透明，方便你看清表面。封閉後按 + 即可開始新的區域。「角度」使用三個點，第二個點即為頂點。\n\n輕觸已放置的點，或輕觸「移動點」中對應的編號，即可選取該點。對準新位置後輕觸「移動」。輕觸「取消」或再次輕觸所選的點即可取消。對於已封閉的區域，「復原」會先取消封閉，再移除角點；否則會移除最後一個點。「清除」可重新開始。「儲存」會將測量結果存入歷史紀錄。變更單位只會改變顯示方式，不會改變你的點。\n\nAR 只能提供估計值。反光或缺乏紋理的表面，以及追蹤中斷，都可能降低精確度。\n\n所有測量結果都會留在你的裝置上。沒有帳號、廣告或分析功能。歷史紀錄預設保留最近 20 筆；你可以在設定中選擇更高的上限。儲存相機測量時，也會在這部裝置上儲存一張附有測量標示的照片。在歷史紀錄或放大檢視中輕觸「分享照片」，會透過 Android 的分享功能傳送附有標示的已儲存照片。「分享文字」則只會傳送測量結果。刪除紀錄或清除歷史紀錄即可移除其照片。</string>

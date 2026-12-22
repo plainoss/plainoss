@@ -4,6 +4,8 @@
     <string name="common_cancel">বাতিল করুন</string>
     <string name="common_copy">কপি করুন</string>
     <string name="common_ok">ঠিক আছে</string>
+    <string name="common_done">সম্পন্ন</string>
+    <string name="common_more_actions">আরও বিকল্প</string>
     <string name="mode_distance">দূরত্ব</string>
     <string name="mode_path">পথ</string>
     <string name="mode_area">ক্ষেত্রফল</string>
@@ -69,6 +71,7 @@
     <string name="measure_move_point_label">পয়েন্ট সরান</string>
     <string name="measure_move_point_description">পয়েন্ট %1$s সরান</string>
     <string name="measure_reopen_area">ক্ষেত্র আবার খুলুন</string>
+    <string name="measure_reopen">আবার খুলুন</string>
     <string name="measure_undo_description">শেষ পয়েন্ট আনডু করুন</string>
     <string name="measure_undo">আনডু</string>
     <string name="measure_move_to_target">নির্বাচিত পয়েন্ট টার্গেটে সরান</string>
@@ -77,6 +80,7 @@
     <string name="measure_move">সরান</string>
     <string name="measure_clear_description">মাপ মুছুন</string>
     <string name="measure_clear">মুছুন</string>
+    <string name="measure_cleared">মুছে ফেলা হয়েছে</string>
     <string name="measure_notice_paused_ready">ট্র্যাকিং থেমে আছে · শেষ মাপ দেখানো হচ্ছে</string>
     <string name="measure_notice_paused_aim">ট্র্যাকিং থেমে আছে · আবার পয়েন্টের দিকে তাক করুন</string>
     <string name="measure_notice_outside_view">লাইন দৃশ্যের বাইরে · আবার আপনার পয়েন্টগুলোর দিকে তাক করুন</string>
@@ -100,19 +104,19 @@
     <string name="measure_saving">সেভ হচ্ছে…</string>
     <string name="measure_photo_path_total">পথের মোট: %1$s</string>
     <string name="measure_photo_summary">%1$s: %2$s</string>
-    <string name="history_title">আপনার মাপ</string>
+    <string name="history_title">সেভ করা মাপ</string>
     <string name="history_subtitle_no_limit">এই ডিভাইসে সেভ করা · %1$s · সেটিংসে একটি সীমা বেছে নিন</string>
     <string name="history_subtitle">এই ডিভাইসে সেভ করা · %2$s-এর মধ্যে %1$s</string>
-    <string name="history_empty_title">এখনো কিছু নেই</string>
+    <string name="history_empty_title">কোনো সংরক্ষিত পরিমাপ নেই</string>
     <string name="history_empty_body">একটি মাপ সেভ করুন, এখানেই সেটি খুঁজে পাবেন।</string>
-    <string name="history_share_all">সব টেক্সট শেয়ার করুন</string>
+    <string name="history_share_all">সব শেয়ার করুন</string>
     <string name="history_copy_all">সব কপি করুন</string>
     <string name="history_clear">হিস্ট্রি মুছুন</string>
     <string name="history_open_photo">মাপের ছবি খুলুন</string>
     <string name="history_rename">নাম বদলান</string>
     <string name="history_rename_title">মাপের নাম বদলান</string>
     <string name="history_rename_label">নাম</string>
-    <string name="history_rename_save">নাম সেভ করুন</string>
+    <string name="history_rename_save">সেভ</string>
     <plurals name="history_record_summary">
         <item quantity="one">%1$s · %2$sটি পয়েন্ট</item>
         <item quantity="other">%1$s · %2$sটি পয়েন্ট</item>
@@ -141,7 +145,7 @@
     <string name="share_photo_clip_label">মাপের ছবি</string>
     <string name="share_photo_error_title">ছবি শেয়ার করা যায়নি</string>
     <string name="share_photo_error_body">ছবিটি পাওয়া যাচ্ছে না বা তৈরি করা যায়নি। তবুও আপনি মাপটি টেক্সট হিসেবে শেয়ার করতে পারেন।</string>
-    <string name="settings_title">নিজের মতো করে নিন</string>
+    <string name="settings_title">সেটিংস</string>
     <string name="settings_subtitle">সহজ টুল। বাড়তি কিছু নেই।</string>
     <string name="settings_arcore_notice">ক্যামেরা দিয়ে মাপার জন্য Google-এর দেওয়া Google Play Services for AR (ARCore) ব্যবহার করা হয়। এই পরিষেবার ক্ষেত্রে Google-এর গোপনীয়তা নীতি প্রযোজ্য।</string>
     <string name="settings_google_privacy">Google গোপনীয়তা নীতি</string>
@@ -163,7 +167,7 @@
         <item quantity="one">এতে %1$sটি পুরোনো মাপ ও তার ছবি মুছে যাবে।</item>
         <item quantity="other">এতে %1$sটি পুরোনো মাপ ও সেগুলোর ছবি মুছে যাবে।</item>
     </plurals>
-    <string name="settings_limit_confirm_action">পুরোনো রেকর্ড মুছুন</string>
+    <string name="settings_limit_confirm_action">পুরোনো পরিমাপ মুছুন</string>
     <string name="settings_angle_units">কোণের একক</string>
     <string name="settings_guidance_title">কিছু পরামর্শ</string>
     <string name="settings_guidance_body">ভালো আলোয় থাকা টেক্সচারযুক্ত মেঝে, টেবিল বা দেয়ালের ওপর ধীরে ধীরে ফোন সরান। টার্গেট সবুজ হলে শুরুর পয়েন্টে তাক করে + চাপুন। পরের পয়েন্টে গিয়ে একই কাজ করুন।\n\nদূরত্ব মোডে পয়েন্ট বসে জোড়ায় জোড়ায়: একটি দূরত্ব শেষ হলে প্রথমটি না মুছে আরেকটি যোগ করতে দুবার + চাপুন। “সেভ” সব সম্পূর্ণ দূরত্ব একসঙ্গে একটি ছবিতে রাখে। সেভ করার আগে চলতি জোড়াটি শেষ করুন, অথবা “আনডু” দিয়ে তার শুরুর পয়েন্ট সরিয়ে দিন। পথ মোডে যুক্ত অংশ যোগ হয়, প্রতিটির পাশে তার দৈর্ঘ্য লেখা থাকে; ফলাফল প্যানেলে মোট দেখায়। ক্ষেত্রফল মোডে একটি সমতল তলে ক্রমানুসারে অন্তত তিনটি কোনা বসান, তারপর প্রথম পয়েন্ট বা “ক্ষেত্র বন্ধ করুন” ট্যাপ করুন। ভরাট আকারটি আধা-স্বচ্ছ থাকে, যাতে আপনি তলটি দেখতে পান। বন্ধ করার পর নতুন ক্ষেত্র শুরু করতে + চাপুন। কোণ মোডে তিনটি পয়েন্ট লাগে, দ্বিতীয়টি হয় শীর্ষবিন্দু।\n\nকোনো পয়েন্ট নির্বাচন করতে বসানো পয়েন্টটি বা “পয়েন্ট সরান” অংশে তার নম্বর ট্যাপ করুন। নতুন জায়গায় তাক করে “সরান” ট্যাপ করুন। বাতিল করতে “বাতিল করুন” বা নির্বাচিত পয়েন্টটি আবার ট্যাপ করুন। “আনডু” কোনা সরানোর আগে বন্ধ ক্ষেত্র আবার খুলে দেয়; নইলে শেষ পয়েন্টটি সরায়। “মুছুন” দিয়ে নতুন করে শুরু হয়। “সেভ” মাপটি হিস্ট্রিতে রাখে। একক বদলালে শুধু দেখানোর ধরন বদলায়, আপনার পয়েন্ট বদলায় না।\n\nAR আনুমানিক মাপ দেয়। চকচকে বা সাদামাটা তল এবং ট্র্যাকিং হারিয়ে গেলে নির্ভুলতা কমতে পারে।\n\nসব মাপ আপনার ডিভাইসেই থাকে। কোনো অ্যাকাউন্ট, বিজ্ঞাপন বা অ্যানালিটিক্স নেই। ডিফল্টভাবে হিস্ট্রিতে সর্বশেষ ২০টি সেভ থাকে; সেটিংসে বড় সীমা বেছে নিতে পারেন। ক্যামেরার মাপ সেভ করলে মাপ বসানো একটি ছবিও এই ডিভাইসে সেভ হয়। হিস্ট্রি বা বড় করে দেখার স্ক্রিনে “ছবি শেয়ার করুন” চাপলে Android-এর শেয়ার সুবিধা দিয়ে মাপসহ সেভ করা ছবিটি পাঠানো হয়। “টেক্সট শেয়ার করুন” চাপলে তার বদলে ফলাফল পাঠানো হয়। ছবি সরাতে রেকর্ডটি মুছুন বা “হিস্ট্রি মুছুন” ব্যবহার করুন।</string>

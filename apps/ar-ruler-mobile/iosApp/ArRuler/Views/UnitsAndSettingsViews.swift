@@ -3,10 +3,78 @@ import ArRulerCore
 
 public struct UnitsSheetView: View {
     @Binding public var selectedUnit: DistanceUnit
+    @Binding public var selectedAngleUnit: AngleUnit
+    public let mode: MeasurementMode
     @Environment(\.dismiss) private var dismiss
 
-    public init(selectedUnit: Binding<DistanceUnit>) {
+    public init(
+        selectedUnit: Binding<DistanceUnit>,
+        selectedAngleUnit: Binding<AngleUnit>,
+        mode: MeasurementMode = .distance
+    ) {
         self._selectedUnit = selectedUnit
+        self._selectedAngleUnit = selectedAngleUnit
+        self.mode = mode
+    }
+
+    @ViewBuilder
+    private var distanceSection: some View {
+        Section {
+            ForEach(DistanceUnit.allCases) { unit in
+                Button {
+                    selectedUnit = unit
+                    dismiss()
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: unit == selectedUnit ? "largecircle.fill.circle" : "circle")
+                            .font(.title3)
+                            .foregroundStyle(unit == selectedUnit ? RulerTheme.lime : RulerTheme.muted)
+                        VStack(alignment: .leading) {
+                            Text(RulerViewModel.unitLocalizedName(unit))
+                                .foregroundStyle(RulerTheme.onSurface)
+                            Text(unit.symbol)
+                                .font(.caption)
+                                .foregroundStyle(RulerTheme.muted)
+                        }
+                        Spacer()
+                    }
+                }
+                .accessibilityAddTraits(unit == selectedUnit ? .isSelected : [])
+                .listRowBackground(RulerTheme.ink)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var angleSection: some View {
+        Section(L10n.string("settings_angle_units", default: "Angle units")) {
+            ForEach(AngleUnit.allCases, id: \.self) { candidate in
+                Button {
+                    selectedAngleUnit = candidate
+                    dismiss()
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: candidate == selectedAngleUnit ? "largecircle.fill.circle" : "circle")
+                            .font(.title3)
+                            .foregroundStyle(candidate == selectedAngleUnit ? RulerTheme.lime : RulerTheme.muted)
+                        VStack(alignment: .leading) {
+                            Text(
+                                candidate == .degrees
+                                    ? L10n.string("unit_degrees", default: "Degrees °")
+                                    : L10n.string("unit_radians", default: "Radians")
+                            )
+                            .foregroundStyle(RulerTheme.onSurface)
+                            Text(candidate.symbol)
+                                .font(.caption)
+                                .foregroundStyle(RulerTheme.muted)
+                        }
+                        Spacer()
+                    }
+                }
+                .accessibilityAddTraits(candidate == selectedAngleUnit ? .isSelected : [])
+                .listRowBackground(RulerTheme.ink)
+            }
+        }
     }
 
     public var body: some View {
@@ -20,27 +88,14 @@ public struct UnitsSheetView: View {
                     .padding(.top, 8)
                     .padding(.bottom, 4)
 
-                List(DistanceUnit.allCases) { unit in
-                    Button {
-                        selectedUnit = unit
-                        dismiss()
-                    } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: unit == selectedUnit ? "largecircle.fill.circle" : "circle")
-                                .font(.title3)
-                                .foregroundStyle(unit == selectedUnit ? RulerTheme.lime : RulerTheme.muted)
-                            VStack(alignment: .leading) {
-                                Text(RulerViewModel.unitLocalizedName(unit))
-                                    .foregroundStyle(RulerTheme.onSurface)
-                                Text(unit.symbol)
-                                    .font(.caption)
-                                    .foregroundStyle(RulerTheme.muted)
-                            }
-                            Spacer()
-                        }
+                List {
+                    if mode == .angle {
+                        angleSection
+                        distanceSection
+                    } else {
+                        distanceSection
+                        angleSection
                     }
-                    .accessibilityAddTraits(unit == selectedUnit ? .isSelected : [])
-                    .listRowBackground(RulerTheme.ink)
                 }
                 .scrollContentBackground(.hidden)
             }
@@ -197,7 +252,7 @@ public struct SettingsSheetView: View {
                     set: { if !$0 { viewModel.pendingLimit = nil } }
                 )
             ) {
-                Button(L10n.string("settings_limit_confirm_action", default: "Delete older records"), role: .destructive) {
+                Button(L10n.string("settings_limit_confirm_action", default: "Delete older measurements"), role: .destructive) {
                     if let limit = viewModel.pendingLimit {
                         viewModel.updateHistory(viewModel.history, limit: limit)
                     }

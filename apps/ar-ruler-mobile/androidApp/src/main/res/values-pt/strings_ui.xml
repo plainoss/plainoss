@@ -4,6 +4,8 @@
     <string name="common_cancel">Cancelar</string>
     <string name="common_copy">Copiar</string>
     <string name="common_ok">OK</string>
+    <string name="common_done">Concluído</string>
+    <string name="common_more_actions">Mais ações</string>
     <string name="mode_distance">Distância</string>
     <string name="mode_path">Trajeto</string>
     <string name="mode_area">Área</string>
@@ -72,6 +74,7 @@
     <string name="measure_move_point_label">Mover ponto</string>
     <string name="measure_move_point_description">Mover ponto %1$s</string>
     <string name="measure_reopen_area">Reabrir área</string>
+    <string name="measure_reopen">Reabrir</string>
     <string name="measure_undo_description">Desfazer último ponto</string>
     <string name="measure_undo">Desfazer</string>
     <string name="measure_move_to_target">Mover o ponto selecionado para a mira</string>
@@ -80,6 +83,7 @@
     <string name="measure_move">Mover</string>
     <string name="measure_clear_description">Limpar medição</string>
     <string name="measure_clear">Limpar</string>
+    <string name="measure_cleared">Limpo</string>
     <string name="measure_notice_paused_ready">Rastreamento pausado · mostrando a última medição</string>
     <string name="measure_notice_paused_aim">Rastreamento pausado · mire de novo no ponto</string>
     <string name="measure_notice_outside_view">Linha fora da tela · mire de novo nos seus pontos</string>
@@ -103,10 +107,10 @@
     <string name="measure_saving">Salvando…</string>
     <string name="measure_photo_path_total">Trajeto total: %1$s</string>
     <string name="measure_photo_summary">%1$s: %2$s</string>
-    <string name="history_title">Suas medições</string>
+    <string name="history_title">Medições salvas</string>
     <string name="history_subtitle_no_limit">Salvas neste dispositivo · %1$s · escolha um limite nas configurações</string>
     <string name="history_subtitle">Salvas neste dispositivo · %1$s de %2$s</string>
-    <string name="history_empty_title">Tudo limpo por aqui</string>
+    <string name="history_empty_title">Nenhuma medição salva</string>
     <string name="history_empty_body">Salve uma medição e ela aparecerá aqui.</string>
     <string name="history_share_all">Compartilhar tudo</string>
     <string name="history_copy_all">Copiar tudo</string>
@@ -115,7 +119,7 @@
     <string name="history_rename">Renomear</string>
     <string name="history_rename_title">Renomear medição</string>
     <string name="history_rename_label">Nome</string>
-    <string name="history_rename_save">Salvar nome</string>
+    <string name="history_rename_save">Salvar</string>
     <plurals name="history_record_summary">
         <item quantity="one">%1$s · %2$s ponto</item>
         <item quantity="many">%1$s · %2$s pontos</item>
@@ -146,7 +150,7 @@
     <string name="share_photo_clip_label">Foto da medição</string>
     <string name="share_photo_error_title">Não foi possível compartilhar a foto</string>
     <string name="share_photo_error_body">A foto não está disponível ou não pôde ser preparada. Você ainda pode compartilhar a medição como texto.</string>
-    <string name="settings_title">Do seu jeito</string>
+    <string name="settings_title">Configurações</string>
     <string name="settings_subtitle">Ferramentas simples. Nada de excessos.</string>
     <string name="settings_arcore_notice">As medições com a câmera usam o Google Play Services for AR (ARCore), fornecido pelo Google. Esse serviço é regido pela Política de Privacidade do Google.</string>
     <string name="settings_google_privacy">Política de Privacidade do Google</string>
@@ -172,7 +176,7 @@
         <item quantity="many">Isso exclui %1$s medições mais antigas e as fotos delas.</item>
         <item quantity="other">Isso exclui %1$s medições mais antigas e as fotos delas.</item>
     </plurals>
-    <string name="settings_limit_confirm_action">Excluir registros antigos</string>
+    <string name="settings_limit_confirm_action">Excluir medições antigas</string>
     <string name="settings_angle_units">Unidades de ângulo</string>
     <string name="settings_guidance_title">Algumas dicas</string>
     <string name="settings_guidance_body">Mova o celular devagar sobre um piso, mesa ou parede bem iluminados e com textura. Quando a mira ficar verde, mire no ponto inicial e pressione +. Vá até o próximo ponto e repita.\n\nDistância usa pares de pontos: depois de concluir uma distância, pressione + duas vezes para adicionar outra sem limpar a primeira. Salvar guarda todas as distâncias concluídas juntas em uma única foto. Antes de salvar, conclua o par atual ou use Desfazer no ponto inicial dele. Trajeto adiciona segmentos conectados, cada um com seu comprimento; o painel de resultado mostra o total. Em Área, posicione pelo menos três cantos em ordem sobre uma mesma superfície plana e toque no primeiro ponto ou em Fechar área. A forma preenchida fica translúcida para você continuar vendo a superfície. Depois de fechar, pressione + para começar uma nova área. Ângulo usa três pontos, e o segundo é o vértice.\n\nToque em um ponto posicionado ou no número dele em Mover ponto para selecioná-lo. Mire na nova posição e toque em Mover. Para cancelar, toque em Cancelar ou de novo no ponto selecionado. Desfazer reabre uma área fechada antes de remover cantos. Nos outros casos, remove o último ponto. Limpar recomeça do zero. Salvar guarda a medição no histórico. Trocar as unidades muda só a exibição, sem alterar seus pontos.\n\nO AR fornece uma estimativa. Superfícies reflexivas ou sem textura e a perda de rastreamento podem reduzir a precisão.\n\nTodas as medições ficam no seu dispositivo. Sem conta, anúncios ou análises. Por padrão, o histórico mantém os 20 registros mais recentes; escolha um limite maior nas configurações. Ao salvar uma medição com a câmera, uma foto com a medição sobreposta também é salva neste dispositivo. Compartilhar foto, no histórico ou na visualização ampliada, envia a imagem salva com a sobreposição pelo compartilhamento do Android. Compartilhar texto envia só o resultado. Exclua um registro ou limpe o histórico para remover a foto.</string>

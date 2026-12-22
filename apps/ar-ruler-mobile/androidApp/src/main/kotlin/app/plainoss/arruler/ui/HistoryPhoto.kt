@@ -54,9 +54,12 @@ internal fun HistoryPhotoDialog(record: MeasurementRecord, onShare: () -> Unit, 
                 Text(record.label, style = MaterialTheme.typography.titleLarge)
                 Text(stringResource(R.string.history_photo_subtitle, stringResource(record.mode.labelRes), record.formatted), color = Lime)
                 HistoryPhoto(record, enlarged = true)
-                Row {
-                    TextButton(onClick = onShare) { Text(stringResource(R.string.share_photo)) }
+                Row(
+                    Modifier.fillMaxWidth().padding(top = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
                     TextButton(onClick = onDismiss) { Text(stringResource(R.string.history_close_photo)) }
+                    TextButton(onClick = onShare) { Text(stringResource(R.string.share_photo)) }
                 }
             }
         }

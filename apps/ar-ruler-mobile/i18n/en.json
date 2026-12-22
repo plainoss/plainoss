@@ -74,7 +74,7 @@
     },
     "ar_status_surface_found": {
       "kind": "string",
-      "common": "Surface found · tap + to place a point",
+      "common": "Surface found · tap a surface or + to place a point",
       "androidFile": "strings_ar.xml"
     },
     "ar_error_unsupported": {
@@ -223,6 +223,16 @@
     "common_ok": {
       "kind": "string",
       "common": "OK",
+      "androidFile": "strings_ui.xml"
+    },
+    "common_done": {
+      "kind": "string",
+      "common": "Done",
+      "androidFile": "strings_ui.xml"
+    },
+    "common_more_actions": {
+      "kind": "string",
+      "common": "More actions",
       "androidFile": "strings_ui.xml"
     },
     "mode_distance": {
@@ -436,12 +446,12 @@
     },
     "measure_hint_close_area": {
       "kind": "string",
-      "common": "Tap the first point or Close area to finish",
+      "common": "Tap point 1 or Close area to preview total",
       "androidFile": "strings_ui.xml"
     },
     "measure_hint_area_min": {
       "kind": "string",
-      "common": "Place at least 3 corners to close an area",
+      "common": "Place at least 3 points to close an area",
       "androidFile": "strings_ui.xml"
     },
     "measure_point_count": {
@@ -460,7 +470,7 @@
     },
     "measure_area_closed_detail": {
       "kind": "string",
-      "common": "Area closed · press + to start another",
+      "common": "Area closed · tap + to start another",
       "androidFile": "strings_ui.xml"
     },
     "measure_with_next_point": {
@@ -517,6 +527,11 @@
       "common": "Reopen area",
       "androidFile": "strings_ui.xml"
     },
+    "measure_reopen": {
+      "kind": "string",
+      "common": "Reopen",
+      "androidFile": "strings_ui.xml"
+    },
     "measure_undo_description": {
       "kind": "string",
       "common": "Undo last point",
@@ -557,6 +572,11 @@
       "common": "Clear",
       "androidFile": "strings_ui.xml"
     },
+    "measure_cleared": {
+      "kind": "string",
+      "common": "Cleared",
+      "androidFile": "strings_ui.xml"
+    },
     "measure_notice_paused_ready": {
       "kind": "string",
       "common": "Tracking paused · showing last measurement",
@@ -594,7 +614,7 @@
     },
     "measure_guide_area_closed": {
       "kind": "string",
-      "common": "Area closed · Save it or press + to start another",
+      "common": "Area closed · Save it or tap + to start another",
       "androidFile": "strings_ui.xml"
     },
     "measure_guide_find_surface": {
@@ -604,7 +624,7 @@
     },
     "measure_guide_distances_done": {
       "kind": "string",
-      "common": "Save all distances, or press + to start another",
+      "common": "Save all distances, or tap + to start another",
       "androidFile": "strings_ui.xml"
     },
     "measure_guide_distance_end": {
@@ -619,7 +639,7 @@
     },
     "measure_guide_start": {
       "kind": "string",
-      "common": "Aim at your starting point, then press +",
+      "common": "Tap a surface or + to place your starting point",
       "androidFile": "strings_ui.xml"
     },
     "measure_guide_angle_vertex": {
@@ -634,12 +654,12 @@
     },
     "measure_guide_area_corner": {
       "kind": "string",
-      "common": "Place the next corner on the same flat surface",
+      "common": "Place the next point on the same flat surface",
       "androidFile": "strings_ui.xml"
     },
     "measure_guide_next": {
       "kind": "string",
-      "common": "Aim at the next point, then press +",
+      "common": "Tap a surface or + to place the next point",
       "androidFile": "strings_ui.xml"
     },
     "measure_default_name": {
@@ -674,7 +694,7 @@
     },
     "history_title": {
       "kind": "string",
-      "common": "Your measurements",
+      "common": "Saved measurements",
       "androidFile": "strings_ui.xml"
     },
     "history_subtitle_no_limit": {
@@ -689,7 +709,7 @@
     },
     "history_empty_title": {
       "kind": "string",
-      "common": "A clean slate",
+      "common": "No saved measurements",
       "androidFile": "strings_ui.xml"
     },
     "history_empty_body": {
@@ -699,7 +719,7 @@
     },
     "history_share_all": {
       "kind": "string",
-      "common": "Share all text",
+      "common": "Share all",
       "androidFile": "strings_ui.xml"
     },
     "history_copy_all": {
@@ -734,7 +754,7 @@
     },
     "history_rename_save": {
       "kind": "string",
-      "common": "Save name",
+      "common": "Save",
       "androidFile": "strings_ui.xml"
     },
     "history_record_summary": {
@@ -857,7 +877,7 @@
     },
     "settings_title": {
       "kind": "string",
-      "common": "Make it yours",
+      "common": "Settings",
       "androidFile": "strings_ui.xml"
     },
     "settings_subtitle": {
@@ -925,7 +945,7 @@
     },
     "settings_limit_confirm_action": {
       "kind": "string",
-      "common": "Delete older records",
+      "common": "Delete older measurements",
       "androidFile": "strings_ui.xml"
     },
     "settings_angle_units": {
@@ -941,8 +961,8 @@
     "settings_guidance_body": {
       "kind": "string",
       "androidFile": "strings_ui.xml",
-      "android": "Move your phone slowly over a well-lit, textured floor, table or wall. When the target turns green, aim at your starting point and press +. Move to the next point and repeat.\n\nDistance uses pairs of points: after completing one distance, press + twice to add another without clearing the first. Save keeps all completed distances together in one photo. Finish the current pair or Undo its starting point before saving. Path adds connected segments, each labelled with its length; the result panel shows the total. For Area, place at least three corners in order on one flat surface, then tap the first point or Close area. The filled shape remains translucent so you can see the surface. Press + after closing to start a new area. Angle uses three points, with the second as the vertex.\n\nTap a placed point or its number in Move point to select it. Aim at its new position and tap Move. Tap Cancel or the selected point again to cancel. Undo reopens a closed area before removing corners. Otherwise it removes the last point. Clear starts again. Save keeps a measurement in history. Units change the display without changing your points.\n\nAR provides an estimate. Reflective or plain surfaces and lost tracking can reduce accuracy.\n\nAll measurements stay on your device. No account, ads or analytics. History keeps the latest 20 saves by default; choose a larger limit in settings. Saving a camera measurement also saves a photo with its measurement overlay on this device. Share photo in history or the enlarged viewer sends the saved image with its overlay through Android’s sharing tools. Share text sends the result instead. Delete a record or clear history to remove its photo.",
-      "ios": "Move your phone slowly over a well-lit, textured floor, table or wall. When the target turns green, aim at your starting point and press +. Move to the next point and repeat.\n\nDistance uses pairs of points: after completing one distance, press + twice to add another without clearing the first. Save keeps all completed distances together in one photo. Finish the current pair or Undo its starting point before saving. Path adds connected segments, each labelled with its length; the result panel shows the total. For Area, place at least three corners in order on one flat surface, then tap the first point or Close area. The filled shape remains translucent so you can see the surface. Press + after closing to start a new area. Angle uses three points, with the second as the vertex.\n\nTap a placed point or its number in Move point to select it. Aim at its new position and tap Move. Tap Cancel or the selected point again to cancel. Undo reopens a closed area before removing corners. Otherwise it removes the last point. Clear starts again. Save keeps a measurement in history. Units change the display without changing your points.\n\nAR provides an estimate. Reflective or plain surfaces and lost tracking can reduce accuracy.\n\nAll measurements stay on your device. No account, ads or analytics. History keeps the latest 20 saves by default; choose a larger limit in settings. Saving a camera measurement also saves a photo with its measurement overlay on this device. Share photo in history or the enlarged viewer sends the saved image with its overlay through the system share sheet. Share text sends the result instead. Delete a record or clear history to remove its photo."
+      "android": "Move your phone slowly over a well-lit, textured floor, table or wall. When the target turns green, tap a surface or + to place your starting point. Move to the next point and repeat.\n\nDistance uses pairs of points: after completing one distance, tap a surface or + twice to add another without clearing the first. Save keeps all completed distances together in one photo. Finish the current pair or Undo its starting point before saving. Path adds connected segments, each labelled with its length; the result panel shows the total. For Area, place at least three points in order on one flat surface, then tap point 1 or Close area. The filled shape remains translucent so you can see the surface. Tap + after closing to start a new area. Angle uses three points, with the second as the vertex.\n\nTap a placed point or its number in Move point to select it. Aim at its new position and tap Move. Tap Cancel or the selected point again to cancel. Undo reopens a closed area before removing points. Otherwise it removes the last point. Clear starts again. Save keeps a measurement in history. Units change the display without changing your points.\n\nAR provides an estimate. Reflective or plain surfaces and lost tracking can reduce accuracy.\n\nAll measurements stay on your device. No account, ads or analytics. History keeps the latest 20 saves by default; choose a larger limit in settings. Saving a camera measurement also saves a photo with its measurement overlay on this device. Share photo in history or the enlarged viewer sends the saved image with its overlay through Android’s sharing tools. Share text sends the result instead. Delete a measurement or clear history to remove its photo.",
+      "ios": "Move your phone slowly over a well-lit, textured floor, table or wall. When the target turns green, tap a surface or + to place your starting point. Move to the next point and repeat.\n\nDistance uses pairs of points: after completing one distance, tap a surface or + twice to add another without clearing the first. Save keeps all completed distances together in one photo. Finish the current pair or Undo its starting point before saving. Path adds connected segments, each labelled with its length; the result panel shows the total. For Area, place at least three points in order on one flat surface, then tap point 1 or Close area. The filled shape remains translucent so you can see the surface. Tap + after closing to start a new area. Angle uses three points, with the second as the vertex.\n\nTap a placed point or its number in Move point to select it. Aim at its new position and tap Move. Tap Cancel or the selected point again to cancel. Undo reopens a closed area before removing points. Otherwise it removes the last point. Clear starts again. Save keeps a measurement in history. Units change the display without changing your points.\n\nAR provides an estimate. Reflective or plain surfaces and lost tracking can reduce accuracy.\n\nAll measurements stay on your device. No account, ads or analytics. History keeps the latest 20 saves by default; choose a larger limit in settings. Saving a camera measurement also saves a photo with its measurement overlay on this device. Share photo in history or the enlarged viewer sends the saved image with its overlay through the system share sheet. Share text sends the result instead. Delete a measurement or clear history to remove its photo."
     },
     "dev_practice_canvas": {
       "kind": "string",

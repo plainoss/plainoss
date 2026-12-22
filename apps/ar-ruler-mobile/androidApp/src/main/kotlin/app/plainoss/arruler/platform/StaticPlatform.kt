@@ -44,6 +44,7 @@ internal class StaticArSession : ArSession {
     override fun closeArea() { calls += "closeArea" }
     override fun undo() { calls += "undo" }
     override fun clear() { calls += "clear" }
+    override fun restoreCleared() { calls += "restoreCleared" }
     override fun requestSelectPoint(index: Int) { calls += "select:$index" }
     override fun requestCancelSelection() { calls += "cancelSelection" }
     override fun requestCapture(callback: (Result<ArCapture>) -> Unit) {

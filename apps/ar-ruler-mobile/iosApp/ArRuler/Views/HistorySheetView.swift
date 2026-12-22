@@ -69,7 +69,7 @@ public struct HistorySheetView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                     } else {
                         HStack {
-                            Button(L10n.string("history_share_all", default: "Share all text")) {
+                            Button(L10n.string("history_share_all", default: "Share all")) {
                                 MeasurementSharing.shareText(allShareText)
                             }
                             .foregroundStyle(RulerTheme.lime)
@@ -113,7 +113,7 @@ public struct HistorySheetView: View {
                 }
             }
             .background(RulerTheme.panel.ignoresSafeArea())
-            .navigationTitle(L10n.string("history_title", default: "History"))
+            .navigationTitle(L10n.string("history_title", default: "Saved measurements"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -258,41 +258,42 @@ private struct HistoryRowView: View {
             .font(.caption)
             .foregroundStyle(RulerTheme.muted)
 
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 14) {
-                    Button(L10n.string("history_rename", default: "Rename"), action: onRename)
-                    if record.hasPhoto {
-                        Button(L10n.string("share_photo", default: "Share photo"), action: onSharePhoto)
-                    }
+            HStack(spacing: 16) {
+                if record.hasPhoto {
+                    Button(L10n.string("share_photo", default: "Share photo"), action: onSharePhoto)
+                        .foregroundStyle(RulerTheme.lime)
+                } else {
                     Button(L10n.string("share_text", default: "Share text"), action: onShareText)
-                    Button(L10n.string("common_copy", default: "Copy"), action: onCopy)
-                    Spacer()
+                        .foregroundStyle(RulerTheme.lime)
+                }
+                Button(L10n.string("common_copy", default: "Copy"), action: onCopy)
+                    .foregroundStyle(RulerTheme.lime)
+                Spacer()
+                Menu {
+                    Button(action: onRename) {
+                        Label(L10n.string("history_rename", default: "Rename"), systemImage: "pencil")
+                    }
+                    if record.hasPhoto {
+                        Button(action: onShareText) {
+                            Label(L10n.string("share_text", default: "Share text"), systemImage: "doc.text")
+                        }
+                    }
                     Button(role: .destructive, action: onDelete) {
-                        Image(systemName: "xmark")
+                        Label(
+                            L10n.format("history_delete_description", default: "Delete %@", record.formatted),
+                            systemImage: "trash"
+                        )
                     }
-                    .accessibilityLabel(L10n.format("history_delete_description", default: "Delete %@", record.formatted))
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(RulerTheme.muted)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(spacing: 14) {
-                        Button(L10n.string("history_rename", default: "Rename"), action: onRename)
-                        if record.hasPhoto {
-                            Button(L10n.string("share_photo", default: "Share photo"), action: onSharePhoto)
-                        }
-                        Spacer()
-                        Button(role: .destructive, action: onDelete) {
-                            Image(systemName: "xmark")
-                        }
-                        .accessibilityLabel(L10n.format("history_delete_description", default: "Delete %@", record.formatted))
-                    }
-                    HStack(spacing: 14) {
-                        Button(L10n.string("share_text", default: "Share text"), action: onShareText)
-                        Button(L10n.string("common_copy", default: "Copy"), action: onCopy)
-                        Spacer()
-                    }
-                }
+                .accessibilityLabel(L10n.string("common_more_actions", default: "More actions"))
             }
-            .font(.subheadline)
-            .foregroundStyle(RulerTheme.muted)
+            .font(.subheadline.weight(.medium))
             .buttonStyle(.borderless)
         }
         .padding(.vertical, 6)

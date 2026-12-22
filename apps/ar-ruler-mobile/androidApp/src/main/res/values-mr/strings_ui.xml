@@ -4,6 +4,8 @@
     <string name="common_cancel">रद्द करा</string>
     <string name="common_copy">कॉपी करा</string>
     <string name="common_ok">ठीक आहे</string>
+    <string name="common_done">पूर्ण</string>
+    <string name="common_more_actions">अधिक पर्याय</string>
     <string name="mode_distance">अंतर</string>
     <string name="mode_path">मार्ग</string>
     <string name="mode_area">क्षेत्रफळ</string>
@@ -69,6 +71,7 @@
     <string name="measure_move_point_label">बिंदू हलवा</string>
     <string name="measure_move_point_description">बिंदू %1$s हलवा</string>
     <string name="measure_reopen_area">आकार पुन्हा उघडा</string>
+    <string name="measure_reopen">पुन्हा उघडा</string>
     <string name="measure_undo_description">शेवटचा बिंदू पूर्ववत करा</string>
     <string name="measure_undo">पूर्ववत करा</string>
     <string name="measure_move_to_target">निवडलेला बिंदू लक्ष्यावर हलवा</string>
@@ -77,6 +80,7 @@
     <string name="measure_move">हलवा</string>
     <string name="measure_clear_description">मोजमाप साफ करा</string>
     <string name="measure_clear">साफ करा</string>
+    <string name="measure_cleared">साफ केले</string>
     <string name="measure_notice_paused_ready">ट्रॅकिंग थांबले · शेवटचे मोजमाप दाखवत आहे</string>
     <string name="measure_notice_paused_aim">ट्रॅकिंग थांबले · पुन्हा बिंदूकडे रोखा</string>
     <string name="measure_notice_outside_view">रेषा दृश्याबाहेर · पुन्हा तुमच्या बिंदूंकडे रोखा</string>
@@ -100,19 +104,19 @@
     <string name="measure_saving">जतन करत आहे…</string>
     <string name="measure_photo_path_total">एकूण मार्ग: %1$s</string>
     <string name="measure_photo_summary">%1$s: %2$s</string>
-    <string name="history_title">तुमची मोजमापे</string>
+    <string name="history_title">जतन केलेली मोजमापे</string>
     <string name="history_subtitle_no_limit">या डिव्हाइसवर जतन · %1$s · सेटिंग्जमध्ये मर्यादा निवडा</string>
     <string name="history_subtitle">या डिव्हाइसवर जतन · %2$s पैकी %1$s</string>
-    <string name="history_empty_title">अजून काहीच नाही</string>
+    <string name="history_empty_title">कोणतेही जतन केलेले मोजमाप नाहीत</string>
     <string name="history_empty_body">एखादे मोजमाप जतन करा, ते इथे दिसेल.</string>
-    <string name="history_share_all">सर्व मजकूर शेअर करा</string>
+    <string name="history_share_all">सर्व शेअर करा</string>
     <string name="history_copy_all">सर्व कॉपी करा</string>
     <string name="history_clear">इतिहास साफ करा</string>
     <string name="history_open_photo">मोजमापाचा फोटो उघडा</string>
     <string name="history_rename">नाव बदला</string>
     <string name="history_rename_title">मोजमापाचे नाव बदला</string>
     <string name="history_rename_label">नाव</string>
-    <string name="history_rename_save">नाव जतन करा</string>
+    <string name="history_rename_save">जतन करा</string>
     <plurals name="history_record_summary">
         <item quantity="one">%1$s · %2$s बिंदू</item>
         <item quantity="other">%1$s · %2$s बिंदू</item>
@@ -141,7 +145,7 @@
     <string name="share_photo_clip_label">मोजमापाचा फोटो</string>
     <string name="share_photo_error_title">फोटो शेअर करता आला नाही</string>
     <string name="share_photo_error_body">फोटो उपलब्ध नाही किंवा तयार करता आला नाही. तरीही तुम्ही मोजमाप मजकूर म्हणून शेअर करू शकता.</string>
-    <string name="settings_title">तुमच्या पद्धतीने</string>
+    <string name="settings_title">सेटिंग्ज</string>
     <string name="settings_subtitle">सोपी साधने. अनावश्यक काही नाही.</string>
     <string name="settings_arcore_notice">कॅमेऱ्याने केलेल्या मोजमापांसाठी Google ने पुरवलेले Google Play Services for AR (ARCore) वापरले जाते. त्या सेवेला Google चे गोपनीयता धोरण लागू होते.</string>
     <string name="settings_google_privacy">Google गोपनीयता धोरण</string>
@@ -163,7 +167,7 @@
         <item quantity="one">यामुळे %1$s जुने मोजमाप आणि त्याचा फोटो हटवला जाईल.</item>
         <item quantity="other">यामुळे %1$s जुनी मोजमापे आणि त्यांचे फोटो हटवले जातील.</item>
     </plurals>
-    <string name="settings_limit_confirm_action">जुन्या नोंदी हटवा</string>
+    <string name="settings_limit_confirm_action">जुनी मोजमापे हटवा</string>
     <string name="settings_angle_units">कोनाची एकके</string>
     <string name="settings_guidance_title">थोडे मार्गदर्शन</string>
     <string name="settings_guidance_body">चांगला प्रकाश आणि पोत असलेल्या जमिनीवरून, टेबलावरून किंवा भिंतीवरून फोन हळूहळू फिरवा. लक्ष्य हिरवे झाल्यावर सुरुवातीच्या बिंदूकडे रोखा आणि + दाबा. पुढच्या बिंदूकडे जा आणि हेच पुन्हा करा.\n\nअंतर बिंदूंच्या जोड्या वापरते: एक अंतर पूर्ण झाल्यावर, पहिले साफ न करता दुसरे जोडण्यासाठी + दोनदा दाबा. “जतन करा” सर्व पूर्ण झालेली अंतरे एकाच फोटोत एकत्र ठेवते. जतन करण्यापूर्वी सध्याची जोडी पूर्ण करा किंवा “पूर्ववत करा” ने तिचा सुरुवातीचा बिंदू काढा. मार्ग जोडलेले रेषाखंड जोडतो, प्रत्येकावर त्याची लांबी दिसते; निकाल पॅनेल एकूण लांबी दाखवते. क्षेत्रफळासाठी एकाच सपाट पृष्ठभागावर क्रमाने किमान तीन कोपरे ठेवा, मग पहिल्या बिंदूवर किंवा “आकार पूर्ण करा” वर टॅप करा. भरलेला आकार अर्धपारदर्शक राहतो, त्यामुळे पृष्ठभाग दिसत राहतो. आकार पूर्ण केल्यानंतर नवे क्षेत्रफळ सुरू करण्यासाठी + दाबा. कोन तीन बिंदू वापरतो, त्यातील दुसरा बिंदू शिरोबिंदू असतो.\n\nठेवलेला बिंदू निवडण्यासाठी त्यावर किंवा “बिंदू हलवा” मधील त्याच्या क्रमांकावर टॅप करा. त्याच्या नव्या जागेकडे रोखा आणि “हलवा” वर टॅप करा. रद्द करण्यासाठी “रद्द करा” वर किंवा निवडलेल्या बिंदूवर पुन्हा टॅप करा. “पूर्ववत करा” कोपरे काढण्याआधी पूर्ण झालेला आकार पुन्हा उघडते. इतर वेळी ते शेवटचा बिंदू काढते. “साफ करा” पुन्हा सुरुवात करते. “जतन करा” मोजमाप इतिहासात ठेवते. एकके बदलल्याने फक्त दिसणारी मूल्ये बदलतात, तुमचे बिंदू बदलत नाहीत.\n\nAR केवळ अंदाज देते. चकाकणारे किंवा पोत नसलेले पृष्ठभाग आणि ट्रॅकिंग हरवणे यांमुळे अचूकता कमी होऊ शकते.\n\nसर्व मोजमापे तुमच्या डिव्हाइसवरच राहतात. खाते, जाहिराती किंवा अ‍ॅनालिटिक्स नाहीत. डीफॉल्टनुसार इतिहासात शेवटच्या 20 नोंदी ठेवल्या जातात; सेटिंग्जमध्ये मोठी मर्यादा निवडा. कॅमेऱ्याने केलेले मोजमाप जतन केल्यावर मोजमापाच्या खुणांसह एक फोटोही या डिव्हाइसवर जतन होतो. इतिहासात किंवा मोठ्या दृश्यात “फोटो शेअर करा” वापरल्यास जतन केलेली प्रतिमा खुणांसह Android च्या शेअरिंग साधनांद्वारे पाठवली जाते. “मजकूर शेअर करा” त्याऐवजी फक्त निकाल पाठवते. फोटो काढून टाकण्यासाठी ती नोंद हटवा किंवा इतिहास साफ करा.</string>

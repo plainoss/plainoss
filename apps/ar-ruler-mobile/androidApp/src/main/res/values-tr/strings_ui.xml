@@ -4,6 +4,8 @@
     <string name="common_cancel">İptal</string>
     <string name="common_copy">Kopyala</string>
     <string name="common_ok">Tamam</string>
+    <string name="common_done">Bitti</string>
+    <string name="common_more_actions">Diğer işlemler</string>
     <string name="mode_distance">Mesafe</string>
     <string name="mode_path">Yol</string>
     <string name="mode_area">Alan</string>
@@ -69,6 +71,7 @@
     <string name="measure_move_point_label">Noktayı taşı</string>
     <string name="measure_move_point_description">%1$s numaralı noktayı taşı</string>
     <string name="measure_reopen_area">Alanı yeniden aç</string>
+    <string name="measure_reopen">Yeniden aç</string>
     <string name="measure_undo_description">Son noktayı geri al</string>
     <string name="measure_undo">Geri al</string>
     <string name="measure_move_to_target">Seçili noktayı hedefe taşı</string>
@@ -77,6 +80,7 @@
     <string name="measure_move">Taşı</string>
     <string name="measure_clear_description">Ölçümü temizle</string>
     <string name="measure_clear">Temizle</string>
+    <string name="measure_cleared">Temizlendi</string>
     <string name="measure_notice_paused_ready">İzleme duraklatıldı · son ölçüm gösteriliyor</string>
     <string name="measure_notice_paused_aim">İzleme duraklatıldı · tekrar noktaya doğrultun</string>
     <string name="measure_notice_outside_view">Çizgi görüş alanı dışında · tekrar noktalarınıza doğrultun</string>
@@ -100,19 +104,19 @@
     <string name="measure_saving">Kaydediliyor…</string>
     <string name="measure_photo_path_total">Yol toplamı: %1$s</string>
     <string name="measure_photo_summary">%1$s: %2$s</string>
-    <string name="history_title">Ölçümleriniz</string>
+    <string name="history_title">Kaydedilen ölçümler</string>
     <string name="history_subtitle_no_limit">Bu cihazda kayıtlı · %1$s · ayarlardan bir sınır seçin</string>
     <string name="history_subtitle">Bu cihazda kayıtlı · %1$s / %2$s</string>
-    <string name="history_empty_title">Tertemiz bir sayfa</string>
+    <string name="history_empty_title">Kayıtlı ölçüm yok</string>
     <string name="history_empty_body">Bir ölçüm kaydettiğinizde onu burada bulursunuz.</string>
-    <string name="history_share_all">Tüm metni paylaş</string>
+    <string name="history_share_all">Tümünü paylaş</string>
     <string name="history_copy_all">Tümünü kopyala</string>
     <string name="history_clear">Geçmişi temizle</string>
     <string name="history_open_photo">Ölçüm fotoğrafını aç</string>
     <string name="history_rename">Yeniden adlandır</string>
     <string name="history_rename_title">Ölçümü yeniden adlandır</string>
     <string name="history_rename_label">Ad</string>
-    <string name="history_rename_save">Adı kaydet</string>
+    <string name="history_rename_save">Kaydet</string>
     <plurals name="history_record_summary">
         <item quantity="one">%1$s · %2$s nokta</item>
         <item quantity="other">%1$s · %2$s nokta</item>
@@ -141,7 +145,7 @@
     <string name="share_photo_clip_label">Ölçüm fotoğrafı</string>
     <string name="share_photo_error_title">Fotoğraf paylaşılamadı</string>
     <string name="share_photo_error_body">Fotoğraf kullanılamıyor veya hazırlanamadı. Ölçümü yine de metin olarak paylaşabilirsiniz.</string>
-    <string name="settings_title">Kendinize göre ayarlayın</string>
+    <string name="settings_title">Ayarlar</string>
     <string name="settings_subtitle">Basit araçlar. Fazlası yok.</string>
     <string name="settings_arcore_notice">Kamera ölçümleri, Google tarafından sağlanan Google Play Services for AR (ARCore) hizmetini kullanır. Bu hizmet Google\'ın Gizlilik Politikası\'na tabidir.</string>
     <string name="settings_google_privacy">Google Gizlilik Politikası</string>
@@ -163,7 +167,7 @@
         <item quantity="one">Bu işlem %1$s eski ölçümü ve fotoğrafını siler.</item>
         <item quantity="other">Bu işlem %1$s eski ölçümü ve fotoğraflarını siler.</item>
     </plurals>
-    <string name="settings_limit_confirm_action">Eski kayıtları sil</string>
+    <string name="settings_limit_confirm_action">Eski ölçümleri sil</string>
     <string name="settings_angle_units">Açı birimleri</string>
     <string name="settings_guidance_title">Kısa bir rehber</string>
     <string name="settings_guidance_body">Telefonunuzu iyi aydınlatılmış, dokulu bir zemin, masa veya duvar üzerinde yavaşça gezdirin. Hedef yeşile döndüğünde başlangıç noktanıza doğrultun ve + düğmesine basın. Sonraki noktaya geçip aynı adımı tekrarlayın.\n\nMesafe nokta çiftleriyle çalışır: bir mesafeyi tamamladıktan sonra ilkini silmeden yenisini eklemek için + düğmesine iki kez basın. Kaydet, tamamlanan tüm mesafeleri tek bir fotoğrafta birlikte saklar. Kaydetmeden önce mevcut çifti tamamlayın veya başlangıç noktasını Geri al ile kaldırın. Yol, her biri uzunluğuyla etiketlenen bağlı parçalar ekler; sonuç panelinde toplam gösterilir. Alan için tek bir düz yüzeye sırayla en az üç köşe yerleştirin, ardından ilk noktaya veya Alanı kapat düğmesine dokunun. Yüzeyi görebilmeniz için doldurulan şekil yarı saydam kalır. Kapattıktan sonra yeni bir alan başlatmak için + düğmesine basın. Açı üç nokta kullanır; ikinci nokta açının köşesidir.\n\nYerleştirilmiş bir noktayı seçmek için noktaya veya Noktayı taşı bölümündeki numarasına dokunun. Yeni konumuna doğrultun ve Taşı düğmesine dokunun. Vazgeçmek için İptal düğmesine veya seçili noktaya tekrar dokunun. Geri al, köşeleri kaldırmadan önce kapalı bir alanı yeniden açar. Aksi halde son noktayı kaldırır. Temizle ile baştan başlarsınız. Kaydet, ölçümü geçmişte saklar. Birimler, noktalarınızı değiştirmeden yalnızca gösterimi değiştirir.\n\nAR yalnızca tahmini bir değer verir. Yansıtıcı veya düz renkli yüzeyler ve izlemenin kaybolması doğruluğu azaltabilir.\n\nTüm ölçümler cihazınızda kalır. Hesap, reklam veya analiz yok. Geçmiş varsayılan olarak son 20 kaydı saklar; ayarlardan daha yüksek bir sınır seçebilirsiniz. Bir kamera ölçümü kaydedildiğinde, ölçüm çizimini içeren bir fotoğraf da bu cihaza kaydedilir. Geçmişteki veya büyütülmüş görünümdeki Fotoğrafı paylaş, kaydedilen görüntüyü ölçüm çizimiyle birlikte Android\'in paylaşım araçlarıyla gönderir. Metni paylaş ise yalnızca sonucu gönderir. Bir kaydın fotoğrafını kaldırmak için kaydı silin veya geçmişi temizleyin.</string>

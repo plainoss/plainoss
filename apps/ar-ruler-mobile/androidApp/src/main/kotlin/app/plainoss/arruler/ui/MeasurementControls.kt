@@ -149,11 +149,12 @@ internal fun MetricCard(
                     if (editing) TextButton(onClick = cancelMove) { Text(stringResource(R.string.common_cancel)) }
                 }
             }
+            Spacer(Modifier.height(6.dp))
+            ModeSelector(snapshot.mode, onModeChange)
             if (expanded) Column(
                 Modifier.heightIn(max = detailsMaxHeight).verticalScroll(rememberScrollState())
             ) {
                 HorizontalDivider(Modifier.padding(vertical = 8.dp), color = Muted.copy(alpha = .2f))
-                ModeSelector(snapshot.mode, onModeChange)
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         pluralStringResource(
@@ -174,10 +175,13 @@ internal fun MetricCard(
                         Glyph(
                             "copy",
                             Modifier.size(18.dp),
-                            if (snapshot.canSave && !editing) Muted else Muted.copy(alpha = .3f),
+                            if (snapshot.canSave && !editing) Lime else Muted.copy(alpha = .35f),
                         )
                         Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.common_copy))
+                        Text(
+                            stringResource(R.string.common_copy),
+                            color = if (snapshot.canSave && !editing) Lime else Muted.copy(alpha = .35f),
+                        )
                     }
                 }
                 if (snapshot.mode == MeasurementMode.AREA && snapshot.areaClosed) {
@@ -312,7 +316,14 @@ internal fun CaptureRow(
             ) {
                 Glyph("undo", Modifier.size(22.dp), Muted)
             }
-            Text(stringResource(R.string.measure_undo), fontSize = 11.sp, color = Muted)
+            Text(
+                stringResource(
+                    if (snapshot.mode == MeasurementMode.AREA && snapshot.areaClosed) R.string.measure_reopen
+                    else R.string.measure_undo
+                ),
+                fontSize = 11.sp,
+                color = Muted,
+            )
         }
         Button(
             onClick = add,
@@ -367,9 +378,40 @@ internal fun SheetTitle(title: String, subtitle: String) {
 }
 
 @Composable
-internal fun MeasurementUnitsSheet(unit: DistanceUnit, onSelect: (DistanceUnit) -> Unit) {
-    Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState())) {
-        SheetTitle(stringResource(R.string.unit_sheet_title), stringResource(R.string.unit_sheet_subtitle))
+internal fun MeasurementUnitsSheet(
+    unit: DistanceUnit,
+    angleUnit: AngleUnit,
+    mode: MeasurementMode,
+    onSelect: (DistanceUnit) -> Unit,
+    onSelectAngleUnit: (AngleUnit) -> Unit,
+) {
+    val angleSection: @Composable () -> Unit = {
+        Text(
+            stringResource(R.string.settings_angle_units),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
+        )
+        AngleUnit.entries.forEach { candidate ->
+            ListItem(
+                headlineContent = {
+                    Text(
+                        stringResource(
+                            if (candidate == AngleUnit.DEGREES) R.string.unit_degrees
+                            else R.string.unit_radians
+                        )
+                    )
+                },
+                supportingContent = { Text(candidate.symbol) },
+                leadingContent = { RadioButton(selected = candidate == angleUnit, onClick = null) },
+                modifier = Modifier.clip(RoundedCornerShape(16.dp))
+                    .semantics { selected = candidate == angleUnit }
+                    .clickable(role = Role.RadioButton) { onSelectAngleUnit(candidate) },
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+            )
+        }
+    }
+    val distanceSection: @Composable () -> Unit = {
         DistanceUnit.entries.forEach { candidate ->
             ListItem(
                 headlineContent = { Text(stringResource(candidate.nameRes)) },
@@ -380,6 +422,18 @@ internal fun MeasurementUnitsSheet(unit: DistanceUnit, onSelect: (DistanceUnit) 
                     .clickable(role = Role.RadioButton) { onSelect(candidate) },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             )
+        }
+    }
+    Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState())) {
+        SheetTitle(stringResource(R.string.unit_sheet_title), stringResource(R.string.unit_sheet_subtitle))
+        if (mode == MeasurementMode.ANGLE) {
+            angleSection()
+            HorizontalDivider(Modifier.padding(vertical = 12.dp), color = Muted.copy(alpha = .2f))
+            distanceSection()
+        } else {
+            distanceSection()
+            HorizontalDivider(Modifier.padding(vertical = 12.dp), color = Muted.copy(alpha = .2f))
+            angleSection()
         }
     }
 }

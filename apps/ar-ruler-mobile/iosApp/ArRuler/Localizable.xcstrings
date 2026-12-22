@@ -916,7 +916,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Surface found · tap + to place a point"
+            "value": "Surface found · tap a surface or + to place a point"
           }
         },
         "ar": {
@@ -934,19 +934,19 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oberfläche erkannt · tippe auf +, um einen Punkt zu setzen"
+            "value": "Fläche erkannt · tippe auf eine Fläche oder + für einen Punkt"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Superficie detectada · toca + para colocar un punto"
+            "value": "Superficie detectada · toca una superficie o + para colocar un punto"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Surface détectée · touchez + pour placer un point"
+            "value": "Surface détectée · touchez une surface ou + pour placer un point"
           }
         },
         "hi": {
@@ -3778,6 +3778,266 @@
           "stringUnit": {
             "state": "translated",
             "value": "確定"
+          }
+        }
+      }
+    },
+    "common_done": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সম্পন্ন"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminé"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हो गया"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selesai"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूर्ण"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concluído"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "முடிந்தது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పూర్తయింది"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitti"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مکمل"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xong"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
+          }
+        }
+      }
+    },
+    "common_more_actions": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More actions"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إجراءات إضافية"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আরও বিকল্প"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Aktionen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más acciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus d’actions"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "और विकल्प"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tindakan lainnya"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altre azioni"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その他の操作"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "추가 작업"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अधिक पर्याय"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais ações"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ещё действия"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "மேலும் செயல்கள்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మరిన్ని చర్యలు"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer işlemler"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مزید اختیارات"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm thao tác"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多操作"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多動作"
           }
         }
       }
@@ -9603,7 +9863,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap the first point or Close area to finish"
+            "value": "Tap point 1 or Close area to preview total"
           }
         },
         "ar": {
@@ -9621,19 +9881,19 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tippe zum Abschließen auf den ersten Punkt oder auf Fläche schließen"
+            "value": "Tippe auf Punkt 1 oder Fläche schließen für die Vorschau"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toca el primer punto o Cerrar área para terminar"
+            "value": "Toca el punto 1 o Cerrar área para ver el total"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Touchez le premier point ou Fermer l'aire pour terminer"
+            "value": "Touchez le point 1 ou Fermer la zone pour voir le total"
           }
         },
         "hi": {
@@ -9733,7 +9993,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Place at least 3 corners to close an area"
+            "value": "Place at least 3 points to close an area"
           }
         },
         "ar": {
@@ -9751,19 +10011,19 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setze mindestens 3 Ecken, um eine Fläche zu schließen"
+            "value": "Setze mindestens 3 Punkte, um eine Fläche zu schließen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Coloca al menos 3 esquinas para cerrar un área"
+            "value": "Coloca al menos 3 puntos para cerrar un área"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Placez au moins 3 coins pour fermer une aire"
+            "value": "Placez au moins 3 points pour fermer une zone"
           }
         },
         "hi": {
@@ -10609,7 +10869,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Area closed · press + to start another"
+            "value": "Area closed · tap + to start another"
           }
         },
         "ar": {
@@ -12520,6 +12780,136 @@
         }
       }
     },
+    "measure_reopen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reopen"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة فتح"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আবার খুলুন"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reabrir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rouvrir"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फिर खोलें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka lagi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riapri"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開き直す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 열기"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पुन्हा उघडा"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reabrir"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "மீண்டும் திற"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మళ్లీ తెరవండి"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden aç"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دوبارہ کھولیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở lại"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新打开"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新開啟"
+          }
+        }
+      }
+    },
     "measure_undo_description": {
       "localizations": {
         "en": {
@@ -13560,6 +13950,136 @@
         }
       }
     },
+    "measure_cleared": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cleared"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم المسح"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মুছে ফেলা হয়েছে"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelöscht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacé"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हटाया गया"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dihapus"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancellato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "消去しました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지워짐"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साफ केले"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очищено"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "அழிக்கப்பட்டது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "క్లియర్ చేయబడింది"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temizlendi"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صاف کر دیا گیا"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã xóa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已清除"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已清除"
+          }
+        }
+      }
+    },
     "measure_notice_paused_ready": {
       "localizations": {
         "en": {
@@ -14475,7 +14995,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Area closed · Save it or press + to start another"
+            "value": "Area closed · Save it or tap + to start another"
           }
         },
         "ar": {
@@ -14735,7 +15255,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save all distances, or press + to start another"
+            "value": "Save all distances, or tap + to start another"
           }
         },
         "ar": {
@@ -15125,7 +15645,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aim at your starting point, then press +"
+            "value": "Tap a surface or + to place your starting point"
           }
         },
         "ar": {
@@ -15143,19 +15663,19 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ziele auf deinen Startpunkt und drücke +"
+            "value": "Tippe auf eine Fläche oder + für den Startpunkt"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apunta a tu punto de partida y pulsa +"
+            "value": "Toca una superficie o + para colocar el punto inicial"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Visez votre point de départ, puis appuyez sur +"
+            "value": "Touchez une surface ou + pour placer le point de départ"
           }
         },
         "hi": {
@@ -15515,7 +16035,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Place the next corner on the same flat surface"
+            "value": "Place the next point on the same flat surface"
           }
         },
         "ar": {
@@ -15533,7 +16053,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setze die nächste Ecke auf dieselbe ebene Oberfläche"
+            "value": "Setze den nächsten Punkt auf derselben ebenen Fläche"
           }
         },
         "es": {
@@ -15645,7 +16165,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aim at the next point, then press +"
+            "value": "Tap a surface or + to place the next point"
           }
         },
         "ar": {
@@ -15663,19 +16183,19 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ziele auf den nächsten Punkt und drücke +"
+            "value": "Tippe auf eine Fläche oder + für den nächsten Punkt"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apunta al siguiente punto y pulsa +"
+            "value": "Toca una superficie o + para colocar el siguiente punto"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Visez le point suivant, puis appuyez sur +"
+            "value": "Touchez une surface ou + pour placer le point suivant"
           }
         },
         "hi": {
@@ -16555,127 +17075,127 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your measurements"
+            "value": "Saved measurements"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "قياساتك"
+            "value": "القياسات المحفوظة"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "আপনার মাপ"
+            "value": "সেভ করা মাপ"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine Messungen"
+            "value": "Gespeicherte Messungen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tus mediciones"
+            "value": "Mediciones guardadas"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vos mesures"
+            "value": "Mesures enregistrées"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपके माप"
+            "value": "सहेजे गए माप"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengukuran Anda"
+            "value": "Pengukuran tersimpan"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le tue misure"
+            "value": "Misure salvate"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "測定の履歴"
+            "value": "保存した測定結果"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "내 측정 기록"
+            "value": "저장된 측정 결과"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "तुमची मोजमापे"
+            "value": "जतन केलेली मोजमापे"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suas medições"
+            "value": "Medições salvas"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваши измерения"
+            "value": "Сохранённые измерения"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "உங்கள் அளவீடுகள்"
+            "value": "சேமித்த அளவீடுகள்"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీ కొలతలు"
+            "value": "సేవ్ చేసిన కొలతలు"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ölçümleriniz"
+            "value": "Kaydedilen ölçümler"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "آپ کی پیمائشیں"
+            "value": "محفوظ کردہ پیمائشیں"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Phép đo của bạn"
+            "value": "Phép đo đã lưu"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的测量记录"
+            "value": "已保存的测量记录"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的測量紀錄"
+            "value": "已儲存的測量紀錄"
           }
         }
       }
@@ -16945,127 +17465,127 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A clean slate"
+            "value": "No saved measurements"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "صفحة بيضاء"
+            "value": "لا توجد قياسات محفوظة"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "এখনো কিছু নেই"
+            "value": "কোনো সংরক্ষিত পরিমাপ নেই"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ein unbeschriebenes Blatt"
+            "value": "Keine gespeicherten Messungen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aún no hay nada"
+            "value": "Sin mediciones guardadas"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Page blanche"
+            "value": "Aucune mesure enregistrée"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अभी कुछ नहीं"
+            "value": "कोई सहेजे गए माप नहीं"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Masih kosong"
+            "value": "Belum ada pengukuran tersimpan"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Una pagina bianca"
+            "value": "Nessuna misurazione salvata"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "まだ何もありません"
+            "value": "保存された測定はありません"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "아직 비어 있어요"
+            "value": "저장된 측정 없음"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "अजून काहीच नाही"
+            "value": "कोणतेही जतन केलेले मोजमाप नाहीत"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tudo limpo por aqui"
+            "value": "Nenhuma medição salva"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Пока пусто"
+            "value": "Нет сохранённых измерений"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "இன்னும் எதுவும் இல்லை"
+            "value": "சேமித்த அளவீடுகள் இல்லை"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఇంకా ఏమీ లేదు"
+            "value": "సేవ్ చేసిన కొలతలు లేవు"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tertemiz bir sayfa"
+            "value": "Kayıtlı ölçüm yok"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "ابھی سب خالی ہے"
+            "value": "کوئی محفوظ پیمائش نہیں"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chưa có gì ở đây"
+            "value": "Chưa có phép đo đã lưu"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这里还空空如也"
+            "value": "暂无已保存的测量"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "這裡還空空的"
+            "value": "沒有已儲存的測量"
           }
         }
       }
@@ -17205,73 +17725,73 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Share all text"
+            "value": "Share all"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مشاركة كل النصوص"
+            "value": "مشاركة الكل"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "সব টেক্সট শেয়ার করুন"
+            "value": "সব শেয়ার করুন"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alles als Text teilen"
+            "value": "Alle teilen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compartir todo el texto"
+            "value": "Compartir todo"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Partager tout le texte"
+            "value": "Tout partager"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "पूरा टेक्स्ट शेयर करें"
+            "value": "सभी शेयर करें"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bagikan semua teks"
+            "value": "Bagikan semua"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Condividi tutto il testo"
+            "value": "Condividi tutto"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "すべてテキストで共有"
+            "value": "すべて共有"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "모두 텍스트로 공유"
+            "value": "모두 공유"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "सर्व मजकूर शेअर करा"
+            "value": "सर्व शेअर करा"
           }
         },
         "pt": {
@@ -17283,49 +17803,49 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Отправить всё текстом"
+            "value": "Поделиться всеми"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "எல்லா உரையையும் பகிர்"
+            "value": "அனைத்தையும் பகிர்"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మొత్తం టెక్స్ట్ షేర్ చేయండి"
+            "value": "అన్నీ షేర్ చేయండి"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tüm metni paylaş"
+            "value": "Tümünü paylaş"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "تمام متن شیئر کریں"
+            "value": "سب شیئر کریں"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chia sẻ tất cả văn bản"
+            "value": "Chia sẻ tất cả"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "分享全部文字"
+            "value": "全部分享"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "分享所有文字"
+            "value": "全部分享"
           }
         }
       }
@@ -18115,127 +18635,127 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save name"
+            "value": "Save"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "حفظ الاسم"
+            "value": "حفظ"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "নাম সেভ করুন"
+            "value": "সেভ"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Namen speichern"
+            "value": "Speichern"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guardar nombre"
+            "value": "Guardar"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistrer le nom"
+            "value": "Enregistrer"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "नाम सहेजें"
+            "value": "सहेजें"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Simpan nama"
+            "value": "Simpan"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salva nome"
+            "value": "Salva"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "名前を保存"
+            "value": "保存"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이름 저장"
+            "value": "저장"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "नाव जतन करा"
+            "value": "जतन करा"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salvar nome"
+            "value": "Salvar"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сохранить название"
+            "value": "Сохранить"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "பெயரைச் சேமி"
+            "value": "சேமி"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "పేరు సేవ్ చేయండి"
+            "value": "సేవ్"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adı kaydet"
+            "value": "Kaydet"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "نام محفوظ کریں"
+            "value": "محفوظ کریں"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lưu tên"
+            "value": "Lưu"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "保存名称"
+            "value": "保存"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "儲存名稱"
+            "value": "儲存"
           }
         }
       }
@@ -22077,127 +22597,127 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Make it yours"
+            "value": "Settings"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اجعله على ذوقك"
+            "value": "الإعدادات"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "নিজের মতো করে নিন"
+            "value": "সেটিংস"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ganz nach deinem Geschmack"
+            "value": "Einstellungen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "A tu manera"
+            "value": "Ajustes"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "À votre façon"
+            "value": "Réglages"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अपने हिसाब से"
+            "value": "सेटिंग्स"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesuaikan sesuka Anda"
+            "value": "Pengaturan"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Su misura per te"
+            "value": "Impostazioni"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "自分好みに"
+            "value": "設定"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "나에게 맞게"
+            "value": "설정"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "तुमच्या पद्धतीने"
+            "value": "सेटिंग्ज"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Do seu jeito"
+            "value": "Configurações"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Настройте под себя"
+            "value": "Настройки"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "உங்களுக்கு ஏற்றபடி"
+            "value": "அமைப்புகள்"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీకు నచ్చినట్లుగా"
+            "value": "సెట్టింగ్‌లు"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kendinize göre ayarlayın"
+            "value": "Ayarlar"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "اپنی پسند کے مطابق بنائیں"
+            "value": "ترتیبات"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tùy chỉnh theo ý bạn"
+            "value": "Cài đặt"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "按你的方式使用"
+            "value": "设置"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "依你的方式使用"
+            "value": "設定"
           }
         }
       }
@@ -25061,127 +25581,127 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete older records"
+            "value": "Delete older measurements"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "حذف السجلات الأقدم"
+            "value": "حذف القياسات الأقدم"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "পুরোনো রেকর্ড মুছুন"
+            "value": "পুরোনো পরিমাপ মুছুন"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ältere Einträge löschen"
+            "value": "Ältere Messungen löschen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminar registros antiguos"
+            "value": "Eliminar mediciones antiguas"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer les anciennes entrées"
+            "value": "Supprimer les anciennes mesures"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "पुराने रिकॉर्ड हटाएं"
+            "value": "पुराने माप हटाएँ"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hapus catatan lama"
+            "value": "Hapus pengukuran lama"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elimina voci meno recenti"
+            "value": "Elimina le misurazioni precedenti"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "古い記録を削除"
+            "value": "古い測定を削除"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "오래된 기록 삭제"
+            "value": "오래된 측정 삭제"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "जुन्या नोंदी हटवा"
+            "value": "जुनी मोजमापे हटवा"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Excluir registros antigos"
+            "value": "Excluir medições antigas"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Удалить старые записи"
+            "value": "Удалить старые измерения"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "பழைய பதிவுகளை நீக்கு"
+            "value": "பழைய அளவீடுகளை நீக்கு"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "పాత రికార్డ్‌లను తొలగించండి"
+            "value": "పాత కొలతలను తొలగించండి"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eski kayıtları sil"
+            "value": "Eski ölçümleri sil"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "پرانے ریکارڈز حذف کریں"
+            "value": "پرانی پیمائشیں حذف کریں"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Xóa bản ghi cũ hơn"
+            "value": "Xóa các phép đo cũ hơn"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "删除较早的记录"
+            "value": "删除较早的测量"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "刪除較早的紀錄"
+            "value": "刪除較早的測量"
           }
         }
       }
@@ -25451,7 +25971,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Move your phone slowly over a well-lit, textured floor, table or wall. When the target turns green, aim at your starting point and press +. Move to the next point and repeat.\n\nDistance uses pairs of points: after completing one distance, press + twice to add another without clearing the first. Save keeps all completed distances together in one photo. Finish the current pair or Undo its starting point before saving. Path adds connected segments, each labelled with its length; the result panel shows the total. For Area, place at least three corners in order on one flat surface, then tap the first point or Close area. The filled shape remains translucent so you can see the surface. Press + after closing to start a new area. Angle uses three points, with the second as the vertex.\n\nTap a placed point or its number in Move point to select it. Aim at its new position and tap Move. Tap Cancel or the selected point again to cancel. Undo reopens a closed area before removing corners. Otherwise it removes the last point. Clear starts again. Save keeps a measurement in history. Units change the display without changing your points.\n\nAR provides an estimate. Reflective or plain surfaces and lost tracking can reduce accuracy.\n\nAll measurements stay on your device. No account, ads or analytics. History keeps the latest 20 saves by default; choose a larger limit in settings. Saving a camera measurement also saves a photo with its measurement overlay on this device. Share photo in history or the enlarged viewer sends the saved image with its overlay through the system share sheet. Share text sends the result instead. Delete a record or clear history to remove its photo."
+            "value": "Move your phone slowly over a well-lit, textured floor, table or wall. When the target turns green, tap a surface or + to place your starting point. Move to the next point and repeat.\n\nDistance uses pairs of points: after completing one distance, tap a surface or + twice to add another without clearing the first. Save keeps all completed distances together in one photo. Finish the current pair or Undo its starting point before saving. Path adds connected segments, each labelled with its length; the result panel shows the total. For Area, place at least three points in order on one flat surface, then tap point 1 or Close area. The filled shape remains translucent so you can see the surface. Tap + after closing to start a new area. Angle uses three points, with the second as the vertex.\n\nTap a placed point or its number in Move point to select it. Aim at its new position and tap Move. Tap Cancel or the selected point again to cancel. Undo reopens a closed area before removing points. Otherwise it removes the last point. Clear starts again. Save keeps a measurement in history. Units change the display without changing your points.\n\nAR provides an estimate. Reflective or plain surfaces and lost tracking can reduce accuracy.\n\nAll measurements stay on your device. No account, ads or analytics. History keeps the latest 20 saves by default; choose a larger limit in settings. Saving a camera measurement also saves a photo with its measurement overlay on this device. Share photo in history or the enlarged viewer sends the saved image with its overlay through the system share sheet. Share text sends the result instead. Delete a measurement or clear history to remove its photo."
           }
         },
         "ar": {

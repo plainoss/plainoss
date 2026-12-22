@@ -4,6 +4,8 @@
     <string name="common_cancel">Annulla</string>
     <string name="common_copy">Copia</string>
     <string name="common_ok">OK</string>
+    <string name="common_done">Fine</string>
+    <string name="common_more_actions">Altre azioni</string>
     <string name="mode_distance">Distanza</string>
     <string name="mode_path">Percorso</string>
     <string name="mode_area">Area</string>
@@ -72,6 +74,7 @@
     <string name="measure_move_point_label">Sposta punto</string>
     <string name="measure_move_point_description">Sposta il punto %1$s</string>
     <string name="measure_reopen_area">Riapri area</string>
+    <string name="measure_reopen">Riapri</string>
     <string name="measure_undo_description">Annulla l\'ultimo punto</string>
     <string name="measure_undo">Indietro</string>
     <string name="measure_move_to_target">Sposta il punto selezionato sul mirino</string>
@@ -80,6 +83,7 @@
     <string name="measure_move">Sposta</string>
     <string name="measure_clear_description">Cancella misura</string>
     <string name="measure_clear">Cancella</string>
+    <string name="measure_cleared">Cancellato</string>
     <string name="measure_notice_paused_ready">Tracciamento in pausa · ultima misura mostrata</string>
     <string name="measure_notice_paused_aim">Tracciamento in pausa · punta di nuovo sul punto</string>
     <string name="measure_notice_outside_view">Linea fuori dall\'inquadratura · punta di nuovo sui tuoi punti</string>
@@ -103,19 +107,19 @@
     <string name="measure_saving">Salvataggio…</string>
     <string name="measure_photo_path_total">Totale percorso: %1$s</string>
     <string name="measure_photo_summary">%1$s: %2$s</string>
-    <string name="history_title">Le tue misure</string>
+    <string name="history_title">Misure salvate</string>
     <string name="history_subtitle_no_limit">Salvate su questo dispositivo · %1$s · scegli un limite nelle impostazioni</string>
     <string name="history_subtitle">Salvate su questo dispositivo · %1$s di %2$s</string>
-    <string name="history_empty_title">Una pagina bianca</string>
+    <string name="history_empty_title">Nessuna misurazione salvata</string>
     <string name="history_empty_body">Salva una misura e la troverai qui.</string>
-    <string name="history_share_all">Condividi tutto il testo</string>
+    <string name="history_share_all">Condividi tutto</string>
     <string name="history_copy_all">Copia tutto</string>
     <string name="history_clear">Cancella cronologia</string>
     <string name="history_open_photo">Apri la foto della misura</string>
     <string name="history_rename">Rinomina</string>
     <string name="history_rename_title">Rinomina misura</string>
     <string name="history_rename_label">Nome</string>
-    <string name="history_rename_save">Salva nome</string>
+    <string name="history_rename_save">Salva</string>
     <plurals name="history_record_summary">
         <item quantity="one">%1$s · %2$s punto</item>
         <item quantity="many">%1$s · %2$s punti</item>
@@ -146,7 +150,7 @@
     <string name="share_photo_clip_label">Foto della misura</string>
     <string name="share_photo_error_title">Impossibile condividere la foto</string>
     <string name="share_photo_error_body">La foto non è disponibile o non è stato possibile prepararla. Puoi comunque condividere la misura come testo.</string>
-    <string name="settings_title">Su misura per te</string>
+    <string name="settings_title">Impostazioni</string>
     <string name="settings_subtitle">Strumenti semplici. Niente di superfluo.</string>
     <string name="settings_arcore_notice">Le misure con la fotocamera usano Google Play Services for AR (ARCore), fornito da Google. Questo servizio è regolato dalle Norme sulla privacy di Google.</string>
     <string name="settings_google_privacy">Norme sulla privacy di Google</string>
@@ -172,7 +176,7 @@
         <item quantity="many">Verranno eliminate %1$s misure meno recenti insieme alle relative foto.</item>
         <item quantity="other">Verranno eliminate %1$s misure meno recenti insieme alle relative foto.</item>
     </plurals>
-    <string name="settings_limit_confirm_action">Elimina voci meno recenti</string>
+    <string name="settings_limit_confirm_action">Elimina le misurazioni precedenti</string>
     <string name="settings_angle_units">Unità degli angoli</string>
     <string name="settings_guidance_title">Qualche consiglio</string>
     <string name="settings_guidance_body">Muovi lentamente il telefono su un pavimento, un tavolo o una parete ben illuminati e con texture. Quando il mirino diventa verde, punta sul punto di partenza e premi +. Punta sul punto successivo e ripeti.\n\nDistanza usa coppie di punti: dopo aver completato una distanza, premi + due volte per aggiungerne un\'altra senza cancellare la prima. Salva conserva tutte le distanze completate insieme in un\'unica foto. Prima di salvare, completa la coppia attuale o rimuovine il punto iniziale con Indietro. Percorso aggiunge segmenti collegati, ognuno etichettato con la sua lunghezza; il pannello dei risultati mostra il totale. Per Area, posiziona in ordine almeno tre vertici su un\'unica superficie piana, poi tocca il primo punto o Chiudi area. La forma riempita resta semitrasparente, così vedi la superficie. Dopo la chiusura, premi + per iniziare una nuova area. Angolo usa tre punti, con il secondo come vertice.\n\nTocca un punto posizionato o il suo numero in Sposta punto per selezionarlo. Punta sulla nuova posizione e tocca Sposta. Tocca Annulla o di nuovo il punto selezionato per annullare. Indietro riapre un\'area chiusa prima di rimuovere i vertici, altrimenti rimuove l\'ultimo punto. Cancella ricomincia da capo. Salva conserva una misura nella cronologia. Le unità cambiano la visualizzazione senza modificare i tuoi punti.\n\nL\'AR fornisce una stima. Superfici riflettenti o uniformi e la perdita del tracciamento possono ridurre la precisione.\n\nTutte le misure restano sul tuo dispositivo. Nessun account, nessuna pubblicità, nessuna analisi. Per impostazione predefinita la cronologia conserva gli ultimi 20 salvataggi; nelle impostazioni puoi scegliere un limite più alto. Quando salvi una misura con la fotocamera, sul dispositivo viene salvata anche una foto con la misura sovrapposta. Condividi foto, nella cronologia o nella foto ingrandita, invia l\'immagine salvata con la misura sovrapposta tramite le funzioni di condivisione di Android. Condividi testo invia invece il risultato. Elimina una voce o cancella la cronologia per rimuoverne la foto.</string>

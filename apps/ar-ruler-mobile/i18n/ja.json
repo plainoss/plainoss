@@ -60,6 +60,8 @@
     "common_cancel": "キャンセル",
     "common_copy": "コピー",
     "common_ok": "OK",
+    "common_done": "完了",
+    "common_more_actions": "その他の操作",
     "mode_distance": "距離",
     "mode_path": "経路",
     "mode_area": "面積",
@@ -122,6 +124,7 @@
     "measure_move_point_label": "ポイントを移動",
     "measure_move_point_description": "ポイント %1$s を移動",
     "measure_reopen_area": "図形を再び開く",
+    "measure_reopen": "開き直す",
     "measure_undo_description": "最後のポイントを元に戻す",
     "measure_undo": "元に戻す",
     "measure_move_to_target": "選択したポイントを照準の位置に移動",
@@ -130,6 +133,7 @@
     "measure_move": "移動",
     "measure_clear_description": "測定をクリア",
     "measure_clear": "クリア",
+    "measure_cleared": "消去しました",
     "measure_notice_paused_ready": "トラッキング一時停止中 · 最後の測定結果を表示",
     "measure_notice_paused_aim": "トラッキング一時停止中 · ポイントに照準を戻してください",
     "measure_notice_outside_view": "線が画面外にあります · ポイントに照準を戻してください",
@@ -153,19 +157,19 @@
     "measure_saving": "保存中…",
     "measure_photo_path_total": "経路の合計：%1$s",
     "measure_photo_summary": "%1$s：%2$s",
-    "history_title": "測定の履歴",
+    "history_title": "保存した測定結果",
     "history_subtitle_no_limit": "この端末に保存 · %1$s 件 · 設定で上限を選んでください",
     "history_subtitle": "この端末に保存 · %1$s / %2$s 件",
-    "history_empty_title": "まだ何もありません",
+    "history_empty_title": "保存された測定はありません",
     "history_empty_body": "測定結果を保存すると、ここに表示されます。",
-    "history_share_all": "すべてテキストで共有",
+    "history_share_all": "すべて共有",
     "history_copy_all": "すべてコピー",
     "history_clear": "履歴を消去",
     "history_open_photo": "測定の写真を開く",
     "history_rename": "名前を変更",
     "history_rename_title": "測定の名前を変更",
     "history_rename_label": "名前",
-    "history_rename_save": "名前を保存",
+    "history_rename_save": "保存",
     "history_record_summary": {
       "other": "%1$s · %2$s ポイント"
     },
@@ -192,7 +196,7 @@
     "share_photo_clip_label": "測定の写真",
     "share_photo_error_title": "写真を共有できません",
     "share_photo_error_body": "写真がないか、準備できませんでした。測定結果はテキストで共有できます。",
-    "settings_title": "自分好みに",
+    "settings_title": "設定",
     "settings_subtitle": "シンプルなツール。余計なものはなし。",
     "settings_arcore_notice": {
       "android": "カメラでの測定には、Google が提供する Google Play Services for AR（ARCore）を使用します。このサービスには Google のプライバシー ポリシーが適用されます。"
@@ -214,7 +218,7 @@
     "settings_limit_confirm_body": {
       "other": "古い測定結果 %1$s 件とその写真が削除されます。"
     },
-    "settings_limit_confirm_action": "古い記録を削除",
+    "settings_limit_confirm_action": "古い測定を削除",
     "settings_angle_units": "角度の単位",
     "settings_guidance_title": "使い方のヒント",
     "settings_guidance_body": {

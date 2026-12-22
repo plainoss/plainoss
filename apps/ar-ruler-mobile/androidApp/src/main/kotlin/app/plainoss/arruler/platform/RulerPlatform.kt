@@ -66,6 +66,9 @@ interface ArSession {
 
     fun clear()
 
+    /** Restores the points removed by the most recent [clear], if still available. */
+    fun restoreCleared() {}
+
     fun requestSelectPoint(index: Int)
 
     fun requestCancelSelection()

@@ -4,6 +4,8 @@
     <string name="common_cancel">إلغاء</string>
     <string name="common_copy">نسخ</string>
     <string name="common_ok">حسنًا</string>
+    <string name="common_done">تم</string>
+    <string name="common_more_actions">إجراءات إضافية</string>
     <string name="mode_distance">المسافة</string>
     <string name="mode_path">المسار</string>
     <string name="mode_area">المساحة</string>
@@ -81,6 +83,7 @@
     <string name="measure_move_point_label">نقل نقطة</string>
     <string name="measure_move_point_description">نقل النقطة %1$s</string>
     <string name="measure_reopen_area">إعادة فتح المساحة</string>
+    <string name="measure_reopen">إعادة فتح</string>
     <string name="measure_undo_description">التراجع عن آخر نقطة</string>
     <string name="measure_undo">تراجع</string>
     <string name="measure_move_to_target">نقل النقطة المحددة إلى الهدف</string>
@@ -89,6 +92,7 @@
     <string name="measure_move">نقل</string>
     <string name="measure_clear_description">مسح القياس</string>
     <string name="measure_clear">مسح</string>
+    <string name="measure_cleared">تم المسح</string>
     <string name="measure_notice_paused_ready">التتبّع متوقف مؤقتًا · يُعرض آخر قياس</string>
     <string name="measure_notice_paused_aim">التتبّع متوقف مؤقتًا · صوّب مجددًا نحو النقطة</string>
     <string name="measure_notice_outside_view">الخط خارج العرض · صوّب مجددًا نحو نقاطك</string>
@@ -112,19 +116,19 @@
     <string name="measure_saving">جارٍ الحفظ…</string>
     <string name="measure_photo_path_total">إجمالي المسار: %1$s</string>
     <string name="measure_photo_summary">%1$s: %2$s</string>
-    <string name="history_title">قياساتك</string>
+    <string name="history_title">القياسات المحفوظة</string>
     <string name="history_subtitle_no_limit">محفوظة على هذا الجهاز · %1$s · اختر حدًا من الإعدادات</string>
     <string name="history_subtitle">محفوظة على هذا الجهاز · %1$s من %2$s</string>
-    <string name="history_empty_title">صفحة بيضاء</string>
+    <string name="history_empty_title">لا توجد قياسات محفوظة</string>
     <string name="history_empty_body">احفظ قياسًا وستجده هنا.</string>
-    <string name="history_share_all">مشاركة كل النصوص</string>
+    <string name="history_share_all">مشاركة الكل</string>
     <string name="history_copy_all">نسخ الكل</string>
     <string name="history_clear">مسح السجل</string>
     <string name="history_open_photo">فتح صورة القياس</string>
     <string name="history_rename">إعادة التسمية</string>
     <string name="history_rename_title">إعادة تسمية القياس</string>
     <string name="history_rename_label">الاسم</string>
-    <string name="history_rename_save">حفظ الاسم</string>
+    <string name="history_rename_save">حفظ</string>
     <plurals name="history_record_summary">
         <item quantity="zero">%1$s · %2$s نقطة</item>
         <item quantity="one">%1$s · %2$s نقطة</item>
@@ -161,7 +165,7 @@
     <string name="share_photo_clip_label">صورة القياس</string>
     <string name="share_photo_error_title">تعذّرت مشاركة الصورة</string>
     <string name="share_photo_error_body">الصورة غير متاحة أو تعذّر تجهيزها. لا يزال بإمكانك مشاركة القياس كنص.</string>
-    <string name="settings_title">اجعله على ذوقك</string>
+    <string name="settings_title">الإعدادات</string>
     <string name="settings_subtitle">أدوات بسيطة. بلا أي إضافات.</string>
     <string name="settings_arcore_notice">تستخدم القياسات بالكاميرا خدمة Google Play Services for AR (ARCore) المقدَّمة من Google. وتخضع هذه الخدمة لسياسة خصوصية Google.</string>
     <string name="settings_google_privacy">سياسة خصوصية Google</string>
@@ -199,7 +203,7 @@
         <item quantity="many">سيؤدي هذا إلى حذف %1$s من القياسات الأقدم وصورها.</item>
         <item quantity="other">سيؤدي هذا إلى حذف %1$s من القياسات الأقدم وصورها.</item>
     </plurals>
-    <string name="settings_limit_confirm_action">حذف السجلات الأقدم</string>
+    <string name="settings_limit_confirm_action">حذف القياسات الأقدم</string>
     <string name="settings_angle_units">وحدات الزوايا</string>
     <string name="settings_guidance_title">بعض الإرشادات</string>
     <string name="settings_guidance_body">حرّك هاتفك ببطء فوق أرضية أو طاولة أو جدار جيد الإضاءة وذي ملمس واضح. عندما يتحول الهدف إلى اللون الأخضر، صوّب نحو نقطة البداية واضغط على +. انتقل إلى النقطة التالية وكرّر ذلك.\n\nيستخدم وضع المسافة أزواجًا من النقاط: بعد إكمال مسافة، اضغط على + مرتين لإضافة مسافة أخرى دون مسح الأولى. يحفظ زر «حفظ» كل المسافات المكتملة معًا في صورة واحدة. قبل الحفظ، أكمل الزوج الحالي أو أزل نقطة بدايته باستخدام «تراجع». يضيف وضع المسار مقاطع متصلة يُكتب بجانب كل منها طولها، وتعرض لوحة النتيجة الإجمالي. في وضع المساحة، ضع ثلاثة أركان على الأقل بالترتيب على سطح مستوٍ واحد، ثم انقر على النقطة الأولى أو على «إغلاق المساحة». يبقى الشكل المملوء شفافًا جزئيًا لتتمكن من رؤية السطح. اضغط على + بعد الإغلاق لبدء مساحة جديدة. يستخدم وضع الزاوية ثلاث نقاط، وتكون الثانية رأس الزاوية.\n\nانقر على نقطة موضوعة أو على رقمها في «نقل نقطة» لتحديدها. صوّب نحو موضعها الجديد وانقر على «نقل». للإلغاء، انقر على «إلغاء» أو على النقطة المحددة مرة أخرى. يعيد «تراجع» فتح المساحة المغلقة قبل إزالة الأركان، وإلا فإنه يزيل آخر نقطة. ويتيح «مسح» البدء من جديد. ويحفظ زر «حفظ» القياس في السجل. تغيّر الوحدات طريقة العرض دون تغيير نقاطك.\n\nتقدّم تقنية AR قياسًا تقديريًا. قد تقلّ الدقة على الأسطح العاكسة أو الخالية من التفاصيل وعند فقدان التتبّع.\n\nتبقى كل القياسات على جهازك. بلا حساب ولا إعلانات ولا تحليلات. يحتفظ السجل افتراضيًا بآخر 20 قياسًا محفوظًا، ويمكنك اختيار حد أكبر من الإعدادات. عند حفظ قياس بالكاميرا، تُحفظ أيضًا على هذا الجهاز صورة يظهر عليها القياس. يرسل زر «مشاركة الصورة» في السجل أو في العارض المكبَّر الصورة المحفوظة مع القياس الظاهر عليها عبر أدوات المشاركة في Android. أما زر «مشاركة النص» فيرسل النتيجة بدلًا من ذلك. احذف سجلًا أو استخدم «مسح السجل» لإزالة الصور.</string>

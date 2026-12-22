@@ -4,6 +4,8 @@
     <string name="common_cancel">Batal</string>
     <string name="common_copy">Salin</string>
     <string name="common_ok">OK</string>
+    <string name="common_done">Selesai</string>
+    <string name="common_more_actions">Tindakan lainnya</string>
     <string name="mode_distance">Jarak</string>
     <string name="mode_path">Jalur</string>
     <string name="mode_area">Luas</string>
@@ -66,6 +68,7 @@
     <string name="measure_move_point_label">Pindahkan titik</string>
     <string name="measure_move_point_description">Pindahkan titik %1$s</string>
     <string name="measure_reopen_area">Buka kembali area</string>
+    <string name="measure_reopen">Buka lagi</string>
     <string name="measure_undo_description">Urungkan titik terakhir</string>
     <string name="measure_undo">Urungkan</string>
     <string name="measure_move_to_target">Pindahkan titik terpilih ke target</string>
@@ -74,6 +77,7 @@
     <string name="measure_move">Pindahkan</string>
     <string name="measure_clear_description">Hapus pengukuran</string>
     <string name="measure_clear">Hapus</string>
+    <string name="measure_cleared">Dihapus</string>
     <string name="measure_notice_paused_ready">Pelacakan dijeda · menampilkan pengukuran terakhir</string>
     <string name="measure_notice_paused_aim">Pelacakan dijeda · bidik kembali titiknya</string>
     <string name="measure_notice_outside_view">Garis di luar tampilan · bidik kembali titik-titik Anda</string>
@@ -97,19 +101,19 @@
     <string name="measure_saving">Menyimpan…</string>
     <string name="measure_photo_path_total">Total jalur: %1$s</string>
     <string name="measure_photo_summary">%1$s: %2$s</string>
-    <string name="history_title">Pengukuran Anda</string>
+    <string name="history_title">Pengukuran tersimpan</string>
     <string name="history_subtitle_no_limit">Disimpan di perangkat ini · %1$s · pilih batas di setelan</string>
     <string name="history_subtitle">Disimpan di perangkat ini · %1$s dari %2$s</string>
-    <string name="history_empty_title">Masih kosong</string>
+    <string name="history_empty_title">Belum ada pengukuran tersimpan</string>
     <string name="history_empty_body">Simpan pengukuran dan Anda akan menemukannya di sini.</string>
-    <string name="history_share_all">Bagikan semua teks</string>
+    <string name="history_share_all">Bagikan semua</string>
     <string name="history_copy_all">Salin semua</string>
     <string name="history_clear">Hapus riwayat</string>
     <string name="history_open_photo">Buka foto pengukuran</string>
     <string name="history_rename">Ganti nama</string>
     <string name="history_rename_title">Ganti nama pengukuran</string>
     <string name="history_rename_label">Nama</string>
-    <string name="history_rename_save">Simpan nama</string>
+    <string name="history_rename_save">Simpan</string>
     <plurals name="history_record_summary">
         <item quantity="other">%1$s · %2$s titik</item>
     </plurals>
@@ -136,7 +140,7 @@
     <string name="share_photo_clip_label">Foto pengukuran</string>
     <string name="share_photo_error_title">Tidak dapat membagikan foto</string>
     <string name="share_photo_error_body">Foto tidak tersedia atau tidak dapat disiapkan. Anda tetap bisa membagikan pengukuran sebagai teks.</string>
-    <string name="settings_title">Sesuaikan sesuka Anda</string>
+    <string name="settings_title">Pengaturan</string>
     <string name="settings_subtitle">Alat sederhana. Tanpa tambahan yang tidak perlu.</string>
     <string name="settings_arcore_notice">Pengukuran kamera menggunakan Google Play Services for AR (ARCore) yang disediakan oleh Google. Layanan tersebut tunduk pada Kebijakan Privasi Google.</string>
     <string name="settings_google_privacy">Kebijakan Privasi Google</string>
@@ -154,7 +158,7 @@
     <plurals name="settings_limit_confirm_body">
         <item quantity="other">Tindakan ini menghapus %1$s pengukuran lama beserta fotonya.</item>
     </plurals>
-    <string name="settings_limit_confirm_action">Hapus catatan lama</string>
+    <string name="settings_limit_confirm_action">Hapus pengukuran lama</string>
     <string name="settings_angle_units">Satuan sudut</string>
     <string name="settings_guidance_title">Sedikit panduan</string>
     <string name="settings_guidance_body">Gerakkan ponsel perlahan di atas lantai, meja, atau dinding yang terang dan bertekstur. Saat target berubah hijau, bidik titik awal Anda lalu tekan +. Pindah ke titik berikutnya dan ulangi.\n\nJarak menggunakan pasangan titik: setelah menyelesaikan satu jarak, tekan + dua kali untuk menambahkan jarak lain tanpa menghapus yang pertama. Simpan menyimpan semua jarak yang sudah selesai bersama dalam satu foto. Selesaikan pasangan yang sedang dibuat atau Urungkan titik awalnya sebelum menyimpan. Jalur menambahkan segmen yang saling terhubung, masing-masing diberi label panjangnya; panel hasil menampilkan totalnya. Untuk Luas, letakkan minimal tiga sudut secara berurutan pada satu permukaan datar, lalu ketuk titik pertama atau Tutup area. Bentuk yang terisi tetap transparan sehingga permukaannya tetap terlihat. Tekan + setelah menutup area untuk memulai area baru. Sudut menggunakan tiga titik, dengan titik kedua sebagai titik sudutnya.\n\nKetuk titik yang sudah diletakkan atau nomornya di Pindahkan titik untuk memilihnya. Bidik posisi barunya dan ketuk Pindahkan. Ketuk Batal atau ketuk lagi titik yang dipilih untuk membatalkan. Urungkan membuka kembali area yang sudah tertutup sebelum menghapus sudut. Jika tidak, Urungkan menghapus titik terakhir. Hapus memulai dari awal. Simpan menyimpan pengukuran ke riwayat. Satuan hanya mengubah tampilan tanpa mengubah titik Anda.\n\nAR memberikan perkiraan. Permukaan yang memantulkan cahaya atau polos dan pelacakan yang hilang dapat mengurangi akurasi.\n\nSemua pengukuran tetap berada di perangkat Anda. Tanpa akun, iklan, atau analitik. Secara default, riwayat menyimpan 20 simpanan terbaru; pilih batas yang lebih besar di setelan. Menyimpan pengukuran kamera juga menyimpan foto beserta hasil ukurnya di perangkat ini. Bagikan foto di riwayat atau tampilan foto yang diperbesar mengirim gambar tersimpan beserta hasil ukurnya melalui fitur berbagi Android. Bagikan teks mengirim hasilnya saja. Hapus catatan atau hapus riwayat untuk menghapus fotonya.</string>

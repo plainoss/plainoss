@@ -60,6 +60,8 @@
     "common_cancel": "取消",
     "common_copy": "複製",
     "common_ok": "確定",
+    "common_done": "完成",
+    "common_more_actions": "更多動作",
     "mode_distance": "距離",
     "mode_path": "路徑",
     "mode_area": "面積",
@@ -122,6 +124,7 @@
     "measure_move_point_label": "移動點",
     "measure_move_point_description": "移動第 %1$s 個點",
     "measure_reopen_area": "取消封閉區域",
+    "measure_reopen": "重新開啟",
     "measure_undo_description": "復原上一個點",
     "measure_undo": "復原",
     "measure_move_to_target": "將所選的點移到準星位置",
@@ -130,6 +133,7 @@
     "measure_move": "移動",
     "measure_clear_description": "清除測量",
     "measure_clear": "清除",
+    "measure_cleared": "已清除",
     "measure_notice_paused_ready": "追蹤已暫停 · 正在顯示上次的測量結果",
     "measure_notice_paused_aim": "追蹤已暫停 · 請重新對準測量點",
     "measure_notice_outside_view": "線段超出畫面 · 請重新對準你的測量點",
@@ -153,19 +157,19 @@
     "measure_saving": "儲存中…",
     "measure_photo_path_total": "路徑總長：%1$s",
     "measure_photo_summary": "%1$s：%2$s",
-    "history_title": "你的測量紀錄",
+    "history_title": "已儲存的測量紀錄",
     "history_subtitle_no_limit": "儲存在這部裝置上 · %1$s · 請在設定中選擇上限",
     "history_subtitle": "儲存在這部裝置上 · %1$s/%2$s",
-    "history_empty_title": "這裡還空空的",
+    "history_empty_title": "沒有已儲存的測量",
     "history_empty_body": "儲存測量後，就能在這裡找到。",
-    "history_share_all": "分享所有文字",
+    "history_share_all": "全部分享",
     "history_copy_all": "全部複製",
     "history_clear": "清除歷史紀錄",
     "history_open_photo": "開啟測量照片",
     "history_rename": "重新命名",
     "history_rename_title": "重新命名測量紀錄",
     "history_rename_label": "名稱",
-    "history_rename_save": "儲存名稱",
+    "history_rename_save": "儲存",
     "history_record_summary": {
       "other": "%1$s · %2$s 個點"
     },
@@ -192,7 +196,7 @@
     "share_photo_clip_label": "測量照片",
     "share_photo_error_title": "無法分享照片",
     "share_photo_error_body": "無法取得或準備照片。你仍可以用文字分享測量結果。",
-    "settings_title": "依你的方式使用",
+    "settings_title": "設定",
     "settings_subtitle": "簡單的工具，沒有多餘的東西。",
     "settings_arcore_notice": {
       "android": "相機測量功能使用由 Google 提供的 Google Play Services for AR (ARCore)。該服務受 Google 隱私權政策規範。"
@@ -214,7 +218,7 @@
     "settings_limit_confirm_body": {
       "other": "這會刪除 %1$s 筆較早的測量紀錄及其照片。"
     },
-    "settings_limit_confirm_action": "刪除較早的紀錄",
+    "settings_limit_confirm_action": "刪除較早的測量",
     "settings_angle_units": "角度單位",
     "settings_guidance_title": "使用小提示",
     "settings_guidance_body": {

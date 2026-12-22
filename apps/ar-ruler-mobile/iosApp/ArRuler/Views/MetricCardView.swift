@@ -108,8 +108,8 @@ public struct MetricCardView: View {
         }
         if drawingArea {
             return snapshot.canCloseArea
-                ? L10n.string("measure_hint_close_area", default: "Tap the first point or Close area.")
-                : L10n.string("measure_hint_area_min", default: "Place at least three corners.")
+                ? L10n.string("measure_hint_close_area", default: "Tap point 1 or Close area to preview total")
+                : L10n.string("measure_hint_area_min", default: "Place at least 3 points to close an area")
         }
         return guidance
     }
@@ -172,12 +172,13 @@ public struct MetricCardView: View {
                 }
             }
 
+            ModeSelectorView(mode: snapshot.mode, onSelect: onModeChange)
+                .padding(.top, 2)
+
             if expanded {
                 Divider().overlay(RulerTheme.muted.opacity(0.2)).padding(.vertical, 2)
                 ScrollView {
                     VStack(alignment: .leading, spacing: 8) {
-                        ModeSelectorView(mode: snapshot.mode, onSelect: onModeChange)
-
                         HStack {
                             let ptCount = snapshot.points.count
                             Text(L10n.plural("measure_point_count", count: ptCount, default: "\(ptCount) points", "\(ptCount)"))
@@ -195,7 +196,7 @@ public struct MetricCardView: View {
                         }
 
                         if snapshot.mode == .area && snapshot.areaClosed {
-                            Text(L10n.string("measure_area_closed_detail", default: "Polygon closed"))
+                            Text(L10n.string("measure_area_closed_detail", default: "Area closed · tap + to start another"))
                                 .font(.caption)
                                 .foregroundStyle(RulerTheme.muted)
                         } else if hasPreview && snapshot.isReady && !editing {
@@ -283,7 +284,7 @@ public struct ModeSelectorView: View {
     }
 
     public var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 4) {
             ForEach(MeasurementMode.allCases) { candidate in
                 let selected = candidate == mode
                 Button {
@@ -291,16 +292,19 @@ public struct ModeSelectorView: View {
                 } label: {
                     Text(RulerViewModel.modeLocalizedName(candidate))
                         .font(.caption.weight(.semibold))
-                        .frame(maxWidth: .infinity, minHeight: 38)
-                        .foregroundStyle(selected ? RulerTheme.ink : RulerTheme.muted)
+                        .frame(maxWidth: .infinity, minHeight: 36)
+                        .foregroundStyle(selected ? RulerTheme.lime : RulerTheme.muted)
                         .background(
-                            selected ? RulerTheme.lime : RulerTheme.surfaceContainer,
+                            selected ? RulerTheme.lime.opacity(0.2) : Color.clear,
                             in: Capsule()
                         )
+                        .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
+        .padding(4)
+        .background(RulerTheme.surfaceContainer.opacity(0.6), in: Capsule())
     }
 }

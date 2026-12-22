@@ -60,6 +60,8 @@
     "common_cancel": "취소",
     "common_copy": "복사",
     "common_ok": "확인",
+    "common_done": "완료",
+    "common_more_actions": "추가 작업",
     "mode_distance": "거리",
     "mode_path": "경로",
     "mode_area": "면적",
@@ -122,6 +124,7 @@
     "measure_move_point_label": "점 이동",
     "measure_move_point_description": "%1$s번 점 이동",
     "measure_reopen_area": "도형 다시 열기",
+    "measure_reopen": "다시 열기",
     "measure_undo_description": "마지막 점 실행 취소",
     "measure_undo": "실행 취소",
     "measure_move_to_target": "선택한 점을 조준점으로 이동",
@@ -130,6 +133,7 @@
     "measure_move": "이동",
     "measure_clear_description": "측정 지우기",
     "measure_clear": "지우기",
+    "measure_cleared": "지워짐",
     "measure_notice_paused_ready": "추적 일시중지됨 · 마지막 측정 결과 표시 중",
     "measure_notice_paused_aim": "추적 일시중지됨 · 점을 다시 조준하세요",
     "measure_notice_outside_view": "선이 화면 밖에 있음 · 점을 다시 조준하세요",
@@ -153,19 +157,19 @@
     "measure_saving": "저장 중…",
     "measure_photo_path_total": "경로 합계: %1$s",
     "measure_photo_summary": "%1$s: %2$s",
-    "history_title": "내 측정 기록",
+    "history_title": "저장된 측정 결과",
     "history_subtitle_no_limit": "이 기기에 저장됨 · %1$s개 · 설정에서 한도를 선택하세요",
     "history_subtitle": "이 기기에 저장됨 · %1$s/%2$s개",
-    "history_empty_title": "아직 비어 있어요",
+    "history_empty_title": "저장된 측정 없음",
     "history_empty_body": "측정 결과를 저장하면 여기에 표시됩니다.",
-    "history_share_all": "모두 텍스트로 공유",
+    "history_share_all": "모두 공유",
     "history_copy_all": "모두 복사",
     "history_clear": "기록 지우기",
     "history_open_photo": "측정 사진 열기",
     "history_rename": "이름 변경",
     "history_rename_title": "측정 이름 변경",
     "history_rename_label": "이름",
-    "history_rename_save": "이름 저장",
+    "history_rename_save": "저장",
     "history_record_summary": {
       "other": "%1$s · 점 %2$s개"
     },
@@ -192,7 +196,7 @@
     "share_photo_clip_label": "측정 사진",
     "share_photo_error_title": "사진을 공유할 수 없음",
     "share_photo_error_body": "사진이 없거나 준비하지 못했습니다. 측정 결과는 텍스트로 공유할 수 있습니다.",
-    "settings_title": "나에게 맞게",
+    "settings_title": "설정",
     "settings_subtitle": "간단한 도구. 군더더기 없이.",
     "settings_arcore_notice": {
       "android": "카메라 측정에는 Google에서 제공하는 Google Play Services for AR(ARCore)이 사용됩니다. 이 서비스에는 Google 개인정보처리방침이 적용됩니다."
@@ -214,7 +218,7 @@
     "settings_limit_confirm_body": {
       "other": "오래된 측정 결과 %1$s개와 사진이 삭제됩니다."
     },
-    "settings_limit_confirm_action": "오래된 기록 삭제",
+    "settings_limit_confirm_action": "오래된 측정 삭제",
     "settings_angle_units": "각도 단위",
     "settings_guidance_title": "간단한 사용법",
     "settings_guidance_body": {

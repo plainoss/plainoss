@@ -79,10 +79,11 @@ internal fun MeasurementOverlay(
                 val y = tap.y * current.height / size.height
                 if (!currentArea.contains(ViewportPoint(x.toDouble(), y.toDouble())))
                     return@detectTapGestures
+                val hitThreshold = 28.dp.toPx() * current.width / size.width
                 val hit =
                     currentProjection.points.indices.lastOrNull { index ->
                         val point = currentProjection.points[index]
-                        point != null && kotlin.math.hypot(point.x - x, point.y - y) < 28.dp.toPx()
+                        point != null && kotlin.math.hypot(point.x - x, point.y - y) < hitThreshold
                     }
                 if (hit != null) currentSelect(hit) else currentPlace(x, y)
             }
@@ -402,6 +403,27 @@ internal fun Glyph(name: String, modifier: Modifier, color: Color) {
                     1.7.dp.toPx(),
                     Offset(w * .5f, h * (.2f + i * .3f)),
                 )
+            "more_horiz" ->
+                for (i in 0..2) drawCircle(
+                    color,
+                    1.7.dp.toPx(),
+                    Offset(w * (.2f + i * .3f), h * .5f),
+                )
+            "trash" -> {
+                line(.18f, .26f, .82f, .26f)
+                line(.36f, .26f, .42f, .14f)
+                line(.42f, .14f, .58f, .14f)
+                line(.58f, .14f, .64f, .26f)
+                drawRoundRect(
+                    color,
+                    Offset(w * .26f, h * .26f),
+                    androidx.compose.ui.geometry.Size(w * .48f, h * .6f),
+                    androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()),
+                    style = Stroke(stroke),
+                )
+                line(.42f, .4f, .42f, .72f)
+                line(.58f, .4f, .58f, .72f)
+            }
             "copy" -> {
                 drawRect(
                     color,

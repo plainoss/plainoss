@@ -4,6 +4,8 @@
     <string name="common_cancel">ரத்துசெய்</string>
     <string name="common_copy">நகலெடு</string>
     <string name="common_ok">சரி</string>
+    <string name="common_done">முடிந்தது</string>
+    <string name="common_more_actions">மேலும் செயல்கள்</string>
     <string name="mode_distance">தூரம்</string>
     <string name="mode_path">பாதை</string>
     <string name="mode_area">பரப்பளவு</string>
@@ -69,6 +71,7 @@
     <string name="measure_move_point_label">புள்ளியை நகர்த்து</string>
     <string name="measure_move_point_description">புள்ளி %1$s-ஐ நகர்த்து</string>
     <string name="measure_reopen_area">வடிவத்தை மீண்டும் திற</string>
+    <string name="measure_reopen">மீண்டும் திற</string>
     <string name="measure_undo_description">கடைசிப் புள்ளியைச் செயல்தவிர்</string>
     <string name="measure_undo">செயல்தவிர்</string>
     <string name="measure_move_to_target">தேர்ந்தெடுத்த புள்ளியை இலக்குக்கு நகர்த்து</string>
@@ -77,6 +80,7 @@
     <string name="measure_move">நகர்த்து</string>
     <string name="measure_clear_description">அளவீட்டை அழி</string>
     <string name="measure_clear">அழி</string>
+    <string name="measure_cleared">அழிக்கப்பட்டது</string>
     <string name="measure_notice_paused_ready">டிராக்கிங் இடைநிறுத்தம் · கடைசி அளவீடு காட்டப்படுகிறது</string>
     <string name="measure_notice_paused_aim">டிராக்கிங் இடைநிறுத்தம் · புள்ளியை மீண்டும் நோக்கிக் காட்டவும்</string>
     <string name="measure_notice_outside_view">கோடு காட்சிக்கு வெளியே · உங்கள் புள்ளிகளை மீண்டும் நோக்கிக் காட்டவும்</string>
@@ -100,19 +104,19 @@
     <string name="measure_saving">சேமிக்கிறது…</string>
     <string name="measure_photo_path_total">பாதை மொத்தம்: %1$s</string>
     <string name="measure_photo_summary">%1$s: %2$s</string>
-    <string name="history_title">உங்கள் அளவீடுகள்</string>
+    <string name="history_title">சேமித்த அளவீடுகள்</string>
     <string name="history_subtitle_no_limit">இந்தச் சாதனத்தில் சேமிக்கப்பட்டது · %1$s · அமைப்புகளில் வரம்பைத் தேர்வுசெய்யவும்</string>
     <string name="history_subtitle">இந்தச் சாதனத்தில் சேமிக்கப்பட்டது · %2$s-இல் %1$s</string>
-    <string name="history_empty_title">இன்னும் எதுவும் இல்லை</string>
+    <string name="history_empty_title">சேமித்த அளவீடுகள் இல்லை</string>
     <string name="history_empty_body">ஓர் அளவீட்டைச் சேமித்தால், அது இங்கே தோன்றும்.</string>
-    <string name="history_share_all">எல்லா உரையையும் பகிர்</string>
+    <string name="history_share_all">அனைத்தையும் பகிர்</string>
     <string name="history_copy_all">எல்லாம் நகலெடு</string>
     <string name="history_clear">வரலாற்றை அழி</string>
     <string name="history_open_photo">அளவீட்டுப் புகைப்படத்தைத் திற</string>
     <string name="history_rename">மறுபெயரிடு</string>
     <string name="history_rename_title">அளவீட்டுக்கு மறுபெயரிடு</string>
     <string name="history_rename_label">பெயர்</string>
-    <string name="history_rename_save">பெயரைச் சேமி</string>
+    <string name="history_rename_save">சேமி</string>
     <plurals name="history_record_summary">
         <item quantity="one">%1$s · %2$s புள்ளி</item>
         <item quantity="other">%1$s · %2$s புள்ளிகள்</item>
@@ -141,7 +145,7 @@
     <string name="share_photo_clip_label">அளவீட்டுப் புகைப்படம்</string>
     <string name="share_photo_error_title">புகைப்படத்தைப் பகிர முடியவில்லை</string>
     <string name="share_photo_error_body">புகைப்படம் கிடைக்கவில்லை அல்லது அதைத் தயார்செய்ய முடியவில்லை. அளவீட்டை உரையாக இன்னும் பகிரலாம்.</string>
-    <string name="settings_title">உங்களுக்கு ஏற்றபடி</string>
+    <string name="settings_title">அமைப்புகள்</string>
     <string name="settings_subtitle">எளிய கருவிகள். கூடுதலாக எதுவும் இல்லை.</string>
     <string name="settings_arcore_notice">கேமரா அளவீடுகள் Google வழங்கும் Google Play Services for AR (ARCore) சேவையைப் பயன்படுத்துகின்றன. அந்தச் சேவைக்கு Google-இன் தனியுரிமைக் கொள்கை பொருந்தும்.</string>
     <string name="settings_google_privacy">Google தனியுரிமைக் கொள்கை</string>
@@ -163,7 +167,7 @@
         <item quantity="one">இது பழைய %1$s அளவீட்டையும் அதன் புகைப்படத்தையும் நீக்கும்.</item>
         <item quantity="other">இது பழைய %1$s அளவீடுகளையும் அவற்றின் புகைப்படங்களையும் நீக்கும்.</item>
     </plurals>
-    <string name="settings_limit_confirm_action">பழைய பதிவுகளை நீக்கு</string>
+    <string name="settings_limit_confirm_action">பழைய அளவீடுகளை நீக்கு</string>
     <string name="settings_angle_units">கோண அலகுகள்</string>
     <string name="settings_guidance_title">சில வழிகாட்டுதல்கள்</string>
     <string name="settings_guidance_body">நல்ல வெளிச்சமுள்ள, அமைப்புள்ள (டெக்ஸ்சர்) தரை, மேசை அல்லது சுவரின் மேல் மொபைலை மெதுவாக நகர்த்தவும். இலக்கு பச்சையாக மாறியதும், தொடக்கப் புள்ளியை நோக்கிக் காட்டி + அழுத்தவும். அடுத்த புள்ளிக்கு நகர்ந்து மீண்டும் செய்யவும்.\n\nதூரம் புள்ளிகளை ஜோடிகளாகப் பயன்படுத்துகிறது: ஒரு தூரத்தை முடித்த பிறகு, முதலாவதை அழிக்காமல் இன்னொன்றைச் சேர்க்க + இருமுறை அழுத்தவும். “சேமி” முடிந்த எல்லாத் தூரங்களையும் ஒரே புகைப்படத்தில் ஒன்றாகச் சேமிக்கும். சேமிப்பதற்கு முன், தற்போதைய ஜோடியை முடிக்கவும் அல்லது அதன் தொடக்கப் புள்ளியை “செயல்தவிர்” மூலம் நீக்கவும். பாதை இணைக்கப்பட்ட பகுதிகளைச் சேர்க்கிறது, ஒவ்வொன்றின் மீதும் அதன் நீளம் குறிக்கப்படும்; முடிவுப் பலகம் மொத்தத்தைக் காட்டும். பரப்பளவுக்கு, ஒரே தட்டையான மேற்பரப்பில் குறைந்தது மூன்று மூலைகளை வரிசையாக வைத்து, பிறகு முதல் புள்ளியை அல்லது “வடிவத்தை மூடு” என்பதைத் தட்டவும். நிரப்பப்பட்ட வடிவம் ஒளி ஊடுருவும் வகையில் இருப்பதால், மேற்பரப்பைப் பார்க்க முடியும். மூடிய பிறகு, புதிய பரப்பளவைத் தொடங்க + அழுத்தவும். கோணம் மூன்று புள்ளிகளைப் பயன்படுத்துகிறது; இரண்டாவது புள்ளியே உச்சி.\n\nவைத்த புள்ளியைத் தேர்ந்தெடுக்க, அதை அல்லது “புள்ளியை நகர்த்து” என்பதில் உள்ள அதன் எண்ணைத் தட்டவும். அதன் புதிய இடத்தை நோக்கிக் காட்டி, “நகர்த்து” என்பதைத் தட்டவும். ரத்துசெய்ய, “ரத்துசெய்” என்பதை அல்லது தேர்ந்தெடுத்த புள்ளியை மீண்டும் தட்டவும். “செயல்தவிர்” மூலைகளை நீக்குவதற்கு முன், மூடிய வடிவத்தை மீண்டும் திறக்கும். மற்ற நேரங்களில் கடைசிப் புள்ளியை நீக்கும். “அழி” மீண்டும் முதலிலிருந்து தொடங்கும். “சேமி” அளவீட்டை வரலாற்றில் வைக்கும். அலகுகளை மாற்றினால் காட்சி மட்டுமே மாறும், உங்கள் புள்ளிகள் மாறாது.\n\nAR ஒரு மதிப்பீட்டை மட்டுமே தரும். பளபளப்பான அல்லது அமைப்பு இல்லாத மேற்பரப்புகளும் டிராக்கிங் இழப்பும் துல்லியத்தைக் குறைக்கலாம்.\n\nஎல்லா அளவீடுகளும் உங்கள் சாதனத்திலேயே இருக்கும். கணக்கு, விளம்பரங்கள், பகுப்பாய்வு எதுவும் இல்லை. இயல்பாக, வரலாறு சமீபத்திய 20 சேமிப்புகளை வைத்திருக்கும்; அமைப்புகளில் பெரிய வரம்பைத் தேர்வுசெய்யலாம். கேமரா அளவீட்டைச் சேமிக்கும்போது, அளவீட்டுக் குறிகளுடன் ஒரு புகைப்படமும் இந்தச் சாதனத்தில் சேமிக்கப்படும். வரலாற்றில் அல்லது பெரிதாக்கிய காட்சியில் உள்ள “புகைப்படத்தைப் பகிர்” சேமித்த படத்தை அதன் குறிகளுடன் Android பகிர்வுக் கருவிகள் மூலம் அனுப்பும். “உரையைப் பகிர்” அதற்குப் பதிலாக முடிவை மட்டும் அனுப்பும். புகைப்படத்தை அகற்ற, அதன் பதிவை நீக்கவும் அல்லது வரலாற்றை அழிக்கவும்.</string>

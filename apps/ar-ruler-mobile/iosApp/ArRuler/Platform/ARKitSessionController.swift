@@ -67,6 +67,12 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
     private var positions: [String: Point3D] = [:]
     private var freshAnchors: [String: Date] = [:]
 
+    private var clearedAnchors: [String: ARAnchor] = [:]
+    private var clearedAnchorOrder: [String] = []
+    private var clearedPositions: [String: Point3D] = [:]
+    private var clearedAreaClosed = false
+    private var clearedMode: MeasurementMode?
+
     private var latestFrame: ARFrame?
     private var lastCameraPosition: SIMD3<Float>?
     private var latestSize: CGSize = .zero
@@ -180,6 +186,7 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
 
         track(id: id, point: hit)
         anchorOrder.append(id)
+        discardCleared()
         placementMessageKey = nil
         onPointAdded?()
         publish(frame)
@@ -200,6 +207,7 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
 
     public func undo() {
         syncMode()
+        discardCleared()
         selectedPointIndex = nil
         if mode == .area && areaClosed {
             areaClosed = false
@@ -210,8 +218,44 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
     }
 
     public func clear() {
-        detachAnchors()
+        syncMode()
+        discardCleared()
+        if !anchorOrder.isEmpty {
+            clearedAnchors = anchors
+            clearedAnchorOrder = anchorOrder
+            clearedPositions = positions
+            clearedAreaClosed = areaClosed
+            clearedMode = mode
+        }
+        detachAnchors(clearStash: false)
         publishNow()
+    }
+
+    public func restoreCleared() {
+        syncMode()
+        guard anchorOrder.isEmpty, !clearedAnchorOrder.isEmpty, clearedMode == mode else { return }
+        for id in clearedAnchorOrder {
+            if let anchor = clearedAnchors[id] {
+                sceneView?.session.add(anchor: anchor)
+                anchors[id] = anchor
+                freshAnchors[id] = Date()
+            }
+        }
+        anchorOrder = clearedAnchorOrder
+        positions = clearedPositions
+        areaClosed = clearedAreaClosed
+        selectedPointIndex = nil
+        placementMessageKey = nil
+        discardCleared()
+        publishNow()
+    }
+
+    private func discardCleared() {
+        clearedAnchors.removeAll()
+        clearedAnchorOrder.removeAll()
+        clearedPositions.removeAll()
+        clearedAreaClosed = false
+        clearedMode = nil
     }
 
     public func requestSelectPoint(_ index: Int) {
@@ -590,7 +634,8 @@ public final class ARKitSessionController: NSObject, ARSessionDelegate {
         }
     }
 
-    private func detachAnchors(removeFromSession: Bool = true) {
+    private func detachAnchors(removeFromSession: Bool = true, clearStash: Bool = true) {
+        if clearStash { discardCleared() }
         if removeFromSession {
             for id in anchorOrder {
                 if let anchor = anchors[id] {

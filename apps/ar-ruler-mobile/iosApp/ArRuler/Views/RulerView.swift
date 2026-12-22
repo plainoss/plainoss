@@ -288,7 +288,8 @@ public struct RulerView: View {
                         Button {
                             viewModel.activeSheet = .units
                         } label: {
-                            Text("\(viewModel.unit.symbol)  ▾")
+                            let pillSymbol = viewModel.mode == .angle ? viewModel.angleUnit.symbol : viewModel.unit.symbol
+                            Text("\(pillSymbol)  ▾")
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(RulerTheme.lime)
                                 .padding(.horizontal, 12)
@@ -375,18 +376,29 @@ public struct RulerView: View {
 
                 // Toast banner
                 if let toast = viewModel.toastMessage {
+                    let hasAction = viewModel.toastActionLabel != nil && viewModel.toastAction != nil
                     VStack {
-                        Text(toast)
-                            .font(.subheadline.weight(.medium))
-                            .foregroundStyle(RulerTheme.onSurface)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 10)
-                            .rulerGlassCapsule(tint: RulerTheme.surfaceContainer.opacity(0.95))
-                            .padding(.top, 118)
+                        HStack(spacing: 12) {
+                            Text(toast)
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(RulerTheme.onSurface)
+                            if let actionLabel = viewModel.toastActionLabel, viewModel.toastAction != nil {
+                                Button(actionLabel) {
+                                    viewModel.performToastAction()
+                                }
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(RulerTheme.lime)
+                                .frame(minHeight: 32)
+                            }
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .rulerGlassCapsule(tint: RulerTheme.surfaceContainer.opacity(0.95))
+                        .padding(.top, 118)
                         Spacer()
                     }
                     .transition(.opacity.combined(with: .move(edge: .top)))
-                    .allowsHitTesting(false)
+                    .allowsHitTesting(hasAction)
                 }
                 // Blocking save progress overlay
                 if viewModel.saving {
@@ -419,7 +431,11 @@ public struct RulerView: View {
                 HistorySheetView(viewModel: viewModel)
                     .presentationDetents([.large])
             case .units:
-                UnitsSheetView(selectedUnit: $viewModel.unit)
+                UnitsSheetView(
+                    selectedUnit: $viewModel.unit,
+                    selectedAngleUnit: $viewModel.angleUnit,
+                    mode: viewModel.mode
+                )
                     .presentationDetents([.medium, .large])
             case .settings:
                 SettingsSheetView(viewModel: viewModel)

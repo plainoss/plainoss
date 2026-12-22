@@ -60,6 +60,8 @@
     "common_cancel": "Batal",
     "common_copy": "Salin",
     "common_ok": "OK",
+    "common_done": "Selesai",
+    "common_more_actions": "Tindakan lainnya",
     "mode_distance": "Jarak",
     "mode_path": "Jalur",
     "mode_area": "Luas",
@@ -122,6 +124,7 @@
     "measure_move_point_label": "Pindahkan titik",
     "measure_move_point_description": "Pindahkan titik %1$s",
     "measure_reopen_area": "Buka kembali area",
+    "measure_reopen": "Buka lagi",
     "measure_undo_description": "Urungkan titik terakhir",
     "measure_undo": "Urungkan",
     "measure_move_to_target": "Pindahkan titik terpilih ke target",
@@ -130,6 +133,7 @@
     "measure_move": "Pindahkan",
     "measure_clear_description": "Hapus pengukuran",
     "measure_clear": "Hapus",
+    "measure_cleared": "Dihapus",
     "measure_notice_paused_ready": "Pelacakan dijeda · menampilkan pengukuran terakhir",
     "measure_notice_paused_aim": "Pelacakan dijeda · bidik kembali titiknya",
     "measure_notice_outside_view": "Garis di luar tampilan · bidik kembali titik-titik Anda",
@@ -153,19 +157,19 @@
     "measure_saving": "Menyimpan…",
     "measure_photo_path_total": "Total jalur: %1$s",
     "measure_photo_summary": "%1$s: %2$s",
-    "history_title": "Pengukuran Anda",
+    "history_title": "Pengukuran tersimpan",
     "history_subtitle_no_limit": "Disimpan di perangkat ini · %1$s · pilih batas di setelan",
     "history_subtitle": "Disimpan di perangkat ini · %1$s dari %2$s",
-    "history_empty_title": "Masih kosong",
+    "history_empty_title": "Belum ada pengukuran tersimpan",
     "history_empty_body": "Simpan pengukuran dan Anda akan menemukannya di sini.",
-    "history_share_all": "Bagikan semua teks",
+    "history_share_all": "Bagikan semua",
     "history_copy_all": "Salin semua",
     "history_clear": "Hapus riwayat",
     "history_open_photo": "Buka foto pengukuran",
     "history_rename": "Ganti nama",
     "history_rename_title": "Ganti nama pengukuran",
     "history_rename_label": "Nama",
-    "history_rename_save": "Simpan nama",
+    "history_rename_save": "Simpan",
     "history_record_summary": {
       "other": "%1$s · %2$s titik"
     },
@@ -192,7 +196,7 @@
     "share_photo_clip_label": "Foto pengukuran",
     "share_photo_error_title": "Tidak dapat membagikan foto",
     "share_photo_error_body": "Foto tidak tersedia atau tidak dapat disiapkan. Anda tetap bisa membagikan pengukuran sebagai teks.",
-    "settings_title": "Sesuaikan sesuka Anda",
+    "settings_title": "Pengaturan",
     "settings_subtitle": "Alat sederhana. Tanpa tambahan yang tidak perlu.",
     "settings_arcore_notice": {
       "android": "Pengukuran kamera menggunakan Google Play Services for AR (ARCore) yang disediakan oleh Google. Layanan tersebut tunduk pada Kebijakan Privasi Google."
@@ -214,7 +218,7 @@
     "settings_limit_confirm_body": {
       "other": "Tindakan ini menghapus %1$s pengukuran lama beserta fotonya."
     },
-    "settings_limit_confirm_action": "Hapus catatan lama",
+    "settings_limit_confirm_action": "Hapus pengukuran lama",
     "settings_angle_units": "Satuan sudut",
     "settings_guidance_title": "Sedikit panduan",
     "settings_guidance_body": {

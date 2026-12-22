@@ -137,36 +137,86 @@ internal fun HistorySheet(
                                 color = Lime,
                                 style = MaterialTheme.typography.headlineMedium,
                             )
-                            Row {
-                                TextButton(onClick = { renaming = record; name = record.label }) { Text(stringResource(R.string.history_rename)) }
-                                if (record.hasPhoto) TextButton(onClick = { sharePhoto(record) }) { Text(stringResource(R.string.share_photo)) }
-                            }
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    pluralStringResource(
-                                        R.plurals.history_record_summary,
-                                        record.points.size,
-                                        stringResource(record.mode.labelRes),
-                                        record.points.size.toString(),
-                                    ),
-                                    color = Muted,
-                                    fontSize = 12.sp,
-                                    modifier = Modifier.weight(1f),
-                                )
-                                TextButton(onClick = { copy(record.formatted) }) { Text(stringResource(R.string.common_copy)) }
-                                TextButton(onClick = { share(recordText(record)) }) {
-                                    Text(stringResource(R.string.share_text))
+                            Text(
+                                pluralStringResource(
+                                    R.plurals.history_record_summary,
+                                    record.points.size,
+                                    stringResource(record.mode.labelRes),
+                                    record.points.size.toString(),
+                                ),
+                                color = Muted,
+                                fontSize = 12.sp,
+                                modifier = Modifier.padding(top = 2.dp),
+                            )
+                            var menuExpanded by remember(record.id) { mutableStateOf(false) }
+                            val moreDescription = stringResource(R.string.common_more_actions)
+                            Row(
+                                Modifier.fillMaxWidth().padding(top = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                if (record.hasPhoto) {
+                                    TextButton(onClick = { sharePhoto(record) }) {
+                                        Text(stringResource(R.string.share_photo))
+                                    }
+                                } else {
+                                    TextButton(onClick = { share(recordText(record)) }) {
+                                        Text(stringResource(R.string.share_text))
+                                    }
                                 }
-                                val deleteDescription =
-                                    stringResource(R.string.history_delete_description, record.formatted)
-                                IconButton(
-                                    onClick = { onDelete(record.id) },
-                                    modifier =
-                                        Modifier.semantics {
-                                            contentDescription = deleteDescription
-                                        },
-                                ) {
-                                    Glyph("clear", Modifier.size(18.dp), Muted)
+                                TextButton(onClick = { copy(record.formatted) }) {
+                                    Text(stringResource(R.string.common_copy))
+                                }
+                                Spacer(Modifier.weight(1f))
+                                Box {
+                                    IconButton(
+                                        onClick = { menuExpanded = true },
+                                        modifier = Modifier.semantics { contentDescription = moreDescription },
+                                    ) {
+                                        Glyph("more_horiz", Modifier.size(20.dp), Muted)
+                                    }
+                                    DropdownMenu(
+                                        expanded = menuExpanded,
+                                        onDismissRequest = { menuExpanded = false },
+                                    ) {
+                                        DropdownMenuItem(
+                                            text = { Text(stringResource(R.string.history_rename)) },
+                                            onClick = {
+                                                menuExpanded = false
+                                                renaming = record
+                                                name = record.label
+                                            },
+                                        )
+                                        if (record.hasPhoto) {
+                                            DropdownMenuItem(
+                                                text = { Text(stringResource(R.string.share_text)) },
+                                                onClick = {
+                                                    menuExpanded = false
+                                                    share(recordText(record))
+                                                },
+                                            )
+                                        }
+                                        val deleteDescription =
+                                            stringResource(R.string.history_delete_description, record.formatted)
+                                        DropdownMenuItem(
+                                            text = {
+                                                Text(
+                                                    deleteDescription,
+                                                    color = MaterialTheme.colorScheme.error,
+                                                )
+                                            },
+                                            leadingIcon = {
+                                                Glyph(
+                                                    "trash",
+                                                    Modifier.size(18.dp),
+                                                    MaterialTheme.colorScheme.error,
+                                                )
+                                            },
+                                            onClick = {
+                                                menuExpanded = false
+                                                onDelete(record.id)
+                                            },
+                                        )
+                                    }
                                 }
                             }
                         }

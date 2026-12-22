@@ -4,6 +4,8 @@
     <string name="common_cancel">منسوخ کریں</string>
     <string name="common_copy">کاپی کریں</string>
     <string name="common_ok">ٹھیک ہے</string>
+    <string name="common_done">مکمل</string>
+    <string name="common_more_actions">مزید اختیارات</string>
     <string name="mode_distance">فاصلہ</string>
     <string name="mode_path">راستہ</string>
     <string name="mode_area">رقبہ</string>
@@ -69,6 +71,7 @@
     <string name="measure_move_point_label">پوائنٹ منتقل کریں</string>
     <string name="measure_move_point_description">پوائنٹ %1$s منتقل کریں</string>
     <string name="measure_reopen_area">رقبہ دوبارہ کھولیں</string>
+    <string name="measure_reopen">دوبارہ کھولیں</string>
     <string name="measure_undo_description">آخری پوائنٹ واپس لیں</string>
     <string name="measure_undo">واپس لیں</string>
     <string name="measure_move_to_target">منتخب پوائنٹ کو ہدف پر منتقل کریں</string>
@@ -77,6 +80,7 @@
     <string name="measure_move">منتقل</string>
     <string name="measure_clear_description">پیمائش صاف کریں</string>
     <string name="measure_clear">صاف کریں</string>
+    <string name="measure_cleared">صاف کر دیا گیا</string>
     <string name="measure_notice_paused_ready">ٹریکنگ رکی ہوئی ہے · آخری پیمائش دکھائی جا رہی ہے</string>
     <string name="measure_notice_paused_aim">ٹریکنگ رکی ہوئی ہے · دوبارہ پوائنٹ کی طرف رخ کریں</string>
     <string name="measure_notice_outside_view">لکیر منظر سے باہر ہے · دوبارہ اپنے پوائنٹس کی طرف رخ کریں</string>
@@ -100,19 +104,19 @@
     <string name="measure_saving">محفوظ ہو رہا ہے…</string>
     <string name="measure_photo_path_total">کل راستہ: %1$s</string>
     <string name="measure_photo_summary">%1$s: %2$s</string>
-    <string name="history_title">آپ کی پیمائشیں</string>
+    <string name="history_title">محفوظ کردہ پیمائشیں</string>
     <string name="history_subtitle_no_limit">اس آلے پر محفوظ · %1$s · ترتیبات میں حد منتخب کریں</string>
     <string name="history_subtitle">اس آلے پر محفوظ · %2$s میں سے %1$s</string>
-    <string name="history_empty_title">ابھی سب خالی ہے</string>
+    <string name="history_empty_title">کوئی محفوظ پیمائش نہیں</string>
     <string name="history_empty_body">کوئی پیمائش محفوظ کریں، وہ یہاں نظر آئے گی۔</string>
-    <string name="history_share_all">تمام متن شیئر کریں</string>
+    <string name="history_share_all">سب شیئر کریں</string>
     <string name="history_copy_all">سب کاپی کریں</string>
     <string name="history_clear">ہسٹری صاف کریں</string>
     <string name="history_open_photo">پیمائش کی تصویر کھولیں</string>
     <string name="history_rename">نام بدلیں</string>
     <string name="history_rename_title">پیمائش کا نام بدلیں</string>
     <string name="history_rename_label">نام</string>
-    <string name="history_rename_save">نام محفوظ کریں</string>
+    <string name="history_rename_save">محفوظ کریں</string>
     <plurals name="history_record_summary">
         <item quantity="one">%1$s · %2$s پوائنٹ</item>
         <item quantity="other">%1$s · %2$s پوائنٹس</item>
@@ -141,7 +145,7 @@
     <string name="share_photo_clip_label">پیمائش کی تصویر</string>
     <string name="share_photo_error_title">تصویر شیئر نہیں ہو سکی</string>
     <string name="share_photo_error_body">تصویر دستیاب نہیں یا تیار نہیں ہو سکی۔ آپ پھر بھی پیمائش کو متن کے طور پر شیئر کر سکتے ہیں۔</string>
-    <string name="settings_title">اپنی پسند کے مطابق بنائیں</string>
+    <string name="settings_title">ترتیبات</string>
     <string name="settings_subtitle">سادہ ٹولز۔ کچھ اضافی نہیں۔</string>
     <string name="settings_arcore_notice">کیمرے سے پیمائش کے لیے Google Play Services for AR (ARCore) استعمال ہوتی ہے، جو Google فراہم کرتا ہے۔ اس سروس پر Google کی رازداری کی پالیسی لاگو ہوتی ہے۔</string>
     <string name="settings_google_privacy">Google کی رازداری کی پالیسی</string>
@@ -163,7 +167,7 @@
         <item quantity="one">اس سے %1$s پرانی پیمائش اور اس کی تصویر حذف ہو جائے گی۔</item>
         <item quantity="other">اس سے %1$s پرانی پیمائشیں اور ان کی تصاویر حذف ہو جائیں گی۔</item>
     </plurals>
-    <string name="settings_limit_confirm_action">پرانے ریکارڈز حذف کریں</string>
+    <string name="settings_limit_confirm_action">پرانی پیمائشیں حذف کریں</string>
     <string name="settings_angle_units">زاویے کی اکائیاں</string>
     <string name="settings_guidance_title">تھوڑی سی رہنمائی</string>
     <string name="settings_guidance_body">اپنا فون اچھی روشنی والے، واضح ساخت کے فرش، میز یا دیوار پر آہستہ آہستہ گھمائیں۔ جب ہدف سبز ہو جائے تو اپنے ابتدائی پوائنٹ کی طرف رخ کریں اور + دبائیں۔ اگلے پوائنٹ پر جائیں اور یہی دہرائیں۔\n\n“فاصلہ” پوائنٹس کے جوڑے استعمال کرتا ہے: ایک فاصلہ مکمل کرنے کے بعد، پہلا صاف کیے بغیر دوسرا شامل کرنے کے لیے دو بار + دبائیں۔ “محفوظ کریں” تمام مکمل فاصلوں کو ایک ہی تصویر میں اکٹھا رکھتا ہے۔ محفوظ کرنے سے پہلے موجودہ جوڑا مکمل کریں یا اس کا ابتدائی پوائنٹ “واپس لیں” سے ہٹا دیں۔ “راستہ” جڑے ہوئے حصے شامل کرتا ہے، اور ہر حصے پر اس کی لمبائی لکھی ہوتی ہے؛ نتیجے کے پینل میں کل دکھایا جاتا ہے۔ “رقبہ” کے لیے کسی ایک ہموار سطح پر ترتیب سے کم از کم تین کونے لگائیں، پھر پہلے پوائنٹ یا “رقبہ بند کریں” پر ٹیپ کریں۔ بھری ہوئی شکل نیم شفاف رہتی ہے تاکہ آپ سطح دیکھ سکیں۔ بند کرنے کے بعد نیا رقبہ شروع کرنے کے لیے + دبائیں۔ “زاویہ” تین پوائنٹس استعمال کرتا ہے، اور دوسرا پوائنٹ راس ہوتا ہے۔\n\nکسی لگائے گئے پوائنٹ کو منتخب کرنے کے لیے اس پر یا “پوائنٹ منتقل کریں” میں اس کے نمبر پر ٹیپ کریں۔ اس کی نئی جگہ کی طرف رخ کریں اور “منتقل” پر ٹیپ کریں۔ منسوخ کرنے کے لیے “منسوخ کریں” یا دوبارہ منتخب پوائنٹ پر ٹیپ کریں۔ “واپس لیں” کونے ہٹانے سے پہلے بند رقبے کو دوبارہ کھولتا ہے، ورنہ یہ آخری پوائنٹ ہٹا دیتا ہے۔ “صاف کریں” سے سب کچھ دوبارہ شروع ہوتا ہے۔ “محفوظ کریں” پیمائش کو ہسٹری میں رکھتا ہے۔ اکائیاں بدلنے سے صرف ڈسپلے بدلتا ہے، آپ کے پوائنٹس نہیں۔\n\nAR صرف اندازہ فراہم کرتا ہے۔ چمکدار یا سادہ سطحیں اور ٹریکنگ کا ختم ہو جانا درستگی کم کر سکتے ہیں۔\n\nتمام پیمائشیں آپ کے آلے پر رہتی ہیں۔ نہ اکاؤنٹ، نہ اشتہارات، نہ اینالیٹکس۔ ہسٹری ڈیفالٹ طور پر تازہ ترین 20 ریکارڈز رکھتی ہے؛ ترتیبات میں بڑی حد منتخب کریں۔ کیمرے کی پیمائش محفوظ کرنے پر اس آلے پر پیمائش کے نشانات والی ایک تصویر بھی محفوظ ہوتی ہے۔ ہسٹری یا بڑی تصویر میں “تصویر شیئر کریں” محفوظ تصویر کو اس کے نشانات سمیت Android کے شیئرنگ ٹولز سے بھیجتا ہے۔ “متن شیئر کریں” اس کے بجائے نتیجہ بھیجتا ہے۔ کسی ریکارڈ کی تصویر ہٹانے کے لیے ریکارڈ حذف کریں یا ہسٹری صاف کریں۔</string>

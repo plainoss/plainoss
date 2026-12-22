@@ -4,6 +4,8 @@
     <string name="common_cancel">キャンセル</string>
     <string name="common_copy">コピー</string>
     <string name="common_ok">OK</string>
+    <string name="common_done">完了</string>
+    <string name="common_more_actions">その他の操作</string>
     <string name="mode_distance">距離</string>
     <string name="mode_path">経路</string>
     <string name="mode_area">面積</string>
@@ -66,6 +68,7 @@
     <string name="measure_move_point_label">ポイントを移動</string>
     <string name="measure_move_point_description">ポイント %1$s を移動</string>
     <string name="measure_reopen_area">図形を再び開く</string>
+    <string name="measure_reopen">開き直す</string>
     <string name="measure_undo_description">最後のポイントを元に戻す</string>
     <string name="measure_undo">元に戻す</string>
     <string name="measure_move_to_target">選択したポイントを照準の位置に移動</string>
@@ -74,6 +77,7 @@
     <string name="measure_move">移動</string>
     <string name="measure_clear_description">測定をクリア</string>
     <string name="measure_clear">クリア</string>
+    <string name="measure_cleared">消去しました</string>
     <string name="measure_notice_paused_ready">トラッキング一時停止中 · 最後の測定結果を表示</string>
     <string name="measure_notice_paused_aim">トラッキング一時停止中 · ポイントに照準を戻してください</string>
     <string name="measure_notice_outside_view">線が画面外にあります · ポイントに照準を戻してください</string>
@@ -97,19 +101,19 @@
     <string name="measure_saving">保存中…</string>
     <string name="measure_photo_path_total">経路の合計：%1$s</string>
     <string name="measure_photo_summary">%1$s：%2$s</string>
-    <string name="history_title">測定の履歴</string>
+    <string name="history_title">保存した測定結果</string>
     <string name="history_subtitle_no_limit">この端末に保存 · %1$s 件 · 設定で上限を選んでください</string>
     <string name="history_subtitle">この端末に保存 · %1$s / %2$s 件</string>
-    <string name="history_empty_title">まだ何もありません</string>
+    <string name="history_empty_title">保存された測定はありません</string>
     <string name="history_empty_body">測定結果を保存すると、ここに表示されます。</string>
-    <string name="history_share_all">すべてテキストで共有</string>
+    <string name="history_share_all">すべて共有</string>
     <string name="history_copy_all">すべてコピー</string>
     <string name="history_clear">履歴を消去</string>
     <string name="history_open_photo">測定の写真を開く</string>
     <string name="history_rename">名前を変更</string>
     <string name="history_rename_title">測定の名前を変更</string>
     <string name="history_rename_label">名前</string>
-    <string name="history_rename_save">名前を保存</string>
+    <string name="history_rename_save">保存</string>
     <plurals name="history_record_summary">
         <item quantity="other">%1$s · %2$s ポイント</item>
     </plurals>
@@ -136,7 +140,7 @@
     <string name="share_photo_clip_label">測定の写真</string>
     <string name="share_photo_error_title">写真を共有できません</string>
     <string name="share_photo_error_body">写真がないか、準備できませんでした。測定結果はテキストで共有できます。</string>
-    <string name="settings_title">自分好みに</string>
+    <string name="settings_title">設定</string>
     <string name="settings_subtitle">シンプルなツール。余計なものはなし。</string>
     <string name="settings_arcore_notice">カメラでの測定には、Google が提供する Google Play Services for AR（ARCore）を使用します。このサービスには Google のプライバシー ポリシーが適用されます。</string>
     <string name="settings_google_privacy">Google プライバシー ポリシー</string>
@@ -154,7 +158,7 @@
     <plurals name="settings_limit_confirm_body">
         <item quantity="other">古い測定結果 %1$s 件とその写真が削除されます。</item>
     </plurals>
-    <string name="settings_limit_confirm_action">古い記録を削除</string>
+    <string name="settings_limit_confirm_action">古い測定を削除</string>
     <string name="settings_angle_units">角度の単位</string>
     <string name="settings_guidance_title">使い方のヒント</string>
     <string name="settings_guidance_body">明るく、模様や質感のある床、テーブル、壁の上でスマートフォンをゆっくり動かします。照準が緑色になったら始点に合わせて + を押し、次のポイントに移動して同じ操作を繰り返します。\n\n距離は 2 点ずつで測ります。1 つの距離を測り終えたら、+ を 2 回押すと、最初の距離を残したまま別の距離を追加できます。保存すると、完成したすべての距離が 1 枚の写真にまとめて記録されます。保存する前に、測定中の 2 点を完成させるか、その始点を元に戻してください。経路ではつながった線分を追加でき、各線分に長さが表示され、結果パネルに合計が表示されます。面積では、1 つの平らな面に 3 つ以上の角を順に置き、最初のポイントか「図形を閉じる」をタップします。塗りつぶした図形は半透明なので、下の面が見えます。閉じた後に + を押すと新しい面積を始められます。角度は 3 点で測り、2 つ目のポイントが頂点になります。\n\n置いたポイントか、「ポイントを移動」にあるその番号をタップすると選択できます。新しい位置に照準を合わせて「移動」をタップします。取り消すには「キャンセル」か、選択したポイントをもう一度タップします。「元に戻す」は、閉じた図形がある場合はまず図形を再び開き、それ以外は最後のポイントを削除します。「クリア」で最初からやり直せます。「保存」で測定結果を履歴に残せます。単位を変えても表示が変わるだけで、ポイントは変わりません。\n\nAR による測定はあくまで目安です。反射する面や模様のない面、トラッキングが途切れた場合は精度が下がることがあります。\n\n測定結果はすべてお使いの端末に保存されます。アカウント、広告、分析はありません。履歴には標準で最新 20 件が保存され、設定でより大きな上限を選べます。カメラでの測定を保存すると、測定結果を重ねた写真もこの端末に保存されます。履歴や拡大表示で「写真を共有」をタップすると、測定結果を重ねた保存済みの画像を Android の共有機能で送れます。「テキストを共有」では結果をテキストで送ります。記録を削除するか履歴を消去すると、その写真も削除されます。</string>

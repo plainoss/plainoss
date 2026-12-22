@@ -10,7 +10,7 @@
     <string name="ar_status_anchor_lost">Se perdió el seguimiento de un punto colocado. Vuelve hacia él o deshazlo.</string>
     <string name="ar_status_aim_textured">Apunta a una superficie con textura y muévete despacio.</string>
     <string name="ar_status_point_selected">Punto %1$s seleccionado · apunta y toca Mover</string>
-    <string name="ar_status_surface_found">Superficie detectada · toca + para colocar un punto</string>
+    <string name="ar_status_surface_found">Superficie detectada · toca una superficie o + para colocar un punto</string>
     <string name="ar_error_unsupported">Este dispositivo no es compatible con ARCore. Aún puedes explorar las mediciones de ejemplo.</string>
     <string name="ar_error_check_failed">No se pudo comprobar la compatibilidad con RA. Revisa tu conexión y vuelve a intentarlo.</string>
     <string name="ar_error_install_declined">Se necesitan los Servicios de Google Play para RA. Toca Reintentar para instalarlo.</string>

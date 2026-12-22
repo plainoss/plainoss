@@ -36,7 +36,11 @@ public struct CaptureRowView: View {
                 VStack(spacing: 2) {
                     Image(systemName: "arrow.uturn.backward")
                         .font(.system(size: 18, weight: .semibold))
-                    Text(L10n.string("measure_undo", default: "Undo"))
+                    Text(
+                        snapshot.mode == .area && snapshot.areaClosed
+                            ? L10n.string("measure_reopen", default: "Reopen")
+                            : L10n.string("measure_undo", default: "Undo")
+                    )
                         .font(.caption2.weight(.medium))
                 }
                 .frame(width: 68, height: 56)

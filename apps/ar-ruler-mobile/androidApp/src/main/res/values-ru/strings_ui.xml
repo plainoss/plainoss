@@ -4,6 +4,8 @@
     <string name="common_cancel">Отмена</string>
     <string name="common_copy">Копировать</string>
     <string name="common_ok">ОК</string>
+    <string name="common_done">Готово</string>
+    <string name="common_more_actions">Ещё действия</string>
     <string name="mode_distance">Расстояние</string>
     <string name="mode_path">Путь</string>
     <string name="mode_area">Площадь</string>
@@ -75,6 +77,7 @@
     <string name="measure_move_point_label">Сдвинуть точку</string>
     <string name="measure_move_point_description">Сдвинуть точку %1$s</string>
     <string name="measure_reopen_area">Разомкнуть контур</string>
+    <string name="measure_reopen">Открыть</string>
     <string name="measure_undo_description">Отменить последнюю точку</string>
     <string name="measure_undo">Отменить</string>
     <string name="measure_move_to_target">Переместить выбранную точку в прицел</string>
@@ -83,6 +86,7 @@
     <string name="measure_move">Сдвинуть</string>
     <string name="measure_clear_description">Очистить измерение</string>
     <string name="measure_clear">Очистить</string>
+    <string name="measure_cleared">Очищено</string>
     <string name="measure_notice_paused_ready">Отслеживание на паузе · показано последнее измерение</string>
     <string name="measure_notice_paused_aim">Отслеживание на паузе · снова наведите на точку</string>
     <string name="measure_notice_outside_view">Линия вне кадра · снова наведите на свои точки</string>
@@ -106,19 +110,19 @@
     <string name="measure_saving">Сохранение…</string>
     <string name="measure_photo_path_total">Путь, всего: %1$s</string>
     <string name="measure_photo_summary">%1$s: %2$s</string>
-    <string name="history_title">Ваши измерения</string>
+    <string name="history_title">Сохранённые измерения</string>
     <string name="history_subtitle_no_limit">Сохранено на устройстве · %1$s · выберите лимит в настройках</string>
     <string name="history_subtitle">Сохранено на устройстве · %1$s из %2$s</string>
-    <string name="history_empty_title">Пока пусто</string>
+    <string name="history_empty_title">Нет сохранённых измерений</string>
     <string name="history_empty_body">Сохраните измерение, и оно появится здесь.</string>
-    <string name="history_share_all">Отправить всё текстом</string>
+    <string name="history_share_all">Поделиться всеми</string>
     <string name="history_copy_all">Копировать всё</string>
     <string name="history_clear">Очистить историю</string>
     <string name="history_open_photo">Открыть фото измерения</string>
     <string name="history_rename">Переименовать</string>
     <string name="history_rename_title">Переименовать измерение</string>
     <string name="history_rename_label">Название</string>
-    <string name="history_rename_save">Сохранить название</string>
+    <string name="history_rename_save">Сохранить</string>
     <plurals name="history_record_summary">
         <item quantity="one">%1$s · %2$s точка</item>
         <item quantity="few">%1$s · %2$s точки</item>
@@ -151,7 +155,7 @@
     <string name="share_photo_clip_label">Фото измерения</string>
     <string name="share_photo_error_title">Не удалось отправить фото</string>
     <string name="share_photo_error_body">Фото недоступно или его не удалось подготовить. Измерение по-прежнему можно отправить текстом.</string>
-    <string name="settings_title">Настройте под себя</string>
+    <string name="settings_title">Настройки</string>
     <string name="settings_subtitle">Простые инструменты. Ничего лишнего.</string>
     <string name="settings_arcore_notice">Для измерений камерой используются Google Play Services for AR (ARCore) от Google. На этот сервис распространяется Политика конфиденциальности Google.</string>
     <string name="settings_google_privacy">Политика конфиденциальности Google</string>
@@ -181,7 +185,7 @@
         <item quantity="many">Будут удалены %1$s старых измерений вместе с фото.</item>
         <item quantity="other">Будут удалены %1$s старого измерения вместе с фото.</item>
     </plurals>
-    <string name="settings_limit_confirm_action">Удалить старые записи</string>
+    <string name="settings_limit_confirm_action">Удалить старые измерения</string>
     <string name="settings_angle_units">Единицы углов</string>
     <string name="settings_guidance_title">Немного подсказок</string>
     <string name="settings_guidance_body">Медленно ведите телефоном над хорошо освещённым текстурированным полом, столом или стеной. Когда прицел станет зелёным, наведите его на начальную точку и нажмите +. Перейдите к следующей точке и повторите.\n\nВ режиме «Расстояние» точки ставятся парами: завершив одно расстояние, дважды нажмите +, чтобы добавить ещё одно, не очищая первое. «Сохранить» сохраняет все завершённые расстояния вместе на одном фото. Перед сохранением завершите текущую пару или уберите её начальную точку кнопкой «Отменить». В режиме «Путь» добавляются соединённые отрезки с подписью длины у каждого; на панели результата показана общая длина. В режиме «Площадь» поставьте по порядку не менее трёх углов на одной плоской поверхности, затем нажмите на первую точку или «Замкнуть контур». Заливка фигуры остаётся полупрозрачной, чтобы была видна поверхность. После замыкания нажмите +, чтобы начать новую площадь. В режиме «Угол» используются три точки, вторая из них — вершина.\n\nЧтобы выбрать поставленную точку, нажмите на неё или на её номер в строке «Сдвинуть точку». Наведите на новое место и нажмите «Сдвинуть». Чтобы отменить перемещение, нажмите «Отмена» или ещё раз на выбранную точку. «Отменить» сначала размыкает замкнутый контур и только потом удаляет углы. В остальных случаях кнопка удаляет последнюю точку. «Очистить» позволяет начать заново. «Сохранить» добавляет измерение в историю. Смена единиц меняет только отображение, ваши точки остаются на месте.\n\nAR даёт приблизительный результат. Отражающие или однотонные поверхности и потеря отслеживания могут снизить точность.\n\nВсе измерения остаются на вашем устройстве. Без аккаунта, рекламы и аналитики. По умолчанию история хранит 20 последних сохранений; в настройках можно выбрать лимит побольше. При сохранении измерения с камеры на устройстве также сохраняется фото с нанесённой разметкой. «Отправить фото» в истории или в увеличенном просмотре отправляет сохранённое изображение с разметкой через стандартные средства Android. «Отправить текст» отправляет только результат. Чтобы удалить фото, удалите запись или очистите историю.</string>

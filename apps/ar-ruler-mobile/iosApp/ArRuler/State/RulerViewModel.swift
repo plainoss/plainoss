@@ -69,6 +69,8 @@ public final class RulerViewModel {
     public var activeSheet: RulerSheet?
     public var detailsExpanded: Bool = false
     public var toastMessage: String?
+    public var toastActionLabel: String?
+    public var toastAction: (() -> Void)?
 
     public static let captureTimeoutSeconds: TimeInterval = 3.0
 
@@ -288,11 +290,27 @@ public final class RulerViewModel {
     }
 
     public func clear() {
+        guard !snapshot.points.isEmpty else { return }
         if isPractice {
+            let previous = practiceSnapshot
             practiceSnapshot = practiceSnapshot.clear()
             practiceSelectedPoint = nil
+            showToast(
+                L10n.string("measure_cleared", default: "Cleared"),
+                actionLabel: L10n.string("measure_undo", default: "Undo")
+            ) { [weak self] in
+                guard let self else { return }
+                self.practiceSnapshot = previous
+                self.practiceSelectedPoint = nil
+            }
         } else {
             ar.clear()
+            showToast(
+                L10n.string("measure_cleared", default: "Cleared"),
+                actionLabel: L10n.string("measure_undo", default: "Undo")
+            ) { [weak self] in
+                self?.ar.restoreCleared()
+            }
         }
     }
 
@@ -529,18 +547,34 @@ public final class RulerViewModel {
         }
     }
 
-    public func showToast(_ message: String) {
+    public func showToast(_ message: String, actionLabel: String? = nil, action: (() -> Void)? = nil) {
         toastTask?.cancel()
         withAnimation(.easeOut(duration: 0.2)) {
             toastMessage = message
+            toastActionLabel = actionLabel
+            toastAction = action
         }
+        let duration: TimeInterval = action != nil ? 4.0 : 2.4
         toastTask = Task { @MainActor [weak self] in
-            try? await Task.sleep(for: .seconds(2.4))
+            try? await Task.sleep(for: .seconds(duration))
             guard !Task.isCancelled else { return }
             withAnimation(.easeIn(duration: 0.2)) {
                 self?.toastMessage = nil
+                self?.toastActionLabel = nil
+                self?.toastAction = nil
             }
         }
+    }
+
+    public func performToastAction() {
+        let action = toastAction
+        toastTask?.cancel()
+        withAnimation(.easeIn(duration: 0.15)) {
+            toastMessage = nil
+            toastActionLabel = nil
+            toastAction = nil
+        }
+        action?()
     }
 
     public static func modeLocalizedName(_ mode: MeasurementMode) -> String {
@@ -571,16 +605,16 @@ public final class RulerViewModel {
             return L10n.format("measure_guide_move_point", default: "Move point %@: aim, then tap Move", "\(selected + 1)")
         }
         if mode == .area && snapshot.areaClosed {
-            return L10n.string("measure_guide_area_closed", default: "Area closed · Save it or press + to start another")
+            return L10n.string("measure_guide_area_closed", default: "Area closed · Save it or tap + to start another")
         }
         if snapshot.canCloseArea {
-            return L10n.string("measure_hint_close_area", default: "Tap the first point or Close area to finish")
+            return L10n.string("measure_hint_close_area", default: "Tap point 1 or Close area to preview total")
         }
         if target == nil {
             return L10n.string("measure_guide_find_surface", default: "Move slowly over a textured surface")
         }
         if mode == .distance && snapshot.isComplete {
-            return L10n.string("measure_guide_distances_done", default: "Save all distances, or press + to start another")
+            return L10n.string("measure_guide_distances_done", default: "Save all distances, or tap + to start another")
         }
         if mode == .distance && snapshot.points.count % 2 == 1 {
             return L10n.format("measure_guide_distance_end", default: "Place the end of distance %@", "\(snapshot.points.count / 2 + 1)")
@@ -589,7 +623,7 @@ public final class RulerViewModel {
             return L10n.string("measure_guide_ready", default: "Measurement ready. Save it or start a new one.")
         }
         if snapshot.points.isEmpty {
-            return L10n.string("measure_guide_start", default: "Aim at your starting point, then press +")
+            return L10n.string("measure_guide_start", default: "Tap a surface or + to place your starting point")
         }
         if mode == .angle && snapshot.points.count == 1 {
             return L10n.string("measure_guide_angle_vertex", default: "Place the vertex of your angle")
@@ -598,9 +632,9 @@ public final class RulerViewModel {
             return L10n.string("measure_guide_angle_arm", default: "Place the end of the second arm")
         }
         if mode == .area {
-            return L10n.string("measure_guide_area_corner", default: "Place the next corner on the same flat surface")
+            return L10n.string("measure_guide_area_corner", default: "Place the next point on the same flat surface")
         }
-        return L10n.string("measure_guide_next", default: "Aim at the next point, then press +")
+        return L10n.string("measure_guide_next", default: "Tap a surface or + to place the next point")
     }
 
     private func localizedFrameStatus() -> String {

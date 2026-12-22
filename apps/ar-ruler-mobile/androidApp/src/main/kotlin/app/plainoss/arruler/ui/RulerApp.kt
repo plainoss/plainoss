@@ -234,6 +234,8 @@ fun RulerApp(
         // Messages are resolved in composition so callbacks need no string lookups.
         val clipLabel = stringResource(R.string.share_clip_label)
         val copiedMessage = stringResource(R.string.share_copied)
+        val clearedMessage = stringResource(R.string.measure_cleared)
+        val undoLabel = stringResource(R.string.measure_undo)
         val shareChooserTitle = stringResource(R.string.share_text_chooser)
         val historyUpdateFailed = stringResource(R.string.history_update_failed)
         val chooseLimitFirst = stringResource(R.string.history_choose_limit_first)
@@ -299,6 +301,32 @@ fun RulerApp(
         LaunchedEffect(practice) {
             practiceSelectedPoint = null
             controller.requestCancelSelection()
+        }
+        val clearCurrent: () -> Unit = {
+            if (snapshot.points.isNotEmpty()) {
+                val previousPracticeSnapshot = if (practice) practiceSnapshot else null
+                if (practice) {
+                    practiceSnapshot = practiceSnapshot.clear()
+                    practiceSelectedPoint = null
+                } else {
+                    controller.clear()
+                }
+                scope.launch {
+                    val result = snackbar.showSnackbar(
+                        message = clearedMessage,
+                        actionLabel = undoLabel,
+                        duration = SnackbarDuration.Short,
+                    )
+                    if (result == SnackbarResult.ActionPerformed) {
+                        if (previousPracticeSnapshot != null) {
+                            practiceSnapshot = previousPracticeSnapshot
+                            practiceSelectedPoint = null
+                        } else {
+                            controller.restoreCleared()
+                        }
+                    }
+                }
+            }
         }
         val closeArea: () -> Unit = {
             if (snapshot.canCloseArea && canMeasure && selectedPoint == null) {
@@ -505,7 +533,8 @@ fun RulerApp(
                         }
                     }
                     TextButton(onClick = { sheet = "units" }) {
-                        Text("${unit.symbol}  ▾", color = Lime, fontWeight = FontWeight.SemiBold)
+                        val pillSymbol = if (mode == MeasurementMode.ANGLE) angleUnit.symbol else unit.symbol
+                        Text("$pillSymbol  ▾", color = Lime, fontWeight = FontWeight.SemiBold)
                     }
                 }
 
@@ -604,12 +633,7 @@ fun RulerApp(
                                         practiceSelectedPoint = null
                                     } else controller.undo()
                                 },
-                                {
-                                    if (practice) {
-                                        practiceSnapshot = practiceSnapshot.clear()
-                                        practiceSelectedPoint = null
-                                    } else controller.clear()
-                                },
+                                clearCurrent,
                                 editing = selectedPoint != null,
                             )
                         }
@@ -656,12 +680,7 @@ fun RulerApp(
                                     practiceSelectedPoint = null
                                 } else controller.undo()
                             },
-                            {
-                                if (practice) {
-                                    practiceSnapshot = practiceSnapshot.clear()
-                                    practiceSelectedPoint = null
-                                } else controller.clear()
-                            },
+                            clearCurrent,
                             editing = selectedPoint != null,
                         )
                     }
@@ -701,11 +720,21 @@ fun RulerApp(
                             onClear = { showClearHistory = true },
                             sharePhoto = sharePhoto,
                         )
-                    "units" -> MeasurementUnitsSheet(unit) { selected ->
-                        unit = selected
-                        store.unit = selected
-                        sheet = null
-                    }
+                    "units" -> MeasurementUnitsSheet(
+                        unit = unit,
+                        angleUnit = angleUnit,
+                        mode = mode,
+                        onSelect = { selected ->
+                            unit = selected
+                            store.unit = selected
+                            sheet = null
+                        },
+                        onSelectAngleUnit = { selected ->
+                            angleUnit = selected
+                            store.angleUnit = selected
+                            sheet = null
+                        },
+                    )
                     else ->
                         Column(
                             Modifier.padding(horizontal = 24.dp)

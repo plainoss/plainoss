@@ -60,6 +60,8 @@
     "common_cancel": "Hủy",
     "common_copy": "Sao chép",
     "common_ok": "OK",
+    "common_done": "Xong",
+    "common_more_actions": "Thêm thao tác",
     "mode_distance": "Khoảng cách",
     "mode_path": "Đường đi",
     "mode_area": "Diện tích",
@@ -122,6 +124,7 @@
     "measure_move_point_label": "Dời điểm",
     "measure_move_point_description": "Dời điểm %1$s",
     "measure_reopen_area": "Mở lại vùng",
+    "measure_reopen": "Mở lại",
     "measure_undo_description": "Hoàn tác điểm cuối",
     "measure_undo": "Hoàn tác",
     "measure_move_to_target": "Dời điểm đã chọn đến tâm ngắm",
@@ -130,6 +133,7 @@
     "measure_move": "Dời",
     "measure_clear_description": "Xóa phép đo",
     "measure_clear": "Xóa",
+    "measure_cleared": "Đã xóa",
     "measure_notice_paused_ready": "Đã tạm dừng theo dõi · đang hiện phép đo gần nhất",
     "measure_notice_paused_aim": "Đã tạm dừng theo dõi · hãy hướng lại vào điểm",
     "measure_notice_outside_view": "Đường đo nằm ngoài khung hình · hãy hướng lại vào các điểm",
@@ -153,19 +157,19 @@
     "measure_saving": "Đang lưu…",
     "measure_photo_path_total": "Tổng đường đi: %1$s",
     "measure_photo_summary": "%1$s: %2$s",
-    "history_title": "Phép đo của bạn",
+    "history_title": "Phép đo đã lưu",
     "history_subtitle_no_limit": "Lưu trên thiết bị này · %1$s · chọn giới hạn trong cài đặt",
     "history_subtitle": "Lưu trên thiết bị này · %1$s/%2$s",
-    "history_empty_title": "Chưa có gì ở đây",
+    "history_empty_title": "Chưa có phép đo đã lưu",
     "history_empty_body": "Hãy lưu một phép đo, bạn sẽ thấy nó ở đây.",
-    "history_share_all": "Chia sẻ tất cả văn bản",
+    "history_share_all": "Chia sẻ tất cả",
     "history_copy_all": "Sao chép tất cả",
     "history_clear": "Xóa lịch sử",
     "history_open_photo": "Mở ảnh phép đo",
     "history_rename": "Đổi tên",
     "history_rename_title": "Đổi tên phép đo",
     "history_rename_label": "Tên",
-    "history_rename_save": "Lưu tên",
+    "history_rename_save": "Lưu",
     "history_record_summary": {
       "other": "%1$s · %2$s điểm"
     },
@@ -192,7 +196,7 @@
     "share_photo_clip_label": "Ảnh phép đo",
     "share_photo_error_title": "Không chia sẻ được ảnh",
     "share_photo_error_body": "Ảnh không khả dụng hoặc không chuẩn bị được. Bạn vẫn có thể chia sẻ phép đo dưới dạng văn bản.",
-    "settings_title": "Tùy chỉnh theo ý bạn",
+    "settings_title": "Cài đặt",
     "settings_subtitle": "Công cụ đơn giản. Không gì thừa.",
     "settings_arcore_notice": {
       "android": "Phép đo bằng camera sử dụng Google Play Services for AR (ARCore) do Google cung cấp. Dịch vụ đó tuân theo Chính sách quyền riêng tư của Google."
@@ -214,7 +218,7 @@
     "settings_limit_confirm_body": {
       "other": "Thao tác này sẽ xóa %1$s phép đo cũ hơn cùng ảnh."
     },
-    "settings_limit_confirm_action": "Xóa bản ghi cũ hơn",
+    "settings_limit_confirm_action": "Xóa các phép đo cũ hơn",
     "settings_angle_units": "Đơn vị góc",
     "settings_guidance_title": "Đôi lời hướng dẫn",
     "settings_guidance_body": {

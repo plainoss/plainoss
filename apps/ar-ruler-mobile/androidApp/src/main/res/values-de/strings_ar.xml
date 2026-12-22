@@ -10,7 +10,7 @@
     <string name="ar_status_anchor_lost">Ein gesetzter Punkt wird nicht mehr erfasst. Geh wieder in seine Richtung oder mach ihn rückgängig.</string>
     <string name="ar_status_aim_textured">Ziele auf eine strukturierte Oberfläche und bewege dich langsam.</string>
     <string name="ar_status_point_selected">Punkt %1$s ausgewählt · zielen und auf Setzen tippen</string>
-    <string name="ar_status_surface_found">Oberfläche erkannt · tippe auf +, um einen Punkt zu setzen</string>
+    <string name="ar_status_surface_found">Fläche erkannt · tippe auf eine Fläche oder + für einen Punkt</string>
     <string name="ar_error_unsupported">Dieses Gerät unterstützt ARCore nicht. Du kannst dir trotzdem die Beispielmessungen ansehen.</string>
     <string name="ar_error_check_failed">AR-Unterstützung konnte nicht geprüft werden. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="ar_error_install_declined">Google Play Services for AR ist erforderlich. Tippe auf Wiederholen, um es zu installieren.</string>

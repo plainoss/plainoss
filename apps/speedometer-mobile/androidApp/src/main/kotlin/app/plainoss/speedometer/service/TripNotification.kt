@@ -31,7 +31,7 @@ class TripNotification(private val context: Context) {
      */
     private val format: SpeedFormat by lazy {
         val tag = (context.resources.configuration.locales[0] ?: Locale.getDefault()).toLanguageTag()
-        SpeedFormat(runBlocking { FormatStrings.load() }, tag)
+        SpeedFormat(FormatStrings.load(context), tag)
     }
 
     init {

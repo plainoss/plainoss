@@ -1,5 +1,6 @@
 plugins {
     id("plainoss.android.app")
+    alias(libs.plugins.kotlin.serialization)
 }
 
 // Signalling server. Debug builds talk to `wrangler dev` on the host (10.0.2.2 is the host as seen from the
@@ -63,13 +64,23 @@ android {
 }
 
 dependencies {
-    implementation(project(":shared"))
-    implementation(project(":ui"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.foundation)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.datetime)
+    implementation(libs.ktor.client.core)
+    implementation(libs.ktor.client.websockets)
+    implementation(libs.ktor.client.okhttp)
+    implementation(libs.qrose)
     implementation(libs.webrtc)
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)
@@ -79,7 +90,12 @@ dependencies {
     implementation(libs.zxing.core)
     implementation(libs.litert)
 
+    debugImplementation(libs.androidx.compose.ui.tooling)
+
     testImplementation(kotlin("test-junit"))
+    testImplementation("org.json:json:20240303")
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.ktor.client.mock)
 
     androidTestImplementation(kotlin("test-junit"))
     androidTestImplementation(libs.androidx.test.runner)

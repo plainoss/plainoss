@@ -8,9 +8,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-/** Checks the bundled map (src/main/assets/tzmap.bin) against places that defeat simple guesses. */
+/** Checks the bundled map (specs/sun-tracker/assets/tzmap.bin) against places that defeat simple guesses. */
 class TimeZoneMapTest {
-    private val map = TimeZoneMap(File("src/main/assets/tzmap.bin").readBytes())
+    private val map = TimeZoneMap(File("../../../specs/sun-tracker/assets/tzmap.bin").readBytes())
 
     private fun zone(lat: Double, lon: Double) = map.zoneAt(GeoPoint(lat, lon))
 

@@ -1,3 +1,0 @@
-/* Generated from mic_body in ui/src/commonMain/composeResources. */
-"CFBundleDisplayName" = "Plain Tuner";
-"NSMicrophoneUsageDescription" = "Der Mikrofonton wird live auf diesem Handy analysiert. Nichts wird aufgenommen oder irgendwohin gesendet.";

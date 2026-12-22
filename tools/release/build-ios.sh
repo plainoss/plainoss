@@ -36,6 +36,7 @@ xcode_project="$project/$(field xcodeProject)"  # relative to the app's project 
 scheme="$(field scheme)"
 needs_xcodegen="$(field needsXcodegen)"
 pre_build_script="$(field preBuildScript)"
+pure_swift="$(field pureSwift)"
 gradle_flags_raw="$(field gradleFlags)"
 embedded_frameworks_raw="$(field embeddedFrameworks)"
 [[ -d "$project" ]] || { echo "Missing $project" >&2; exit 1; }
@@ -58,13 +59,19 @@ output="$(cd "$output" && pwd)"
 work="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/build-ios.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 
-# 1. The app's iOS tests on the simulator (shared engine and shared Compose UI).
-gradle_args=(--no-daemon --no-configuration-cache)
-if [[ -n "$gradle_flags_raw" ]]; then
-  read -r -a extra_gradle_flags <<< "$gradle_flags_raw"
-  gradle_args+=("${extra_gradle_flags[@]}")
+# 1. The app's iOS tests on the simulator (or pure-Swift package tests for Dual-Native apps).
+if [[ "$pure_swift" == true ]]; then
+  if [[ -f "$ios_dir/Core/Package.swift" ]]; then
+    (cd "$ios_dir/Core" && swift test)
+  fi
+else
+  gradle_args=(--no-daemon --no-configuration-cache)
+  if [[ -n "$gradle_flags_raw" ]]; then
+    read -r -a extra_gradle_flags <<< "$gradle_flags_raw"
+    gradle_args+=("${extra_gradle_flags[@]}")
+  fi
+  (cd "$project" && ./gradlew "${gradle_args[@]}" :shared:iosSimulatorArm64Test :ui:iosSimulatorArm64Test)
 fi
-(cd "$project" && ./gradlew "${gradle_args[@]}" :shared:iosSimulatorArm64Test :ui:iosSimulatorArm64Test)
 
 # 2. Archive. Versions are build settings, so project.yml never changes per build.
 settings=(MARKETING_VERSION="$IOS_VERSION" CURRENT_PROJECT_VERSION="$IOS_BUILD_NUMBER")
@@ -130,8 +137,8 @@ fail() { echo "ipa check failed: $*" >&2; exit 1; }
 [[ "$(info ITSAppUsesNonExemptEncryption)" == false ]] || fail "ITSAppUsesNonExemptEncryption must be false"
 executable="$app/$(info CFBundleExecutable)"
 [[ "$(lipo -archs "$executable")" == arm64 ]] || fail "executable is not arm64-only: $(lipo -archs "$executable")"
-# The Kotlin UI is a static framework linked into the executable; the Swift runtime ships with
-# iOS 16+. Only frameworks listed in apps.py embeddedFrameworks may be embedded.
+# Pure-Swift Dual-Native apps link their packages statically into the executable (legacy apps may
+# also link a static framework). Only frameworks listed in apps.py embeddedFrameworks may be embedded.
 read -r -a allowed_frameworks <<< "$embedded_frameworks_raw"
 embedded="$(cd "$app" && find Frameworks PlugIns Extensions Watch -mindepth 1 -maxdepth 1 2>/dev/null | sort || true)"
 expected_embedded=""

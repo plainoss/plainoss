@@ -147,15 +147,30 @@ test("--app selects the Gradle project and is not passed to Gradle", () => {
     ),
   );
   assert.ok(
-    wrapperArguments("p", "check", [], "baby-monitor").includes(":ui:jvmTest"),
-  );
-  assert.ok(
     wrapperArguments("p", "check", [], "baby-monitor").includes(
       ":androidApp:testDebugUnitTest",
     ),
   );
   assert.ok(
+    !wrapperArguments("p", "check", [], "baby-monitor").includes(":ui:jvmTest"),
+  );
+  assert.ok(
     wrapperArguments("p", "check", [], "sun-tracker").includes(
+      ":androidApp:testDebugUnitTest",
+    ),
+  );
+  assert.ok(
+    !wrapperArguments("p", "check", [], "sun-tracker").includes(
+      ":ui:testAndroidHostTest",
+    ),
+  );
+  assert.ok(
+    wrapperArguments("p", "check", [], "speedometer").includes(
+      ":androidApp:testDebugUnitTest",
+    ),
+  );
+  assert.ok(
+    !wrapperArguments("p", "check", [], "speedometer").includes(
       ":ui:testAndroidHostTest",
     ),
   );

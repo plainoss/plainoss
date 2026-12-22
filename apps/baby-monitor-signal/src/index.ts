@@ -37,7 +37,7 @@ export { Codes } from "./codes";
 export { Limiter } from "./limits";
 
 const ROOM_PATH =
-  /^\/v1\/rooms\/([^/]+)\/(join|ws|devices|devices\/([^/]+)|devices\/([^/]+)\/approve)$/;
+  /^\/v1\/rooms\/([^/]+)\/(join|ws|devices|push-token|devices\/([^/]+)|devices\/([^/]+)\/approve)$/;
 
 export default {
   async fetch(request, env): Promise<Response> {
@@ -100,6 +100,23 @@ async function route(request: Request, env: Env): Promise<Response> {
     if (action === "devices" && method === "GET") {
       return resultResponse(
         await room.listDevices({ roomId, ...signedHeaders(request) }),
+      );
+    }
+    if (action === "push-token" && method === "POST") {
+      const body = await jsonObject(request);
+      if (typeof body.token !== "string") badRequest("token must be a string");
+      return resultResponse(
+        await room.setPushToken({
+          roomId,
+          token: body.token,
+          sandbox: body.sandbox === true,
+          ...signedBody(body),
+        }),
+      );
+    }
+    if (action === "push-token" && method === "DELETE") {
+      return resultResponse(
+        await room.clearPushToken({ roomId, ...signedHeaders(request) }),
       );
     }
     if (m[4] !== undefined && method === "POST") {

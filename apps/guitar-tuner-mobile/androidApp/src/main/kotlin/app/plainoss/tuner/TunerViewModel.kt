@@ -8,22 +8,26 @@ import app.plainoss.tuner.audio.AndroidAudioInput
 import app.plainoss.tuner.audio.AndroidTonePlayer
 import app.plainoss.tuner.data.DataStoreSettingsStore
 import app.plainoss.tuner.state.TunerController
+import app.plainoss.tuner.state.TunerStore
 
-/** Holds the shared [TunerController] across configuration changes. */
+/** Holds the shared [TunerStore] across configuration changes. */
 class TunerViewModel(app: Application) : AndroidViewModel(app) {
     private val audioManager = app.getSystemService(AudioManager::class.java)
     private val audio = AndroidAudioInput(audioManager)
     private val tones = AndroidTonePlayer(audio.sampleRate)
 
-    val controller = TunerController(
-        audio = audio,
-        tones = tones,
-        store = DataStoreSettingsStore(app),
+    val store = TunerStore(
+        controller = TunerController(
+            audio = audio,
+            tones = tones,
+            store = DataStoreSettingsStore(app),
+            scope = viewModelScope,
+        ),
         scope = viewModelScope,
     )
 
     override fun onCleared() {
-        controller.stopListening()
+        store.close()
         tones.stop()
     }
 }

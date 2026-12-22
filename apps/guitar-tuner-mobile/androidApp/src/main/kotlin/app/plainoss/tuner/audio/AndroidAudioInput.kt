@@ -121,8 +121,18 @@ class AndroidAudioInput(audioManager: AudioManager) : AudioInput {
         private val effects: List<AudioEffect>,
     ) {
         fun close() {
-            if (record.state == AudioRecord.STATE_INITIALIZED) runCatching { record.stop() }
-            effects.forEach { runCatching { it.release() } }
+            if (record.state == AudioRecord.STATE_INITIALIZED) {
+                try {
+                    record.stop()
+                } catch (_: IllegalStateException) {
+                }
+            }
+            effects.forEach {
+                try {
+                    it.release()
+                } catch (_: RuntimeException) {
+                }
+            }
             record.release()
         }
     }
@@ -178,7 +188,12 @@ class AndroidAudioInput(audioManager: AudioManager) : AudioInput {
                 if (runCatching(available).getOrDefault(false).not()) return
                 val effect = runCatching(create).getOrNull() ?: return
                 if (runCatching { effect.setEnabled(false) }.getOrNull() == AudioEffect.SUCCESS) add(effect)
-                else runCatching { effect.release() }
+                else {
+                    try {
+                        effect.release()
+                    } catch (_: RuntimeException) {
+                    }
+                }
             }
             disable(AutomaticGainControl::isAvailable) { AutomaticGainControl.create(sessionId) }
             disable(NoiseSuppressor::isAvailable) { NoiseSuppressor.create(sessionId) }

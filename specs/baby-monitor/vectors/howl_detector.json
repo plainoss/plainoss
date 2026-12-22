@@ -1,0 +1,60 @@
+{
+  "description": "Deterministic HowlGuard attenuation/ramp vectors and HowlDetector constants.",
+  "detectorConstants": {
+    "sampleRate": 16000,
+    "pnprDb": 15.0,
+    "harmonicDb": 12.0,
+    "maxMisses": 8,
+    "minHeldMs": 800,
+    "riseWindowMs": 2000,
+    "riseDb": 6.0,
+    "steadyMs": 1000,
+    "steadyPnprDb": 30.0,
+    "risePnprDb": 22.0,
+    "repeatMs": 1000
+  },
+  "guardSteps": [
+    {
+      "op": "onHowl",
+      "nowMs": 1000,
+      "expectedChanged": true,
+      "expectedCutDb": 12.0,
+      "expectedGain": 0.251189
+    },
+    {
+      "op": "onHowl",
+      "nowMs": 2500,
+      "expectedChanged": false,
+      "expectedCutDb": 12.0,
+      "expectedGain": 0.251189
+    },
+    {
+      "op": "onHowl",
+      "nowMs": 5000,
+      "expectedChanged": true,
+      "expectedCutDb": 18.0,
+      "expectedGain": 0.125893
+    },
+    {
+      "op": "tick",
+      "nowMs": 34000,
+      "expectedChanged": false,
+      "expectedCutDb": 18.0,
+      "expectedGain": 0.125893
+    },
+    {
+      "op": "tick",
+      "nowMs": 40000,
+      "expectedChanged": true,
+      "expectedCutDb": 9.0,
+      "expectedGain": 0.354813
+    },
+    {
+      "op": "tick",
+      "nowMs": 45000,
+      "expectedChanged": true,
+      "expectedCutDb": 0.0,
+      "expectedGain": 1.0
+    }
+  ]
+}

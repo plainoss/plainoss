@@ -5,5 +5,8 @@
 	<!-- Alerts break through Focus. Critical Alerts need Apple's approval; apply later (see the plan). -->
 	<key>com.apple.developer.usernotifications.time-sensitive</key>
 	<true/>
+	<!-- APNs push fallback for parent phones when the WebSocket is suspended or offline. -->
+	<key>aps-environment</key>
+	<string>production</string>
 </dict>
 </plist>

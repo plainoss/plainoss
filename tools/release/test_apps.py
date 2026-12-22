@@ -37,6 +37,10 @@ class AppsTest(unittest.TestCase):
                 self.assertTrue((ROOT / app["project"] / "gradlew").exists())
                 self.assertTrue((ROOT / apps.notes_path()).exists())
                 self.assertTrue(apps.api_base().endswith("/" + app["applicationId"]))
+                settings_gradle = (ROOT / app["project"] / "settings.gradle.kts").read_text()
+                for task in app["gradleChecks"].split():
+                    module = task.rsplit(":", 1)[0]
+                    self.assertIn(f'"{module}"', settings_gradle)
                 gradle = (ROOT / app["project"] / "androidApp/build.gradle.kts").read_text()
                 match = re.search(r"targetSdk\s*=\s*(\d+)", gradle)
                 self.assertIsNotNone(match)
@@ -73,14 +77,18 @@ class AppsTest(unittest.TestCase):
 
     def test_ios_cli_formats_baby_monitor_fields(self):
         checks = [
-            ("baby-monitor", "gradleFlags", "-Pbm.ios=true\n"),
+            ("baby-monitor", "gradleFlags", "\n"),
             ("baby-monitor", "embeddedFrameworks", "WebRTC.framework\n"),
             ("baby-monitor", "needsXcodegen", "true\n"),
             ("baby-monitor", "preBuildScript", "iosApp/scripts/fetch-tflite.sh\n"),
-            ("guitar-tuner", "gradleFlags", "-Ptuner.ios=true\n"),
+            ("baby-monitor", "pureSwift", "true\n"),
+            ("guitar-tuner", "gradleFlags", "\n"),
+            ("guitar-tuner", "xcodeProject", "iosApp/PlainTuner.xcodeproj\n"),
+            ("guitar-tuner", "scheme", "PlainTuner\n"),
             ("ar-ruler", "needsXcodegen", "false\n"),
             ("ar-ruler", "embeddedFrameworks", "\n"),
             ("ar-ruler", "preBuildScript", "\n"),
+            ("guitar-tuner", "pureSwift", "true\n"),
         ]
         for app_name, field, expected in checks:
             with self.subTest(app=app_name, field=field):

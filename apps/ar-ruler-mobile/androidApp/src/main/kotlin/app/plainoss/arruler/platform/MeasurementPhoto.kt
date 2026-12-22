@@ -23,11 +23,10 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import app.plainoss.arruler.ar.ArController
 import app.plainoss.arruler.core.*
-import app.plainoss.arruler.resources.*
+import app.plainoss.arruler.R
 import app.plainoss.arruler.ui.drawMeasurement
 import app.plainoss.arruler.ui.labelRes
-import org.jetbrains.compose.resources.getPluralString
-import org.jetbrains.compose.resources.getString
+
 import kotlin.math.roundToInt
 
 /** Convert GL's bottom-up RGBA buffer, then draw exactly the same geometry as the live overlay. */
@@ -40,15 +39,15 @@ internal suspend fun measurementPhoto(
     val frame = capture.frame
     // Strings are resolved before the bitmap exists, so a failed lookup leaks nothing.
     val segmentTexts = measuredSegments(record.mode, record.points).associate { segment ->
-        segment.startIndex to getString(Res.string.measure_segment_label,
+        segment.startIndex to context.getString(R.string.measure_segment_label,
             "${segment.startIndex + 1}", "${segment.endIndex + 1}", formatDistance(segment.length, record.unit))
     }
     val summary = when {
         record.mode == MeasurementMode.DISTANCE && record.points.size > 2 -> (record.points.size / 2).let {
-            getPluralString(Res.plurals.measure_distance_count, it, it.toString())
+            context.resources.getQuantityString(R.plurals.measure_distance_count, it, it.toString())
         }
-        record.mode == MeasurementMode.PATH -> getString(Res.string.measure_photo_path_total, record.formatted)
-        else -> getString(Res.string.measure_photo_summary, getString(record.mode.labelRes), record.formatted)
+        record.mode == MeasurementMode.PATH -> context.getString(R.string.measure_photo_path_total, record.formatted)
+        else -> context.getString(R.string.measure_photo_summary, context.getString(record.mode.labelRes), record.formatted)
     }
     val scale = minOf(1f, 1600f / maxOf(frame.width, frame.height))
     val width = (frame.width * scale).roundToInt().coerceAtLeast(1)

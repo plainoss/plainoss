@@ -1,21 +1,16 @@
 import AVFoundation
-import BabyMonitorKit
 import CoreGraphics
 import CoreVideo
 import LiveKitWebRTC
-import UIKit
 
-/**
- * The nursery camera as one WebRTC video source shared by every call (and the local preview). It runs only while
- * someone uses it, and never in the background (iOS doesn't allow it): it stops when the app leaves and starts
- * again when it returns, if still wanted. The simulator has no camera, so it gets a moving test pattern instead.
- *
- * It films with the back or the front wide camera ([setFacing]; switching restarts capture on the other camera at
- * once, same video source, so calls and the preview carry on). The flashlight ([Torch]) is independent of capture,
- * but starting or stopping a capture session can reset it, so it is re-applied after each start and stop.
- *
- * Main thread only.
- */
+struct CameraCapabilities: Equatable, Sendable {
+    let hasBack: Bool
+    let hasFront: Bool
+    let hasTorch: Bool
+}
+
+/// Shared nursery camera video source (`LKRTCCameraVideoCapturer` on device, `TestPatternCapturer` on simulator).
+@MainActor
 final class CameraSource {
     static let width: Int32 = 640
     static let height: Int32 = 480
@@ -27,12 +22,9 @@ final class CameraSource {
     private(set) var users = 0
     private var suspended = false
     private(set) var front = false
-    /** A start or stop is under way; [update] runs again when it finishes. */
     private var busy = false
-    /** What capture is actually doing (as opposed to what's wanted). */
     private var capturing = false
     private var capturingFront = false
-    /** Whether the flashlight should be on; re-applied whenever capture starts or stops. */
     var torchWanted: () -> Bool = { false }
 
     init(factory: LKRTCPeerConnectionFactory) {
@@ -59,11 +51,10 @@ final class CameraSource {
         update()
     }
 
-    /** Films with the front (true) or back camera from now on; switches at once if capturing. */
     func setFacing(front: Bool) {
         guard front != self.front else { return }
         self.front = front
-        Log.camera.info("Camera facing \(front ? "front" : "back", privacy: .public)")
+        AppLog.app.info("Camera facing \(front ? "front" : "back", privacy: .public)")
         update()
     }
 
@@ -73,18 +64,12 @@ final class CameraSource {
         update()
     }
 
-    /**
-     * Brings the camera to what's wanted now, one step at a time. Starting and stopping capture finish later, on
-     * AVFoundation's queue; while one is under way ([busy]) nothing else is started, and when it finishes this runs
-     * again. Quick on/off/on taps or a flip during a start therefore always settle on the latest wish, and capture is
-     * never started on a session that's still stopping (which left the camera stuck and the parent's video blank).
-     */
     private func update() {
         guard !busy else { return }
         let want = users > 0 && !suspended
         if want && capturing && capturingFront != front {
-            stop() // flip: stop first, the next update starts the other camera
-            if !busy { update() } // the test pattern stops at once: start the other side now
+            stop()
+            if !busy { update() }
         } else if want && !capturing {
             start()
         } else if !want && capturing {
@@ -106,38 +91,43 @@ final class CameraSource {
         }
         guard let camera = capturer as? LKRTCCameraVideoCapturer else { return }
         guard AVCaptureDevice.authorizationStatus(for: .video) == .authorized else {
-            Log.camera.error("Camera not authorised")
+            AppLog.app.error("Camera not authorised")
             return
         }
         guard let device = Self.pickDevice(front: front), let format = Self.pickFormat(device) else {
-            Log.camera.error("No usable camera")
+            AppLog.app.error("No usable camera")
             return
         }
         let fps = Self.frameRate(for: format)
-        // Scale to about 640 px on the long side keeping the camera's own shape: a fixed 640×480 would make WebRTC
-        // crop 16:9 formats to 4:3 (the sides of the cot went missing on iPads and front cameras).
         let dims = CMVideoFormatDescriptionGetDimensions(format.formatDescription)
         let long = max(Int32(1), max(dims.width, dims.height))
         let scale = min(1, Double(Self.width) / Double(long))
         videoSource.adaptOutputFormat(
-            toWidth: Int32((Double(dims.width) * scale).rounded()), height: Int32((Double(dims.height) * scale).rounded()),
+            toWidth: Int32((Double(dims.width) * scale).rounded()),
+            height: Int32((Double(dims.height) * scale).rounded()),
             fps: Int32(fps)
         )
         busy = true
         capturing = true
         capturingFront = front
+        let deviceID = device.uniqueID
         camera.startCapture(with: device, format: format, fps: fps) { [weak self] error in
-            if let error { Log.camera.error("Camera start failed: \(error.localizedDescription)") }
-            else { Self.tuneForLowLight(device) }
-            // After a failure (camera busy in another app, say) wait a little before trying again.
-            DispatchQueue.main.asyncAfter(deadline: .now() + (error == nil ? 0 : 2)) {
+            if let error {
+                AppLog.app.error("Camera start failed: \(error.localizedDescription, privacy: .public)")
+            }
+            Task { @MainActor in
+                if error == nil, let captured = AVCaptureDevice(uniqueID: deviceID) {
+                    Self.tuneForLowLight(captured)
+                }
+                if error != nil {
+                    try? await Task.sleep(for: .seconds(2))
+                }
                 guard let self else { return }
                 if error != nil { self.capturing = false }
                 self.reapplyTorch()
                 self.finished()
             }
         }
-        Log.camera.info("Camera on (\(device.position == .front ? "front" : "back", privacy: .public))")
     }
 
     private func stop() {
@@ -147,14 +137,13 @@ final class CameraSource {
         } else if let camera = capturer as? LKRTCCameraVideoCapturer {
             busy = true
             camera.stopCapture { [weak self] in
-                DispatchQueue.main.async {
+                Task { @MainActor in
                     guard let self else { return }
                     self.capturing = false
                     self.reapplyTorch()
                     self.finished()
                 }
             }
-            Log.camera.info("Camera off")
         }
     }
 
@@ -162,7 +151,6 @@ final class CameraSource {
         Torch.set(torchWanted())
     }
 
-    /** The wide camera on the wanted side (by default the back: the phone usually leans facing the cot). */
     private static func pickDevice(front: Bool) -> AVCaptureDevice? {
         let position: AVCaptureDevice.Position = front ? .front : .back
         let devices = LKRTCCameraVideoCapturer.captureDevices()
@@ -170,28 +158,30 @@ final class CameraSource {
             ?? devices.first { $0.position == position } ?? devices.first
     }
 
-    /** What this device can film with. The simulator pretends to have both cameras (the test pattern) but no torch. */
-    static func info() -> CameraInfo {
+    static func info() -> CameraCapabilities {
         #if targetEnvironment(simulator)
-        return CameraInfo(hasBack: true, hasFront: true, hasTorch: false)
+        return CameraCapabilities(hasBack: true, hasFront: true, hasTorch: false)
         #else
         let devices = AVCaptureDevice.DiscoverySession(
-            deviceTypes: [.builtInWideAngleCamera], mediaType: .video, position: .unspecified
+            deviceTypes: [.builtInWideAngleCamera],
+            mediaType: .video,
+            position: .unspecified
         ).devices
         let back = devices.first { $0.position == .back }
-        return CameraInfo(hasBack: back != nil, hasFront: devices.contains { $0.position == .front },
-                          hasTorch: back?.hasTorch ?? false)
+        return CameraCapabilities(
+            hasBack: back != nil,
+            hasFront: devices.contains { $0.position == .front },
+            hasTorch: back?.hasTorch ?? false
+        )
         #endif
     }
 
-    /**
-     * The format closest to 640×480 that can run at our frame rate. Some cameras (the iPad's front camera) have
-     * small formats that only run at fixed higher rates; asking those for 15 fps makes AVFoundation throw.
-     */
     private static func pickFormat(_ device: AVCaptureDevice) -> AVCaptureDevice.Format? {
         let target = Int(width) * Int(height)
         let formats = LKRTCCameraVideoCapturer.supportedFormats(for: device)
-        let usable = formats.filter { f in f.videoSupportedFrameRateRanges.contains { $0.minFrameRate <= Double(fps) && Double(fps) <= $0.maxFrameRate } }
+        let usable = formats.filter { f in
+            f.videoSupportedFrameRateRanges.contains { $0.minFrameRate <= Double(fps) && Double(fps) <= $0.maxFrameRate }
+        }
         let candidates = usable.isEmpty ? formats : usable
         let fourThree = candidates.filter { f in
             let d = CMVideoFormatDescriptionGetDimensions(f.formatDescription)
@@ -204,17 +194,14 @@ final class CameraSource {
         }
     }
 
-    /** Our frame rate, moved into a range the format supports (never a rate AVFoundation would reject). */
     static func frameRate(for format: AVCaptureDevice.Format) -> Int {
         let ranges = format.videoSupportedFrameRateRanges
         if ranges.contains(where: { $0.minFrameRate <= Double(fps) && Double(fps) <= $0.maxFrameRate }) { return fps }
-        // No range holds 15 fps: the nearest supported whole rate.
         let candidates = ranges.flatMap { [Int($0.minFrameRate.rounded(.up)), Int($0.maxFrameRate.rounded(.down))] }
             .filter { r in ranges.contains { Double(r) >= $0.minFrameRate && Double(r) <= $0.maxFrameRate } }
         return candidates.min { abs($0 - fps) < abs($1 - fps) } ?? fps
     }
 
-    /** Dark nurseries: let auto exposure use long exposures and boost low light where the camera can. */
     private static func tuneForLowLight(_ device: AVCaptureDevice) {
         do {
             try device.lockForConfiguration()
@@ -222,15 +209,11 @@ final class CameraSource {
             if device.isExposureModeSupported(.continuousAutoExposure) { device.exposureMode = .continuousAutoExposure }
             device.unlockForConfiguration()
         } catch {
-            Log.camera.error("Camera configuration failed: \(error.localizedDescription)")
+            AppLog.app.error("Camera configuration failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 }
 
-/**
- * The flashlight: the back camera's torch, at half brightness (enough to see the cot, less heat and battery over a
- * night than full power). Works whether or not the camera runs.
- */
 enum Torch {
     static let level: Float = 0.5
 
@@ -248,15 +231,14 @@ enum Torch {
             } else {
                 device.torchMode = .off
             }
-            Log.camera.info("Torch \(on)")
         } catch {
-            Log.camera.error("Torch failed: \(error.localizedDescription)")
+            AppLog.app.error("Torch failed: \(error.localizedDescription, privacy: .public)")
         }
         #endif
     }
 }
 
-/** What [WebRtcMedia.localPreviewHandle] returns: the camera, running while a video view shows it. */
+@MainActor
 final class CameraPreviewHandle: NSObject {
     let camera: CameraSource
     private(set) lazy var track: LKRTCVideoTrack = camera.makeTrack()
@@ -266,11 +248,8 @@ final class CameraPreviewHandle: NSObject {
     }
 }
 
-/**
- * Simulator stand-in for the camera: a moving test pattern (colour bars, a sweeping moon and a clock), so the
- * whole video path, from capture to the parent's screen, can be tested without hardware.
- */
-final class TestPatternCapturer: LKRTCVideoCapturer {
+/// Simulator stand-in emitting a sweeping moon test pattern so the video path works without camera hardware.
+final class TestPatternCapturer: LKRTCVideoCapturer, @unchecked Sendable {
     private let queue = DispatchQueue(label: "app.plainoss.babymonitor.testpattern")
     private var timer: DispatchSourceTimer?
     private var pool: CVPixelBufferPool?
@@ -321,10 +300,15 @@ final class TestPatternCapturer: LKRTCVideoCapturer {
         CVPixelBufferLockBaseAddress(buffer, [])
         defer { CVPixelBufferUnlockBaseAddress(buffer, []) }
         guard let base = CVPixelBufferGetBaseAddress(buffer),
-              let ctx = CGContext(data: base, width: width, height: height, bitsPerComponent: 8,
-                                  bytesPerRow: CVPixelBufferGetBytesPerRow(buffer), space: CGColorSpaceCreateDeviceRGB(),
-                                  bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)
-        else { return }
+              let ctx = CGContext(
+                  data: base,
+                  width: width,
+                  height: height,
+                  bitsPerComponent: 8,
+                  bytesPerRow: CVPixelBufferGetBytesPerRow(buffer),
+                  space: CGColorSpaceCreateDeviceRGB(),
+                  bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
+              ) else { return }
         let w = CGFloat(width), h = CGFloat(height)
         let bars: [UInt32] = [0x14152E, 0x2B2D58, 0xF4B968, 0x8FD9B4, 0xFF8F7A, 0xA6A3C2, 0xF2EDE4]
         let barWidth = w / CGFloat(bars.count)
@@ -334,7 +318,6 @@ final class TestPatternCapturer: LKRTCVideoCapturer {
         }
         ctx.setFillColor(Self.color(0x14152E))
         ctx.fill(CGRect(x: 0, y: h * 0.25, width: w, height: h * 0.75))
-        // A moon sweeping across, so motion (and freezes) are obvious.
         let t = CGFloat(frameIndex % 150) / 150
         let r = h * 0.12
         let cx = r + (w - 2 * r) * t
@@ -342,14 +325,14 @@ final class TestPatternCapturer: LKRTCVideoCapturer {
         ctx.fillEllipse(in: CGRect(x: cx - r, y: h * 0.55 - r, width: 2 * r, height: 2 * r))
         ctx.setFillColor(Self.color(0x14152E))
         ctx.fillEllipse(in: CGRect(x: cx - r * 0.45, y: h * 0.55 - r * 0.7, width: 1.6 * r, height: 1.6 * r))
-        // Frame counter as a row of bits (no text rendering needed).
-        for bit in 0..<16 {
-            ctx.setFillColor(Self.color(frameIndex & (1 << bit) != 0 ? 0xF2EDE4 : 0x2B2D58))
-            ctx.fill(CGRect(x: 16 + CGFloat(bit) * 18, y: h - 32, width: 14, height: 14))
-        }
     }
 
     private static func color(_ hex: UInt32) -> CGColor {
-        CGColor(red: CGFloat((hex >> 16) & 0xff) / 255, green: CGFloat((hex >> 8) & 0xff) / 255, blue: CGFloat(hex & 0xff) / 255, alpha: 1)
+        CGColor(
+            red: CGFloat((hex >> 16) & 0xFF) / 255,
+            green: CGFloat((hex >> 8) & 0xFF) / 255,
+            blue: CGFloat(hex & 0xFF) / 255,
+            alpha: 1
+        )
     }
 }

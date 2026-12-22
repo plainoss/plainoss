@@ -1,0 +1,2081 @@
+{
+  "locale": "en",
+  "entries": {
+    "app_name": {
+      "kind": "string",
+      "common": "Baby Monitor",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "channel_alerts": {
+      "kind": "string",
+      "common": "Alerts",
+      "platforms": ["android"],
+      "androidFile": "strings.xml"
+    },
+    "channel_alerts_description": {
+      "kind": "string",
+      "common": "Noise in the nursery, lost connection and low battery",
+      "platforms": ["android"],
+      "androidFile": "strings.xml"
+    },
+    "channel_status": {
+      "kind": "string",
+      "common": "Monitoring",
+      "platforms": ["android"],
+      "androidFile": "strings.xml"
+    },
+    "channel_status_description": {
+      "kind": "string",
+      "common": "Shown while this phone is monitoring",
+      "platforms": ["android"],
+      "androidFile": "strings.xml"
+    },
+    "notification_stopped_title": {
+      "kind": "string",
+      "common": "Monitoring stopped",
+      "platforms": ["android"],
+      "androidFile": "strings.xml"
+    },
+    "notification_stopped_text": {
+      "kind": "string",
+      "platforms": ["android"],
+      "androidFile": "strings.xml",
+      "android": "Android ended it in the background. Tap to resume."
+    },
+    "stop_confirm_title": {
+      "kind": "string",
+      "common": "Stop monitoring?",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "stop_confirm_text": {
+      "kind": "string",
+      "common": "The parent phones will no longer hear the nursery.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "stop_confirm_text_parent": {
+      "kind": "string",
+      "common": "This phone disconnects. The baby phone keeps listening unless you stop it too.",
+      "platforms": ["android"],
+      "androidFile": "strings.xml"
+    },
+    "stop_confirm_yes": {
+      "kind": "string",
+      "common": "Stop",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "stop_confirm_no": {
+      "kind": "string",
+      "common": "Keep listening",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "role_title": {
+      "kind": "string",
+      "common": "Which phone is this?",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "role_subtitle": {
+      "kind": "string",
+      "common": "Use two phones: one stays with your baby, one stays with you. An old phone works well in the nursery.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "role_nursery_hint": {
+      "kind": "string",
+      "common": "Listens in the nursery",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "role_parent_hint": {
+      "kind": "string",
+      "common": "Hears baby, gets alerts",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "role_privacy": {
+      "kind": "string",
+      "common": "No account. Nothing is recorded or stored on a server.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "perm_mic_title": {
+      "kind": "string",
+      "common": "Let it listen",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "perm_mic_body": {
+      "kind": "string",
+      "common": "The baby phone needs the microphone to hear your baby. Sound goes straight to your phone, encrypted, and is never recorded.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "perm_camera_title": {
+      "kind": "string",
+      "common": "Video when you want it",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "perm_camera_body": {
+      "kind": "string",
+      "common": "Allow the camera so you can look in from your phone. The camera is only on while you watch.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "perm_allow": {
+      "kind": "string",
+      "common": "Allow",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "perm_skip": {
+      "kind": "string",
+      "common": "Not now",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "perm_denied": {
+      "kind": "string",
+      "common": "Permission is off. You can turn it on in Settings.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "perm_open_settings": {
+      "kind": "string",
+      "common": "Open Settings",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "perm_battery_title": {
+      "kind": "string",
+      "common": "Keep it running all night",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "perm_battery_body": {
+      "kind": "string",
+      "common": "Let Baby Monitor run without battery limits, so your phone doesn't pause it while you sleep.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "pair_show_title": {
+      "kind": "string",
+      "common": "Scan this with your phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "pair_show_body": {
+      "kind": "string",
+      "common": "On your phone, open Baby Monitor and choose “Parent phone”.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "pair_or_code": {
+      "kind": "string",
+      "common": "or type this code",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "pair_waiting": {
+      "kind": "string",
+      "common": "Waiting for your phone…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "pair_preparing": {
+      "kind": "string",
+      "common": "Getting a code…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "pair_failed_network": {
+      "kind": "string",
+      "common": "Can't reach the pairing service. Check the internet connection on this phone.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "pair_failed_generic": {
+      "kind": "string",
+      "common": "Something went wrong while pairing.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "pair_retry": {
+      "kind": "string",
+      "common": "Try again",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "scan_title": {
+      "kind": "string",
+      "common": "Point at the baby phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "scan_body": {
+      "kind": "string",
+      "common": "Open Baby Monitor on the baby phone and choose “Baby phone” to see its QR code.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "scan_type_code": {
+      "kind": "string",
+      "common": "Type the code instead",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "scan_need_camera": {
+      "kind": "string",
+      "common": "Allow the camera to scan the code, or type the 6-digit code instead.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "code_title": {
+      "kind": "string",
+      "common": "Enter the code",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "code_body": {
+      "kind": "string",
+      "common": "On the baby phone, tap “Show a code instead” under the QR code.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "code_scan_instead": {
+      "kind": "string",
+      "common": "Scan instead",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "code_delete": {
+      "kind": "string",
+      "common": "Delete",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "joining": {
+      "kind": "string",
+      "common": "Pairing…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "err_code_wrong": {
+      "kind": "string",
+      "common": "That code doesn't match. Check the baby phone.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "err_code_expired": {
+      "kind": "string",
+      "common": "That code has expired. The baby phone shows a new one.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "err_rate_limited": {
+      "kind": "string",
+      "common": "Too many tries. Wait a few minutes and try again.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "err_room_full": {
+      "kind": "string",
+      "common": "This baby phone is already paired with five phones. Unpair one first.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "err_not_code": {
+      "kind": "string",
+      "common": "That's not a Baby Monitor code.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "err_network": {
+      "kind": "string",
+      "common": "No connection. Check the internet and try again.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "paired_title": {
+      "kind": "string",
+      "common": "Paired",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "paired_nursery_body": {
+      "kind": "string",
+      "common": "Your phone is paired. These phones will find each other every night from now on, at home or away.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "paired_with": {
+      "kind": "string",
+      "common": "Paired with %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "paired_parent_body": {
+      "kind": "string",
+      "common": "These phones will find each other every night from now on, at home or away.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "baby_name_label": {
+      "kind": "string",
+      "common": "Baby's name (optional)",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "baby_default": {
+      "kind": "string",
+      "common": "your baby",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "setup_tips_title": {
+      "kind": "string",
+      "common": "Before the first night",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "tip_place": {
+      "kind": "string",
+      "common": "Put the baby phone at least 1 m from the cot, out of reach, cable included.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "tip_power": {
+      "kind": "string",
+      "common": "Plug it in. Listening all night uses about a third of a battery.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "tip_test": {
+      "kind": "string",
+      "common": "Play a test alert on it and check that your phone alerts you.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "test_alert": {
+      "kind": "string",
+      "common": "Play a test alert",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "test_alert_sent": {
+      "kind": "string",
+      "common": "Test alert sent to your phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "start_listening": {
+      "kind": "string",
+      "common": "Start listening",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "stop_listening": {
+      "kind": "string",
+      "common": "Stop listening",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "not_medical": {
+      "kind": "string",
+      "common": "Not a medical device. It doesn't monitor breathing and doesn't replace safe sleep practice.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "home_nursery_title": {
+      "kind": "string",
+      "common": "Baby phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "home_nursery_body": {
+      "kind": "string",
+      "common": "Start before you leave the room. The screen goes dark and keeps listening.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "add_parent_phone": {
+      "kind": "string",
+      "common": "Add another phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "settings": {
+      "kind": "string",
+      "common": "Settings",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_listening": {
+      "kind": "string",
+      "common": "Listening",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_hold_to_stop": {
+      "kind": "string",
+      "common": "Hold to stop",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_connecting": {
+      "kind": "string",
+      "common": "Connecting to the internet…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_camera_on": {
+      "kind": "string",
+      "common": "Camera on · someone is watching",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_parent_talking": {
+      "kind": "string",
+      "common": "Parent is talking",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_no_mic": {
+      "kind": "string",
+      "common": "The microphone isn't available. Allow it in Settings, then start again.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_no_detection": {
+      "kind": "string",
+      "common": "Sound detection couldn't start on this phone, so parents get no alerts. Restart the app.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_unpaired": {
+      "kind": "string",
+      "common": "This phone was unpaired. Pair again to keep monitoring.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_battery": {
+      "kind": "string",
+      "common": "%1$d% battery",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_battery_charging": {
+      "kind": "string",
+      "common": "%1$d% · charging",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_plug_in": {
+      "kind": "string",
+      "common": "Plug in for the night",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "state_quiet": {
+      "kind": "string",
+      "common": "Quiet",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "state_stirring": {
+      "kind": "string",
+      "common": "Stirring",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "state_crying": {
+      "kind": "string",
+      "common": "Crying",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "state_baby": {
+      "kind": "string",
+      "common": "Making sounds",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "state_sound": {
+      "kind": "string",
+      "common": "Sound in the room",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "for_duration": {
+      "kind": "string",
+      "common": "for %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "sound_off_until_needed": {
+      "kind": "string",
+      "common": "sound off until it matters",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "hearing_now": {
+      "kind": "string",
+      "common": "you're hearing the nursery",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "hero_sound_off": {
+      "kind": "string",
+      "common": "sound off here",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "mode_alerts": {
+      "kind": "string",
+      "common": "Alerts: %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "mode_live": {
+      "kind": "string",
+      "common": "Play all sounds",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "act_watch": {
+      "kind": "string",
+      "common": "Watch",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "act_talk": {
+      "kind": "string",
+      "common": "Talk",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "act_glow": {
+      "kind": "string",
+      "common": "Light",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "alert_me_for": {
+      "kind": "string",
+      "common": "Alert me for",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "am_crying": {
+      "kind": "string",
+      "common": "Crying",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "am_crying_body": {
+      "kind": "string",
+      "common": "Only when your baby cries. Other noises, including whimpering and babbling, don't wake you.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "am_baby": {
+      "kind": "string",
+      "common": "Baby sounds",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "am_baby_body": {
+      "kind": "string",
+      "common": "Crying, whimpering, babbling, laughing or calling out. Not other noises.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "am_sound": {
+      "kind": "string",
+      "common": "Any sound",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "am_sound_body": {
+      "kind": "string",
+      "common": "Anything clearly louder than the room usually is. A fan or white noise doesn't count.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "hears_now": {
+      "kind": "string",
+      "common": "Hears: %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "hears_quiet": {
+      "kind": "string",
+      "common": "quiet room",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "hears_crying": {
+      "kind": "string",
+      "common": "crying",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "hears_baby": {
+      "kind": "string",
+      "common": "baby sounds",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "hears_talking": {
+      "kind": "string",
+      "common": "talking",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "hears_music": {
+      "kind": "string",
+      "common": "music or singing",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "hears_breathing": {
+      "kind": "string",
+      "common": "breathing or snoring",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "hears_coughing": {
+      "kind": "string",
+      "common": "coughing or sneezing",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "hears_noise": {
+      "kind": "string",
+      "common": "other sounds",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "hears_detail_title": {
+      "kind": "string",
+      "common": "What the nursery hears",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "hears_detail_open": {
+      "kind": "string",
+      "common": "Details",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "hears_detail_waiting": {
+      "kind": "string",
+      "common": "Waiting for the baby phone…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "hears_detail_note": {
+      "kind": "string",
+      "common": "Sound names are detected automatically and shown in English.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "percent": {
+      "kind": "string",
+      "common": "%1$d%",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "tonight": {
+      "kind": "string",
+      "common": "Tonight",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "started_monitoring": {
+      "kind": "string",
+      "common": "Started monitoring",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_battery_short": {
+      "kind": "string",
+      "common": "Baby phone %1$d%",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_battery_low": {
+      "kind": "string",
+      "common": "Baby phone battery low: %1$d%. Plug it in.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "mic_needed_to_talk": {
+      "kind": "string",
+      "common": "Allow the microphone to talk to your baby.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "stop": {
+      "kind": "string",
+      "common": "Stop",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "cancel": {
+      "kind": "string",
+      "common": "Cancel",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "security_problem": {
+      "kind": "string",
+      "common": "The baby phone's identity couldn't be verified, so this phone didn't connect. Unpair and pair again.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "unpaired_body": {
+      "kind": "string",
+      "common": "The baby phone was unpaired. Pair again to keep monitoring.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "pair_again": {
+      "kind": "string",
+      "common": "Pair again",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "video_live": {
+      "kind": "string",
+      "common": "LIVE",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "video_starting": {
+      "kind": "string",
+      "common": "Turning on the camera…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "video_no_camera": {
+      "kind": "string",
+      "common": "The baby phone has no camera access.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "video_full": {
+      "kind": "string",
+      "common": "Full screen",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "video_exit_full": {
+      "kind": "string",
+      "common": "Exit full screen",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "video_close": {
+      "kind": "string",
+      "common": "Stop video",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "video_pin": {
+      "kind": "string",
+      "common": "Keep on",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "video_auto_off": {
+      "kind": "string",
+      "common": "Off in %1$d min",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "alert_crying": {
+      "kind": "string",
+      "common": "%1$s is crying",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "alert_baby": {
+      "kind": "string",
+      "common": "%1$s is making sounds",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "alert_sound": {
+      "kind": "string",
+      "common": "Sound in the nursery",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "alert_test": {
+      "kind": "string",
+      "common": "Test alert",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "alert_for": {
+      "kind": "string",
+      "common": "for %1$s · you're hearing the nursery",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "alert_going": {
+      "kind": "string",
+      "common": "I'm going",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "alert_snooze": {
+      "kind": "string",
+      "common": "Pause alerts 5 min",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "alert_body": {
+      "kind": "string",
+      "common": "Tap to open",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "lost_title": {
+      "kind": "string",
+      "common": "Can't reach the baby phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "lost_body": {
+      "kind": "string",
+      "common": "Check its Wi‑Fi and power. Monitoring resumes when it's back.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "low_battery_title": {
+      "kind": "string",
+      "common": "Baby phone battery low",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "low_battery_body": {
+      "kind": "string",
+      "common": "%1$d% left. Plug it in to keep monitoring.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "done": {
+      "kind": "string",
+      "common": "Done",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ev_cry": {
+      "kind": "string",
+      "common": "Crying",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ev_baby": {
+      "kind": "string",
+      "common": "Baby sounds",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ev_sound": {
+      "kind": "string",
+      "common": "Sound",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ev_lost": {
+      "kind": "string",
+      "common": "Connection lost",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ev_video": {
+      "kind": "string",
+      "common": "Watched video",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ev_going": {
+      "kind": "string",
+      "common": "You went in",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_alerts": {
+      "kind": "string",
+      "common": "Alerts",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_alert_style": {
+      "kind": "string",
+      "common": "Alert sound",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_alert_loud": {
+      "kind": "string",
+      "common": "Loud alarm",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_alert_gentle": {
+      "kind": "string",
+      "common": "Gentle chime",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_test_alarm": {
+      "kind": "string",
+      "common": "Test the alarm",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_test_gentle": {
+      "kind": "string",
+      "common": "Test the chime",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_minutes": {
+      "kind": "string",
+      "common": "%1$d min",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_video": {
+      "kind": "string",
+      "common": "Video",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_video_auto_off": {
+      "kind": "string",
+      "common": "Turn video off after",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_display": {
+      "kind": "string",
+      "common": "Display",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_night_mode": {
+      "kind": "string",
+      "common": "Night colours",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_show_hears": {
+      "kind": "string",
+      "common": "Show what the nursery hears",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_show_hears_body": {
+      "kind": "string",
+      "common": "A sound label on the monitor. Tap it for details. Only runs while the monitor is open.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_night_auto": {
+      "kind": "string",
+      "common": "Automatic",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_night_on": {
+      "kind": "string",
+      "common": "Always",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_night_off": {
+      "kind": "string",
+      "common": "Off",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_unpair_nursery": {
+      "kind": "string",
+      "common": "Unpair all phones",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_unpair_confirm": {
+      "kind": "string",
+      "common": "Unpair? You'll need to scan a code again to monitor.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_about": {
+      "kind": "string",
+      "common": "About",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_privacy": {
+      "kind": "string",
+      "common": "Privacy: no account, no ads, no analytics. Sound and video go directly between your phones, encrypted. A small relay service only helps the phones find each other.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_safety": {
+      "kind": "string",
+      "common": "Not a medical device. It doesn't monitor breathing or prevent SIDS. Keep the phone and its cable out of your baby's reach.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_reliability": {
+      "kind": "string",
+      "common": "Reliability check",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_battery_ok": {
+      "kind": "string",
+      "common": "Battery limits: off",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_battery_limited": {
+      "kind": "string",
+      "common": "Battery limits may pause monitoring",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_fix": {
+      "kind": "string",
+      "common": "Fix",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "back": {
+      "kind": "string",
+      "common": "Back",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "shot_pair": {
+      "kind": "string",
+      "common": "Pair two phones in seconds",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "shot_quiet": {
+      "kind": "string",
+      "common": "Sleep. It listens for you.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "shot_alert": {
+      "kind": "string",
+      "common": "Know the moment your baby wakes",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "shot_video": {
+      "kind": "string",
+      "common": "Look in, only when you want",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "shot_private": {
+      "kind": "string",
+      "common": "Free. No account. Nothing recorded.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "conn_offline_title": {
+      "kind": "string",
+      "common": "This phone is offline",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "conn_offline_body": {
+      "kind": "string",
+      "common": "Turn on Wi‑Fi or mobile data. Alerts can't reach you until then.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "stop_short": {
+      "kind": "string",
+      "common": "Stop",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_connecting_hint": {
+      "kind": "string",
+      "common": "Still listening. Alerts go out as soon as the internet is back.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_no_parent": {
+      "kind": "string",
+      "common": "No parent connected",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_no_parent_hint": {
+      "kind": "string",
+      "common": "Open Baby Monitor on your parent phone and tap Connect.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "light_title": {
+      "kind": "string",
+      "common": "Light in the nursery",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "light_off": {
+      "kind": "string",
+      "common": "Off",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "light_soft": {
+      "kind": "string",
+      "common": "Soft",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "light_bright": {
+      "kind": "string",
+      "common": "Bright",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "light_torch": {
+      "kind": "string",
+      "common": "Flashlight",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "light_torch_hint": {
+      "kind": "string",
+      "common": "The flashlight is very bright and turns itself off after 2 minutes.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "video_flip": {
+      "kind": "string",
+      "common": "Switch camera",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "camera_check": {
+      "kind": "string",
+      "common": "Check camera",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "camera_check_hint": {
+      "kind": "string",
+      "common": "Lean the phone so the whole cot is in the picture.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "camera_check_front": {
+      "kind": "string",
+      "common": "Front camera",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "camera_check_no_permission": {
+      "kind": "string",
+      "common": "Allow the camera to check the picture.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "talk_connecting": {
+      "kind": "string",
+      "common": "Connecting to the baby phone… keep holding",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "talk_live": {
+      "kind": "string",
+      "common": "Your voice plays on the baby phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "listen_volume": {
+      "kind": "string",
+      "common": "Volume",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "alert_buttons_hint": {
+      "kind": "string",
+      "common": "I'm going: stops the alarm and mutes the sound here for 10 min. Pause: no alarms for 5 min, then alerts are back on.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "sound_mute": {
+      "kind": "string",
+      "common": "Mute",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "sound_unmute": {
+      "kind": "string",
+      "common": "Unmute",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "sound_lowered_howl": {
+      "kind": "string",
+      "common": "Turned down: the phones were howling",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "sound_restore": {
+      "kind": "string",
+      "common": "Back up",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "sound_alert_playing": {
+      "kind": "string",
+      "common": "Playing because of the alert",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "sound_alert_stop": {
+      "kind": "string",
+      "common": "Turn off",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "sound_muted": {
+      "kind": "string",
+      "common": "Sound off here · alarms stay on",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "night_colours": {
+      "kind": "string",
+      "common": "Night colours",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "hero_not_hearing": {
+      "kind": "string",
+      "common": "Not hearing",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "last_heard_at": {
+      "kind": "string",
+      "common": "Last heard at %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "conn_label_this": {
+      "kind": "string",
+      "common": "This phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "alarm_again_at": {
+      "kind": "string",
+      "common": "Alarm again at %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "now_in_nursery": {
+      "kind": "string",
+      "common": "In the nursery now",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "sending": {
+      "kind": "string",
+      "common": "Sending…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "light_turn_off": {
+      "kind": "string",
+      "common": "Turn off",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "light_torch_left": {
+      "kind": "string",
+      "common": "Flashlight · off in %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "light_hold": {
+      "kind": "string",
+      "common": "hold",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "light_torch_hold_hint": {
+      "kind": "string",
+      "common": "Hold to turn on the flashlight",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_quiet_named": {
+      "kind": "string",
+      "common": "%1$s · all quiet",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_quiet": {
+      "kind": "string",
+      "common": "All quiet in the nursery",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_stirring": {
+      "kind": "string",
+      "common": "Some sound in the nursery",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_reconnecting_text": {
+      "kind": "string",
+      "common": "The alarm sounds when the timer runs out, unless it's back",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_lost_since": {
+      "kind": "string",
+      "common": "Since %1$s · check its Wi‑Fi and power",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_alert_hearing": {
+      "kind": "string",
+      "common": "You're hearing the nursery",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_going": {
+      "kind": "string",
+      "common": "On your way · sound off here until %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_quiet_since": {
+      "kind": "string",
+      "common": "Quiet since %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_muted_until": {
+      "kind": "string",
+      "common": "Sound muted here until %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_paused_until": {
+      "kind": "string",
+      "common": "Alerts paused until %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_live": {
+      "kind": "string",
+      "common": "Audio live",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_watching": {
+      "kind": "string",
+      "common": "Watching the camera",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_battery_charging": {
+      "kind": "string",
+      "common": "Baby phone %1$d% · charging",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_battery_low": {
+      "kind": "string",
+      "common": "Baby phone battery low: %1$d%",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_nursery_title_named": {
+      "kind": "string",
+      "common": "Listening for %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_nursery_title": {
+      "kind": "string",
+      "common": "Listening in the nursery",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_nursery_offline": {
+      "kind": "string",
+      "common": "No connection · reconnecting…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_nursery_offline_text": {
+      "kind": "string",
+      "common": "Parent phones can't hear this one until it's back",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_nursery_watching": {
+      "kind": "string",
+      "common": "Camera on · a parent is watching",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_nursery_mic": {
+      "kind": "string",
+      "common": "Can't use the microphone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_nursery_detection": {
+      "kind": "string",
+      "common": "Can't detect sounds · restart the app",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "problem_mic": {
+      "kind": "string",
+      "common": "The baby phone can't use its microphone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "problem_mic_body": {
+      "kind": "string",
+      "common": "No alerts until it can. Allow the microphone there, then start it again.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "problem_detection": {
+      "kind": "string",
+      "common": "The baby phone can't detect sounds",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "problem_detection_body": {
+      "kind": "string",
+      "common": "No alerts until it can. Restart the app on the baby phone.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_mute": {
+      "kind": "string",
+      "common": "Mute 30 min",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_unmute": {
+      "kind": "string",
+      "common": "Unmute",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_stop": {
+      "kind": "string",
+      "common": "Stop",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "stop_monitoring": {
+      "kind": "string",
+      "common": "Stop monitoring",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "stopped_here": {
+      "kind": "string",
+      "common": "Stopped here · %1$s is still listening",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "stop_it_too": {
+      "kind": "string",
+      "common": "Stop it too",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "stopping_nursery": {
+      "kind": "string",
+      "common": "Stopping the baby phone…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "stopped_both": {
+      "kind": "string",
+      "common": "Both phones stopped",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "stop_nursery_unreachable": {
+      "kind": "string",
+      "common": "Couldn't reach %1$s. Stop it there.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "mode_baby": {
+      "kind": "string",
+      "common": "Baby phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "mode_parent": {
+      "kind": "string",
+      "common": "Parent phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "mode_back": {
+      "kind": "string",
+      "common": "Baby phone or parent phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "interrupted_parent": {
+      "kind": "string",
+      "common": "Monitoring stopped unexpectedly at %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "interrupted_baby": {
+      "kind": "string",
+      "common": "Listening stopped unexpectedly at %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "interrupted_body": {
+      "kind": "string",
+      "common": "The app was closed or the phone restarted. Nothing is being monitored now.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "interrupted_start": {
+      "kind": "string",
+      "common": "Start again",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "interrupted_dismiss": {
+      "kind": "string",
+      "common": "OK",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "picker_title": {
+      "kind": "string",
+      "common": "Which baby phone?",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "picker_add": {
+      "kind": "string",
+      "common": "Add a baby phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "home_start": {
+      "kind": "string",
+      "common": "Start",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "home_listen_to": {
+      "kind": "string",
+      "common": "Connect to %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "home_waiting_for": {
+      "kind": "string",
+      "common": "Waiting for %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "home_waiting_connection": {
+      "kind": "string",
+      "common": "Waiting for a connection",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "home_trying_again": {
+      "kind": "string",
+      "common": "Trying again…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "picker_one_at_a_time": {
+      "kind": "string",
+      "common": "You hear one baby phone at a time. %1$s won't alert you.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "state_monitoring": {
+      "kind": "string",
+      "common": "Monitoring",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "bp_checking": {
+      "kind": "string",
+      "common": "Checking…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "bp_not_listening": {
+      "kind": "string",
+      "common": "Not listening",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "bp_not_listening_since": {
+      "kind": "string",
+      "common": "Not listening · since %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "bp_start_listening_hint": {
+      "kind": "string",
+      "common": "Open Baby Monitor on %1$s and tap “Start listening”.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "bp_unreachable_since": {
+      "kind": "string",
+      "common": "Can't reach · since %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "bp_unreachable_hint": {
+      "kind": "string",
+      "common": "%1$s went away without being stopped. Check that it has power and Wi‑Fi, and that Baby Monitor is still open there.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "bp_offline_hint": {
+      "kind": "string",
+      "common": "Check Wi‑Fi or mobile data. %1$s may still be listening.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "bp_unknown": {
+      "kind": "string",
+      "common": "Couldn't check",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "bp_unknown_hint": {
+      "kind": "string",
+      "common": "Baby Monitor's server didn't answer. Trying again…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "strip_checking": {
+      "kind": "string",
+      "common": "Checking connection…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "conn_live": {
+      "kind": "string",
+      "common": "Live",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "switch_baby_phone": {
+      "kind": "string",
+      "common": "Switch baby phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "st_not_monitoring": {
+      "kind": "string",
+      "common": "Not monitoring",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "st_checking_title": {
+      "kind": "string",
+      "common": "Looking for the baby phone…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "st_checking_body": {
+      "kind": "string",
+      "common": "Usually takes a second.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "st_off_title": {
+      "kind": "string",
+      "common": "The baby phone isn't listening",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "st_stopped_title": {
+      "kind": "string",
+      "common": "The baby phone stopped listening",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "st_stopped_body": {
+      "kind": "string",
+      "common": "Someone stopped it on the baby phone at %1$s. No alarm.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "st_stop_here": {
+      "kind": "string",
+      "common": "Stop here too",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "st_dropped_title": {
+      "kind": "string",
+      "common": "Lost the baby phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "st_dropped_body": {
+      "kind": "string",
+      "common": "Trying to reconnect · alarm in %1$d s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "st_lost_body": {
+      "kind": "string",
+      "common": "Since %1$s. Check its power and Wi‑Fi.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "st_pause_alarm": {
+      "kind": "string",
+      "common": "Pause alarm 5 min",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "listened_by": {
+      "kind": "string",
+      "common": "Connected to",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ntf_listened_by": {
+      "kind": "string",
+      "common": "Connected to %1$s",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_baby_phones": {
+      "kind": "string",
+      "common": "Baby phones",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_parent_phones": {
+      "kind": "string",
+      "common": "Parent phones",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_unpair_short": {
+      "kind": "string",
+      "common": "Unpair",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "st_chime_when_on": {
+      "kind": "string",
+      "common": "We'll chime when it starts.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "pair_show_code": {
+      "kind": "string",
+      "common": "Show a code instead",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "pair_code_failed": {
+      "kind": "string",
+      "common": "No code right now. Scan the QR code, or try again.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "approve_title": {
+      "kind": "string",
+      "common": "%1$s wants to pair",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "approve_someone": {
+      "kind": "string",
+      "common": "A phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "approve_body": {
+      "kind": "string",
+      "common": "Allow only a phone you know. It will hear the nursery and can turn on the camera.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "approve_via_qr": {
+      "kind": "string",
+      "common": "Scanned the QR code",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "approve_via_code": {
+      "kind": "string",
+      "common": "Typed the code",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "approve_check": {
+      "kind": "string",
+      "common": "Allow only if that phone shows %1$s.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "approve_allow": {
+      "kind": "string",
+      "common": "Allow",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "approve_deny": {
+      "kind": "string",
+      "common": "Deny",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "wait_title": {
+      "kind": "string",
+      "common": "Waiting for approval on the baby phone…",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "wait_body": {
+      "kind": "string",
+      "common": "On the baby phone, check that it shows this number, then tap Allow.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "err_not_approved": {
+      "kind": "string",
+      "common": "The baby phone didn't allow this phone. Try again.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "pairing_request_body": {
+      "kind": "string",
+      "common": "Open Baby Monitor to allow or deny it.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_headline_offline": {
+      "kind": "string",
+      "common": "Not connected",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_headline_no_mic": {
+      "kind": "string",
+      "common": "Can't hear the room",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_headline_unpaired": {
+      "kind": "string",
+      "common": "Not paired",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ev_cry_missed": {
+      "kind": "string",
+      "common": "Crying while disconnected",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ev_baby_missed": {
+      "kind": "string",
+      "common": "Baby sounds while disconnected",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "ev_sound_missed": {
+      "kind": "string",
+      "common": "Sound while disconnected",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "cry_missed_title": {
+      "kind": "string",
+      "common": "%1$s cried while the phones were disconnected",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "baby_missed_title": {
+      "kind": "string",
+      "common": "%1$s made sounds while the phones were disconnected",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "sound_missed_title": {
+      "kind": "string",
+      "common": "There was sound in the nursery while the phones were disconnected",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "cry_missed_body": {
+      "kind": "string",
+      "common": "It was over before the alert could get through. It's in tonight's log.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "light_brightness": {
+      "kind": "string",
+      "common": "Brightness",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "pair_new_code": {
+      "kind": "string",
+      "common": "Get a new code",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "home_nursery_ready": {
+      "kind": "string",
+      "common": "Ready to listen",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "nursery_tap_hint": {
+      "kind": "string",
+      "common": "Tap anywhere for controls",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "video_zoom_hint": {
+      "kind": "string",
+      "common": "Pinch or double-tap to zoom",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "alert_going_sub": {
+      "kind": "string",
+      "common": "Mute 10 min",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "alert_snooze_sub": {
+      "kind": "string",
+      "common": "No alarms",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_rename": {
+      "kind": "string",
+      "common": "Rename",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "save": {
+      "kind": "string",
+      "common": "Save",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_phone_name_label": {
+      "kind": "string",
+      "common": "Phone name",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_night_mode_body": {
+      "kind": "string",
+      "common": "Dim red-black screen while monitoring at night.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "set_fullscreen_limited": {
+      "kind": "string",
+      "common": "Lock-screen alarms are off",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "dim_screen": {
+      "kind": "string",
+      "common": "Dim screen",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "NSMicrophoneUsageDescription": {
+      "kind": "string",
+      "ios": "The baby phone listens for your baby so it can alert you. On the parent phone the microphone is used only while you hold Talk.",
+      "platforms": ["ios"],
+      "table": "InfoPlist"
+    },
+    "NSCameraUsageDescription": {
+      "kind": "string",
+      "ios": "The camera scans the pairing QR code, and on the baby phone it shows your baby while a parent watches.",
+      "platforms": ["ios"],
+      "table": "InfoPlist"
+    },
+    "NSLocalNetworkUsageDescription": {
+      "kind": "string",
+      "ios": "Baby Monitor connects the two phones directly when they are on the same Wi-Fi.",
+      "platforms": ["ios"],
+      "table": "InfoPlist"
+    },
+    "resume_baby_phone": {
+      "kind": "string",
+      "common": "Resume Baby phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "resume_parent_phone": {
+      "kind": "string",
+      "common": "Resume Parent phone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "banner_check_camera": {
+      "kind": "string",
+      "common": "Paired. Check the camera angle so the whole cot is visible.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    },
+    "banner_rename_baby": {
+      "kind": "string",
+      "common": "Paired. Add a name for this baby phone if you like.",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings.xml"
+    }
+  }
+}

@@ -68,7 +68,7 @@ class MonitorApplication : Application() {
         activities = ActivityTracker(this)
         notifier = AndroidNotifier(this, noticeStrings)
         // Translated notification texts, also when the system restarts a session without showing the UI.
-        scope.launch { runCatching { LocalizedAlertStrings.load() } }
+        LocalizedAlertStrings.load(this)
         sessionHost = AndroidSessionHost(this, notifier)
         permissions = AndroidPermissions(this, activities)
         media = AndroidMedia(this)

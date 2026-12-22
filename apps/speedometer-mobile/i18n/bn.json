@@ -144,6 +144,7 @@
     "stats_limit": "সীমা %1$s",
     "sparkline_description": "শেষ ৯০ সেকেন্ডের গতি, সর্বোচ্চ %1$s",
     "stats_max_hold": "সর্বোচ্চ · টিপে ধরুন",
+    "stats_hold_to_reset": "রিসেট করতে টিপে ধরুন",
     "stats_reset_max": "সর্বোচ্চ রিসেট করুন",
     "stats_max": "সর্বোচ্চ",
     "stats_average": "গড়",

@@ -54,6 +54,7 @@
     <string name="stats_limit">limite %1$s</string>
     <string name="sparkline_description">Velocidade nos últimos 90 segundos, pico de %1$s</string>
     <string name="stats_max_hold">Máx. · segure</string>
+    <string name="stats_hold_to_reset">Segure para redefinir</string>
     <string name="stats_reset_max">Zerar máxima</string>
     <string name="stats_max">Máx.</string>
     <string name="stats_average">Média</string>

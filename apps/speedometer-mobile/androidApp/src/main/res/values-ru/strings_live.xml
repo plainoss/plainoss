@@ -54,6 +54,7 @@
     <string name="stats_limit">лимит %1$s</string>
     <string name="sparkline_description">Скорость за последние 90 секунд, пик %1$s</string>
     <string name="stats_max_hold">Макс. · удерж.</string>
+    <string name="stats_hold_to_reset">Удерживайте для сброса</string>
     <string name="stats_reset_max">Сбросить максимум</string>
     <string name="stats_max">Макс.</string>
     <string name="stats_average">Средняя</string>

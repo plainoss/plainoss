@@ -150,6 +150,7 @@
     "stats_limit": "制限 %1$s",
     "sparkline_description": "直近 90 秒の速度、最高 %1$s",
     "stats_max_hold": "最高 · 長押し",
+    "stats_hold_to_reset": "長押ししてリセット",
     "stats_reset_max": "最高速度をリセット",
     "stats_max": "最高",
     "stats_average": "平均",

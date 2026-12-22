@@ -54,6 +54,7 @@
     <string name="stats_limit">Limit %1$s</string>
     <string name="sparkline_description">Tempo der letzten 90 Sekunden, Spitze %1$s</string>
     <string name="stats_max_hold">Max · halten</string>
+    <string name="stats_hold_to_reset">Zum Zurücksetzen halten</string>
     <string name="stats_reset_max">Max zurücksetzen</string>
     <string name="stats_max">Max</string>
     <string name="stats_average">Durchschnitt</string>

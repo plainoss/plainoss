@@ -156,6 +156,7 @@
     "stats_limit": "الحد %1$s",
     "sparkline_description": "السرعة خلال آخر 90 ثانية، الذروة %1$s",
     "stats_max_hold": "الأقصى · اضغط مطولًا",
+    "stats_hold_to_reset": "اضغط مطولًا لإعادة التعيين",
     "stats_reset_max": "إعادة ضبط الأقصى",
     "stats_max": "الأقصى",
     "stats_average": "المتوسط",

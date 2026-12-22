@@ -54,6 +54,7 @@
     <string name="stats_limit">வரம்பு %1$s</string>
     <string name="sparkline_description">கடந்த 90 வினாடிகளின் வேகம், உச்சம் %1$s</string>
     <string name="stats_max_hold">அதிகபட்சம் · அழுத்திப் பிடி</string>
+    <string name="stats_hold_to_reset">மீட்டமைக்க அழுத்திப் பிடிக்கவும்</string>
     <string name="stats_reset_max">அதிகபட்சத்தை மீட்டமை</string>
     <string name="stats_max">அதிகபட்சம்</string>
     <string name="stats_average">சராசரி</string>

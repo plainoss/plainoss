@@ -144,6 +144,7 @@
     "stats_limit": "sınır %1$s",
     "sparkline_description": "Son 90 saniyedeki hız, en yüksek %1$s",
     "stats_max_hold": "Maks. · basılı tut",
+    "stats_hold_to_reset": "Sıfırlamak için basılı tutun",
     "stats_reset_max": "Maksimumu sıfırla",
     "stats_max": "Maks.",
     "stats_average": "Ortalama",

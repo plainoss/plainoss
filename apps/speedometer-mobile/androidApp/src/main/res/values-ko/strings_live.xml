@@ -54,6 +54,7 @@
     <string name="stats_limit">제한 %1$s</string>
     <string name="sparkline_description">최근 90초 동안의 속도, 최고 %1$s</string>
     <string name="stats_max_hold">최고 · 길게 누르기</string>
+    <string name="stats_hold_to_reset">길게 눌러 재설정</string>
     <string name="stats_reset_max">최고 속도 초기화</string>
     <string name="stats_max">최고</string>
     <string name="stats_average">평균</string>

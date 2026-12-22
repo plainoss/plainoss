@@ -805,6 +805,12 @@
       "platforms": ["android", "ios"],
       "androidFile": "strings_live.xml"
     },
+    "stats_hold_to_reset": {
+      "kind": "string",
+      "common": "Hold to reset",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_live.xml"
+    },
     "stats_reset_max": {
       "kind": "string",
       "common": "Reset max",

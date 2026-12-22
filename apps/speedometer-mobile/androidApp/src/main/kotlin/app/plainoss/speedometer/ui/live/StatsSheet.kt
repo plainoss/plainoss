@@ -97,11 +97,11 @@ private fun StatsHeader(state: SpeedState, onHistory: () -> Unit, onSettings: ()
             modifier = Modifier.weight(1f, fill = false),
         )
         val badge = when (state.trip.status) {
-            TripStatus.Recording -> if (state.settings.autoTrip) R.string.stats_badge_auto else R.string.stats_badge_recording
+            TripStatus.Recording -> if (state.autoPaused) R.string.stats_badge_paused else R.string.stats_badge_recording
             TripStatus.Paused -> R.string.stats_badge_paused
-            TripStatus.Idle -> R.string.stats_badge_off
+            TripStatus.Idle -> if (state.settings.autoTrip) R.string.stats_badge_auto else R.string.stats_badge_off
         }
-        Badge(stringResource(badge), dim = state.trip.status == TripStatus.Idle)
+        Badge(stringResource(badge), dim = state.trip.status == TripStatus.Idle && !state.settings.autoTrip)
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End) {
             IconButton(onClick = onHistory) { Icon(AppIcons.History, stringResource(R.string.stats_history), tint = colors.ink) }
             IconButton(onClick = onSettings) { Icon(AppIcons.Settings, stringResource(R.string.stats_settings), tint = colors.ink) }

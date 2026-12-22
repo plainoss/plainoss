@@ -54,6 +54,7 @@
     <string name="stats_limit">সীমা %1$s</string>
     <string name="sparkline_description">শেষ ৯০ সেকেন্ডের গতি, সর্বোচ্চ %1$s</string>
     <string name="stats_max_hold">সর্বোচ্চ · টিপে ধরুন</string>
+    <string name="stats_hold_to_reset">রিসেট করতে টিপে ধরুন</string>
     <string name="stats_reset_max">সর্বোচ্চ রিসেট করুন</string>
     <string name="stats_max">সর্বোচ্চ</string>
     <string name="stats_average">গড়</string>

@@ -43,10 +43,10 @@ const val SUMMARY_TRIVIAL_TAG = "summary_trivial"
 
 /**
  * After a trip: the speed chart, distance, duration, moving time, average, max and altitude,
- * then Save or Discard. Discard asks once, inline. A very short trip suggests Discard
- * (it becomes the primary button). A trip that was already saved (ended from the
- * notification) offers Done and Delete; with trip history off there is only Done.
- * Back keeps the trip when history is on, like leaving with Save.
+ * then Save or Discard. Discard asks once, inline, for non-trivial trips. A very short trip
+ * suggests Discard (it becomes the primary button and discards immediately). A trip that was
+ * already saved (ended from the notification) offers Done and Delete; with trip history off
+ * there is only Done. Back keeps the trip when history is on, like leaving with Save.
  */
 @Composable
 fun TripSummaryScreen(
@@ -96,7 +96,7 @@ fun TripSummaryScreen(
                         onConfirm = onDiscard,
                     )
                 } else {
-                    SummaryActions(saved, saveHistory, suggestDiscard, onSave, onDone, onAskDiscard = { confirm = true })
+                    SummaryActions(saved, saveHistory, suggestDiscard, onSave, onDone, onDiscard, onAskDiscard = { confirm = true })
                 }
             }
             if (saveHistory || saved) OnDeviceNote(Modifier.padding(top = 10.dp))
@@ -111,6 +111,7 @@ private fun SummaryActions(
     suggestDiscard: Boolean,
     onSave: () -> Unit,
     onDone: () -> Unit,
+    onDiscard: () -> Unit,
     onAskDiscard: () -> Unit,
 ) {
     val colors = SpeedTheme.colors
@@ -126,7 +127,7 @@ private fun SummaryActions(
             }
             suggestDiscard -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 TripButton(stringResource(R.string.summary_save), onSave, TripButtonKind.Tonal, Modifier.weight(1f).testTag(SUMMARY_SAVE_TAG))
-                TripButton(stringResource(R.string.summary_discard), onAskDiscard, TripButtonKind.Primary, Modifier.weight(1f).testTag(SUMMARY_DISCARD_TAG))
+                TripButton(stringResource(R.string.summary_discard), onDiscard, TripButtonKind.Primary, Modifier.weight(1f).testTag(SUMMARY_DISCARD_TAG))
             }
             else -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 TripButton(stringResource(R.string.summary_discard), onAskDiscard, TripButtonKind.Tonal, Modifier.weight(1f).testTag(SUMMARY_DISCARD_TAG))

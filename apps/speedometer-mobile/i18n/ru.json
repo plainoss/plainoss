@@ -150,6 +150,7 @@
     "stats_limit": "лимит %1$s",
     "sparkline_description": "Скорость за последние 90 секунд, пик %1$s",
     "stats_max_hold": "Макс. · удерж.",
+    "stats_hold_to_reset": "Удерживайте для сброса",
     "stats_reset_max": "Сбросить максимум",
     "stats_max": "Макс.",
     "stats_average": "Средняя",

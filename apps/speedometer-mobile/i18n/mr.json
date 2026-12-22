@@ -144,6 +144,7 @@
     "stats_limit": "मर्यादा %1$s",
     "sparkline_description": "मागील 90 सेकंदांतील वेग, कमाल %1$s",
     "stats_max_hold": "कमाल · दाबून ठेवा",
+    "stats_hold_to_reset": "रीसेट करण्यासाठी दाबून ठेवा",
     "stats_reset_max": "कमाल रीसेट करा",
     "stats_max": "कमाल",
     "stats_average": "सरासरी",

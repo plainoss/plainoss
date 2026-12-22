@@ -147,6 +147,7 @@
     "stats_limit": "limite %1$s",
     "sparkline_description": "Velocidade nos últimos 90 segundos, pico de %1$s",
     "stats_max_hold": "Máx. · segure",
+    "stats_hold_to_reset": "Segure para redefinir",
     "stats_reset_max": "Zerar máxima",
     "stats_max": "Máx.",
     "stats_average": "Média",

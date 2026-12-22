@@ -255,10 +255,7 @@ fun HudScreen(
                 ) {
                     val mirrorName = stringResource(R.string.hud_mirror)
                     FilledTonalButton(
-                        onClick = {
-                            mirrored = !mirrored
-                            reveal++
-                        },
+                        onClick = { flipMirror() },
                         modifier = Modifier
                             .heightIn(min = 48.dp)
                             .testTag(HUD_MIRROR_TOGGLE_TAG)

@@ -144,6 +144,7 @@
     "stats_limit": "வரம்பு %1$s",
     "sparkline_description": "கடந்த 90 வினாடிகளின் வேகம், உச்சம் %1$s",
     "stats_max_hold": "அதிகபட்சம் · அழுத்திப் பிடி",
+    "stats_hold_to_reset": "மீட்டமைக்க அழுத்திப் பிடிக்கவும்",
     "stats_reset_max": "அதிகபட்சத்தை மீட்டமை",
     "stats_max": "அதிகபட்சம்",
     "stats_average": "சராசரி",

@@ -54,6 +54,7 @@
     <string name="stats_limit">الحد %1$s</string>
     <string name="sparkline_description">السرعة خلال آخر 90 ثانية، الذروة %1$s</string>
     <string name="stats_max_hold">الأقصى · اضغط مطولًا</string>
+    <string name="stats_hold_to_reset">اضغط مطولًا لإعادة التعيين</string>
     <string name="stats_reset_max">إعادة ضبط الأقصى</string>
     <string name="stats_max">الأقصى</string>
     <string name="stats_average">المتوسط</string>

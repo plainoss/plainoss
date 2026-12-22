@@ -54,6 +54,7 @@
     <string name="stats_limit">限速 %1$s</string>
     <string name="sparkline_description">最近 90 秒的速度，峰值 %1$s</string>
     <string name="stats_max_hold">最高 · 长按</string>
+    <string name="stats_hold_to_reset">长按重置</string>
     <string name="stats_reset_max">重置最高速度</string>
     <string name="stats_max">最高</string>
     <string name="stats_average">平均</string>

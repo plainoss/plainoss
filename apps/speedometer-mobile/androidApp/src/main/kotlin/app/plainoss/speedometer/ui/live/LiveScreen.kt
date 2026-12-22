@@ -23,6 +23,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -62,6 +64,7 @@ import app.plainoss.speedometer.SpeedUiActions
 import app.plainoss.speedometer.data.GaugeStyle
 import app.plainoss.speedometer.state.SpeedState
 import app.plainoss.speedometer.state.TripStatus
+import app.plainoss.speedometer.ui.components.AppIcons
 import app.plainoss.speedometer.ui.components.KeepScreenOn
 import app.plainoss.speedometer.ui.components.StatTile
 import app.plainoss.speedometer.ui.format.SpeedFormat
@@ -84,6 +87,7 @@ const val GAUGE_AREA_TAG = "gauge_area"
 const val LIMIT_ROW_TAG = "limit_row"
 const val STATUS_LINE_TAG = "status_line"
 const val LIVE_TOAST_TAG = "live_toast"
+const val SPEED_ONLY_EXIT_TAG = "speed_only_exit"
 
 /** Live screen actions that leave the screen or need the activity. */
 @Immutable
@@ -215,8 +219,9 @@ private class LiveContent(
 @Composable
 private fun PortraitLive(c: LiveContent) {
     val speedOnly = c.ui.app.speedOnly
+    val colors = SpeedTheme.colors
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-        if (!speedOnly) LiveTopBar(c.ui.speed, c.ui.location, c.actions::cycleUnit)
+        if (!speedOnly) LiveTopBar(c.ui.speed, c.ui.location, c.actions::cycleUnit, c.onAlert)
         GaugeArea(c, Modifier.weight(1f).fillMaxWidth())
         if (!speedOnly) {
             StatusLine(c.ui, c.callbacks.onOpenLocationSettings)
@@ -231,7 +236,28 @@ private fun PortraitLive(c: LiveContent) {
                 onTrip = c.onTrip,
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
             )
-            StatsHandle(c.onStats)
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IconButton(
+                    onClick = c.callbacks.onHistory,
+                    modifier = Modifier.size(48.dp).testTag(HISTORY_BUTTON_TAG),
+                ) {
+                    Icon(AppIcons.History, stringResource(R.string.stats_history), tint = colors.muted)
+                }
+                StatsHandle(c.onStats, Modifier.weight(1f))
+                IconButton(
+                    onClick = c.callbacks.onSettings,
+                    modifier = Modifier.size(48.dp).testTag(SETTINGS_BUTTON_TAG),
+                ) {
+                    Icon(AppIcons.Settings, stringResource(R.string.stats_settings), tint = colors.muted)
+                }
+            }
+        } else {
+            Box(Modifier.fillMaxWidth().padding(bottom = 10.dp), contentAlignment = Alignment.Center) {
+                SpeedOnlyExitButton(onClick = { c.actions.setSpeedOnly(false) })
+            }
         }
     }
 }
@@ -240,7 +266,16 @@ private fun PortraitLive(c: LiveContent) {
 private fun LandscapeLive(c: LiveContent) {
     val speedOnly = c.ui.app.speedOnly
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-        if (!speedOnly) LiveTopBar(c.ui.speed, c.ui.location, c.actions::cycleUnit)
+        if (!speedOnly) {
+            LiveTopBar(
+                state = c.ui.speed,
+                gate = c.ui.location,
+                onCycleUnit = c.actions::cycleUnit,
+                onAlert = c.onAlert,
+                onHistory = c.callbacks.onHistory,
+                onSettings = c.callbacks.onSettings,
+            )
+        }
         Row(Modifier.weight(1f).fillMaxWidth()) {
             Column(Modifier.weight(1.25f).fillMaxSize()) {
                 GaugeArea(c, Modifier.weight(1f).fillMaxWidth())
@@ -272,6 +307,23 @@ private fun LandscapeLive(c: LiveContent) {
                 }
             }
         }
+        if (speedOnly) {
+            Box(Modifier.fillMaxWidth().padding(bottom = 10.dp), contentAlignment = Alignment.Center) {
+                SpeedOnlyExitButton(onClick = { c.actions.setSpeedOnly(false) })
+            }
+        }
+    }
+}
+
+/** Subtle low-contrast chevron to exit Speed-only mode without trapping the user. */
+@Composable
+private fun SpeedOnlyExitButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = SpeedTheme.colors
+    IconButton(
+        onClick = onClick,
+        modifier = modifier.size(48.dp).testTag(SPEED_ONLY_EXIT_TAG),
+    ) {
+        Icon(AppIcons.ChevronUp, stringResource(R.string.speed_only_hint), Modifier.size(24.dp), tint = colors.dim)
     }
 }
 

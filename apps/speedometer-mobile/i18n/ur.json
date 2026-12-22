@@ -153,6 +153,7 @@
     "stats_limit": "حد %1$s",
     "sparkline_description": "آخری 90 سیکنڈ کی رفتار، زیادہ سے زیادہ %1$s",
     "stats_max_hold": "زیادہ سے زیادہ · دبائے رکھیں",
+    "stats_hold_to_reset": "ری سیٹ کرنے کے لیے دبا کر رکھیں",
     "stats_reset_max": "زیادہ سے زیادہ ری سیٹ کریں",
     "stats_max": "زیادہ سے زیادہ",
     "stats_average": "اوسط",

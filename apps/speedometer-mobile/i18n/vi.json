@@ -141,6 +141,7 @@
     "stats_limit": "giới hạn %1$s",
     "sparkline_description": "Tốc độ trong 90 giây qua, cao nhất %1$s",
     "stats_max_hold": "Tối đa · giữ",
+    "stats_hold_to_reset": "Nhấn giữ để đặt lại",
     "stats_reset_max": "Đặt lại tối đa",
     "stats_max": "Tối đa",
     "stats_average": "Trung bình",

@@ -144,6 +144,7 @@
     "stats_limit": "పరిమితి %1$s",
     "sparkline_description": "గత 90 సెకన్లలో వేగం, గరిష్ఠం %1$s",
     "stats_max_hold": "గరిష్ఠం · నొక్కి ఉంచండి",
+    "stats_hold_to_reset": "రీసెట్ చేయడానికి నొక్కి ఉంచండి",
     "stats_reset_max": "గరిష్ఠాన్ని రీసెట్ చేయండి",
     "stats_max": "గరిష్ఠం",
     "stats_average": "సగటు",

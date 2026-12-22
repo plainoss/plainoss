@@ -6,8 +6,6 @@ struct StatsSheetView: View {
     private static let resetHaptic = UIImpactFeedbackGenerator(style: .medium)
 
     let store: SpeedStore
-    var onHistory: (() -> Void)? = nil
-    var onSettings: (() -> Void)? = nil
     @Environment(\.speedPalette) private var palette
     @Environment(\.dismiss) private var dismiss
 
@@ -45,7 +43,7 @@ struct StatsSheetView: View {
                             value: state.tripStats.maxMps > 0
                                 ? "\(unit.display(state.tripStats.maxMps)) \(SpeedFormatting.unitSymbol(unit))"
                                 : SpeedFormatting.blank,
-                            hint: L10n.string("stats_max_hold", default: "Max · hold")
+                            hint: L10n.string("stats_hold_to_reset", default: "Hold to reset")
                         )
                         .onLongPressGesture {
                             Self.resetHaptic.impactOccurred()
@@ -110,30 +108,6 @@ struct StatsSheetView: View {
             .navigationTitle(L10n.string("stats_title", default: "This trip"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                if onHistory != nil || onSettings != nil {
-                    ToolbarItemGroup(placement: .topBarLeading) {
-                        if let onHistory {
-                            Button {
-                                dismiss()
-                                onHistory()
-                            } label: {
-                                Image(systemName: "clock.arrow.circlepath")
-                                    .foregroundStyle(palette.ink)
-                            }
-                            .accessibilityLabel(L10n.string("stats_history", default: "History"))
-                        }
-                        if let onSettings {
-                            Button {
-                                dismiss()
-                                onSettings()
-                            } label: {
-                                Image(systemName: "gearshape")
-                                    .foregroundStyle(palette.ink)
-                            }
-                            .accessibilityLabel(L10n.string("stats_settings", default: "Settings"))
-                        }
-                    }
-                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L10n.string("action_done", default: "Done")) { dismiss() }
                         .foregroundStyle(palette.amber)

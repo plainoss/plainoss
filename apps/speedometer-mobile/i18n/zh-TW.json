@@ -150,6 +150,7 @@
     "stats_limit": "速限 %1$s",
     "sparkline_description": "最近 90 秒的速度，最高 %1$s",
     "stats_max_hold": "最高 · 長按",
+    "stats_hold_to_reset": "長按重設",
     "stats_reset_max": "重設最高速度",
     "stats_max": "最高",
     "stats_average": "平均",

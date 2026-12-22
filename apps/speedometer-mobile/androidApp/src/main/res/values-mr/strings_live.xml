@@ -54,6 +54,7 @@
     <string name="stats_limit">मर्यादा %1$s</string>
     <string name="sparkline_description">मागील 90 सेकंदांतील वेग, कमाल %1$s</string>
     <string name="stats_max_hold">कमाल · दाबून ठेवा</string>
+    <string name="stats_hold_to_reset">रीसेट करण्यासाठी दाबून ठेवा</string>
     <string name="stats_reset_max">कमाल रीसेट करा</string>
     <string name="stats_max">कमाल</string>
     <string name="stats_average">सरासरी</string>

@@ -91,24 +91,8 @@ struct LiveView: View {
             }
         }
         .sheet(isPresented: $showStats) {
-            StatsSheetView(
-                store: store,
-                onHistory: {
-                    showStats = false
-                    Task { @MainActor in
-                        try? await Task.sleep(for: .milliseconds(250))
-                        showHistory = true
-                    }
-                },
-                onSettings: {
-                    showStats = false
-                    Task { @MainActor in
-                        try? await Task.sleep(for: .milliseconds(250))
-                        showSettings = true
-                    }
-                }
-            )
-            .presentationDetents([.medium, .large])
+            StatsSheetView(store: store)
+                .presentationDetents([.medium, .large])
         }
         .sheet(isPresented: $showAlert) {
             AlertSheetView(store: store)
@@ -387,8 +371,9 @@ struct LiveView: View {
                     if dy < -52 && abs(dy) > dx * 1.5 {
                         if store.prefs.speedOnly {
                             store.prefs.speedOnly = false
+                        } else {
+                            showStats = true
                         }
-                        showStats = true
                     }
                 }
         )
@@ -579,7 +564,7 @@ struct LiveView: View {
                         .background(palette.red, in: Circle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(L10n.format("trip_stop_description", default: "Stop trip, %@ recorded", SpeedFormatting.duration(state.tripStats.elapsedMs)))
+                .accessibilityLabel(L10n.format("trip_stop_description", default: "Stop trip, %@ recorded", SpeedFormatting.distance(state.tripStats.distanceM, unit: state.settings.unit.distanceUnit)))
             }
         case .paused:
             HStack(spacing: 8) {
@@ -606,7 +591,7 @@ struct LiveView: View {
                         .background(palette.red, in: Circle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(L10n.format("trip_stop_description", default: "Stop trip, %@ recorded", SpeedFormatting.duration(state.tripStats.elapsedMs)))
+                .accessibilityLabel(L10n.format("trip_stop_description", default: "Stop trip, %@ recorded", SpeedFormatting.distance(state.tripStats.distanceM, unit: state.settings.unit.distanceUnit)))
             }
         }
     }

@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -58,19 +59,41 @@ import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
 
 const val GPS_PILL_TAG = "gps_pill"
+const val ALERT_PILL_TAG = "alert_pill"
 const val UNIT_CHIP_TAG = "unit_chip"
+const val HISTORY_BUTTON_TAG = "history_button"
+const val SETTINGS_BUTTON_TAG = "settings_button"
 
-/** GPS pill, alert indicators and the unit chip. */
+/** GPS pill, clickable alert pill, unit chip, and optional History/Settings icons. */
 @Composable
-fun LiveTopBar(state: SpeedState, gate: LocationGate, onCycleUnit: () -> Unit, modifier: Modifier = Modifier) {
+fun LiveTopBar(
+    state: SpeedState,
+    gate: LocationGate,
+    onCycleUnit: () -> Unit,
+    onAlert: () -> Unit,
+    modifier: Modifier = Modifier,
+    onHistory: (() -> Unit)? = null,
+    onSettings: (() -> Unit)? = null,
+) {
+    val colors = SpeedTheme.colors
     Row(
         modifier = modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Box(Modifier.weight(1f)) { GpsPill(state, gate) }
-        AlertIndicators(state)
+        AlertPill(state, onAlert)
         UnitChip(state, onCycleUnit)
+        if (onHistory != null) {
+            IconButton(onClick = onHistory, modifier = Modifier.size(48.dp).testTag(HISTORY_BUTTON_TAG)) {
+                Icon(AppIcons.History, stringResource(R.string.stats_history), tint = colors.ink)
+            }
+        }
+        if (onSettings != null) {
+            IconButton(onClick = onSettings, modifier = Modifier.size(48.dp).testTag(SETTINGS_BUTTON_TAG)) {
+                Icon(AppIcons.Settings, stringResource(R.string.stats_settings), tint = colors.ink)
+            }
+        }
     }
 }
 
@@ -176,21 +199,50 @@ private fun PillDot(tone: PillTone, flash: Boolean = false) {
     Box(Modifier.size(7.dp).alpha(alpha).background(color, CircleShape))
 }
 
-/** Small vibrate and bell icons while the alert is on; dim when that channel is off. */
+/** Clickable bell pill showing the speed limit when set; opens the alert sheet. */
 @Composable
-private fun AlertIndicators(state: SpeedState) {
-    val settings = state.settings
-    if (settings.limitMps == null) return
+private fun AlertPill(state: SpeedState, onClick: () -> Unit) {
     val colors = SpeedTheme.colors
-    val vibrate = stringResource(R.string.alert_indicator_vibrate)
-    val chime = stringResource(R.string.alert_indicator_chime)
-    val description = listOfNotNull(vibrate.takeIf { settings.alertVibrate }, chime.takeIf { settings.alertChime }).joinToString(", ")
-    Row(
-        modifier = Modifier.clearAndSetSemantics { if (description.isNotEmpty()) contentDescription = description },
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    val format = rememberSpeedFormat()
+    val unit = state.settings.unit
+    val limit = state.settings.limitInUnit
+    val hasLimit = state.settings.limitMps != null
+    val over = state.alert.over && !state.dimmed
+    val bg = if (over) colors.red else colors.surface1
+    val borderColor = if (over) colors.red else colors.line
+    val fg = when {
+        over -> colors.onRed
+        hasLimit -> colors.amber
+        else -> colors.muted
+    }
+    val description = limit?.let { stringResource(R.string.limit_bar_description, format.speed(it, unit)) }
+        ?: stringResource(R.string.limit_bar_off_description)
+    Box(
+        modifier = Modifier
+            .testTag(ALERT_PILL_TAG)
+            .defaultMinSize(48.dp, 48.dp)
+            .clickable(onClick = onClick)
+            .clearAndSetSemantics {
+                contentDescription = description
+                role = Role.Button
+            },
+        contentAlignment = Alignment.Center,
     ) {
-        Icon(AppIcons.Vibrate, null, Modifier.size(16.dp).alpha(if (settings.alertVibrate) 1f else 0.25f), tint = colors.muted)
-        Icon(AppIcons.Bell, null, Modifier.size(16.dp).alpha(if (settings.alertChime) 1f else 0.25f), tint = colors.muted)
+        Row(
+            modifier = Modifier
+                .heightIn(min = 32.dp)
+                .widthIn(min = 32.dp)
+                .background(bg, RoundedCornerShape(16.dp))
+                .border(1.dp, borderColor, RoundedCornerShape(16.dp))
+                .padding(horizontal = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+        ) {
+            Icon(AppIcons.Bell, null, Modifier.size(16.dp), tint = fg)
+            if (limit != null) {
+                Text(format.int(limit), style = LabelStyle.copy(fontSize = 13.sp), color = fg, maxLines = 1)
+            }
+        }
     }
 }
 

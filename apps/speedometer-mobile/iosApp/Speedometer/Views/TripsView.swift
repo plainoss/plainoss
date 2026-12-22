@@ -109,7 +109,7 @@ struct TripSummarySheetView: View {
                                 .foregroundStyle(palette.ink)
 
                                 Button(role: .destructive) {
-                                    confirmDiscard = true
+                                    onDiscard()
                                 } label: {
                                     Text(L10n.string("summary_discard", default: "Discard"))
                                         .font(.headline)

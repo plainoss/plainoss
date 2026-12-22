@@ -54,6 +54,7 @@
     <string name="stats_limit">حد %1$s</string>
     <string name="sparkline_description">آخری 90 سیکنڈ کی رفتار، زیادہ سے زیادہ %1$s</string>
     <string name="stats_max_hold">زیادہ سے زیادہ · دبائے رکھیں</string>
+    <string name="stats_hold_to_reset">ری سیٹ کرنے کے لیے دبا کر رکھیں</string>
     <string name="stats_reset_max">زیادہ سے زیادہ ری سیٹ کریں</string>
     <string name="stats_max">زیادہ سے زیادہ</string>
     <string name="stats_average">اوسط</string>

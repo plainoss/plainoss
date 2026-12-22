@@ -57,12 +57,6 @@ struct AlertSheetView: View {
                     stepButton(label: "+5") { store.stepLimit(5) }
                 }
 
-                Text(L10n.string("alert_hint", default: "Drag the ruler · moves by 1, settles on 5s nearby"))
-                    .font(.caption)
-                    .foregroundStyle(palette.muted)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity)
-
                 VStack(spacing: 0) {
                     Toggle(isOn: Binding(
                         get: { store.state.settings.alertVibrate },

@@ -54,6 +54,7 @@
     <string name="stats_limit">सीमा %1$s</string>
     <string name="sparkline_description">पिछले 90 सेकंड की स्पीड, सबसे ज़्यादा %1$s</string>
     <string name="stats_max_hold">अधिकतम · दबाकर रखें</string>
+    <string name="stats_hold_to_reset">रीसेट करने के लिए दबाकर रखें</string>
     <string name="stats_reset_max">अधिकतम रीसेट करें</string>
     <string name="stats_max">अधिकतम</string>
     <string name="stats_average">औसत</string>

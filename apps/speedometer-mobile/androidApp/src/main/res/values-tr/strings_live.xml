@@ -54,6 +54,7 @@
     <string name="stats_limit">sınır %1$s</string>
     <string name="sparkline_description">Son 90 saniyedeki hız, en yüksek %1$s</string>
     <string name="stats_max_hold">Maks. · basılı tut</string>
+    <string name="stats_hold_to_reset">Sıfırlamak için basılı tutun</string>
     <string name="stats_reset_max">Maksimumu sıfırla</string>
     <string name="stats_max">Maks.</string>
     <string name="stats_average">Ortalama</string>

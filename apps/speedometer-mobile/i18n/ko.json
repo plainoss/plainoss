@@ -150,6 +150,7 @@
     "stats_limit": "제한 %1$s",
     "sparkline_description": "최근 90초 동안의 속도, 최고 %1$s",
     "stats_max_hold": "최고 · 길게 누르기",
+    "stats_hold_to_reset": "길게 눌러 재설정",
     "stats_reset_max": "최고 속도 초기화",
     "stats_max": "최고",
     "stats_average": "평균",

@@ -141,6 +141,7 @@
     "stats_limit": "batas %1$s",
     "sparkline_description": "Kecepatan dalam 90 detik terakhir, puncak %1$s",
     "stats_max_hold": "Maks · tahan",
+    "stats_hold_to_reset": "Tahan untuk mereset",
     "stats_reset_max": "Reset maks",
     "stats_max": "Maks",
     "stats_average": "Rata-rata",

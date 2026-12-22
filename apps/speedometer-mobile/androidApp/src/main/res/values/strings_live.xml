@@ -54,6 +54,7 @@
     <string name="stats_limit">limit %1$s</string>
     <string name="sparkline_description">Speed over the last 90 seconds, peak %1$s</string>
     <string name="stats_max_hold">Max · hold</string>
+    <string name="stats_hold_to_reset">Hold to reset</string>
     <string name="stats_reset_max">Reset max</string>
     <string name="stats_max">Max</string>
     <string name="stats_average">Average</string>

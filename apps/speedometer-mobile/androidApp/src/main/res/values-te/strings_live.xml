@@ -54,6 +54,7 @@
     <string name="stats_limit">పరిమితి %1$s</string>
     <string name="sparkline_description">గత 90 సెకన్లలో వేగం, గరిష్ఠం %1$s</string>
     <string name="stats_max_hold">గరిష్ఠం · నొక్కి ఉంచండి</string>
+    <string name="stats_hold_to_reset">రీసెట్ చేయడానికి నొక్కి ఉంచండి</string>
     <string name="stats_reset_max">గరిష్ఠాన్ని రీసెట్ చేయండి</string>
     <string name="stats_max">గరిష్ఠం</string>
     <string name="stats_average">సగటు</string>

@@ -54,6 +54,7 @@
     <string name="stats_limit">giới hạn %1$s</string>
     <string name="sparkline_description">Tốc độ trong 90 giây qua, cao nhất %1$s</string>
     <string name="stats_max_hold">Tối đa · giữ</string>
+    <string name="stats_hold_to_reset">Nhấn giữ để đặt lại</string>
     <string name="stats_reset_max">Đặt lại tối đa</string>
     <string name="stats_max">Tối đa</string>
     <string name="stats_average">Trung bình</string>

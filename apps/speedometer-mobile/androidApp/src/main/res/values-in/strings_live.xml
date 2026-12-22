@@ -54,6 +54,7 @@
     <string name="stats_limit">batas %1$s</string>
     <string name="sparkline_description">Kecepatan dalam 90 detik terakhir, puncak %1$s</string>
     <string name="stats_max_hold">Maks · tahan</string>
+    <string name="stats_hold_to_reset">Tahan untuk mereset</string>
     <string name="stats_reset_max">Reset maks</string>
     <string name="stats_max">Maks</string>
     <string name="stats_average">Rata-rata</string>

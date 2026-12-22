@@ -53,6 +53,11 @@ struct ReferenceView: View {
                 .foregroundStyle(colors.muted)
                 .padding(.horizontal, 20)
 
+            Text(TunerStrings.localized("ref_hint"))
+                .font(.system(size: 12))
+                .foregroundStyle(colors.muted)
+                .padding(.horizontal, 20)
+
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 12) {
                     ForEach(0..<tuning.strings, id: \.self) { idx in
@@ -464,11 +469,6 @@ struct CustomTuningView: View {
                         }
                     }
                 }
-
-                Text(TunerStrings.localized("ref_hint"))
-                    .font(.system(size: 12))
-                    .foregroundStyle(colors.muted)
-                    .padding(.top, 8)
             }
             .padding(20)
             .readableWidth()

@@ -29,7 +29,7 @@
     <string name="tuning_ukelow">로우 G</string>
     <string name="tuning_ukeD">D 튜닝</string>
     <string name="tuning_ukebari">바리톤</string>
-    <string name="custom_title">새 튜닝</string>
+    <string name="custom_title">새 사용자 튜닝</string>
     <string name="custom_name">이름</string>
     <string name="custom_name_default">내 튜닝</string>
     <string name="custom_strings">줄(저음에서 고음 순)</string>

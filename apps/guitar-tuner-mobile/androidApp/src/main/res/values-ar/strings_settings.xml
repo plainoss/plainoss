@@ -21,7 +21,7 @@
     <string name="set_precision">الدقة</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">الانتقال إلى الوتر التالي عند ضبطه</string>
-    <string name="set_advance_desc">في وضع «اختر الوتر».</string>
+    <string name="set_advance_desc">في الوضع اليدوي.</string>
     <string name="set_haptics">الاهتزاز عند الضبط</string>
     <string name="set_lock_sound">صوت قصير عند الضبط</string>
     <string name="set_keep_on">إبقاء الشاشة مضاءة أثناء الدوزنة</string>
@@ -39,4 +39,5 @@
     <string name="theme_dark">داكن</string>
     <string name="theme_black">أسود</string>
     <string name="about">Plain Tuner · بلا إعلانات · بلا تتبع · مفتوح المصدر</string>
+    <string name="play_tone">تشغيل النغمة</string>
 </resources>

@@ -21,7 +21,7 @@
     <string name="set_precision">Độ chính xác</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">Chuyển sang dây tiếp theo khi đã chuẩn</string>
-    <string name="set_advance_desc">Ở chế độ Chọn dây.</string>
+    <string name="set_advance_desc">Ở chế độ Thủ công.</string>
     <string name="set_haptics">Rung khi đã chuẩn</string>
     <string name="set_lock_sound">Phát tiếng ngắn khi đã chuẩn</string>
     <string name="set_keep_on">Giữ màn hình sáng khi lên dây</string>
@@ -39,4 +39,5 @@
     <string name="theme_dark">Tối</string>
     <string name="theme_black">Đen</string>
     <string name="about">Plain Tuner · không quảng cáo · không theo dõi · mã nguồn mở</string>
+    <string name="play_tone">Phát âm</string>
 </resources>

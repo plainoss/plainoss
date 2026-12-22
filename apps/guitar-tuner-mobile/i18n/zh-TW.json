@@ -28,7 +28,7 @@
     "set_precision": "精準度",
     "precision_value": "±%1$d¢",
     "set_advance": "調準後自動換到下一根弦",
-    "set_advance_desc": "在「選弦」模式下。",
+    "set_advance_desc": "在「手動」模式下。",
     "set_haptics": "調準時震動",
     "set_lock_sound": "調準時播放提示音",
     "set_keep_on": "調音時保持螢幕開啟",
@@ -47,7 +47,7 @@
     "theme_black": "純黑",
     "about": "Plain Tuner · 無廣告 · 無追蹤 · 開放原始碼",
     "mode_auto": "自動",
-    "mode_pick": "選弦",
+    "mode_pick": "手動",
     "mode_chromatic": "半音階",
     "hint_play_any": "彈任意一根弦",
     "hint_play_string": "彈第 %1$d 弦 · %2$s",
@@ -110,7 +110,7 @@
     "tuning_ukelow": "低音 G",
     "tuning_ukeD": "D 調弦",
     "tuning_ukebari": "男中音",
-    "custom_title": "新調弦",
+    "custom_title": "新增自訂調弦",
     "custom_name": "名稱",
     "custom_name_default": "我的調弦",
     "custom_strings": "琴弦（由低到高）",
@@ -128,6 +128,7 @@
       "ios": "Plain Tuner 會聆聽您的樂器以測量音高。音訊僅在裝置上即時分析，絕不錄音或傳送到任何地方。"
     },
     "undo": "復原",
-    "deleted_tuning": "已刪除 %1$s"
+    "deleted_tuning": "已刪除 %1$s",
+    "play_tone": "播放音調"
   }
 }

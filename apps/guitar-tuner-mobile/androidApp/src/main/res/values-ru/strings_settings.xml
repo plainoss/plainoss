@@ -21,7 +21,7 @@
     <string name="set_precision">Точность</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">Переходить к следующей струне после настройки</string>
-    <string name="set_advance_desc">В режиме «По струне».</string>
+    <string name="set_advance_desc">В режиме «Вручную».</string>
     <string name="set_haptics">Вибрация при настройке</string>
     <string name="set_lock_sound">Короткий звук при настройке</string>
     <string name="set_keep_on">Не выключать экран во время настройки</string>
@@ -39,4 +39,5 @@
     <string name="theme_dark">Тёмная</string>
     <string name="theme_black">Чёрная</string>
     <string name="about">Plain Tuner · без рекламы · без слежки · открытый код</string>
+    <string name="play_tone">Воспроизвести ноту</string>
 </resources>

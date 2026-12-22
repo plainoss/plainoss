@@ -21,7 +21,7 @@
     <string name="set_precision">ఖచ్చితత్వం</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">ట్యూన్ అయ్యాక తర్వాతి తీగకు వెళ్లండి</string>
-    <string name="set_advance_desc">“తీగ ఎంపిక” మోడ్‌లో.</string>
+    <string name="set_advance_desc">మాన్యువల్ మోడ్‌లో.</string>
     <string name="set_haptics">ట్యూన్ అయినప్పుడు వైబ్రేట్ చేయండి</string>
     <string name="set_lock_sound">ట్యూన్ అయినప్పుడు చిన్న శబ్దం</string>
     <string name="set_keep_on">ట్యూనింగ్ సమయంలో స్క్రీన్ ఆన్‌లో ఉంచండి</string>
@@ -39,4 +39,5 @@
     <string name="theme_dark">డార్క్</string>
     <string name="theme_black">నలుపు</string>
     <string name="about">Plain Tuner · ప్రకటనలు లేవు · ట్రాకింగ్ లేదు · ఓపెన్ సోర్స్</string>
+    <string name="play_tone">స్వరం ప్లే చేయండి</string>
 </resources>

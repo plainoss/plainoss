@@ -29,7 +29,7 @@
     <string name="tuning_ukelow">低音 G</string>
     <string name="tuning_ukeD">D 调定弦</string>
     <string name="tuning_ukebari">男中音</string>
-    <string name="custom_title">新定弦</string>
+    <string name="custom_title">新建自定义定弦</string>
     <string name="custom_name">名称</string>
     <string name="custom_name_default">我的定弦</string>
     <string name="custom_strings">琴弦（从低到高）</string>

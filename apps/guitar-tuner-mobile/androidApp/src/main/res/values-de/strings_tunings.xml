@@ -29,7 +29,7 @@
     <string name="tuning_ukelow">Tiefes G</string>
     <string name="tuning_ukeD">D-Stimmung</string>
     <string name="tuning_ukebari">Bariton</string>
-    <string name="custom_title">Neue Stimmung</string>
+    <string name="custom_title">Neue eigene Stimmung</string>
     <string name="custom_name">Name</string>
     <string name="custom_name_default">Meine Stimmung</string>
     <string name="custom_strings">Saiten, von tief nach hoch</string>

@@ -29,7 +29,7 @@
     <string name="tuning_ukelow">G grave</string>
     <string name="tuning_ukeD">Accordage en D</string>
     <string name="tuning_ukebari">Baryton</string>
-    <string name="custom_title">Nouvel accordage</string>
+    <string name="custom_title">Nouvel accordage perso</string>
     <string name="custom_name">Nom</string>
     <string name="custom_name_default">Mon accordage</string>
     <string name="custom_strings">Cordes, de la plus grave à la plus aiguë</string>

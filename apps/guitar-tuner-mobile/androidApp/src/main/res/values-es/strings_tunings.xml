@@ -29,7 +29,7 @@
     <string name="tuning_ukelow">G grave</string>
     <string name="tuning_ukeD">Afinación en D</string>
     <string name="tuning_ukebari">Barítono</string>
-    <string name="custom_title">Nueva afinación</string>
+    <string name="custom_title">Nueva afinación personalizada</string>
     <string name="custom_name">Nombre</string>
     <string name="custom_name_default">Mi afinación</string>
     <string name="custom_strings">Cuerdas, de grave a aguda</string>

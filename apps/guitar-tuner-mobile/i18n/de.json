@@ -28,7 +28,7 @@
     "set_precision": "Genauigkeit",
     "precision_value": "±%1$d¢",
     "set_advance": "Bei gestimmter Saite zur nächsten wechseln",
-    "set_advance_desc": "Im Modus „Saite wählen“.",
+    "set_advance_desc": "Im Modus „Manuell“.",
     "set_haptics": "Vibrieren, wenn gestimmt",
     "set_lock_sound": "Kurzer Ton, wenn gestimmt",
     "set_keep_on": "Bildschirm beim Stimmen anlassen",
@@ -47,7 +47,7 @@
     "theme_black": "Schwarz",
     "about": "Plain Tuner · keine Werbung · kein Tracking · Open Source",
     "mode_auto": "Auto",
-    "mode_pick": "Saite wählen",
+    "mode_pick": "Manuell",
     "mode_chromatic": "Chromatisch",
     "hint_play_any": "Spiel eine beliebige Saite",
     "hint_play_string": "Spiel Saite %1$d · %2$s",
@@ -61,8 +61,8 @@
       "other": "Höher stimmen · %1$d Halbtöne zu tief"
     },
     "hint_too_high": {
-      "one": "Zu hoch · %1$d Halbton lockern",
-      "other": "Zu hoch · %1$d Halbtöne lockern"
+      "one": "Zu hoch · %1$d Halbton tiefer stimmen",
+      "other": "Zu hoch · %1$d Halbtöne tiefer stimmen"
     },
     "hint_all_done": "Alle Saiten gestimmt",
     "hint_too_noisy": "Zu laut für einen klaren Ton. Halte das Gerät näher an die Gitarre.",
@@ -113,7 +113,7 @@
     "tuning_ukelow": "Tiefes G",
     "tuning_ukeD": "D-Stimmung",
     "tuning_ukebari": "Bariton",
-    "custom_title": "Neue Stimmung",
+    "custom_title": "Neue eigene Stimmung",
     "custom_name": "Name",
     "custom_name_default": "Meine Stimmung",
     "custom_strings": "Saiten, von tief nach hoch",
@@ -131,6 +131,7 @@
       "ios": "Plain Tuner hört deinem Instrument zu, um die Tonhöhe zu messen. Der Ton wird direkt auf diesem Gerät analysiert und nie aufgenommen oder gesendet."
     },
     "undo": "Rückgängig",
-    "deleted_tuning": "%1$s gelöscht"
+    "deleted_tuning": "%1$s gelöscht",
+    "play_tone": "Ton spielen"
   }
 }

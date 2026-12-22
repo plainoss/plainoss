@@ -21,7 +21,7 @@
     <string name="set_precision">துல்லியம்</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">ட்யூன் ஆனதும் அடுத்த கம்பிக்குச் செல்</string>
-    <string name="set_advance_desc">“கம்பி தேர்வு” பயன்முறையில்.</string>
+    <string name="set_advance_desc">கைமுறை பயன்முறையில்.</string>
     <string name="set_haptics">ட்யூன் ஆனதும் அதிர்வு</string>
     <string name="set_lock_sound">ட்யூன் ஆனதும் சிறு ஒலி</string>
     <string name="set_keep_on">ட்யூன் செய்யும்போது திரையை இயக்கத்தில் வை</string>
@@ -39,4 +39,5 @@
     <string name="theme_dark">இருண்ட</string>
     <string name="theme_black">கருப்பு</string>
     <string name="about">Plain Tuner · விளம்பரங்கள் இல்லை · கண்காணிப்பு இல்லை · ஓப்பன் சோர்ஸ்</string>
+    <string name="play_tone">ஒலியை இயக்கு</string>
 </resources>

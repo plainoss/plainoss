@@ -28,7 +28,7 @@
     "set_precision": "精度",
     "precision_value": "±%1$d¢",
     "set_advance": "合ったら次の弦へ進む",
-    "set_advance_desc": "「弦を選択」モードで有効です。",
+    "set_advance_desc": "「手動」モードで有効です。",
     "set_haptics": "合ったら振動",
     "set_lock_sound": "合ったら短い音を鳴らす",
     "set_keep_on": "チューニング中は画面をオンのままにする",
@@ -47,7 +47,7 @@
     "theme_black": "ブラック",
     "about": "Plain Tuner · 広告なし · トラッキングなし · オープンソース",
     "mode_auto": "自動",
-    "mode_pick": "弦を選択",
+    "mode_pick": "手動",
     "mode_chromatic": "クロマチック",
     "hint_play_any": "どの弦でも鳴らしてください",
     "hint_play_string": "%1$d 弦を鳴らしてください · %2$s",
@@ -110,7 +110,7 @@
     "tuning_ukelow": "Low-G",
     "tuning_ukeD": "Dチューニング",
     "tuning_ukebari": "バリトン",
-    "custom_title": "新しいチューニング",
+    "custom_title": "新しいカスタムチューニング",
     "custom_name": "名前",
     "custom_name_default": "マイチューニング",
     "custom_strings": "弦（低音から高音へ）",
@@ -128,6 +128,7 @@
       "ios": "Plain Tuner は楽器の音程を測定するためにマイクを使用します。音声はデバイス上で解析され、録音や送信は一切行われません。"
     },
     "undo": "元に戻す",
-    "deleted_tuning": "%1$s を削除しました"
+    "deleted_tuning": "%1$s を削除しました",
+    "play_tone": "音を鳴らす"
   }
 }

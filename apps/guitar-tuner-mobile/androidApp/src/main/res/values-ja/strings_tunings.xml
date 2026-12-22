@@ -29,7 +29,7 @@
     <string name="tuning_ukelow">Low-G</string>
     <string name="tuning_ukeD">Dチューニング</string>
     <string name="tuning_ukebari">バリトン</string>
-    <string name="custom_title">新しいチューニング</string>
+    <string name="custom_title">新しいカスタムチューニング</string>
     <string name="custom_name">名前</string>
     <string name="custom_name_default">マイチューニング</string>
     <string name="custom_strings">弦（低音から高音へ）</string>

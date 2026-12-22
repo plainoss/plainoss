@@ -21,7 +21,7 @@
     <string name="set_precision">Precision</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">Move to the next string when in tune</string>
-    <string name="set_advance_desc">In Pick string mode.</string>
+    <string name="set_advance_desc">In Manual mode.</string>
     <string name="set_haptics">Vibrate when in tune</string>
     <string name="set_lock_sound">Short sound when in tune</string>
     <string name="set_keep_on">Keep screen on while tuning</string>
@@ -39,4 +39,5 @@
     <string name="theme_dark">Dark</string>
     <string name="theme_black">Black</string>
     <string name="about">Plain Tuner · no ads · no tracking · open source</string>
+    <string name="play_tone">Play tone</string>
 </resources>

@@ -21,7 +21,7 @@
     <string name="set_precision">নির্ভুলতা</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">টিউন হলে পরের তারে যান</string>
-    <string name="set_advance_desc">“তার বাছাই” মোডে।</string>
+    <string name="set_advance_desc">ম্যানুয়াল মোডে।</string>
     <string name="set_haptics">টিউন হলে ভাইব্রেট করুন</string>
     <string name="set_lock_sound">টিউন হলে ছোট শব্দ</string>
     <string name="set_keep_on">টিউনিংয়ের সময় স্ক্রিন চালু রাখুন</string>
@@ -39,4 +39,5 @@
     <string name="theme_dark">ডার্ক</string>
     <string name="theme_black">কালো</string>
     <string name="about">Plain Tuner · বিজ্ঞাপন নেই · ট্র্যাকিং নেই · ওপেন সোর্স</string>
+    <string name="play_tone">টোন বাজান</string>
 </resources>

@@ -21,7 +21,7 @@
     <string name="set_precision">Presisi</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">Pindah ke senar berikutnya saat sudah pas</string>
-    <string name="set_advance_desc">Dalam mode Pilih senar.</string>
+    <string name="set_advance_desc">Dalam mode Manual.</string>
     <string name="set_haptics">Bergetar saat pas</string>
     <string name="set_lock_sound">Bunyi singkat saat pas</string>
     <string name="set_keep_on">Layar tetap menyala saat menyetem</string>
@@ -39,4 +39,5 @@
     <string name="theme_dark">Gelap</string>
     <string name="theme_black">Hitam</string>
     <string name="about">Plain Tuner · tanpa iklan · tanpa pelacakan · open source</string>
+    <string name="play_tone">Putar nada</string>
 </resources>

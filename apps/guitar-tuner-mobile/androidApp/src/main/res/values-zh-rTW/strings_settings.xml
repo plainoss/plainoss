@@ -21,7 +21,7 @@
     <string name="set_precision">精準度</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">調準後自動換到下一根弦</string>
-    <string name="set_advance_desc">在「選弦」模式下。</string>
+    <string name="set_advance_desc">在「手動」模式下。</string>
     <string name="set_haptics">調準時震動</string>
     <string name="set_lock_sound">調準時播放提示音</string>
     <string name="set_keep_on">調音時保持螢幕開啟</string>
@@ -39,4 +39,5 @@
     <string name="theme_dark">深色</string>
     <string name="theme_black">純黑</string>
     <string name="about">Plain Tuner · 無廣告 · 無追蹤 · 開放原始碼</string>
+    <string name="play_tone">播放音調</string>
 </resources>

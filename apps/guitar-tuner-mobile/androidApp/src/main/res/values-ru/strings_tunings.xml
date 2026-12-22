@@ -29,7 +29,7 @@
     <string name="tuning_ukelow">Низкая G</string>
     <string name="tuning_ukeD">Строй D</string>
     <string name="tuning_ukebari">Баритон</string>
-    <string name="custom_title">Новый строй</string>
+    <string name="custom_title">Новый свой строй</string>
     <string name="custom_name">Название</string>
     <string name="custom_name_default">Мой строй</string>
     <string name="custom_strings">Струны, от низкой к высокой</string>

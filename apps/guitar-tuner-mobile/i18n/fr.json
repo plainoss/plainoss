@@ -28,7 +28,7 @@
     "set_precision": "Précision",
     "precision_value": "±%1$d¢",
     "set_advance": "Passer à la corde suivante une fois juste",
-    "set_advance_desc": "En mode Par corde.",
+    "set_advance_desc": "En mode Manuel.",
     "set_haptics": "Vibrer quand c’est juste",
     "set_lock_sound": "Bip court quand c’est juste",
     "set_keep_on": "Garder l’écran allumé pendant l’accordage",
@@ -47,7 +47,7 @@
     "theme_black": "Noir",
     "about": "Plain Tuner · sans pub · sans pistage · open source",
     "mode_auto": "Auto",
-    "mode_pick": "Par corde",
+    "mode_pick": "Manuel",
     "mode_chromatic": "Chromatique",
     "hint_play_any": "Jouez une corde",
     "hint_play_string": "Jouez la corde %1$d · %2$s",
@@ -116,7 +116,7 @@
     "tuning_ukelow": "G grave",
     "tuning_ukeD": "Accordage en D",
     "tuning_ukebari": "Baryton",
-    "custom_title": "Nouvel accordage",
+    "custom_title": "Nouvel accordage perso",
     "custom_name": "Nom",
     "custom_name_default": "Mon accordage",
     "custom_strings": "Cordes, de la plus grave à la plus aiguë",
@@ -134,6 +134,7 @@
       "ios": "Plain Tuner écoute votre instrument pour mesurer sa hauteur. L’audio est analysé sur l’appareil et n’est jamais enregistré ni envoyé."
     },
     "undo": "Défaire",
-    "deleted_tuning": "%1$s supprimé"
+    "deleted_tuning": "%1$s supprimé",
+    "play_tone": "Jouer la note"
   }
 }

@@ -28,7 +28,7 @@
     "set_precision": "Precisión",
     "precision_value": "±%1$d¢",
     "set_advance": "Pasar a la siguiente cuerda al afinar",
-    "set_advance_desc": "En el modo Por cuerda.",
+    "set_advance_desc": "En el modo Manual.",
     "set_haptics": "Vibrar al estar afinado",
     "set_lock_sound": "Sonido corto al estar afinado",
     "set_keep_on": "Mantener la pantalla encendida al afinar",
@@ -47,7 +47,7 @@
     "theme_black": "Negro",
     "about": "Plain Tuner · sin anuncios · sin rastreo · código abierto",
     "mode_auto": "Auto",
-    "mode_pick": "Por cuerda",
+    "mode_pick": "Manual",
     "mode_chromatic": "Cromático",
     "hint_play_any": "Toca cualquier cuerda",
     "hint_play_string": "Toca la cuerda %1$d · %2$s",
@@ -116,7 +116,7 @@
     "tuning_ukelow": "G grave",
     "tuning_ukeD": "Afinación en D",
     "tuning_ukebari": "Barítono",
-    "custom_title": "Nueva afinación",
+    "custom_title": "Nueva afinación personalizada",
     "custom_name": "Nombre",
     "custom_name_default": "Mi afinación",
     "custom_strings": "Cuerdas, de grave a aguda",
@@ -134,6 +134,7 @@
       "ios": "Plain Tuner escucha tu instrumento para medir su afinación. El audio se analiza en el dispositivo y nunca se graba ni se envía a ningún sitio."
     },
     "undo": "Deshacer",
-    "deleted_tuning": "Se eliminó %1$s"
+    "deleted_tuning": "Se eliminó %1$s",
+    "play_tone": "Reproducir nota"
   }
 }

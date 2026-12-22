@@ -28,7 +28,7 @@
     "set_precision": "Precisão",
     "precision_value": "±%1$d¢",
     "set_advance": "Passar à próxima corda quando afinada",
-    "set_advance_desc": "No modo Por corda.",
+    "set_advance_desc": "No modo Manual.",
     "set_haptics": "Vibrar quando afinado",
     "set_lock_sound": "Som curto quando afinado",
     "set_keep_on": "Manter a tela ligada ao afinar",
@@ -47,7 +47,7 @@
     "theme_black": "Preto",
     "about": "Plain Tuner · sem anúncios · sem rastreamento · código aberto",
     "mode_auto": "Auto",
-    "mode_pick": "Por corda",
+    "mode_pick": "Manual",
     "mode_chromatic": "Cromático",
     "hint_play_any": "Toque qualquer corda",
     "hint_play_string": "Toque a corda %1$d · %2$s",
@@ -116,7 +116,7 @@
     "tuning_ukelow": "G grave",
     "tuning_ukeD": "Afinação em D",
     "tuning_ukebari": "Barítono",
-    "custom_title": "Nova afinação",
+    "custom_title": "Nova afinação personalizada",
     "custom_name": "Nome",
     "custom_name_default": "Minha afinação",
     "custom_strings": "Cordas, da grave à aguda",
@@ -134,6 +134,7 @@
       "ios": "O Plain Tuner ouve o seu instrumento para medir a afinação. O áudio é analisado no dispositivo e nunca é gravado nem enviado."
     },
     "undo": "Desfazer",
-    "deleted_tuning": "%1$s excluído"
+    "deleted_tuning": "%1$s excluído",
+    "play_tone": "Tocar nota"
   }
 }

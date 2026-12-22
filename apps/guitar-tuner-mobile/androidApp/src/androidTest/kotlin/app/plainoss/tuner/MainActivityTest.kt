@@ -39,7 +39,7 @@ class MainActivityTest {
     @Test
     fun opensTunerAndSettings() {
         waitForTuner()
-        compose.onNodeWithText("Pick string").assertExists()
+        compose.onNodeWithText("Manual").assertExists()
         compose.onNodeWithContentDescription("Settings").performClick()
         compose.onNodeWithText("Reference pitch").assertExists()
         compose.onNodeWithContentDescription("Back").performClick()

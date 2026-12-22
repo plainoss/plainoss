@@ -21,7 +21,7 @@
     <string name="set_precision">درستگی</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">ٹیون ہونے پر اگلی تار پر جائیں</string>
-    <string name="set_advance_desc">تار چنیں موڈ میں۔</string>
+    <string name="set_advance_desc">دستی موڈ میں۔</string>
     <string name="set_haptics">ٹیون ہونے پر وائبریٹ کریں</string>
     <string name="set_lock_sound">ٹیون ہونے پر مختصر آواز</string>
     <string name="set_keep_on">ٹیوننگ کے دوران اسکرین آن رکھیں</string>
@@ -39,4 +39,5 @@
     <string name="theme_dark">گہری</string>
     <string name="theme_black">سیاہ</string>
     <string name="about">Plain Tuner · کوئی اشتہار نہیں · کوئی ٹریکنگ نہیں · اوپن سورس</string>
+    <string name="play_tone">سُر بجائیں</string>
 </resources>

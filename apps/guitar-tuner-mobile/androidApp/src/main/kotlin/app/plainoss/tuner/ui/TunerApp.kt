@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.plainoss.tuner.music.Tunings
 import app.plainoss.tuner.state.MicAccess
 import app.plainoss.tuner.state.TunerRoute
 import app.plainoss.tuner.state.TunerStore
@@ -75,16 +76,24 @@ fun TunerApp(
                     onUseMic = { if (mic == MicAccess.Blocked) onOpenSystemSettings() else onRequestMic() },
                     onBack = { store.dispatch(TunerUiAction.NavigateBack) },
                 )
-                TunerRoute.CustomTuning -> CustomTuningScreen(
-                    base = state.tuning,
-                    naming = state.settings.naming,
-                    onPlay = { store.dispatch(TunerUiAction.PlayNote(it)) },
-                    onSave = {
-                        store.dispatch(TunerUiAction.SaveCustomTuning(it))
-                        store.dispatch(TunerUiAction.NavigateBack)
-                    },
-                    onBack = { store.dispatch(TunerUiAction.NavigateBack) },
-                )
+                TunerRoute.CustomTuning -> {
+                    val requestedInstrument = state.customTuningInstrument
+                    val base = if (requestedInstrument != null && requestedInstrument != state.tuning.instrument) {
+                        Tunings.presets(requestedInstrument).firstOrNull() ?: state.tuning
+                    } else {
+                        state.tuning
+                    }
+                    CustomTuningScreen(
+                        base = base,
+                        naming = state.settings.naming,
+                        onPlay = { store.dispatch(TunerUiAction.PlayNote(it)) },
+                        onSave = {
+                            store.dispatch(TunerUiAction.SaveCustomTuning(it))
+                            store.dispatch(TunerUiAction.NavigateBack)
+                        },
+                        onBack = { store.dispatch(TunerUiAction.NavigateBack) },
+                    )
+                }
                 TunerRoute.Tuner -> TunerScreen(
                     state = state,
                     mic = mic,

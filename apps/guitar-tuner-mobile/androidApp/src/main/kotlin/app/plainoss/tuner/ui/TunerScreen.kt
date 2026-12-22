@@ -212,7 +212,7 @@ internal fun TunerScreen(
                 Icon(TunerIcons.Settings, stringResource(R.string.settings), tint = c.onSurface, modifier = Modifier.size(20.dp))
             }
         }
-        if (widthClass == WindowWidthClass.Compact && (showListeningPill || nonDefaultA4)) {
+        if (widthClass == WindowWidthClass.Compact && nonDefaultA4) {
             FlowRow(
                 Modifier.fillMaxWidth().padding(top = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -222,9 +222,7 @@ internal fun TunerScreen(
                 if (showListeningPill) {
                     ListeningStatusPill(r.levelDb, r.hasSignal)
                 }
-                if (nonDefaultA4) {
-                    A4Badge(settings.a4) { onAction(TunerUiAction.NavigateTo(TunerRoute.Settings)) }
-                }
+                A4Badge(settings.a4) { onAction(TunerUiAction.NavigateTo(TunerRoute.Settings)) }
             }
         }
         if (problem == InputProblem.MicUnavailable) {
@@ -316,9 +314,9 @@ internal fun TunerScreen(
                 undoToken++
                 onAction(TunerUiAction.DeleteCustomTuning(t.id))
             },
-            onNew = {
+            onNew = { instrument ->
                 sheetOpen = false
-                onAction(TunerUiAction.NavigateTo(TunerRoute.CustomTuning))
+                onAction(TunerUiAction.OpenCustomTuning(instrument))
             },
             onDismiss = { sheetOpen = false },
         )
@@ -371,12 +369,12 @@ private fun A4Badge(a4: Int, onClick: () -> Unit) {
             fontFamily = FontFamily.Monospace,
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
-            color = c.flat,
+            color = c.onSurface,
             maxLines = 1,
             modifier = Modifier
                 .clip(RoundedCornerShape(50))
                 .background(c.surface)
-                .border(1.dp, c.flat.copy(alpha = 0.6f), RoundedCornerShape(50))
+                .border(1.dp, c.track.copy(alpha = 0.6f), RoundedCornerShape(50))
                 .padding(horizontal = 10.dp, vertical = 5.dp),
         )
     }
@@ -460,7 +458,7 @@ private fun TuningsSheet(
     onUndo: () -> Unit,
     onPick: (Tuning) -> Unit,
     onDelete: (Tuning) -> Unit,
-    onNew: () -> Unit,
+    onNew: (Instrument) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val c = LocalTunerColors.current
@@ -506,7 +504,7 @@ private fun TuningsSheet(
                     mine.forEach { t -> TuningRow(t, t.id == current.id, naming, onPick, onDelete) }
                 }
                 Row(
-                    Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = onNew).padding(12.dp),
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button) { onNew(instrument) }.padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {

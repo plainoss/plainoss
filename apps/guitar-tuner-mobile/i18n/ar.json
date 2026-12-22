@@ -28,7 +28,7 @@
     "set_precision": "الدقة",
     "precision_value": "±%1$d¢",
     "set_advance": "الانتقال إلى الوتر التالي عند ضبطه",
-    "set_advance_desc": "في وضع «اختر الوتر».",
+    "set_advance_desc": "في الوضع اليدوي.",
     "set_haptics": "الاهتزاز عند الضبط",
     "set_lock_sound": "صوت قصير عند الضبط",
     "set_keep_on": "إبقاء الشاشة مضاءة أثناء الدوزنة",
@@ -47,7 +47,7 @@
     "theme_black": "أسود",
     "about": "Plain Tuner · بلا إعلانات · بلا تتبع · مفتوح المصدر",
     "mode_auto": "تلقائي",
-    "mode_pick": "اختر الوتر",
+    "mode_pick": "يدوي",
     "mode_chromatic": "كروماتيك",
     "hint_play_any": "اعزف على أي وتر",
     "hint_play_string": "اعزف الوتر %1$d · %2$s",
@@ -125,7 +125,7 @@
     "tuning_ukelow": "G منخفض",
     "tuning_ukeD": "دوزان D",
     "tuning_ukebari": "باريتون",
-    "custom_title": "دوزان جديد",
+    "custom_title": "دوزان مخصص جديد",
     "custom_name": "الاسم",
     "custom_name_default": "دوزاني",
     "custom_strings": "الأوتار من الأغلظ إلى الأرفع",
@@ -143,6 +143,7 @@
       "ios": "يستمع Plain Tuner إلى آلتك الموسيقية لقياس درجة الصوت. يُحلَّل الصوت على الجهاز ولا يُسجَّل أو يُرسَل إلى أي مكان."
     },
     "undo": "تراجع",
-    "deleted_tuning": "تم حذف %1$s"
+    "deleted_tuning": "تم حذف %1$s",
+    "play_tone": "تشغيل النغمة"
   }
 }

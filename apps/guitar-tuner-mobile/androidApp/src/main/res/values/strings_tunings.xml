@@ -29,7 +29,7 @@
     <string name="tuning_ukelow">Low G</string>
     <string name="tuning_ukeD">D tuning</string>
     <string name="tuning_ukebari">Baritone</string>
-    <string name="custom_title">New tuning</string>
+    <string name="custom_title">New custom tuning</string>
     <string name="custom_name">Name</string>
     <string name="custom_name_default">My tuning</string>
     <string name="custom_strings">Strings, low to high</string>

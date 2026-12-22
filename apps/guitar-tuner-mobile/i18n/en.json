@@ -165,7 +165,7 @@
     },
     "set_advance_desc": {
       "kind": "string",
-      "common": "In Pick string mode.",
+      "common": "In Manual mode.",
       "platforms": ["android", "ios"],
       "androidFile": "strings_settings.xml"
     },
@@ -279,7 +279,7 @@
     },
     "mode_pick": {
       "kind": "string",
-      "common": "Pick string",
+      "common": "Manual",
       "platforms": ["android", "ios"],
       "androidFile": "strings_tuner.xml"
     },
@@ -343,8 +343,8 @@
     "hint_too_high": {
       "kind": "plural",
       "common": {
-        "one": "Too high · loosen %1$d semitone",
-        "other": "Too high · loosen %1$d semitones"
+        "one": "Too high · tune down %1$d semitone",
+        "other": "Too high · tune down %1$d semitones"
       },
       "platforms": ["android", "ios"],
       "androidFile": "strings_tuner.xml"
@@ -630,7 +630,7 @@
     },
     "custom_title": {
       "kind": "string",
-      "common": "New tuning",
+      "common": "New custom tuning",
       "platforms": ["android", "ios"],
       "androidFile": "strings_tunings.xml"
     },
@@ -717,6 +717,12 @@
       "common": "Deleted %1$s",
       "platforms": ["android", "ios"],
       "androidFile": "strings_tunings.xml"
+    },
+    "play_tone": {
+      "kind": "string",
+      "common": "Play tone",
+      "platforms": ["android", "ios"],
+      "androidFile": "strings_settings.xml"
     }
   }
 }

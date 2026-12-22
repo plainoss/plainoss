@@ -271,9 +271,12 @@ struct TunerRootView: View {
                                 showUseMic: mic != .granted,
                                 onUseMic: { if mic == .blocked { onOpenSettings() } else { onRequestMic() } }
                             )
-                        case .customTuning:
+                        case .customTuning(let instrument):
+                            let base = (tuning.instrument == instrument)
+                                ? tuning
+                                : (Tunings.presets(instrument).first ?? tuning)
                             CustomTuningView(
-                                base: tuning,
+                                base: base,
                                 naming: settings.naming,
                                 onPlay: { onAction(.playNote(midi: $0)) },
                                 onSave: { newTuning in

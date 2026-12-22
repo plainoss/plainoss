@@ -28,7 +28,7 @@
     "set_precision": "Precisione",
     "precision_value": "±%1$d¢",
     "set_advance": "Passa alla corda successiva quando è accordata",
-    "set_advance_desc": "In modalità Per corda.",
+    "set_advance_desc": "In modalità Manuale.",
     "set_haptics": "Vibra quando è accordata",
     "set_lock_sound": "Suono breve quando è accordata",
     "set_keep_on": "Schermo acceso durante l’accordatura",
@@ -47,7 +47,7 @@
     "theme_black": "Nero",
     "about": "Plain Tuner · niente pubblicità · niente tracciamento · open source",
     "mode_auto": "Auto",
-    "mode_pick": "Per corda",
+    "mode_pick": "Manuale",
     "mode_chromatic": "Cromatico",
     "hint_play_any": "Suona una corda qualsiasi",
     "hint_play_string": "Suona la corda %1$d · %2$s",
@@ -116,7 +116,7 @@
     "tuning_ukelow": "G basso",
     "tuning_ukeD": "Accordatura in D",
     "tuning_ukebari": "Baritono",
-    "custom_title": "Nuova accordatura",
+    "custom_title": "Nuova accordatura personalizzata",
     "custom_name": "Nome",
     "custom_name_default": "La mia accordatura",
     "custom_strings": "Corde, dalla più grave alla più acuta",
@@ -134,6 +134,7 @@
       "ios": "Plain Tuner ascolta il tuo strumento per misurarne l’intonazione. L’audio viene analizzato sul dispositivo e non viene mai registrato o inviato."
     },
     "undo": "Indietro",
-    "deleted_tuning": "%1$s eliminato"
+    "deleted_tuning": "%1$s eliminato",
+    "play_tone": "Riproduci nota"
   }
 }

@@ -101,6 +101,7 @@ internal fun ReferenceScreen(
         Column(Modifier.fillMaxSize().widthIn(max = 720.dp)) {
             TopBar(stringResource(R.string.ref_title), onBack)
             Text(stringResource(R.string.ref_body), color = c.muted, modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
+            Text(stringResource(R.string.ref_hint), fontSize = 12.sp, color = c.muted, modifier = Modifier.padding(horizontal = 20.dp, vertical = 2.dp))
             LazyVerticalGrid(
                 GridCells.Fixed(if (widthClass == WindowWidthClass.Compact) 2 else 3),
                 Modifier.weight(1f).padding(16.dp),
@@ -359,7 +360,6 @@ internal fun CustomTuningScreen(
                         }
                     }
                 }
-                Text(stringResource(R.string.ref_hint), fontSize = 12.sp, color = c.muted, modifier = Modifier.padding(vertical = 16.dp))
             }
         }
     }

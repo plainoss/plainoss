@@ -1,5 +1,6 @@
 package app.plainoss.tuner.state
 
+import app.plainoss.tuner.music.Instrument
 import app.plainoss.tuner.music.NoteNaming
 import app.plainoss.tuner.music.Pitches
 import app.plainoss.tuner.music.Tuning
@@ -36,6 +37,7 @@ sealed interface TunerUiAction {
     data class SetLeftHanded(val enabled: Boolean) : TunerUiAction
     data class SetTheme(val theme: ThemeChoice) : TunerUiAction
     data class NavigateTo(val route: TunerRoute) : TunerUiAction
+    data class OpenCustomTuning(val instrument: Instrument) : TunerUiAction
     data object NavigateBack : TunerUiAction
     data object RequestMicPermission : TunerUiAction
     data object OpenSystemSettings : TunerUiAction
@@ -50,6 +52,7 @@ sealed interface TunerUiEffect {
 private data class NavState(
     val current: TunerRoute = TunerRoute.Tuner,
     val returnTo: TunerRoute = TunerRoute.Tuner,
+    val customInstrument: Instrument? = null,
 )
 
 /**
@@ -101,6 +104,7 @@ class TunerStore(
                     loaded = loaded,
                     problem = problem,
                     screen = nav.current,
+                    customTuningInstrument = nav.customInstrument,
                 )
             }.collect { combined ->
                 if (!lockBaselineInitialized && combined.loaded) {
@@ -167,6 +171,13 @@ class TunerStore(
                     TunerRoute.Tuner
                 }
                 navState.value = NavState(current = action.route, returnTo = nextReturn)
+            }
+            is TunerUiAction.OpenCustomTuning -> {
+                navState.value = NavState(
+                    current = TunerRoute.CustomTuning,
+                    returnTo = TunerRoute.Tuner,
+                    customInstrument = action.instrument,
+                )
             }
             TunerUiAction.NavigateBack -> {
                 val cur = navState.value

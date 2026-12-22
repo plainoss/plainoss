@@ -21,7 +21,7 @@
     <string name="set_precision">Hassasiyet</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">Akort olunca sonraki tele geç</string>
-    <string name="set_advance_desc">Tel seç modunda.</string>
+    <string name="set_advance_desc">Manuel modunda.</string>
     <string name="set_haptics">Akort olunca titreşim</string>
     <string name="set_lock_sound">Akort olunca kısa ses</string>
     <string name="set_keep_on">Akort ederken ekranı açık tut</string>
@@ -39,4 +39,5 @@
     <string name="theme_dark">Koyu</string>
     <string name="theme_black">Siyah</string>
     <string name="about">Plain Tuner · reklam yok · izleme yok · açık kaynak</string>
+    <string name="play_tone">Sesi çal</string>
 </resources>

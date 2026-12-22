@@ -28,7 +28,7 @@
     "set_precision": "Hassasiyet",
     "precision_value": "±%1$d¢",
     "set_advance": "Akort olunca sonraki tele geç",
-    "set_advance_desc": "Tel seç modunda.",
+    "set_advance_desc": "Manuel modunda.",
     "set_haptics": "Akort olunca titreşim",
     "set_lock_sound": "Akort olunca kısa ses",
     "set_keep_on": "Akort ederken ekranı açık tut",
@@ -47,7 +47,7 @@
     "theme_black": "Siyah",
     "about": "Plain Tuner · reklam yok · izleme yok · açık kaynak",
     "mode_auto": "Otomatik",
-    "mode_pick": "Tel seç",
+    "mode_pick": "Manuel",
     "mode_chromatic": "Kromatik",
     "hint_play_any": "Herhangi bir tel çalın",
     "hint_play_string": "%1$d. teli çalın · %2$s",
@@ -113,7 +113,7 @@
     "tuning_ukelow": "Pes G",
     "tuning_ukeD": "D akordu",
     "tuning_ukebari": "Bariton",
-    "custom_title": "Yeni akort",
+    "custom_title": "Yeni özel akort",
     "custom_name": "Ad",
     "custom_name_default": "Akordum",
     "custom_strings": "Teller, pesten tize",
@@ -131,6 +131,7 @@
       "ios": "Plain Tuner, enstrümanınızın perdesini ölçmek için dinler. Ses aygıtta analiz edilir ve hiçbir zaman kaydedilmez veya bir yere gönderilmez."
     },
     "undo": "Geri al",
-    "deleted_tuning": "%1$s silindi"
+    "deleted_tuning": "%1$s silindi",
+    "play_tone": "Sesi çal"
   }
 }

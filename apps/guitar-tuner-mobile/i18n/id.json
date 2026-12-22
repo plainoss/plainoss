@@ -28,7 +28,7 @@
     "set_precision": "Presisi",
     "precision_value": "±%1$d¢",
     "set_advance": "Pindah ke senar berikutnya saat sudah pas",
-    "set_advance_desc": "Dalam mode Pilih senar.",
+    "set_advance_desc": "Dalam mode Manual.",
     "set_haptics": "Bergetar saat pas",
     "set_lock_sound": "Bunyi singkat saat pas",
     "set_keep_on": "Layar tetap menyala saat menyetem",
@@ -47,7 +47,7 @@
     "theme_black": "Hitam",
     "about": "Plain Tuner · tanpa iklan · tanpa pelacakan · open source",
     "mode_auto": "Otomatis",
-    "mode_pick": "Pilih senar",
+    "mode_pick": "Manual",
     "mode_chromatic": "Kromatik",
     "hint_play_any": "Petik senar mana saja",
     "hint_play_string": "Petik senar %1$d · %2$s",
@@ -110,7 +110,7 @@
     "tuning_ukelow": "G rendah",
     "tuning_ukeD": "Tuning D",
     "tuning_ukebari": "Bariton",
-    "custom_title": "Tuning baru",
+    "custom_title": "Tuning kustom baru",
     "custom_name": "Nama",
     "custom_name_default": "Tuning saya",
     "custom_strings": "Senar, dari rendah ke tinggi",
@@ -128,6 +128,7 @@
       "ios": "Plain Tuner mendengarkan instrumen Anda untuk mengukur tinggi nadanya. Audio dianalisis di perangkat ini dan tidak pernah direkam atau dikirim ke mana pun."
     },
     "undo": "Urungkan",
-    "deleted_tuning": "%1$s dihapus"
+    "deleted_tuning": "%1$s dihapus",
+    "play_tone": "Putar nada"
   }
 }

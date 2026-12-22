@@ -28,7 +28,7 @@
     "set_precision": "নির্ভুলতা",
     "precision_value": "±%1$d¢",
     "set_advance": "টিউন হলে পরের তারে যান",
-    "set_advance_desc": "“তার বাছাই” মোডে।",
+    "set_advance_desc": "ম্যানুয়াল মোডে।",
     "set_haptics": "টিউন হলে ভাইব্রেট করুন",
     "set_lock_sound": "টিউন হলে ছোট শব্দ",
     "set_keep_on": "টিউনিংয়ের সময় স্ক্রিন চালু রাখুন",
@@ -47,7 +47,7 @@
     "theme_black": "কালো",
     "about": "Plain Tuner · বিজ্ঞাপন নেই · ট্র্যাকিং নেই · ওপেন সোর্স",
     "mode_auto": "অটো",
-    "mode_pick": "তার বাছাই",
+    "mode_pick": "ম্যানুয়াল",
     "mode_chromatic": "ক্রোমাটিক",
     "hint_play_any": "যেকোনো তার বাজান",
     "hint_play_string": "তার %1$d বাজান · %2$s",
@@ -113,7 +113,7 @@
     "tuning_ukelow": "নিচু G",
     "tuning_ukeD": "D টিউনিং",
     "tuning_ukebari": "ব্যারিটোন",
-    "custom_title": "নতুন টিউনিং",
+    "custom_title": "নতুন কাস্টম টিউনিং",
     "custom_name": "নাম",
     "custom_name_default": "আমার টিউনিং",
     "custom_strings": "তার, নিচু থেকে উঁচু সুরে",
@@ -131,6 +131,7 @@
       "ios": "Plain Tuner আপনার বাদ্যযন্ত্রের পিচ মাপার জন্য শব্দ শোনে। অডিও এই ডিভাইসেই বিশ্লেষণ করা হয় এবং কখনো রেকর্ড বা কোথাও পাঠানো হয় না।"
     },
     "undo": "আনডু",
-    "deleted_tuning": "%1$s মুছে ফেলা হয়েছে"
+    "deleted_tuning": "%1$s মুছে ফেলা হয়েছে",
+    "play_tone": "টোন বাজান"
   }
 }

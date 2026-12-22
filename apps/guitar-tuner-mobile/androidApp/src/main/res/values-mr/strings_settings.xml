@@ -21,7 +21,7 @@
     <string name="set_precision">अचूकता</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">ट्यून झाल्यावर पुढच्या तारेवर जा</string>
-    <string name="set_advance_desc">“तार निवडा” मोडमध्ये.</string>
+    <string name="set_advance_desc">मॅन्युअल मोडमध्ये.</string>
     <string name="set_haptics">ट्यून झाल्यावर व्हायब्रेट करा</string>
     <string name="set_lock_sound">ट्यून झाल्यावर छोटा आवाज</string>
     <string name="set_keep_on">ट्यूनिंग करताना स्क्रीन चालू ठेवा</string>
@@ -39,4 +39,5 @@
     <string name="theme_dark">गडद</string>
     <string name="theme_black">काळी</string>
     <string name="about">Plain Tuner · जाहिराती नाहीत · ट्रॅकिंग नाही · ओपन सोर्स</string>
+    <string name="play_tone">स्वर वाजवा</string>
 </resources>

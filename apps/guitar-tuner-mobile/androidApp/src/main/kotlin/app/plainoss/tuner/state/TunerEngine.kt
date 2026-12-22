@@ -1,6 +1,7 @@
 package app.plainoss.tuner.state
 
 import app.plainoss.tuner.dsp.PitchReading
+import app.plainoss.tuner.music.Instrument
 import app.plainoss.tuner.music.Pitches
 import app.plainoss.tuner.music.Tuning
 import app.plainoss.tuner.music.Tunings
@@ -69,6 +70,7 @@ data class TunerUiState(
     val loaded: Boolean = false,
     val problem: InputProblem = InputProblem.None,
     val screen: TunerRoute = TunerRoute.Tuner,
+    val customTuningInstrument: Instrument? = null,
 ) {
     val allDone: Boolean get() = done.isNotEmpty() && done.all { it }
 
@@ -76,11 +78,12 @@ data class TunerUiState(
         reading == other.reading && done == other.done && selected == other.selected &&
         lockCount == other.lockCount && history.contentEquals(other.history) &&
         settings == other.settings && customTunings == other.customTunings &&
-        loaded == other.loaded && problem == other.problem && screen == other.screen
+        loaded == other.loaded && problem == other.problem && screen == other.screen &&
+        customTuningInstrument == other.customTuningInstrument
 
     override fun hashCode(): Int = listOf(
         tuning, reading, done, selected, lockCount, history.contentHashCode(),
-        settings, customTunings, loaded, problem, screen,
+        settings, customTunings, loaded, problem, screen, customTuningInstrument,
     ).hashCode()
 }
 

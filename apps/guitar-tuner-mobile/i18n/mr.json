@@ -28,7 +28,7 @@
     "set_precision": "अचूकता",
     "precision_value": "±%1$d¢",
     "set_advance": "ट्यून झाल्यावर पुढच्या तारेवर जा",
-    "set_advance_desc": "“तार निवडा” मोडमध्ये.",
+    "set_advance_desc": "मॅन्युअल मोडमध्ये.",
     "set_haptics": "ट्यून झाल्यावर व्हायब्रेट करा",
     "set_lock_sound": "ट्यून झाल्यावर छोटा आवाज",
     "set_keep_on": "ट्यूनिंग करताना स्क्रीन चालू ठेवा",
@@ -47,7 +47,7 @@
     "theme_black": "काळी",
     "about": "Plain Tuner · जाहिराती नाहीत · ट्रॅकिंग नाही · ओपन सोर्स",
     "mode_auto": "ऑटो",
-    "mode_pick": "तार निवडा",
+    "mode_pick": "मॅन्युअल",
     "mode_chromatic": "क्रोमॅटिक",
     "hint_play_any": "कोणतीही तार छेडा",
     "hint_play_string": "तार %1$d छेडा · %2$s",
@@ -113,7 +113,7 @@
     "tuning_ukelow": "खालचा G",
     "tuning_ukeD": "D ट्यूनिंग",
     "tuning_ukebari": "बॅरिटोन",
-    "custom_title": "नवीन ट्यूनिंग",
+    "custom_title": "नवीन कस्टम ट्यूनिंग",
     "custom_name": "नाव",
     "custom_name_default": "माझे ट्यूनिंग",
     "custom_strings": "तारा, खालच्या स्वरापासून वरपर्यंत",
@@ -131,6 +131,7 @@
       "ios": "Plain Tuner तुमच्या वाद्याची पट्टी मोजण्यासाठी ऐकतो. ऑडिओचे विश्लेषण याच डिव्हाइसवर होते आणि काहीही रेकॉर्ड किंवा कुठेही पाठवले जात नाही."
     },
     "undo": "पूर्ववत करा",
-    "deleted_tuning": "%1$s हटवले"
+    "deleted_tuning": "%1$s हटवले",
+    "play_tone": "स्वर वाजवा"
   }
 }

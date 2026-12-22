@@ -313,21 +313,20 @@ private struct RackPegCard: View {
             .padding(.horizontal, 6)
         }
         .overlay(alignment: .topLeading) {
-            Text("\(number)")
-                .font(.system(size: 10, weight: .bold, design: .monospaced))
-                .foregroundStyle(isActive ? colors.onSurface : colors.muted)
-                .padding(.horizontal, 6)
-                .padding(.vertical, 2)
-                .background(Capsule(style: .continuous).fill(colors.surface.opacity(0.75)))
-                .padding(6)
-        }
-        .overlay(alignment: .topTrailing) {
-            if isDone {
-                Image(systemName: "checkmark")
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(colors.tuned)
-                    .padding(7)
+            HStack(spacing: 4) {
+                Text("\(number)")
+                    .font(.system(size: 10, weight: .bold, design: .monospaced))
+                    .foregroundStyle(isActive ? colors.onSurface : colors.muted)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(Capsule(style: .continuous).fill(colors.surface.opacity(0.75)))
+                if isDone {
+                    Image(systemName: "checkmark")
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(colors.tuned)
+                }
             }
+            .padding(6)
         }
         .frame(minWidth: 44, minHeight: 44)
         .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -336,7 +335,21 @@ private struct RackPegCard: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
         .accessibilityAddTraits(isActive ? [.isButton, .isSelected] : [.isButton])
-        .accessibilityAction(named: TunerStrings.localized("ref_title"), onPlay)
+        .accessibilityAction(named: TunerStrings.localized("play_tone"), onPlay)
+        .overlay(alignment: .topTrailing) {
+            Button(action: onPlay) {
+                Image(systemName: "speaker.wave.2")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(colors.onSurface)
+                    .frame(width: 26, height: 26)
+                    .background(Circle().fill(colors.surface))
+                    .overlay(Circle().strokeBorder(colors.track.opacity(0.4), lineWidth: 1))
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("\(TunerStrings.localized("play_tone")): \(noteName)")
+        }
     }
 }
 
@@ -394,7 +407,7 @@ private struct RackStringRowCard: View {
                     .overlay(Circle().strokeBorder(colors.track.opacity(0.4), lineWidth: 1))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("\(TunerStrings.localized("ref_title")): \(noteName)")
+            .accessibilityLabel("\(TunerStrings.localized("play_tone")): \(noteName)")
         }
         .padding(.horizontal, 14)
         .frame(maxWidth: .infinity, minHeight: 56, maxHeight: 132)
@@ -468,7 +481,7 @@ private struct PegButton: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
         .accessibilityAddTraits(isActive ? [.isButton, .isSelected] : [.isButton])
-        .accessibilityAction(named: TunerStrings.localized("ref_title"), onPlay)
+        .accessibilityAction(named: TunerStrings.localized("play_tone"), onPlay)
     }
 }
 
@@ -620,7 +633,7 @@ private struct PegRowHeadstock: View {
                             .accessibilityElement(children: .ignore)
                             .accessibilityLabel(TunerStrings.stringA11y(number: number, noteName: noteName, done: isDone))
                             .accessibilityAddTraits(isActive ? [.isButton, .isSelected] : [.isButton])
-                            .accessibilityAction(named: TunerStrings.localized("ref_title")) { onPlay(idx) }
+                            .accessibilityAction(named: TunerStrings.localized("play_tone")) { onPlay(idx) }
                         }
                     }
                     .frame(minWidth: geo.size.width)

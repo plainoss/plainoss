@@ -184,7 +184,12 @@ private fun Peg(
                         else -> Modifier
                     },
                 )
-                .combinedClickable(role = Role.Button, onLongClick = { onPlay(index) }, onClick = { onSelect(index) })
+                .combinedClickable(
+                    role = Role.Button,
+                    onLongClickLabel = stringResource(R.string.play_tone),
+                    onLongClick = { onPlay(index) },
+                    onClick = { onSelect(index) },
+                )
                 .semantics {
                     contentDescription = description
                     selected = isActive
@@ -259,7 +264,12 @@ private fun PegRow(
                                 else -> Modifier
                             },
                         )
-                        .combinedClickable(role = Role.Button, onLongClick = { onPlay(i) }, onClick = { onSelect(i) })
+                        .combinedClickable(
+                            role = Role.Button,
+                            onLongClickLabel = stringResource(R.string.play_tone),
+                            onLongClick = { onPlay(i) },
+                            onClick = { onSelect(i) },
+                        )
                         .semantics {
                             contentDescription = description
                             selected = isActive

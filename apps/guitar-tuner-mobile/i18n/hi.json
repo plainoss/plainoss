@@ -28,7 +28,7 @@
     "set_precision": "सटीकता",
     "precision_value": "±%1$d¢",
     "set_advance": "ट्यून होने पर अगले तार पर जाएँ",
-    "set_advance_desc": "“तार चुनें” मोड में।",
+    "set_advance_desc": "मैनुअल मोड में।",
     "set_haptics": "ट्यून होने पर वाइब्रेट करें",
     "set_lock_sound": "ट्यून होने पर छोटी आवाज़",
     "set_keep_on": "ट्यूनिंग के दौरान स्क्रीन चालू रखें",
@@ -47,7 +47,7 @@
     "theme_black": "काला",
     "about": "Plain Tuner · कोई विज्ञापन नहीं · कोई ट्रैकिंग नहीं · ओपन सोर्स",
     "mode_auto": "ऑटो",
-    "mode_pick": "तार चुनें",
+    "mode_pick": "मैनुअल",
     "mode_chromatic": "क्रोमैटिक",
     "hint_play_any": "कोई भी तार बजाएँ",
     "hint_play_string": "तार %1$d बजाएँ · %2$s",
@@ -113,7 +113,7 @@
     "tuning_ukelow": "नीचा G",
     "tuning_ukeD": "D ट्यूनिंग",
     "tuning_ukebari": "बैरिटोन",
-    "custom_title": "नई ट्यूनिंग",
+    "custom_title": "नई कस्टम ट्यूनिंग",
     "custom_name": "नाम",
     "custom_name_default": "मेरी ट्यूनिंग",
     "custom_strings": "तार, नीचे से ऊँचे सुर तक",
@@ -131,6 +131,7 @@
       "ios": "Plain Tuner आपके वाद्य यंत्र की पिच मापने के लिए सुनता है। ऑडियो का विश्लेषण इसी डिवाइस पर होता है और कुछ भी रिकॉर्ड या कहीं भेजा नहीं जाता।"
     },
     "undo": "पूर्ववत",
-    "deleted_tuning": "%1$s हटाया गया"
+    "deleted_tuning": "%1$s हटाया गया",
+    "play_tone": "टोन बजाएँ"
   }
 }

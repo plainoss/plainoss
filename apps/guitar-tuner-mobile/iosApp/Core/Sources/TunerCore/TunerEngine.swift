@@ -15,7 +15,7 @@ public enum InputProblem: Equatable, Sendable {
 public enum TunerRoute: Hashable, Sendable {
     case tuner
     case settings
-    case customTuning
+    case customTuning(Instrument)
     case reference
 }
 

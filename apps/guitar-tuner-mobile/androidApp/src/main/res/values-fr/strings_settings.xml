@@ -21,7 +21,7 @@
     <string name="set_precision">Précision</string>
     <string name="precision_value">±%1$d¢</string>
     <string name="set_advance">Passer à la corde suivante une fois juste</string>
-    <string name="set_advance_desc">En mode Par corde.</string>
+    <string name="set_advance_desc">En mode Manuel.</string>
     <string name="set_haptics">Vibrer quand c’est juste</string>
     <string name="set_lock_sound">Bip court quand c’est juste</string>
     <string name="set_keep_on">Garder l’écran allumé pendant l’accordage</string>
@@ -39,4 +39,5 @@
     <string name="theme_dark">Sombre</string>
     <string name="theme_black">Noir</string>
     <string name="about">Plain Tuner · sans pub · sans pistage · open source</string>
+    <string name="play_tone">Jouer la note</string>
 </resources>

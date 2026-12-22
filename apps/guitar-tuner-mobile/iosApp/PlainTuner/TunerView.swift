@@ -106,15 +106,13 @@ struct TunerView: View {
                 topBar
                     .padding(.top, 8)
 
-                if widthClass == .compact && (showListeningPill || nonDefaultA4) {
+                if widthClass == .compact && nonDefaultA4 {
                     FlowHStack(horizontalSpacing: 8, verticalSpacing: 6) {
                         if showListeningPill {
                             LiveListeningPillSlot(live: live)
                         }
-                        if nonDefaultA4 {
-                            A4BadgeView(a4: settings.a4) {
-                                onAction(.navigate(to: .settings))
-                            }
+                        A4BadgeView(a4: settings.a4) {
+                            onAction(.navigate(to: .settings))
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -249,10 +247,10 @@ struct TunerView: View {
                     undoToken += 1
                     onAction(.deleteCustomTuning(id: t.id))
                 },
-                onNew: {
+                onNew: { instrument in
                     sheetOpen = false
                     Task { @MainActor in
-                        onAction(.navigate(to: .customTuning))
+                        onAction(.navigate(to: .customTuning(instrument)))
                     }
                 }
             )
@@ -461,6 +459,7 @@ struct TunerView: View {
                 QuickTuningChipsView(
                     current: tuning,
                     custom: customTunings,
+                    recentIds: settings.recentTunings,
                     onSelect: { onAction(.selectTuning(id: $0)) }
                 )
 
@@ -570,17 +569,26 @@ private struct DisplayStylePickerView: View, Equatable {
 private struct QuickTuningChipsView: View {
     let current: Tuning
     let custom: [Tuning]
+    let recentIds: [String]
     let onSelect: (String) -> Void
 
     @Environment(\.tunerColors) private var colors
 
     private var slots: [Tuning] {
-        let std = Tunings.find("std", custom: custom) ?? Tunings.default
-        let dropD = Tunings.find("dropd", custom: custom)
-        let third: Tuning? = (current.id != "std" && current.id != "dropd")
-            ? current
-            : Tunings.find("bass5", custom: custom)
-        return [std, dropD, third].compactMap { $0 }
+        var result: [Tuning] = []
+        var seen = Set<String>()
+        func appendIfNew(_ tuning: Tuning?) {
+            guard let tuning, !seen.contains(tuning.id), result.count < 3 else { return }
+            seen.insert(tuning.id)
+            result.append(tuning)
+        }
+        for id in recentIds {
+            appendIfNew(Tunings.find(id, custom: custom))
+        }
+        for preset in Tunings.presets(current.instrument) {
+            appendIfNew(preset)
+        }
+        return result
     }
 
     var body: some View {
@@ -694,7 +702,7 @@ private struct A4BadgeView: View {
         Button(action: onTap) {
             Text(TunerStrings.formatted("set_a4_value", Int64(a4)))
                 .font(.system(size: 12, weight: .semibold, design: .monospaced))
-                .foregroundStyle(colors.flat)
+                .foregroundStyle(colors.onSurface)
                 .lineLimit(1)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 5)
@@ -703,7 +711,7 @@ private struct A4BadgeView: View {
                         .fill(colors.surface)
                         .overlay(
                             Capsule(style: .continuous)
-                                .strokeBorder(colors.flat.opacity(0.6), lineWidth: 1)
+                                .strokeBorder(colors.track.opacity(0.6), lineWidth: 1)
                         )
                 )
                 .frame(minHeight: 44)
@@ -964,7 +972,7 @@ private struct TuningsSheet: View {
     let onUndo: () -> Void
     let onPick: (Tuning) -> Void
     let onDelete: (Tuning) -> Void
-    let onNew: () -> Void
+    let onNew: (Instrument) -> Void
 
     @Environment(\.tunerColors) private var colors
     @Environment(\.dismiss) private var dismiss
@@ -979,7 +987,7 @@ private struct TuningsSheet: View {
         onUndo: @escaping () -> Void,
         onPick: @escaping (Tuning) -> Void,
         onDelete: @escaping (Tuning) -> Void,
-        onNew: @escaping () -> Void
+        onNew: @escaping (Instrument) -> Void
     ) {
         self.current = current
         self.custom = custom
@@ -1058,7 +1066,7 @@ private struct TuningsSheet: View {
                             }
                         }
 
-                        Button(action: onNew) {
+                        Button { onNew(instrument) } label: {
                             HStack(spacing: 10) {
                                 Image(systemName: "plus")
                                 Text(TunerStrings.localized("new_custom"))

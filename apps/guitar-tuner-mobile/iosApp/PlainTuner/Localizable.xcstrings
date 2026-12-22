@@ -3386,127 +3386,127 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Pick string mode."
+            "value": "In Manual mode."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "في وضع «اختر الوتر»."
+            "value": "في الوضع اليدوي."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "“তার বাছাই” মোডে।"
+            "value": "ম্যানুয়াল মোডে।"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Im Modus „Saite wählen“."
+            "value": "Im Modus „Manuell“."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En el modo Por cuerda."
+            "value": "En el modo Manual."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "En mode Par corde."
+            "value": "En mode Manuel."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "“तार चुनें” मोड में।"
+            "value": "मैनुअल मोड में।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dalam mode Pilih senar."
+            "value": "Dalam mode Manual."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "In modalità Per corda."
+            "value": "In modalità Manuale."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「弦を選択」モードで有効です。"
+            "value": "「手動」モードで有効です。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "줄 선택 모드에서 적용됩니다."
+            "value": "수동 모드에서 적용됩니다."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "“तार निवडा” मोडमध्ये."
+            "value": "मॅन्युअल मोडमध्ये."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "No modo Por corda."
+            "value": "No modo Manual."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "В режиме «По струне»."
+            "value": "В режиме «Вручную»."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "“கம்பி தேர்வு” பயன்முறையில்."
+            "value": "கைமுறை பயன்முறையில்."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "“తీగ ఎంపిక” మోడ్‌లో."
+            "value": "మాన్యువల్ మోడ్‌లో."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tel seç modunda."
+            "value": "Manuel modunda."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "تار چنیں موڈ میں۔"
+            "value": "دستی موڈ میں۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ở chế độ Chọn dây."
+            "value": "Ở chế độ Thủ công."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在“选弦”模式下。"
+            "value": "在“手动”模式下。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在「選弦」模式下。"
+            "value": "在「手動」模式下。"
           }
         }
       }
@@ -5856,127 +5856,127 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pick string"
+            "value": "Manual"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اختر الوتر"
+            "value": "يدوي"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "তার বাছাই"
+            "value": "ম্যানুয়াল"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saite wählen"
+            "value": "Manuell"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Por cuerda"
+            "value": "Manual"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Par corde"
+            "value": "Manuel"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "तार चुनें"
+            "value": "मैनुअल"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pilih senar"
+            "value": "Manual"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Per corda"
+            "value": "Manuale"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "弦を選択"
+            "value": "手動"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "줄 선택"
+            "value": "수동"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "तार निवडा"
+            "value": "मॅन्युअल"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Por corda"
+            "value": "Manual"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По струне"
+            "value": "Вручную"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "கம்பி தேர்வு"
+            "value": "கைமுறை"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "తీగ ఎంపిక"
+            "value": "మాన్యువల్"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tel seç"
+            "value": "Manuel"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "تار چنیں"
+            "value": "دستی"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chọn dây"
+            "value": "Thủ công"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "选弦"
+            "value": "手动"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "選弦"
+            "value": "手動"
           }
         }
       }
@@ -7435,13 +7435,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Too high · loosen %1$lld semitone"
+                  "value": "Too high · tune down %1$lld semitone"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Too high · loosen %1$lld semitones"
+                  "value": "Too high · tune down %1$lld semitones"
                 }
               }
             }
@@ -7513,13 +7513,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Zu hoch · %1$lld Halbton lockern"
+                  "value": "Zu hoch · %1$lld Halbton tiefer stimmen"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Zu hoch · %1$lld Halbtöne lockern"
+                  "value": "Zu hoch · %1$lld Halbtöne tiefer stimmen"
                 }
               }
             }
@@ -14094,127 +14094,127 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New tuning"
+            "value": "New custom tuning"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "دوزان جديد"
+            "value": "دوزان مخصص جديد"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "নতুন টিউনিং"
+            "value": "নতুন কাস্টম টিউনিং"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Neue Stimmung"
+            "value": "Neue eigene Stimmung"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nueva afinación"
+            "value": "Nueva afinación personalizada"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nouvel accordage"
+            "value": "Nouvel accordage perso"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "नई ट्यूनिंग"
+            "value": "नई कस्टम ट्यूनिंग"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tuning baru"
+            "value": "Tuning kustom baru"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nuova accordatura"
+            "value": "Nuova accordatura personalizzata"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "新しいチューニング"
+            "value": "新しいカスタムチューニング"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "새 튜닝"
+            "value": "새 사용자 튜닝"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "नवीन ट्यूनिंग"
+            "value": "नवीन कस्टम ट्यूनिंग"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nova afinação"
+            "value": "Nova afinação personalizada"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Новый строй"
+            "value": "Новый свой строй"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "புதிய ட்யூனிங்"
+            "value": "புதிய தனிப்பயன் ட்யூனிங்"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "కొత్త ట్యూనింగ్"
+            "value": "కొత్త కస్టమ్ ట్యూనింగ్"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yeni akort"
+            "value": "Yeni özel akort"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "نئی ٹیوننگ"
+            "value": "نئی کسٹم ٹیوننگ"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cách lên dây mới"
+            "value": "Tạo cách lên dây mới"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "新定弦"
+            "value": "新建自定义定弦"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "新調弦"
+            "value": "新增自訂調弦"
           }
         }
       }
@@ -15775,6 +15775,136 @@
           "stringUnit": {
             "state": "translated",
             "value": "已刪除 %1$@"
+          }
+        }
+      }
+    },
+    "play_tone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play tone"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشغيل النغمة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "টোন বাজান"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton spielen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir nota"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jouer la note"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टोन बजाएँ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Putar nada"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riproduci nota"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音を鳴らす"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음 재생"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्वर वाजवा"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocar nota"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Воспроизвести ноту"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஒலியை இயக்கு"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "స్వరం ప్లే చేయండి"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesi çal"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سُر بجائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phát âm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放音调"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放音調"
           }
         }
       }

@@ -318,10 +318,8 @@ struct SkyView: View {
 
     private func skyHero(state: SunState, sun: SunPosition, ink: Color) -> some View {
         let labels = SunStrings.formatLabels
-        let altText = sun.altitude >= 0
-            ? SunStrings.formatted("sky_altitude_above", SunFormat.degrees(sun.altitude))
-            : SunStrings.formatted("sky_altitude_below", SunFormat.degrees(-sun.altitude))
-        let azText = "\(SunFormat.degrees(sun.azimuth, decimals: 0)) \(SunFormat.compass(sun.azimuth, labels: labels))"
+        let altText = "\(SunStrings.localized("ar_hud_altitude")) \(SunFormat.degrees(sun.altitude))"
+        let azText = "\(SunStrings.localized("ar_hud_azimuth")) \(SunFormat.degrees(sun.azimuth, decimals: 0)) \(SunFormat.compass(sun.azimuth, labels: labels))"
 
         return VStack(alignment: .leading, spacing: 2) {
             Text(state.timeText())
@@ -355,20 +353,12 @@ struct SkyView: View {
         let noneToday = SunStrings.localized("sky_detail_none_today")
         let labels = SunStrings.formatLabels
 
-        return VStack(alignment: .leading, spacing: 12) {
-            // Grabber handle
-            HStack {
-                Spacer()
-                Capsule()
-                    .fill(SunPaletteColors.panelContent.opacity(0.35))
-                    .frame(width: 36, height: 4)
-                Spacer()
-            }
-            .padding(.top, 10)
+        let polar = SunStrings.polarMessage(today)
 
+        return VStack(alignment: .leading, spacing: 12) {
             // Summary peek
             VStack(alignment: .leading, spacing: 4) {
-                if let polar = SunStrings.polarMessage(today) {
+                if let polar {
                     Text(polar)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(SunPaletteColors.panelContent)
@@ -394,6 +384,7 @@ struct SkyView: View {
                         .foregroundStyle(SunPaletteColors.panelContent.opacity(0.75))
                 }
             }
+            .padding(.top, 14)
             .padding(.horizontal, 16)
 
             Divider()
@@ -404,8 +395,12 @@ struct SkyView: View {
             VStack(spacing: 10) {
                 detailRow(
                     label: SunStrings.localized("sky_detail_day_length"),
-                    value: SunStrings.dayLengthText(today),
-                    note: SunStrings.formatted("sky_detail_day_length_change", SunFormat.signedDelta(skyDay.dayLengthChangeMillis, labels: labels))
+                    value: polar == nil
+                        ? SunStrings.formatted("sky_detail_day_length_change", SunFormat.signedDelta(skyDay.dayLengthChangeMillis, labels: labels))
+                        : SunStrings.dayLengthText(today),
+                    note: polar == nil
+                        ? nil
+                        : SunStrings.formatted("sky_detail_day_length_change", SunFormat.signedDelta(skyDay.dayLengthChangeMillis, labels: labels))
                 )
                 detailRow(
                     label: SunStrings.localized("event_solar_noon"),

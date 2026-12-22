@@ -228,7 +228,8 @@ struct ArView: View {
                         sunDirectionLine(sun: sun)
                     }
 
-                    if poses.compassUnreliable && !compassHintDismissed && !aligned && !aligning && poses.available {
+                    let showingCompassHint = poses.compassUnreliable && !compassHintDismissed && !aligned && !aligning && poses.available
+                    if showingCompassHint {
                         compassHint
                     }
                     if !poses.available {
@@ -239,7 +240,7 @@ struct ArView: View {
                             .padding(.vertical, 8)
                             .background(SunPaletteColors.hudBackground, in: Capsule(style: .continuous))
                     }
-                    drawnSkyNotice
+                    drawnSkyNotice(suppressNonActionable: showingCompassHint)
 
                     Spacer()
                 }
@@ -371,7 +372,9 @@ struct ArView: View {
             .padding(.vertical, 6)
             .background(SunPaletteColors.hudBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             .onChange(of: text) { _, newValue in
-                announceForAccessibility(newValue)
+                if guiding {
+                    announceForAccessibility(newValue)
+                }
             }
     }
 
@@ -407,9 +410,11 @@ struct ArView: View {
     }
 
     @ViewBuilder
-    private var drawnSkyNotice: some View {
+    private func drawnSkyNotice(suppressNonActionable: Bool) -> some View {
         if access == .granted && cameraInterrupted {
-            noticePill(message: SunStrings.localized("ar_camera_failed"), actionTitle: nil, action: nil)
+            if !suppressNonActionable {
+                noticePill(message: SunStrings.localized("ar_camera_failed"), actionTitle: nil, action: nil)
+            }
         } else {
             switch access {
             case .granted:
@@ -423,15 +428,20 @@ struct ArView: View {
                     IosCamera.openAppSettings()
                 }
             case .noCamera:
-                noticePill(message: SunStrings.localized("ar_camera_none"), actionTitle: nil, action: nil)
+                if !suppressNonActionable {
+                    noticePill(message: SunStrings.localized("ar_camera_none"), actionTitle: nil, action: nil)
+                }
             case .failed:
-                noticePill(message: SunStrings.localized("ar_camera_failed"), actionTitle: nil, action: nil)
+                if !suppressNonActionable {
+                    noticePill(message: SunStrings.localized("ar_camera_failed"), actionTitle: nil, action: nil)
+                }
             }
         }
     }
 
     private func noticePill(message: String, actionTitle: String?, action: (() -> Void)?) -> some View {
-        HStack(spacing: 8) {
+        let compact = actionTitle == nil
+        return HStack(spacing: 8) {
             Text(message)
                 .font(.caption.weight(.medium))
                 .foregroundStyle(.white)
@@ -441,8 +451,8 @@ struct ArView: View {
                     .foregroundStyle(PhaseColors.sun)
             }
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 9)
+        .padding(.horizontal, compact ? 10 : 14)
+        .padding(.vertical, compact ? 5 : 9)
         .background(Color.black.opacity(0.58), in: Capsule(style: .continuous))
     }
 

@@ -18,8 +18,8 @@
     <string name="map_pin_pan_hint">Karte verschieben, um die Markierung zu setzen</string>
     <string name="map_pin_confirm_question">Markierung hierher verschieben?</string>
     <string name="map_pin_cancel">Abbrechen</string>
-    <string name="map_pin_set_here">Standort hier festlegen</string>
-    <string name="map_sun_position">Höhe %1$s · Azimut %2$s %3$s</string>
+    <string name="map_pin_set_here">Markierung hier setzen</string>
+    <string name="map_sun_position">Höhe %1$s · Az %2$s %3$s</string>
     <string name="map_shadow_short">Schatten %1$s nach %2$s</string>
     <string name="map_show_shadow_details">Schattendetails einblenden</string>
     <string name="map_hide_shadow_details">Schattendetails ausblenden</string>

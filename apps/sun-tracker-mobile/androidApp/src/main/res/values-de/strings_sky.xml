@@ -77,7 +77,7 @@
     <string name="sky_polar_midnight_sun">Die Sonne geht heute nicht unter</string>
     <string name="sky_polar_polar_night">Die Sonne geht heute nicht auf</string>
     <string name="sky_sun_events_title">Sonnenereignisse</string>
-    <string name="chart_event_show_on_dial">%1$s auf dem Zifferblatt zeigen</string>
+    <string name="chart_event_show_on_dial">%1$s am Himmel zeigen</string>
     <string name="chart_event_missing">Findet heute auf diesem Breitengrad nicht statt</string>
     <string name="chart_event_detail_noon">Höchststand %1$s, %2$s</string>
     <string name="chart_event_detail_horizon">Am Horizont, %1$s</string>

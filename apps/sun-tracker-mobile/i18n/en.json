@@ -140,7 +140,7 @@
     },
     "map_pin_confirm_question": {
       "kind": "string",
-      "common": "Move the pin here?",
+      "common": "Move pin here?",
       "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
@@ -152,13 +152,13 @@
     },
     "map_pin_set_here": {
       "kind": "string",
-      "common": "Set location here",
+      "common": "Set pin here",
       "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
     "map_sun_position": {
       "kind": "string",
-      "common": "Altitude %1$s · Azimuth %2$s %3$s",
+      "common": "Alt %1$s · Az %2$s %3$s",
       "platforms": ["android", "ios"],
       "androidFile": "strings_map.xml"
     },
@@ -892,7 +892,7 @@
     },
     "chart_event_show_on_dial": {
       "kind": "string",
-      "common": "Show %1$s on the dial",
+      "common": "Show %1$s on the sky",
       "platforms": ["android", "ios"],
       "androidFile": "strings_sky.xml"
     },
@@ -1174,13 +1174,13 @@
     },
     "date_show_day": {
       "kind": "string",
-      "common": "Show day",
+      "common": "Select",
       "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },
     "date_exact": {
       "kind": "string",
-      "common": "Exact date",
+      "common": "Calendar",
       "platforms": ["android", "ios"],
       "androidFile": "strings_ui.xml"
     },

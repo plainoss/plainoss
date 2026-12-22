@@ -222,10 +222,7 @@ private fun YearPlaceholder(modifier: Modifier) {
         modifier
             .testTag("chart_year")
             .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(stringResource(R.string.chart_year_calculating), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
+    )
 }
 
 @Composable

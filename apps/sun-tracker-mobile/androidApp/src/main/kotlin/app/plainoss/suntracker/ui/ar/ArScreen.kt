@@ -168,14 +168,20 @@ private fun BoxScope.ArView(
             ArHud(state)
             SunDirectionLine(poses, model.sun, announce = guiding)
         }
+        val showingCompassHint = poses.compassUnreliable && !compassHintDismissed && !aligned && !aligning && poses.available
         ArHints(
             // Once aligned with the sun the compass reading no longer matters.
-            compassUnreliable = poses.compassUnreliable && !compassHintDismissed && !aligned && !aligning,
+            compassUnreliable = showingCompassHint,
             sensorsMissing = !poses.available,
             onAlign = { aligning = true },
             onDismissCompass = { compassHintDismissed = true },
         )
-        DrawnSkyNotice(access, onAllowCamera = onAllowCamera, onOpenSettings = onOpenSettings)
+        DrawnSkyNotice(
+            access,
+            onAllowCamera = onAllowCamera,
+            onOpenSettings = onOpenSettings,
+            suppressNonActionable = showingCompassHint,
+        )
     }
 
     if (aligning) {

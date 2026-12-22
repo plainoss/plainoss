@@ -23,8 +23,8 @@
     <string name="date_button_hide_year">Datum %1$s. Jahr ausblenden, um einen Tag zu wählen.</string>
     <string name="date_button_show_year">Datum %1$s. Jahr einblenden, um einen Tag zu wählen.</string>
     <string name="date_button_choose">Datum %1$s. Datum auswählen.</string>
-    <string name="date_show_day">Tag anzeigen</string>
-    <string name="date_exact">Genaues Datum</string>
+    <string name="date_show_day">Auswählen</string>
+    <string name="date_exact">Kalender</string>
     <string name="date_done">Fertig</string>
     <string name="date_now">Jetzt</string>
     <string name="date_back_to_now">Zurück zu jetzt</string>

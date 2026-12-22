@@ -86,21 +86,33 @@ fun CameraExplanation(onContinue: () -> Unit, onUseDrawnSky: () -> Unit, modifie
 
 /** Shown over the drawn sky to say why there is no camera image and how to turn it on. */
 @Composable
-fun DrawnSkyNotice(access: CameraAccess, onAllowCamera: () -> Unit, onOpenSettings: () -> Unit, modifier: Modifier = Modifier) {
+fun DrawnSkyNotice(
+    access: CameraAccess,
+    onAllowCamera: () -> Unit,
+    onOpenSettings: () -> Unit,
+    modifier: Modifier = Modifier,
+    suppressNonActionable: Boolean = false,
+) {
     val (message, action) = when (access) {
         CameraAccess.Declined, CameraAccess.NeedsExplanation -> R.string.ar_camera_off to (R.string.ar_camera_use to onAllowCamera)
         CameraAccess.Blocked -> R.string.ar_camera_blocked to (R.string.ar_camera_open_settings to onOpenSettings)
-        CameraAccess.NoCamera -> R.string.ar_camera_none to null
-        CameraAccess.Failed -> R.string.ar_camera_failed to null
+        CameraAccess.NoCamera -> if (suppressNonActionable) return else R.string.ar_camera_none to null
+        CameraAccess.Failed -> if (suppressNonActionable) return else R.string.ar_camera_failed to null
         CameraAccess.Granted -> return
     }
+    val compact = action == null
     Surface(color = Color.Black.copy(alpha = 0.55f), contentColor = Color.White, shape = RoundedCornerShape(50), modifier = modifier) {
-        Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(message), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(vertical = 14.dp))
+        Row(
+            Modifier.padding(start = if (compact) 12.dp else 16.dp, end = if (compact) 12.dp else 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(message),
+                style = if (compact) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge,
+                modifier = Modifier.padding(vertical = if (compact) 6.dp else 14.dp),
+            )
             if (action != null) {
                 TextButton(onClick = action.second) { Text(stringResource(action.first), color = PhaseColors.Sun) }
-            } else {
-                Spacer(Modifier.size(12.dp))
             }
         }
     }

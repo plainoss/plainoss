@@ -16,10 +16,10 @@
     <string name="map_show_pin">Show pin</string>
     <string name="map_use_my_location">Use my location</string>
     <string name="map_pin_pan_hint">Pan the map to place the pin</string>
-    <string name="map_pin_confirm_question">Move the pin here?</string>
+    <string name="map_pin_confirm_question">Move pin here?</string>
     <string name="map_pin_cancel">Cancel</string>
-    <string name="map_pin_set_here">Set location here</string>
-    <string name="map_sun_position">Altitude %1$s · Azimuth %2$s %3$s</string>
+    <string name="map_pin_set_here">Set pin here</string>
+    <string name="map_sun_position">Alt %1$s · Az %2$s %3$s</string>
     <string name="map_shadow_short">Shadow %1$s toward %2$s</string>
     <string name="map_show_shadow_details">Show shadow details</string>
     <string name="map_hide_shadow_details">Hide shadow details</string>

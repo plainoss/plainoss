@@ -48,7 +48,7 @@ struct LocationSearchSheetView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(SunStrings.localized("date_done")) {
+                    Button(SunStrings.localized("app_cancel")) {
                         onDismiss()
                     }
                 }
@@ -187,6 +187,9 @@ struct LocationSearchSheetView: View {
 
     private var useMyLocationRow: some View {
         let busy = store.locating == .locating
+        let permissionMissing = store.locating == .permissionMissing
+        let titleKey: String.LocalizationValue = permissionMissing ? "ar_camera_open_settings" : "place_use_my_location"
+        let iconName = permissionMissing ? "gear" : "location.fill"
         let subtitleKey: String.LocalizationValue = switch store.locating {
         case .locating: "place_locating"
         case .permissionMissing: "place_location_permission_missing"
@@ -195,7 +198,7 @@ struct LocationSearchSheetView: View {
         case .idle: "place_location_idle"
         }
         return Button {
-            if store.locating == .permissionMissing {
+            if permissionMissing {
                 IosCamera.openAppSettings()
                 return
             }
@@ -204,11 +207,11 @@ struct LocationSearchSheetView: View {
             onRequestLocation()
         } label: {
             HStack(spacing: 12) {
-                Image(systemName: "location.fill")
+                Image(systemName: iconName)
                     .foregroundStyle(.tint)
                     .frame(width: 24)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(SunStrings.localized("place_use_my_location"))
+                    Text(SunStrings.localized(titleKey))
                         .font(.body)
                         .foregroundStyle(.primary)
                     Text(SunStrings.localized(subtitleKey))
@@ -218,6 +221,10 @@ struct LocationSearchSheetView: View {
                 Spacer()
                 if busy {
                     ProgressView()
+                } else if permissionMissing {
+                    Image(systemName: "arrow.up.forward")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
                 }
             }
             .contentShape(Rectangle())
@@ -284,7 +291,7 @@ private struct PlaceRowView: View {
             Button(action: onToggleFavorite) {
                 Image(systemName: isFavorite ? "star.fill" : "star")
                     .foregroundStyle(isFavorite ? Color.accentColor : Color.secondary)
-                    .frame(width: 36, height: 36)
+                    .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -295,7 +302,7 @@ private struct PlaceRowView: View {
                     Image(systemName: "xmark")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
-                        .frame(width: 32, height: 36)
+                        .frame(width: 44, height: 44)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)

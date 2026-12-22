@@ -77,7 +77,7 @@
     <string name="sky_polar_midnight_sun">Sun doesn\'t set today</string>
     <string name="sky_polar_polar_night">Sun doesn\'t rise today</string>
     <string name="sky_sun_events_title">Sun events</string>
-    <string name="chart_event_show_on_dial">Show %1$s on the dial</string>
+    <string name="chart_event_show_on_dial">Show %1$s on the sky</string>
     <string name="chart_event_missing">Doesn\'t happen today at this latitude</string>
     <string name="chart_event_detail_noon">Highest at %1$s, %2$s</string>
     <string name="chart_event_detail_horizon">On the horizon, %1$s</string>

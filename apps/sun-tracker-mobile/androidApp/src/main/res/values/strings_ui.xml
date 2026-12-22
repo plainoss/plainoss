@@ -23,8 +23,8 @@
     <string name="date_button_hide_year">Date %1$s. Hide the year strip.</string>
     <string name="date_button_show_year">Date %1$s. Show the year to choose a day.</string>
     <string name="date_button_choose">Date %1$s. Choose a date.</string>
-    <string name="date_show_day">Show day</string>
-    <string name="date_exact">Exact date</string>
+    <string name="date_show_day">Select</string>
+    <string name="date_exact">Calendar</string>
     <string name="date_done">Done</string>
     <string name="date_now">Now</string>
     <string name="date_back_to_now">Back to now</string>

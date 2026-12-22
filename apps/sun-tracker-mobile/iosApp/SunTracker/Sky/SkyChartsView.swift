@@ -87,11 +87,6 @@ private struct YearCardView: View {
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .fill(SunPaletteColors.inkHigh)
                     .frame(height: 220)
-                    .overlay {
-                        Text(SunStrings.localized("chart_year_calculating"))
-                            .font(.subheadline)
-                            .foregroundStyle(SunPaletteColors.panelContent.opacity(0.65))
-                    }
             }
 
             // Legend

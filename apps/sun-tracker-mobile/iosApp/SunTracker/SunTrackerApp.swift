@@ -65,6 +65,7 @@ struct SunRootView: View {
     @State private var selectedTab: SunTab = .sky
     @State private var showingSearch = false
     @State private var toastMessage: String?
+    @State private var toastAction: (title: String, handler: () -> Void)?
     @State private var skyDarkBehind = true
 
     @Environment(\.colorScheme) private var colorScheme
@@ -123,15 +124,31 @@ struct SunRootView: View {
             }
 
             if let toastMessage {
-                Text(toastMessage)
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 10)
-                    .background(SunPaletteColors.ink.opacity(0.92), in: Capsule(style: .continuous))
-                    .shadow(radius: 6)
-                    .padding(.bottom, 76)
-                    .transition(.opacity)
+                HStack(spacing: 12) {
+                    Text(toastMessage)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.white)
+                    if let action = toastAction {
+                        Button(action.title) {
+                            withAnimation {
+                                self.toastMessage = nil
+                                self.toastAction = nil
+                            }
+                            action.handler()
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(SunPaletteColors.amber)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, toastAction == nil ? 10 : 4)
+                .background(SunPaletteColors.ink.opacity(0.92), in: Capsule(style: .continuous))
+                .shadow(radius: 6)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 76)
+                .transition(.opacity)
             }
         }
         .observeReduceMotion()
@@ -151,18 +168,33 @@ struct SunRootView: View {
             .presentationDetents([.large])
         }
         .onChange(of: store.locating) { _, status in
-            let message: String? = switch status {
-            case .disabled: SunStrings.localized("app_location_disabled")
-            case .unavailable: SunStrings.localized("app_location_unavailable")
-            case .idle, .locating, .permissionMissing: nil
+            let toast: (message: String, action: (title: String, handler: () -> Void)?)? = switch status {
+            case .permissionMissing:
+                (
+                    SunStrings.localized("place_location_permission_missing"),
+                    (SunStrings.localized("ar_camera_open_settings"), { IosCamera.openAppSettings() })
+                )
+            case .disabled:
+                (SunStrings.localized("app_location_disabled"), nil)
+            case .unavailable:
+                (SunStrings.localized("app_location_unavailable"), nil)
+            case .idle, .locating:
+                nil
             }
-            guard let message else { return }
-            withAnimation { toastMessage = message }
+            guard let toast else { return }
+            withAnimation {
+                toastMessage = toast.message
+                toastAction = toast.action
+            }
             store.dismissLocatingStatus()
+            let duration: Duration = toast.action == nil ? .seconds(3) : .seconds(5)
             Task { @MainActor in
-                try? await Task.sleep(for: .seconds(3))
-                if toastMessage == message {
-                    withAnimation { toastMessage = nil }
+                try? await Task.sleep(for: duration)
+                if toastMessage == toast.message {
+                    withAnimation {
+                        toastMessage = nil
+                        toastAction = nil
+                    }
                 }
             }
         }

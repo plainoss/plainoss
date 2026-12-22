@@ -104,18 +104,16 @@ internal fun SkyDetailsCard(
     }
 }
 
-/** Handle, sunrise/sunset/day length and the next-event countdown; what peeks above the dock. */
+/** Sunrise/sunset/day length and the next-event countdown; what peeks above the dock. */
 @Composable
 private fun DetailsSummary(state: SunState, skyDay: SkyDay, nextEvent: HorizonEvent?, modifier: Modifier = Modifier) {
     val today = skyDay.today
     val zone = state.zoneId
     Column(
-        modifier.fillMaxWidth().testTag(SkyTags.DETAILS).padding(horizontal = 12.dp, vertical = 8.dp),
+        modifier.fillMaxWidth().testTag(SkyTags.DETAILS).padding(horizontal = 12.dp, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // Signals that the card continues below; the page scrolls, there is nothing to drag.
-        Box(Modifier.size(width = 36.dp, height = 4.dp).background(PanelContent.copy(alpha = 0.35f), RoundedCornerShape(2.dp)))
-        Column(Modifier.fillMaxWidth().padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             val polar = polarMessage(today)
             if (polar != null) {
                 Text(polar, style = MaterialTheme.typography.titleSmall)
@@ -153,12 +151,14 @@ private fun DetailsRows(state: SunState, skyDay: SkyDay, modifier: Modifier = Mo
     val today = skyDay.today
     val zone = state.zoneId
     val noneToday = stringResource(R.string.sky_detail_none_today)
+    val polar = polarMessage(today)
+    val deltaText = stringResource(R.string.sky_detail_day_length_change, Format.signedDelta(skyDay.dayLengthChangeMillis))
     Column(modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         HorizontalDivider(color = PanelContent.copy(alpha = 0.12f))
         DetailRow(
             stringResource(R.string.sky_detail_day_length),
-            dayLengthText(today),
-            stringResource(R.string.sky_detail_day_length_change, Format.signedDelta(skyDay.dayLengthChangeMillis)),
+            if (polar == null) deltaText else dayLengthText(today),
+            if (polar == null) null else deltaText,
         )
         DetailRow(
             stringResource(R.string.event_solar_noon),

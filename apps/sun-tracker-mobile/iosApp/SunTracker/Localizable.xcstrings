@@ -4426,7 +4426,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Move the pin here?"
+            "value": "Move pin here?"
           }
         },
         "ar": {
@@ -4686,7 +4686,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set location here"
+            "value": "Set pin here"
           }
         },
         "ar": {
@@ -4704,7 +4704,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Standort hier festlegen"
+            "value": "Markierung hier setzen"
           }
         },
         "es": {
@@ -4816,7 +4816,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Altitude %1$@ · Azimuth %2$@ %3$@"
+            "value": "Alt %1$@ · Az %2$@ %3$@"
           }
         },
         "ar": {
@@ -4834,7 +4834,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Höhe %1$@ · Azimut %2$@ %3$@"
+            "value": "Höhe %1$@ · Az %2$@ %3$@"
           }
         },
         "es": {
@@ -22886,7 +22886,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show %1$@ on the dial"
+            "value": "Show %1$@ on the sky"
           }
         },
         "ar": {
@@ -22904,7 +22904,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ auf dem Zifferblatt zeigen"
+            "value": "%1$@ am Himmel zeigen"
           }
         },
         "es": {
@@ -28996,7 +28996,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show day"
+            "value": "Select"
           }
         },
         "ar": {
@@ -29014,7 +29014,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tag anzeigen"
+            "value": "Auswählen"
           }
         },
         "es": {
@@ -29126,7 +29126,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exact date"
+            "value": "Calendar"
           }
         },
         "ar": {
@@ -29144,7 +29144,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Genaues Datum"
+            "value": "Kalender"
           }
         },
         "es": {

@@ -1,1 +1,1 @@
-Simpler pairing and monitoring: clearer approval screens, pair another parent phone while listening, rename paired phones in Settings, cleaner 3 AM alert controls, and video/navigation fixes.
+Fixes an immediate crash on startup. Also includes simpler pairing and monitoring: clearer approval screens, pair another parent phone while listening, rename paired phones in Settings, cleaner 3 AM alert controls, and video/navigation fixes.

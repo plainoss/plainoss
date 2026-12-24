@@ -116,9 +116,19 @@ tasks.matching { it.name == "preReleaseBuild" }.configureEach {
 }
 
 if (smokeTestAbi != null) {
-    tasks.matching { it.name == "bundleRelease" }.configureEach {
-        doFirst {
-            error("plainoss.smokeTestAbi must not be set when building a Play release bundle (bundleRelease)")
+    val activeSmokeTestAbi = smokeTestAbi
+    val forbiddenBundleTasks = setOf(
+        "packageReleaseBundle",
+        "signReleaseBundle",
+        "publishReleaseBundle",
+        "bundleRelease",
+    )
+    val projectPrefix = if (path == ":") ":" else "$path:"
+    val forbiddenPaths = forbiddenBundleTasks.mapTo(mutableSetOf()) { "$projectPrefix$it" }
+    gradle.taskGraph.whenReady {
+        val matched = allTasks.firstOrNull { it.path in forbiddenPaths }
+        if (matched != null) {
+            error("plainoss.smokeTestAbi=$activeSmokeTestAbi must not be set when running ${matched.path}")
         }
     }
 }

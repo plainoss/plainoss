@@ -1,5 +1,6 @@
 import importlib.util
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -51,6 +52,10 @@ class FindCrashesTest(unittest.TestCase):
         anr_log = "12-24 18:00:01.000   500   600 E ActivityManager: ANR in app.plainoss.suntracker (app.plainoss.suntracker/.MainActivity)"
         self.assertEqual(len(smoke.find_crashes(anr_log, "app.plainoss.suntracker")), 1)
         self.assertEqual(smoke.find_crashes(anr_log, "app.plainoss.sun"), [])
+        anr_sub = "12-24 18:00:01.000   500   600 E ActivityManager: ANR in app.plainoss.suntracker:worker"
+        self.assertEqual(len(smoke.find_crashes(anr_sub, "app.plainoss.suntracker")), 1)
+        anr_debug = "12-24 18:00:01.000   500   600 E ActivityManager: ANR in app.plainoss.suntracker.debug"
+        self.assertEqual(smoke.find_crashes(anr_debug, "app.plainoss.suntracker"), [])
 
         native_log = "\n".join([
             "12-24 18:00:01.000  3333  3333 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR)",
@@ -102,6 +107,10 @@ class FindCrashesTest(unittest.TestCase):
             smoke.check_am_start_output("Starting: Intent\nStatus: timeout\n")
         with self.assertRaisesRegex(RuntimeError, "error"):
             smoke.check_am_start_output("Status: ok\nError: Activity class does not exist.\n")
+        with self.assertRaisesRegex(RuntimeError, "error"):
+            smoke.check_am_start_output("Status: ok\nError type 3\n")
+        with self.assertRaisesRegex(RuntimeError, "error"):
+            smoke.check_am_start_output("Status: ok\nError type 2: unable to connect\n")
 
     def test_missing_apk_and_negative_wait(self):
         with self.assertRaises(FileNotFoundError):
@@ -135,6 +144,89 @@ class FindCrashesTest(unittest.TestCase):
                 ["adb", "shell", "am", "start", "-S", "-W", "-n", "app.plainoss.tuner/.MainActivity"],
             )
             self.assertEqual(am_start_call.kwargs.get("errors"), "replace")
+            self.assertEqual(am_start_call.kwargs.get("timeout"), smoke.DEFAULT_ADB_TIMEOUT_SECONDS)
+
+    def test_smoke_test_dumps_logcat_on_am_start_failure(self):
+        class FakeResult:
+            def __init__(self, returncode=0, stdout="", stderr=""):
+                self.returncode = returncode
+                self.stdout = stdout
+                self.stderr = stderr
+
+        crash_log = "\n".join([
+            "12-24 18:00:01.000  4200  4200 E AndroidRuntime: FATAL EXCEPTION: main",
+            "12-24 18:00:01.000  4200  4200 E AndroidRuntime: Process: app.plainoss.tuner, PID: 4200",
+            "12-24 18:00:01.000  4200  4200 E AndroidRuntime: java.lang.RuntimeException: boom on launch",
+        ])
+
+        # Case 1: Status: timeout from check_am_start_output
+        responses_timeout = [
+            FakeResult(0, "Success\n"),
+            FakeResult(0, "app.plainoss.tuner/.MainActivity\n"),
+            FakeResult(0, ""),
+            FakeResult(0, "Starting: Intent\nStatus: timeout\n"),
+            FakeResult(0, crash_log),
+        ]
+        with tempfile.NamedTemporaryFile(suffix=".apk") as tmp:
+            with patch.object(smoke.subprocess, "run", side_effect=responses_timeout) as mock_run:
+                with self.assertRaisesRegex(RuntimeError, r"(?s)Status: ok.*boom on launch") as ctx:
+                    smoke.smoke_test(Path(tmp.name), "app.plainoss.tuner", 0, "adb", False)
+            self.assertIn("FATAL EXCEPTION", str(ctx.exception))
+            logcat_call = mock_run.call_args_list[4]
+            self.assertEqual(logcat_call.args[0], ["adb", "logcat", "-d", "-v", "threadtime"])
+            self.assertEqual(logcat_call.kwargs.get("timeout"), smoke.LOGCAT_FALLBACK_TIMEOUT_SECONDS)
+
+        # Case 2: non-zero exit from am start -S -W
+        responses_exit = [
+            FakeResult(0, "Success\n"),
+            FakeResult(0, "app.plainoss.tuner/.MainActivity\n"),
+            FakeResult(0, ""),
+            FakeResult(1, "", "cmd: Can't find service: activity"),
+            FakeResult(0, crash_log),
+        ]
+        with tempfile.NamedTemporaryFile(suffix=".apk") as tmp:
+            with patch.object(smoke.subprocess, "run", side_effect=responses_exit):
+                with self.assertRaisesRegex(RuntimeError, r"(?s)exit 1.*boom on launch"):
+                    smoke.smoke_test(Path(tmp.name), "app.plainoss.tuner", 0, "adb", False)
+
+        # Case 3: TimeoutExpired on am start -S -W
+        responses_expired = [
+            FakeResult(0, "Success\n"),
+            FakeResult(0, "app.plainoss.tuner/.MainActivity\n"),
+            FakeResult(0, ""),
+            subprocess.TimeoutExpired(["adb", "shell", "am", "start"], smoke.DEFAULT_ADB_TIMEOUT_SECONDS),
+            FakeResult(0, crash_log),
+        ]
+        with tempfile.NamedTemporaryFile(suffix=".apk") as tmp:
+            with patch.object(smoke.subprocess, "run", side_effect=responses_expired):
+                with self.assertRaisesRegex(RuntimeError, r"(?s)timed out.*boom on launch"):
+                    smoke.smoke_test(Path(tmp.name), "app.plainoss.tuner", 0, "adb", False)
+
+        # Case 4: best-effort logcat itself fails; original error is preserved
+        responses_logcat_fail = [
+            FakeResult(0, "Success\n"),
+            FakeResult(0, "app.plainoss.tuner/.MainActivity\n"),
+            FakeResult(0, ""),
+            FakeResult(0, "Starting: Intent\nStatus: timeout\n"),
+            FakeResult(1, "", "device offline"),
+        ]
+        with tempfile.NamedTemporaryFile(suffix=".apk") as tmp:
+            with patch.object(smoke.subprocess, "run", side_effect=responses_logcat_fail):
+                with self.assertRaisesRegex(RuntimeError, r"(?s)Status: ok.*failed to fetch logcat.*device offline"):
+                    smoke.smoke_test(Path(tmp.name), "app.plainoss.tuner", 0, "adb", False)
+
+        # Case 5: best-effort logcat raises TimeoutExpired; original error is preserved
+        responses_logcat_exc = [
+            FakeResult(0, "Success\n"),
+            FakeResult(0, "app.plainoss.tuner/.MainActivity\n"),
+            FakeResult(0, ""),
+            FakeResult(0, "Starting: Intent\nStatus: ok\nError type 3\n"),
+            subprocess.TimeoutExpired(["adb", "logcat"], smoke.LOGCAT_FALLBACK_TIMEOUT_SECONDS),
+        ]
+        with tempfile.NamedTemporaryFile(suffix=".apk") as tmp:
+            with patch.object(smoke.subprocess, "run", side_effect=responses_logcat_exc):
+                with self.assertRaisesRegex(RuntimeError, r"(?s)Error type 3.*failed to fetch logcat.*timed out"):
+                    smoke.smoke_test(Path(tmp.name), "app.plainoss.tuner", 0, "adb", False)
 
 
 if __name__ == "__main__":

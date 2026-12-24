@@ -26,6 +26,7 @@ def _package_pattern(package: str) -> re.Pattern[str]:
 def find_crashes(logcat_text: str, package: str) -> list[str]:
     """Return crash/ANR excerpts from `adb logcat -d -v threadtime` attributable to `package`."""
     pkg_re = _package_pattern(package)
+    anr_re = re.compile(rf"\bANR in {pkg_re.pattern}")
     findings: list[str] = []
 
     android_runtime_by_pid: dict[str, list[str]] = defaultdict(list)
@@ -34,7 +35,7 @@ def find_crashes(logcat_text: str, package: str) -> list[str]:
     in_unparsed_fatal = False
 
     for line in logcat_text.splitlines():
-        if re.search(rf"\bANR in {re.escape(package)}(?::[A-Za-z0-9_.-]+)?(?![A-Za-z0-9_.])", line):
+        if anr_re.search(line):
             findings.append(line.strip())
 
         match = THREADTIME_RE.match(line)
@@ -106,12 +107,52 @@ def _flush_native_block(block: list[str], pkg_re: re.Pattern[str], findings: lis
         findings.append("\n".join(block[:40]))
 
 
-def _run_adb(adb: str, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
-    result = subprocess.run([adb, *args], text=True, errors="replace", capture_output=True)
+DEFAULT_ADB_TIMEOUT_SECONDS = 120
+LOGCAT_FALLBACK_TIMEOUT_SECONDS = 30
+AM_START_ERROR_RE = re.compile(r"^Error(?:\s+type\b|:)")
+
+
+def _run_adb(
+    adb: str,
+    *args: str,
+    check: bool = True,
+    timeout: float = DEFAULT_ADB_TIMEOUT_SECONDS,
+) -> subprocess.CompletedProcess[str]:
+    result = subprocess.run(
+        [adb, *args],
+        text=True,
+        errors="replace",
+        capture_output=True,
+        timeout=timeout,
+    )
     if check and result.returncode != 0:
         detail = (result.stdout + result.stderr).strip()
         raise RuntimeError(f"adb {' '.join(args)} failed (exit {result.returncode}): {detail}")
     return result
+
+
+def _best_effort_logcat_crashes(adb: str, package: str) -> str:
+    try:
+        logcat = _run_adb(
+            adb,
+            "logcat",
+            "-d",
+            "-v",
+            "threadtime",
+            check=False,
+            timeout=LOGCAT_FALLBACK_TIMEOUT_SECONDS,
+        )
+    except Exception as exc:
+        return f"\n(failed to fetch logcat: {exc})"
+    if logcat.returncode != 0:
+        detail = (logcat.stdout + logcat.stderr).strip()
+        suffix = f": {detail}" if detail else ""
+        return f"\n(failed to fetch logcat, exit {logcat.returncode}{suffix})"
+    crashes = find_crashes(logcat.stdout, package)
+    if not crashes:
+        return ""
+    joined = "\n---\n".join(crashes)
+    return f"\nCrash or ANR detected in logcat for {package}:\n{joined}"
 
 
 def resolve_launcher_component(output: str, package: str) -> str:
@@ -128,7 +169,7 @@ def check_am_start_output(output: str) -> None:
         raise RuntimeError(f"am start -W did not report Status: ok:\n{output.strip()}")
     for line in output.splitlines():
         stripped = line.strip()
-        if stripped.startswith("Error:") or "Exception" in stripped:
+        if AM_START_ERROR_RE.match(stripped) or "Exception" in stripped:
             raise RuntimeError(f"am start -W reported an error:\n{output.strip()}")
 
 
@@ -154,8 +195,12 @@ def smoke_test(apk: Path, package: str, wait_seconds: float, adb: str, uninstall
         component = resolve_launcher_component(resolved.stdout, package)
 
         _run_adb(adb, "logcat", "-c")
-        launch = _run_adb(adb, "shell", "am", "start", "-S", "-W", "-n", component)
-        check_am_start_output(launch.stdout + "\n" + launch.stderr)
+        try:
+            launch = _run_adb(adb, "shell", "am", "start", "-S", "-W", "-n", component)
+            check_am_start_output(launch.stdout + "\n" + launch.stderr)
+        except Exception as exc:
+            crash_info = _best_effort_logcat_crashes(adb, package)
+            raise RuntimeError(f"{exc}{crash_info}") from exc
 
         if wait_seconds > 0:
             time.sleep(wait_seconds)

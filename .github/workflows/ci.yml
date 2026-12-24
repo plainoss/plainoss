@@ -63,7 +63,7 @@ jobs:
           android_jvm_only = re.compile(r"(/src/(android|jvm)\w*/|\.(android|jvm)\.kt$)")
 
           android_shared = re.compile(
-              r"^(all|tools/release/(build\.sh|verify-bundle\.py|apps\.py)|\.github/workflows/ci\.yml|"
+              r"^(all|tools/release/(build\.sh|verify-bundle\.py|smoke-test-apk\.py|apps\.py)|\.github/workflows/ci\.yml|"
               r"mobile-build-logic/.*|packages/kmp-foundation/.*)$"
           )
           ios_shared = re.compile(
@@ -237,6 +237,40 @@ jobs:
           )
           SKIP_GRADLE=1 bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
 
+      - name: Build x86_64 R8 release smoke-test APK
+        if: needs.changes.outputs.android_ar_ruler == 'true'
+        shell: bash
+        run: |
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/smoke-test.jks"
+          export ANDROID_KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
+          export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
+          export ANDROID_KEY_ALIAS=smoke-test
+          echo "::add-mask::$ANDROID_KEYSTORE_PASSWORD"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$ANDROID_KEYSTORE_PATH" \
+            -storetype JKS -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 3072 \
+            -validity 2 -dname 'CN=Disposable CI Smoke Test' \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD
+          (cd apps/ar-ruler-mobile && ./gradlew -Pplainoss.smokeTestAbi=x86_64 -x :androidApp:lintVitalRelease :androidApp:assembleRelease)
+
+      - name: Enable KVM
+        if: needs.changes.outputs.android_ar_ruler == 'true'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Cold-launch smoke test R8 release APK
+        if: needs.changes.outputs.android_ar_ruler == 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim
+          script: RELEASE_APP=ar-ruler python3 tools/release/smoke-test-apk.py --apk apps/ar-ruler-mobile/androidApp/build/outputs/apk/release/androidApp-release.apk
+
       - name: Upload installable debug APK
         if: needs.changes.outputs.android_ar_ruler == 'true'
         uses: actions/upload-artifact@v7
@@ -322,6 +356,40 @@ jobs:
           )
           SKIP_GRADLE=1 bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
 
+      - name: Build x86_64 R8 release smoke-test APK
+        if: needs.changes.outputs.android_sun_tracker == 'true'
+        shell: bash
+        run: |
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/smoke-test.jks"
+          export ANDROID_KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
+          export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
+          export ANDROID_KEY_ALIAS=smoke-test
+          echo "::add-mask::$ANDROID_KEYSTORE_PASSWORD"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$ANDROID_KEYSTORE_PATH" \
+            -storetype JKS -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 3072 \
+            -validity 2 -dname 'CN=Disposable CI Smoke Test' \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD
+          (cd apps/sun-tracker-mobile && ./gradlew -Pplainoss.smokeTestAbi=x86_64 -x :androidApp:lintVitalRelease :androidApp:assembleRelease)
+
+      - name: Enable KVM
+        if: needs.changes.outputs.android_sun_tracker == 'true'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Cold-launch smoke test R8 release APK
+        if: needs.changes.outputs.android_sun_tracker == 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim
+          script: RELEASE_APP=sun-tracker python3 tools/release/smoke-test-apk.py --apk apps/sun-tracker-mobile/androidApp/build/outputs/apk/release/androidApp-release.apk
+
       - name: Upload installable debug APK
         if: needs.changes.outputs.android_sun_tracker == 'true'
         uses: actions/upload-artifact@v7
@@ -406,6 +474,40 @@ jobs:
               :androidApp:compileDebugAndroidTestKotlin -x :androidApp:lintVitalRelease
           )
           SKIP_GRADLE=1 bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
+
+      - name: Build x86_64 R8 release smoke-test APK
+        if: needs.changes.outputs.android_guitar_tuner == 'true'
+        shell: bash
+        run: |
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/smoke-test.jks"
+          export ANDROID_KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
+          export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
+          export ANDROID_KEY_ALIAS=smoke-test
+          echo "::add-mask::$ANDROID_KEYSTORE_PASSWORD"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$ANDROID_KEYSTORE_PATH" \
+            -storetype JKS -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 3072 \
+            -validity 2 -dname 'CN=Disposable CI Smoke Test' \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD
+          (cd apps/guitar-tuner-mobile && ./gradlew -Pplainoss.smokeTestAbi=x86_64 -x :androidApp:lintVitalRelease :androidApp:assembleRelease)
+
+      - name: Enable KVM
+        if: needs.changes.outputs.android_guitar_tuner == 'true'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Cold-launch smoke test R8 release APK
+        if: needs.changes.outputs.android_guitar_tuner == 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim
+          script: RELEASE_APP=guitar-tuner python3 tools/release/smoke-test-apk.py --apk apps/guitar-tuner-mobile/androidApp/build/outputs/apk/release/androidApp-release.apk
 
       - name: Upload installable debug APK
         if: needs.changes.outputs.android_guitar_tuner == 'true'
@@ -494,6 +596,40 @@ jobs:
           )
           SKIP_GRADLE=1 bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
 
+      - name: Build x86_64 R8 release smoke-test APK
+        if: needs.changes.outputs.android_speedometer == 'true'
+        shell: bash
+        run: |
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/smoke-test.jks"
+          export ANDROID_KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
+          export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
+          export ANDROID_KEY_ALIAS=smoke-test
+          echo "::add-mask::$ANDROID_KEYSTORE_PASSWORD"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$ANDROID_KEYSTORE_PATH" \
+            -storetype JKS -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 3072 \
+            -validity 2 -dname 'CN=Disposable CI Smoke Test' \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD
+          (cd apps/speedometer-mobile && ./gradlew -Pplainoss.smokeTestAbi=x86_64 -x :androidApp:lintVitalRelease :androidApp:assembleRelease)
+
+      - name: Enable KVM
+        if: needs.changes.outputs.android_speedometer == 'true'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Cold-launch smoke test R8 release APK
+        if: needs.changes.outputs.android_speedometer == 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim
+          script: RELEASE_APP=speedometer python3 tools/release/smoke-test-apk.py --apk apps/speedometer-mobile/androidApp/build/outputs/apk/release/androidApp-release.apk
+
       - name: Upload installable debug APK
         if: needs.changes.outputs.android_speedometer == 'true'
         uses: actions/upload-artifact@v7
@@ -578,6 +714,40 @@ jobs:
               :androidApp:compileDebugAndroidTestKotlin -x :androidApp:lintVitalRelease
           )
           SKIP_GRADLE=1 bash tools/release/build.sh "$GITHUB_WORKSPACE/release-check"
+
+      - name: Build x86_64 R8 release smoke-test APK
+        if: needs.changes.outputs.android_baby_monitor == 'true'
+        shell: bash
+        run: |
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/smoke-test.jks"
+          export ANDROID_KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
+          export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
+          export ANDROID_KEY_ALIAS=smoke-test
+          echo "::add-mask::$ANDROID_KEYSTORE_PASSWORD"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$ANDROID_KEYSTORE_PATH" \
+            -storetype JKS -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 3072 \
+            -validity 2 -dname 'CN=Disposable CI Smoke Test' \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD
+          (cd apps/baby-monitor-mobile && ./gradlew -Pplainoss.smokeTestAbi=x86_64 -x :androidApp:lintVitalRelease :androidApp:assembleRelease)
+
+      - name: Enable KVM
+        if: needs.changes.outputs.android_baby_monitor == 'true'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Cold-launch smoke test R8 release APK
+        if: needs.changes.outputs.android_baby_monitor == 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim
+          script: RELEASE_APP=baby-monitor python3 tools/release/smoke-test-apk.py --apk apps/baby-monitor-mobile/androidApp/build/outputs/apk/release/androidApp-release.apk
 
       - name: Upload installable debug APK
         if: needs.changes.outputs.android_baby_monitor == 'true'

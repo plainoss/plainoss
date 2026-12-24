@@ -11,6 +11,7 @@ val releaseCode = providers.environmentVariable("ANDROID_VERSION_CODE").orElse("
 require(releaseCode in 1..2100000000) { "ANDROID_VERSION_CODE must be between 1 and 2100000000" }
 val releaseName = providers.environmentVariable("ANDROID_VERSION_NAME").orElse("0.1.0").get()
 require(releaseName.isNotBlank()) { "ANDROID_VERSION_NAME must not be blank" }
+val smokeTestAbi = providers.gradleProperty("plainoss.smokeTestAbi").orNull?.takeIf { it.isNotBlank() }
 
 val signingVariables = listOf(
     "ANDROID_KEYSTORE_PATH",
@@ -98,7 +99,12 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (hasReleaseSigning) signingConfig = signingConfigs.getByName("upload")
             ndk {
-                abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+                if (smokeTestAbi != null) {
+                    abiFilters.clear()
+                    abiFilters += smokeTestAbi
+                } else {
+                    abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+                }
                 debugSymbolLevel = "FULL"
             }
         }
@@ -107,6 +113,24 @@ android {
 
 tasks.matching { it.name == "preReleaseBuild" }.configureEach {
     dependsOn(validateReleaseCredentials)
+}
+
+if (smokeTestAbi != null) {
+    val activeSmokeTestAbi = smokeTestAbi
+    val forbiddenBundleTasks = setOf(
+        "packageReleaseBundle",
+        "signReleaseBundle",
+        "publishReleaseBundle",
+        "bundleRelease",
+    )
+    val projectPrefix = if (path == ":") ":" else "$path:"
+    val forbiddenPaths = forbiddenBundleTasks.mapTo(mutableSetOf()) { "$projectPrefix$it" }
+    gradle.taskGraph.whenReady {
+        val matched = allTasks.firstOrNull { it.path in forbiddenPaths }
+        if (matched != null) {
+            error("plainoss.smokeTestAbi=$activeSmokeTestAbi must not be set when running ${matched.path}")
+        }
+    }
 }
 
 play {

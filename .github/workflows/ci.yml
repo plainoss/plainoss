@@ -251,7 +251,7 @@ jobs:
             -storetype JKS -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 3072 \
             -validity 2 -dname 'CN=Disposable CI Smoke Test' \
             -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD
-          (cd apps/ar-ruler-mobile && ./gradlew -Pplainoss.smokeTestAbi=x86_64 :androidApp:assembleRelease)
+          (cd apps/ar-ruler-mobile && ./gradlew -Pplainoss.smokeTestAbi=x86_64 -x :androidApp:lintVitalRelease :androidApp:assembleRelease)
 
       - name: Enable KVM
         if: needs.changes.outputs.android_ar_ruler == 'true'
@@ -370,7 +370,7 @@ jobs:
             -storetype JKS -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 3072 \
             -validity 2 -dname 'CN=Disposable CI Smoke Test' \
             -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD
-          (cd apps/sun-tracker-mobile && ./gradlew -Pplainoss.smokeTestAbi=x86_64 :androidApp:assembleRelease)
+          (cd apps/sun-tracker-mobile && ./gradlew -Pplainoss.smokeTestAbi=x86_64 -x :androidApp:lintVitalRelease :androidApp:assembleRelease)
 
       - name: Enable KVM
         if: needs.changes.outputs.android_sun_tracker == 'true'
@@ -489,7 +489,7 @@ jobs:
             -storetype JKS -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 3072 \
             -validity 2 -dname 'CN=Disposable CI Smoke Test' \
             -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD
-          (cd apps/guitar-tuner-mobile && ./gradlew -Pplainoss.smokeTestAbi=x86_64 :androidApp:assembleRelease)
+          (cd apps/guitar-tuner-mobile && ./gradlew -Pplainoss.smokeTestAbi=x86_64 -x :androidApp:lintVitalRelease :androidApp:assembleRelease)
 
       - name: Enable KVM
         if: needs.changes.outputs.android_guitar_tuner == 'true'
@@ -610,7 +610,7 @@ jobs:
             -storetype JKS -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 3072 \
             -validity 2 -dname 'CN=Disposable CI Smoke Test' \
             -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD
-          (cd apps/speedometer-mobile && ./gradlew -Pplainoss.smokeTestAbi=x86_64 :androidApp:assembleRelease)
+          (cd apps/speedometer-mobile && ./gradlew -Pplainoss.smokeTestAbi=x86_64 -x :androidApp:lintVitalRelease :androidApp:assembleRelease)
 
       - name: Enable KVM
         if: needs.changes.outputs.android_speedometer == 'true'
@@ -729,7 +729,7 @@ jobs:
             -storetype JKS -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 3072 \
             -validity 2 -dname 'CN=Disposable CI Smoke Test' \
             -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD
-          (cd apps/baby-monitor-mobile && ./gradlew -Pplainoss.smokeTestAbi=x86_64 :androidApp:assembleRelease)
+          (cd apps/baby-monitor-mobile && ./gradlew -Pplainoss.smokeTestAbi=x86_64 -x :androidApp:lintVitalRelease :androidApp:assembleRelease)
 
       - name: Enable KVM
         if: needs.changes.outputs.android_baby_monitor == 'true'

@@ -40,15 +40,14 @@ def find_crashes(logcat_text: str, package: str) -> list[str]:
         match = THREADTIME_RE.match(line)
         if not match:
             if "FATAL EXCEPTION" in line:
-                if in_unparsed_fatal and pkg_re.search("\n".join(unparsed_fatal)):
-                    findings.append("\n".join(unparsed_fatal))
+                if in_unparsed_fatal:
+                    _flush_fatal_block(unparsed_fatal, pkg_re, findings)
                 in_unparsed_fatal = True
                 unparsed_fatal = [line]
             elif in_unparsed_fatal:
                 unparsed_fatal.append(line)
                 if len(unparsed_fatal) >= 40:
-                    if pkg_re.search("\n".join(unparsed_fatal)):
-                        findings.append("\n".join(unparsed_fatal))
+                    _flush_fatal_block(unparsed_fatal, pkg_re, findings)
                     in_unparsed_fatal = False
                     unparsed_fatal = []
             continue
@@ -64,10 +63,12 @@ def find_crashes(logcat_text: str, package: str) -> list[str]:
             elif android_runtime_by_pid[pid]:
                 android_runtime_by_pid[pid].append(line)
         elif tag in ("DEBUG", "libc"):
-            if "Fatal signal" in message or ">>> " in message:
-                if "Fatal signal" in message and native_blocks_by_pid[pid]:
+            if "Fatal signal" in message or "*** ***" in message:
+                if native_blocks_by_pid[pid]:
                     _flush_native_block(native_blocks_by_pid[pid], pkg_re, findings)
-                native_blocks_by_pid[pid].append(line)
+                native_blocks_by_pid[pid] = [line]
+            elif ">>> " in message and not native_blocks_by_pid[pid]:
+                native_blocks_by_pid[pid] = [line]
             elif native_blocks_by_pid[pid]:
                 native_blocks_by_pid[pid].append(line)
 
@@ -75,8 +76,8 @@ def find_crashes(logcat_text: str, package: str) -> list[str]:
         _flush_fatal_block(block, pkg_re, findings)
     for block in native_blocks_by_pid.values():
         _flush_native_block(block, pkg_re, findings)
-    if in_unparsed_fatal and pkg_re.search("\n".join(unparsed_fatal)):
-        findings.append("\n".join(unparsed_fatal))
+    if in_unparsed_fatal:
+        _flush_fatal_block(unparsed_fatal, pkg_re, findings)
 
     return findings
 
@@ -96,12 +97,17 @@ def _flush_native_block(block: list[str], pkg_re: re.Pattern[str], findings: lis
     text = "\n".join(block)
     if "Fatal signal" not in text and ">>> " not in text:
         return
+    process_match = re.search(r">>>\s*([^\s<]+)\s*<<<", text)
+    if process_match:
+        if pkg_re.fullmatch(process_match.group(1)):
+            findings.append("\n".join(block[:40]))
+        return
     if pkg_re.search(text):
         findings.append("\n".join(block[:40]))
 
 
 def _run_adb(adb: str, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
-    result = subprocess.run([adb, *args], text=True, capture_output=True)
+    result = subprocess.run([adb, *args], text=True, errors="replace", capture_output=True)
     if check and result.returncode != 0:
         detail = (result.stdout + result.stderr).strip()
         raise RuntimeError(f"adb {' '.join(args)} failed (exit {result.returncode}): {detail}")
@@ -148,7 +154,7 @@ def smoke_test(apk: Path, package: str, wait_seconds: float, adb: str, uninstall
         component = resolve_launcher_component(resolved.stdout, package)
 
         _run_adb(adb, "logcat", "-c")
-        launch = _run_adb(adb, "shell", "am", "start", "-W", "-n", component)
+        launch = _run_adb(adb, "shell", "am", "start", "-S", "-W", "-n", component)
         check_am_start_output(launch.stdout + "\n" + launch.stderr)
 
         if wait_seconds > 0:

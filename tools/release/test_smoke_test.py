@@ -54,18 +54,39 @@ class FindCrashesTest(unittest.TestCase):
 
         native_log = "\n".join([
             "12-24 18:00:01.000  3333  3333 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR)",
-            "12-24 18:00:01.050  3334  3334 F DEBUG   : pid: 3333, tid: 3333, name: ainoss.arruler  >>> app.plainoss.arruler <<<",
+            "12-24 18:00:01.050  3334  3334 F DEBUG   : *** *** *** *** *** *** *** ***",
+            "12-24 18:00:01.051  3334  3334 F DEBUG   : pid: 3333, tid: 3333, name: ainoss.arruler  >>> app.plainoss.arruler <<<",
         ])
         self.assertEqual(len(smoke.find_crashes(native_log, "app.plainoss.arruler")), 1)
+
+    def test_native_crash_resets_blocks_and_ignores_other_process_header(self):
+        logcat = "\n".join([
+            "12-24 18:00:01.000  4000  4000 F DEBUG   : *** *** *** *** *** *** *** ***",
+            "12-24 18:00:01.001  4000  4000 F DEBUG   : pid: 100, tid: 100, name: other >>> com.example.other <<<",
+            "12-24 18:00:01.002  4000  4000 F DEBUG   :     #00 pc 001 /data/app/app.plainoss.arruler/lib/arm64/libfoo.so",
+            "12-24 18:00:02.000  4000  4000 F DEBUG   : *** *** *** *** *** *** *** ***",
+            "12-24 18:00:02.001  4000  4000 F DEBUG   : pid: 200, tid: 200, name: arruler >>> app.plainoss.arruler <<<",
+            "12-24 18:00:02.002  4000  4000 F DEBUG   : signal 11 (SIGSEGV)",
+            "12-24 18:00:03.000  4000  4000 F libc    : Fatal signal 6 (SIGABRT)",
+            "12-24 18:00:03.001  4000  4000 F DEBUG   : pid: 201, tid: 201, name: other >>> com.example.other <<<",
+        ])
+        findings = smoke.find_crashes(logcat, "app.plainoss.arruler")
+        self.assertEqual(len(findings), 1)
+        self.assertIn("pid: 200", findings[0])
+        self.assertNotIn("com.example.other", findings[0])
 
     def test_handles_non_threadtime_fatal_exception(self):
         logcat = "\n".join([
             "FATAL EXCEPTION: main",
             "Process: app.plainoss.tuner, PID: 99",
             "java.lang.VerifyError: bad bytecode",
+            "FATAL EXCEPTION: main",
+            "Process: com.example.other, PID: 100",
+            "java.lang.RuntimeException: mentions app.plainoss.tuner in message",
         ])
         findings = smoke.find_crashes(logcat, "app.plainoss.tuner")
         self.assertEqual(len(findings), 1)
+        self.assertIn("VerifyError", findings[0])
 
     def test_resolve_launcher_and_am_start_validation(self):
         out = "priority=0 preferredOrder=0 match=0x108000\napp.plainoss.suntracker/.MainActivity\n"
@@ -105,9 +126,15 @@ class FindCrashesTest(unittest.TestCase):
             FakeResult(1, ""),  # pidof empty
         ]
         with tempfile.NamedTemporaryFile(suffix=".apk") as tmp:
-            with patch.object(smoke.subprocess, "run", side_effect=responses):
+            with patch.object(smoke.subprocess, "run", side_effect=responses) as mock_run:
                 with self.assertRaisesRegex(RuntimeError, "not running"):
                     smoke.smoke_test(Path(tmp.name), "app.plainoss.tuner", 0, "adb", False)
+            am_start_call = mock_run.call_args_list[3]
+            self.assertEqual(
+                am_start_call.args[0],
+                ["adb", "shell", "am", "start", "-S", "-W", "-n", "app.plainoss.tuner/.MainActivity"],
+            )
+            self.assertEqual(am_start_call.kwargs.get("errors"), "replace")
 
 
 if __name__ == "__main__":

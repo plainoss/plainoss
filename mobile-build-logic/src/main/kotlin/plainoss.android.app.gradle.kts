@@ -115,6 +115,14 @@ tasks.matching { it.name == "preReleaseBuild" }.configureEach {
     dependsOn(validateReleaseCredentials)
 }
 
+if (smokeTestAbi != null) {
+    tasks.matching { it.name == "bundleRelease" }.configureEach {
+        doFirst {
+            error("plainoss.smokeTestAbi must not be set when building a Play release bundle (bundleRelease)")
+        }
+    }
+}
+
 play {
     useApplicationDefaultCredentials.set(true)
     defaultToAppBundles.set(true)

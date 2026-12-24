@@ -77,7 +77,13 @@ dependencies {
     implementation(libs.androidx.fragment)
     implementation(libs.androidx.appcompat)
     implementation(libs.zxing.core)
-    implementation(libs.litert)
+    implementation(libs.litert) {
+        // litert 2.4.1 pulls in com.google.android.play:ai-delivery (alpha), which transitively adds asset-delivery,
+        // WorkManager, Room, FOREGROUND_SERVICE_DATA_SYNC, and RECEIVE_BOOT_COMPLETED. Under R8, WorkDatabase_Impl is
+        // stripped and androidx.startup crashes on every cold launch before Application.onCreate. We bundle YAMNet
+        // directly in assets and only use org.tensorflow.lite.Interpreter.
+        exclude(group = "com.google.android.play", module = "ai-delivery")
+    }
 
     testImplementation(kotlin("test-junit"))
 

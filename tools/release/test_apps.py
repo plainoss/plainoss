@@ -50,6 +50,23 @@ class AppsTest(unittest.TestCase):
                     self.assertIn(app["project"], workflow)
                     self.assertTrue(app["artifact"].startswith(name))
 
+    def test_baby_monitor_permissions_allowlist_blocks_transitive_drift(self):
+        permissions = apps.APPS["baby-monitor"]["permissions"]
+        self.assertIsNotNone(permissions)
+        self.assertNotIn("android.permission.FOREGROUND_SERVICE_DATA_SYNC", permissions)
+        self.assertNotIn("android.permission.RECEIVE_BOOT_COMPLETED", permissions)
+        manifest = (ROOT / "apps/baby-monitor-mobile/androidApp/src/main/AndroidManifest.xml").read_text()
+        for permission in permissions:
+            self.assertIn(permission, manifest)
+
+    def test_sun_tracker_permissions_allowlist_matches_manifest(self):
+        permissions = apps.APPS["sun-tracker"]["permissions"]
+        self.assertIsNotNone(permissions)
+        self.assertNotIn("android.permission.ACCESS_BACKGROUND_LOCATION", permissions)
+        manifest = (ROOT / "apps/sun-tracker-mobile/androidApp/src/main/AndroidManifest.xml").read_text()
+        for permission in permissions:
+            self.assertIn(permission, manifest)
+
     def test_ar_ruler_allows_only_the_camera(self):
         self.assertEqual(apps.APPS["ar-ruler"]["permissions"], ["android.permission.CAMERA"])
         manifest = (ROOT / "apps/ar-ruler-mobile/androidApp/src/main/AndroidManifest.xml").read_text()

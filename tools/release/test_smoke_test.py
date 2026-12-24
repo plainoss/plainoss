@@ -105,6 +105,16 @@ class FindCrashesTest(unittest.TestCase):
         smoke.check_am_start_output("Starting: Intent\nStatus: ok\nTotalTime: 420\n")
         with self.assertRaisesRegex(RuntimeError, "Status: ok"):
             smoke.check_am_start_output("Starting: Intent\nStatus: timeout\n")
+        with self.assertRaisesRegex(RuntimeError, "Status: ok"):
+            smoke.check_am_start_output("Starting: Intent\nStatus: okayish\n")
+        with self.assertRaisesRegex(RuntimeError, "Status: ok"):
+            smoke.check_am_start_output("Starting: Intent\nStatus: ok\nStatus: timeout\n")
+        with self.assertRaisesRegex(RuntimeError, "Status: ok"):
+            smoke.check_am_start_output("Starting: Intent\nNotStatus: ok\n")
+        with self.assertRaisesRegex(RuntimeError, "error"):
+            smoke.check_am_start_output("Error: Activity class does not exist.\n")
+        with self.assertRaisesRegex(RuntimeError, "error"):
+            smoke.check_am_start_output("Error type 3\n")
         with self.assertRaisesRegex(RuntimeError, "error"):
             smoke.check_am_start_output("Status: ok\nError: Activity class does not exist.\n")
         with self.assertRaisesRegex(RuntimeError, "error"):

@@ -165,12 +165,13 @@ def resolve_launcher_component(output: str, package: str) -> str:
 
 
 def check_am_start_output(output: str) -> None:
-    if "Status: ok" not in output:
-        raise RuntimeError(f"am start -W did not report Status: ok:\n{output.strip()}")
-    for line in output.splitlines():
-        stripped = line.strip()
+    lines = [line.strip() for line in output.splitlines()]
+    for stripped in lines:
         if AM_START_ERROR_RE.match(stripped) or "Exception" in stripped:
             raise RuntimeError(f"am start -W reported an error:\n{output.strip()}")
+    statuses = [line for line in lines if line.startswith("Status:")]
+    if not statuses or any(status != "Status: ok" for status in statuses):
+        raise RuntimeError(f"am start -W did not report Status: ok:\n{output.strip()}")
 
 
 def smoke_test(apk: Path, package: str, wait_seconds: float, adb: str, uninstall: bool) -> None:

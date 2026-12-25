@@ -180,9 +180,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim
-          script: |
-            project="$(python3 tools/release/apps.py project)"
-            python3 tools/release/smoke-test-apk.py --apk "$project/androidApp/build/outputs/apk/release/androidApp-release.apk"
+          script: python3 tools/release/smoke-test-apk.py --apk "$(python3 tools/release/apps.py project)/androidApp/build/outputs/apk/release/androidApp-release.apk"
 
   publish:
     needs: [build, smoke-test]

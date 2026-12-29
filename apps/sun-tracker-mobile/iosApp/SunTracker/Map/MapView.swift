@@ -30,6 +30,14 @@ struct MapView: View {
 
     private static let fitShadowPt: Double = 110.0
 
+    private func ipadBarExtra(for topInset: CGFloat) -> CGFloat {
+        (widthClass != .compact && topInset >= 80) ? 46 : 0
+    }
+
+    private var effectiveTopPadding: CGFloat {
+        topSafeInset + 72 + ipadBarExtra(for: topSafeInset)
+    }
+
     var body: some View {
         let sun = store.sun
         let mapStyle = MapStyle.resolve(store.mapStyle)
@@ -38,8 +46,8 @@ struct MapView: View {
         GeometryReader { geo in
             let fullWidth = geo.size.width + geo.safeAreaInsets.leading + geo.safeAreaInsets.trailing
             let fullHeight = geo.size.height + geo.safeAreaInsets.top + geo.safeAreaInsets.bottom
-            let ipadBarExtra: CGFloat = (widthClass != .compact && geo.safeAreaInsets.top >= 80) ? 46 : 0
-            let topPadding = geo.safeAreaInsets.top + 72 + ipadBarExtra
+            let barExtra = ipadBarExtra(for: geo.safeAreaInsets.top)
+            let topPadding = geo.safeAreaInsets.top + 72 + barExtra
             let bottomPadding = geo.safeAreaInsets.bottom + cardHeight
             let visibleRect = CGRect(
                 x: 0,
@@ -81,62 +89,9 @@ struct MapView: View {
                 .coordinateSpace(name: "mapOverlay")
 
                 // Top bar + status pills
-            VStack(spacing: 8) {
-                HStack(spacing: 8) {
-                    LocationChipView(
-                        place: sun.place,
-                        onTap: onOpenSearch,
-                        contentColor: .primary,
-                        fallbackFill: Color(.secondarySystemBackground).opacity(0.95)
-                    )
-                    Button {
-                        pending = nil
-                        moving.toggle()
-                    } label: {
-                        Image(systemName: moving ? "mappin.slash" : "mappin.and.ellipse")
-                            .font(.body.weight(.semibold))
-                            .foregroundStyle(moving ? SunPaletteColors.darkInkOnAmber : .primary)
-                            .padding(10)
-                            .frame(minWidth: 44, minHeight: 44)
-                            .contentShape(Circle())
-                            .plainGlassPill(
-                                interactive: true,
-                                tint: moving ? SunPaletteColors.amber : nil,
-                                fallbackFill: moving ? SunPaletteColors.amber : Color(.secondarySystemBackground).opacity(0.95)
-                            )
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(SunStrings.localized(moving ? "map_stop_moving_pin" : "map_move_pin"))
-                }
-                .padding(.horizontal, 16)
+                topBar(sun: sun, ipadBarExtra: barExtra)
 
-                if controller.offline {
-                    HStack(spacing: 8) {
-                        Text(SunStrings.localized("map_offline"))
-                            .font(.caption.weight(.medium))
-                        Button(SunStrings.localized("map_retry")) {
-                            controller.retryStyle()
-                        }
-                        .font(.caption.weight(.semibold))
-                    }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
-                    .plainGlassPill(fallbackFill: Color(.secondarySystemBackground).opacity(0.95))
-                }
-
-                if sun.shadow == nil {
-                    Text(SunStrings.localized("map_sun_below_horizon"))
-                        .font(.caption.weight(.medium))
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 8)
-                        .plainGlassPill(fallbackFill: Color(.secondarySystemBackground).opacity(0.95))
-                }
-
-                Spacer()
-            }
-            .padding(.top, 8 + ipadBarExtra)
-
-            // Floating map action buttons (bottom-trailing above card)
+                // Floating map action buttons (bottom-trailing above card)
             VStack {
                 Spacer()
                 HStack {
@@ -175,14 +130,15 @@ struct MapView: View {
             }
             .onChange(of: geo.safeAreaInsets.top) { _, newTop in
                 topSafeInset = newTop
-                let extra: CGFloat = (widthClass != .compact && newTop >= 80) ? 46 : 0
-                controller.setPadding(top: newTop + 72 + extra, bottom: bottomSafeInset + cardHeight)
+                controller.setPadding(top: newTop + 72 + ipadBarExtra(for: newTop), bottom: bottomSafeInset + cardHeight)
             }
             .onChange(of: geo.safeAreaInsets.bottom) { _, newBottom in
                 bottomSafeInset = newBottom
-                let extra: CGFloat = (widthClass != .compact && topSafeInset >= 80) ? 46 : 0
-                controller.setPadding(top: topSafeInset + 72 + extra, bottom: newBottom + cardHeight)
+                controller.setPadding(top: effectiveTopPadding, bottom: newBottom + cardHeight)
             }
+        }
+        .onChange(of: widthClass) { _, _ in
+            controller.setPadding(top: effectiveTopPadding, bottom: bottomSafeInset + cardHeight)
         }
         .onChange(of: controller.isReady) { _, ready in
             if ready { recenter() }
@@ -191,7 +147,7 @@ struct MapView: View {
             recenter()
         }
         .onChange(of: cardHeight) { oldHeight, newHeight in
-            controller.setPadding(top: topSafeInset + 72, bottom: bottomSafeInset + newHeight)
+            controller.setPadding(top: effectiveTopPadding, bottom: bottomSafeInset + newHeight)
             if controller.isReady && abs(newHeight - oldHeight) > 20 {
                 recenter()
             }
@@ -202,6 +158,63 @@ struct MapView: View {
                 dragPoint = nil
             }
         }
+    }
+
+    private func topBar(sun: SunState, ipadBarExtra: CGFloat) -> some View {
+        VStack(spacing: 8) {
+            HStack(spacing: 8) {
+                LocationChipView(
+                    place: sun.place,
+                    onTap: onOpenSearch,
+                    contentColor: .primary,
+                    fallbackFill: Color(.secondarySystemBackground).opacity(0.95)
+                )
+                Button {
+                    pending = nil
+                    moving.toggle()
+                } label: {
+                    Image(systemName: moving ? "mappin.slash" : "mappin.and.ellipse")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(moving ? SunPaletteColors.darkInkOnAmber : .primary)
+                        .padding(10)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Circle())
+                        .plainGlassPill(
+                            interactive: true,
+                            tint: moving ? SunPaletteColors.amber : nil,
+                            fallbackFill: moving ? SunPaletteColors.amber : Color(.secondarySystemBackground).opacity(0.95)
+                        )
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(SunStrings.localized(moving ? "map_stop_moving_pin" : "map_move_pin"))
+            }
+            .padding(.horizontal, 16)
+
+            if controller.offline {
+                HStack(spacing: 8) {
+                    Text(SunStrings.localized("map_offline"))
+                        .font(.caption.weight(.medium))
+                    Button(SunStrings.localized("map_retry")) {
+                        controller.retryStyle()
+                    }
+                    .font(.caption.weight(.semibold))
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .plainGlassPill(fallbackFill: Color(.secondarySystemBackground).opacity(0.95))
+            }
+
+            if sun.shadow == nil {
+                Text(SunStrings.localized("map_sun_below_horizon"))
+                    .font(.caption.weight(.medium))
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .plainGlassPill(fallbackFill: Color(.secondarySystemBackground).opacity(0.95))
+            }
+
+            Spacer()
+        }
+        .padding(.top, 8 + ipadBarExtra)
     }
 
     @ViewBuilder
@@ -484,7 +497,7 @@ struct MapView: View {
     private func recenter() {
         let sun = store.sun
         let zoom = MapGeometry.zoomForLength(meters: DayOverlay.fitLength(sun), targetPt: Self.fitShadowPt, latitude: sun.latitude)
-        controller.focus(point: sun.place.point, zoom: zoom, topPadding: topSafeInset + 72, bottomPadding: bottomSafeInset + cardHeight)
+        controller.focus(point: sun.place.point, zoom: zoom, topPadding: effectiveTopPadding, bottomPadding: bottomSafeInset + cardHeight)
     }
 
     private func cancelPinMove() {

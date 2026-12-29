@@ -43,6 +43,35 @@ public struct HistorySheetView: View {
         )
     }
 
+    private var shareAllButton: some View {
+        Button(L10n.string("history_share_all", default: "Share all")) {
+            MeasurementSharing.shareText(allShareText)
+        }
+        .foregroundStyle(RulerTheme.lime)
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
+        .accessibilityIdentifier("history.shareAll")
+    }
+
+    private var copyAllButton: some View {
+        Button(L10n.string("history_copy_all", default: "Copy all")) {
+            viewModel.copyText(allShareText)
+        }
+        .foregroundStyle(RulerTheme.lime)
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
+        .accessibilityIdentifier("history.copyAll")
+    }
+
+    private var clearHistoryButton: some View {
+        Button(L10n.string("history_clear", default: "Clear history"), role: .destructive) {
+            viewModel.showClearHistoryConfirm = true
+        }
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
+        .accessibilityIdentifier("history.clearButton")
+    }
+
     public var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
@@ -72,48 +101,18 @@ public struct HistorySheetView: View {
                     } else {
                         ViewThatFits(in: .horizontal) {
                             HStack {
-                                Button(L10n.string("history_share_all", default: "Share all")) {
-                                    MeasurementSharing.shareText(allShareText)
-                                }
-                                .foregroundStyle(RulerTheme.lime)
-                                .frame(minHeight: 44)
-                                .contentShape(Rectangle())
-                                .accessibilityIdentifier("history.shareAll")
+                                shareAllButton
                                 Spacer()
-                                Button(L10n.string("history_copy_all", default: "Copy all")) {
-                                    viewModel.copyText(allShareText)
-                                }
-                                .foregroundStyle(RulerTheme.lime)
-                                .frame(minHeight: 44)
-                                .contentShape(Rectangle())
-                                .accessibilityIdentifier("history.copyAll")
+                                copyAllButton
                                 Spacer()
-                                Button(L10n.string("history_clear", default: "Clear history"), role: .destructive) {
-                                    viewModel.showClearHistoryConfirm = true
-                                }
-                                .frame(minHeight: 44)
-                                .contentShape(Rectangle())
-                                .accessibilityIdentifier("history.clearButton")
+                                clearHistoryButton
                             }
                             FlowHStack(spacing: 16, rowSpacing: 4) {
-                                Button(L10n.string("history_share_all", default: "Share all")) {
-                                    MeasurementSharing.shareText(allShareText)
-                                }
-                                .foregroundStyle(RulerTheme.lime)
-                                .frame(minHeight: 44)
-                                .contentShape(Rectangle())
-                                Button(L10n.string("history_copy_all", default: "Copy all")) {
-                                    viewModel.copyText(allShareText)
-                                }
-                                .foregroundStyle(RulerTheme.lime)
-                                .frame(minHeight: 44)
-                                .contentShape(Rectangle())
-                                Button(L10n.string("history_clear", default: "Clear history"), role: .destructive) {
-                                    viewModel.showClearHistoryConfirm = true
-                                }
-                                .frame(minHeight: 44)
-                                .contentShape(Rectangle())
+                                shareAllButton
+                                copyAllButton
+                                clearHistoryButton
                             }
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         .font(.subheadline.weight(.medium))
                         .buttonStyle(.borderless)

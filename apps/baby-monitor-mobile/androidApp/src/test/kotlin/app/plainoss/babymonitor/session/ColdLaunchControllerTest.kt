@@ -331,4 +331,90 @@ class ColdLaunchControllerTest {
             scope.cancel()
         }
     }
+
+    @Test
+    fun awaitHydratedDoesNotBlockOnSlowHttpOrKeystoreWarmup() = runBlocking {
+        val base = CountingPlatform()
+        val warmupGate = CountDownLatch(1)
+        val slowPlatform = object : Platform by base {
+            override val keys: DeviceKeyStore = object : DeviceKeyStore {
+                override fun getOrCreate(): DeviceKey {
+                    warmupGate.await(5, TimeUnit.SECONDS)
+                    return base.keys.getOrCreate()
+                }
+                override fun delete() = base.keys.delete()
+            }
+        }
+        val seededStore = AppStore(base.storage, base.secure)
+        seededStore.settings = Settings(nightMode = "on")
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            val controller = AppController(
+                scope = scope,
+                platform = slowPlatform,
+                serverUrl = "https://example.test",
+                keepCallInBackground = false,
+                httpProvider = {
+                    warmupGate.await(5, TimeUnit.SECONDS)
+                    error("warmup finished")
+                },
+                deferInitialLoad = true,
+                ioDispatcher = Dispatchers.IO,
+            )
+            // Must finish state hydration promptly even while HTTP and Keystore warm-up remain blocked.
+            kotlinx.coroutines.withTimeout(2_000) {
+                controller.awaitHydrated()
+            }
+            assertTrue(controller.state.value.hydrated)
+            assertEquals("on", controller.state.value.settings.nightMode)
+        } finally {
+            warmupGate.countDown()
+            scope.cancel()
+        }
+    }
+
+    @Test
+    fun earlyReturnAfterDeferredLaunchStillHydratesAndClearsMismatchedServerPairings() = runBlocking {
+        val platform = CountingPlatform()
+        val seededStore = AppStore(platform.storage, platform.secure)
+        seededStore.settings = Settings(nightMode = "on")
+        seededStore.updatePairings {
+            it.copy(
+                nursery = NurseryRoom(
+                    serverUrl = "https://other-server.test",
+                    roomId = "room-old",
+                    myDeviceId = "baby-1",
+                    devices = emptyList(),
+                    createdAt = 1L,
+                )
+            )
+        }
+        val testDispatcher = StandardTestDispatcher()
+        val scope = CoroutineScope(SupervisorJob() + testDispatcher)
+        try {
+            val controller = AppController(
+                scope = scope,
+                platform = platform,
+                serverUrl = "https://example.test",
+                keepCallInBackground = false,
+                httpProvider = { error("unused") },
+                deferInitialLoad = true,
+                ioDispatcher = testDispatcher,
+            )
+            assertFalse(controller.state.value.hydrated)
+
+            // Early-return call before deferred hydration runs must still check server URL and hydrate state.
+            assertEquals(AppController.Resume.NOTHING, controller.resumeAfterSystemRestart(PhoneMode.BABY))
+            assertTrue(controller.state.value.hydrated)
+            assertNull(controller.state.value.pairings.nursery)
+            assertNull(controller.store.pairings.nursery)
+            assertEquals("on", controller.state.value.settings.nightMode)
+
+            testDispatcher.scheduler.advanceUntilIdle()
+            assertTrue(controller.state.value.hydrated)
+            assertNull(controller.state.value.pairings.nursery)
+        } finally {
+            scope.cancel()
+        }
+    }
 }

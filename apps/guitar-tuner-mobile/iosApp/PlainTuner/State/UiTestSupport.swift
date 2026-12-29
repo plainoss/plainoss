@@ -1,3 +1,4 @@
+#if DEBUG
 import Foundation
 import os
 import TunerCore
@@ -212,3 +213,4 @@ final class StubTonePlayer: TonePlaying, @unchecked Sendable {
     func play(_ samples: [Float]) {}
     func stop() {}
 }
+#endif

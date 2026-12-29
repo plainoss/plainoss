@@ -145,6 +145,7 @@ struct LiveView: View {
             announceSpeedIfNeeded()
         }
         .onAppear {
+            #if DEBUG
             switch store.uiTestOpenScreen {
             case "stats": showStats = true
             case "alert": showAlert = true
@@ -153,6 +154,7 @@ struct LiveView: View {
             case "settings": showSettings = true
             default: break
             }
+            #endif
         }
         .onDisappear {
             toastTask?.cancel()

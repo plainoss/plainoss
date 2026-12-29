@@ -73,8 +73,13 @@ struct BabyMonitorApp: App {
                     }
                 }
             }
-            .sheet(isPresented: $model.showPairing) {
+            .sheet(isPresented: $model.showPairing, onDismiss: {
+                if model.waitingForApprovalCheck != nil {
+                    model.cancelParentJoin()
+                }
+            }) {
                 PairingView(model: model)
+                    .interactiveDismissDisabled(model.waitingForApprovalCheck != nil)
             }
             .sheet(isPresented: $model.showSettings) {
                 SettingsView(model: model)

@@ -108,7 +108,6 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         activityResumed = true
         val previouslyGranted = cameraGranted
-        val skipInitialPermissionPrompt = BuildConfig.DEBUG && intent.getBooleanExtra(EXTRA_UITEST_SKIP_PERMISSION_PROMPT, false)
         if (BuildConfig.DEBUG && intent.getBooleanExtra(EXTRA_UITEST_PRACTICE, false)) {
             practice = true
         }

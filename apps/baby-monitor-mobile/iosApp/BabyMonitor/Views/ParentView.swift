@@ -144,6 +144,17 @@ struct ParentView: View {
                 renamingBannerRoomId = nil
             }
         }
+        .alert(
+            L10n.tr("mic_needed_to_talk"),
+            isPresented: $model.showMicPermissionDeniedAlert
+        ) {
+            Button(L10n.tr("perm_open_settings")) {
+                IosPermissions.shared.openAppSettings()
+            }
+            Button(L10n.tr("cancel"), role: .cancel) {}
+        } message: {
+            Text(L10n.tr("perm_denied"))
+        }
     }
 
     private func renameBabyBanner(roomId: String) -> some View {
@@ -737,12 +748,47 @@ private struct AlertOverlayView: View {
     }
 }
 
+private enum TalkGestureState: Equatable {
+    case inactive
+    case active
+    case cancelled
+}
+
 private struct HoldToTalkTile: View {
     @Bindable var model: AppModel
     let palette: BabyThemeColors
     var minHeight: CGFloat = 72
-    @GestureState private var isPressing = false
+    @GestureState private var gestureState: TalkGestureState = .inactive
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private static let holdDurationSeconds: Double = 0.15
+    private static let longPressMaxDistance: CGFloat = 10
+    private static let scrollCancelVerticalThreshold: CGFloat = 24
+
+    private var holdToTalkGesture: some Gesture {
+        LongPressGesture(
+            minimumDuration: Self.holdDurationSeconds,
+            maximumDistance: Self.longPressMaxDistance
+        )
+        .sequenced(before: DragGesture(minimumDistance: 0))
+        .updating($gestureState) { value, state, _ in
+            switch value {
+            case .first:
+                state = .inactive
+            case .second(true, let drag):
+                if state == .cancelled {
+                    return
+                }
+                if let drag, abs(drag.translation.height) > Self.scrollCancelVerticalThreshold {
+                    state = .cancelled
+                } else {
+                    state = .active
+                }
+            case .second(false, _):
+                state = .inactive
+            }
+        }
+    }
 
     var body: some View {
         VStack(spacing: 4) {
@@ -766,13 +812,8 @@ private struct HoldToTalkTile: View {
             in: RoundedRectangle(cornerRadius: 18, style: .continuous)
         )
         .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 0)
-                .updating($isPressing) { _, state, _ in
-                    state = true
-                }
-        )
-        .onChange(of: isPressing) { _, pressing in
+        .simultaneousGesture(holdToTalkGesture)
+        .onChange(of: gestureState == .active) { _, pressing in
             model.setTalking(enabled: pressing)
         }
         .onDisappear {

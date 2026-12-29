@@ -59,11 +59,14 @@ final class SunTrackerUITests: XCTestCase {
         searchField.typeText("offline\n")
         XCTAssertTrue(app.buttons["Try again"].waitForExistence(timeout: 5))
 
+        searchField.tap()
         let clearButton = searchField.buttons["Clear text"]
         if clearButton.exists {
             clearButton.tap()
+        } else if let existing = searchField.value as? String, !existing.isEmpty {
+            let clearString = String(repeating: XCUIKeyboardKey.delete.rawValue, count: existing.count)
+            searchField.typeText(clearString)
         }
-        searchField.tap()
         searchField.typeText("Munich\n")
         let firstResult = app.buttons["search_result_0"]
         XCTAssertTrue(firstResult.waitForExistence(timeout: 5))

@@ -68,7 +68,7 @@ struct TripSummarySheetView: View {
                              summary.avgMps.map { "\(unit.display($0)) \(SpeedFormatting.unitSymbol(unit))" } ?? SpeedFormatting.blank)
                         tile(L10n.string("stats_max", default: "Max"),
                              "\(unit.display(summary.maxMps)) \(SpeedFormatting.unitSymbol(unit))",
-                             valueColor: summary.overLimitMs > 0 ? palette.red : nil)
+                             valueColor: summary.wentOver ? palette.red : nil)
                         tile(L10n.string("summary_altitude", default: "Altitude"),
                              altitudeRangeText ?? SpeedFormatting.blank,
                              valueColor: altitudeRangeText == nil ? palette.dim : nil)

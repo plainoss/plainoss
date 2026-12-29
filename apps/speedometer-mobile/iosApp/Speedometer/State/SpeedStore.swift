@@ -30,10 +30,12 @@ public final class SpeedStore {
     private let ioQueue = DispatchQueue(label: "speedometer.io", qos: .utility)
     private var isForeground = false
     private let isPreviewOrTest: Bool
+    #if DEBUG
     private let isUITest: Bool
     private var uiTestCanAsk: Bool = true
     private var uiTestDenyOnAllow: Bool = false
     public let uiTestOpenScreen: String?
+    #endif
 
     public init(
         stores: SpeedStores = SpeedStores(),
@@ -51,10 +53,12 @@ public final class SpeedStore {
     ) {
         self.stores = stores
         self.isPreviewOrTest = isPreviewOrTest
+        #if DEBUG
         self.isUITest = isUITest
         self.uiTestCanAsk = uiTestCanAsk
         self.uiTestDenyOnAllow = uiTestDenyOnAllow
         self.uiTestOpenScreen = uiTestOpenScreen
+        #endif
         self.locationFeed = isPreviewOrTest ? nil : (locationFeed ?? IosLocationFeed())
         self.alertSink = IosAlertSink()
 
@@ -70,14 +74,22 @@ public final class SpeedStore {
             self.trips = initialTrips
         } else if !isPreviewOrTest {
             self.trips = stores.loadTrips()
-        } else if isUITest {
-            self.trips = stores.loadTrips()
+        } else {
+            #if DEBUG
+            if isUITest {
+                self.trips = stores.loadTrips()
+            }
+            #endif
         }
 
         if let locationAccess {
             self.locationAccess = locationAccess
             self.servicesEnabled = servicesEnabled
+            #if DEBUG
             self.canAskLocation = isUITest ? uiTestCanAsk : false
+            #else
+            self.canAskLocation = false
+            #endif
         } else if !isPreviewOrTest {
             self.locationAccess = .none
             self.servicesEnabled = true
@@ -124,6 +136,7 @@ public final class SpeedStore {
     }
 
     public func requestLocationPermission() {
+        #if DEBUG
         if isUITest {
             prefs.locationAsked = true
             if uiTestDenyOnAllow {
@@ -136,6 +149,7 @@ public final class SpeedStore {
             }
             return
         }
+        #endif
         guard !isPreviewOrTest else { return }
         prefs.locationAsked = true
         locationFeed?.requestPermission()
@@ -253,9 +267,11 @@ public final class SpeedStore {
     // MARK: - Internals
 
     private func nowMs() -> Int64 {
+        #if DEBUG
         if isUITest {
             return max(state.nowMs + 1_000, IosLocationFeed.uptimeMs())
         }
+        #endif
         return isPreviewOrTest ? state.nowMs : IosLocationFeed.uptimeMs()
     }
 
@@ -266,8 +282,8 @@ public final class SpeedStore {
             self.applyState(SpeedActions.onSample(self.state, sample: sample))
             self.persistOdometerIfNeeded(force: false)
         }
-        locationFeed.onAuthorizationChanged = { [weak self] access, _ in
-            guard let self else { return }
+        locationFeed.onAuthorizationChanged = { [weak self, weak locationFeed] access, _ in
+            guard let self, let locationFeed else { return }
             self.locationAccess = access
             self.canAskLocation = locationFeed.canAsk
             if access != .none && self.isForeground {
@@ -371,6 +387,7 @@ public final class SpeedStore {
     // MARK: - UI Test Support
 
     public static func forLaunchArguments(_ args: [String] = ProcessInfo.processInfo.arguments) -> SpeedStore {
+        #if DEBUG
         guard args.contains("--uitest") else {
             if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
                 return SpeedStore(isPreviewOrTest: true)
@@ -498,8 +515,12 @@ public final class SpeedStore {
             store.activeSummary = uiTestTrip(startOffsetSec: -420, overLimit: true)
         }
         return store
+        #else
+        return SpeedStore()
+        #endif
     }
 
+    #if DEBUG
     private static func uiTestTrip(startOffsetSec: TimeInterval, overLimit: Bool) -> TripSummary {
         var series: [SeriesPoint] = []
         var maxMps = 0.0
@@ -531,4 +552,5 @@ public final class SpeedStore {
             overLimit: overLimit ? [OverLimitSegment(startOffsetMs: 135_000, endOffsetMs: 225_000)] : []
         )
     }
+    #endif
 }

@@ -61,6 +61,9 @@ struct PairingView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L10n.tr("done")) {
+                        if model.waitingForApprovalCheck != nil {
+                            model.cancelParentJoin()
+                        }
                         model.dismissPairingSheet()
                         dismiss()
                     }

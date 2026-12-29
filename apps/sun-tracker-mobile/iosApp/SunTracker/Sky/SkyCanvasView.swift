@@ -20,7 +20,11 @@ struct SkyCanvasView: View {
 
     private static let discHiddenAltitude = -1.5
     private static let glowFadeAltitude = -18.0
+    #if DEBUG
     private static let isUITest = ProcessInfo.processInfo.arguments.contains("--uitest")
+    #else
+    private static let isUITest = false
+    #endif
 
     var body: some View {
         let shouldTwinkle = !reduceMotion && !Self.isUITest && palette.starAlpha > 0.01

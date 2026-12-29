@@ -76,9 +76,9 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
     val link by controller.pairingLink.collectAsState()
 
     // Pairings gone (forgotten, unpaired by the other phone or from Settings): back to pairing for this mode.
-    // Also reconcile if a role screen was entered before deferred cold-launch hydration finished.
     val pairedRoutes = setOf(Route.NurseryHome, Route.ParentHome, Route.Settings)
-    LaunchedEffect(app.hydrated, app.mode, app.pairings.nursery == null, app.pairings.parents.isEmpty(), running) {
+    LaunchedEffect(app.hydrated, app.mode, app.pairings.nursery == null, app.pairings.parents.isEmpty()) {
+        if (!app.hydrated) return@LaunchedEffect
         val mode = app.mode ?: return@LaunchedEffect
         val target = modeStack(mode, app)
         if (nav.top in pairedRoutes && target.last() != nav.top) {
@@ -87,15 +87,6 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
                 PhoneMode.PARENT -> app.pairings.parents.isEmpty()
             }
             if (missingPairing) nav.replaceAll(target)
-        } else if (
-            app.hydrated &&
-            !running &&
-            link == null &&
-            nav.stack.size == 2 &&
-            nav.top in setOf(Route.NurserySetup, Route.ParentScan) &&
-            target.last() != nav.top
-        ) {
-            nav.replaceAll(target)
         }
     }
 
@@ -209,7 +200,12 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
                             hasParentPairing = app.pairings.parents.isNotEmpty(),
                             onResumeBaby = {
                                 scope.launch {
+                                    if (!controller.state.value.hydrated) controller.awaitHydrated()
                                     controller.setMode(PhoneMode.BABY)
+                                    if (controller.state.value.pairings.nursery == null) {
+                                        nav.replaceAll(modeStack(PhoneMode.BABY, controller.state.value))
+                                        return@launch
+                                    }
                                     val perms = controller.platform.permissions
                                     if (!perms.has(Permission.MICROPHONE)) {
                                         nav.replaceAll(listOf(Route.Mode, Route.NurserySetup))

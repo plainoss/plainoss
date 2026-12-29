@@ -115,6 +115,7 @@ final class AppModel {
     var showLightSheet = false
     var showCameraCheck = false
     var showCameraCheckBanner = false
+    var showMicPermissionDeniedAlert = false
     var renameBannerRoomId: String?
 
     let keyStore: any DeviceKey
@@ -132,6 +133,11 @@ final class AppModel {
     static let stopOfferDurationMs: Int64 = 15_000
     static let linkLostAfterMs: Int64 = 30_000
     private static let statusHeartbeatSeconds = 10
+
+    var linkLostAfterMs: Int64 = AppModel.linkLostAfterMs
+    var snoozeMinuteSeconds: Double = 60
+    var approvalPollMaxIterations = 300
+    var approvalPollInterval: Duration = .seconds(2)
 
     private let preview: Bool
     private let skipHardware: Bool
@@ -499,6 +505,7 @@ final class AppModel {
         }
         if pairedParentNames.isEmpty {
             stopSession()
+            activeRoomId = nil
             pairedParentDeviceIds = [:]
             onlineParentIds = []
             activeInvite = nil
@@ -513,6 +520,7 @@ final class AppModel {
     func unpairAllParentPhones() {
         let roomId = activeRoomId
         stopSession()
+        activeRoomId = nil
         pairedParentNames = []
         pairedParentDeviceIds = [:]
         onlineParentIds = []
@@ -569,6 +577,7 @@ final class AppModel {
         stopSession()
         setupStep = nil
         showCameraCheckBanner = false
+        showMicPermissionDeniedAlert = false
         renameBannerRoomId = nil
         isCodeVisible = false
         codeError = nil
@@ -653,8 +662,12 @@ final class AppModel {
     }
 
     func snoozeAlerts(minutes: Int = 5) {
-        cancelSnooze()
-        let until = nowMs() + Int64(minutes) * 60_000
+        snoozeTask?.cancel()
+        snoozeTask = nil
+        linkLostTask?.cancel()
+        linkLostTask = nil
+        let durationMs = Int64((Double(minutes) * snoozeMinuteSeconds * 1_000).rounded())
+        let until = nowMs() + durationMs
         snoozedUntilMs = until
         sessionState = .quiet
         lastAlertText = nil
@@ -663,12 +676,12 @@ final class AppModel {
         Notifier.shared.clearAlert()
         Notifier.shared.clearWarning()
         snoozeTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(minutes * 60))
+            try? await Task.sleep(for: .milliseconds(max(1, Int(durationMs))))
             guard !Task.isCancelled else { return }
             await MainActor.run {
-                if self?.snoozedUntilMs == until {
-                    self?.snoozedUntilMs = nil
-                }
+                guard let self, self.snoozedUntilMs == until else { return }
+                self.snoozedUntilMs = nil
+                self.rearmLinkLostCheckIfStillDropped()
             }
         }
     }
@@ -677,6 +690,17 @@ final class AppModel {
         snoozeTask?.cancel()
         snoozeTask = nil
         snoozedUntilMs = nil
+        rearmLinkLostCheckIfStillDropped()
+    }
+
+    private func rearmLinkLostCheckIfStillDropped() {
+        guard role == .parent,
+              isMonitoring,
+              hasBeenConnectedThisSession,
+              linkDropSinceMs != nil else {
+            return
+        }
+        scheduleLinkLostCheckIfNeeded()
     }
 
     func triggerTestAlert() {
@@ -801,9 +825,16 @@ final class AppModel {
             return
         }
         if enabled && !preview && !IosPermissions.shared.has(.microphone) {
-            Task { @MainActor in
-                _ = await IosPermissions.shared.request(.microphone)
+            if IosPermissions.shared.canAskAgain(.microphone) {
+                Task { @MainActor in
+                    _ = await IosPermissions.shared.request(.microphone)
+                }
+            } else {
+                showMicPermissionDeniedAlert = true
             }
+            return
+        }
+        if !enabled && !isTalking {
             return
         }
         isTalking = enabled
@@ -1502,15 +1533,19 @@ final class AppModel {
     }
 
     private func scheduleLinkLostCheckIfNeeded() {
-        guard settings.linkAlarmEnabled, linkLostTask == nil, !isSnoozed else { return }
-        let droppedAt = nowMs()
-        linkDropSinceMs = droppedAt
+        guard settings.linkAlarmEnabled, !linkLostAlarmActive else { return }
+        if linkDropSinceMs == nil {
+            linkDropSinceMs = nowMs()
+        }
+        guard linkLostTask == nil, !isSnoozed else { return }
+        let delayMs = linkLostAfterMs
         linkLostTask = Task { [weak self] in
-            try? await Task.sleep(for: .milliseconds(Int(Self.linkLostAfterMs)))
+            try? await Task.sleep(for: .milliseconds(Int(delayMs)))
             guard !Task.isCancelled else { return }
             await MainActor.run {
-                guard let self,
-                      self.isMonitoring,
+                guard let self, !Task.isCancelled else { return }
+                self.linkLostTask = nil
+                guard self.isMonitoring,
                       self.settings.linkAlarmEnabled,
                       !self.isSnoozed else {
                     return
@@ -1762,10 +1797,12 @@ final class AppModel {
         let client = apiClient
         let id = deviceId
         let key = keyStore
+        let maxIterations = approvalPollMaxIterations
+        let interval = approvalPollInterval
         approvalPollTask = Task { [weak self] in
             var refusals = 0
-            for _ in 0..<300 {
-                try? await Task.sleep(for: .seconds(2))
+            for _ in 0..<maxIterations {
+                try? await Task.sleep(for: interval)
                 guard !Task.isCancelled, let self else { return }
                 do {
                     let res = try await client.listDevices(roomId: roomId, deviceId: id, key: key)
@@ -1773,18 +1810,24 @@ final class AppModel {
                         refusals = 0
                         continue
                     }
-                    await MainActor.run {
+                    let approved = await MainActor.run { () -> Bool in
                         self.applyRoomDevices(res.devices ?? [])
                         if self.waitingForApprovalCheck == nil {
                             self.connectSignal(listening: false)
                             self.syncApnsToken()
+                            return true
                         }
+                        return false
                     }
-                    return
+                    if approved {
+                        return
+                    }
+                    continue
                 } catch SignalApiError.httpStatus(401, let body) where body.contains("unpaired") {
                     refusals += 1
                     if refusals >= 2 {
                         await MainActor.run {
+                            self.approvalPollTask = nil
                             self.waitingForApprovalCheck = nil
                             self.babyPhones.removeAll { $0.roomId == roomId }
                             if self.activeRoomId == roomId {
@@ -1801,10 +1844,27 @@ final class AppModel {
                     continue
                 }
             }
+            guard !Task.isCancelled, let self else { return }
+            await MainActor.run {
+                guard !Task.isCancelled, self.waitingForApprovalCheck != nil else { return }
+                self.approvalPollTask = nil
+                self.waitingForApprovalCheck = nil
+                self.babyPhones.removeAll { $0.roomId == roomId }
+                if self.activeRoomId == roomId {
+                    self.activeRoomId = self.babyPhones.first?.roomId
+                }
+                self.pairingError = L10n.tr("err_not_approved")
+                if case .parentWaiting = self.setupStep {
+                    self.setupStep = .parentScan
+                }
+            }
         }
     }
 
     func dismissPairingSheet() {
+        if waitingForApprovalCheck != nil {
+            cancelParentJoin()
+        }
         approvalPollTask?.cancel()
         approvalPollTask = nil
         showPairing = false
@@ -1892,6 +1952,7 @@ final class AppModel {
             removeBabyPhone(roomId: id)
         }
         if role == .baby {
+            activeRoomId = nil
             pairedParentNames = []
             activeInvite = nil
             pairingCode = ""

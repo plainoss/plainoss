@@ -408,6 +408,7 @@ final class TunerStore {
         }
     }
 
+    #if DEBUG
     /// Test hook allowing deterministic reading injection without hardware audio capture.
     func injectReadingForTesting(_ reading: PitchReading, at timeMs: Int64) {
         receiveReading(reading, at: timeMs)
@@ -433,6 +434,7 @@ final class TunerStore {
         self.live.reading = reading
         self.live.history = history
     }
+    #endif
 
     // MARK: - Internal Helpers
 

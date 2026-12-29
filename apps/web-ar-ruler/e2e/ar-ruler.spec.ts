@@ -199,4 +199,147 @@ test.describe("Web AR Ruler E2E", () => {
       }
     }
   });
+
+  test("does not place spurious points on pointercancel", async ({ page }) => {
+    await page.goto("/");
+
+    const canvas = page.locator("#sandbox-canvas");
+    await expect(canvas).toBeVisible();
+    const box = await canvas.boundingBox();
+    expect(box).not.toBeNull();
+    const cx = box!.x + box!.width / 2;
+    const cy = box!.y + box!.height / 2;
+
+    await canvas.evaluate(
+      (el, coords) => {
+        el.dispatchEvent(
+          new PointerEvent("pointerdown", {
+            bubbles: true,
+            button: 0,
+            pointerId: 1,
+            clientX: coords.cx,
+            clientY: coords.cy,
+          }),
+        );
+        el.dispatchEvent(
+          new PointerEvent("pointercancel", {
+            bubbles: true,
+            button: 0,
+            pointerId: 1,
+            clientX: coords.cx,
+            clientY: coords.cy,
+          }),
+        );
+      },
+      { cx, cy },
+    );
+
+    await expect(page.locator(".points-counter")).toHaveText("0 points placed");
+
+    // Normal click still places a point cleanly afterwards
+    await page.mouse.click(cx, cy);
+    await expect(page.locator(".points-counter")).toHaveText("1 point placed");
+  });
+
+  test("rebinds and renders sandbox canvas cleanly after exiting WebXR AR", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      class MockXRWebGLLayer {
+        framebuffer = null;
+        getViewport() {
+          return { x: 0, y: 0, width: 320, height: 240 };
+        }
+      }
+      Object.defineProperty(window, "XRWebGLLayer", {
+        configurable: true,
+        value: MockXRWebGLLayer,
+      });
+
+      for (const proto of [
+        window.WebGL2RenderingContext?.prototype,
+        window.WebGLRenderingContext?.prototype,
+      ]) {
+        if (proto) {
+          Object.defineProperty(proto, "makeXRCompatible", {
+            configurable: true,
+            value: async () => undefined,
+          });
+        }
+      }
+
+      const xr = {
+        isSessionSupported: async (mode: string) => mode === "immersive-ar",
+        requestSession: async () => {
+          const listeners = new Map<string, Array<(e?: unknown) => void>>();
+          const session = {
+            renderState: { baseLayer: null as unknown },
+            updateRenderState: async (state: { baseLayer?: unknown }) => {
+              session.renderState.baseLayer = state.baseLayer ?? null;
+            },
+            requestReferenceSpace: async () => ({}),
+            requestHitTestSource: async () => ({}),
+            addEventListener: (type: string, cb: (e?: unknown) => void) => {
+              const list = listeners.get(type) ?? [];
+              list.push(cb);
+              listeners.set(type, list);
+            },
+            requestAnimationFrame: () => 1,
+            end: async () => {
+              for (const cb of listeners.get("end") ?? []) {
+                cb();
+              }
+            },
+          };
+          return session;
+        },
+      };
+      Object.defineProperty(navigator, "xr", {
+        configurable: true,
+        value: xr,
+      });
+    });
+
+    await page.goto("/");
+    const startArButton = page.getByRole("button", { name: "Start AR" });
+    await expect(startArButton).toBeVisible();
+    await expect(page.locator("#sandbox-canvas")).toBeVisible();
+
+    // Enter AR -> sandbox canvas unmounts
+    await startArButton.click();
+    const exitArButton = page.getByRole("button", { name: "Exit AR Mode" });
+    await expect(exitArButton).toBeVisible();
+    await expect(page.locator("#sandbox-canvas")).toHaveCount(0);
+
+    // Exit AR -> newly mounted sandbox canvas must be sized, rendered, and interactive
+    await exitArButton.click();
+    const remountedCanvas = page.locator("#sandbox-canvas");
+    await expect(remountedCanvas).toBeVisible();
+
+    const canvasState = await remountedCanvas.evaluate((el) => {
+      const c = el as HTMLCanvasElement;
+      const ctx = c.getContext("2d");
+      if (!ctx || c.width === 0 || c.height === 0) {
+        return { width: c.width, height: c.height, hasPaintedPixels: false };
+      }
+      const data = ctx.getImageData(0, 0, c.width, c.height).data;
+      let hasPaintedPixels = false;
+      for (let i = 3; i < data.length; i += 4) {
+        if (data[i]! > 0) {
+          hasPaintedPixels = true;
+          break;
+        }
+      }
+      return { width: c.width, height: c.height, hasPaintedPixels };
+    });
+
+    expect(canvasState.width).toBeGreaterThan(0);
+    expect(canvasState.height).toBeGreaterThan(0);
+    expect(canvasState.hasPaintedPixels).toBe(true);
+
+    const box = await remountedCanvas.boundingBox();
+    expect(box).not.toBeNull();
+    await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);
+    await expect(page.locator(".points-counter")).toHaveText("1 point placed");
+  });
 });

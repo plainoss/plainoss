@@ -75,6 +75,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     private static func makeLaunchContext() -> LaunchContext {
+        #if DEBUG
         if let config = UITestLaunchConfig.fromProcessInfo() {
             let suiteName = "app.plainoss.suntracker.uitest"
             let defaults = UserDefaults(suiteName: suiteName) ?? .standard
@@ -124,6 +125,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 initialMapExpanded: false
             )
         }
+        #endif
 
         return LaunchContext(
             store: SunStore(),
@@ -136,6 +138,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 }
 
+#if DEBUG
 private struct UITestLaunchConfig {
     let initialPlace: Place?
     let favoritePlace: Place?
@@ -222,6 +225,7 @@ private final class UITestPlaceLookup: PlaceLookingUp {
         return Place(name: SunStrings.localized("place_dropped_pin"), detail: SunFormat.coordinates(latitude: point.latitude, longitude: point.longitude, labels: SunStrings.formatLabels), point: point, zoneId: zone)
     }
 }
+#endif
 
 private final class StatusBarHostingController<Content: View>: UIHostingController<Content> {
     var statusBarStyle: UIStatusBarStyle = .default {

@@ -44,12 +44,14 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.plainoss.suntracker.AppUiState
 import app.plainoss.suntracker.LocatingStatus
@@ -87,6 +89,7 @@ fun MapScreen(
     val controller = map?.rememberController() ?: NoMapController
     val mapStyle = MapStyles.resolve(ui.mapStyle)
     val density = LocalDensity.current
+    val layoutDirection = LocalLayoutDirection.current
     val scope = rememberCoroutineScope()
     val topPaddingPx = with(density) { (WindowInsets.statusBars.getTop(this).toDp() + TopBarHeight).toPx() }
 
@@ -172,8 +175,11 @@ fun MapScreen(
             dragPoint = dragPoint,
             showHandle = !moving && pending == null,
             visible = with(density) {
-                val left = 12.dp.toPx()
-                val right = (size.width.toFloat() - 88.dp.toPx()).coerceAtLeast(left)
+                val isRtl = layoutDirection == LayoutDirection.Rtl
+                val startClearance = (if (isRtl) 88.dp else 12.dp).toPx()
+                val endClearance = (if (isRtl) 12.dp else 88.dp).toPx()
+                val left = startClearance.coerceAtMost(size.width.toFloat())
+                val right = (size.width.toFloat() - endClearance).coerceAtLeast(left)
                 val bottom = (size.height - cardHeightPx).toFloat().coerceAtLeast(topPaddingPx)
                 Rect(left, topPaddingPx, right, bottom)
             },

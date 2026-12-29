@@ -29,7 +29,12 @@ import {
   snapPointToGrid,
 } from "@plainoss/core";
 import { WebXREngine } from "./xr/webxr-engine";
-import { Renderer3D, DARK_THEME, LIGHT_THEME } from "./canvas/renderer3d";
+import {
+  Renderer3D,
+  CameraState,
+  DARK_THEME,
+  LIGHT_THEME,
+} from "./canvas/renderer3d";
 import { Header } from "./components/Header";
 import { Toolbar } from "./components/Toolbar";
 import { MetricsPanel } from "./components/MetricsPanel";
@@ -88,6 +93,7 @@ export function App() {
   const xrEngineRef = useRef<WebXREngine | null>(null);
   const sandboxCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const sandboxRendererRef = useRef<Renderer3D | null>(null);
+  const savedCameraRef = useRef<CameraState | null>(null);
   const [cameraTick, setCameraTick] = useState(0);
 
   // Pointer interaction refs for 3D sandbox
@@ -307,30 +313,43 @@ export function App() {
     const canvas = sandboxCanvasRef.current;
     if (!canvas) return;
 
-    let renderer = sandboxRendererRef.current;
-    if (!renderer) {
-      try {
-        renderer = new Renderer3D(canvas);
-        sandboxRendererRef.current = renderer;
-      } catch {
-        return;
-      }
+    let renderer: Renderer3D;
+    try {
+      renderer = new Renderer3D(canvas, savedCameraRef.current ?? undefined);
+      sandboxRendererRef.current = renderer;
+    } catch {
+      sandboxRendererRef.current = null;
+      return;
     }
 
     const handleResize = () => {
-      renderer?.resize();
+      renderer.resize();
       setCameraTick((t) => t + 1);
     };
     handleResize();
 
+    let cleanupResize: () => void;
     if (typeof ResizeObserver !== "undefined") {
       const ro = new ResizeObserver(handleResize);
       ro.observe(canvas);
-      return () => ro.disconnect();
+      cleanupResize = () => ro.disconnect();
+    } else {
+      window.addEventListener("resize", handleResize);
+      cleanupResize = () => window.removeEventListener("resize", handleResize);
     }
 
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    return () => {
+      cleanupResize();
+      savedCameraRef.current = {
+        yaw: renderer.camera.yaw,
+        pitch: renderer.camera.pitch,
+        distance: renderer.camera.distance,
+        target: { ...renderer.camera.target },
+      };
+      if (sandboxRendererRef.current === renderer) {
+        sandboxRendererRef.current = null;
+      }
+    };
   }, [isARActive]);
 
   // Render 3D Sandbox whenever state or theme changes
@@ -675,6 +694,18 @@ export function App() {
     }
   };
 
+  const resetPointerState = () => {
+    pointerStateRef.current = {
+      mode: "none",
+      downX: 0,
+      downY: 0,
+      lastX: 0,
+      lastY: 0,
+      didDrag: false,
+      handleIndex: null,
+    };
+  };
+
   const handleSandboxPointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const ps = pointerStateRef.current;
     const { x, y } = getCanvasCoords(e);
@@ -695,15 +726,20 @@ export function App() {
       }
     }
 
-    pointerStateRef.current = {
-      mode: "none",
-      downX: 0,
-      downY: 0,
-      lastX: 0,
-      lastY: 0,
-      didDrag: false,
-      handleIndex: null,
-    };
+    resetPointerState();
+  };
+
+  const handleSandboxPointerCancel = (
+    e: React.PointerEvent<HTMLCanvasElement>,
+  ) => {
+    try {
+      e.currentTarget.releasePointerCapture?.(e.pointerId);
+    } catch {
+      // Ignore if pointer was not captured
+    }
+
+    setDraggedHandleIndex(null);
+    resetPointerState();
   };
 
   const handleSandboxPointerLeave = () => {
@@ -917,7 +953,7 @@ export function App() {
                 onPointerDown={handleSandboxPointerDown}
                 onPointerMove={handleSandboxPointerMove}
                 onPointerUp={handleSandboxPointerUp}
-                onPointerCancel={handleSandboxPointerUp}
+                onPointerCancel={handleSandboxPointerCancel}
                 onPointerLeave={handleSandboxPointerLeave}
                 onWheel={handleSandboxWheel}
                 onContextMenu={(e) => e.preventDefault()}

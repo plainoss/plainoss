@@ -124,13 +124,21 @@ export class Renderer3D {
   private lastYaw: number | null = null;
   private lastPitch: number | null = null;
 
-  constructor(canvas: HTMLCanvasElement) {
+  constructor(canvas: HTMLCanvasElement, initialCamera?: CameraState) {
     this.canvas = canvas;
     const context = canvas.getContext("2d");
     if (!context) {
       throw new Error("Canvas 2D context not supported");
     }
     this.ctx = context;
+    if (initialCamera) {
+      this.camera = {
+        yaw: initialCamera.yaw,
+        pitch: initialCamera.pitch,
+        distance: initialCamera.distance,
+        target: { ...initialCamera.target },
+      };
+    }
     this.updateViewportCache();
     this.updateCameraCache();
   }

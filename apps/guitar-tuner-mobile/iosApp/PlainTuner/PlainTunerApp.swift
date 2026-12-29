@@ -12,9 +12,12 @@ struct PlainTunerApp: App {
     @State private var refreshInFlight = false
     @State private var navPath: [TunerRoute] = []
 
+    #if DEBUG
     private let uiTestConfig: UiTestLaunchConfig?
+    #endif
 
     init() {
+        #if DEBUG
         let config = UiTestLaunchConfig.current
         self.uiTestConfig = config
         if let config {
@@ -33,10 +36,11 @@ struct PlainTunerApp: App {
             _store = State(initialValue: testStore)
             _mic = State(initialValue: config.micAccess)
             _navPath = State(initialValue: testStore.screen == .tuner ? [] : [testStore.screen])
-        } else {
-            _store = State(initialValue: TunerStore())
-            _mic = State(initialValue: nil)
+            return
         }
+        #endif
+        _store = State(initialValue: TunerStore())
+        _mic = State(initialValue: nil)
     }
 
     var body: some Scene {
@@ -63,13 +67,16 @@ struct PlainTunerApp: App {
             .keepScreenOn(store.settings.keepScreenOn && isForeground)
             .preferredColorScheme(colorScheme(for: store.settings.theme))
             .task {
-                if uiTestConfig == nil {
-                    refreshMic()
-                    syncListening(isForeground: isForeground)
-                }
+                #if DEBUG
+                if uiTestConfig != nil { return }
+                #endif
+                refreshMic()
+                syncListening(isForeground: isForeground)
             }
             .onChange(of: scenePhase) { _, phase in
+                #if DEBUG
                 if uiTestConfig != nil { return }
+                #endif
                 if phase == .background {
                     store.stopListening()
                     IosAudioSession.deactivate()
@@ -79,9 +86,10 @@ struct PlainTunerApp: App {
                 syncListening(isForeground: phase != .background)
             }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
-                if uiTestConfig == nil {
-                    refreshMic()
-                }
+                #if DEBUG
+                if uiTestConfig != nil { return }
+                #endif
+                refreshMic()
             }
             .onChange(of: store.loaded) { _, _ in
                 syncListening(isForeground: isForeground)
@@ -166,7 +174,9 @@ struct PlainTunerApp: App {
     }
 
     private func syncListening(isForeground: Bool) {
+        #if DEBUG
         if uiTestConfig != nil { return }
+        #endif
         let shouldListen = isForeground &&
             mic == .granted &&
             store.loaded &&

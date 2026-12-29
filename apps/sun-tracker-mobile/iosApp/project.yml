@@ -83,6 +83,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: app.plainoss.suntracker.uitests
         GENERATE_INFOPLIST_FILE: YES
         TEST_TARGET_NAME: SunTracker
+        CODE_SIGNING_ALLOWED: "NO"
 schemes:
   SunTracker:
     build:

@@ -6,8 +6,7 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
 	<string>Baby Monitor</string>
-	<!-- The Compose UI carries its own translations (composeResources), so list them for iOS too; the usage
-	     descriptions are in <lang>.lproj/InfoPlist.strings. -->
+	<!-- Localizations are generated from apps/baby-monitor-mobile/i18n/*.json into Localizable.xcstrings and InfoPlist.xcstrings. -->
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>en</string>
@@ -22,6 +21,7 @@
 		<string>ja</string>
 		<string>ko</string>
 		<string>mr</string>
+		<string>pt</string>
 		<string>pt-BR</string>
 		<string>pt-PT</string>
 		<string>ru</string>
@@ -65,6 +65,7 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
+		<string>remote-notification</string>
 	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>

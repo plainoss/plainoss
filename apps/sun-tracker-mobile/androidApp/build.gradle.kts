@@ -22,23 +22,31 @@ android {
         manifestPlaceholders["mapsApiKey"] = mapsApiKey
     }
 
+    sourceSets {
+        getByName("main") {
+            assets.directories.add("../../../specs/sun-tracker/assets")
+        }
+    }
+
     buildFeatures {
         buildConfig = true
     }
 }
 
 dependencies {
-    implementation(project(":ui"))
-    implementation(project(":kmp-foundation-ui"))
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.datetime)
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
@@ -47,4 +55,13 @@ dependencies {
     implementation(libs.androidx.fragment)
     implementation(libs.androidx.appcompat)
     testImplementation(kotlin("test-junit"))
+    testImplementation(libs.kotlinx.coroutines.test)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    // Compose still pulls Espresso 3.5, whose input injection fails on Android 17.
+    androidTestImplementation(libs.androidx.test.espresso.core)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.junit)
+    androidTestImplementation(libs.androidx.test.rules)
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

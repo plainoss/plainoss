@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "deploy": "wrangler deploy",
-    "test": "vitest run"
+    "test": "vitest run --exclude 'e2e/**'",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@plainoss/core": "workspace:*",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@plainoss/tsconfig": "workspace:*",
+    "@playwright/test": "^1.66.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",

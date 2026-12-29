@@ -21,6 +21,34 @@
                ReferencedContainer = "container:SunTracker.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "A4491CAE3DEBEAD9A01BDF93"
+               BuildableName = "SunTrackerTests.xctest"
+               BlueprintName = "SunTrackerTests"
+               ReferencedContainer = "container:SunTracker.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "DA26BCC8EE1E46FFD368FCAE"
+               BuildableName = "SunTrackerUITests.xctest"
+               BlueprintName = "SunTrackerUITests"
+               ReferencedContainer = "container:SunTracker.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -39,7 +67,31 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "A4491CAE3DEBEAD9A01BDF93"
+               BuildableName = "SunTrackerTests.xctest"
+               BlueprintName = "SunTrackerTests"
+               ReferencedContainer = "container:SunTracker.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "DA26BCC8EE1E46FFD368FCAE"
+               BuildableName = "SunTrackerUITests.xctest"
+               BlueprintName = "SunTrackerUITests"
+               ReferencedContainer = "container:SunTracker.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
+      <CommandLineArguments>
+      </CommandLineArguments>
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"

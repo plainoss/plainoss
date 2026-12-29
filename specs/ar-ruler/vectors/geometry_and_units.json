@@ -1,0 +1,416 @@
+{
+  "eps": 1e-6,
+  "distance3D": [
+    {
+      "a": [0, 0, 0],
+      "b": [3, 4, 0],
+      "expected": 5.0
+    },
+    {
+      "a": [1, 2, 3],
+      "b": [4, 6, 3],
+      "expected": 5.0
+    },
+    {
+      "a": [0, 0, 0],
+      "b": [0, 0, 0],
+      "expected": 0.0
+    },
+    {
+      "a": [-1.5, 2.0, -3.5],
+      "b": [1.5, -2.0, 8.5],
+      "expected": 13.0
+    }
+  ],
+  "pathLength3D": [
+    {
+      "points": [],
+      "expected": 0.0
+    },
+    {
+      "points": [[1, 2, 3]],
+      "expected": 0.0
+    },
+    {
+      "points": [
+        [0, 0, 0],
+        [4, 0, 0],
+        [4, 0, 3],
+        [0, 0, 3]
+      ],
+      "expected": 11.0
+    },
+    {
+      "points": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [1, 2, 0],
+        [1, 2, 2]
+      ],
+      "expected": 5.0
+    }
+  ],
+  "perimeter3D": [
+    {
+      "points": [],
+      "expected": 0.0
+    },
+    {
+      "points": [[1, 0, 0]],
+      "expected": 0.0
+    },
+    {
+      "points": [
+        [0, 0, 0],
+        [2, 0, 0]
+      ],
+      "expected": 4.0
+    },
+    {
+      "points": [
+        [0, 0, 0],
+        [4, 0, 0],
+        [4, 0, 3],
+        [0, 0, 3]
+      ],
+      "expected": 14.0
+    },
+    {
+      "points": [
+        [0, 0, 0],
+        [3, 0, 0],
+        [0, 0, 4]
+      ],
+      "expected": 12.0
+    }
+  ],
+  "polygonArea3D": [
+    {
+      "points": [],
+      "expected": 0.0
+    },
+    {
+      "points": [
+        [0, 0, 0],
+        [1, 0, 0]
+      ],
+      "expected": 0.0
+    },
+    {
+      "points": [
+        [0, 0, 0],
+        [4, 0, 0],
+        [4, 0, 3],
+        [0, 0, 3]
+      ],
+      "expected": 12.0
+    },
+    {
+      "points": [
+        [0, 0, 0],
+        [4, 0, 0],
+        [4, 0, 1],
+        [1, 0, 1],
+        [1, 0, 3],
+        [0, 0, 3]
+      ],
+      "expected": 6.0
+    },
+    {
+      "points": [
+        [1000, 2000, 3000],
+        [1004, 2000, 3000],
+        [1004, 2000, 3003],
+        [1000, 2000, 3003]
+      ],
+      "expected": 12.0
+    },
+    {
+      "points": [
+        [0, 0, 0],
+        [3, 0, 0],
+        [0, 0, 4]
+      ],
+      "expected": 6.0
+    },
+    {
+      "points": [
+        [0, 0, 0],
+        [0, 2, 0],
+        [0, 2, 3],
+        [0, 0, 3]
+      ],
+      "expected": 6.0
+    }
+  ],
+  "angleBetween3D": [
+    {
+      "a": [1, 0, 0],
+      "b": [0, 0, 0],
+      "c": [0, 1, 0],
+      "unit": "DEGREES",
+      "expected": 90.0
+    },
+    {
+      "a": [1, 0, 0],
+      "b": [0, 0, 0],
+      "c": [-1, 0, 0],
+      "unit": "DEGREES",
+      "expected": 180.0
+    },
+    {
+      "a": [1, 0, 0],
+      "b": [0, 0, 0],
+      "c": [1, 0, 0],
+      "unit": "DEGREES",
+      "expected": 0.0
+    },
+    {
+      "a": [0, 0, 0],
+      "b": [0, 0, 0],
+      "c": [1, 0, 0],
+      "unit": "DEGREES",
+      "expected": 0.0
+    },
+    {
+      "a": [3, 0, 0],
+      "b": [0, 0, 0],
+      "c": [3, 3, 0],
+      "unit": "DEGREES",
+      "expected": 45.0
+    },
+    {
+      "a": [1, 0, 0],
+      "b": [0, 0, 0],
+      "c": [0, 1, 0],
+      "unit": "RADIANS",
+      "expected": 1.5707963267948966
+    },
+    {
+      "a": [100, 0, 0],
+      "b": [0, 0, 0],
+      "c": [0, 100, 0],
+      "unit": "DEGREES",
+      "expected": 90.0
+    }
+  ],
+  "vectorNormalize3D": [
+    {
+      "v": [0, 0, 0],
+      "expected": [0.0, 0.0, 0.0]
+    },
+    {
+      "v": [3, 4, 0],
+      "expected": [0.6, 0.8, 0.0]
+    },
+    {
+      "v": [0, 0, -5],
+      "expected": [0.0, 0.0, -1.0]
+    }
+  ],
+  "midpoint3D": [
+    {
+      "a": [0, 0, 0],
+      "b": [4, 6, 8],
+      "expected": [2.0, 3.0, 4.0]
+    },
+    {
+      "a": [-2, 1, 3],
+      "b": [2, -1, 5],
+      "expected": [0.0, 0.0, 4.0]
+    }
+  ],
+  "centroid3D": [
+    {
+      "points": [],
+      "expected": [0.0, 0.0, 0.0]
+    },
+    {
+      "points": [
+        [0, 0, 0],
+        [4, 0, 0],
+        [4, 0, 3],
+        [0, 0, 3]
+      ],
+      "expected": [2.0, 0.0, 1.5]
+    }
+  ],
+  "boundingBox3D": [
+    {
+      "points": [],
+      "expected": {
+        "min": [0, 0, 0],
+        "max": [0, 0, 0],
+        "dimensions": [0, 0, 0]
+      }
+    },
+    {
+      "points": [
+        [1, -2, 3],
+        [4, 5, -1],
+        [0, 2, 2]
+      ],
+      "expected": {
+        "min": [0, -2, -1],
+        "max": [4, 5, 3],
+        "dimensions": [4, 7, 4]
+      }
+    }
+  ],
+  "snapToGrid": [
+    {
+      "point": [0.24, 0.26, -0.74],
+      "spacing": 0.5,
+      "expected": [0.0, 0.5, -0.5]
+    },
+    {
+      "point": [1.12, -0.37, 0.88],
+      "spacing": 0.25,
+      "expected": [1.0, -0.25, 1.0]
+    }
+  ],
+  "unitConversions": [
+    {
+      "kind": "distance",
+      "value": 1.0,
+      "from": "METERS",
+      "to": "CENTIMETERS",
+      "expected": 100.0
+    },
+    {
+      "kind": "distance",
+      "value": 1.0,
+      "from": "METERS",
+      "to": "MILLIMETERS",
+      "expected": 1000.0
+    },
+    {
+      "kind": "distance",
+      "value": 0.0254,
+      "from": "METERS",
+      "to": "INCHES",
+      "expected": 1.0
+    },
+    {
+      "kind": "distance",
+      "value": 1.0,
+      "from": "FEET",
+      "to": "INCHES",
+      "expected": 12.0
+    },
+    {
+      "kind": "distance",
+      "value": 1.0,
+      "from": "YARDS",
+      "to": "FEET",
+      "expected": 3.0
+    },
+    {
+      "kind": "area",
+      "value": 1.0,
+      "from": "METERS",
+      "to": "CENTIMETERS",
+      "expected": 10000.0
+    },
+    {
+      "kind": "area",
+      "value": 1.0,
+      "from": "FEET",
+      "to": "INCHES",
+      "expected": 144.0
+    },
+    {
+      "kind": "angle",
+      "value": 180.0,
+      "from": "DEGREES",
+      "to": "RADIANS",
+      "expected": 3.141592653589793
+    },
+    {
+      "kind": "angle",
+      "value": 0.7853981633974483,
+      "from": "RADIANS",
+      "to": "DEGREES",
+      "expected": 45.0
+    }
+  ],
+  "formatting": [
+    {
+      "kind": "distance",
+      "value": 0.0,
+      "unit": "METERS",
+      "decimals": 2,
+      "expected": "0 m"
+    },
+    {
+      "kind": "distance",
+      "value": -0.0001,
+      "unit": "METERS",
+      "decimals": 2,
+      "expected": "0 m"
+    },
+    {
+      "kind": "distance",
+      "value": 2.5,
+      "unit": "METERS",
+      "decimals": 2,
+      "expected": "2.5 m"
+    },
+    {
+      "kind": "distance",
+      "value": 1.234,
+      "unit": "METERS",
+      "decimals": 2,
+      "expected": "1.23 m"
+    },
+    {
+      "kind": "distance",
+      "value": 1.235,
+      "unit": "METERS",
+      "decimals": 2,
+      "expected": "1.24 m"
+    },
+    {
+      "kind": "distance",
+      "value": 1.0,
+      "unit": "FEET",
+      "decimals": 2,
+      "expected": "3.28 ft"
+    },
+    {
+      "kind": "area",
+      "value": 12.0,
+      "unit": "METERS",
+      "decimals": 2,
+      "expected": "12 m\u00b2"
+    },
+    {
+      "kind": "area",
+      "value": 1.5,
+      "unit": "CENTIMETERS",
+      "decimals": 0,
+      "expected": "15000 cm\u00b2"
+    },
+    {
+      "kind": "angle",
+      "value": 45.0,
+      "unit": "DEGREES",
+      "decimals": 1,
+      "expected": "45\u00b0"
+    },
+    {
+      "kind": "angle",
+      "value": 90.0,
+      "unit": "DEGREES",
+      "decimals": 1,
+      "expected": "90\u00b0"
+    },
+    {
+      "kind": "angle",
+      "value": 90.0,
+      "unit": "RADIANS",
+      "decimals": 1,
+      "expected": "1.57 rad"
+    }
+  ]
+}

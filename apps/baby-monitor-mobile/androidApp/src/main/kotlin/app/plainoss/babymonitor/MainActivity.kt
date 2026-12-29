@@ -73,7 +73,11 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private var shownOverLockScreen = false
+
     private fun showOverLockScreen(show: Boolean) {
+        if (show == shownOverLockScreen) return
+        shownOverLockScreen = show
         if (Build.VERSION.SDK_INT >= 27) {
             setShowWhenLocked(show)
             setTurnScreenOn(show)

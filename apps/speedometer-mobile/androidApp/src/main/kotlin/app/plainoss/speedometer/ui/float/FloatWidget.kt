@@ -48,8 +48,6 @@ import androidx.compose.ui.unit.em
 import app.plainoss.speedometer.R
 import app.plainoss.speedometer.data.FloatShape
 import app.plainoss.speedometer.data.FloatSize
-import app.plainoss.speedometer.resources.Res
-import app.plainoss.speedometer.resources.speak_no_speed
 import app.plainoss.speedometer.ui.format.SpeedFormat
 import app.plainoss.speedometer.ui.format.rememberSpeedFormat
 import app.plainoss.speedometer.ui.format.uppercase
@@ -60,7 +58,7 @@ import app.plainoss.speedometer.ui.gauge.animatedSpeed
 import app.plainoss.speedometer.ui.theme.LabelStyle
 import app.plainoss.speedometer.ui.theme.NumeralStyle
 import app.plainoss.speedometer.ui.theme.SpeedTheme
-import org.jetbrains.compose.resources.stringResource
+import androidx.compose.ui.res.stringResource
 
 /** Test tag of the Float widget. */
 const val FLOAT_WIDGET_TAG = "float_widget"
@@ -135,7 +133,7 @@ fun FloatWidget(
     }
     val lift by animateFloatAsState(if (lifted) 1.06f else 1f, label = "float-lift")
 
-    val spoken = model.speed?.let { format.spokenSpeed(it, model.unit) } ?: stringResource(Res.string.speak_no_speed)
+    val spoken = model.speed?.let { format.spokenSpeed(it, model.unit) } ?: stringResource(R.string.speak_no_speed)
     val description = if (over) {
         stringResource(R.string.float_widget_description_over, spoken, format.int(model.overBy))
     } else {

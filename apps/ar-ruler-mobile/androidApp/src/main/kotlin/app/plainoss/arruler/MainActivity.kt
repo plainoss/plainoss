@@ -34,12 +34,19 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
         )
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        val skipInitialPermissionPrompt = BuildConfig.DEBUG && intent.getBooleanExtra(EXTRA_UITEST_SKIP_PERMISSION_PROMPT, false)
+        if (BuildConfig.DEBUG && intent.getBooleanExtra(EXTRA_UITEST_PRACTICE, false)) {
+            practice = true
+        }
         cameraGranted = hasCameraPermission()
         controller =
             ArController(this).apply {
                 onFrame = { frame = it }
-                onError = { cameraError = it }
+                onError = {
+                    cameraError = it
+                    updateKeepScreenOn()
+                }
                 onPointAdded = {
                     window.decorView.performHapticFeedback(
                         android.view.HapticFeedbackConstants.CONTEXT_CLICK
@@ -57,6 +64,7 @@ class MainActivity : ComponentActivity() {
                     onPermissionResult = { granted ->
                         cameraGranted = granted
                         if (granted) startCamera(retry = true)
+                        updateKeepScreenOn()
                     },
                     onPracticeChange = { enabled ->
                         val developerPractice = BuildConfig.DEBUG && enabled
@@ -65,9 +73,11 @@ class MainActivity : ComponentActivity() {
                             frame = ArFrame()
                             practice = developerPractice
                             if (developerPractice) controller.pause() else startCamera(retry = true)
+                            updateKeepScreenOn()
                         }
                     },
                     onRetryCamera = { startCamera(retry = true) },
+                    skipInitialPermissionPrompt = skipInitialPermissionPrompt,
                 )
             }
         }
@@ -81,6 +91,16 @@ class MainActivity : ComponentActivity() {
         if (cameraGranted && !practice && activityResumed && (cameraError == null || retry)) {
             cameraError = null
             controller.resume()
+            updateKeepScreenOn()
+        }
+    }
+
+    private fun updateKeepScreenOn() {
+        val keepOn = activityResumed && cameraGranted && !practice && cameraError == null
+        if (keepOn) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
     }
 
@@ -88,12 +108,17 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         activityResumed = true
         val previouslyGranted = cameraGranted
+        if (BuildConfig.DEBUG && intent.getBooleanExtra(EXTRA_UITEST_PRACTICE, false)) {
+            practice = true
+        }
         cameraGranted = hasCameraPermission()
         startCamera(retry = cameraGranted && !previouslyGranted)
+        updateKeepScreenOn()
     }
 
     override fun onPause() {
         activityResumed = false
+        updateKeepScreenOn()
         controller.pause()
         super.onPause()
     }
@@ -101,5 +126,10 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         controller.destroy()
         super.onDestroy()
+    }
+
+    companion object {
+        const val EXTRA_UITEST_SKIP_PERMISSION_PROMPT = "uitest_skip_permission_prompt"
+        const val EXTRA_UITEST_PRACTICE = "uitest_practice"
     }
 }

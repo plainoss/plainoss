@@ -8,12 +8,14 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --exclude 'e2e/**'",
+    "test:e2e": "playwright test",
     "sync-media": "python3 scripts/sync-media.py",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "@plainoss/tsconfig": "workspace:*",
+    "@playwright/test": "^1.66.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2",

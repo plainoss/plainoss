@@ -3,6 +3,7 @@ package app.plainoss.babymonitor.service
 import android.Manifest
 import android.app.NotificationManager
 import android.content.pm.ServiceInfo
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -86,7 +87,14 @@ class SessionServiceTest {
 
     @Test
     fun alertNotificationShowsAndClears() {
+        // While MainActivity is visible in the foreground, AlertGate suppresses the heads-up alarm notification.
         app.notifier.showAlert("Mila is crying", "Tap to listen", AlarmKind.CRY)
+        instrumentation.waitForIdleSync()
+        assertNull(notification(AndroidNotifier.ID_ALERT))
+
+        // Once the app leaves the foreground, AlertGate posts the alarm notification with its 2 actions.
+        scenario.moveToState(Lifecycle.State.CREATED)
+        instrumentation.runOnMainSync { app.notifier.setAppVisible(false) }
         assertTrue(waitFor { notification(AndroidNotifier.ID_ALERT) != null })
         assertTrue(app.notifier.alertActive.value)
         // "I'm going" and "Pause alerts 5 min", right from the lock screen.

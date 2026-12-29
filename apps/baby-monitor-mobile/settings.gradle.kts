@@ -22,9 +22,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "baby-monitor-mobile"
 
-// shared: protocol, pairing, noise detection and session engines (pure Kotlin).
-// ui: Compose Multiplatform screens for Android and iOS. androidApp: Android platform layer.
-// iosApp (Xcode, not Gradle): iOS platform layer.
-include(":shared", ":ui", ":androidApp", ":testkit", ":kmp-foundation", ":kmp-foundation-ui")
-project(":kmp-foundation").projectDir = file("../../packages/kmp-foundation")
-project(":kmp-foundation-ui").projectDir = file("../../packages/kmp-foundation/ui")
+// Zero-bloat pure Android app (Kotlin + Jetpack Compose M3).
+include(":androidApp")

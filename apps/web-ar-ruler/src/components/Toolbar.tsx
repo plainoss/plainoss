@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import {
   Ruler,
   Spline,
@@ -8,13 +8,15 @@ import {
   Undo2,
   Trash2,
 } from "lucide-react";
-import { MeasurementMode, DistanceUnit } from "@plainoss/core";
+import { MeasurementMode, DistanceUnit, AngleUnit } from "@plainoss/core";
 
 interface ToolbarProps {
   mode: MeasurementMode;
   onSelectMode: (mode: MeasurementMode) => void;
   unit: DistanceUnit;
   onSelectUnit: (unit: DistanceUnit) => void;
+  angleUnit: AngleUnit;
+  onSelectAngleUnit: (unit: AngleUnit) => void;
   pointCount: number;
   onUndo: () => void;
   onClear: () => void;
@@ -26,12 +28,13 @@ interface ToolbarProps {
 const MODES: {
   id: MeasurementMode;
   label: string;
+  shortcut: string;
   icon: React.ComponentType<{ size?: number; className?: string }>;
 }[] = [
-  { id: "distance", label: "Distance", icon: Ruler },
-  { id: "path", label: "Path", icon: Spline },
-  { id: "polygon", label: "Area", icon: Hexagon },
-  { id: "angle", label: "Angle", icon: Compass },
+  { id: "distance", label: "Distance", shortcut: "1", icon: Ruler },
+  { id: "path", label: "Path", shortcut: "2", icon: Spline },
+  { id: "polygon", label: "Area", shortcut: "3", icon: Hexagon },
+  { id: "angle", label: "Angle", shortcut: "4", icon: Compass },
 ];
 
 const UNITS: DistanceUnit[] = ["m", "cm", "mm", "in", "ft", "yd"];
@@ -41,6 +44,8 @@ export const Toolbar: React.FC<ToolbarProps> = ({
   onSelectMode,
   unit,
   onSelectUnit,
+  angleUnit,
+  onSelectAngleUnit,
   pointCount,
   onUndo,
   onClear,
@@ -48,28 +53,75 @@ export const Toolbar: React.FC<ToolbarProps> = ({
   onToggleSnap,
   onLoadPreset,
 }) => {
+  const toolbarRef = useRef<HTMLDivElement | null>(null);
+
+  // Fallback arrow-key roving focus when native focusgroup is unsupported
+  useEffect(() => {
+    const bar = toolbarRef.current;
+    if (!bar) return;
+    if ("focusGroup" in HTMLElement.prototype) return;
+
+    const getItems = () =>
+      Array.from(
+        bar.querySelectorAll<HTMLElement>("button:not(:disabled), select"),
+      );
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key !== "ArrowRight" &&
+        e.key !== "ArrowLeft" &&
+        e.key !== "Home" &&
+        e.key !== "End"
+      ) {
+        return;
+      }
+      const items = getItems();
+      const idx = items.indexOf(document.activeElement as HTMLElement);
+      if (idx === -1) return;
+      e.preventDefault();
+      if (e.key === "Home") {
+        items[0]?.focus();
+        return;
+      }
+      if (e.key === "End") {
+        items[items.length - 1]?.focus();
+        return;
+      }
+      const delta = e.key === "ArrowRight" ? 1 : -1;
+      const nextIdx = (idx + delta + items.length) % items.length;
+      items[nextIdx]?.focus();
+    };
+
+    bar.addEventListener("keydown", onKeyDown);
+    return () => bar.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   return (
     <div
+      ref={toolbarRef}
       className="toolbar-container"
       role="toolbar"
       aria-label="Measurement Controls"
+      aria-controls="sandbox-canvas"
+      {...({ focusgroup: "toolbar wrap" } as Record<string, string>)}
     >
       {/* Mode Selectors */}
       <div
         className="segmented-group"
-        role="radiogroup"
+        role="group"
         aria-label="Measurement Mode"
       >
         {MODES.map((m) => {
           const IconComp = m.icon;
+          const isSelected = mode === m.id;
           return (
             <button
               key={m.id}
-              role="radio"
-              aria-checked={mode === m.id}
-              className={`btn-segment ${mode === m.id ? "active" : ""}`}
+              type="button"
+              aria-pressed={isSelected}
+              className={`btn-segment ${isSelected ? "active" : ""}`}
               onClick={() => onSelectMode(m.id)}
-              title={`Switch to ${m.label} Mode`}
+              title={`${m.label} Mode (${m.shortcut})`}
             >
               <span aria-hidden="true">
                 <IconComp size={15} />
@@ -80,35 +132,69 @@ export const Toolbar: React.FC<ToolbarProps> = ({
         })}
       </div>
 
-      <div className="toolbar-divider" aria-hidden="true" />
+      <span
+        className="toolbar-divider"
+        role="separator"
+        aria-orientation="vertical"
+      />
 
-      {/* Unit Selectors */}
-      <div
-        className="segmented-group"
-        role="radiogroup"
-        aria-label="Distance Unit"
-      >
-        {UNITS.map((u) => (
-          <button
-            key={u}
-            role="radio"
-            aria-checked={unit === u}
-            className={`btn-segment btn-unit ${unit === u ? "active" : ""}`}
-            onClick={() => onSelectUnit(u)}
-          >
-            {u}
-          </button>
-        ))}
+      {/* Distance Unit Selectors */}
+      <div className="segmented-group" role="group" aria-label="Distance Unit">
+        {UNITS.map((u) => {
+          const isSelected = unit === u;
+          return (
+            <button
+              key={u}
+              type="button"
+              aria-pressed={isSelected}
+              className={`btn-segment btn-unit ${isSelected ? "active" : ""}`}
+              onClick={() => onSelectUnit(u)}
+              title={`Display measurements in ${u}`}
+            >
+              {u}
+            </button>
+          );
+        })}
       </div>
 
-      <div className="toolbar-divider" aria-hidden="true" />
+      {/* Angle Unit Toggle when in Angle Mode */}
+      {mode === "angle" && (
+        <>
+          <span
+            className="toolbar-divider"
+            role="separator"
+            aria-orientation="vertical"
+          />
+          <div className="segmented-group" role="group" aria-label="Angle Unit">
+            {(["deg", "rad"] as AngleUnit[]).map((au) => (
+              <button
+                key={au}
+                type="button"
+                aria-pressed={angleUnit === au}
+                className={`btn-segment btn-unit ${angleUnit === au ? "active" : ""}`}
+                onClick={() => onSelectAngleUnit(au)}
+                title={`Angle unit: ${au === "deg" ? "Degrees" : "Radians"}`}
+              >
+                {au === "deg" ? "deg" : "rad"}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+
+      <span
+        className="toolbar-divider"
+        role="separator"
+        aria-orientation="vertical"
+      />
 
       {/* Action buttons */}
-      <div className="toolbar-actions">
+      <div className="toolbar-actions" role="group" aria-label="Canvas Actions">
         <button
+          type="button"
           className={`btn btn-secondary btn-icon-text ${snapToGrid ? "btn-active-toggle" : ""}`}
           onClick={onToggleSnap}
-          title="Snap to nearest 0.5m grid intersection"
+          title="Snap to nearest 0.5m grid intersection (S)"
           aria-pressed={snapToGrid}
         >
           <span aria-hidden="true">
@@ -118,6 +204,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
         </button>
 
         <button
+          type="button"
           className="btn btn-secondary btn-icon-text"
           onClick={onUndo}
           disabled={pointCount === 0}
@@ -130,10 +217,11 @@ export const Toolbar: React.FC<ToolbarProps> = ({
         </button>
 
         <button
+          type="button"
           className="btn btn-danger btn-icon-text"
           onClick={onClear}
           disabled={pointCount === 0}
-          title="Clear all points (Esc)"
+          title="Clear all points (C / Esc)"
         >
           <span aria-hidden="true">
             <Trash2 size={15} />
@@ -144,6 +232,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
         {/* Presets dropdown */}
         <select
           className="preset-select"
+          defaultValue=""
           onChange={(e) => {
             if (e.target.value) {
               onLoadPreset(e.target.value);
@@ -153,8 +242,8 @@ export const Toolbar: React.FC<ToolbarProps> = ({
           aria-label="Load Geometry Preset"
         >
           <option value="">Presets...</option>
-          <option value="room">Sample Room (4m x 3m)</option>
-          <option value="desk">Desk Dimensions (1.6m x 0.8m)</option>
+          <option value="room">Sample Room (4m × 3m)</option>
+          <option value="desk">Desk Edge (1.6m)</option>
           <option value="triangle">Right Triangle (3-4-5m)</option>
           <option value="sloped">Roof Slope (3D Angle)</option>
         </select>

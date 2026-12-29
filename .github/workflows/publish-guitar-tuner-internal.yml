@@ -6,7 +6,8 @@ on:
     paths:
       - "apps/guitar-tuner-mobile/**"
       - "mobile-build-logic/**"
-      - "packages/kmp-foundation/**"
+      - "specs/guitar-tuner/**"
+      - "tools/i18n/**"
       - "tools/release/**"
       - ".github/workflows/publish-guitar-tuner-internal.yml"
       - ".github/workflows/android-internal.yml"

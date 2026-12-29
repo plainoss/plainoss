@@ -87,6 +87,82 @@ describe("canvas projection caching", () => {
     renderer.camera.pitch = 0;
     expect(renderer.project({ x: 0, y: 0, z: -5 })).toBeNull();
   });
+
+  it("round-trips unprojectGround -> project and picks screen handles accurately", () => {
+    vi.stubGlobal("window", { devicePixelRatio: 1 });
+    const { canvas } = canvas2D();
+    const renderer = new Renderer3D(canvas);
+    renderer.resize();
+
+    for (const [yaw, pitch] of [
+      [0, Math.PI / 6],
+      [Math.PI / 4, Math.PI / 5],
+      [-0.6, 0.8],
+    ]) {
+      renderer.camera.yaw = yaw!;
+      renderer.camera.pitch = pitch!;
+      for (const [sx, sy] of [
+        [400, 300],
+        [260, 220],
+        [540, 380],
+      ]) {
+        const world = renderer.unprojectGround(sx!, sy!, 0);
+        expect(world).not.toBeNull();
+        expect(world!.y).toBe(0);
+        const reprojected = renderer.project(world!);
+        expect(reprojected).not.toBeNull();
+        expect(reprojected!.x).toBeCloseTo(sx!, 3);
+        expect(reprojected!.y).toBeCloseTo(sy!, 3);
+      }
+    }
+
+    const pts: Point3D[] = [
+      { x: 0, y: 0, z: 0 },
+      { x: 1, y: 0, z: 0 },
+    ];
+    const sp0 = renderer.project(pts[0]!)!;
+    expect(renderer.findHandleAtScreen(pts, sp0.x + 3, sp0.y - 4, 18)).toBe(0);
+    expect(renderer.findHandleAtScreen(pts, 10, 10, 18)).toBeNull();
+  });
+
+  it("preserves camera state cleanly when re-instantiated on a newly mounted canvas", () => {
+    vi.stubGlobal("window", { devicePixelRatio: 1 });
+    const first = canvas2D();
+    const r1 = new Renderer3D(first.canvas);
+    r1.camera.yaw = 1.1;
+    r1.camera.pitch = 0.7;
+    r1.camera.distance = 6.2;
+    r1.camera.target = { x: 0.5, y: 0, z: -0.5 };
+    r1.resize();
+
+    const savedCamera = {
+      yaw: r1.camera.yaw,
+      pitch: r1.camera.pitch,
+      distance: r1.camera.distance,
+      target: { ...r1.camera.target },
+    };
+
+    const second = canvas2D();
+    second.setSize(640, 480);
+    const r2 = new Renderer3D(second.canvas, savedCamera);
+    r2.resize();
+
+    // Mutating savedCamera afterwards does not alias r2.camera.target
+    savedCamera.target.x = 99;
+    expect(r2.camera).toEqual({
+      yaw: 1.1,
+      pitch: 0.7,
+      distance: 6.2,
+      target: { x: 0.5, y: 0, z: -0.5 },
+    });
+    expect(second.canvas.width).toBe(640);
+    expect(second.canvas.height).toBe(480);
+    expect(r2.project({ x: 0.5, y: 0, z: -0.5 })).toEqual({
+      x: 320,
+      y: 240,
+      depth: 6.2,
+    });
+  });
 });
 
 interface EngineInternals {

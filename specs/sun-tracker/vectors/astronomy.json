@@ -1,0 +1,690 @@
+{
+  "positions": [
+    {
+      "epochMillis": 1774008000000,
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "azimuth": 91.3350072241,
+      "altitude": 88.1412480866,
+      "geometricAltitude": 88.1412480866,
+      "declination": -0.0432979142,
+      "equationOfTimeMinutes": -7.4329909172,
+      "isUp": true,
+      "phase": "Daylight",
+      "shadow2m": { "length": 0.064905453, "azimuth": 271.3350072241 }
+    },
+    {
+      "epochMillis": 1781990400000,
+      "latitude": 48.1374,
+      "longitude": 11.5755,
+      "azimuth": 332.8701805791,
+      "altitude": -13.8683169822,
+      "geometricAltitude": -13.8916492977,
+      "declination": 23.4374073436,
+      "equationOfTimeMinutes": -1.6912992032,
+      "isUp": false,
+      "phase": "AstronomicalTwilight",
+      "shadow2m": null
+    },
+    {
+      "epochMillis": 1782036000000,
+      "latitude": 48.1374,
+      "longitude": 11.5755,
+      "azimuth": 142.0865969853,
+      "altitude": 61.1232120315,
+      "geometricAltitude": 61.1143114091,
+      "declination": 23.4381153348,
+      "equationOfTimeMinutes": -1.8061572257,
+      "isUp": true,
+      "phase": "Daylight",
+      "shadow2m": { "length": 1.1030023854, "azimuth": 322.0865969853 }
+    },
+    {
+      "epochMillis": 1795865400000,
+      "latitude": 48.1374,
+      "longitude": 11.5755,
+      "azimuth": 187.037834428,
+      "altitude": 20.2667037023,
+      "geometricAltitude": 20.223279834,
+      "declination": -21.348783027,
+      "equationOfTimeMinutes": 12.0611180433,
+      "isUp": true,
+      "phase": "Daylight",
+      "shadow2m": { "length": 5.4163739188, "azimuth": 7.037834428 }
+    },
+    {
+      "epochMillis": 1797854400000,
+      "latitude": 69.6492,
+      "longitude": 18.9553,
+      "azimuth": 197.8241015767,
+      "altitude": -4.0504903772,
+      "geometricAltitude": -4.130399248,
+      "declination": -23.4373089736,
+      "equationOfTimeMinutes": 1.9229678055,
+      "isUp": false,
+      "phase": "BlueHour",
+      "shadow2m": null
+    },
+    {
+      "epochMillis": 1782000000000,
+      "latitude": 69.6492,
+      "longitude": 18.9553,
+      "azimuth": 16.9927638059,
+      "altitude": 4.2238394597,
+      "geometricAltitude": 4.0361630368,
+      "declination": 23.4377159121,
+      "equationOfTimeMinutes": -1.7154898708,
+      "isUp": true,
+      "phase": "GoldenHour",
+      "shadow2m": { "length": 27.0805501731, "azimuth": 196.9927638059 }
+    },
+    {
+      "epochMillis": 1797818400000,
+      "latitude": -33.8568,
+      "longitude": 151.2153,
+      "azimuth": 351.1951286698,
+      "altitude": 79.4699592383,
+      "geometricAltitude": 79.4669585693,
+      "declination": -23.4354273286,
+      "equationOfTimeMinutes": 2.1293531502,
+      "isUp": true,
+      "phase": "Daylight",
+      "shadow2m": { "length": 0.3717628365, "azimuth": 171.1951286698 }
+    },
+    {
+      "epochMillis": 1774782000000,
+      "latitude": 51.4769,
+      "longitude": -5.0e-4,
+      "azimuth": 158.6599299258,
+      "altitude": 40.1468108992,
+      "geometricAltitude": 40.1276965574,
+      "declination": 3.4772990761,
+      "equationOfTimeMinutes": -4.7420967038,
+      "isUp": true,
+      "phase": "Daylight",
+      "shadow2m": { "length": 2.3711418058, "azimuth": 338.6599299258 }
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-06-21",
+      "latitude": 48.1374,
+      "longitude": 11.5755,
+      "zoneId": "Europe/Berlin",
+      "dayStartMillis": 1781992800000,
+      "dayEndMillis": 1782079200000,
+      "solarNoonMillis": 1782040531079,
+      "noonAltitude": 65.3006808415,
+      "solarMidnightAltitude": -18.4249615387,
+      "dayLengthMillis": 57849023,
+      "polar": "None",
+      "events": {
+        "AstronomicalDawn": 1781999412743,
+        "NauticalDawn": 1782005623974,
+        "CivilDawn": 1782009114110,
+        "BlueHourMorningEnd": 1782010116356,
+        "Sunrise": 1782011606396,
+        "GoldenHourMorningEnd": 1782014548095,
+        "GoldenHourEveningStart": 1782066513720,
+        "Sunset": 1782069455419,
+        "BlueHourEveningStart": 1782070945165,
+        "CivilDusk": 1782071947411,
+        "NauticalDusk": 1782075437548,
+        "AstronomicalDusk": 1781995235888
+      },
+      "phaseSpans": [
+        {
+          "phase": "AstronomicalTwilight",
+          "startMillis": 1781992800000,
+          "endMillis": 1781995236562
+        },
+        {
+          "phase": "Night",
+          "startMillis": 1781995236562,
+          "endMillis": 1781999413125
+        },
+        {
+          "phase": "AstronomicalTwilight",
+          "startMillis": 1781999413125,
+          "endMillis": 1782005624062
+        },
+        {
+          "phase": "NauticalTwilight",
+          "startMillis": 1782005624062,
+          "endMillis": 1782009114375
+        },
+        {
+          "phase": "BlueHour",
+          "startMillis": 1782009114375,
+          "endMillis": 1782010116562
+        },
+        {
+          "phase": "GoldenHour",
+          "startMillis": 1782010116562,
+          "endMillis": 1782014548125
+        },
+        {
+          "phase": "Daylight",
+          "startMillis": 1782014548125,
+          "endMillis": 1782066513750
+        },
+        {
+          "phase": "GoldenHour",
+          "startMillis": 1782066513750,
+          "endMillis": 1782070945312
+        },
+        {
+          "phase": "BlueHour",
+          "startMillis": 1782070945312,
+          "endMillis": 1782071947500
+        },
+        {
+          "phase": "NauticalTwilight",
+          "startMillis": 1782071947500,
+          "endMillis": 1782075437812
+        },
+        {
+          "phase": "AstronomicalTwilight",
+          "startMillis": 1782075437812,
+          "endMillis": 1782079200000
+        }
+      ],
+      "sweepCount": 15
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 48.1374,
+      "longitude": 11.5755,
+      "zoneId": "Europe/Berlin",
+      "dayStartMillis": 1797807600000,
+      "dayEndMillis": 1797894000000,
+      "solarNoonMillis": 1797851505123,
+      "noonAltitude": 18.4253919675,
+      "solarMidnightAltitude": -65.297254049,
+      "dayLengthMillis": 30063281,
+      "polar": "None",
+      "events": {
+        "AstronomicalDawn": 1797829610302,
+        "NauticalDawn": 1797831888720,
+        "CivilDawn": 1797834277880,
+        "BlueHourMorningEnd": 1797835109325,
+        "Sunrise": 1797836473681,
+        "GoldenHourMorningEnd": 1797839713036,
+        "GoldenHourEveningStart": 1797863297606,
+        "Sunset": 1797866536962,
+        "BlueHourEveningStart": 1797867901317,
+        "CivilDusk": 1797868732763,
+        "NauticalDusk": 1797871121923,
+        "AstronomicalDusk": 1797873400341
+      },
+      "phaseSpans": [
+        {
+          "phase": "Night",
+          "startMillis": 1797807600000,
+          "endMillis": 1797829610625
+        },
+        {
+          "phase": "AstronomicalTwilight",
+          "startMillis": 1797829610625,
+          "endMillis": 1797831888750
+        },
+        {
+          "phase": "NauticalTwilight",
+          "startMillis": 1797831888750,
+          "endMillis": 1797834278437
+        },
+        {
+          "phase": "BlueHour",
+          "startMillis": 1797834278437,
+          "endMillis": 1797835110000
+        },
+        {
+          "phase": "GoldenHour",
+          "startMillis": 1797835110000,
+          "endMillis": 1797839713125
+        },
+        {
+          "phase": "Daylight",
+          "startMillis": 1797839713125,
+          "endMillis": 1797863297812
+        },
+        {
+          "phase": "GoldenHour",
+          "startMillis": 1797863297812,
+          "endMillis": 1797867901875
+        },
+        {
+          "phase": "BlueHour",
+          "startMillis": 1797867901875,
+          "endMillis": 1797868733437
+        },
+        {
+          "phase": "NauticalTwilight",
+          "startMillis": 1797868733437,
+          "endMillis": 1797871122187
+        },
+        {
+          "phase": "AstronomicalTwilight",
+          "startMillis": 1797871122187,
+          "endMillis": 1797873401250
+        },
+        {
+          "phase": "Night",
+          "startMillis": 1797873401250,
+          "endMillis": 1797894000000
+        }
+      ],
+      "sweepCount": 7
+    },
+    {
+      "date": "2026-03-29",
+      "latitude": 48.1374,
+      "longitude": 11.5755,
+      "zoneId": "Europe/Berlin",
+      "dayStartMillis": 1774738800000,
+      "dayEndMillis": 1774821600000,
+      "solarNoonMillis": 1774783121722,
+      "noonAltitude": 45.3449196564,
+      "solarMidnightAltitude": -38.5751373291,
+      "dayLengthMillis": 45661816,
+      "polar": "None",
+      "events": {
+        "AstronomicalDawn": 1774753844384,
+        "NauticalDawn": 1774756186962,
+        "CivilDawn": 1774758424071,
+        "BlueHourMorningEnd": 1774759155028,
+        "Sunrise": 1774760303173,
+        "GoldenHourMorningEnd": 1774762760595,
+        "GoldenHourEveningStart": 1774803500829,
+        "Sunset": 1774805964989,
+        "BlueHourEveningStart": 1774807116649,
+        "CivilDusk": 1774807850243,
+        "NauticalDusk": 1774810097021,
+        "AstronomicalDusk": 1774812453954
+      },
+      "phaseSpans": [
+        {
+          "phase": "Night",
+          "startMillis": 1774738800000,
+          "endMillis": 1774753845000
+        },
+        {
+          "phase": "AstronomicalTwilight",
+          "startMillis": 1774753845000,
+          "endMillis": 1774756187812
+        },
+        {
+          "phase": "NauticalTwilight",
+          "startMillis": 1774756187812,
+          "endMillis": 1774758424687
+        },
+        {
+          "phase": "BlueHour",
+          "startMillis": 1774758424687,
+          "endMillis": 1774759155000
+        },
+        {
+          "phase": "GoldenHour",
+          "startMillis": 1774759155000,
+          "endMillis": 1774762760625
+        },
+        {
+          "phase": "Daylight",
+          "startMillis": 1774762760625,
+          "endMillis": 1774803501562
+        },
+        {
+          "phase": "GoldenHour",
+          "startMillis": 1774803501562,
+          "endMillis": 1774807117500
+        },
+        {
+          "phase": "BlueHour",
+          "startMillis": 1774807117500,
+          "endMillis": 1774807850625
+        },
+        {
+          "phase": "NauticalTwilight",
+          "startMillis": 1774807850625,
+          "endMillis": 1774810097812
+        },
+        {
+          "phase": "AstronomicalTwilight",
+          "startMillis": 1774810097812,
+          "endMillis": 1774812454687
+        },
+        {
+          "phase": "Night",
+          "startMillis": 1774812454687,
+          "endMillis": 1774821600000
+        }
+      ],
+      "sweepCount": 12
+    },
+    {
+      "date": "2026-10-25",
+      "latitude": 48.1374,
+      "longitude": 11.5755,
+      "zoneId": "Europe/Berlin",
+      "dayStartMillis": 1792879200000,
+      "dayEndMillis": 1792969200000,
+      "solarNoonMillis": 1792925846457,
+      "noonAltitude": 29.6789849447,
+      "solarMidnightAltitude": -54.2177441475,
+      "dayLengthMillis": 37134375,
+      "polar": "None",
+      "events": {
+        "AstronomicalDawn": 1792901009618,
+        "NauticalDawn": 1792903171435,
+        "CivilDawn": 1792905354345,
+        "BlueHourMorningEnd": 1792906092040,
+        "Sunrise": 1792907275634,
+        "GoldenHourMorningEnd": 1792909922021,
+        "GoldenHourEveningStart": 1792941766259,
+        "Sunset": 1792944410009,
+        "BlueHourEveningStart": 1792945592138,
+        "CivilDusk": 1792946329247,
+        "NauticalDusk": 1792948508935,
+        "AstronomicalDusk": 1792950666649
+      },
+      "phaseSpans": [
+        {
+          "phase": "Night",
+          "startMillis": 1792879200000,
+          "endMillis": 1792901010000
+        },
+        {
+          "phase": "AstronomicalTwilight",
+          "startMillis": 1792901010000,
+          "endMillis": 1792903171875
+        },
+        {
+          "phase": "NauticalTwilight",
+          "startMillis": 1792903171875,
+          "endMillis": 1792905355312
+        },
+        {
+          "phase": "BlueHour",
+          "startMillis": 1792905355312,
+          "endMillis": 1792906092187
+        },
+        {
+          "phase": "GoldenHour",
+          "startMillis": 1792906092187,
+          "endMillis": 1792909922812
+        },
+        {
+          "phase": "Daylight",
+          "startMillis": 1792909922812,
+          "endMillis": 1792941766875
+        },
+        {
+          "phase": "GoldenHour",
+          "startMillis": 1792941766875,
+          "endMillis": 1792945592812
+        },
+        {
+          "phase": "BlueHour",
+          "startMillis": 1792945592812,
+          "endMillis": 1792946329687
+        },
+        {
+          "phase": "NauticalTwilight",
+          "startMillis": 1792946329687,
+          "endMillis": 1792948509375
+        },
+        {
+          "phase": "AstronomicalTwilight",
+          "startMillis": 1792948509375,
+          "endMillis": 1792950667500
+        },
+        {
+          "phase": "Night",
+          "startMillis": 1792950667500,
+          "endMillis": 1792969200000
+        }
+      ],
+      "sweepCount": 9
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 69.6492,
+      "longitude": 18.9553,
+      "zoneId": "Europe/Oslo",
+      "dayStartMillis": 1781992800000,
+      "dayEndMillis": 1782079200000,
+      "solarNoonMillis": 1782038759395,
+      "noonAltitude": 43.7888965868,
+      "solarMidnightAltitude": 3.0867835459,
+      "dayLengthMillis": 86400000,
+      "polar": "MidnightSun",
+      "events": {
+        "GoldenHourMorningEnd": 1782003410595,
+        "GoldenHourEveningStart": 1782074107470
+      },
+      "phaseSpans": [
+        {
+          "phase": "GoldenHour",
+          "startMillis": 1781992800000,
+          "endMillis": 1782003411562
+        },
+        {
+          "phase": "Daylight",
+          "startMillis": 1782003411562,
+          "endMillis": 1782074108437
+        },
+        {
+          "phase": "GoldenHour",
+          "startMillis": 1782074108437,
+          "endMillis": 1782079200000
+        }
+      ],
+      "sweepCount": 21
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 69.6492,
+      "longitude": 18.9553,
+      "zoneId": "Europe/Oslo",
+      "dayStartMillis": 1797807600000,
+      "dayEndMillis": 1797894000000,
+      "solarNoonMillis": 1797849733228,
+      "noonAltitude": -3.0863418933,
+      "solarMidnightAltitude": -43.7886137601,
+      "dayLengthMillis": 0,
+      "polar": "PolarNight",
+      "events": {
+        "AstronomicalDawn": 1797830899071,
+        "NauticalDawn": 1797835602099,
+        "CivilDawn": 1797841873095,
+        "BlueHourMorningEnd": 1797845370263,
+        "BlueHourEveningStart": 1797854096337,
+        "CivilDusk": 1797857593505,
+        "NauticalDusk": 1797863864501,
+        "AstronomicalDusk": 1797868567235
+      },
+      "phaseSpans": [
+        {
+          "phase": "Night",
+          "startMillis": 1797807600000,
+          "endMillis": 1797830899687
+        },
+        {
+          "phase": "AstronomicalTwilight",
+          "startMillis": 1797830899687,
+          "endMillis": 1797835602187
+        },
+        {
+          "phase": "NauticalTwilight",
+          "startMillis": 1797835602187,
+          "endMillis": 1797841874062
+        },
+        {
+          "phase": "BlueHour",
+          "startMillis": 1797841874062,
+          "endMillis": 1797845370937
+        },
+        {
+          "phase": "GoldenHour",
+          "startMillis": 1797845370937,
+          "endMillis": 1797854097187
+        },
+        {
+          "phase": "BlueHour",
+          "startMillis": 1797854097187,
+          "endMillis": 1797857594062
+        },
+        {
+          "phase": "NauticalTwilight",
+          "startMillis": 1797857594062,
+          "endMillis": 1797863865000
+        },
+        {
+          "phase": "AstronomicalTwilight",
+          "startMillis": 1797863865000,
+          "endMillis": 1797868567500
+        },
+        {
+          "phase": "Night",
+          "startMillis": 1797868567500,
+          "endMillis": 1797894000000
+        }
+      ],
+      "sweepCount": 0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": -33.8568,
+      "longitude": 151.2153,
+      "zoneId": "Australia/Sydney",
+      "dayStartMillis": 1773925200000,
+      "dayEndMillis": 1774011600000,
+      "solarNoonMillis": 1773972151455,
+      "noonAltitude": 56.3504976778,
+      "solarMidnightAltitude": -55.7382915503,
+      "dayLengthMillis": 43739355,
+      "polar": "None",
+      "events": {
+        "AstronomicalDawn": 1773945266747,
+        "NauticalDawn": 1773947033349,
+        "CivilDawn": 1773948780028,
+        "BlueHourMorningEnd": 1773949359521,
+        "Sunrise": 1773950275927,
+        "GoldenHourMorningEnd": 1773952252880,
+        "GoldenHourEveningStart": 1773992040966,
+        "Sunset": 1773994015282,
+        "BlueHourEveningStart": 1773994930224,
+        "CivilDusk": 1773995508544,
+        "NauticalDusk": 1773997251708,
+        "AstronomicalDusk": 1773999013915
+      },
+      "phaseSpans": [
+        {
+          "phase": "Night",
+          "startMillis": 1773925200000,
+          "endMillis": 1773945267187
+        },
+        {
+          "phase": "AstronomicalTwilight",
+          "startMillis": 1773945267187,
+          "endMillis": 1773947033437
+        },
+        {
+          "phase": "NauticalTwilight",
+          "startMillis": 1773947033437,
+          "endMillis": 1773948780000
+        },
+        {
+          "phase": "BlueHour",
+          "startMillis": 1773948780000,
+          "endMillis": 1773949360312
+        },
+        {
+          "phase": "GoldenHour",
+          "startMillis": 1773949360312,
+          "endMillis": 1773952253437
+        },
+        {
+          "phase": "Daylight",
+          "startMillis": 1773952253437,
+          "endMillis": 1773992041875
+        },
+        {
+          "phase": "GoldenHour",
+          "startMillis": 1773992041875,
+          "endMillis": 1773994930312
+        },
+        {
+          "phase": "BlueHour",
+          "startMillis": 1773994930312,
+          "endMillis": 1773995508750
+        },
+        {
+          "phase": "NauticalTwilight",
+          "startMillis": 1773995508750,
+          "endMillis": 1773997252500
+        },
+        {
+          "phase": "AstronomicalTwilight",
+          "startMillis": 1773997252500,
+          "endMillis": 1773999014062
+        },
+        {
+          "phase": "Night",
+          "startMillis": 1773999014062,
+          "endMillis": 1774011600000
+        }
+      ],
+      "sweepCount": 11
+    }
+  ],
+  "seasons": {
+    "2026": {
+      "MarchEquinox": 1774017464748,
+      "JuneSolstice": 1782030014725,
+      "SeptemberEquinox": 1790122182136,
+      "DecemberSolstice": 1797886141096
+    },
+    "2027": {
+      "MarchEquinox": 1805574286586,
+      "JuneSolstice": 1813586781306,
+      "SeptemberEquinox": 1821678985848,
+      "DecemberSolstice": 1829442995058
+    }
+  },
+  "format": {
+    "compass": [
+      { "az": 0.0, "out": "N" },
+      { "az": 22.4, "out": "NNE" },
+      { "az": 22.5, "out": "NNE" },
+      { "az": 90.0, "out": "E" },
+      { "az": 180.0, "out": "S" },
+      { "az": 270.0, "out": "W" },
+      { "az": 359.9, "out": "N" },
+      { "az": -90.0, "out": "W" }
+    ],
+    "duration": [
+      { "ms": 0, "out": "0 min" },
+      { "ms": 59000, "out": "1 min" },
+      { "ms": 60000, "out": "1 min" },
+      { "ms": 3600000, "out": "1 h" },
+      { "ms": 31740000, "out": "8 h 49 min" },
+      { "ms": 86400000, "out": "24 h" }
+    ],
+    "signedDelta": [
+      { "ms": 0, "out": "+0 s" },
+      { "ms": 45000, "out": "+45 s" },
+      { "ms": -118000, "out": "−1 min 58 s" },
+      { "ms": 123000, "out": "+2 min 3 s" }
+    ],
+    "length": [
+      { "m": 0.456, "unit": "Meters", "out": "0.46 m" },
+      { "m": 9.99, "unit": "Meters", "out": "9.99 m" },
+      { "m": 12.34, "unit": "Meters", "out": "12.3 m" },
+      { "m": 123.4, "unit": "Meters", "out": "123 m" },
+      { "m": 2.0, "unit": "Feet", "out": "6.56 ft" },
+      { "m": 50.0, "unit": "Feet", "out": "164 ft" }
+    ],
+    "coordinates": "48.1374° N, 0.0005° W"
+  }
+}

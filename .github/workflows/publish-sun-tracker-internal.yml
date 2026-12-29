@@ -6,7 +6,8 @@ on:
     paths:
       - "apps/sun-tracker-mobile/**"
       - "mobile-build-logic/**"
-      - "packages/kmp-foundation/**"
+      - "specs/sun-tracker/**"
+      - "tools/i18n/**"
       - "tools/release/**"
       - ".github/workflows/publish-sun-tracker-internal.yml"
       - ".github/workflows/android-internal.yml"

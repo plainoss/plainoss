@@ -119,6 +119,7 @@ abstract class MonitorService : Service() {
     }
 
     private fun enterForeground(): Boolean = try {
+        app.notifier.ensureChannels()
         ServiceCompat.startForeground(this, notificationId, buildNotification(), foregroundTypes())
         inForeground = true
         true

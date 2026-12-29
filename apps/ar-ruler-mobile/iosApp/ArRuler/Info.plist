@@ -52,26 +52,6 @@
 	<string>Allow camera access to place points on real surfaces. Your camera stays on this device.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Saves measurement photos to your photo library when you choose Save Image.</string>
-	<!-- Compose Multiplatform requires this for ProMotion displays and aborts at launch without it. -->
-	<key>CADisableMinimumFrameDurationOnPhone</key>
-	<true/>
-	<key>UIApplicationSceneManifest</key>
-	<dict>
-		<key>UIApplicationSupportsMultipleScenes</key>
-		<false/>
-		<key>UISceneConfigurations</key>
-		<dict>
-			<key>UIWindowSceneSessionRoleApplication</key>
-			<array>
-				<dict>
-					<key>UISceneConfigurationName</key>
-					<string>Default</string>
-					<key>UISceneDelegateClassName</key>
-					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
-				</dict>
-			</array>
-		</dict>
-	</dict>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

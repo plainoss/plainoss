@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Compose Multiplatform requires it to draw at 120 Hz on ProMotion iPhones. -->
+	<!-- Allow 120 Hz rendering on ProMotion iPhones for smooth scrubbing and AR tracking. -->
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
@@ -15,7 +15,7 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
-	<!-- The languages of the shared Compose strings (ui/src/commonMain/composeResources). -->
+	<!-- Supported app locales compiled from apps/sun-tracker-mobile/i18n/*.json. -->
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>en</string>
@@ -72,8 +72,8 @@
 	<array>
 		<string>arm64</string>
 	</array>
-	<key>UIStatusBarStyle</key>
-	<string>UIStatusBarStyleLightContent</string>
+	<key>UIRequiresFullScreen</key>
+	<false/>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>

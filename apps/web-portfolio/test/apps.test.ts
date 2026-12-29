@@ -2,7 +2,14 @@ import { describe, expect, it } from "vitest";
 import robotsTxt from "../public/robots.txt?raw";
 import sitemapXml from "../public/sitemap.xml?raw";
 import llmsTxt from "../public/llms.txt?raw";
+import indexHtml from "../index.html?raw";
 import { APPS, findAppBySlug } from "../src/apps";
+
+const PUBLIC_MEDIA_FILES = new Set(
+  Object.keys(import.meta.glob("../public/media/**/*.webp")).map((file) =>
+    file.replace("../public", ""),
+  ),
+);
 
 describe("PlainOSS portfolio catalog", () => {
   it("lists all five PlainOSS apps with unique slugs and store/source URLs", () => {
@@ -19,7 +26,34 @@ describe("PlainOSS portfolio catalog", () => {
       );
       expect(app.screenshots.length).toBeGreaterThanOrEqual(4);
       expect(findAppBySlug(app.slug)).toEqual(app);
+
+      // Verify platform/store link consistency
+      if (app.appStoreUrl) {
+        expect(app.platforms).toContain("iOS");
+      } else {
+        expect(app.platforms).toContain("iOS soon");
+      }
+
+      // Verify icon and every screenshot file exist under public/
+      expect(PUBLIC_MEDIA_FILES.has(app.icon)).toBe(true);
+      for (const shot of app.screenshots) {
+        expect(PUBLIC_MEDIA_FILES.has(shot.src)).toBe(true);
+        expect(shot.alt.trim().length).toBeGreaterThan(0);
+        expect(shot.caption.trim().length).toBeGreaterThan(0);
+      }
     }
+  });
+
+  it("uses accurate Dual-Native descriptions with no stale shared-Kotlin copy", () => {
+    const serialized = JSON.stringify(APPS);
+    expect(serialized).not.toMatch(/Shared Kotlin/i);
+    expect(serialized).not.toMatch(/Pure Kotlin/i);
+    expect(serialized).not.toMatch(/\bKMP\b/);
+
+    expect(llmsTxt).not.toMatch(/Shared Kotlin/i);
+    expect(llmsTxt).not.toMatch(/Pure Kotlin/i);
+    expect(llmsTxt).toContain("Dual-native");
+    expect(indexHtml).not.toMatch(/Shared Kotlin/i);
   });
 
   it("allows all crawlers and lists every app in sitemap.xml and llms.txt", () => {

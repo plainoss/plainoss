@@ -1,38 +1,18 @@
-import BabyMonitorKit
 import LiveKitWebRTC
+import SwiftUI
 import UIKit
 
-/** The native views the shared Compose UI embeds. */
-final class VideoViewFactory: NSObject, IosViewFactory {
-    func makeVideoView(handle: Any?) -> UIView {
-        let view = TrackVideoView()
-        view.setHandle(handle)
-        return view
-    }
-
-    func updateVideoView(view: UIView, handle: Any?) {
-        (view as? TrackVideoView)?.setHandle(handle)
-    }
-
-    func makeScannerView(onCode: @escaping (String) -> Void) -> UIView {
-        QrScannerView(onCode: onCode)
-    }
-
-    func disposeScannerView(view: UIView) {
-        (view as? QrScannerView)?.dispose()
-    }
-}
-
-/**
- * Renders a video handle: the remote nursery video (an RTCVideoTrack) or the local camera preview. Aspect fit, so
- * the whole cot stays visible; black bars blend into the dark UI. Pinch to zoom, drag to look around while zoomed,
- * double-tap to zoom in or back out. The local camera runs only while the view is on screen.
- */
+/// Renders a remote nursery `LKRTCVideoTrack` or local `CameraPreviewHandle` with pinch-to-zoom,
+/// drag-to-pan when zoomed, and double-tap zoom toggle.
 final class TrackVideoView: UIView, UIGestureRecognizerDelegate {
     private let renderer = LKRTCMTLVideoView(frame: .zero)
     private var track: LKRTCVideoTrack?
     private var preview: CameraPreviewHandle?
     private var previewActive = false
+
+    private static let maxZoom: CGFloat = 5
+    private var zoom: CGFloat = 1
+    private var offset = CGPoint.zero
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -50,7 +30,9 @@ final class TrackVideoView: UIView, UIGestureRecognizerDelegate {
         addGestureRecognizer(doubleTap)
     }
 
-    // The renderer is transformed for zoom, so size it through bounds and centre rather than its frame.
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
+
     override func layoutSubviews() {
         super.layoutSubviews()
         renderer.bounds = CGRect(origin: .zero, size: bounds.size)
@@ -58,21 +40,13 @@ final class TrackVideoView: UIView, UIGestureRecognizerDelegate {
         apply()
     }
 
-    /** Dragging only pans while zoomed in; otherwise the screen around the video scrolls as usual. */
     override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         if gestureRecognizer is UIPanGestureRecognizer { return zoom > 1 }
         return true
     }
 
-    // MARK: zoom
-
-    private static let maxZoom: CGFloat = 5
-    private var zoom: CGFloat = 1
-    private var offset = CGPoint.zero
-
     @objc private func onPinch(_ g: UIPinchGestureRecognizer) {
-        let focus = g.location(in: self)
-        setZoom(zoom * g.scale, around: focus)
+        setZoom(zoom * g.scale, around: g.location(in: self))
         g.scale = 1
     }
 
@@ -90,7 +64,6 @@ final class TrackVideoView: UIView, UIGestureRecognizerDelegate {
         UIView.animate(withDuration: 0.2) { self.setZoom(target, around: g.location(in: self)) }
     }
 
-    /** Zooms around [focus], keeping that point under the fingers. */
     private func setZoom(_ target: CGFloat, around focus: CGPoint) {
         let z = min(max(target, 1), Self.maxZoom)
         let factor = z / zoom
@@ -101,7 +74,6 @@ final class TrackVideoView: UIView, UIGestureRecognizerDelegate {
         apply()
     }
 
-    /** Clamps the pan so the picture never slides off-screen, then transforms the renderer. */
     private func apply() {
         if zoom <= 1 { offset = .zero }
         let maxX = bounds.width * (zoom - 1) / 2
@@ -110,9 +82,6 @@ final class TrackVideoView: UIView, UIGestureRecognizerDelegate {
         offset.y = min(max(offset.y, -maxY), maxY)
         renderer.transform = CGAffineTransform(translationX: offset.x, y: offset.y).scaledBy(x: zoom, y: zoom)
     }
-
-    @available(*, unavailable)
-    required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
 
     func setHandle(_ handle: Any?) {
         let newPreview = handle as? CameraPreviewHandle
@@ -137,8 +106,28 @@ final class TrackVideoView: UIView, UIGestureRecognizerDelegate {
         if active { preview.camera.acquire() } else { preview.camera.release() }
     }
 
-    deinit {
+    func dispose() {
         track?.remove(renderer)
-        if previewActive { preview?.camera.release() }
+        track = nil
+        setPreviewActive(false)
+        preview = nil
+    }
+}
+
+struct VideoTrackRepresentable: UIViewRepresentable {
+    let handle: Any?
+
+    func makeUIView(context: Context) -> TrackVideoView {
+        let view = TrackVideoView()
+        view.setHandle(handle)
+        return view
+    }
+
+    func updateUIView(_ uiView: TrackVideoView, context: Context) {
+        uiView.setHandle(handle)
+    }
+
+    static func dismantleUIView(_ uiView: TrackVideoView, coordinator: ()) {
+        uiView.dispose()
     }
 }

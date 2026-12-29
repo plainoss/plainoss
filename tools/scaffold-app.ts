@@ -347,20 +347,18 @@ fs.writeFileSync(
 );
 console.log(`✅ Created Standalone Web App: apps/web-${toolKebab}/`);
 
-// 3. apps/<toolKebab>-mobile/ (Android-first Kotlin Multiplatform)
+// 3. apps/<toolKebab>-mobile/ (Dual-Native Android + iOS)
 scaffoldMobile({ rootDir, toolKebab, toolPascal, toolTitle, toolClean });
-console.log(
-  `✅ Created Kotlin Multiplatform Mobile App: apps/${toolKebab}-mobile/`,
-);
+console.log(`✅ Created Dual-Native Mobile App: apps/${toolKebab}-mobile/`);
 
 console.log(`
 🎉 Successfully scaffolded "${toolTitle}"!
 Next steps:
 1. Run "pnpm install" to link web workspace dependencies.
 2. Implement your web engine in packages/core/src/${toolKebab}/index.ts.
-3. Implement matching portable Kotlin logic in apps/${toolKebab}-mobile/shared/src/commonMain.
+3. Implement matching Kotlin logic in apps/${toolKebab}-mobile/androidApp/src/main/kotlin (and spec in specs/${toolKebab}/SPEC.md).
 4. Test web logic: "pnpm --filter @plainoss/core test"
 5. Run Web: "pnpm --filter web-${toolKebab} dev"
-6. Test/build Android: "cd apps/${toolKebab}-mobile && ./gradlew :shared:jvmTest :androidApp:assembleDebug"
+6. Test/build Android: "cd apps/${toolKebab}-mobile && ./gradlew :androidApp:testDebugUnitTest :androidApp:assembleDebug"
 7. Open apps/${toolKebab}-mobile in Android Studio, or run "./gradlew :androidApp:installDebug" there.
 `);

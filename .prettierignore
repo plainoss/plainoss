@@ -1,5 +1,6 @@
 # Generated outputs and local native build state
 **/build/
+**/.build/
 **/dist/
 **/.gradle/
 **/.kotlin/

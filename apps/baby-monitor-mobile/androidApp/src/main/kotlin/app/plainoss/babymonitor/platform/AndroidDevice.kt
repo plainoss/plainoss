@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import java.util.concurrent.Executors
 
 class AndroidDevice(
     private val context: Context,
@@ -39,32 +40,39 @@ class AndroidDevice(
     private var brightness: Float? = null
 
     init {
-        // ACTION_BATTERY_CHANGED is sticky: registering returns the current state right away.
-        val receiver = object : BroadcastReceiver() {
-            override fun onReceive(c: Context, intent: Intent) = updateBattery(intent)
-        }
-        ContextCompat.registerReceiver(
-            context, receiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED), ContextCompat.RECEIVER_NOT_EXPORTED,
-        )?.let(::updateBattery)
-
-        val cm = context.getSystemService(ConnectivityManager::class.java)
-        _online.value = cm.activeNetwork?.let(cm::getNetworkCapabilities)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
-        cm.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
-            // The default network is another one now (or back): sockets on the old one may be dead.
-            override fun onAvailable(network: Network) {
-                _online.value = true
-                _networkChanges.update { it + 1 }
-            }
-            override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
-                _online.value = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-            }
-            override fun onLost(network: Network) {
-                _online.value = false
-                _networkChanges.update { it + 1 }
-            }
-        })
-
         activities.onResumed { applyWindow(it) }
+        // Register battery and connectivity listeners off the main thread so cold launch never stalls on system IPC.
+        Executors.newSingleThreadExecutor { Thread(it, "bm-device") }.also { exec ->
+            exec.execute {
+                val receiver = object : BroadcastReceiver() {
+                    override fun onReceive(c: Context, intent: Intent) = updateBattery(intent)
+                }
+                runCatching {
+                    ContextCompat.registerReceiver(
+                        context, receiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED), ContextCompat.RECEIVER_NOT_EXPORTED,
+                    )?.let(::updateBattery)
+                }
+                runCatching {
+                    val cm = context.getSystemService(ConnectivityManager::class.java)
+                    _online.value = cm.activeNetwork?.let(cm::getNetworkCapabilities)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
+                    cm.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
+                        // The default network is another one now (or back): sockets on the old one may be dead.
+                        override fun onAvailable(network: Network) {
+                            _online.value = true
+                            _networkChanges.update { it + 1 }
+                        }
+                        override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
+                            _online.value = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                        }
+                        override fun onLost(network: Network) {
+                            _online.value = false
+                            _networkChanges.update { it + 1 }
+                        }
+                    })
+                }
+                exec.shutdown()
+            }
+        }
     }
 
     private fun updateBattery(intent: Intent) {
@@ -98,8 +106,11 @@ class AndroidDevice(
 
     private fun applyWindow(activity: Activity) {
         val window = activity.window
-        if (screenOn) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        val hasKeepScreenOn = (window.attributes.flags and WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) != 0
+        if (screenOn != hasKeepScreenOn) {
+            if (screenOn) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
         val attrs = window.attributes
         val target = brightness?.coerceIn(DIM_BRIGHTNESS, 1f) ?: WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
         if (attrs.screenBrightness != target) {

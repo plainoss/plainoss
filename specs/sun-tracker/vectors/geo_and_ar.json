@@ -1,0 +1,229 @@
+{
+  "tzMapRelease": "2026f",
+  "tzMapZoneCount": 418,
+  "tzLookups": [
+    {
+      "lat": 47.61,
+      "lon": -122.33,
+      "land": "America/Los_Angeles",
+      "zone": "America/Los_Angeles"
+    },
+    {
+      "lat": 32.78,
+      "lon": -96.8,
+      "land": "America/Chicago",
+      "zone": "America/Chicago"
+    },
+    {
+      "lat": 33.45,
+      "lon": -112.07,
+      "land": "America/Phoenix",
+      "zone": "America/Phoenix"
+    },
+    {
+      "lat": -31.95,
+      "lon": 141.47,
+      "land": "Australia/Broken_Hill",
+      "zone": "Australia/Broken_Hill"
+    },
+    {
+      "lat": 48.1374,
+      "lon": 11.5755,
+      "land": "Europe/Berlin",
+      "zone": "Europe/Berlin"
+    },
+    {
+      "lat": -33.8568,
+      "lon": 151.2153,
+      "land": "Australia/Sydney",
+      "zone": "Australia/Sydney"
+    },
+    {
+      "lat": 27.72,
+      "lon": 85.32,
+      "land": "Asia/Kathmandu",
+      "zone": "Asia/Kathmandu"
+    },
+    { "lat": 0.0, "lon": -30.0, "land": null, "zone": "Etc/GMT+2" },
+    { "lat": -35.0, "lon": -125.0, "land": null, "zone": "Etc/GMT+8" },
+    {
+      "lat": -40.0,
+      "lon": 172.0,
+      "land": "Pacific/Auckland",
+      "zone": "Pacific/Auckland"
+    },
+    { "lat": 90.0, "lon": 0.0, "land": null, "zone": "Etc/GMT" },
+    {
+      "lat": -90.0,
+      "lon": 0.0,
+      "land": "Antarctica/McMurdo",
+      "zone": "Antarctica/McMurdo"
+    },
+    {
+      "lat": 0.0,
+      "lon": 180.0,
+      "land": "Pacific/Tarawa",
+      "zone": "Pacific/Tarawa"
+    },
+    { "lat": 0.0, "lon": -180.0, "land": null, "zone": "Etc/GMT+12" }
+  ],
+  "declination": [
+    {
+      "lat": 48.1374,
+      "lon": 11.5755,
+      "decimalYear": 2026.5,
+      "declination": 4.3282429147
+    },
+    {
+      "lat": 40.7128,
+      "lon": -74.006,
+      "decimalYear": 2026.0,
+      "declination": -12.4942683688
+    },
+    {
+      "lat": -33.8568,
+      "lon": 151.2153,
+      "decimalYear": 2027.25,
+      "declination": 12.8340201792
+    },
+    {
+      "lat": 69.6492,
+      "lon": 18.9553,
+      "decimalYear": 2025.0,
+      "declination": 10.7906239275
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "decimalYear": 2028.5,
+      "declination": -3.5836353161
+    }
+  ],
+  "geoMath": {
+    "distanceMeters": 908612.8000444606,
+    "destinationLat": 48.1055943857,
+    "destinationLon": 11.6231155844
+  },
+  "skyPalette": [
+    {
+      "altitude": -90.0,
+      "zenith": 4278519567,
+      "horizon": 4278915106,
+      "glow": 4279902272,
+      "starAlpha": 1.0,
+      "isDark": true
+    },
+    {
+      "altitude": -15.0,
+      "zenith": 4278783524,
+      "horizon": 4280034635,
+      "glow": 4281810030,
+      "starAlpha": 0.85,
+      "isDark": true
+    },
+    {
+      "altitude": -9.0,
+      "zenith": 4279245633,
+      "horizon": 4282074492,
+      "glow": 4286407569,
+      "starAlpha": 0.475,
+      "isDark": true
+    },
+    {
+      "altitude": -5.0,
+      "zenith": 4279773789,
+      "horizon": 4284836261,
+      "glow": 4291529357,
+      "starAlpha": 0.165,
+      "isDark": true
+    },
+    {
+      "altitude": -2.0,
+      "zenith": 4280631162,
+      "horizon": 4289891733,
+      "glow": 4294092405,
+      "starAlpha": 0.04,
+      "isDark": true
+    },
+    {
+      "altitude": 0.0,
+      "zenith": 4281158796,
+      "horizon": 4293501562,
+      "glow": 4294947435,
+      "starAlpha": 0.0,
+      "isDark": true
+    },
+    {
+      "altitude": 2.0,
+      "zenith": 4281489305,
+      "horizon": 4293766785,
+      "glow": 4294950005,
+      "starAlpha": 0.0,
+      "isDark": false
+    },
+    {
+      "altitude": 10.0,
+      "zenith": 4282217661,
+      "horizon": 4292463802,
+      "glow": 4294958758,
+      "starAlpha": 0.0,
+      "isDark": false
+    },
+    {
+      "altitude": 45.0,
+      "zenith": 4281956294,
+      "horizon": 4289843694,
+      "glow": 4294964952,
+      "starAlpha": 0.0,
+      "isDark": false
+    },
+    {
+      "altitude": 90.0,
+      "zenith": 4281298884,
+      "horizon": 4289318383,
+      "glow": 4294967280,
+      "starAlpha": 0.0,
+      "isDark": false
+    }
+  ],
+  "arAndMap": {
+    "projected": { "x": 382.8873552224, "y": 297.1877385348, "inFront": true },
+    "directionAngle": 91.8358233114,
+    "horizon": {
+      "pointU": -43.7881620764,
+      "pointV": 248.3350074984,
+      "skyU": 0.1736481777,
+      "skyV": -0.984807753
+    },
+    "edgeArrow": {
+      "x": 360.0,
+      "y": 405.128340903,
+      "angle": 91.8358233114,
+      "turn": "Right"
+    },
+    "cameraFovPortrait": 66.7556640729,
+    "cameraFovLandscape": 33.8639244689,
+    "headingOffset": 10.0,
+    "zoomForLength": 19.5471769742,
+    "clip": { "ax": 0.0, "ay": 75.0, "bx": 50.0, "by": 100.0 },
+    "sideElevation": {
+      "groundY": 73.5999984741,
+      "poleTopY": 31.936000824,
+      "shadowTipX": 105.5999984741,
+      "clipped": true
+    },
+    "poleSlider": {
+      "toSlider10m": 0.5406910777,
+      "fromSlider05Meters": 7.1,
+      "fromSlider05Feet": 7.0104
+    }
+  },
+  "stateAndCodec": {
+    "encodedPlace": "Munich Center\tBavaria Germany\t48.1374\t11.5755\tEurope/Berlin",
+    "decodedName": "Munich Center",
+    "decodedDetail": "Bavaria Germany",
+    "decodedKey": "481374,115755",
+    "selectPlacePreservedLocalEpochMillis": 1782057600000,
+    "selectDatePreservedLocalEpochMillis": 1797850800000
+  }
+}

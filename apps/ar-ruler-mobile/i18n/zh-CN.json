@@ -1,0 +1,229 @@
+{
+  "locale": "zh-CN",
+  "entries": {
+    "app_name": "AR Ruler",
+    "CFBundleDisplayName": "AR Ruler",
+    "NSCameraUsageDescription": "允许访问相机，即可在真实平面上放置测量点。相机画面始终保留在此设备上。",
+    "NSPhotoLibraryAddUsageDescription": "当你选择“存储图像”时，将测量照片存入照片图库。",
+    "ar_status_starting": "正在启动相机…",
+    "ar_status_updating": "正在更新测量结果…",
+    "ar_status_permission_needed": "需要相机权限才能进行 AR 测量。",
+    "ar_status_checking_support": {
+      "android": "正在检查 AR 支持…"
+    },
+    "ar_status_install_services": {
+      "android": "请安装 Google Play Services for AR 以开始测量。"
+    },
+    "ar_status_find_surface": "缓慢移动手机以寻找平面。",
+    "ar_status_anchor_lost": "已无法追踪一个已放置的点。请移回该点附近，或撤销该点。",
+    "ar_status_aim_textured": "请对准有纹理的表面并缓慢移动。",
+    "ar_status_point_selected": "已选择第 %1$s 个点 · 对准后点按“移动”",
+    "ar_status_surface_found": "已找到平面 · 点按 + 放置点",
+    "ar_error_unsupported": {
+      "android": "此设备不支持 ARCore。你仍可以浏览示例测量。"
+    },
+    "ar_error_unsupported_arkit": {
+      "ios": "此设备不支持 ARKit 世界跟踪，因此无法使用相机测量。"
+    },
+    "ar_error_check_failed": {
+      "android": "无法检查 AR 支持。请检查网络连接后重试。"
+    },
+    "ar_error_install_declined": {
+      "android": "需要 Google Play Services for AR。点按“重试”进行安装。"
+    },
+    "ar_error_install_update": {
+      "android": "请安装或更新 Google Play Services for AR，然后重试。"
+    },
+    "ar_error_app_too_old": {
+      "android": "此应用需要更新才能与 Google Play Services for AR 配合使用。"
+    },
+    "ar_error_camera_unavailable": "相机不可用。请关闭其他相机应用，然后点按“重试”。",
+    "ar_error_camera_disabled": {
+      "android": "相机权限已关闭。请在 Android 设置中允许访问相机，然后重试。"
+    },
+    "ar_error_start_failed": "无法启动 AR。点按“重试”再试一次。",
+    "ar_error_display_failed": "无法初始化相机画面。点按“重试”再试一次。",
+    "ar_error_tracking_unrecoverable": "追踪无法恢复。点按“重试”开始新的测量。",
+    "ar_error_tracking_interrupted": "AR 追踪已中断。点按“重试”开始新的测量。",
+    "ar_place_wait_tracking": "请等待追踪恢复后再放置点。",
+    "ar_place_no_surface": "这里还没有识别到平面。请缓慢移动后重试。",
+    "ar_place_surface_lost": "该平面已脱离追踪。请保持手机稳定后重试。",
+    "ar_place_limit_reached": "AR 已达到点数上限。请保存此测量，然后清空。",
+    "ar_place_surface_changed": "平面已发生变化。请保持手机稳定后重试。",
+    "ar_place_max_points": "此测量已有 %1$s 个点。请先保存，再开始新的测量。",
+    "ar_tracking_light": "光线不足。请确认已开启相机权限。",
+    "ar_tracking_motion": "请更缓慢地移动手机。",
+    "ar_tracking_features": "请对准纹理或细节更丰富的表面。",
+    "ar_tracking_camera_busy": "另一个应用正在使用相机。返回此处即可继续。",
+    "ar_tracking_bad_state": "追踪已丢失。点按“重试”重新启动 AR。",
+    "ar_camera_description": "实时 AR 相机画面",
+    "common_cancel": "取消",
+    "common_copy": "复制",
+    "common_ok": "确定",
+    "common_done": "完成",
+    "common_more_actions": "更多操作",
+    "mode_distance": "距离",
+    "mode_path": "路径",
+    "mode_area": "面积",
+    "mode_angle": "角度",
+    "unit_meters": "米",
+    "unit_centimeters": "厘米",
+    "unit_millimeters": "毫米",
+    "unit_inches": "英寸",
+    "unit_feet": "英尺",
+    "unit_yards": "码",
+    "unit_degrees": "度 °",
+    "unit_radians": "弧度",
+    "unit_sheet_title": "测量单位",
+    "unit_sheet_subtitle": "你的选择会被保存，下次继续使用。",
+    "main_history_description": "已保存的测量记录",
+    "main_settings_description": "设置和帮助",
+    "main_status_camera_needed": "需要相机权限",
+    "main_status_camera_unavailable": "相机不可用",
+    "main_status_tracking_paused": "追踪已暂停",
+    "main_status_surface_found": "已找到平面",
+    "main_status_finding_surface": "正在寻找平面",
+    "camera_unavailable_title": "相机 AR 不可用",
+    "camera_permission_title": "用相机进行测量",
+    "camera_permission_body": "允许访问相机，即可在真实平面上放置测量点。相机画面始终保留在此设备上。",
+    "camera_retry": "重试",
+    "camera_allow": "允许使用相机",
+    "camera_open_settings": "打开应用设置",
+    "measure_details_expanded": "已展开",
+    "measure_details_collapsed": "已收起",
+    "measure_details_collapse": "收起测量详情",
+    "measure_details_expand": "展开测量详情",
+    "measure_header_preview": "%1$s · 预览",
+    "measure_header_area_closed": "面积 · 已闭合",
+    "measure_header_area_drawing": "面积 · 绘制中",
+    "measure_header_path_total": "路径 · 总长",
+    "measure_header_collapsed": "%1$s · 详情 ▾",
+    "measure_header_expanded": "%1$s · 收起详情 ▴",
+    "measure_distance_count": {
+      "other": "%1$s 段距离"
+    },
+    "measure_close_area": "闭合区域",
+    "measure_save": "保存",
+    "measure_hint_move": "对准新位置，然后点按“移动”",
+    "measure_hint_close_area": "点按第一个点或“闭合区域”即可完成",
+    "measure_hint_area_min": "至少放置 3 个角点才能闭合区域",
+    "measure_point_count": {
+      "other": "%1$s 个点"
+    },
+    "measure_copy_description": "复制测量结果",
+    "measure_area_closed_detail": "区域已闭合 · 按 + 开始新的区域",
+    "measure_with_next_point": "加上下一个点  %1$s",
+    "measure_perimeter": "周长  %1$s",
+    "measure_perimeter_placed": "已放置部分的周长  %1$s",
+    "measure_segment_count": {
+      "other": "%1$s 段相连线段"
+    },
+    "measure_angle_vertex_hint": "第二个点为顶点",
+    "measure_segment_row": "%1$s–%2$s  %3$s",
+    "measure_segment_label": "%1$s–%2$s：%3$s",
+    "measure_move_point_label": "移动点",
+    "measure_move_point_description": "移动第 %1$s 个点",
+    "measure_reopen_area": "取消闭合区域",
+    "measure_reopen": "重新打开",
+    "measure_undo_description": "撤销上一个点",
+    "measure_undo": "撤销",
+    "measure_move_to_target": "将所选点移到准星处",
+    "measure_new_area_at_target": "在准星处开始新的区域",
+    "measure_place_at_target": "在准星处放置点",
+    "measure_move": "移动",
+    "measure_clear_description": "清空测量",
+    "measure_clear": "清空",
+    "measure_cleared": "已清除",
+    "measure_notice_paused_ready": "追踪已暂停 · 正在显示上次的测量结果",
+    "measure_notice_paused_aim": "追踪已暂停 · 请重新对准测量点",
+    "measure_notice_outside_view": "线段超出画面 · 请重新对准你的测量点",
+    "measure_notice_behind_controls": "线段被控件遮挡 · 请重新对准你的测量点",
+    "measure_notice_overlap": "这些点重叠了 · 请移动其中一个点",
+    "measure_notice_edge_on": "向侧面移动即可看到测量线",
+    "measure_guide_move_point": "移动第 %1$s 个点：对准后点按“移动”",
+    "measure_guide_area_closed": "区域已闭合 · 可以保存，或按 + 开始新的区域",
+    "measure_guide_find_surface": "在有纹理的表面上缓慢移动手机",
+    "measure_guide_distances_done": "保存所有距离，或按 + 再测一段",
+    "measure_guide_distance_end": "放置第 %1$s 段距离的终点",
+    "measure_guide_ready": "测量完成。可以保存，或开始新的测量。",
+    "measure_guide_start": "对准起点，然后按 +",
+    "measure_guide_angle_vertex": "放置角的顶点",
+    "measure_guide_angle_arm": "放置第二条边的终点",
+    "measure_guide_area_corner": "在同一平面上放置下一个角点",
+    "measure_guide_next": "对准下一个点，然后按 +",
+    "measure_default_name": "AR 测量",
+    "measure_saved": "已保存 %1$s",
+    "measure_save_failed": "无法保存测量结果和照片。请保持手机稳定后重试。",
+    "measure_saving": "正在保存…",
+    "measure_photo_path_total": "路径总长：%1$s",
+    "measure_photo_summary": "%1$s：%2$s",
+    "history_title": "已保存的测量记录",
+    "history_subtitle_no_limit": "保存在此设备上 · %1$s · 请在设置中选择上限",
+    "history_subtitle": "保存在此设备上 · %1$s/%2$s",
+    "history_empty_title": "暂无已保存的测量",
+    "history_empty_body": "保存测量后，就能在这里找到它。",
+    "history_share_all": "全部分享",
+    "history_copy_all": "全部复制",
+    "history_clear": "清空历史记录",
+    "history_open_photo": "打开测量照片",
+    "history_rename": "重命名",
+    "history_rename_title": "重命名测量记录",
+    "history_rename_label": "名称",
+    "history_rename_save": "保存",
+    "history_record_summary": {
+      "other": "%1$s · %2$s 个点"
+    },
+    "history_delete_description": "删除 %1$s",
+    "history_photo_description": "%1$s：%2$s",
+    "history_photo_unavailable": "照片不可用",
+    "history_no_photo": "未保存照片",
+    "history_photo_subtitle": "%1$s · %2$s",
+    "history_close_photo": "关闭照片",
+    "history_clear_title": "要清空已保存的测量记录吗？",
+    "history_clear_body": {
+      "other": "这会从此设备上删除 %1$s 条已保存的测量记录及其照片。"
+    },
+    "history_update_failed": "无法更新历史记录。请重试。",
+    "history_choose_limit_first": "保存前请先选择历史记录上限",
+    "share_copied": "已复制到剪贴板",
+    "share_clip_label": "AR Ruler 测量结果",
+    "share_text_chooser": "分享测量结果",
+    "share_photo_chooser": "分享测量照片",
+    "share_photo": "分享照片",
+    "share_text": "分享文字",
+    "share_record_text": "%1$s：%2$s（%3$s）",
+    "share_photo_text": "%1$s · %2$s：%3$s",
+    "share_photo_clip_label": "测量照片",
+    "share_photo_error_title": "无法分享照片",
+    "share_photo_error_body": "照片不可用或无法准备。你仍可以用文字形式分享测量结果。",
+    "settings_title": "设置",
+    "settings_subtitle": "简单的工具，没有多余的东西。",
+    "settings_arcore_notice": {
+      "android": "相机测量使用由 Google 提供的 Google Play Services for AR (ARCore)。该服务受 Google 隐私政策约束。"
+    },
+    "settings_google_privacy": {
+      "android": "Google 隐私政策"
+    },
+    "settings_app_privacy": "AR Ruler 隐私政策",
+    "settings_history_limit": "历史记录上限",
+    "settings_history_limit_choose": {
+      "other": "你已保存 %1$s 条测量记录。请先选择上限，再继续保存。"
+    },
+    "settings_history_limit_body": {
+      "other": "保留最近 %1$s 条测量记录及其照片。存满后会删除较早的记录。"
+    },
+    "settings_limit_confirm_title": {
+      "other": "只保留最近 %1$s 条测量记录？"
+    },
+    "settings_limit_confirm_body": {
+      "other": "这会删除 %1$s 条较早的测量记录及其照片。"
+    },
+    "settings_limit_confirm_action": "删除较早的测量",
+    "settings_angle_units": "角度单位",
+    "settings_guidance_title": "使用小贴士",
+    "settings_guidance_body": {
+      "android": "在光线充足、有纹理的地面、桌面或墙面上缓慢移动手机。准星变绿后，对准起点并按 +。移到下一个点，重复操作。\n\n“距离”以两点为一组：完成一段距离后，按两次 + 即可再添加一段，而不会清空第一段。“保存”会把所有已完成的距离一起保存在一张照片中。保存前，请完成当前这一组，或用“撤销”删除它的起点。“路径”会添加相连的线段，每段都标有长度；结果面板显示总长。测量“面积”时，在同一个平面上按顺序放置至少三个角点，然后点按第一个点或“闭合区域”。填充的形状保持半透明，方便你看清表面。闭合后按 + 可开始新的区域。“角度”使用三个点，第二个点为顶点。\n\n点按已放置的点，或点按“移动点”中对应的编号，即可选中该点。对准新位置后点按“移动”。点按“取消”或再次点按所选点即可取消。对于已闭合的区域，“撤销”会先取消闭合，再删除角点；否则会删除最后一个点。“清空”可重新开始。“保存”会将测量结果存入历史记录。更改单位只会改变显示方式，不会改变你的点。\n\nAR 只能提供估算值。反光或缺乏纹理的表面以及追踪丢失都可能降低精度。\n\n所有测量结果都保留在你的设备上。没有账号、广告或分析。历史记录默认保留最近 20 条；你可以在设置中选择更大的上限。保存相机测量时，还会在此设备上保存一张带测量标注的照片。在历史记录或放大视图中点按“分享照片”，会通过 Android 的分享功能发送带标注的已保存照片。“分享文字”则只发送测量结果。删除记录或清空历史记录即可删除其照片。",
+      "ios": "在光线充足、有纹理的地面、桌面或墙面上缓慢移动手机。准星变绿后，对准起点并按 +。移到下一个点，重复操作。\n\n“距离”以两点为一组：完成一段距离后，按两次 + 即可再添加一段，而不会清空第一段。“保存”会把所有已完成的距离一起保存在一张照片中。保存前，请完成当前这一组，或用“撤销”删除它的起点。“路径”会添加相连的线段，每段都标有长度；结果面板显示总长。测量“面积”时，在同一个平面上按顺序放置至少三个角点，然后点按第一个点或“闭合区域”。填充的形状保持半透明，方便你看清表面。闭合后按 + 可开始新的区域。“角度”使用三个点，第二个点为顶点。\n\n点按已放置的点，或点按“移动点”中对应的编号，即可选中该点。对准新位置后点按“移动”。点按“取消”或再次点按所选点即可取消。对于已闭合的区域，“撤销”会先取消闭合，再删除角点；否则会删除最后一个点。“清空”可重新开始。“保存”会将测量结果存入历史记录。更改单位只会改变显示方式，不会改变你的点。\n\nAR 只能提供估算值。反光或缺乏纹理的表面以及追踪丢失都可能降低精度。\n\n所有测量结果都保留在你的设备上。没有账号、广告或分析。历史记录默认保留最近 20 条；你可以在设置中选择更大的上限。保存相机测量时，还会在此设备上保存一张带测量标注的照片。在历史记录或放大视图中点按“分享照片”，会通过 iOS 的分享功能发送带标注的已保存照片。“分享文字”则只发送测量结果。删除记录或清空历史记录即可删除其照片。"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "locale": "pt-BR",
+  "entries": {
+    "NSMicrophoneUsageDescription": {
+      "ios": "O celular do bebê escuta seu bebê para poder alertar você. No celular dos pais, o microfone só é usado enquanto você segura “Falar”."
+    },
+    "NSCameraUsageDescription": {
+      "ios": "A câmera escaneia o QR code de pareamento e, no celular do bebê, mostra seu bebê enquanto um responsável assiste."
+    },
+    "NSLocalNetworkUsageDescription": {
+      "ios": "O Baby Monitor conecta os dois celulares diretamente quando estão na mesma rede Wi‑Fi."
+    }
+  }
+}

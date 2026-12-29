@@ -47,7 +47,13 @@ class AndroidTonePlayer(override val sampleRate: Int = 48000) : TonePlayer {
 
     @Synchronized
     override fun stop() {
-        track?.let { runCatching { it.stop() }; it.release() }
+        track?.let {
+            try {
+                it.stop()
+            } catch (_: IllegalStateException) {
+            }
+            it.release()
+        }
         track = null
     }
 }

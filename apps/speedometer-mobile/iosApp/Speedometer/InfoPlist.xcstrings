@@ -1,0 +1,266 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPS measures your speed while Speedometer is open. Your location never leaves this phone."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يقيس GPS سرعتك أثناء فتح Speedometer. لا يغادر موقعك هذا الهاتف أبدًا."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer খোলা থাকার সময় GPS আপনার গতি মাপে। আপনার অবস্থান কখনো এই ফোন থেকে বাইরে যায় না।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPS misst dein Tempo, während Speedometer geöffnet ist. Dein Standort verlässt nie dieses Handy."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El GPS mide tu velocidad mientras Speedometer está abierto. Tu ubicación nunca sale de este teléfono."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le GPS mesure votre vitesse lorsque Speedometer est ouvert. Votre position ne quitte jamais ce téléphone."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer खुला रहने के दौरान GPS आपकी स्पीड मापता है। आपकी जगह कभी इस फ़ोन से बाहर नहीं जाती।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPS mengukur kecepatan Anda saat Speedometer dibuka. Lokasi Anda tidak pernah keluar dari ponsel ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il GPS misura la tua velocità mentre Speedometer è aperto. La tua posizione non lascia mai questo telefono."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer を開いている間、GPS で速度を計測します。位置情報がこのスマホの外に出ることはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer가 열려 있는 동안 GPS로 속도를 측정합니다. 위치는 이 휴대전화 밖으로 나가지 않습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer उघडे असताना GPS तुमचा वेग मोजते. तुमचे स्थान कधीही या फोनबाहेर जात नाही."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O GPS mede sua velocidade enquanto o Speedometer está aberto. Sua localização nunca sai deste celular."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPS измеряет вашу скорость, пока открыт Speedometer. Ваше местоположение никогда не покидает этот телефон."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer திறந்திருக்கும்போது GPS உங்கள் வேகத்தை அளவிடுகிறது. உங்கள் இருப்பிடம் இந்த மொபைலை விட்டு ஒருபோதும் வெளியேறாது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer తెరిచి ఉన్నప్పుడు GPS మీ వేగాన్ని కొలుస్తుంది. మీ స్థానం ఎప్పటికీ ఈ ఫోన్ నుండి బయటకు వెళ్లదు."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer açıkken GPS hızınızı ölçer. Konumunuz bu telefondan asla çıkmaz."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speedometer کھلا ہونے کے دوران GPS آپ کی رفتار ناپتا ہے۔ آپ کا مقام کبھی اس فون سے باہر نہیں جاتا۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPS đo tốc độ của bạn khi Speedometer đang mở. Vị trí của bạn không bao giờ rời khỏi điện thoại này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Speedometer 打开期间，GPS 会测量您的速度。您的位置永远不会离开这部手机。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Speedometer 開啟期間，GPS 會測量你的速度。你的位置永遠不會離開這支手機。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,526 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Tracker"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AR view draws the sun's path over the camera image. Nothing is recorded or saved."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يرسم عرض الواقع المعزز مسار الشمس فوق صورة الكاميرا. لا يتم تسجيل أي شيء أو حفظه."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR ভিউ ক্যামেরার ছবির ওপর সূর্যের পথ এঁকে দেখায়। কিছুই রেকর্ড বা সংরক্ষণ করা হয় না।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die AR-Ansicht zeichnet den Sonnenverlauf über das Kamerabild. Nichts wird aufgenommen oder gespeichert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La vista de RA dibuja la trayectoria del sol sobre la imagen de la cámara. No se graba ni se guarda nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La vue RA trace la course du soleil sur l'image de la caméra. Rien n'est enregistré ni sauvegardé."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR दृश्य कैमरे की छवि पर सूर्य का पथ दिखाता है। कुछ भी रिकॉर्ड या सहेजा नहीं जाता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilan AR menggambar lintasan matahari di atas gambar kamera. Tidak ada yang direkam atau disimpan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La vista AR disegna il percorso del sole sull'immagine della fotocamera. Non viene registrato né salvato nulla."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR ビューはカメラ映像の上に太陽の軌道を描画します。映像の録画や保存は一切行われません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR 보기는 카메라 화면 위에 태양의 이동 경로를 표시합니다. 아무것도 녹화되거나 저장되지 않습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR दृश्य कॅमेऱ्याच्या प्रतिमेवर सूर्याचा मार्ग दाखवते. काहीही रेकॉर्ड किंवा जतन केले जात नाही."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A visualização em RA desenha o caminho do sol sobre a imagem da câmera. Nada é gravado ou salvo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR-режим рисует путь солнца поверх изображения с камеры. Ничего не записывается и не сохраняется."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR காட்சி கேமரா படத்தின் மேல் சூரியனின் பாதையை வரைகிறது. எதுவும் பதிவு செய்யப்படவோ சேமிக்கப்படவோ இல்லை."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR వీక్షణ కెమెరా చిత్రంపై సూర్యుని మార్గాన్ని చూపుతుంది. ఏదీ రికార్డ్ లేదా సేవ్ చేయబడదు."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR görünümü, kamera görüntüsünün üzerine güneşin yolunu çizer. Hiçbir şey kaydedilmez veya saklanmaz."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR منظر کیمرے کی تصویر پر سورج کا راستہ دکھاتا ہے۔ کچھ بھی ریکارڈ یا محفوظ نہیں کیا جاتا۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chế độ AR vẽ đường đi của mặt trời lên hình ảnh camera. Không có gì được ghi lại hoặc lưu trữ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR 视图会在相机画面上绘制太阳轨迹。不会录制或保存任何内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR 檢視會在相機畫面上繪製太陽軌跡。不會錄製或儲存任何內容。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your location is used to compute where the sun is for the place you are. It stays on this device."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُستخدم موقعك لحساب موضع الشمس في مكانك الحالي. ويبقى على هذا الجهاز."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনি যেখানে আছেন সেখানে সূর্য কোথায় আছে তা হিসাব করতে আপনার অবস্থান ব্যবহার করা হয়। এটি এই ডিভাইসেই থাকে।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Standort wird verwendet, um den Sonnenstand für deinen Ort zu berechnen. Er bleibt auf diesem Gerät."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu ubicación se usa para calcular dónde está el sol en el lugar donde te encuentras. Permanece en este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre position sert à calculer la position du soleil là où vous êtes. Elle reste sur cet appareil."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप जहाँ हैं, वहाँ सूर्य की स्थिति की गणना करने के लिए आपके स्थान का उपयोग किया जाता है। यह इसी डिवाइस पर रहता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokasi Anda digunakan untuk menghitung posisi matahari di tempat Anda berada. Data ini tetap di perangkat ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua posizione viene usata per calcolare dov'è il sole nel luogo in cui ti trovi. Resta su questo dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在地での太陽の位置を計算するために位置情報を使用します。位置情報はこの端末内にとどまります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 위치에서 태양의 위치를 계산하는 데 위치 정보가 사용됩니다. 위치는 이 기기에만 남습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुम्ही ज्या ठिकाणी आहात तेथे सूर्य कोठे आहे हे मोजण्यासाठी तुमचे स्थान वापरले जाते. ते या डिव्हाइसवरच राहते."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua localização é usada para calcular onde está o sol no lugar onde você está. Ela permanece neste dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваше местоположение используется для расчёта положения солнца там, где вы находитесь, и остаётся на этом устройстве."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நீங்கள் இருக்கும் இடத்திற்கான சூரியனின் நிலையைக் கணக்கிட உங்கள் இருப்பிடம் பயன்படுத்தப்படுகிறது. அது இந்த சாதனத்திலேயே இருக்கும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు ఉన్న ప్రదేశంలో సూర్యుడు ఎక్కడ ఉన్నాడో లెక్కించడానికి మీ లొకేషన్ ఉపయోగించబడుతుంది. అది ఈ పరికరంలోనే ఉంటుంది."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulunduğunuz yerdeki güneş konumunu hesaplamak için konumunuz kullanılır. Konumunuz bu cihazda kalır."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ جہاں ہیں وہاں سورج کی سمت جاننے کے لیے آپ کا مقام استعمال ہوتا ہے۔ یہ اسی ڈیوائس پر رہتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vị trí của bạn được dùng để tính vị trí mặt trời tại nơi bạn đang ở. Dữ liệu này luôn ở trên thiết bị này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您的位置用于计算您所在位置当前的太阳方位，并仅保留在此设备上。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系統會使用你的位置來計算你所在地的太陽方位，並僅保留在此裝置上。"
+          }
+        }
+      }
+    },
+    "NSMotionUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AR view uses the motion sensors to know where the phone is pointing."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم عرض الواقع المعزز مستشعرات الحركة لمعرفة الاتجاه الذي يشير إليه الهاتف."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ফোনটি কোন দিকে তাক করা আছে তা জানতে AR ভিউ মোশন সেন্সর ব্যবহার করে।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die AR-Ansicht nutzt die Bewegungssensoren, um zu erkennen, wohin das Handy zeigt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La vista de RA usa los sensores de movimiento para saber hacia dónde apunta el teléfono."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La vue RA utilise les capteurs de mouvement pour savoir où le téléphone est orienté."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोन किस दिशा में है यह जानने के लिए AR दृश्य मोशन सेंसर का उपयोग करता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilan AR menggunakan sensor gerak untuk mengetahui ke mana ponsel diarahkan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La vista AR usa i sensori di movimento per sapere dove è puntato il telefono."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR ビューは、スマートフォンが向いている方向を把握するためにモーションセンサーを使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR 보기는 휴대전화가 향하는 방향을 파악하기 위해 모션 센서를 사용합니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फोन कोणत्या दिशेला धरला आहे हे समजण्यासाठी AR दृश्य मोशन सेन्सर्स वापरते."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A visualização em RA usa os sensores de movimento para saber para onde o celular está apontando."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR-режим использует датчики движения, чтобы определить, куда направлен телефон."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஃபோன் எந்தத் திசையை நோக்கியுள்ளது என்பதை அறிய AR காட்சி இயக்க உணரிகளைப் பயன்படுத்துகிறது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఫోన్ ఎటు వైపు చూస్తోందో తెలుసుకోవడానికి AR వీక్షణ మోషన్ సెన్సార్లను ఉపయోగిస్తుంది."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR görünümü, telefonun nereye doğrultulduğunu bilmek için hareket sensörlerini kullanır."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فون کس طرف اشارہ کر رہا ہے یہ جاننے کے لیے AR منظر موشن سینسرز استعمال کرتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chế độ AR sử dụng cảm biến chuyển động để biết điện thoại đang hướng về đâu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR 视图使用运动传感器来确定手机所指的方向。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR 檢視會使用動作感測器來判斷手機所指的方向。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

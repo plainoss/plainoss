@@ -47,7 +47,7 @@ export const APPS: PlainOssApp[] = [
       "Four modes: distance, multi-segment path, closed area, and 3-point angle.",
       "Saves measurements privately on-device with annotated camera photos.",
       "Switch between meters, centimeters, millimeters, inches, feet, and yards.",
-      "Shared Kotlin engine for mobile and a standalone TypeScript web app.",
+      "Dual-native Kotlin and Swift 6 mobile apps plus a standalone TypeScript web app.",
     ],
     screenshots: [
       {
@@ -179,7 +179,7 @@ export const APPS: PlainOssApp[] = [
     name: "Plain Tuner",
     tagline: "Guitar, bass, ukulele, and chromatic pitch tuner.",
     summary:
-      "Opens straight to a live listening tuner with dial, strobe, field, and trace meters. Pure Kotlin pitch engine with microphone-only access.",
+      "Opens straight to a live listening tuner with dial, strobe, field, and trace meters. Dual-native Kotlin and Swift 6 apps with microphone-only access.",
     icon: "/media/plain-tuner/icon.webp",
     stageBg: "#0e1314",
     stageAccent: "#3ee08f",

@@ -124,13 +124,21 @@ export class Renderer3D {
   private lastYaw: number | null = null;
   private lastPitch: number | null = null;
 
-  constructor(canvas: HTMLCanvasElement) {
+  constructor(canvas: HTMLCanvasElement, initialCamera?: CameraState) {
     this.canvas = canvas;
     const context = canvas.getContext("2d");
     if (!context) {
       throw new Error("Canvas 2D context not supported");
     }
     this.ctx = context;
+    if (initialCamera) {
+      this.camera = {
+        yaw: initialCamera.yaw,
+        pitch: initialCamera.pitch,
+        distance: initialCamera.distance,
+        target: { ...initialCamera.target },
+      };
+    }
     this.updateViewportCache();
     this.updateCameraCache();
   }
@@ -169,6 +177,31 @@ export class Renderer3D {
     this.canvas.height = Math.floor(this.viewportHeight * dpr);
     this.ctx.scale(dpr, dpr);
     this.fov = Math.max(this.viewportWidth, this.viewportHeight) * 0.9;
+  }
+
+  /**
+   * Centers and zooms the camera so a set of 3D points fits comfortably in view.
+   */
+  public fitPoints(points: Point3D[]): void {
+    if (points.length === 0) return;
+    const center = centroid3D(points);
+    let maxRadius = 1.0;
+    for (const p of points) {
+      const dx = p.x - center.x;
+      const dy = p.y - center.y;
+      const dz = p.z - center.z;
+      maxRadius = Math.max(maxRadius, Math.hypot(dx, dy, dz));
+    }
+    this.camera.target = { x: center.x, y: center.y, z: center.z };
+    const minDim = Math.max(
+      240,
+      Math.min(this.viewportWidth || 800, this.viewportHeight || 600),
+    );
+    const fovFactor = this.fov / minDim;
+    this.camera.distance = Math.max(
+      3.5,
+      Math.min(14, maxRadius * 2.5 * Math.max(1, fovFactor)),
+    );
   }
 
   /**
@@ -213,6 +246,53 @@ export class Renderer3D {
   }
 
   /**
+   * Computes camera origin in world space from target, distance, yaw, and pitch.
+   */
+  private getCameraOriginWorld(): Point3D {
+    const camOriginRel = {
+      x: 0,
+      y: -this.camera.distance * this.sinP,
+      z: -this.camera.distance * this.cosP,
+    };
+    const cosY_neg = this.cosY;
+    const sinY_neg = -this.sinY;
+    return {
+      x:
+        this.camera.target.x +
+        (camOriginRel.x * cosY_neg - camOriginRel.z * sinY_neg),
+      y: this.camera.target.y + camOriginRel.y,
+      z:
+        this.camera.target.z +
+        (camOriginRel.x * sinY_neg + camOriginRel.z * cosY_neg),
+    };
+  }
+
+  /**
+   * Finds the nearest projected measurement point handle in screen space.
+   */
+  public findHandleAtScreen(
+    points: Point3D[],
+    screenX: number,
+    screenY: number,
+    radiusPx: number = 18,
+  ): number | null {
+    let bestIdx: number | null = null;
+    let minDist = radiusPx;
+    for (let i = 0; i < points.length; i++) {
+      const pt = points[i];
+      if (!pt) continue;
+      const sp = this.project(pt);
+      if (!sp) continue;
+      const d = Math.hypot(sp.x - screenX, sp.y - screenY);
+      if (d <= minDist) {
+        minDist = d;
+        bestIdx = i;
+      }
+    }
+    return bestIdx;
+  }
+
+  /**
    * Raycasts a 2D screen point to the 3D ground plane (Y = planeY).
    */
   public unprojectGround(
@@ -248,23 +328,7 @@ export class Renderer3D {
     const rx2 = rCam.x * cosY_neg - rz1 * sinY_neg;
     const rz2 = rCam.x * sinY_neg + rz1 * cosY_neg;
 
-    // Camera origin in world space
-    const camOriginRel = {
-      x: 0,
-      y: -this.camera.distance * this.sinP,
-      z: -this.camera.distance * this.cosP,
-    };
-    const camOriginWorld = {
-      x:
-        this.camera.target.x +
-        (camOriginRel.x * cosY_neg - camOriginRel.z * sinY_neg),
-      y:
-        this.camera.target.y +
-        (camOriginRel.y * cosP_neg + camOriginRel.z * sinP_neg),
-      z:
-        this.camera.target.z +
-        (camOriginRel.x * sinY_neg + camOriginRel.z * cosY_neg),
-    };
+    const camOriginWorld = this.getCameraOriginWorld();
 
     if (Math.abs(ry1) < 0.0001) {
       return null;
@@ -318,22 +382,7 @@ export class Renderer3D {
     const dirY = ry1 / rayDirLen;
     const dirZ = rz2 / rayDirLen;
 
-    const camOriginRel = {
-      x: 0,
-      y: -this.camera.distance * this.sinP,
-      z: -this.camera.distance * this.cosP,
-    };
-    const camOriginWorld = {
-      x:
-        this.camera.target.x +
-        (camOriginRel.x * cosY_neg - camOriginRel.z * sinY_neg),
-      y:
-        this.camera.target.y +
-        (camOriginRel.y * cosP_neg + camOriginRel.z * sinP_neg),
-      z:
-        this.camera.target.z +
-        (camOriginRel.x * sinY_neg + camOriginRel.z * cosY_neg),
-    };
+    const camOriginWorld = this.getCameraOriginWorld();
 
     return {
       x: camOriginWorld.x + dirX * distanceMeters,
@@ -351,6 +400,8 @@ export class Renderer3D {
     mode: MeasurementMode,
     unit: DistanceUnit,
     angleUnit: AngleUnit,
+    hoveredHandleIndex: number | null = null,
+    draggedHandleIndex: number | null = null,
   ): void {
     // Refresh camera trigonometric factors & viewport cache once per frame
     this.updateCameraCache();
@@ -363,6 +414,10 @@ export class Renderer3D {
     const ctx = this.ctx;
 
     ctx.clearRect(0, 0, width, height);
+    if (this.theme.bg !== "transparent") {
+      ctx.fillStyle = this.theme.bg;
+      ctx.fillRect(0, 0, width, height);
+    }
 
     // Pre-project points once per frame to eliminate redundant matrix/trig projections across render passes
     const projectedPoints = points.map((p) => this.project(p));
@@ -384,7 +439,13 @@ export class Renderer3D {
     }
 
     // 5. Draw 3D point markers
-    this.renderPoints(points, projectedPoints, hoverPoint);
+    this.renderPoints(
+      points,
+      projectedPoints,
+      hoverPoint,
+      hoveredHandleIndex,
+      draggedHandleIndex,
+    );
   }
 
   private renderGrid(): void {
@@ -541,8 +602,14 @@ export class Renderer3D {
       }
     }
 
-    // Guide line to hover/crosshair point
-    if (hoverPoint && points.length > 0) {
+    // Guide line to hover/crosshair point when more points can be placed
+    const canPlaceNext =
+      mode === "path" ||
+      mode === "polygon" ||
+      (mode === "distance" && points.length < 2) ||
+      (mode === "angle" && points.length < 3);
+
+    if (canPlaceNext && hoverPoint && points.length > 0) {
       const pLast = points[points.length - 1];
       if (pLast) {
         const sLast = projectedPoints[projectedPoints.length - 1];
@@ -590,14 +657,14 @@ export class Renderer3D {
 
     if (!pA || !pB || !pC) return;
 
-    const angle = angleBetween3D(pA, pB, pC, angleUnit);
+    const angleDeg = angleBetween3D(pA, pB, pC, "deg");
     const sApex = this.project(pB);
 
     if (sApex) {
       this.drawBadge(
         sApex.x,
         sApex.y - 32,
-        formatAngle(angle, angleUnit),
+        formatAngle(angleDeg, angleUnit),
         "Angle",
       );
     }
@@ -607,6 +674,8 @@ export class Renderer3D {
     points: Point3D[],
     projectedPoints: ({ x: number; y: number; depth: number } | null)[],
     hoverPoint: Point3D | null,
+    hoveredHandleIndex: number | null,
+    draggedHandleIndex: number | null,
   ): void {
     const ctx = this.ctx;
 
@@ -616,14 +685,33 @@ export class Renderer3D {
 
       const isFirst = idx === 0;
       const isLast = idx === points.length - 1;
+      const isGrabbed = draggedHandleIndex === idx;
+      const isHovered = hoveredHandleIndex === idx;
+
+      if (isGrabbed || isHovered) {
+        ctx.strokeStyle = this.theme.pointActive;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 13, 0, Math.PI * 2);
+        ctx.stroke();
+      }
 
       // Outer glow/ring
-      ctx.fillStyle = isLast ? this.theme.pointActive : this.theme.pointFill;
+      ctx.fillStyle =
+        isGrabbed || isHovered || isLast
+          ? this.theme.pointActive
+          : this.theme.pointFill;
       ctx.strokeStyle = this.theme.pointStroke;
       ctx.lineWidth = 2.5;
 
       ctx.beginPath();
-      ctx.arc(sp.x, sp.y, isFirst || isLast ? 8 : 6, 0, Math.PI * 2);
+      ctx.arc(
+        sp.x,
+        sp.y,
+        isGrabbed || isHovered ? 9 : isFirst || isLast ? 8 : 6,
+        0,
+        Math.PI * 2,
+      );
       ctx.fill();
       ctx.stroke();
 

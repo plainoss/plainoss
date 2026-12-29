@@ -14,7 +14,7 @@ APPS = {
         "project": "apps/baby-monitor-mobile",
         "workflow": "publish-baby-monitor-internal.yml",
         "artifact": "baby-monitor-release",
-        "gradleChecks": ":shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest",
+        "gradleChecks": ":androidApp:testDebugUnitTest",
         "requiresArCore": False,
         # Explicitly allowlisted to catch transitive manifest drift (e.g. litert -> ai-delivery).
         "permissions": [
@@ -46,7 +46,7 @@ APPS = {
         "project": "apps/sun-tracker-mobile",
         "workflow": "publish-sun-tracker-internal.yml",
         "artifact": "sun-tracker-release",
-        "gradleChecks": ":shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest",
+        "gradleChecks": ":androidApp:testDebugUnitTest",
         "requiresArCore": False,
         # Explicitly allowlisted to catch transitive manifest drift.
         "permissions": [
@@ -67,7 +67,7 @@ APPS = {
         "project": "apps/ar-ruler-mobile",
         "workflow": "publish-ar-ruler-internal.yml",
         "artifact": "ar-ruler-release",
-        "gradleChecks": ":shared:jvmTest :ui:testAndroidHostTest",
+        "gradleChecks": ":androidApp:testDebugUnitTest",
         "requiresArCore": True,
         "permissions": ["android.permission.CAMERA"],
         "consoleApp": "4974369210017680707",
@@ -81,7 +81,7 @@ APPS = {
         "project": "apps/guitar-tuner-mobile",
         "workflow": "publish-guitar-tuner-internal.yml",
         "artifact": "guitar-tuner-release",
-        "gradleChecks": ":shared:jvmTest :ui:jvmTest :androidApp:testDebugUnitTest",
+        "gradleChecks": ":androidApp:testDebugUnitTest",
         "requiresArCore": False,
         # The privacy promise: microphone only, and no network access at all.
         "permissions": ["android.permission.RECORD_AUDIO"],
@@ -97,7 +97,7 @@ APPS = {
         "project": "apps/speedometer-mobile",
         "workflow": "publish-speedometer-internal.yml",
         "artifact": "speedometer-release",
-        "gradleChecks": ":shared:jvmTest :ui:testAndroidHostTest :androidApp:testDebugUnitTest",
+        "gradleChecks": ":androidApp:testDebugUnitTest",
         "requiresArCore": False,
         # The privacy promise: foreground location only, and no network access at all.
         "permissions": [
@@ -132,10 +132,11 @@ IOS = {
         "scheme": "BabyMonitor",
         "ascApp": None,
         "versionPrefix": "1.1",
-        "gradleFlags": "-Pbm.ios=true",
-        "embeddedFrameworks": ["WebRTC.framework"],
+        "gradleFlags": "",
+        "embeddedFrameworks": ["LiveKitWebRTC.framework"],
         "needsXcodegen": True,
         "preBuildScript": "iosApp/scripts/fetch-tflite.sh",
+        "pureSwift": True,
         "hasAppstoreListing": False,
     },
     "sun-tracker": {
@@ -150,6 +151,7 @@ IOS = {
         "embeddedFrameworks": [],
         "needsXcodegen": False,
         "preBuildScript": None,
+        "pureSwift": True,
     },
     "ar-ruler": {
         "bundleId": "app.plainoss.arruler",
@@ -163,19 +165,21 @@ IOS = {
         "embeddedFrameworks": [],
         "needsXcodegen": False,
         "preBuildScript": None,
+        "pureSwift": True,
     },
     "guitar-tuner": {
         "bundleId": "app.plainoss.tuner",
         "name": "Plain Tuner",
         "project": "apps/guitar-tuner-mobile",
-        "xcodeProject": "iosApp/iosApp.xcodeproj",
-        "scheme": "iosApp",
+        "xcodeProject": "iosApp/PlainTuner.xcodeproj",
+        "scheme": "PlainTuner",
         "ascApp": None,
         "versionPrefix": "1.0",
-        "gradleFlags": "-Ptuner.ios=true",
+        "gradleFlags": "",
         "embeddedFrameworks": [],
         "needsXcodegen": False,
         "preBuildScript": None,
+        "pureSwift": True,
     },
     "speedometer": {
         "bundleId": "app.plainoss.speedometer",
@@ -189,6 +193,7 @@ IOS = {
         "embeddedFrameworks": [],
         "needsXcodegen": False,
         "preBuildScript": None,
+        "pureSwift": True,
     },
 }
 

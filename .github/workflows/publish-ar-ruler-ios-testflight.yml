@@ -5,8 +5,9 @@ on:
     branches: [main]
     paths:
       - "apps/ar-ruler-mobile/**"
-      - "mobile-build-logic/**"
-      - "packages/kmp-foundation/**"
+      - "packages/ios-foundation/**"
+      - "specs/ar-ruler/**"
+      - "tools/i18n/**"
       - "tools/release/**"
       - ".github/workflows/publish-ar-ruler-ios-testflight.yml"
       - ".github/workflows/ios-testflight.yml"

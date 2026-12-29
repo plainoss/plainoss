@@ -57,6 +57,18 @@ class FindCrashesTest(unittest.TestCase):
         anr_debug = "12-24 18:00:01.000   500   600 E ActivityManager: ANR in app.plainoss.suntracker.debug"
         self.assertEqual(smoke.find_crashes(anr_debug, "app.plainoss.suntracker"), [])
 
+        wm_anr = (
+            "12-24 18:00:01.500   500   600 E WindowManager: "
+            "ANR in Window{6677319 u0 app.plainoss.babymonitor/app.plainoss.babymonitor.MainActivity}"
+        )
+        self.assertEqual(len(smoke.find_crashes(wm_anr, "app.plainoss.babymonitor")), 1)
+        self.assertEqual(smoke.find_crashes(wm_anr, "app.plainoss.baby"), [])
+        wm_anr_debug = (
+            "12-24 18:00:01.500   500   600 E WindowManager: "
+            "ANR in Window{6677319 u0 app.plainoss.babymonitor.debug/app.plainoss.babymonitor.MainActivity}"
+        )
+        self.assertEqual(smoke.find_crashes(wm_anr_debug, "app.plainoss.babymonitor"), [])
+
         native_log = "\n".join([
             "12-24 18:00:01.000  3333  3333 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR)",
             "12-24 18:00:01.050  3334  3334 F DEBUG   : *** *** *** *** *** *** *** ***",

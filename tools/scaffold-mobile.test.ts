@@ -27,7 +27,6 @@ function copyTemplateRoot(): string {
     "gradle.properties",
     "gradlew",
     "gradlew.bat",
-    "shared/build.gradle.kts",
     "androidApp/build.gradle.kts",
     "androidApp/proguard-rules.pro",
   ]) {
@@ -40,11 +39,6 @@ function copyTemplateRoot(): string {
   cpSync(
     path.join(repoRoot, "mobile-build-logic"),
     path.join(root, "mobile-build-logic"),
-    { recursive: true },
-  );
-  cpSync(
-    path.join(repoRoot, "packages/kmp-foundation"),
-    path.join(root, "packages/kmp-foundation"),
     { recursive: true },
   );
   return root;
@@ -67,7 +61,7 @@ test("validateMobileTemplate fails when shared Gradle references are missing", (
   }
 });
 
-test("scaffoldMobile wires mobile-build-logic and kmp-foundation without AR or :ui artifacts", () => {
+test("scaffoldMobile wires mobile-build-logic for Dual-Native :androidApp without AR artifacts", () => {
   const root = copyTemplateRoot();
   try {
     validateMobileTemplate(root);
@@ -96,27 +90,10 @@ test("scaffoldMobile wires mobile-build-logic and kmp-foundation without AR or :
       /from\(files\("\.\.\/\.\.\/mobile-build-logic\/gradle\/libs\.versions\.toml"\)\)/,
     );
     assert.match(settings, /rootProject\.name = "unit-converter-mobile"/);
-    assert.match(
-      settings,
-      /include\(":shared", ":androidApp", ":kmp-foundation"\)/,
-    );
-    assert.match(
-      settings,
-      /project\(":kmp-foundation"\)\.projectDir = file\("\.\.\/\.\.\/packages\/kmp-foundation"\)/,
-    );
+    assert.match(settings, /include\(":androidApp"\)/);
     assert.doesNotMatch(
       settings,
-      /:ui|:kmp-foundation-(ui|testing)|ar-ruler-mobile/,
-    );
-
-    const sharedBuild = readFileSync(
-      path.join(mobileDir, "shared/build.gradle.kts"),
-      "utf8",
-    );
-    assert.match(sharedBuild, /id\("plainoss\.kmp\.shared"\)/);
-    assert.match(
-      sharedBuild,
-      /namespace = "app\.plainoss\.unitconverter\.shared"/,
+      /:shared|:ui|:kmp-foundation|ar-ruler-mobile/,
     );
 
     const androidBuild = readFileSync(
@@ -129,10 +106,9 @@ test("scaffoldMobile wires mobile-build-logic and kmp-foundation without AR or :
       androidBuild,
       /applicationId = "app\.plainoss\.unitconverter"/,
     );
-    assert.match(androidBuild, /implementation\(project\(":shared"\)\)/);
     assert.doesNotMatch(
       androidBuild,
-      /project\(":ui"\)|arCore|google\.arcore|arruler|buildTypes/,
+      /project\(":(shared|ui)"\)|arCore|google\.arcore|arruler|buildTypes/,
     );
 
     const catalog = readFileSync(
@@ -149,14 +125,23 @@ test("scaffoldMobile wires mobile-build-logic and kmp-foundation without AR or :
       );
     }
 
-    const sharedSource = readFileSync(
+    const coreSource = readFileSync(
       path.join(
         mobileDir,
-        "shared/src/commonMain/kotlin/app/plainoss/unitconverter/core/UnitConverter.kt",
+        "androidApp/src/main/kotlin/app/plainoss/unitconverter/core/UnitConverter.kt",
       ),
       "utf8",
     );
-    assert.match(sharedSource, /fun computeUnitConverter\(input: Double\)/);
+    assert.match(coreSource, /fun computeUnitConverter\(input: Double\)/);
+
+    const coreTest = readFileSync(
+      path.join(
+        mobileDir,
+        "androidApp/src/test/kotlin/app/plainoss/unitconverter/core/UnitConverterTest.kt",
+      ),
+      "utf8",
+    );
+    assert.match(coreTest, /class UnitConverterTest/);
 
     const mainActivity = readFileSync(
       path.join(

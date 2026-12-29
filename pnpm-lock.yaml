@@ -62,6 +62,9 @@ importers:
       "@plainoss/tsconfig":
         specifier: workspace:*
         version: link:../../packages/tsconfig
+      "@playwright/test":
+        specifier: ^1.66.1
+        version: 1.66.1
       "@types/react":
         specifier: ^19.3.3
         version: 19.3.3
@@ -89,6 +92,9 @@ importers:
       "@plainoss/tsconfig":
         specifier: workspace:*
         version: link:../../packages/tsconfig
+      "@playwright/test":
+        specifier: ^1.66.1
+        version: 1.66.1
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -768,6 +774,14 @@ packages:
       {
         integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==,
       }
+
+  "@playwright/test@1.66.1":
+    resolution:
+      {
+        integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==,
+      }
+    engines: { node: ">=20" }
+    hasBin: true
 
   "@poppinss/colors@4.1.6":
     resolution:
@@ -1845,6 +1859,22 @@ packages:
       }
     engines: { node: ">=12" }
 
+  playwright-core@1.66.1:
+    resolution:
+      {
+        integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==,
+      }
+    engines: { node: ">=20" }
+    hasBin: true
+
+  playwright@1.66.1:
+    resolution:
+      {
+        integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==,
+      }
+    engines: { node: ">=20" }
+    hasBin: true
+
   postcss@8.5.34:
     resolution:
       {
@@ -2489,6 +2519,10 @@ snapshots:
 
   "@oxc-project/types@0.161.0": {}
 
+  "@playwright/test@1.66.1":
+    dependencies:
+      playwright: 1.66.1
+
   "@poppinss/colors@4.1.6":
     dependencies:
       kleur: 4.1.5
@@ -2982,6 +3016,12 @@ snapshots:
   picocolors@1.1.1: {}
 
   picomatch@4.0.7: {}
+
+  playwright-core@1.66.1: {}
+
+  playwright@1.66.1:
+    dependencies:
+      playwright-core: 1.66.1
 
   postcss@8.5.34:
     dependencies:

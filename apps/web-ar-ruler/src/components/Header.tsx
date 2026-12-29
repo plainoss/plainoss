@@ -3,18 +3,19 @@ import {
   Ruler,
   Camera,
   Square,
-  AlertTriangle,
+  Box,
   History,
   HelpCircle,
   Sun,
   Moon,
+  Monitor,
 } from "lucide-react";
-import { Theme } from "../hooks/useTheme";
+import { ThemePref } from "../hooks/useTheme";
 
 interface HeaderProps {
-  theme: Theme;
+  themePref: ThemePref;
   onToggleTheme: () => void;
-  isARSupported: boolean;
+  isARSupported: boolean | null;
   isARActive: boolean;
   onToggleAR: () => void;
   onOpenHelp: () => void;
@@ -22,8 +23,14 @@ interface HeaderProps {
   historyCount: number;
 }
 
+function themeButtonLabel(pref: ThemePref): string {
+  if (pref === "dark") return "Dark";
+  if (pref === "light") return "Light";
+  return "System";
+}
+
 export const Header: React.FC<HeaderProps> = ({
-  theme,
+  themePref,
   onToggleTheme,
   isARSupported,
   isARActive,
@@ -32,16 +39,21 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenHistory,
   historyCount,
 }) => {
+  const ThemeIcon =
+    themePref === "dark" ? Moon : themePref === "light" ? Sun : Monitor;
+
   return (
     <header className="app-header">
       <div className="header-brand">
         <div className="brand-logo" aria-hidden="true">
-          <Ruler size={22} strokeWidth={2.2} />
+          <Ruler size={20} strokeWidth={2.2} />
         </div>
-        <div>
+        <div className="brand-text">
           <h1 className="brand-title">AR Ruler</h1>
           <span className="brand-subtitle">
-            PlainOSS WebXR Spatial Measurement
+            {isARSupported
+              ? "WebXR & 3D Spatial Measurement"
+              : "Interactive 3D Measurement Sandbox"}
           </span>
         </div>
       </div>
@@ -49,6 +61,7 @@ export const Header: React.FC<HeaderProps> = ({
       <nav className="header-actions" aria-label="Main Navigation">
         {isARSupported ? (
           <button
+            type="button"
             className={`btn btn-ar ${isARActive ? "btn-ar-active" : ""}`}
             onClick={onToggleAR}
             title={
@@ -56,54 +69,58 @@ export const Header: React.FC<HeaderProps> = ({
             }
           >
             <span aria-hidden="true">
-              {isARActive ? <Square size={16} /> : <Camera size={16} />}
+              {isARActive ? <Square size={15} /> : <Camera size={15} />}
             </span>
             <span>{isARActive ? "Stop AR" : "Start AR"}</span>
           </button>
         ) : (
-          <button
-            className="btn btn-secondary btn-ar-unsupported"
-            disabled
-            title="WebXR Immersive AR is not supported on this browser/device. Requires Chrome on ARCore Android, Quest Browser, or WebXR headset."
+          <span
+            className="sandbox-status-chip"
+            title="WebXR Immersive-AR is unavailable on this browser; using interactive 3D Sandbox."
           >
-            <span aria-hidden="true">
-              <AlertTriangle size={16} />
-            </span>
-            <span>AR Not Supported</span>
-          </button>
+            <Box size={14} aria-hidden="true" />
+            <span>3D Sandbox</span>
+          </span>
         )}
 
         <button
+          type="button"
           className="btn btn-secondary btn-badge-wrapper"
           onClick={onOpenHistory}
-          aria-label="Measurement History"
+          aria-label={`Measurement History (${historyCount} saved)`}
           title="Measurement History"
         >
           <span aria-hidden="true">
             <History size={16} />
           </span>
-          <span>History</span>
+          <span className="btn-label-hide-xs">History</span>
           {historyCount > 0 && (
-            <span className="badge-count">{historyCount}</span>
+            <span className="badge-count" aria-hidden="true">
+              {historyCount}
+            </span>
           )}
         </button>
 
         <button
-          className="btn-icon"
+          type="button"
+          className="btn btn-secondary btn-icon-label"
           onClick={onOpenHelp}
           aria-label="Help and Shortcuts"
-          title="Help & Shortcuts"
+          title="Help & Shortcuts (?)"
         >
-          <HelpCircle size={18} />
+          <HelpCircle size={17} aria-hidden="true" />
+          <span className="sr-only">Help</span>
         </button>
 
         <button
-          className="btn-icon"
+          type="button"
+          className="btn btn-secondary btn-theme-toggle"
           onClick={onToggleTheme}
-          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-          title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          aria-label={`Theme: ${themeButtonLabel(themePref)}. Click to cycle theme`}
+          title={`Theme: ${themeButtonLabel(themePref)}`}
         >
-          {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+          <ThemeIcon size={16} aria-hidden="true" />
+          <span>{themeButtonLabel(themePref)}</span>
         </button>
       </nav>
     </header>

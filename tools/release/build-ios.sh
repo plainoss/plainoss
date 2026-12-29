@@ -36,7 +36,7 @@ xcode_project="$project/$(field xcodeProject)"  # relative to the app's project 
 scheme="$(field scheme)"
 needs_xcodegen="$(field needsXcodegen)"
 pre_build_script="$(field preBuildScript)"
-gradle_flags_raw="$(field gradleFlags)"
+pure_swift="$(field pureSwift)"
 embedded_frameworks_raw="$(field embeddedFrameworks)"
 [[ -d "$project" ]] || { echo "Missing $project" >&2; exit 1; }
 ios_dir="$(dirname "$xcode_project")"
@@ -58,13 +58,14 @@ output="$(cd "$output" && pwd)"
 work="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/build-ios.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 
-# 1. The app's iOS tests on the simulator (shared engine and shared Compose UI).
-gradle_args=(--no-daemon --no-configuration-cache)
-if [[ -n "$gradle_flags_raw" ]]; then
-  read -r -a extra_gradle_flags <<< "$gradle_flags_raw"
-  gradle_args+=("${extra_gradle_flags[@]}")
+# 1. Pure-Swift Dual-Native package tests.
+if [[ "$pure_swift" != true ]]; then
+  echo "Expected pureSwift=true for $RELEASE_APP in tools/release/apps.py" >&2
+  exit 1
 fi
-(cd "$project" && ./gradlew "${gradle_args[@]}" :shared:iosSimulatorArm64Test :ui:iosSimulatorArm64Test)
+if [[ -f "$ios_dir/Core/Package.swift" ]]; then
+  (cd "$ios_dir/Core" && swift test)
+fi
 
 # 2. Archive. Versions are build settings, so project.yml never changes per build.
 settings=(MARKETING_VERSION="$IOS_VERSION" CURRENT_PROJECT_VERSION="$IOS_BUILD_NUMBER")
@@ -130,8 +131,8 @@ fail() { echo "ipa check failed: $*" >&2; exit 1; }
 [[ "$(info ITSAppUsesNonExemptEncryption)" == false ]] || fail "ITSAppUsesNonExemptEncryption must be false"
 executable="$app/$(info CFBundleExecutable)"
 [[ "$(lipo -archs "$executable")" == arm64 ]] || fail "executable is not arm64-only: $(lipo -archs "$executable")"
-# The Kotlin UI is a static framework linked into the executable; the Swift runtime ships with
-# iOS 16+. Only frameworks listed in apps.py embeddedFrameworks may be embedded.
+# Pure-Swift Dual-Native apps link their packages statically into the executable (legacy apps may
+# also link a static framework). Only frameworks listed in apps.py embeddedFrameworks may be embedded.
 read -r -a allowed_frameworks <<< "$embedded_frameworks_raw"
 embedded="$(cd "$app" && find Frameworks PlugIns Extensions Watch -mindepth 1 -maxdepth 1 2>/dev/null | sort || true)"
 expected_embedded=""
@@ -156,6 +157,12 @@ if [[ -z "$unsigned" ]]; then
     fail "get-task-allow is set, so this is a development build"
 fi
 echo "Verified $bundle_id $IOS_VERSION ($IOS_BUILD_NUMBER)${unsigned:+, unsigned}"
+
+if [[ -n "${IOS_KEEP_ARCHIVE_DIR:-}" ]]; then
+  mkdir -p "$IOS_KEEP_ARCHIVE_DIR"
+  rm -rf "$IOS_KEEP_ARCHIVE_DIR/$scheme.xcarchive"
+  cp -R "$archive" "$IOS_KEEP_ARCHIVE_DIR/$scheme.xcarchive"
+fi
 
 if [[ -n "$unsigned" ]]; then
   echo "BUILD_IOS_UNSIGNED: tests, archive and ipa contents passed; signing, export and the release artifact were skipped."

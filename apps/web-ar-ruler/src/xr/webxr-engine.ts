@@ -7,8 +7,10 @@
 
 import {
   Point3D,
+  MeasurementMode,
+  AngleUnit,
   distance3D,
-  formatDistance,
+  evaluateMeasurement,
   DistanceUnit,
 } from "@plainoss/core";
 
@@ -78,6 +80,8 @@ export class WebXREngine {
   public reticlePosition: Point3D | null = null;
   public reticleMatrix: Float32Array | null = null;
   public unit: DistanceUnit = "m";
+  public angleUnit: AngleUnit = "deg";
+  public mode: MeasurementMode = "distance";
 
   // Room-Scale Surface Plane Tracking
   private detectedGroundY: number | null = null;
@@ -87,8 +91,31 @@ export class WebXREngine {
   public hoveredHandleIndex: number | null = null;
   public suppressTapUntil: number = 0;
 
+  private prefersReducedMotion: boolean;
+  private reducedMotionQuery: MediaQueryList | null = null;
+  private readonly handleReducedMotionChange = (
+    event: MediaQueryListEvent,
+  ): void => {
+    this.prefersReducedMotion = event.matches;
+  };
+
   constructor(canvas: HTMLCanvasElement, callbacks: XREngineCallbacks) {
     this.callbacks = callbacks;
+    if (
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function"
+    ) {
+      this.reducedMotionQuery = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      );
+      this.prefersReducedMotion = this.reducedMotionQuery.matches;
+      this.reducedMotionQuery.addEventListener?.(
+        "change",
+        this.handleReducedMotionChange,
+      );
+    } else {
+      this.prefersReducedMotion = false;
+    }
 
     const gl =
       canvas.getContext("webgl2", {
@@ -303,6 +330,7 @@ export class WebXREngine {
 
     let offset = 0;
     const buf = this.roomGridBuffer;
+    const prefersReducedMotion = this.prefersReducedMotion;
 
     for (let ix = -steps; ix <= steps; ix++) {
       for (let iz = -steps; iz <= steps; iz++) {
@@ -314,10 +342,11 @@ export class WebXREngine {
         const distFromCam = Math.hypot(dx, dz);
         if (distFromCam > maxRadius) continue;
 
-        // Bright, high-visibility radial falloff & subtle ripple
+        // Bright, high-visibility radial falloff & subtle ripple (disabled under reduced motion)
         const radialFalloff = Math.max(0, 1.0 - distFromCam / maxRadius);
-        const subtleWave =
-          0.75 + 0.25 * Math.sin(distFromCam * 6.0 - timeSec * 2.0);
+        const subtleWave = prefersReducedMotion
+          ? 1.0
+          : 0.75 + 0.25 * Math.sin(distFromCam * 6.0 - timeSec * 2.0);
         const alpha = Math.min(1.0, radialFalloff * subtleWave * 0.85);
 
         if (alpha < 0.04) continue;
@@ -431,6 +460,22 @@ export class WebXREngine {
   }
 
   /**
+   * Updates measurement mode and invalidates rendered text texture.
+   */
+  public setMode(newMode: MeasurementMode): void {
+    this.mode = newMode;
+    this.lastRenderedText = "";
+  }
+
+  /**
+   * Updates angle unit and invalidates rendered text texture.
+   */
+  public setAngleUnit(newAngleUnit: AngleUnit): void {
+    this.angleUnit = newAngleUnit;
+    this.lastRenderedText = "";
+  }
+
+  /**
    * Temporarily suppress XR screen taps (e.g. when tapping UI buttons like Clear or Exit).
    */
   public suppressTap(durationMs: number = 400): void {
@@ -483,6 +528,14 @@ export class WebXREngine {
           domOverlay: { root: overlayElement },
         });
       } catch (domErr) {
+        if (
+          domErr &&
+          typeof domErr === "object" &&
+          "name" in domErr &&
+          domErr.name === "NotAllowedError"
+        ) {
+          throw domErr;
+        }
         console.warn("dom-overlay fallback:", domErr);
       }
     }
@@ -547,10 +600,12 @@ export class WebXREngine {
         }
       }
 
-      // 4. Otherwise -> Normal point placement
+      // 4. Otherwise -> Normal point placement (mode-aware)
       if (this.reticlePosition) {
         const pt = { ...this.reticlePosition };
-        if (this.points.length >= 2) {
+        const maxPoints =
+          this.mode === "distance" ? 2 : this.mode === "angle" ? 3 : Infinity;
+        if (this.points.length >= maxPoints) {
           this.points = [pt];
         } else {
           this.points = [...this.points, pt];
@@ -761,20 +816,25 @@ export class WebXREngine {
       gl.uniformMatrix4fv(uModel, false, identity);
     }
 
-    let measurementMidpoint: Point3D | null = null;
-    let currentDistanceValue: number = 0;
+    let measurementAnchor: Point3D | null = null;
+    let formattedBillboard: string | null = null;
 
-    // 2b. Live Guidance Line (Point 1 -> Reticle)
-    if (
-      this.points.length === 1 &&
-      this.points[0] &&
-      this.reticlePosition &&
-      this.draggedPointIndex === null
-    ) {
+    const canLiveGuide =
+      this.points.length > 0 &&
+      this.reticlePosition !== null &&
+      this.draggedPointIndex === null &&
+      (this.mode === "path" ||
+        this.mode === "polygon" ||
+        (this.mode === "distance" && this.points.length < 2) ||
+        (this.mode === "angle" && this.points.length < 3));
+
+    // 2b. Live Guidance Line (Last placed point -> Reticle)
+    const lastPt = this.points[this.points.length - 1];
+    if (canLiveGuide && lastPt && this.reticlePosition) {
       gl.uniform4f(uColor, 0.22, 0.74, 0.97, 0.8); // Glowing Cyan Tube
 
       const vertCount = this.writeCylinderMesh(
-        this.points[0],
+        lastPt,
         this.reticlePosition,
         0.006,
       );
@@ -785,38 +845,72 @@ export class WebXREngine {
         gl.drawArrays(gl.TRIANGLES, 0, vertCount);
       }
 
-      currentDistanceValue = distance3D(this.points[0], this.reticlePosition);
-      // While taking a measurement, anchor distance badge right at the cursor/reticle in view
-      measurementMidpoint = {
-        x: this.reticlePosition.x,
-        y: this.reticlePosition.y + 0.07, // 7cm above targeting cursor
-        z: this.reticlePosition.z,
-      };
+      const summary = evaluateMeasurement(
+        this.mode,
+        this.points,
+        this.unit,
+        this.angleUnit,
+        this.reticlePosition,
+      );
+      if (summary.rawValue > 0.001) {
+        formattedBillboard = summary.formatted;
+        measurementAnchor = {
+          x: this.reticlePosition.x,
+          y: this.reticlePosition.y + 0.07,
+          z: this.reticlePosition.z,
+        };
+      }
     }
 
-    // 2c. Locked / Active Measurement Line (Point 1 -> Point 2)
-    if (this.points.length >= 2 && this.points[0] && this.points[1]) {
+    // 2c. Locked / Active Measurement Segments
+    if (this.points.length >= 2) {
       gl.uniform4f(uColor, 0.23, 0.51, 0.96, 1.0); // Bold Blue Tube
-
-      const vertCount = this.writeCylinderMesh(
-        this.points[0],
-        this.points[1],
-        0.009,
-      );
-      if (vertCount > 0) {
-        gl.bindBuffer(gl.ARRAY_BUFFER, this.vertexBuffer);
-        gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.cylinderBuffer);
-        gl.vertexAttribPointer(posAttr, 3, gl.FLOAT, false, 0, 0);
-        gl.drawArrays(gl.TRIANGLES, 0, vertCount);
+      for (let i = 0; i < this.points.length - 1; i++) {
+        const a = this.points[i];
+        const b = this.points[i + 1];
+        if (!a || !b) continue;
+        const vertCount = this.writeCylinderMesh(a, b, 0.009);
+        if (vertCount > 0) {
+          gl.bindBuffer(gl.ARRAY_BUFFER, this.vertexBuffer);
+          gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.cylinderBuffer);
+          gl.vertexAttribPointer(posAttr, 3, gl.FLOAT, false, 0, 0);
+          gl.drawArrays(gl.TRIANGLES, 0, vertCount);
+        }
       }
 
-      currentDistanceValue = distance3D(this.points[0], this.points[1]);
-      // After completion, anchor distance badge at the midpoint of the line
-      measurementMidpoint = {
-        x: (this.points[0].x + this.points[1].x) / 2,
-        y: (this.points[0].y + this.points[1].y) / 2 + 0.05,
-        z: (this.points[0].z + this.points[1].z) / 2,
-      };
+      if (this.mode === "polygon" && this.points.length >= 3) {
+        const first = this.points[0];
+        const last = this.points[this.points.length - 1];
+        if (first && last) {
+          const vertCount = this.writeCylinderMesh(last, first, 0.007);
+          if (vertCount > 0) {
+            gl.bindBuffer(gl.ARRAY_BUFFER, this.vertexBuffer);
+            gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.cylinderBuffer);
+            gl.vertexAttribPointer(posAttr, 3, gl.FLOAT, false, 0, 0);
+            gl.drawArrays(gl.TRIANGLES, 0, vertCount);
+          }
+        }
+      }
+
+      if (!formattedBillboard) {
+        const summary = evaluateMeasurement(
+          this.mode,
+          this.points,
+          this.unit,
+          this.angleUnit,
+          null,
+        );
+        if (summary.rawValue > 0.001) {
+          formattedBillboard = summary.formatted;
+          const p0 = this.points[0]!;
+          const p1 = this.points[1]!;
+          measurementAnchor = {
+            x: (p0.x + p1.x) / 2,
+            y: (p0.y + p1.y) / 2 + 0.05,
+            z: (p0.z + p1.z) / 2,
+          };
+        }
+      }
     }
 
     // 2d. Render 3D Handles / Anchor Spheres via pre-computed static unit sphere and uModelMatrix
@@ -883,9 +977,8 @@ export class WebXREngine {
     // ==========================================
     // 3. RENDER 3D IN-AR SPATIAL BILLBOARD LABEL
     // ==========================================
-    if (measurementMidpoint && currentDistanceValue > 0.001) {
-      const formattedText = formatDistance(currentDistanceValue, this.unit, 2);
-      this.updateTextTexture(formattedText);
+    if (measurementAnchor && formattedBillboard) {
+      this.updateTextTexture(formattedBillboard);
 
       gl.useProgram(this.billboardProgram);
 
@@ -908,9 +1001,9 @@ export class WebXREngine {
       gl.uniformMatrix4fv(uBillView, false, viewMatrix);
       gl.uniform3f(
         uBillCenter,
-        measurementMidpoint.x,
-        measurementMidpoint.y,
-        measurementMidpoint.z,
+        measurementAnchor.x,
+        measurementAnchor.y,
+        measurementAnchor.z,
       );
       gl.uniform2f(uBillSize, 0.18, 0.055);
 

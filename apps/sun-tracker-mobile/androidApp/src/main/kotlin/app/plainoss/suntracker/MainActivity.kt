@@ -28,7 +28,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private val locationPermission = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
-        if (grants.values.any { it }) viewModel.useDeviceLocation()
+        if (grants.values.any { it }) viewModel.useDeviceLocation() else viewModel.onLocationPermissionDenied()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

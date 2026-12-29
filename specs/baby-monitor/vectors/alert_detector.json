@@ -1,0 +1,177 @@
+{
+  "description": "Deterministic AlertDetector state transitions matching specs/baby-monitor/SPEC.md.",
+  "constants": {
+    "windowMs": 500,
+    "cryThreshold": 0.2,
+    "crySpreadMs": 1500,
+    "cryWithinMs": 2500,
+    "babyThreshold": 0.15,
+    "louderDb": 15.0,
+    "need": 2,
+    "of": 3,
+    "quietToEndMs": 8000,
+    "stirMs": 3000
+  },
+  "scenarios": [
+    {
+      "name": "single_stray_cry_does_not_alert",
+      "mode": "CRYING",
+      "steps": [
+        {
+          "atMs": 0,
+          "cry": 0.5,
+          "baby": 0.0,
+          "newSeconds": [],
+          "expectedChange": null,
+          "expectedState": "STIRRING"
+        },
+        {
+          "atMs": 500,
+          "cry": 0.5,
+          "baby": 0.0,
+          "newSeconds": [],
+          "expectedChange": null,
+          "expectedState": "STIRRING"
+        },
+        {
+          "atMs": 1000,
+          "cry": 0.0,
+          "baby": 0.0,
+          "newSeconds": [],
+          "expectedChange": null,
+          "expectedState": "STIRRING"
+        },
+        {
+          "atMs": 4000,
+          "cry": 0.0,
+          "baby": 0.0,
+          "newSeconds": [],
+          "expectedChange": null,
+          "expectedState": "QUIET"
+        }
+      ]
+    },
+    {
+      "name": "sustained_cry_alerts_and_ends",
+      "mode": "CRYING",
+      "steps": [
+        {
+          "atMs": 0,
+          "cry": 0.3,
+          "baby": 0.0,
+          "newSeconds": [],
+          "expectedChange": null,
+          "expectedState": "STIRRING"
+        },
+        {
+          "atMs": 500,
+          "cry": 0.0,
+          "baby": 0.0,
+          "newSeconds": [],
+          "expectedChange": null,
+          "expectedState": "STIRRING"
+        },
+        {
+          "atMs": 1500,
+          "cry": 0.25,
+          "baby": 0.0,
+          "newSeconds": [],
+          "expectedChange": "STARTED",
+          "expectedState": "ALERT"
+        },
+        {
+          "atMs": 5000,
+          "cry": 0.0,
+          "baby": 0.0,
+          "newSeconds": [],
+          "expectedChange": null,
+          "expectedState": "ALERT"
+        },
+        {
+          "atMs": 9500,
+          "cry": 0.0,
+          "baby": 0.0,
+          "newSeconds": [],
+          "expectedChange": "ENDED",
+          "expectedState": "QUIET"
+        }
+      ]
+    },
+    {
+      "name": "baby_sounds_second_apart_alerts",
+      "mode": "BABY_SOUNDS",
+      "steps": [
+        {
+          "atMs": 0,
+          "cry": 0.0,
+          "baby": 0.2,
+          "newSeconds": [],
+          "expectedChange": null,
+          "expectedState": "STIRRING"
+        },
+        {
+          "atMs": 1000,
+          "cry": 0.0,
+          "baby": 0.0,
+          "newSeconds": [],
+          "expectedChange": null,
+          "expectedState": "STIRRING"
+        },
+        {
+          "atMs": 2000,
+          "cry": 0.0,
+          "baby": 0.16,
+          "newSeconds": [],
+          "expectedChange": "STARTED",
+          "expectedState": "ALERT"
+        },
+        {
+          "atMs": 10000,
+          "cry": 0.0,
+          "baby": 0.0,
+          "newSeconds": [],
+          "expectedChange": "ENDED",
+          "expectedState": "QUIET"
+        }
+      ]
+    },
+    {
+      "name": "any_sound_two_of_three_seconds",
+      "mode": "ANY_SOUND",
+      "steps": [
+        {
+          "atMs": 0,
+          "cry": 0.0,
+          "baby": 0.0,
+          "newSeconds": [16.0],
+          "expectedChange": null,
+          "expectedState": "STIRRING"
+        },
+        {
+          "atMs": 1000,
+          "cry": 0.0,
+          "baby": 0.0,
+          "newSeconds": [8.0],
+          "expectedChange": null,
+          "expectedState": "STIRRING"
+        },
+        {
+          "atMs": 2000,
+          "cry": 0.0,
+          "baby": 0.0,
+          "newSeconds": [15.5],
+          "expectedChange": "STARTED",
+          "expectedState": "ALERT"
+        },
+        {
+          "atMs": 10000,
+          "cry": 0.0,
+          "baby": 0.0,
+          "newSeconds": [0.0],
+          "expectedChange": "ENDED",
+          "expectedState": "QUIET"
+        }
+      ]
+    }
+  ]
+}

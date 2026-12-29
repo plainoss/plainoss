@@ -5,8 +5,9 @@ on:
     branches: [main]
     paths:
       - "apps/sun-tracker-mobile/**"
-      - "mobile-build-logic/**"
-      - "packages/kmp-foundation/**"
+      - "packages/ios-foundation/**"
+      - "specs/sun-tracker/**"
+      - "tools/i18n/**"
       - "tools/release/**"
       - ".github/workflows/publish-sun-tracker-ios-testflight.yml"
       - ".github/workflows/ios-testflight.yml"

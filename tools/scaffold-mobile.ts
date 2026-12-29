@@ -20,7 +20,6 @@ const referenceFiles = [
   "gradlew.bat",
   "gradle/wrapper/gradle-wrapper.jar",
   "gradle/wrapper/gradle-wrapper.properties",
-  "shared/build.gradle.kts",
   "androidApp/build.gradle.kts",
   "androidApp/proguard-rules.pro",
 ];
@@ -29,7 +28,6 @@ const sharedReferenceFiles = [
   "mobile-build-logic/settings.gradle.kts",
   "mobile-build-logic/build.gradle.kts",
   "mobile-build-logic/gradle/libs.versions.toml",
-  "packages/kmp-foundation/build.gradle.kts",
 ];
 
 export function validateMobileTemplate(rootDir: string): void {
@@ -71,38 +69,20 @@ export function scaffoldMobile(tool: MobileTool): void {
     let content = fs
       .readFileSync(source, "utf8")
       .replaceAll("app.plainoss.arruler", packageName)
-      .replaceAll('"ar-ruler-mobile"', `"${toolKebab}-mobile"`)
-      .replace("common measurement tests", "common logic tests");
+      .replaceAll('"ar-ruler-mobile"', `"${toolKebab}-mobile"`);
     if (relativeFile === "settings.gradle.kts") {
-      const updated = content
-        .replace(
-          /^include\([^\n]*\)$/m,
-          'include(":shared", ":androidApp", ":kmp-foundation")',
-        )
-        .split("\n")
-        .filter(
-          (line) => !/project\(":kmp-foundation-(ui|testing)"\)/.test(line),
-        )
-        .join("\n");
-      if (updated === content) {
+      if (!/^include\(":androidApp"\)$/m.test(content)) {
         throw new Error(
-          `Unexpected settings.gradle.kts format in ${source}: could not update module includes`,
+          `Unexpected settings.gradle.kts format in ${source}: expected include(":androidApp")`,
         );
       }
-      content = updated;
     }
     if (relativeFile === "androidApp/build.gradle.kts") {
       content = content
-        .replace(
-          'implementation(project(":ui"))',
-          'implementation(project(":shared"))',
-        )
         .split("\n")
         .filter(
           (line) =>
-            !/interface's UI tests live in :ui|manifestPlaceholders\["arCore|libs\.(google\.arcore|androidx\.core\.ktx|androidx\.lifecycle\.|androidx\.compose\.ui\.tooling\.preview)/.test(
-              line,
-            ),
+            !/manifestPlaceholders\["arCore|libs\.google\.arcore/.test(line),
         )
         .join("\n")
         .replace(/\n\s*buildTypes\s*\{\s*debug\s*\{\s*\}\s*\}\n/g, "\n");
@@ -134,15 +114,15 @@ export function scaffoldMobile(tool: MobileTool): void {
   );
 
   write(
-    `shared/src/commonMain/kotlin/${packagePath}/core/${toolPascal}.kt`,
+    `androidApp/src/main/kotlin/${packagePath}/core/${toolPascal}.kt`,
     `package ${packageName}.core
 
-/** Portable calculation logic shared by Android and a future iOS app. */
+/** Pure Kotlin calculation logic matching packages/core/src/${toolKebab}. */
 fun compute${toolPascal}(input: Double): Double = input
 `,
   );
   write(
-    `shared/src/commonTest/kotlin/${packagePath}/core/${toolPascal}Test.kt`,
+    `androidApp/src/test/kotlin/${packagePath}/core/${toolPascal}Test.kt`,
     `package ${packageName}.core
 
 import kotlin.test.Test
@@ -306,16 +286,16 @@ local.properties
     "README.md",
     `# ${toolTitle} Mobile
 
-Android-first Kotlin Multiplatform app with a native Compose Material 3 interface. The shared module contains portable calculation logic and common Kotlin tests; Android platform code stays in androidApp. No Node dependencies are required to build this mobile project.
+Dual-Native mobile app: Android (pure Kotlin + Jetpack Compose Material 3 in \`androidApp/\`) and iOS (pure Swift 6 + SwiftUI in \`iosApp/\`), driven by \`specs/${toolKebab}/SPEC.md\`. No Node dependencies are required to build the Android project.
 
 ## Build
 
-Install JDK 17 or 21 and Android SDK Platform 37. Set ANDROID_HOME to the SDK directory, or create an untracked local.properties containing sdk.dir=/absolute/path/to/Android/sdk. Select the same JDK as Android Studio's Gradle JDK.
+Install JDK 17 or 21 and Android SDK Platform 36/37. Set ANDROID_HOME to the SDK directory, or create an untracked local.properties containing sdk.dir=/absolute/path/to/Android/sdk. Select the same JDK as Android Studio's Gradle JDK.
 
 Run from this directory (use gradlew.bat on Windows):
 
 \`\`\`bash
-./gradlew :shared:jvmTest :androidApp:lintDebug :androidApp:assembleDebug
+./gradlew :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assembleDebug
 ./gradlew :androidApp:installDebug
 \`\`\`
 
@@ -323,11 +303,10 @@ The debug APK is written to androidApp/build/outputs/apk/debug/androidApp-debug.
 
 ## Development
 
-- Implement reusable Kotlin logic in shared/src/commonMain and tests in shared/src/commonTest. Keep behavior aligned with the web engine in packages/core/src/${toolKebab}.
-- Build platform interactions and Compose UI in androidApp. Native projects run independently of the repository's pnpm/Turbo web commands.
-- Add iOS targets/frameworks to shared and an iOS app when ready; Android builds do not need Xcode.
+- Implement Kotlin logic in androidApp/src/main/kotlin and unit tests in androidApp/src/test/kotlin. Keep behavior aligned with specs/${toolKebab}/SPEC.md and the web engine in packages/core/src/${toolKebab}.
+- Build the iOS app in iosApp/ using Swift 6 + SwiftUI + PlainOssUI (packages/ios-foundation).
 
-The scaffolder copies the verified Gradle wrapper from ar-ruler-mobile, wires in mobile-build-logic and packages/kmp-foundation, and excludes AR-specific dependencies. This app has no camera permission, ARCore dependency, telemetry, or network permission by default.
+The scaffolder copies the verified Gradle wrapper from ar-ruler-mobile, wires in mobile-build-logic, and excludes AR-specific dependencies. This app has no camera permission, ARCore dependency, telemetry, or network permission by default.
 `,
   );
 }

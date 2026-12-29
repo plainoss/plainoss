@@ -6,7 +6,8 @@ on:
     paths:
       - "apps/speedometer-mobile/**"
       - "mobile-build-logic/**"
-      - "packages/kmp-foundation/**"
+      - "specs/speedometer/**"
+      - "tools/i18n/**"
       - "tools/release/**"
       - ".github/workflows/publish-speedometer-internal.yml"
       - ".github/workflows/android-internal.yml"

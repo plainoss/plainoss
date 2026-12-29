@@ -241,23 +241,44 @@ class VerifyBundleHelpersTest(unittest.TestCase):
                 bundle.find_zipalign(sdk / "missing")
 
     def test_check_manifest_uses_app_target_sdk_and_permissions(self):
-        xml = ET.fromstring("""
+        apps_mod = module("apps")
+        bm_perms = "\n".join(
+            f'<uses-permission android:name="{name}" />'
+            for name in apps_mod.APPS["baby-monitor"]["permissions"]
+        )
+        xml = ET.fromstring(f"""
             <manifest xmlns:android="http://schemas.android.com/apk/res/android"
                 package="app.plainoss.babymonitor"
                 android:versionCode="100001"
                 android:versionName="1.0.0">
                 <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="37" />
+                {bm_perms}
+                <uses-permission android:name="app.plainoss.babymonitor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
                 <application android:debuggable="false" />
             </manifest>
         """)
-        apps_mod = module("apps")
         bundle.check_manifest(xml, apps_mod.APPS["baby-monitor"], 100001, "1.0.0")
-        wrong_target = ET.fromstring("""
+        drifted = ET.fromstring(f"""
+            <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+                package="app.plainoss.babymonitor"
+                android:versionCode="100001"
+                android:versionName="1.0.0">
+                <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="37" />
+                {bm_perms}
+                <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+                <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+                <application android:debuggable="false" />
+            </manifest>
+        """)
+        with self.assertRaisesRegex(ValueError, "Unexpected permissions"):
+            bundle.check_manifest(drifted, apps_mod.APPS["baby-monitor"], 100001, "1.0.0")
+        wrong_target = ET.fromstring(f"""
             <manifest xmlns:android="http://schemas.android.com/apk/res/android"
                 package="app.plainoss.babymonitor"
                 android:versionCode="100001"
                 android:versionName="1.0.0">
                 <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
+                {bm_perms}
                 <application android:debuggable="false" />
             </manifest>
         """)

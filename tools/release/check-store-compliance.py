@@ -567,7 +567,8 @@ def run_compliance(args: argparse.Namespace) -> dict:
         problems.extend(check_privacy_manifest(app_dir, app_bundle, app_name=app_name))
         problems.extend(check_info_plist_and_keepalive(app_dir))
         problems.extend(check_icons(app_dir, app_bundle))
-        if not args.skip_screenshots:
+        has_listing = app_name not in apps.IOS or apps.IOS[app_name].get("hasAppstoreListing", True)
+        if not args.skip_screenshots and has_listing:
             problems.extend(check_screenshots(app_dir))
         problems.extend(check_external_gates(app_name, app_dir))
 

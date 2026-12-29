@@ -164,6 +164,56 @@ class StoreComplianceTests(unittest.TestCase):
         bm_problems = compliance.check_privacy_manifest(self.app_dir, None, app_name="baby-monitor")
         self.assertTrue(any("NSPrivacyCollectedDataTypeDeviceID" in p for p in bm_problems))
 
+    def test_run_compliance_skips_screenshots_when_has_appstore_listing_false(self) -> None:
+        bm_dir = self.tmp / "apps/baby-monitor-mobile"
+        bm_target = bm_dir / "iosApp/BabyMonitor"
+        bm_target.mkdir(parents=True)
+        (bm_target / "PrivacyInfo.xcprivacy").write_bytes(
+            plistlib.dumps(
+                {
+                    "NSPrivacyAccessedAPITypes": [],
+                    "NSPrivacyCollectedDataTypes": [
+                        {
+                            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeDeviceID",
+                            "NSPrivacyCollectedDataTypeLinked": False,
+                            "NSPrivacyCollectedDataTypeTracking": False,
+                            "NSPrivacyCollectedDataTypePurposes": [
+                                "NSPrivacyCollectedDataTypePurposeAppFunctionality",
+                            ],
+                        }
+                    ],
+                    "NSPrivacyTracking": False,
+                    "NSPrivacyTrackingDomains": [],
+                }
+            )
+        )
+        (bm_target / "Info.plist").write_bytes(
+            plistlib.dumps(
+                {
+                    "ITSAppUsesNonExemptEncryption": False,
+                    "CFBundleLocalizations": ["en"],
+                    "UISupportedInterfaceOrientations~ipad": sorted(compliance.IPAD_ORIENTATIONS),
+                }
+            )
+        )
+        _make_png(bm_target / "Assets.xcassets/AppIcon.appiconset/AppIcon.png", 64, 64, color_type=2)
+        # Note: zero screenshots exist under bm_dir/iosApp/appstore/en-US/screenshots.
+        args = compliance.argparse.Namespace(
+            app=str(bm_dir),
+            archive=None,
+            skip_archive=True,
+            skip_screenshots=False,
+            json=False,
+        )
+        # Stub external gates so the test stays self-contained in temp dir.
+        orig_ext = compliance.check_external_gates
+        compliance.check_external_gates = lambda _name, _dir: []
+        try:
+            result = compliance.run_compliance(args)
+        finally:
+            compliance.check_external_gates = orig_ext
+        self.assertTrue(result["passed"], f"Expected compliance pass without screenshots, got {result['problems']}")
+
 
 if __name__ == "__main__":
     unittest.main()

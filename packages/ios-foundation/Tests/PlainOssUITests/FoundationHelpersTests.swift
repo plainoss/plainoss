@@ -170,4 +170,66 @@ final class FoundationHelpersTests: XCTestCase {
         window.isHidden = true
         window.rootViewController = nil
     }
+
+    @MainActor
+    func testFlowHStackWrapsAndMirrorsInRTL() {
+        var ltrFrames: [Int: CGRect] = [:]
+        var rtlFrames: [Int: CGRect] = [:]
+
+        struct FlowProbe: View {
+            @Binding var frames: [Int: CGRect]
+            var body: some View {
+                FlowHStack(spacing: 8, rowSpacing: 8) {
+                    ForEach(0..<3, id: \.self) { index in
+                        Color.blue
+                            .frame(width: 90, height: 44)
+                            .plainMinTouchTarget()
+                            .background(
+                                GeometryReader { proxy in
+                                    Color.clear.onAppear {
+                                        frames[index] = proxy.frame(in: .named("flow"))
+                                    }
+                                }
+                            )
+                    }
+                }
+                .coordinateSpace(name: "flow")
+                .frame(width: 200, alignment: .leading)
+            }
+        }
+
+        let ltrHost = UIHostingController(
+            rootView: FlowProbe(frames: Binding(get: { ltrFrames }, set: { ltrFrames = $0 }))
+                .environment(\.layoutDirection, .leftToRight)
+        )
+        let ltrWindow = UIWindow(frame: CGRect(x: 0, y: 0, width: 240, height: 200))
+        ltrWindow.rootViewController = ltrHost
+        ltrWindow.isHidden = false
+        ltrWindow.layoutIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+        ltrWindow.isHidden = true
+        ltrWindow.rootViewController = nil
+
+        XCTAssertEqual(ltrFrames.count, 3)
+        // Item 0 and 1 fit on row 1 (90 + 8 + 90 = 188 <= 200); item 2 wraps to row 2.
+        XCTAssertEqual(ltrFrames[0]?.minY ?? -1, ltrFrames[1]?.minY ?? -2, accuracy: 0.5)
+        XCTAssertGreaterThan(ltrFrames[2]?.minY ?? 0, (ltrFrames[0]?.maxY ?? 0))
+        XCTAssertLessThan(ltrFrames[0]?.minX ?? 999, ltrFrames[1]?.minX ?? 0)
+
+        let rtlHost = UIHostingController(
+            rootView: FlowProbe(frames: Binding(get: { rtlFrames }, set: { rtlFrames = $0 }))
+                .environment(\.layoutDirection, .rightToLeft)
+        )
+        let rtlWindow = UIWindow(frame: CGRect(x: 0, y: 0, width: 240, height: 200))
+        rtlWindow.rootViewController = rtlHost
+        rtlWindow.isHidden = false
+        rtlWindow.layoutIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+        rtlWindow.isHidden = true
+        rtlWindow.rootViewController = nil
+
+        XCTAssertEqual(rtlFrames.count, 3)
+        // In RTL, item 0 is placed to the right of item 1.
+        XCTAssertGreaterThan(rtlFrames[0]?.minX ?? 0, rtlFrames[1]?.minX ?? 999)
+    }
 }

@@ -8,7 +8,8 @@ plugins {
 val debugSignalUrl = providers.gradleProperty("bm.signalUrl").orElse("http://10.0.2.2:8787").get()
 val releaseSignalUrl = "https://babymonitor.plainoss.app"
 /** `-Pbm.abi=arm64-v8a` builds for that one ABI only: a much smaller APK for quick installs on a test phone. */
-val onlyAbi: String? = providers.gradleProperty("bm.abi").orNull
+val onlyAbi: String? = providers.gradleProperty("bm.abi").orNull?.takeIf { it.isNotBlank() }
+    ?: providers.gradleProperty("plainoss.smokeTestAbi").orNull?.takeIf { it.isNotBlank() }
 
 fun quoted(value: String) = "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
@@ -95,7 +96,6 @@ dependencies {
         // directly in assets and only use org.tensorflow.lite.Interpreter.
         exclude(group = "com.google.android.play", module = "ai-delivery")
     }
-
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(kotlin("test-junit"))

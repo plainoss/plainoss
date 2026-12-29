@@ -5,8 +5,9 @@ on:
     branches: [main]
     paths:
       - "apps/speedometer-mobile/**"
-      - "mobile-build-logic/**"
-      - "packages/kmp-foundation/**"
+      - "packages/ios-foundation/**"
+      - "specs/speedometer/**"
+      - "tools/i18n/**"
       - "tools/release/**"
       - ".github/workflows/publish-speedometer-ios-testflight.yml"
       - ".github/workflows/ios-testflight.yml"

@@ -6,7 +6,8 @@ on:
     paths:
       - "apps/baby-monitor-mobile/**"
       - "mobile-build-logic/**"
-      - "packages/kmp-foundation/**"
+      - "specs/baby-monitor/**"
+      - "tools/i18n/**"
       - "tools/release/**"
       - ".github/workflows/publish-baby-monitor-internal.yml"
       - ".github/workflows/android-internal.yml"

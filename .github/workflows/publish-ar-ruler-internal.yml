@@ -6,7 +6,8 @@ on:
     paths:
       - "apps/ar-ruler-mobile/**"
       - "mobile-build-logic/**"
-      - "packages/kmp-foundation/**"
+      - "specs/ar-ruler/**"
+      - "tools/i18n/**"
       - "tools/release/**"
       - ".github/workflows/publish-ar-ruler-internal.yml"
       - ".github/workflows/android-internal.yml"

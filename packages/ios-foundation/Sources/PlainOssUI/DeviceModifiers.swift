@@ -141,4 +141,10 @@ public extension View {
     func readableWidth(maxWidth: CGFloat = 680, alignment: Alignment = .center) -> some View {
         modifier(ReadableWidthModifier(maxWidth: maxWidth, alignment: alignment))
     }
+
+    /// Enforces Apple HIG's 44×44 pt minimum tap target size and full rectangular hit-testing area.
+    func plainMinTouchTarget(_ minSize: CGFloat = 44) -> some View {
+        frame(minWidth: minSize, minHeight: minSize)
+            .contentShape(Rectangle())
+    }
 }

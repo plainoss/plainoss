@@ -37,7 +37,6 @@ scheme="$(field scheme)"
 needs_xcodegen="$(field needsXcodegen)"
 pre_build_script="$(field preBuildScript)"
 pure_swift="$(field pureSwift)"
-gradle_flags_raw="$(field gradleFlags)"
 embedded_frameworks_raw="$(field embeddedFrameworks)"
 [[ -d "$project" ]] || { echo "Missing $project" >&2; exit 1; }
 ios_dir="$(dirname "$xcode_project")"
@@ -59,18 +58,13 @@ output="$(cd "$output" && pwd)"
 work="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/build-ios.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 
-# 1. The app's iOS tests on the simulator (or pure-Swift package tests for Dual-Native apps).
-if [[ "$pure_swift" == true ]]; then
-  if [[ -f "$ios_dir/Core/Package.swift" ]]; then
-    (cd "$ios_dir/Core" && swift test)
-  fi
-else
-  gradle_args=(--no-daemon --no-configuration-cache)
-  if [[ -n "$gradle_flags_raw" ]]; then
-    read -r -a extra_gradle_flags <<< "$gradle_flags_raw"
-    gradle_args+=("${extra_gradle_flags[@]}")
-  fi
-  (cd "$project" && ./gradlew "${gradle_args[@]}" :shared:iosSimulatorArm64Test :ui:iosSimulatorArm64Test)
+# 1. Pure-Swift Dual-Native package tests.
+if [[ "$pure_swift" != true ]]; then
+  echo "Expected pureSwift=true for $RELEASE_APP in tools/release/apps.py" >&2
+  exit 1
+fi
+if [[ -f "$ios_dir/Core/Package.swift" ]]; then
+  (cd "$ios_dir/Core" && swift test)
 fi
 
 # 2. Archive. Versions are build settings, so project.yml never changes per build.
@@ -163,6 +157,12 @@ if [[ -z "$unsigned" ]]; then
     fail "get-task-allow is set, so this is a development build"
 fi
 echo "Verified $bundle_id $IOS_VERSION ($IOS_BUILD_NUMBER)${unsigned:+, unsigned}"
+
+if [[ -n "${IOS_KEEP_ARCHIVE_DIR:-}" ]]; then
+  mkdir -p "$IOS_KEEP_ARCHIVE_DIR"
+  rm -rf "$IOS_KEEP_ARCHIVE_DIR/$scheme.xcarchive"
+  cp -R "$archive" "$IOS_KEEP_ARCHIVE_DIR/$scheme.xcarchive"
+fi
 
 if [[ -n "$unsigned" ]]; then
   echo "BUILD_IOS_UNSIGNED: tests, archive and ipa contents passed; signing, export and the release artifact were skipped."

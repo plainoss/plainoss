@@ -205,4 +205,16 @@ final class ArRulerTests: XCTestCase {
             SettingsSheetView(viewModel: vm)
         }
     }
+
+    @MainActor
+    func testLaunchArgumentsAreDebugOnly() {
+        let vm = RulerViewModel.fromLaunchArguments(["ArRuler", "--uitest", "--uitest-practice"])
+        #if DEBUG
+        XCTAssertTrue(vm.developerTools)
+        XCTAssertTrue(vm.isPractice)
+        #else
+        XCTAssertFalse(vm.developerTools)
+        XCTAssertFalse(vm.isPractice)
+        #endif
+    }
 }

@@ -42,8 +42,11 @@ public struct CaptureRowView: View {
                             : L10n.string("measure_undo", default: "Undo")
                     )
                         .font(.caption2.weight(.medium))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
                 }
-                .frame(width: 68, height: 56)
+                .padding(.horizontal, 6)
+                .frame(minWidth: 68, minHeight: 56)
                 .foregroundStyle(hasPoints ? RulerTheme.onSurface : RulerTheme.muted.opacity(0.35))
                 .rulerGlassSurface(cornerRadius: 18)
             }
@@ -53,6 +56,7 @@ public struct CaptureRowView: View {
                     ? L10n.string("measure_reopen_area", default: "Reopen area")
                     : L10n.string("measure_undo_description", default: "Undo last point")
             )
+            .accessibilityIdentifier("capture.undoButton")
 
             Button(action: onAdd) {
                 HStack(spacing: 8) {
@@ -71,6 +75,7 @@ public struct CaptureRowView: View {
                 )
             }
             .disabled(!canPlace)
+            .accessibilityIdentifier("capture.addButton")
             .accessibilityLabel({
                 if editing {
                     return L10n.string("measure_move_to_target", default: "Move selected point to target")
@@ -90,13 +95,17 @@ public struct CaptureRowView: View {
                         .font(.system(size: 18, weight: .semibold))
                     Text(L10n.string("measure_clear", default: "Clear"))
                         .font(.caption2.weight(.medium))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
                 }
-                .frame(width: 68, height: 56)
+                .padding(.horizontal, 6)
+                .frame(minWidth: 68, minHeight: 56)
                 .foregroundStyle(hasPoints ? RulerTheme.onSurface : RulerTheme.muted.opacity(0.35))
                 .rulerGlassSurface(cornerRadius: 18)
             }
             .disabled(!hasPoints)
             .accessibilityLabel(L10n.string("measure_clear_description", default: "Clear measurement"))
+            .accessibilityIdentifier("capture.clearButton")
         }
         .padding(.bottom, 6)
     }

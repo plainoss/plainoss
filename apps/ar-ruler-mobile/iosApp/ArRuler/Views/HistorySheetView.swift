@@ -1,5 +1,6 @@
 import SwiftUI
 import ArRulerCore
+import PlainOssUI
 
 public struct HistorySheetView: View {
     @Bindable public var viewModel: RulerViewModel
@@ -52,6 +53,7 @@ public struct HistorySheetView: View {
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
                     .padding(.bottom, 4)
+                    .accessibilityIdentifier("history.subtitle")
 
                 Group {
                     if viewModel.history.isEmpty {
@@ -68,25 +70,55 @@ public struct HistorySheetView: View {
                         .padding(32)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                     } else {
-                        HStack {
-                            Button(L10n.string("history_share_all", default: "Share all")) {
-                                MeasurementSharing.shareText(allShareText)
+                        ViewThatFits(in: .horizontal) {
+                            HStack {
+                                Button(L10n.string("history_share_all", default: "Share all")) {
+                                    MeasurementSharing.shareText(allShareText)
+                                }
+                                .foregroundStyle(RulerTheme.lime)
+                                .frame(minHeight: 44)
+                                .contentShape(Rectangle())
+                                .accessibilityIdentifier("history.shareAll")
+                                Spacer()
+                                Button(L10n.string("history_copy_all", default: "Copy all")) {
+                                    viewModel.copyText(allShareText)
+                                }
+                                .foregroundStyle(RulerTheme.lime)
+                                .frame(minHeight: 44)
+                                .contentShape(Rectangle())
+                                .accessibilityIdentifier("history.copyAll")
+                                Spacer()
+                                Button(L10n.string("history_clear", default: "Clear history"), role: .destructive) {
+                                    viewModel.showClearHistoryConfirm = true
+                                }
+                                .frame(minHeight: 44)
+                                .contentShape(Rectangle())
+                                .accessibilityIdentifier("history.clearButton")
                             }
-                            .foregroundStyle(RulerTheme.lime)
-                            Spacer()
-                            Button(L10n.string("history_copy_all", default: "Copy all")) {
-                                viewModel.copyText(allShareText)
-                            }
-                            .foregroundStyle(RulerTheme.lime)
-                            Spacer()
-                            Button(L10n.string("history_clear", default: "Clear history"), role: .destructive) {
-                                viewModel.showClearHistoryConfirm = true
+                            FlowHStack(spacing: 16, rowSpacing: 4) {
+                                Button(L10n.string("history_share_all", default: "Share all")) {
+                                    MeasurementSharing.shareText(allShareText)
+                                }
+                                .foregroundStyle(RulerTheme.lime)
+                                .frame(minHeight: 44)
+                                .contentShape(Rectangle())
+                                Button(L10n.string("history_copy_all", default: "Copy all")) {
+                                    viewModel.copyText(allShareText)
+                                }
+                                .foregroundStyle(RulerTheme.lime)
+                                .frame(minHeight: 44)
+                                .contentShape(Rectangle())
+                                Button(L10n.string("history_clear", default: "Clear history"), role: .destructive) {
+                                    viewModel.showClearHistoryConfirm = true
+                                }
+                                .frame(minHeight: 44)
+                                .contentShape(Rectangle())
                             }
                         }
                         .font(.subheadline.weight(.medium))
                         .buttonStyle(.borderless)
                         .padding(.horizontal, 20)
-                        .padding(.vertical, 8)
+                        .padding(.vertical, 4)
 
                         List {
                             ForEach(viewModel.history) { record in
@@ -119,6 +151,7 @@ public struct HistorySheetView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L10n.string("common_done", default: "Done")) { dismiss() }
                         .foregroundStyle(RulerTheme.lime)
+                        .accessibilityIdentifier("history.doneButton")
                 }
             }
             .onChange(of: renameText) { _, newValue in
@@ -160,9 +193,24 @@ public struct HistorySheetView: View {
                 ))
             }
             .sheet(item: $viewingPhotoRecord) { record in
-                HistoryPhotoModalView(record: record, store: viewModel.store) {
+                HistoryPhotoModalView(
+                    record: record,
+                    store: viewModel.store,
+                    photoShareError: $viewModel.photoShareError
+                ) {
                     viewModel.sharePhoto(record)
                 }
+            }
+            .alert(
+                L10n.string("share_photo_error_title", default: "Could not share photo"),
+                isPresented: Binding(
+                    get: { viewModel.photoShareError && viewingPhotoRecord == nil },
+                    set: { viewModel.photoShareError = $0 }
+                )
+            ) {
+                Button(L10n.string("common_ok", default: "OK"), role: .cancel) {}
+            } message: {
+                Text(L10n.string("share_photo_error_body", default: "The photo is unavailable or could not be prepared. You can still share the measurement as text."))
             }
         }
     }
@@ -202,6 +250,7 @@ private struct HistoryRowView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(L10n.string("history_open_photo", default: "Open measurement photo"))
+                        .accessibilityIdentifier("history.photo.\(record.id)")
                     } else if photoLoaded {
                         Text(L10n.string("history_photo_unavailable", default: "Photo unavailable"))
                             .font(.caption)
@@ -262,12 +311,21 @@ private struct HistoryRowView: View {
                 if record.hasPhoto {
                     Button(L10n.string("share_photo", default: "Share photo"), action: onSharePhoto)
                         .foregroundStyle(RulerTheme.lime)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                        .accessibilityIdentifier("history.share.\(record.id)")
                 } else {
                     Button(L10n.string("share_text", default: "Share text"), action: onShareText)
                         .foregroundStyle(RulerTheme.lime)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                        .accessibilityIdentifier("history.share.\(record.id)")
                 }
                 Button(L10n.string("common_copy", default: "Copy"), action: onCopy)
                     .foregroundStyle(RulerTheme.lime)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                    .accessibilityIdentifier("history.copy.\(record.id)")
                 Spacer()
                 Menu {
                     Button(action: onRename) {
@@ -292,6 +350,7 @@ private struct HistoryRowView: View {
                         .contentShape(Rectangle())
                 }
                 .accessibilityLabel(L10n.string("common_more_actions", default: "More actions"))
+                .accessibilityIdentifier("history.more.\(record.id)")
             }
             .font(.subheadline.weight(.medium))
             .buttonStyle(.borderless)
@@ -303,6 +362,7 @@ private struct HistoryRowView: View {
 private struct HistoryPhotoModalView: View {
     let record: MeasurementRecord
     let store: MeasurementStore
+    @Binding var photoShareError: Bool
     let onShare: () -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var photoImage: UIImage?
@@ -377,11 +437,21 @@ private struct HistoryPhotoModalView: View {
                     Button(L10n.string("common_done", default: "Done")) { dismiss() }
                         .foregroundStyle(RulerTheme.lime)
                         .accessibilityLabel(L10n.string("history_close_photo", default: "Close photo"))
+                        .accessibilityIdentifier("history.photoModal.done")
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button(L10n.string("share_photo", default: "Share"), action: onShare)
                         .foregroundStyle(RulerTheme.lime)
+                        .accessibilityIdentifier("history.photoModal.share")
                 }
+            }
+            .alert(
+                L10n.string("share_photo_error_title", default: "Could not share photo"),
+                isPresented: $photoShareError
+            ) {
+                Button(L10n.string("common_ok", default: "OK"), role: .cancel) {}
+            } message: {
+                Text(L10n.string("share_photo_error_body", default: "The photo is unavailable or could not be prepared. You can still share the measurement as text."))
             }
         }
     }

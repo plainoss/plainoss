@@ -1,9 +1,11 @@
 import SwiftUI
 import ArRulerCore
+import PlainOssUI
 
 public struct RulerView: View {
     @Bindable public var viewModel: RulerViewModel
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var cameraTop: CGFloat = 0
     @State private var cameraBottom: CGFloat = 0
 
@@ -70,6 +72,12 @@ public struct RulerView: View {
             return snapshot.points.isEmpty
                 ? L10n.string("dev_practice_place", default: "Tap the canvas to place points.")
                 : nil
+        }
+        if !viewModel.cameraGranted {
+            return L10n.string("ar_status_permission_needed", default: "Camera permission is needed to measure in AR.")
+        }
+        if let cameraErrorKey = viewModel.cameraErrorKey {
+            return L10n.string(cameraErrorKey, default: "This device does not support ARKit world tracking.")
         }
         if !snapshot.canSave || viewModel.mode == .distance {
             return viewModel.instructionText()
@@ -147,6 +155,12 @@ public struct RulerView: View {
                 areaClosed: snapshot.areaClosed
             )
             let measurementNotice: String? = {
+                if !isPractice && (frame.statusKey == "ar_place_max_points" || frame.statusKey == "ar_place_limit_reached") {
+                    return viewModel.localizedFrameStatus()
+                }
+                if snapshot.points.count >= RulerViewModel.maxAnchors && selectedPoint == nil && mode != .area {
+                    return L10n.format("ar_place_max_points", default: "This measurement has %@ points. Save it, then start a new one.", "\(RulerViewModel.maxAnchors)")
+                }
                 if isPractice || snapshot.points.isEmpty { return nil }
                 if !canMeasure {
                     return snapshot.isReady
@@ -184,11 +198,14 @@ public struct RulerView: View {
                         target: viewModel.practiceTarget,
                         fittingPoints: viewModel.practiceBounds,
                         selectedPoint: viewModel.practiceSelectedPoint,
+                        topSafeInset: cameraTop + geo.safeAreaInsets.top,
+                        bottomSafeInset: cameraBottom > cameraTop ? cameraBottom + geo.safeAreaInsets.top : 0,
                         onCloseArea: viewModel.closeArea,
                         onSelect: viewModel.selectPoint,
                         onTap: viewModel.tapPracticePoint
                     )
                     .ignoresSafeArea()
+                    .accessibilityIdentifier("ruler.practiceCanvas")
                 } else if viewModel.cameraGranted && viewModel.cameraErrorKey == nil {
                     MeasurementOverlayView(
                         frame: frame,
@@ -254,6 +271,7 @@ public struct RulerView: View {
                                 .rulerGlassCapsule()
                         }
                         .accessibilityLabel(L10n.string("main_history_description", default: "Saved measurements"))
+                        .accessibilityIdentifier("ruler.historyButton")
 
                         Button {
                             viewModel.activeSheet = .settings
@@ -265,6 +283,7 @@ public struct RulerView: View {
                                 .rulerGlassCapsule()
                         }
                         .accessibilityLabel(L10n.string("main_settings_description", default: "Settings and help"))
+                        .accessibilityIdentifier("ruler.settingsButton")
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 6)
@@ -278,12 +297,16 @@ public struct RulerView: View {
                             Text(statusText(isPractice: isPractice, canMeasure: canMeasure, hasPoints: !snapshot.points.isEmpty, hasTarget: target != nil))
                                 .font(.caption.weight(.medium))
                                 .foregroundStyle(RulerTheme.muted)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.72)
                         }
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
                         .rulerGlassCapsule()
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("ruler.statusChip")
 
-                        Spacer()
+                        Spacer(minLength: 8)
 
                         Button {
                             viewModel.activeSheet = .units
@@ -291,11 +314,16 @@ public struct RulerView: View {
                             let pillSymbol = viewModel.mode == .angle ? viewModel.angleUnit.symbol : viewModel.unit.symbol
                             Text("\(pillSymbol)  ▾")
                                 .font(.subheadline.weight(.semibold))
+                                .lineLimit(1)
+                                .fixedSize()
                                 .foregroundStyle(RulerTheme.lime)
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 8)
                                 .rulerGlassCapsule()
+                                .plainMinTouchTarget(44)
                         }
+                        .layoutPriority(1)
+                        .accessibilityIdentifier("ruler.unitButton")
                     }
                     .padding(.horizontal, 20)
                     .onGeometryChange(for: CGFloat.self) { proxy in
@@ -305,7 +333,8 @@ public struct RulerView: View {
                     }
 
                     // Camera permission or unavailable fallback card
-                    if !viewModel.isPractice && (!viewModel.cameraGranted || viewModel.cameraErrorKey != nil) {
+                    let showCameraFallback = !viewModel.isPractice && (!viewModel.cameraGranted || viewModel.cameraErrorKey != nil)
+                    if showCameraFallback {
                         GeometryReader { scrollGeo in
                             ScrollView(.vertical, showsIndicators: false) {
                                 cameraFallbackCard
@@ -317,59 +346,62 @@ public struct RulerView: View {
                         }
                     } else {
                         Spacer()
-                    }
 
-                    // Bottom controls: side-by-side in landscape, stacked in portrait
-                    Group {
-                        if isLandscape {
-                            HStack(alignment: .bottom, spacing: 14) {
-                                metricCard(
-                                    snapshot: snapshot,
-                                    preview: preview,
-                                    unit: unit,
-                                    hasPreview: hasPreview,
-                                    tracking: canMeasure,
-                                    selectedPoint: selectedPoint,
-                                    isPractice: isPractice,
-                                    notice: measurementNotice
-                                )
-                                    .frame(maxWidth: .infinity)
-                                captureRow(
-                                    snapshot: snapshot,
-                                    canPlace: canMeasure && target != nil,
-                                    isPractice: isPractice,
-                                    editing: selectedPoint != nil
-                                )
-                                    .frame(maxWidth: 310)
+                        // Bottom controls: side-by-side in landscape, stacked in portrait
+                        let detailsMaxHeight = max(140, min(geo.size.height * (isLandscape ? 0.42 : 0.36), 340))
+                        Group {
+                            if isLandscape {
+                                HStack(alignment: .bottom, spacing: 14) {
+                                    metricCard(
+                                        snapshot: snapshot,
+                                        preview: preview,
+                                        unit: unit,
+                                        hasPreview: hasPreview,
+                                        tracking: canMeasure,
+                                        selectedPoint: selectedPoint,
+                                        isPractice: isPractice,
+                                        notice: measurementNotice,
+                                        detailsMaxHeight: detailsMaxHeight
+                                    )
+                                        .frame(maxWidth: .infinity)
+                                    captureRow(
+                                        snapshot: snapshot,
+                                        canPlace: canMeasure && target != nil,
+                                        isPractice: isPractice,
+                                        editing: selectedPoint != nil
+                                    )
+                                        .frame(maxWidth: 310)
+                                }
+                                .padding(.horizontal, 20)
+                            } else {
+                                VStack(spacing: 10) {
+                                    metricCard(
+                                        snapshot: snapshot,
+                                        preview: preview,
+                                        unit: unit,
+                                        hasPreview: hasPreview,
+                                        tracking: canMeasure,
+                                        selectedPoint: selectedPoint,
+                                        isPractice: isPractice,
+                                        notice: measurementNotice,
+                                        detailsMaxHeight: detailsMaxHeight
+                                    )
+                                    captureRow(
+                                        snapshot: snapshot,
+                                        canPlace: canMeasure && target != nil,
+                                        isPractice: isPractice,
+                                        editing: selectedPoint != nil
+                                    )
+                                }
+                                .frame(maxWidth: 600)
+                                .padding(.horizontal, 20)
                             }
-                            .padding(.horizontal, 20)
-                        } else {
-                            VStack(spacing: 10) {
-                                metricCard(
-                                    snapshot: snapshot,
-                                    preview: preview,
-                                    unit: unit,
-                                    hasPreview: hasPreview,
-                                    tracking: canMeasure,
-                                    selectedPoint: selectedPoint,
-                                    isPractice: isPractice,
-                                    notice: measurementNotice
-                                )
-                                captureRow(
-                                    snapshot: snapshot,
-                                    canPlace: canMeasure && target != nil,
-                                    isPractice: isPractice,
-                                    editing: selectedPoint != nil
-                                )
-                            }
-                            .frame(maxWidth: 600)
-                            .padding(.horizontal, 20)
                         }
-                    }
-                    .onGeometryChange(for: CGFloat.self) { proxy in
-                        proxy.frame(in: .named("rulerRoot")).minY
-                    } action: { newValue in
-                        cameraBottom = newValue
+                        .onGeometryChange(for: CGFloat.self) { proxy in
+                            proxy.frame(in: .named("rulerRoot")).minY
+                        } action: { newValue in
+                            cameraBottom = newValue
+                        }
                     }
                 }
                 .padding(.bottom, 6)
@@ -382,19 +414,21 @@ public struct RulerView: View {
                             Text(toast)
                                 .font(.subheadline.weight(.medium))
                                 .foregroundStyle(RulerTheme.onSurface)
+                                .accessibilityIdentifier("ruler.toast.message")
                             if let actionLabel = viewModel.toastActionLabel, viewModel.toastAction != nil {
                                 Button(actionLabel) {
                                     viewModel.performToastAction()
                                 }
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(RulerTheme.lime)
-                                .frame(minHeight: 32)
+                                .plainMinTouchTarget(44)
+                                .accessibilityIdentifier("ruler.toast.action")
                             }
                         }
                         .padding(.horizontal, 16)
-                        .padding(.vertical, 10)
+                        .padding(.vertical, hasAction ? 2 : 10)
                         .rulerGlassCapsule(tint: RulerTheme.surfaceContainer.opacity(0.95))
-                        .padding(.top, 118)
+                        .padding(.top, max(118, cameraTop + 8))
                         Spacer()
                     }
                     .transition(.opacity.combined(with: .move(edge: .top)))
@@ -418,6 +452,7 @@ public struct RulerView: View {
                     .contentShape(Rectangle())
                     .accessibilityElement(children: .combine)
                     .accessibilityAddTraits(.isModal)
+                    .accessibilityIdentifier("ruler.savingOverlay")
                 }
             }
             .coordinateSpace(name: "rulerRoot")
@@ -436,7 +471,7 @@ public struct RulerView: View {
                     selectedAngleUnit: $viewModel.angleUnit,
                     mode: viewModel.mode
                 )
-                    .presentationDetents([.medium, .large])
+                    .presentationDetents(horizontalSizeClass == .regular ? [.large] : [.medium, .large])
             case .settings:
                 SettingsSheetView(viewModel: viewModel)
                     .presentationDetents([.large])
@@ -444,7 +479,10 @@ public struct RulerView: View {
         }
         .alert(
             L10n.string("share_photo_error_title", default: "Could not share photo"),
-            isPresented: $viewModel.photoShareError
+            isPresented: Binding(
+                get: { viewModel.photoShareError && viewModel.activeSheet == nil },
+                set: { viewModel.photoShareError = $0 }
+            )
         ) {
             Button(L10n.string("common_ok", default: "OK"), role: .cancel) {}
         } message: {
@@ -488,6 +526,7 @@ public struct RulerView: View {
                     .background(RulerTheme.lime, in: Capsule())
             }
             .padding(.top, 4)
+            .accessibilityIdentifier("ruler.cameraCard.actionButton")
 
             if !viewModel.cameraGranted && viewModel.permissionAttempted {
                 Button(L10n.string("camera_open_settings", default: "Open app settings")) {
@@ -496,6 +535,7 @@ public struct RulerView: View {
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(RulerTheme.lime)
                 .frame(minHeight: 44)
+                .accessibilityIdentifier("ruler.cameraCard.openSettingsButton")
             }
 
             if viewModel.developerTools {
@@ -505,6 +545,7 @@ public struct RulerView: View {
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(RulerTheme.lime)
                 .frame(minHeight: 44)
+                .accessibilityIdentifier("ruler.cameraCard.practiceButton")
             }
         }
         .padding(24)
@@ -520,7 +561,8 @@ public struct RulerView: View {
         tracking: Bool,
         selectedPoint: Int?,
         isPractice: Bool,
-        notice: String?
+        notice: String?,
+        detailsMaxHeight: CGFloat
     ) -> some View {
         MetricCardView(
             snapshot: snapshot,
@@ -535,6 +577,7 @@ public struct RulerView: View {
             isPractice: isPractice,
             expanded: viewModel.detailsExpanded,
             guidance: guidanceText(isPractice: isPractice, snapshot: snapshot),
+            detailsMaxHeight: detailsMaxHeight,
             onToggleExpanded: { withAnimation(.spring(duration: 0.28)) { viewModel.detailsExpanded.toggle() } },
             onModeChange: { viewModel.mode = $0 },
             onCopy: { viewModel.copyText(viewModel.snapshot.formatted(unit: viewModel.unit, angleUnit: viewModel.angleUnit)) },

@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -82,7 +83,7 @@ internal fun HistorySheet(
                 record.id to stringResource(
                     R.string.share_record_text,
                     stringResource(record.mode.labelRes),
-                    record.formatted,
+                    record.formatted.rtlIsolated(),
                     record.label,
                 )
             }
@@ -135,7 +136,7 @@ internal fun HistorySheet(
                             Text(
                                 record.formatted,
                                 color = Lime,
-                                style = MaterialTheme.typography.headlineMedium,
+                                style = MaterialTheme.typography.headlineMedium.copy(textDirection = TextDirection.Ltr),
                             )
                             Text(
                                 pluralStringResource(
@@ -196,7 +197,7 @@ internal fun HistorySheet(
                                             )
                                         }
                                         val deleteDescription =
-                                            stringResource(R.string.history_delete_description, record.formatted)
+                                            stringResource(R.string.history_delete_description, record.formatted.rtlIsolated())
                                         DropdownMenuItem(
                                             text = {
                                                 Text(

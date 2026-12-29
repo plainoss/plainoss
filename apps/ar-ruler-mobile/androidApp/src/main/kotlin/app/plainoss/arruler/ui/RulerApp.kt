@@ -24,8 +24,11 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -75,6 +78,7 @@ fun RulerApp(
     onPermissionResult: (Boolean) -> Unit,
     onPracticeChange: (Boolean) -> Unit,
     onRetryCamera: () -> Unit,
+    skipInitialPermissionPrompt: Boolean = false,
 ) {
     val platform = LocalRulerPlatform.current
     val controller = platform.ar
@@ -98,6 +102,7 @@ fun RulerApp(
         var photoShareError by remember { mutableStateOf(false) }
         val photoDensity = LocalDensity.current
         val resources = LocalResources.current
+        val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
         var practiceSnapshot by remember { mutableStateOf(MeasurementSnapshot(mode)) }
         var practiceSelectedPoint by remember { mutableStateOf<Int?>(null) }
         var practiceBounds by remember { mutableStateOf<List<Point3D>>(emptyList()) }
@@ -120,7 +125,7 @@ fun RulerApp(
             permission()
         }
         LaunchedEffect(Unit) {
-            if (!cameraGranted && !store.permissionAsked) requestCamera()
+            if (!skipInitialPermissionPrompt && !cameraGranted && !store.permissionAsked) requestCamera()
         }
         LaunchedEffect(mode) { controller.mode = mode }
         val snapshot =
@@ -217,6 +222,12 @@ fun RulerApp(
             }
         val measurementNotice =
             when {
+                !practice &&
+                    (frame.status.resource == R.string.ar_place_max_points ||
+                        frame.status.resource == R.string.ar_place_limit_reached) ->
+                    frame.status.resolve()
+                snapshot.points.size >= 128 && selectedPoint == null && mode != MeasurementMode.AREA ->
+                    stringResource(R.string.ar_place_max_points, "128")
                 practice || snapshot.points.isEmpty() -> null
                 !canMeasure ->
                     if (snapshot.isReady) stringResource(R.string.measure_notice_paused_ready)
@@ -240,6 +251,7 @@ fun RulerApp(
         val historyUpdateFailed = stringResource(R.string.history_update_failed)
         val chooseLimitFirst = stringResource(R.string.history_choose_limit_first)
         val saveFailed = stringResource(R.string.measure_save_failed)
+        val maxPointsMessage = stringResource(R.string.ar_place_max_points, "128")
         // Localized when created; saved names are never translated afterwards.
         val newRecordName = stringResource(if (practice) R.string.dev_practice_name else R.string.measure_default_name)
         val copy: (String) -> Unit = { text ->
@@ -276,12 +288,18 @@ fun RulerApp(
         }
         val add: () -> Unit = {
             if (practice) {
-                practiceSnapshot =
-                    if (selectedPoint != null)
-                        practiceSnapshot.movePoint(selectedPoint, practiceTarget, snap)
-                    else practiceSnapshot.addPoint(practiceTarget, snap)
-                practiceSelectedPoint = null
-                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                val startsFresh = (practiceSnapshot.mode == MeasurementMode.AREA && practiceSnapshot.areaClosed) ||
+                    (practiceSnapshot.mode.maximumPoints?.let { practiceSnapshot.points.size >= it } == true)
+                if (selectedPoint == null && !startsFresh && practiceSnapshot.points.size >= 128) {
+                    notify(maxPointsMessage)
+                } else {
+                    practiceSnapshot =
+                        if (selectedPoint != null)
+                            practiceSnapshot.movePoint(selectedPoint, practiceTarget, snap)
+                        else practiceSnapshot.addPoint(practiceTarget, snap)
+                    practiceSelectedPoint = null
+                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                }
             } else controller.requestAddPoint()
         }
         val cancelMove: () -> Unit = {
@@ -384,7 +402,8 @@ fun RulerApp(
                             label = newRecordName,
                             hasPhoto = capture != null,
                         )
-                        val savedMessage = resources.getString(R.string.measure_saved, record.formatted)
+                        val formattedSaved = if (isRtl) "\u2066${record.formatted}\u2069" else record.formatted
+                        val savedMessage = resources.getString(R.string.measure_saved, formattedSaved)
                         val retained = store.saveMeasurement(record, capture, photoDensity, history, historyLimit)
                         history = retained
                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -415,11 +434,13 @@ fun RulerApp(
                     insets.calculateTopPadding() - insets.calculateBottomPadding())
                     .coerceIn(48.dp, 240.dp)
             val guidance =
-                if (practice) {
-                    if (snapshot.points.isEmpty()) stringResource(R.string.dev_practice_place) else null
-                } else if (!snapshot.canSave || mode == MeasurementMode.DISTANCE) {
-                    instruction(snapshot, frame).resolve()
-                } else null
+                when {
+                    practice -> if (snapshot.points.isEmpty()) stringResource(R.string.dev_practice_place) else null
+                    !cameraGranted -> stringResource(R.string.ar_status_permission_needed)
+                    cameraError != null -> cameraError.resolve()
+                    !snapshot.canSave || mode == MeasurementMode.DISTANCE -> instruction(snapshot, frame).resolve()
+                    else -> null
+                }
             // Keep the same SurfaceView attached while practice mode pauses its camera.
             if (cameraGranted) controller.CameraView(Modifier.fillMaxSize())
             if (practice) {
@@ -433,14 +454,21 @@ fun RulerApp(
                     selectedPoint = selectedPoint,
                     onSelect = selectPoint,
                     onTap = { point ->
-                        practiceTarget = if (snap) snapToGrid(point) else point
-                        practiceSnapshot =
-                            if (selectedPoint != null)
-                                practiceSnapshot.movePoint(selectedPoint, practiceTarget, snap)
-                            else practiceSnapshot.addPoint(practiceTarget, snap)
-                        practiceSelectedPoint = null
-                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                        val startsFresh = (practiceSnapshot.mode == MeasurementMode.AREA && practiceSnapshot.areaClosed) ||
+                            (practiceSnapshot.mode.maximumPoints?.let { practiceSnapshot.points.size >= it } == true)
+                        if (selectedPoint == null && !startsFresh && practiceSnapshot.points.size >= 128) {
+                            notify(maxPointsMessage)
+                        } else {
+                            practiceTarget = if (snap) snapToGrid(point) else point
+                            practiceSnapshot =
+                                if (selectedPoint != null)
+                                    practiceSnapshot.movePoint(selectedPoint, practiceTarget, snap)
+                                else practiceSnapshot.addPoint(practiceTarget, snap)
+                            practiceSelectedPoint = null
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                        }
                     },
+                    topSafeInsetPx = cameraTop,
                 )
             } else {
                 MeasurementOverlay(
@@ -693,7 +721,8 @@ fun RulerApp(
                 snackbar,
                 Modifier.align(Alignment.TopCenter)
                     .statusBarsPadding()
-                    .padding(top = 120.dp, start = 20.dp, end = 20.dp),
+                    .padding(top = 120.dp, start = 20.dp, end = 20.dp)
+                    .testTag("ruler_snackbar"),
             )
         }
 

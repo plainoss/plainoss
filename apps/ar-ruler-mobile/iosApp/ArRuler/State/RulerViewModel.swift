@@ -73,11 +73,20 @@ public final class RulerViewModel {
     public var toastAction: (() -> Void)?
 
     public static let captureTimeoutSeconds: TimeInterval = 3.0
+    public static let maxAnchors = 128
+    private static var isRunningUnitTests: Bool {
+        #if DEBUG
+        return NSClassFromString("XCTestCase") != nil && !ProcessInfo.processInfo.arguments.contains("--uitest")
+        #else
+        return false
+        #endif
+    }
 
     private var toastTask: Task<Void, Never>?
     private var captureTimeoutTask: Task<Void, Never>?
     private var isActive = false
     private let isPreviewOrTest: Bool
+    private let isUITest: Bool
     private let selectionHaptic = UISelectionFeedbackGenerator()
     private let impactHaptic = UIImpactFeedbackGenerator(style: .medium)
 
@@ -124,15 +133,18 @@ public final class RulerViewModel {
     public init(
         store: MeasurementStore? = nil,
         developerTools: Bool? = nil,
-        isPreviewOrTest: Bool = false
+        isPreviewOrTest: Bool = false,
+        isUITest: Bool = false
     ) {
         let resolvedStore = store ?? MeasurementStore()
         self.store = resolvedStore
         self.isPreviewOrTest = isPreviewOrTest
         #if DEBUG
+        self.isUITest = isUITest
         self.developerTools = developerTools ?? true
         #else
-        self.developerTools = developerTools ?? false
+        self.isUITest = false
+        self.developerTools = false
         #endif
         self.unit = resolvedStore.unit
         self.ar.unit = resolvedStore.unit
@@ -142,7 +154,7 @@ public final class RulerViewModel {
         self.choosingInitialLimit = resolvedStore.needsHistoryLimitChoice
         self.permissionAttempted = resolvedStore.permissionAsked
 
-        if !isPreviewOrTest {
+        if !isPreviewOrTest && !isUITest && !Self.isRunningUnitTests {
             let status = AVCaptureDevice.authorizationStatus(for: .video)
             self.cameraGranted = (status == .authorized)
             if status == .denied || status == .restricted {
@@ -164,7 +176,7 @@ public final class RulerViewModel {
 
     public func onAppear() {
         isActive = true
-        guard !isPreviewOrTest else { return }
+        guard !isPreviewOrTest && !isUITest && !Self.isRunningUnitTests else { return }
         UIApplication.shared.isIdleTimerDisabled = true
         let status = AVCaptureDevice.authorizationStatus(for: .video)
         cameraGranted = (status == .authorized)
@@ -180,13 +192,13 @@ public final class RulerViewModel {
 
     public func onDisappear() {
         isActive = false
-        guard !isPreviewOrTest else { return }
+        guard !isPreviewOrTest && !isUITest && !Self.isRunningUnitTests else { return }
         UIApplication.shared.isIdleTimerDisabled = false
         ar.pause()
     }
 
     public func onScenePhaseChange(_ phase: ScenePhase) {
-        guard !isPreviewOrTest else { return }
+        guard !isPreviewOrTest && !isUITest && !Self.isRunningUnitTests else { return }
         switch phase {
         case .active:
             isActive = true
@@ -210,6 +222,10 @@ public final class RulerViewModel {
     public func requestCameraPermission() {
         store.permissionAsked = true
         permissionAttempted = true
+        if isUITest {
+            cameraGranted = false
+            return
+        }
         AVCaptureDevice.requestAccess(for: .video) { [weak self] granted in
             Task { @MainActor [weak self] in
                 guard let self else { return }
@@ -222,6 +238,12 @@ public final class RulerViewModel {
     }
 
     public func startCamera(retry: Bool = false) {
+        if isUITest {
+            if cameraGranted && !isPractice {
+                cameraErrorKey = "ar_error_unsupported_arkit"
+            }
+            return
+        }
         if cameraGranted && !isPractice && isActive && (cameraErrorKey == nil || retry) {
             cameraErrorKey = nil
             ar.resume()
@@ -254,6 +276,12 @@ public final class RulerViewModel {
             if let sel = selectedPoint {
                 practiceSnapshot = practiceSnapshot.movePoint(at: sel, to: practiceTarget, snap: snapToGridEnabled)
             } else {
+                let startsFresh = (practiceSnapshot.mode == .area && practiceSnapshot.areaClosed)
+                    || (practiceSnapshot.mode.maximumPoints.map { practiceSnapshot.points.count >= $0 } ?? false)
+                if !startsFresh && practiceSnapshot.points.count >= Self.maxAnchors {
+                    showToast(L10n.format("ar_place_max_points", default: "This measurement has %@ points. Save it, then start a new one.", "\(Self.maxAnchors)"))
+                    return
+                }
                 practiceSnapshot = practiceSnapshot.addPoint(practiceTarget, snap: snapToGridEnabled)
             }
             practiceSelectedPoint = nil
@@ -274,6 +302,12 @@ public final class RulerViewModel {
         if let sel = selectedPoint {
             practiceSnapshot = practiceSnapshot.movePoint(at: sel, to: practiceTarget, snap: snapToGridEnabled)
         } else {
+            let startsFresh = (practiceSnapshot.mode == .area && practiceSnapshot.areaClosed)
+                || (practiceSnapshot.mode.maximumPoints.map { practiceSnapshot.points.count >= $0 } ?? false)
+            if !startsFresh && practiceSnapshot.points.count >= Self.maxAnchors {
+                showToast(L10n.format("ar_place_max_points", default: "This measurement has %@ points. Save it, then start a new one.", "\(Self.maxAnchors)"))
+                return
+            }
             practiceSnapshot = practiceSnapshot.addPoint(practiceTarget, snap: snapToGridEnabled)
         }
         practiceSelectedPoint = nil
@@ -498,7 +532,7 @@ public final class RulerViewModel {
     }
 
     public func renameRecord(id: String, name: String) {
-        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(80))
         guard !trimmed.isEmpty else { return }
         let updated = history.map { record in
             var copy = record
@@ -553,6 +587,9 @@ public final class RulerViewModel {
             toastMessage = message
             toastActionLabel = actionLabel
             toastAction = action
+        }
+        if !isPreviewOrTest {
+            UIAccessibility.post(notification: .announcement, argument: message)
         }
         let duration: TimeInterval = action != nil ? 4.0 : 2.4
         toastTask = Task { @MainActor [weak self] in
@@ -637,7 +674,7 @@ public final class RulerViewModel {
         return L10n.string("measure_guide_next", default: "Tap a surface or + to place the next point")
     }
 
-    private func localizedFrameStatus() -> String {
+    public func localizedFrameStatus() -> String {
         let fallback = "Move your phone slowly to find a surface."
         let template = L10n.string(frame.statusKey, default: fallback)
         if frame.statusArgs.isEmpty {
@@ -645,6 +682,210 @@ public final class RulerViewModel {
         }
         return String(format: template, locale: Locale.current, arguments: frame.statusArgs)
     }
+
+    // MARK: - UI Testing Support
+
+    public static func fromLaunchArguments(_ args: [String] = CommandLine.arguments) -> RulerViewModel {
+        #if DEBUG
+        guard args.contains("--uitest") else {
+            return RulerViewModel(isPreviewOrTest: isRunningUnitTests)
+        }
+        let suiteName = "app.plainoss.arruler.uitest"
+        let defaults = UserDefaults(suiteName: suiteName) ?? .standard
+        defaults.removePersistentDomain(forName: suiteName)
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("arruler-uitest", isDirectory: true)
+        try? FileManager.default.removeItem(at: dir)
+        let store = MeasurementStore(defaults: defaults, photoDirectory: dir)
+        let vm = RulerViewModel(store: store, developerTools: true, isPreviewOrTest: false, isUITest: true)
+
+        if args.contains("--uitest-camera-denied") {
+            vm.cameraGranted = false
+            vm.permissionAttempted = true
+            store.permissionAsked = true
+        } else if args.contains("--uitest-camera-unavailable") {
+            vm.cameraGranted = true
+            vm.cameraErrorKey = "ar_error_unsupported_arkit"
+        } else if args.contains("--uitest-camera-can-ask") {
+            vm.cameraGranted = false
+            vm.permissionAttempted = false
+        }
+
+        if args.contains("--uitest-practice") {
+            vm.practiceEnabled = true
+        }
+
+        if let modeArg = args.first(where: { $0.hasPrefix("--uitest-mode=") }) {
+            let raw = String(modeArg.dropFirst("--uitest-mode=".count)).uppercased()
+            if let parsed = MeasurementMode(rawValue: raw) {
+                vm.mode = parsed
+            }
+        }
+
+        if let presetArg = args.first(where: { $0.hasPrefix("--uitest-preset=") }) {
+            let id = String(presetArg.dropFirst("--uitest-preset=".count))
+            if let preset = MeasurementPresets.all.first(where: { $0.id == id }) {
+                vm.loadPreset(preset)
+            }
+        }
+
+        if args.contains("--uitest-details") {
+            vm.detailsExpanded = true
+        }
+
+        if args.contains("--uitest-seeded") {
+            seedUITestHistory(vm: vm, store: store, args: args)
+        }
+
+        if let sheetArg = args.first(where: { $0.hasPrefix("--uitest-sheet=") }) {
+            let raw = String(sheetArg.dropFirst("--uitest-sheet=".count))
+            vm.activeSheet = RulerSheet(rawValue: raw)
+        }
+
+        return vm
+        #else
+        return RulerViewModel()
+        #endif
+    }
+
+    #if DEBUG
+    private static func seedUITestHistory(vm: RulerViewModel, store: MeasurementStore, args: [String]) {
+        let baseTs: Int64 = 1_764_590_400_000
+        var records: [MeasurementRecord] = []
+        let targetCount: Int = {
+            if let countArg = args.first(where: { $0.hasPrefix("--uitest-seed-count=") }),
+               let n = Int(countArg.dropFirst("--uitest-seed-count=".count)) {
+                return n
+            }
+            return 0
+        }()
+        let seedLimit = targetCount > 20 ? 50 : MeasurementStore.defaultRecords
+
+        // Room area record (without photo, older)
+        let roomRecord = MeasurementRecord(
+            id: "uitest-room-2",
+            timestamp: baseTs - 3_600_000,
+            mode: .area,
+            value: 12.0,
+            unit: .meters,
+            angleUnit: .degrees,
+            points: MeasurementPresets.room.points,
+            label: "Living room floor",
+            hasPhoto: false
+        )
+        if let saved = try? store.saveMeasurement(record: roomRecord, jpegData: nil, history: records, limit: seedLimit) {
+            records = saved
+        }
+
+        // Distance record with a rendered photo (newest, shown first)
+        let photoId = "uitest-photo-1"
+        let distPoints: [Point3D] = [.zero, Point3D(x: 1.42, y: 0, z: 0)]
+        let distRecord = MeasurementRecord(
+            id: photoId,
+            timestamp: baseTs,
+            mode: .distance,
+            value: 1.42,
+            unit: .meters,
+            angleUnit: .degrees,
+            points: distPoints,
+            label: "Kitchen counter",
+            hasPhoto: true
+        )
+        let jpeg = renderSamplePhoto(record: distRecord, summary: "Distance: 1.42 m")
+        if let jpeg, let saved = try? store.saveMeasurement(record: distRecord, jpegData: jpeg, history: records, limit: seedLimit) {
+            records = saved
+        }
+
+        // Optional corrupt photo record for testing error fallback
+        if args.contains("--uitest-missing-photo") {
+            let corruptRecord = MeasurementRecord(
+                id: "uitest-corrupt-3",
+                timestamp: baseTs - 7_200_000,
+                mode: .angle,
+                value: 45.0,
+                unit: .meters,
+                angleUnit: .degrees,
+                points: MeasurementPresets.sloped.points,
+                label: "Roof pitch",
+                hasPhoto: true
+            )
+            let corruptData = Data("invalid-jpeg".utf8)
+            if let saved = try? store.saveMeasurement(record: corruptRecord, jpegData: corruptData, history: records, limit: seedLimit) {
+                records = saved
+            }
+        }
+
+        // Optional extra records to test history_limit shrink confirmation
+        if targetCount > records.count {
+            let needed = targetCount - records.count
+            for i in 0..<needed {
+                let extra = MeasurementRecord(
+                    id: "uitest-extra-\(i)",
+                    timestamp: baseTs - Int64((i + 3) * 60_000),
+                    mode: .distance,
+                    value: 1.0 + Double(i) * 0.1,
+                    unit: .meters,
+                    angleUnit: .degrees,
+                    points: [.zero, Point3D(x: 1.0 + Double(i) * 0.1, y: 0, z: 0)],
+                    label: "Sample \(i + 1)",
+                    hasPhoto: false
+                )
+                records.append(extra)
+            }
+            records = (try? store.saveHistory(records, limit: seedLimit)) ?? records
+        }
+
+        vm.history = records
+        vm.historyLimit = store.historyLimit
+        vm.choosingInitialLimit = store.needsHistoryLimitChoice
+    }
+
+    private static func renderSamplePhoto(record: MeasurementRecord, summary: String) -> Data? {
+        let width = 900
+        let height = 600
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1.0
+        let bg = UIGraphicsImageRenderer(size: CGSize(width: width, height: height), format: format).image { ctx in
+            let cg = ctx.cgContext
+            let colors = [
+                UIColor(red: 0x16 / 255.0, green: 0x20 / 255.0, blue: 0x1A / 255.0, alpha: 1).cgColor,
+                UIColor(red: 0x2A / 255.0, green: 0x37 / 255.0, blue: 0x2E / 255.0, alpha: 1).cgColor,
+            ] as CFArray
+            if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0, 1]) {
+                cg.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: width, y: height), options: [])
+            }
+            cg.setStrokeColor(UIColor(white: 1, alpha: 0.08).cgColor)
+            cg.setLineWidth(1)
+            for x in stride(from: 60, to: width, by: 60) {
+                cg.move(to: CGPoint(x: x, y: 0))
+                cg.addLine(to: CGPoint(x: x, y: height))
+            }
+            for y in stride(from: 60, to: height, by: 60) {
+                cg.move(to: CGPoint(x: 0, y: y))
+                cg.addLine(to: CGPoint(x: width, y: y))
+            }
+            cg.strokePath()
+        }
+        guard let baseJpeg = bg.jpegData(compressionQuality: 0.9) else { return nil }
+        let frame = ArFrameSnapshot(
+            points: record.points,
+            projectedPoints: [ScreenPoint(x: 200, y: 270), ScreenPoint(x: 700, y: 270)],
+            tracking: true,
+            width: width,
+            height: height,
+            anchorsTracking: true,
+            mode: record.mode,
+            clipPoints: [ClipPoint(x: -0.55, y: 0.1, z: 0, w: 1), ClipPoint(x: 0.55, y: 0.1, z: 0, w: 1)],
+            areaClosed: false
+        )
+        return MeasurementPhotoRenderer.render(
+            cameraJpeg: baseJpeg,
+            frame: frame,
+            record: record,
+            summary: summary,
+            segmentLabels: [0: "1–2: 1.42 m"]
+        )
+    }
+    #endif
 
     // MARK: - Haptics
 

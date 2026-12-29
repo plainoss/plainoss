@@ -15,13 +15,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.pluralStringResource
@@ -100,15 +104,20 @@ internal fun MetricCard(
                         fontSize = 12.sp,
                         color = Muted,
                     )
+                    val isMultiDistanceSummary =
+                        snapshot.mode == MeasurementMode.DISTANCE && !showPreview && snapshot.segments.size > 1
                     Text(
                         when {
                             snapshot.mode == MeasurementMode.DISTANCE && showPreview -> formatDistance(preview.value, unit)
-                            snapshot.mode == MeasurementMode.DISTANCE && snapshot.segments.size > 1 ->
+                            isMultiDistanceSummary ->
                                 snapshot.segments.size.let { count ->
                                     pluralStringResource(R.plurals.measure_distance_count, count, count.toString())
                                 }
                             else -> (if (showPreview) preview else snapshot).formatted(unit, angleUnit)
                         },
+                        style =
+                            if (isMultiDistanceSummary) LocalTextStyle.current
+                            else LocalTextStyle.current.copy(textDirection = TextDirection.Ltr),
                         fontSize = 26.sp,
                         lineHeight = 32.sp,
                         fontWeight = FontWeight.Medium,
@@ -188,7 +197,7 @@ internal fun MetricCard(
                     Text(stringResource(R.string.measure_area_closed_detail), fontSize = 12.sp, color = Muted)
                 } else if (hasPreview && snapshot.isReady && !editing) {
                     Text(
-                        stringResource(R.string.measure_with_next_point, preview.formatted(unit, angleUnit)),
+                        stringResource(R.string.measure_with_next_point, preview.formatted(unit, angleUnit).rtlIsolated()),
                         fontSize = 12.sp,
                         color = Muted,
                     )
@@ -198,7 +207,7 @@ internal fun MetricCard(
                         stringResource(
                             if (snapshot.areaClosed) R.string.measure_perimeter
                             else R.string.measure_perimeter_placed,
-                            formatDistance(snapshot.perimeter, unit),
+                            formatDistance(snapshot.perimeter, unit).rtlIsolated(),
                         ),
                         fontSize = 12.sp,
                         color = Muted,
@@ -218,7 +227,7 @@ internal fun MetricCard(
                 }
                 snapshot.segments.forEach { segment ->
                     Text(stringResource(R.string.measure_segment_row, "${segment.startIndex + 1}",
-                        "${segment.endIndex + 1}", formatDistance(segment.length, unit)),
+                        "${segment.endIndex + 1}", formatDistance(segment.length, unit).rtlIsolated()),
                         fontSize = 12.sp, color = Muted)
                 }
                 if (snapshot.points.isNotEmpty()) {
@@ -272,6 +281,8 @@ internal fun ModeSelector(mode: MeasurementMode, onSelect: (MeasurementMode) -> 
                     fontWeight = FontWeight.SemiBold,
                     color = if (candidate == mode) Lime else Muted,
                     maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -323,15 +334,18 @@ internal fun CaptureRow(
                 ),
                 fontSize = 11.sp,
                 color = Muted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
         Button(
             onClick = add,
             enabled = canAdd,
             shape = CircleShape,
-            contentPadding = PaddingValues(0.dp),
+            contentPadding = PaddingValues(horizontal = if (editing) 16.dp else 0.dp),
             modifier =
-                Modifier.size(64.dp)
+                Modifier.widthIn(min = 64.dp)
+                    .height(64.dp)
                     .semantics { contentDescription = addDescription }
                     .border(2.dp, if (canAdd) Lime else Muted.copy(alpha = .4f), CircleShape)
                     .padding(5.dp),
@@ -348,7 +362,13 @@ internal fun CaptureRow(
             ) {
                 Glyph("clear", Modifier.size(22.dp), Muted)
             }
-            Text(stringResource(R.string.measure_clear), fontSize = 11.sp, color = Muted)
+            Text(
+                stringResource(R.string.measure_clear),
+                fontSize = 11.sp,
+                color = Muted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -458,3 +478,7 @@ val MeasurementMode.labelRes: Int
             MeasurementMode.AREA -> R.string.mode_area
             MeasurementMode.ANGLE -> R.string.mode_angle
         }
+
+@Composable
+internal fun String.rtlIsolated(): String =
+    if (LocalLayoutDirection.current == LayoutDirection.Rtl) "\u2066$this\u2069" else this

@@ -9,6 +9,8 @@ public struct PracticeCanvasView: View {
     public let target: Point3D
     public let fittingPoints: [Point3D]
     public let selectedPoint: Int?
+    public let topSafeInset: CGFloat
+    public let bottomSafeInset: CGFloat
     public let onCloseArea: () -> Void
     public let onSelect: (Int) -> Void
     public let onTap: (Point3D) -> Void
@@ -20,6 +22,8 @@ public struct PracticeCanvasView: View {
         target: Point3D,
         fittingPoints: [Point3D],
         selectedPoint: Int?,
+        topSafeInset: CGFloat = 0,
+        bottomSafeInset: CGFloat = 0,
         onCloseArea: @escaping () -> Void,
         onSelect: @escaping (Int) -> Void,
         onTap: @escaping (Point3D) -> Void
@@ -30,6 +34,8 @@ public struct PracticeCanvasView: View {
         self.target = target
         self.fittingPoints = fittingPoints
         self.selectedPoint = selectedPoint
+        self.topSafeInset = topSafeInset
+        self.bottomSafeInset = bottomSafeInset
         self.onCloseArea = onCloseArea
         self.onSelect = onSelect
         self.onTap = onTap
@@ -60,13 +66,18 @@ public struct PracticeCanvasView: View {
             let maxX = bounds.maxX
             let minY = bounds.minY
             let maxY = bounds.maxY
+            let gridLabelY = max(h * 0.17, topSafeInset + 10)
+            let contentTop = gridLabelY + 42
+            let fallbackBottom = h * 0.72
+            let contentBottom = max(contentTop + 80, (bottomSafeInset > contentTop + 20 ? bottomSafeInset : fallbackBottom) - 24)
+            let availableH = max(80, contentBottom - contentTop)
             let scale = min(
-                w * 0.76 / max(2.0, maxX - minX),
-                h * 0.30 / max(2.0, maxY - minY)
+                w * 0.74 / max(2.0, maxX - minX),
+                (availableH * 0.72) / max(2.0, maxY - minY)
             )
             let origin = CGPoint(
                 x: w * 0.5 - (minX + maxX) * 0.5 * scale,
-                y: h * 0.41 - (minY + maxY) * 0.5 * scale
+                y: contentTop + availableH * 0.5 - (minY + maxY) * 0.5 * scale
             )
 
             let project: (Point3D) -> CGPoint = { p in
@@ -179,13 +190,13 @@ public struct PracticeCanvasView: View {
                 // Grid label
                 let gridText = L10n.format(
                     snap ? "dev_grid_snap_on" : "dev_grid_snap_off",
-                    default: snap ? "Grid snap on (%@)" : "Grid snap off",
+                    default: snap ? "Grid: %@ · snap on" : "Grid: %@ · snap off",
                     formatDistance(0.5, unit: unit)
                 )
                 context.draw(
                     Text(gridText).font(.system(size: 11, weight: .medium)).foregroundStyle(RulerTheme.muted),
-                    at: CGPoint(x: canvasSize.width / 2, y: canvasSize.height * 0.17),
-                    anchor: .center
+                    at: CGPoint(x: canvasSize.width / 2, y: gridLabelY),
+                    anchor: .top
                 )
             }
             .contentShape(Rectangle())

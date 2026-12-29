@@ -1,5 +1,6 @@
 import SwiftUI
 import ArRulerCore
+import PlainOssUI
 
 public struct MetricCardView: View {
     public let snapshot: MeasurementSnapshot
@@ -14,6 +15,7 @@ public struct MetricCardView: View {
     public let isPractice: Bool
     public let expanded: Bool
     public let guidance: String?
+    public let detailsMaxHeight: CGFloat
     public let onToggleExpanded: () -> Void
     public let onModeChange: (MeasurementMode) -> Void
     public let onCopy: () -> Void
@@ -21,6 +23,8 @@ public struct MetricCardView: View {
     public let onCloseArea: () -> Void
     public let onSelectPoint: (Int) -> Void
     public let onCancelMove: () -> Void
+
+    @ScaledMetric(relativeTo: .title2) private var valueFontSize: CGFloat = 26
 
     public init(
         snapshot: MeasurementSnapshot,
@@ -35,6 +39,7 @@ public struct MetricCardView: View {
         isPractice: Bool,
         expanded: Bool,
         guidance: String?,
+        detailsMaxHeight: CGFloat = 260,
         onToggleExpanded: @escaping () -> Void,
         onModeChange: @escaping (MeasurementMode) -> Void,
         onCopy: @escaping () -> Void,
@@ -55,6 +60,7 @@ public struct MetricCardView: View {
         self.isPractice = isPractice
         self.expanded = expanded
         self.guidance = guidance
+        self.detailsMaxHeight = detailsMaxHeight
         self.onToggleExpanded = onToggleExpanded
         self.onModeChange = onModeChange
         self.onCopy = onCopy
@@ -122,21 +128,28 @@ public struct MetricCardView: View {
                         Text(headingText)
                             .font(.caption)
                             .foregroundStyle(RulerTheme.muted)
-                            .lineLimit(1)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.85)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("metric.heading")
                         ScrollView(.horizontal, showsIndicators: false) {
                             Text(valueText)
-                                .font(.system(size: 26, weight: .medium, design: .rounded).monospacedDigit())
+                                .font(.system(size: min(valueFontSize, 42), weight: .medium, design: .rounded).monospacedDigit())
                                 .foregroundStyle(tracking ? RulerTheme.lime : RulerTheme.muted)
                                 .lineLimit(1)
+                                .minimumScaleFactor(0.75)
+                                .accessibilityIdentifier("metric.value")
                         }
                     }
                     .frame(maxWidth: .infinity, minHeight: 50, alignment: .leading)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("\(headingText), \(valueText)")
                 .accessibilityHint(expanded
                     ? L10n.string("measure_details_collapse", default: "Collapse measurement details")
                     : L10n.string("measure_details_expand", default: "Expand measurement details"))
+                .accessibilityIdentifier("metric.detailsToggle")
 
                 let actionEnabled = (drawingArea ? snapshot.canCloseArea : snapshot.canSave) && tracking && !editing
                 Button(action: drawingArea ? onCloseArea : onSave) {
@@ -154,6 +167,7 @@ public struct MetricCardView: View {
                 }
                 .disabled(!actionEnabled)
                 .frame(minHeight: 44)
+                .accessibilityIdentifier("metric.primaryAction")
             }
 
             if hintText != nil || editing {
@@ -163,11 +177,14 @@ public struct MetricCardView: View {
                             .font(.caption)
                             .foregroundStyle(RulerTheme.muted)
                             .frame(maxWidth: .infinity, alignment: .leading)
+                            .accessibilityIdentifier("metric.hint")
                     }
                     if editing {
                         Button(L10n.string("common_cancel", default: "Cancel"), action: onCancelMove)
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(RulerTheme.lime)
+                            .plainMinTouchTarget(44)
+                            .accessibilityIdentifier("metric.cancelMove")
                     }
                 }
             }
@@ -191,8 +208,10 @@ public struct MetricCardView: View {
                                     .font(.caption.weight(.semibold))
                             }
                             .foregroundStyle(copyEnabled ? RulerTheme.lime : RulerTheme.muted.opacity(0.35))
+                            .plainMinTouchTarget(44)
                             .disabled(!copyEnabled)
                             .accessibilityLabel(L10n.string("measure_copy_description", default: "Copy measurement"))
+                            .accessibilityIdentifier("metric.copyButton")
                         }
 
                         if snapshot.mode == .area && snapshot.areaClosed {
@@ -250,14 +269,16 @@ public struct MetricCardView: View {
                                             } label: {
                                                 Text("\(index + 1)")
                                                     .font(.caption.weight(.semibold))
-                                                    .frame(minWidth: 32, minHeight: 32)
+                                                    .frame(minWidth: 36, minHeight: 36)
                                                     .foregroundStyle(isSelected ? RulerTheme.ink : RulerTheme.onSurface)
                                                     .background(
                                                         isSelected ? RulerTheme.lime : RulerTheme.surfaceContainer,
                                                         in: RoundedRectangle(cornerRadius: 8)
                                                     )
+                                                    .plainMinTouchTarget(44)
                                             }
                                             .accessibilityLabel(L10n.format("measure_move_point_description", default: "Move point %@", "\(index + 1)"))
+                                            .accessibilityIdentifier("metric.movePoint.\(index)")
                                         }
                                     }
                                 }
@@ -265,7 +286,7 @@ public struct MetricCardView: View {
                         }
                     }
                 }
-                .frame(maxHeight: 200)
+                .frame(maxHeight: detailsMaxHeight)
             }
         }
         .padding(.horizontal, 14)
@@ -283,28 +304,62 @@ public struct ModeSelectorView: View {
         self.onSelect = onSelect
     }
 
+    @ViewBuilder
+    private func modeButton(_ candidate: MeasurementMode, fixedLabel: Bool) -> some View {
+        let selected = candidate == mode
+        Button {
+            onSelect(candidate)
+        } label: {
+            Text(RulerViewModel.modeLocalizedName(candidate))
+                .font(.caption.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .modifier(FixedHorizontalTextModifier(enabled: fixedLabel))
+                .padding(.horizontal, 6)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .foregroundStyle(selected ? RulerTheme.lime : RulerTheme.muted)
+                .background(
+                    selected ? RulerTheme.lime.opacity(0.2) : Color.clear,
+                    in: Capsule()
+                )
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("metric.mode.\(candidate.rawValue)")
+    }
+
     public var body: some View {
-        HStack(spacing: 4) {
-            ForEach(MeasurementMode.allCases) { candidate in
-                let selected = candidate == mode
-                Button {
-                    onSelect(candidate)
-                } label: {
-                    Text(RulerViewModel.modeLocalizedName(candidate))
-                        .font(.caption.weight(.semibold))
-                        .frame(maxWidth: .infinity, minHeight: 36)
-                        .foregroundStyle(selected ? RulerTheme.lime : RulerTheme.muted)
-                        .background(
-                            selected ? RulerTheme.lime.opacity(0.2) : Color.clear,
-                            in: Capsule()
-                        )
-                        .contentShape(Capsule())
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 4) {
+                ForEach(MeasurementMode.allCases) { candidate in
+                    modeButton(candidate, fixedLabel: true)
                 }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(selected ? .isSelected : [])
+            }
+
+            VStack(spacing: 4) {
+                HStack(spacing: 4) {
+                    modeButton(.distance, fixedLabel: false)
+                    modeButton(.path, fixedLabel: false)
+                }
+                HStack(spacing: 4) {
+                    modeButton(.area, fixedLabel: false)
+                    modeButton(.angle, fixedLabel: false)
+                }
             }
         }
         .padding(4)
-        .background(RulerTheme.surfaceContainer.opacity(0.6), in: Capsule())
+        .background(RulerTheme.surfaceContainer.opacity(0.6), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+}
+
+private struct FixedHorizontalTextModifier: ViewModifier {
+    let enabled: Bool
+    func body(content: Content) -> some View {
+        if enabled {
+            content.fixedSize(horizontal: true, vertical: false)
+        } else {
+            content
+        }
     }
 }

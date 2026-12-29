@@ -68,17 +68,32 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ArRuler.app/ArRuler"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  ArRulerUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: ArRulerUITests
+    dependencies:
+      - target: ArRuler
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.plainoss.arruler.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: ArRuler
+        CODE_SIGNING_ALLOWED: "NO"
 schemes:
   ArRuler:
     build:
       targets:
         ArRuler: all
         ArRulerTests: [test]
+        ArRulerUITests: [test]
     run:
       config: Debug
     test:
       config: Debug
       targets:
         - ArRulerTests
+        - ArRulerUITests
     archive:
       config: Release

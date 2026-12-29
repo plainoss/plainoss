@@ -35,6 +35,10 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
         )
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        val skipInitialPermissionPrompt = BuildConfig.DEBUG && intent.getBooleanExtra(EXTRA_UITEST_SKIP_PERMISSION_PROMPT, false)
+        if (BuildConfig.DEBUG && intent.getBooleanExtra(EXTRA_UITEST_PRACTICE, false)) {
+            practice = true
+        }
         cameraGranted = hasCameraPermission()
         controller =
             ArController(this).apply {
@@ -73,6 +77,7 @@ class MainActivity : ComponentActivity() {
                         }
                     },
                     onRetryCamera = { startCamera(retry = true) },
+                    skipInitialPermissionPrompt = skipInitialPermissionPrompt,
                 )
             }
         }
@@ -103,6 +108,10 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         activityResumed = true
         val previouslyGranted = cameraGranted
+        val skipInitialPermissionPrompt = BuildConfig.DEBUG && intent.getBooleanExtra(EXTRA_UITEST_SKIP_PERMISSION_PROMPT, false)
+        if (BuildConfig.DEBUG && intent.getBooleanExtra(EXTRA_UITEST_PRACTICE, false)) {
+            practice = true
+        }
         cameraGranted = hasCameraPermission()
         startCamera(retry = cameraGranted && !previouslyGranted)
         updateKeepScreenOn()
@@ -118,5 +127,10 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         controller.destroy()
         super.onDestroy()
+    }
+
+    companion object {
+        const val EXTRA_UITEST_SKIP_PERMISSION_PROMPT = "uitest_skip_permission_prompt"
+        const val EXTRA_UITEST_PRACTICE = "uitest_practice"
     }
 }

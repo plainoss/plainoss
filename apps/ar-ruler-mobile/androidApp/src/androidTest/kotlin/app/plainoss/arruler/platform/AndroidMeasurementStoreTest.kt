@@ -167,4 +167,20 @@ class AndroidMeasurementStoreTest {
         assertFalse(File(orphanDirectory, "interrupted.tmp").exists())
         assertEquals(50, AndroidMeasurementStore(context).historyLimit)
     }
+
+    @Test fun corruptPhotoCannotBeCopiedForSharing() {
+        val entry = record(photo = true)
+        val bitmap = Bitmap.createBitmap(32, 32, Bitmap.Config.ARGB_8888)
+        try { store.saveMeasurement(entry, bitmap, emptyList(), 20) } finally { bitmap.recycle() }
+        val storedPhoto = File(directory, "measurement-photos/${entry.id}.jpg")
+        storedPhoto.writeText("not-a-valid-jpeg")
+        assertNull(store.loadPhoto(entry.id, 32))
+        val shareCopy = File(directory, "share-copy.jpg")
+        val copied = runCatching {
+            store.copyPhotoForSharing(entry.id, shareCopy)
+            shareCopy
+        }.getOrNull()
+        assertNull(copied)
+        assertFalse(shareCopy.exists() && shareCopy.length() > 0)
+    }
 }

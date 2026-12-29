@@ -113,4 +113,11 @@ class MeasurementSharingTest {
         val legacy = record.copy(hasPhoto = false)
         assertTrue(runCatching { shareIntent(legacy) }.isFailure)
     }
+
+    @Test fun corruptPhotosFailWithoutLeavingAnEmptyShare() {
+        savePhoto()
+        File(directory, "measurement-photos/${record.id}.jpg").writeText("not-a-jpeg")
+        assertNull(runCatching { shareIntent(record) }.getOrNull())
+        assertTrue(shares.listFiles().orEmpty().isEmpty())
+    }
 }

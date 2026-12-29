@@ -21,6 +21,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.input.pointer.pointerInput
@@ -180,7 +181,7 @@ fun DrawScope.drawMeasurement(
             cameraProjection.segments.forEach { segment ->
                 val text = segmentTexts[segment.startIndex] ?: return@forEach
                 val mid = (position(segment.start) + position(segment.end)) / 2f
-                val label = textMeasurer.measureLabel(this, text, 16.sp, 6.dp, labelWeight)
+                val label = textMeasurer.measureLabel(this, text, 16.sp, 6.dp, labelWeight, textDirection = TextDirection.Ltr)
                 val halfWidth = label.size.width.toFloat().coerceAtMost(size.width) / 2f
                 // Position the label on the visible portion, but retain the complete world
                 // length of each segment, including a live/moving-point preview.
@@ -204,6 +205,7 @@ private fun TextMeasurer.measureLabel(
     shadowRadius: Dp,
     weight: FontWeight = FontWeight.Normal,
     color: Color = Color.White,
+    textDirection: TextDirection = TextDirection.Unspecified,
 ): TextLayoutResult = with(density) {
     measure(
         text,
@@ -211,6 +213,7 @@ private fun TextMeasurer.measureLabel(
             color = color,
             fontSize = fontSize,
             fontWeight = weight,
+            textDirection = textDirection,
             shadow = Shadow(Color.Black, Offset(0f, 1f), shadowRadius.toPx()),
         ),
         softWrap = false,
@@ -235,6 +238,7 @@ internal fun PracticeCanvas(
     selectedPoint: Int?,
     onSelect: (Int) -> Unit,
     onTap: (Point3D) -> Unit,
+    topSafeInsetPx: Float = 0f,
 ) {
     val textMeasurer = rememberTextMeasurer(cacheSize = 64)
     val canvasDescription = stringResource(R.string.dev_practice_canvas_description)
@@ -244,7 +248,7 @@ internal fun PracticeCanvas(
             "${segment.endIndex + 1}", formatDistance(segment.length, unit))
     }
     val gridLabel = stringResource(
-        if (snap) R.string.dev_grid_snap_on else R.string.dev_grid_snap_off, formatDistance(.5, unit))
+        if (snap) R.string.dev_grid_snap_on else R.string.dev_grid_snap_off, formatDistance(.5, unit).rtlIsolated())
     BoxWithConstraints(Modifier.fillMaxSize().background(Ink)) {
         val density = androidx.compose.ui.platform.LocalDensity.current
         val widthPx = with(density) { maxWidth.toPx() }
@@ -321,26 +325,140 @@ internal fun PracticeCanvas(
             (0 until points.lastIndex step step).forEach { index ->
                 drawLine(Lime, points[index], points[index + 1], 3.dp.toPx())
             }
-            snapshot.segments.forEachIndexed { segmentIndex, segment ->
-                val mid = (points[segment.startIndex] + points[segment.endIndex]) / 2f
-                drawLabel(textMeasurer.measureLabel(this, segmentLabels[segmentIndex], 16.sp, 6.dp),
-                    mid.x, mid.y - 20.dp.toPx())
+            val gridBaseline = maxOf(size.height * .24f, topSafeInsetPx + 16.dp.toPx())
+            val gridLabelMeasured = textMeasurer.measureLabel(this, gridLabel, 12.sp, 6.dp, color = Muted)
+            val edgeDirsCache = List(points.size) { idx ->
+                val dirs = mutableListOf<Offset>()
+                val p = points[idx]
+                fun addNeighbor(otherIdx: Int) {
+                    if (otherIdx !in points.indices || otherIdx == idx) return
+                    val d = points[otherIdx] - p
+                    val len = d.getDistance()
+                    if (len > 1f) dirs += Offset(d.x / len, d.y / len)
+                }
+                when (snapshot.mode) {
+                    MeasurementMode.DISTANCE -> addNeighbor(idx xor 1)
+                    MeasurementMode.PATH, MeasurementMode.ANGLE -> {
+                        addNeighbor(idx - 1)
+                        addNeighbor(idx + 1)
+                    }
+                    MeasurementMode.AREA -> {
+                        if (points.size >= 2) {
+                            if (idx > 0 || points.size >= 3) addNeighbor((idx - 1 + points.size) % points.size)
+                            if (idx + 1 < points.size || points.size >= 3) addNeighbor((idx + 1) % points.size)
+                        }
+                    }
+                }
+                dirs
             }
+            snapshot.segments.forEachIndexed { segmentIndex, segment ->
+                val a = points[segment.startIndex]
+                val b = points[segment.endIndex]
+                val mid = (a + b) / 2f
+                val label = textMeasurer.measureLabel(
+                    this,
+                    segmentLabels[segmentIndex],
+                    16.sp,
+                    6.dp,
+                    textDirection = TextDirection.Ltr,
+                )
+                val dx = b.x - a.x
+                val dy = b.y - a.y
+                val segLen = kotlin.math.hypot(dx, dy)
+                if (segLen < 1f) {
+                    drawLabel(label, mid.x, mid.y - 20.dp.toPx())
+                } else {
+                    val halfW = label.size.width / 2f
+                    val halfH = label.size.height / 2f
+                    val nx = -dy / segLen
+                    val ny = dx / segLen
+                    val offsetDist =
+                        10.dp.toPx() + kotlin.math.abs(nx) * halfW + kotlin.math.abs(ny) * halfH
+                    val minCx = (halfW + 12.dp.toPx()).coerceAtMost(size.width / 2f)
+                    val maxCx = (size.width - halfW - 12.dp.toPx()).coerceAtLeast(size.width / 2f)
+                    val minCy = gridBaseline + 16.dp.toPx() + halfH
+                    val maxCy = maxOf(minCy, size.height * 0.72f - halfH)
+
+                    fun scoreCandidate(candNx: Float, candNy: Float): Pair<Offset, Float> {
+                        val cx = (mid.x + candNx * offsetDist).coerceIn(minCx, maxCx)
+                        val cy = (mid.y + candNy * offsetDist).coerceIn(minCy, maxCy)
+                        var minVertexDist = Float.MAX_VALUE
+                        for (pt in points) {
+                            val rx = (pt.x - cx).coerceIn(-halfW, halfW)
+                            val ry = (pt.y - cy).coerceIn(-halfH, halfH)
+                            val d = kotlin.math.hypot(pt.x - (cx + rx), pt.y - (cy + ry))
+                            if (d < minVertexDist) minVertexDist = d
+                        }
+                        var minOtherMidDist = Float.MAX_VALUE
+                        for (other in snapshot.segments) {
+                            if (other.startIndex == segment.startIndex && other.endIndex == segment.endIndex) continue
+                            val omid = (points[other.startIndex] + points[other.endIndex]) / 2f
+                            val d = kotlin.math.hypot(omid.x - cx, omid.y - cy)
+                            if (d < minOtherMidDist) minOtherMidDist = d
+                        }
+                        val upwardBonus = if (candNy < -0.1f) 4.dp.toPx() else 0f
+                        val score = minVertexDist + minOtherMidDist * 0.35f + upwardBonus
+                        return Offset(cx, cy) to score
+                    }
+
+                    val posCand = scoreCandidate(nx, ny)
+                    val negCand = scoreCandidate(-nx, -ny)
+                    val chosen = if (posCand.second >= negCand.second) posCand.first else negCand.first
+                    drawLabel(label, chosen.x, chosen.y - halfH + label.firstBaseline)
+                }
+            }
+            val candidateDirs = listOf(
+                Offset(0f, -1f),
+                Offset(0.7071f, -0.7071f),
+                Offset(-0.7071f, -0.7071f),
+                Offset(1f, 0f),
+                Offset(-1f, 0f),
+                Offset(0.7071f, 0.7071f),
+                Offset(-0.7071f, 0.7071f),
+                Offset(0f, 1f),
+            )
             points.forEachIndexed { i, p ->
                 drawCircle(Ink, 8.dp.toPx(), p)
                 drawCircle(Lime, 5.dp.toPx(), p)
+                val hasRing = (i == 0 && snapshot.canCloseArea && selectedPoint == null) || i == selectedPoint
                 if (i == 0 && snapshot.canCloseArea && selectedPoint == null)
                     drawCircle(Lime, 18.dp.toPx(), p, style = Stroke(2.dp.toPx()))
                 if (i == selectedPoint)
                     drawCircle(Lime, 14.dp.toPx(), p, style = Stroke(3.dp.toPx()))
-                drawLabel(textMeasurer.measureLabel(this, "${i + 1}", 12.sp, 6.dp), p.x, p.y - 14.dp.toPx())
+                val vertexLabel = textMeasurer.measureLabel(this, "${i + 1}", 12.sp, 6.dp)
+                val dirs = edgeDirsCache[i]
+                val upMaxDot = dirs.maxOfOrNull { it.y * -1f } ?: -1f
+                val chosenDir =
+                    if (upMaxDot < 0.55f) Offset(0f, -1f)
+                    else {
+                        val allDirs = buildList {
+                            var sx = 0f
+                            var sy = 0f
+                            for (e in dirs) {
+                                sx += e.x
+                                sy += e.y
+                            }
+                            val avgLen = kotlin.math.hypot(sx, sy)
+                            if (avgLen > 0.05f) add(Offset(-sx / avgLen, -sy / avgLen))
+                            addAll(candidateDirs)
+                        }
+                        allDirs.minBy { cand ->
+                            val maxDot = dirs.maxOfOrNull { e -> cand.x * e.x + cand.y * e.y } ?: -1f
+                            // Prefer straight/upward on near-ties
+                            maxDot + cand.y * 0.05f
+                        }
+                    }
+                val dist = if (hasRing) 22.dp.toPx() else 16.dp.toPx()
+                val cx = (p.x + chosenDir.x * dist).coerceIn(14.dp.toPx(), size.width - 14.dp.toPx())
+                val cy = p.y + chosenDir.y * dist
+                drawLabel(vertexLabel, cx, cy - vertexLabel.size.height / 2f + vertexLabel.firstBaseline)
             }
             val t = project(target)
             drawCircle(Lime.copy(alpha = .7f), 13.dp.toPx(), t, style = Stroke(1.dp.toPx()))
             drawLabel(
-                textMeasurer.measureLabel(this, gridLabel, 12.sp, 6.dp, color = Muted),
+                gridLabelMeasured,
                 size.width / 2,
-                size.height * .24f,
+                gridBaseline,
             )
         }
     }

@@ -40,6 +40,7 @@ public struct UnitsSheetView: View {
                     }
                 }
                 .accessibilityAddTraits(unit == selectedUnit ? .isSelected : [])
+                .accessibilityIdentifier("units.distance.\(unit.rawValue)")
                 .listRowBackground(RulerTheme.ink)
             }
         }
@@ -72,6 +73,7 @@ public struct UnitsSheetView: View {
                     }
                 }
                 .accessibilityAddTraits(candidate == selectedAngleUnit ? .isSelected : [])
+                .accessibilityIdentifier("units.angle.\(candidate.rawValue)")
                 .listRowBackground(RulerTheme.ink)
             }
         }
@@ -106,6 +108,7 @@ public struct UnitsSheetView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L10n.string("common_done", default: "Done")) { dismiss() }
                         .foregroundStyle(RulerTheme.lime)
+                        .accessibilityIdentifier("units.doneButton")
                 }
             }
         }
@@ -157,12 +160,14 @@ public struct SettingsSheetView: View {
                         }
                         .tint(RulerTheme.lime)
                         .accessibilityLabel(L10n.string("dev_practice_canvas", default: "Practice canvas"))
+                        .accessibilityIdentifier("settings.practiceToggle")
                         .listRowBackground(RulerTheme.ink)
 
                         if viewModel.isPractice {
                             Toggle(L10n.string("dev_snap_grid", default: "Snap to 0.5 m grid"), isOn: $viewModel.snapToGridEnabled)
                                 .tint(RulerTheme.lime)
                                 .accessibilityLabel(L10n.string("dev_snap_grid_description", default: "Snap to 0.5 meter grid"))
+                                .accessibilityIdentifier("settings.snapToggle")
                                 .listRowBackground(RulerTheme.ink)
                         }
                     } header: {
@@ -183,11 +188,12 @@ public struct SettingsSheetView: View {
                             } label: {
                                 Text("\(limit)")
                                     .font(.subheadline.weight(.semibold))
-                                    .frame(maxWidth: .infinity, minHeight: 36)
+                                    .frame(maxWidth: .infinity, minHeight: 44)
                                     .foregroundStyle(selected ? RulerTheme.ink : RulerTheme.onSurface)
                                     .background(selected ? RulerTheme.lime : RulerTheme.surfaceContainer, in: Capsule())
                             }
                             .buttonStyle(.plain)
+                            .accessibilityIdentifier("settings.limit.\(limit)")
                         }
                     }
                     .listRowBackground(RulerTheme.ink)
@@ -208,6 +214,7 @@ public struct SettingsSheetView: View {
                         Text(L10n.string("unit_radians", default: "Radians")).tag(AngleUnit.radians)
                     }
                     .pickerStyle(.segmented)
+                    .accessibilityIdentifier("settings.anglePicker")
                     .listRowBackground(RulerTheme.ink)
                 }
 
@@ -219,6 +226,7 @@ public struct SettingsSheetView: View {
                                 dismiss()
                             }
                             .foregroundStyle(RulerTheme.lime)
+                            .accessibilityIdentifier("settings.preset.\(preset.id)")
                             .listRowBackground(RulerTheme.ink)
                         }
                     } header: {
@@ -243,6 +251,7 @@ public struct SettingsSheetView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L10n.string("common_done", default: "Done")) { dismiss() }
                         .foregroundStyle(RulerTheme.lime)
+                        .accessibilityIdentifier("settings.doneButton")
                 }
             }
             .alert(

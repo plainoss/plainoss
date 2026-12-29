@@ -20,34 +20,58 @@ public enum RulerTheme {
     public static let primaryContainer = Color(red: 0x33 / 255.0, green: 0x47 / 255.0, blue: 0x2A / 255.0)
 }
 
-extension View {
-    /// Applies Liquid Glass chrome on iOS 26+, falling back cleanly to translucent material on iOS 17–25.
-    @ViewBuilder
-    public func rulerGlassSurface(cornerRadius: CGFloat = 24, tint: Color = RulerTheme.panel.opacity(0.82)) -> some View {
-        if #available(iOS 26, *) {
-            self
-                .background(tint, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
-                .glassEffect(.regular.tint(tint.opacity(0.28)), in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+private struct RulerGlassSurfaceModifier: ViewModifier {
+    let cornerRadius: CGFloat
+    let tint: Color
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        if reduceTransparency {
+            content
+                .background(RulerTheme.panel, in: shape)
+                .overlay(shape.strokeBorder(RulerTheme.outline.opacity(0.45), lineWidth: 1))
+        } else if #available(iOS 26, *) {
+            content
+                .background(tint, in: shape)
+                .glassEffect(.regular.tint(tint.opacity(0.28)), in: shape)
         } else {
-            self
-                .background(tint, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                        .strokeBorder(Color.white.opacity(0.08), lineWidth: 1)
-                )
+            content
+                .background(tint, in: shape)
+                .overlay(shape.strokeBorder(Color.white.opacity(0.08), lineWidth: 1))
         }
     }
+}
 
-    @ViewBuilder
-    public func rulerGlassCapsule(tint: Color = RulerTheme.panel.opacity(0.88)) -> some View {
-        if #available(iOS 26, *) {
-            self
+private struct RulerGlassCapsuleModifier: ViewModifier {
+    let tint: Color
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
+    func body(content: Content) -> some View {
+        if reduceTransparency {
+            content
+                .background(RulerTheme.panel, in: Capsule())
+                .overlay(Capsule().strokeBorder(RulerTheme.outline.opacity(0.45), lineWidth: 1))
+        } else if #available(iOS 26, *) {
+            content
                 .background(tint, in: Capsule())
                 .glassEffect(.regular.tint(tint.opacity(0.25)), in: Capsule())
         } else {
-            self
+            content
                 .background(tint, in: Capsule())
                 .overlay(Capsule().strokeBorder(Color.white.opacity(0.08), lineWidth: 1))
         }
+    }
+}
+
+extension View {
+    /// Applies Liquid Glass chrome on iOS 26+, falling back cleanly to translucent material on iOS 17–25
+    /// and opaque high-contrast panels when Reduce Transparency is enabled.
+    public func rulerGlassSurface(cornerRadius: CGFloat = 24, tint: Color = RulerTheme.panel.opacity(0.82)) -> some View {
+        modifier(RulerGlassSurfaceModifier(cornerRadius: cornerRadius, tint: tint))
+    }
+
+    public func rulerGlassCapsule(tint: Color = RulerTheme.panel.opacity(0.88)) -> some View {
+        modifier(RulerGlassCapsuleModifier(tint: tint))
     }
 }

@@ -111,7 +111,11 @@ class AndroidMeasurementStore(private val context: Context) : MeasurementStore {
     /** Copy under the transaction lock so deletion/eviction cannot unlink a photo mid-copy. */
     internal fun copyPhotoForSharing(id: String, destination: File) = synchronized(storageLock) {
         check(readHistory().any { it.id == id && it.hasPhoto }) { "Photo is no longer in history" }
-        photoFile(id).inputStream().use { input ->
+        val source = photoFile(id)
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(source.path, bounds)
+        check(bounds.outWidth > 0 && bounds.outHeight > 0) { "Photo is unavailable" }
+        source.inputStream().use { input ->
             destination.outputStream().use { output -> input.copyTo(output) }
         }
         check(destination.length() > 0) { "Photo is unavailable" }

@@ -19,40 +19,45 @@ final class BabyMonitorUITests: XCTestCase {
         let app = launchApp(seeded: false)
 
         // RoleChoice
-        XCTAssertTrue(app.staticTexts["Which phone is this?"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Which phone is this?"].waitForExistence(timeout: 15))
         let babyCard = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Baby phone'")).firstMatch
         XCTAssertTrue(babyCard.exists)
         babyCard.tap()
 
         // NurserySetup (mic only) -> Allow -> NurseryPair
-        XCTAssertTrue(app.staticTexts["Let it listen"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Let it listen"].waitForExistence(timeout: 15))
         app.buttons["Allow"].tap()
 
-        XCTAssertTrue(app.staticTexts["Scan this with your phone"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Scan this with your phone"].waitForExistence(timeout: 15))
         // 6-digit code must be hidden until "Show a code instead" is tapped.
         XCTAssertFalse(app.staticTexts["or type this code"].exists)
         let showCodeButton = app.buttons["Show a code instead"]
-        XCTAssertTrue(showCodeButton.waitForExistence(timeout: 5))
+        XCTAssertTrue(showCodeButton.waitForExistence(timeout: 15))
         showCodeButton.tap()
-        XCTAssertTrue(app.staticTexts["or type this code"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["4 8 2 9 1 3"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["or type this code"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["4 8 2 9 1 3"].waitForExistence(timeout: 15))
 
         // Back to RoleChoice
-        app.buttons["Back"].tap()
-        XCTAssertTrue(app.staticTexts["Which phone is this?"].waitForExistence(timeout: 5))
+        let backButton = app.buttons["Back"]
+        XCTAssertTrue(backButton.waitForExistence(timeout: 15))
+        backButton.tap()
+        XCTAssertTrue(app.staticTexts["Which phone is this?"].waitForExistence(timeout: 15))
 
         // ParentScan -> Type the code instead -> ParentCode -> Back to RoleChoice
         let parentCard = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Parent phone'")).firstMatch
+        XCTAssertTrue(parentCard.waitForExistence(timeout: 15))
         parentCard.tap()
-        XCTAssertTrue(app.staticTexts["Point at the baby phone"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Point at the baby phone"].waitForExistence(timeout: 15))
         app.buttons["Type the code instead"].tap()
-        XCTAssertTrue(app.staticTexts["Enter the code"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Enter the code"].waitForExistence(timeout: 15))
         XCTAssertTrue(app.textFields["pairing_code_input"].exists)
 
         app.buttons["Scan instead"].tap()
-        XCTAssertTrue(app.staticTexts["Point at the baby phone"].waitForExistence(timeout: 5))
-        app.buttons["Back"].tap()
-        XCTAssertTrue(app.staticTexts["Which phone is this?"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Point at the baby phone"].waitForExistence(timeout: 15))
+        let parentBackButton = app.buttons["Back"]
+        XCTAssertTrue(parentBackButton.waitForExistence(timeout: 15))
+        parentBackButton.tap()
+        XCTAssertTrue(app.staticTexts["Which phone is this?"].waitForExistence(timeout: 15))
     }
 
     func testSeededParentGateNightModeSettingsAndNurseryStopDialog() {

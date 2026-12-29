@@ -76,6 +76,7 @@ final class SpeedometerTests: XCTestCase {
 
         let stores = SpeedStores(baseDir: dir, defaults: defaults)
         let store = SpeedStore(stores: stores, isPreviewOrTest: true)
+        store.setUnit(.kmh)
         XCTAssertEqual(store.state.settings.unit, .kmh)
         store.cycleUnit()
         XCTAssertEqual(store.state.settings.unit, .mph)

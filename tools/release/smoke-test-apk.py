@@ -26,7 +26,7 @@ def _package_pattern(package: str) -> re.Pattern[str]:
 def find_crashes(logcat_text: str, package: str) -> list[str]:
     """Return crash/ANR excerpts from `adb logcat -d -v threadtime` attributable to `package`."""
     pkg_re = _package_pattern(package)
-    anr_re = re.compile(rf"\bANR in {pkg_re.pattern}")
+    anr_re = re.compile(rf"\bANR in (?:{pkg_re.pattern}|Window\{{[^}}]*{pkg_re.pattern}(?=/|\}}))")
     findings: list[str] = []
 
     android_runtime_by_pid: dict[str, list[str]] = defaultdict(list)

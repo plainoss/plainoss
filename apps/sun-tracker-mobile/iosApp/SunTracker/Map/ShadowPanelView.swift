@@ -35,6 +35,7 @@ struct ShadowPanelView: View {
                 }
                 .pickerStyle(.segmented)
                 .frame(width: 112)
+                .accessibilityIdentifier("unit_toggle")
             }
 
             // Side-elevation diagram + shadow readout
@@ -49,6 +50,7 @@ struct ShadowPanelView: View {
                         let labels = SunStrings.formatLabels
                         Text(SunFormat.length(shadow.length, unit: sun.unit))
                             .font(.title3.weight(.semibold).monospacedDigit())
+                            .accessibilityIdentifier("map_shadow_length")
                         Text(SunStrings.formatted("map_shadow_toward", SunFormat.degrees(shadow.azimuth, decimals: 0), SunFormat.compass(shadow.azimuth, labels: labels)))
                             .font(.subheadline.monospacedDigit())
                             .foregroundStyle(.secondary)
@@ -93,6 +95,7 @@ struct ShadowPanelView: View {
                                 }
                             }
                             .accessibilityLabel(SunStrings.localized(sun.unit == .meters ? "map_pole_height_in_metres" : "map_pole_height_in_feet"))
+                            .accessibilityIdentifier("pole_height_field")
                         Text(sun.unit.symbol)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)

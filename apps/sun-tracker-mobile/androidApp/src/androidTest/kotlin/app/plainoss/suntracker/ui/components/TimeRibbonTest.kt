@@ -1,5 +1,6 @@
 package app.plainoss.suntracker.ui.components
 
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -10,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
+import androidx.compose.ui.unit.dp
 import app.plainoss.suntracker.state.SunActions
 import app.plainoss.suntracker.ui.Fixtures
 import app.plainoss.suntracker.ui.TestTheme
@@ -58,5 +60,16 @@ class TimeRibbonTest {
         compose.waitForIdle()
         assertTrue("time must move backward", scrubbed.last() < start)
         assertTrue("time bounced back and forth: ${reversals()} reversals", reversals() <= 3)
+    }
+
+    @Test
+    fun zeroOrOneDpWidthRendersCleanlyWithoutStalling() {
+        compose.setContent {
+            TestTheme {
+                TimeRibbon(Fixtures.state().sun, onScrub = {}, modifier = Modifier.width(0.dp).testTag("narrow_ribbon"))
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("narrow_ribbon").assertExists()
     }
 }

@@ -20,9 +20,10 @@ struct SkyCanvasView: View {
 
     private static let discHiddenAltitude = -1.5
     private static let glowFadeAltitude = -18.0
+    private static let isUITest = ProcessInfo.processInfo.arguments.contains("--uitest")
 
     var body: some View {
-        let shouldTwinkle = !reduceMotion && palette.starAlpha > 0.01
+        let shouldTwinkle = !reduceMotion && !Self.isUITest && palette.starAlpha > 0.01
         let labels = SunStrings.formatLabels
         let cardinals: [(Double, String)] = [
             (0.0, labels.north),

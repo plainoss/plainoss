@@ -19,6 +19,7 @@
 		41661D3005F2A24EC1293ACD /* GeneratedStringArrays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57D5D3B90036743DDBEB7EAD /* GeneratedStringArrays.swift */; };
 		41F7F7AF15AF32848F4365AB /* SkyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5EED84C382DF2768F98AEE /* SkyView.swift */; };
 		46761375A57390DC70FC43EA /* DateBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9DACFFD5B064316536D487C /* DateBarView.swift */; };
+		50D893ED42D4D25F125B5342 /* SunTrackerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F6321BAEBD3F4103F748D6E /* SunTrackerUITests.swift */; };
 		53746E6F1CCA7FFEF28D40F0 /* ShadowPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B17450001206D65716DEF72 /* ShadowPanelView.swift */; };
 		55E4B08EF395C2802AB19D44 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 228F5987242082A047235A3B /* Assets.xcassets */; };
 		5F386FC296675D0C348A867C /* SunStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B093873CAA45692FA4574EEE /* SunStore.swift */; };
@@ -43,6 +44,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		6C6496D21FE74BC0A00B4532 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6A356581C6CF6286F9A3B3E0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 90A7F6CA4198086F41716925;
+			remoteInfo = SunTracker;
+		};
 		C53339D468E17367B30CE029 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 6A356581C6CF6286F9A3B3E0 /* Project object */;
@@ -60,6 +68,8 @@
 		29DF8D52E1E57362DD8E909A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		35C04BA856E723A246121E89 /* SunTrackerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunTrackerTests.swift; sourceTree = "<group>"; };
 		4B17450001206D65716DEF72 /* ShadowPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShadowPanelView.swift; sourceTree = "<group>"; };
+		4F6321BAEBD3F4103F748D6E /* SunTrackerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunTrackerUITests.swift; sourceTree = "<group>"; };
+		54EC644FCBB914204077DBFF /* SunTrackerUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SunTrackerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		57D5D3B90036743DDBEB7EAD /* GeneratedStringArrays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneratedStringArrays.swift; sourceTree = "<group>"; };
 		5AB814E531B55D7FC6677FA0 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		5B14B522213F2764C995CD03 /* SunTrackerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SunTrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -210,6 +220,7 @@
 				981137A38DE6E8C747600131 /* plainoss */,
 				99797D8D5C2F1B692ACEDFC4 /* SunTracker */,
 				B438764DA9694485CF1379B2 /* SunTrackerTests */,
+				FB97D923744BA20408183A1B /* SunTrackerUITests */,
 				ABB66B13B84CD9D8D302B261 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -227,6 +238,7 @@
 			children = (
 				7CD94061621E16CD1F2BD52F /* SunTracker.app */,
 				5B14B522213F2764C995CD03 /* SunTrackerTests.xctest */,
+				54EC644FCBB914204077DBFF /* SunTrackerUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -262,6 +274,14 @@
 				B093873CAA45692FA4574EEE /* SunStore.swift */,
 			);
 			path = State;
+			sourceTree = "<group>";
+		};
+		FB97D923744BA20408183A1B /* SunTrackerUITests */ = {
+			isa = PBXGroup;
+			children = (
+				4F6321BAEBD3F4103F748D6E /* SunTrackerUITests.swift */,
+			);
+			path = SunTrackerUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -309,6 +329,24 @@
 			productReference = 5B14B522213F2764C995CD03 /* SunTrackerTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		DA26BCC8EE1E46FFD368FCAE /* SunTrackerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D7095BD31F30CB6EF84AF474 /* Build configuration list for PBXNativeTarget "SunTrackerUITests" */;
+			buildPhases = (
+				3B3884C2498D432E12C7EDBA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CB2FBE4F15EE63E71015FC24 /* PBXTargetDependency */,
+			);
+			name = SunTrackerUITests;
+			packageProductDependencies = (
+			);
+			productName = SunTrackerUITests;
+			productReference = 54EC644FCBB914204077DBFF /* SunTrackerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -325,6 +363,11 @@
 					A4491CAE3DEBEAD9A01BDF93 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
+					};
+					DA26BCC8EE1E46FFD368FCAE = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = 90A7F6CA4198086F41716925;
 					};
 				};
 			};
@@ -368,6 +411,7 @@
 			targets = (
 				90A7F6CA4198086F41716925 /* SunTracker */,
 				A4491CAE3DEBEAD9A01BDF93 /* SunTrackerTests */,
+				DA26BCC8EE1E46FFD368FCAE /* SunTrackerUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -394,6 +438,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				78EEA35FDFA976C2AAAAC438 /* SunTrackerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3B3884C2498D432E12C7EDBA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				50D893ED42D4D25F125B5342 /* SunTrackerUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -429,6 +481,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		CB2FBE4F15EE63E71015FC24 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 90A7F6CA4198086F41716925 /* SunTracker */;
+			targetProxy = 6C6496D21FE74BC0A00B4532 /* PBXContainerItemProxy */;
+		};
 		D116EBA8F0404817E732365D /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 90A7F6CA4198086F41716925 /* SunTracker */;
@@ -454,6 +511,40 @@
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8F6CB05BDD829CF1217E19CF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.suntracker.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SunTracker;
+			};
+			name = Debug;
+		};
+		A8220DE23FCC20F79EE16969 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.suntracker.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SunTracker;
 			};
 			name = Release;
 		};
@@ -670,6 +761,15 @@
 			buildConfigurations = (
 				B0B2D1ECE6D58F1DD3227A4C /* Debug */,
 				ACB7D95074F83B6CD2E78340 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D7095BD31F30CB6EF84AF474 /* Build configuration list for PBXNativeTarget "SunTrackerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F6CB05BDD829CF1217E19CF /* Debug */,
+				A8220DE23FCC20F79EE16969 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

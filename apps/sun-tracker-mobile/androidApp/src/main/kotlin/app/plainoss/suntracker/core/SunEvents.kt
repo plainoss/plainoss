@@ -52,7 +52,11 @@ object SunEvents {
      */
     fun forDay(dayStartMillis: Long, dayEndMillis: Long, latitude: Double, longitude: Double): SunDay {
         val altitude = { t: Long -> SolarCalculator.position(t, latitude, longitude).geometricAltitude }
-        val times = generateSequence(dayStartMillis) { it + STEP_MILLIS }.takeWhile { it < dayEndMillis }.toList() + dayEndMillis
+        val span = (dayEndMillis - dayStartMillis).coerceAtLeast(1L)
+        val count = ((span - 1) / STEP_MILLIS).toInt() + 2
+        val times = LongArray(count) { i ->
+            if (i == count - 1) dayEndMillis else dayStartMillis + i * STEP_MILLIS
+        }
         val samples = DoubleArray(times.size) { altitude(times[it]) }
 
         val events = buildMap {
@@ -95,7 +99,7 @@ object SunEvents {
      * midnight and again before the next midnight); the evening one is the day's sunset.
      */
     private fun findCrossing(
-        times: List<Long>,
+        times: LongArray,
         samples: DoubleArray,
         target: Double,
         rising: Boolean,
@@ -123,7 +127,7 @@ object SunEvents {
     }
 
     /** Golden-section style refinement of a sampled extremum to about one second. */
-    private fun refineExtremum(times: List<Long>, index: Int, altitude: (Long) -> Double, maximum: Boolean): Long {
+    private fun refineExtremum(times: LongArray, index: Int, altitude: (Long) -> Double, maximum: Boolean): Long {
         var lo = times[(index - 1).coerceAtLeast(0)]
         var hi = times[(index + 1).coerceAtMost(times.lastIndex)]
         val better = { a: Double, b: Double -> if (maximum) a > b else a < b }
@@ -135,7 +139,7 @@ object SunEvents {
         return (lo + hi) / 2
     }
 
-    private fun timeAbove(times: List<Long>, samples: DoubleArray, horizon: Double, altitude: (Long) -> Double): Long {
+    private fun timeAbove(times: LongArray, samples: DoubleArray, horizon: Double, altitude: (Long) -> Double): Long {
         var total = 0L
         for (i in 1 until samples.size) {
             val aUp = samples[i - 1] > horizon

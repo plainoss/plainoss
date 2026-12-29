@@ -26,6 +26,7 @@ struct ArView: View {
     @State private var isVisible = false
 
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.windowWidthClass) private var widthClass
 
     private var poses: PoseProviding {
         injectedPoses ?? motionSource
@@ -142,9 +143,11 @@ struct ArView: View {
                     Text(SunStrings.localized("ar_camera_use_drawn_sky"))
                         .font(.body)
                         .foregroundStyle(.white)
-                        .padding(.vertical, 8)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("ar_camera_use_drawn_sky")
             }
             .padding(.top, 16)
         }
@@ -169,6 +172,7 @@ struct ArView: View {
 
         return GeometryReader { geo in
             let landscape = geo.size.width > geo.size.height
+            let ipadBarExtra: CGFloat = (widthClass != .compact && geo.safeAreaInsets.top >= 80) ? 46 : 0
             let measuredControlsHeight = bottomControlsHeight > 0 ? bottomControlsHeight : (landscape ? 116 : 168)
             let bottomObstacleHeight = measuredControlsHeight + geo.safeAreaInsets.bottom
 
@@ -245,7 +249,7 @@ struct ArView: View {
                     Spacer()
                 }
                 .padding(.horizontal, 16)
-                .padding(.top, 8)
+                .padding(.top, 8 + ipadBarExtra)
 
                 // Sun alignment panel
                 if aligning {
@@ -269,7 +273,10 @@ struct ArView: View {
                     Spacer(minLength: 0)
                     VStack(spacing: 8) {
                         if !landscape {
-                            arActionButtons(aligned: aligned)
+                            FlowHStack(spacing: 10, rowSpacing: 8, horizontalAlignment: .center) {
+                                arActionButtons(aligned: aligned)
+                            }
+                            .padding(.horizontal, 16)
                         }
                         VStack(spacing: 0) {
                             TimeRibbonView(
@@ -290,7 +297,9 @@ struct ArView: View {
                                     selectedMinute: state.minuteOfDay
                                 )
                                 if landscape {
-                                    arActionButtons(aligned: aligned)
+                                    HStack(spacing: 10) {
+                                        arActionButtons(aligned: aligned)
+                                    }
                                 }
                             }
                             .padding(.horizontal, 8)
@@ -384,12 +393,17 @@ struct ArView: View {
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(SunPaletteColors.darkInkOnAmber)
                 .padding(.vertical, 6)
-            Button(SunStrings.localized("ar_align")) {
+            Button {
                 aligning = true
+            } label: {
+                Text(SunStrings.localized("ar_align"))
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(SunPaletteColors.darkInkOnAmber)
+                    .padding(.horizontal, 6)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
             }
-            .font(.caption.weight(.bold))
-            .foregroundStyle(SunPaletteColors.darkInkOnAmber)
-            .padding(.horizontal, 6)
+            .buttonStyle(.plain)
             Button {
                 compassHintDismissed = true
             } label: {
@@ -446,13 +460,19 @@ struct ArView: View {
                 .font(.caption.weight(.medium))
                 .foregroundStyle(.white)
             if let actionTitle, let action {
-                Button(actionTitle, action: action)
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(PhaseColors.sun)
+                Button(action: action) {
+                    Text(actionTitle)
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(PhaseColors.sun)
+                        .frame(minHeight: 44)
+                        .padding(.horizontal, 4)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
             }
         }
         .padding(.horizontal, compact ? 10 : 14)
-        .padding(.vertical, compact ? 5 : 9)
+        .padding(.vertical, compact ? 5 : 2)
         .background(Color.black.opacity(0.58), in: Capsule(style: .continuous))
     }
 
@@ -487,17 +507,30 @@ struct ArView: View {
                     .foregroundStyle(.white.opacity(0.7))
             }
             FlowHStack(spacing: 12, rowSpacing: 8, horizontalAlignment: .center) {
-                Button(SunStrings.localized("app_cancel")) {
+                Button {
                     aligning = false
+                } label: {
+                    Text(SunStrings.localized("app_cancel"))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 8)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                 }
-                .foregroundStyle(.white)
+                .buttonStyle(.plain)
 
                 if abs(offset) >= 0.5 {
-                    Button(SunStrings.localized("ar_align_reset")) {
+                    Button {
                         poses.applyHeadingOffset(0.0)
                         aligning = false
+                    } label: {
+                        Text(SunStrings.localized("ar_align_reset"))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 8)
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
                     }
-                    .foregroundStyle(.white)
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("ar_align_reset")
                 }
 
                 Button {
@@ -515,11 +548,13 @@ struct ArView: View {
                         .font(.subheadline.weight(.semibold))
                         .padding(.horizontal, 16)
                         .padding(.vertical, 9)
+                        .frame(minHeight: 44)
                         .foregroundStyle(SunPaletteColors.darkInkOnAmber)
                         .background(PhaseColors.sun.opacity(sunUp ? 1.0 : 0.4), in: Capsule(style: .continuous))
                 }
                 .buttonStyle(.plain)
                 .disabled(!sunUp)
+                .accessibilityIdentifier("ar_align_set")
             }
         }
         .padding(16)
@@ -533,40 +568,41 @@ struct ArView: View {
         }
     }
 
+    @ViewBuilder
     private func arActionButtons(aligned: Bool) -> some View {
-        HStack(spacing: 10) {
-            Button {
-                triggerFindSun()
-            } label: {
-                Label(SunStrings.localized("ar_find_sun"), systemImage: "sun.max.fill")
-                    .font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 10)
-                    .frame(minHeight: 44)
-                    .foregroundStyle(SunPaletteColors.darkInkOnAmber)
-                    .background(PhaseColors.sun, in: Capsule(style: .continuous))
-            }
-            .buttonStyle(.plain)
-
-            Button {
-                aligning.toggle()
-            } label: {
-                Label(
-                    SunStrings.localized(aligned ? "ar_aligned" : "ar_align"),
-                    systemImage: "safari"
-                )
+        Button {
+            triggerFindSun()
+        } label: {
+            Label(SunStrings.localized("ar_find_sun"), systemImage: "sun.max.fill")
                 .font(.subheadline.weight(.semibold))
-                .padding(.horizontal, 14)
+                .padding(.horizontal, 16)
                 .padding(.vertical, 10)
                 .frame(minHeight: 44)
-                .foregroundStyle(aligned ? .black : .white)
-                .background(
-                    aligned ? Color.white : Color.black.opacity(0.55),
-                    in: Capsule(style: .continuous)
-                )
-            }
-            .buttonStyle(.plain)
+                .foregroundStyle(SunPaletteColors.darkInkOnAmber)
+                .background(PhaseColors.sun, in: Capsule(style: .continuous))
         }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("ar_find_sun")
+
+        Button {
+            aligning.toggle()
+        } label: {
+            Label(
+                SunStrings.localized(aligned ? "ar_aligned" : "ar_align"),
+                systemImage: "safari"
+            )
+            .font(.subheadline.weight(.semibold))
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .frame(minHeight: 44)
+            .foregroundStyle(aligned ? .black : .white)
+            .background(
+                aligned ? Color.white : Color.black.opacity(0.55),
+                in: Capsule(style: .continuous)
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("ar_align")
     }
 
     private func announceForAccessibility(_ message: String) {

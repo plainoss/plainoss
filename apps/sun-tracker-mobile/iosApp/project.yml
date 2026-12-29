@@ -71,17 +71,31 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/SunTracker.app/SunTracker"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  SunTrackerUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: SunTrackerUITests
+    dependencies:
+      - target: SunTracker
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.plainoss.suntracker.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: SunTracker
 schemes:
   SunTracker:
     build:
       targets:
         SunTracker: all
         SunTrackerTests: [test]
+        SunTrackerUITests: [test]
     run:
       config: Debug
     test:
       config: Debug
       targets:
         - SunTrackerTests
+        - SunTrackerUITests
     archive:
       config: Release

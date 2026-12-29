@@ -153,9 +153,11 @@ fun MapScreen(
             .semantics { contentDescription = mapDescription }
         if (map != null) {
             map.MapView(controller, mapStyle, onLongPress, mapModifier)
-            // Keeps Google's logo above the bottom card.
+            val logoClearancePx = with(density) { 12.dp.roundToPx() }
+            // Keeps Google's logo and legal attribution cleanly above the rounded bottom card.
             LaunchedEffect(controller.isReady, topPaddingPx, cardHeightPx) {
-                controller.setPadding(topPaddingPx.toInt(), cardHeightPx)
+                val bottomPad = if (cardHeightPx > 0) cardHeightPx + logoClearancePx else 0
+                controller.setPadding(topPaddingPx.toInt(), bottomPad)
             }
         } else {
             MapUnavailable(Modifier.fillMaxSize().padding(bottom = with(density) { cardHeightPx.toDp() }))
@@ -169,7 +171,12 @@ fun MapScreen(
             pending = pending,
             dragPoint = dragPoint,
             showHandle = !moving && pending == null,
-            visible = Rect(0f, topPaddingPx, size.width.toFloat(), (size.height - cardHeightPx).toFloat()),
+            visible = with(density) {
+                val left = 12.dp.toPx()
+                val right = (size.width.toFloat() - 88.dp.toPx()).coerceAtLeast(left)
+                val bottom = (size.height - cardHeightPx).toFloat().coerceAtLeast(topPaddingPx)
+                Rect(left, topPaddingPx, right, bottom)
+            },
             modifier = Modifier.fillMaxSize(),
         )
 

@@ -72,6 +72,7 @@ class LocationSearchSheetTest {
         val actions = FakeActions().apply { searchResults = emptyList() }
         show(actions = actions)
         rule.onNodeWithTag("search_field").performTextInput("Atlantis")
+        rule.mainClock.advanceTimeBy(SearchModel.DEBOUNCE_MILLIS + 50)
         rule.waitUntil(5_000) { rule.onAllNodesWithTag("search_result_0").fetchSemanticsNodes().isEmpty() && actions.calls.isNotEmpty() }
         rule.onNodeWithText("No places found", substring = true).assertIsDisplayed()
     }

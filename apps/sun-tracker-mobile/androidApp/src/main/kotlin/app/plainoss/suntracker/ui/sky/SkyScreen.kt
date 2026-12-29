@@ -182,7 +182,9 @@ fun SkyScreen(
             // The dark card under the status bar needs light icons; read lazily so scrolling
             // recomposes only when the answer changes.
             val cardUnderStatusBar by remember(cardTopPx, statusBarPx) { derivedStateOf { scroll.value > cardTopPx - statusBarPx } }
-            platform.StatusBarIcons(darkBehind = palette.isDark || cardUnderStatusBar)
+            if (app.plainoss.suntracker.platform.LocalApplyStatusBar.current) {
+                platform.StatusBarIcons(darkBehind = palette.isDark || cardUnderStatusBar)
+            }
             Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
                 Box(Modifier.fillMaxWidth().height(pageHeight + CardCorner).semantics { traversalIndex = 1f }) {
                     Sky(Modifier.fillMaxSize())
@@ -218,7 +220,9 @@ fun SkyScreen(
             }
         } else {
             // Landscape: the sky and its arc keep the left side; the right column scrolls.
-            platform.StatusBarIcons(darkBehind = palette.isDark)
+            if (app.plainoss.suntracker.platform.LocalApplyStatusBar.current) {
+                platform.StatusBarIcons(darkBehind = palette.isDark)
+            }
             Sky(Modifier.fillMaxSize().semantics { traversalIndex = 1f })
             Column(
                 Modifier

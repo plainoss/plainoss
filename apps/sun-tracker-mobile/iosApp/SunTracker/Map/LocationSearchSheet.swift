@@ -113,7 +113,7 @@ struct LocationSearchSheetView: View {
             savedPlacesContent
         case .results(let places):
             Section(SunStrings.localized("place_results")) {
-                ForEach(places) { place in
+                ForEach(Array(places.enumerated()), id: \.element.id) { index, place in
                     PlaceRowView(
                         place: place,
                         date: store.sun.date,
@@ -121,7 +121,8 @@ struct LocationSearchSheetView: View {
                         isFavorite: store.favorites.contains { $0.key == place.key },
                         onSelect: { choose(place, source: .search) },
                         onToggleFavorite: { store.toggleFavorite(place) },
-                        onRemove: nil
+                        onRemove: nil,
+                        rowIdentifier: "search_result_\(index)"
                     )
                 }
             }
@@ -256,6 +257,7 @@ private struct PlaceRowView: View {
     let onSelect: () -> Void
     let onToggleFavorite: () -> Void
     let onRemove: (() -> Void)?
+    var rowIdentifier: String? = nil
 
     @State private var preview: SunPreview?
 
@@ -287,6 +289,7 @@ private struct PlaceRowView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(SunStrings.formatted("place_show_sun_for", place.name))
+            .accessibilityIdentifier(rowIdentifier ?? "place_row_\(place.name)")
 
             Button(action: onToggleFavorite) {
                 Image(systemName: isFavorite ? "star.fill" : "star")

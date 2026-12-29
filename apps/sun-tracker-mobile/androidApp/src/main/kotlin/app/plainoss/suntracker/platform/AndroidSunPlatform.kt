@@ -60,7 +60,7 @@ class AndroidSunPlatform(private val activity: ComponentActivity) : SunPlatform 
         val view = LocalView.current
         if (view.isInEditMode) return
         SideEffect {
-            WindowCompat.getInsetsController(activity.window, view).isAppearanceLightStatusBars = !darkBehind
+            WindowCompat.getInsetsController(activity.window, activity.window.decorView).isAppearanceLightStatusBars = !darkBehind
         }
     }
 

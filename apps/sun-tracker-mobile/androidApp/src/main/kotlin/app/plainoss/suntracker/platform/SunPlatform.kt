@@ -80,3 +80,6 @@ interface CameraPlatform {
 }
 
 val LocalSunPlatform = staticCompositionLocalOf<SunPlatform> { error("No SunPlatform provided") }
+
+/** False on exiting tabs inside [AnimatedContent] so they do not overwrite the incoming tab's status bar. */
+val LocalApplyStatusBar = staticCompositionLocalOf { true }

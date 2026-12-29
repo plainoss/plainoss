@@ -88,15 +88,17 @@ class AndroidPlaceLookup(private val context: Context) : PlaceLookup {
         if (text.length < 2) return emptyList()
         GeoPoint.parse(text)?.let { point -> return listOf(placeFor(point, reverse(point))) }
         if (!canSearchAddresses) return emptyList()
-        val addresses = geocode { geocoder, done ->
+        val addresses = GeocodeBridge.run(GEOCODE_TIMEOUT_MILLIS) { done ->
+            val geocoder = Geocoder(context, Locale.getDefault())
             if (Build.VERSION.SDK_INT >= 33) {
                 geocoder.getFromLocationName(text, MAX_RESULTS, object : Geocoder.GeocodeListener {
-                    override fun onGeocode(addresses: MutableList<Address>) = done(addresses)
-                    override fun onError(errorMessage: String?) = done(emptyList())
+                    override fun onGeocode(addresses: MutableList<Address>) = done(Result.success(addresses))
+                    override fun onError(errorMessage: String?) =
+                        done(Result.failure(java.io.IOException(errorMessage ?: "Geocoder error")))
                 })
             } else {
                 @Suppress("DEPRECATION")
-                done(geocoder.getFromLocationName(text, MAX_RESULTS).orEmpty())
+                done(Result.success(geocoder.getFromLocationName(text, MAX_RESULTS).orEmpty()))
             }
         }
         return addresses.filter { it.hasLatitude() && it.hasLongitude() }
@@ -129,29 +131,26 @@ class AndroidPlaceLookup(private val context: Context) : PlaceLookup {
 
     private suspend fun reverse(point: GeoPoint): Address? {
         if (!canSearchAddresses) return null
-        return geocode { geocoder, done ->
-            if (Build.VERSION.SDK_INT >= 33) {
-                geocoder.getFromLocation(point.latitude, point.longitude, 1, object : Geocoder.GeocodeListener {
-                    override fun onGeocode(addresses: MutableList<Address>) = done(addresses)
-                    override fun onError(errorMessage: String?) = done(emptyList())
-                })
-            } else {
-                @Suppress("DEPRECATION")
-                done(geocoder.getFromLocation(point.latitude, point.longitude, 1).orEmpty())
-            }
-        }.firstOrNull()
-    }
-
-    private suspend fun geocode(block: (Geocoder, (List<Address>) -> Unit) -> Unit): List<Address> =
-        withContext(Dispatchers.IO) {
-            withTimeoutOrNull(GEOCODE_TIMEOUT_MILLIS) {
-                suspendCancellableCoroutine { cont ->
-                    val geocoder = Geocoder(context, Locale.getDefault())
-                    runCatching { block(geocoder) { if (cont.isActive) cont.resume(it) } }
-                        .onFailure { if (cont.isActive) cont.resume(emptyList()) }
+        return try {
+            GeocodeBridge.run(GEOCODE_TIMEOUT_MILLIS) { done ->
+                val geocoder = Geocoder(context, Locale.getDefault())
+                if (Build.VERSION.SDK_INT >= 33) {
+                    geocoder.getFromLocation(point.latitude, point.longitude, 1, object : Geocoder.GeocodeListener {
+                        override fun onGeocode(addresses: MutableList<Address>) = done(Result.success(addresses))
+                        override fun onError(errorMessage: String?) =
+                            done(Result.failure(java.io.IOException(errorMessage ?: "Geocoder error")))
+                    })
+                } else {
+                    @Suppress("DEPRECATION")
+                    done(Result.success(geocoder.getFromLocation(point.latitude, point.longitude, 1).orEmpty()))
                 }
-            }.orEmpty()
+            }.firstOrNull()
+        } catch (c: kotlinx.coroutines.CancellationException) {
+            throw c
+        } catch (_: Throwable) {
+            null
         }
+    }
 
     private suspend fun shortName(a: Address): String =
         listOfNotNull(a.featureName?.takeUnless { it == a.subThoroughfare || it.isBlank() }, a.locality, a.subAdminArea, a.adminArea, a.countryName)

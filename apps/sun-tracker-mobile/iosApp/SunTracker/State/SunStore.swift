@@ -40,6 +40,15 @@ public protocol PlaceLookingUp: AnyObject {
     func currentPlace() async -> LocationResult
     func search(query: String) async throws -> [Place]
     func placeAt(point: GeoPoint) async -> Place
+    func refreshAuthorization(_ onAuthorized: @MainActor @escaping () -> Void)
+}
+
+public extension PlaceLookingUp {
+    func refreshAuthorization(_ onAuthorized: @MainActor @escaping () -> Void) {
+        if hasLocationPermission() {
+            onAuthorized()
+        }
+    }
 }
 
 public final class UserDefaultsPlaceStore: PlaceStoring, @unchecked Sendable {
@@ -173,8 +182,19 @@ public final class SunStore {
         self.mapStyle = saved.mapStyle ?? .defaultStyle
         self.ready = true
 
-        if saved.lastPlace == nil && resolvedLookup.hasLocationPermission() {
-            useDeviceLocation()
+        if saved.lastPlace == nil {
+            Task { @MainActor [weak self] in
+                await Task.yield()
+                guard let self,
+                      self.sun.place == SunState.fallbackPlace,
+                      self.sun.placeSource == .saved else { return }
+                self.lookup.refreshAuthorization { [weak self] in
+                    guard let self,
+                          self.sun.place == SunState.fallbackPlace,
+                          self.sun.placeSource == .saved else { return }
+                    self.useDeviceLocation()
+                }
+            }
         }
         if startTicker {
             startClockTicker()

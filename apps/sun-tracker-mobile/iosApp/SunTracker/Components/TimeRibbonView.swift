@@ -398,6 +398,7 @@ struct TimeRibbonView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(desc)
         .accessibilityValue(time)
+        .accessibilityIdentifier("time_ribbon")
         .accessibilityAdjustableAction { direction in
             switch direction {
             case .increment: onScrub(state.epochMillis + 10 * 60_000)

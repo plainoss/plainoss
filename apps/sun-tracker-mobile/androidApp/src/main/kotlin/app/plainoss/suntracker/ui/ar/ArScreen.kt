@@ -119,6 +119,7 @@ private fun BoxScope.ArView(
     var guidanceJob by remember { mutableStateOf<Job?>(null) }
     var cameraFrame by remember { mutableStateOf<CameraFrame?>(null) }
     var aligning by rememberSaveable { mutableStateOf(false) }
+    androidx.activity.compose.BackHandler(enabled = aligning) { aligning = false }
     var compassHintDismissed by rememberSaveable { mutableStateOf(false) }
     val platform = LocalSunPlatform.current
     val reducedMotion = platform.reducedMotion()
@@ -187,27 +188,48 @@ private fun BoxScope.ArView(
     if (aligning) {
         // Always the real sun right now, whatever time the ribbon shows.
         val realSun = SolarCalculator.position(clock(), state.latitude, state.longitude)
-        AlignPanel(
-            sunUp = realSun.altitude >= HeadingAlignment.MIN_SUN_ALTITUDE && poses.available,
-            currentOffset = poses.headingOffset,
-            onSet = {
-                poses.pose?.let { pose ->
-                    poses.applyHeadingOffset(HeadingAlignment.offsetFor(PoseMath.heading(pose), realSun.azimuth, poses.headingOffset))
+        val onSet = {
+            poses.pose?.let { pose ->
+                poses.applyHeadingOffset(HeadingAlignment.offsetFor(PoseMath.heading(pose), realSun.azimuth, poses.headingOffset))
+            }
+            aligning = false
+        }
+        val onReset = {
+            poses.applyHeadingOffset(0.0)
+            aligning = false
+        }
+        val onCancel = { aligning = false }
+        val sunUp = realSun.altitude >= HeadingAlignment.MIN_SUN_ALTITUDE && poses.available
+        if (landscape) {
+            AlignPanel(
+                sunUp = sunUp,
+                currentOffset = poses.headingOffset,
+                onSet = onSet,
+                onReset = onReset,
+                onCancel = onCancel,
+                // Beside the crosshair in landscape, below it in portrait, never over the controls.
+                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 16.dp, bottom = 96.dp).widthIn(max = 300.dp),
+            )
+        } else {
+            Column(Modifier.fillMaxSize()) {
+                androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .padding(top = 44.dp, start = 16.dp, end = 16.dp),
+                    contentAlignment = Alignment.TopCenter,
+                ) {
+                    AlignPanel(
+                        sunUp = sunUp,
+                        currentOffset = poses.headingOffset,
+                        onSet = onSet,
+                        onReset = onReset,
+                        onCancel = onCancel,
+                    )
                 }
-                aligning = false
-            },
-            onReset = {
-                poses.applyHeadingOffset(0.0)
-                aligning = false
-            },
-            onCancel = { aligning = false },
-            // Beside the crosshair in landscape, below it in portrait, never over the controls.
-            modifier = if (landscape) {
-                Modifier.align(Alignment.CenterEnd).padding(end = 16.dp, bottom = 96.dp).widthIn(max = 300.dp)
-            } else {
-                Modifier.align(Alignment.Center).padding(top = 160.dp, start = 16.dp, end = 16.dp)
-            },
-        )
+            }
+        }
     }
 
     ArControls(

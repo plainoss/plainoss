@@ -76,9 +76,14 @@ fun YearStrip(
     modifier: Modifier = Modifier,
     contentColor: Color = Color.White,
 ) {
-    val graph by produceState<YearGraph?>(null, place.key, place.zoneId, year) {
-        value = withContext(Dispatchers.Default) {
-            YearBands.compute(year, place.point.latitude, place.point.longitude, place.zoneId)
+    val initialGraph = remember(place.key, place.zoneId, year) {
+        YearBands.peek(year, place.point.latitude, place.point.longitude, place.zoneId)
+    }
+    val graph by produceState(initialGraph, place.key, place.zoneId, year) {
+        if (value == null) {
+            value = withContext(Dispatchers.Default) {
+                YearBands.compute(year, place.point.latitude, place.point.longitude, place.zoneId)
+            }
         }
     }
     val seasons = remember(year, place.zoneId) {

@@ -234,7 +234,7 @@ fun NowChip(visible: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier
             color = MaterialTheme.colorScheme.primary,
             contentColor = MaterialTheme.colorScheme.onPrimary,
             shadowElevation = 2.dp,
-            modifier = Modifier.semantics { contentDescription = description },
+            modifier = Modifier.testTag("now_chip").semantics { contentDescription = description },
         ) {
             Row(Modifier.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(AppIcons.History, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -260,7 +260,7 @@ fun LocationChip(
         shape = CircleShape,
         color = containerColor,
         contentColor = contentColor,
-        modifier = modifier.semantics {
+        modifier = modifier.testTag("location_chip").semantics {
             role = Role.Button
             contentDescription = description
         },

@@ -74,6 +74,8 @@ struct DateBarView: View {
                                 .font(.subheadline)
                             Text(SunDateFormat.shortLabel(date))
                                 .font(.subheadline.weight(.semibold))
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.75)
                         }
                         .padding(.horizontal, 10)
                         .frame(minHeight: 44)
@@ -81,6 +83,7 @@ struct DateBarView: View {
                     }
                     .foregroundStyle(contentColor)
                     .accessibilityLabel(dateButtonAccessibilityLabel)
+                    .accessibilityIdentifier("date_button")
 
                     Button {
                         onSelectDate(date.addingDays(1))
@@ -111,6 +114,7 @@ struct DateBarView: View {
                         .background(SunPaletteColors.primary(for: colorScheme), in: Capsule(style: .continuous))
                     }
                     .accessibilityLabel(SunStrings.localized("date_back_to_now"))
+                    .accessibilityIdentifier("now_chip")
                     .transition(reduceMotion ? .opacity : .scale(scale: 0.85).combined(with: .opacity))
                 }
             }
@@ -220,6 +224,7 @@ struct DateBarView: View {
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(contentColor)
             .padding(.horizontal, 6)
+            .accessibilityIdentifier("year_strip_done")
         }
     }
 }

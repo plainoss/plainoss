@@ -116,7 +116,11 @@ internal fun FallbackPlaceCard(
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.sky_use_my_location))
                 }
-                OutlinedButton(onClick = onSearch, colors = ButtonDefaults.outlinedButtonColors(contentColor = chrome.content)) {
+                OutlinedButton(
+                    onClick = onSearch,
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = chrome.content),
+                    modifier = Modifier.testTag("sky_search"),
+                ) {
                     Icon(AppIcons.Search, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.sky_search))

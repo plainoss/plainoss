@@ -9,10 +9,13 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -145,7 +148,12 @@ fun SunApp(
             }
         },
     ) { insets ->
-        Row(Modifier.fillMaxSize().padding(bottom = insets.calculateBottomPadding())) {
+        Row(
+            Modifier
+                .fillMaxSize()
+                .padding(bottom = insets.calculateBottomPadding())
+                .consumeWindowInsets(PaddingValues(bottom = insets.calculateBottomPadding())),
+        ) {
             if (landscape) {
                 NavigationRail {
                     Spacer(Modifier.weight(1f))
@@ -164,10 +172,14 @@ fun SunApp(
             // Screens draw edge to edge under the status bar and handle the top inset themselves.
             Box(Modifier.weight(1f).fillMaxSize()) {
                 AnimatedContent(tab, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "tab") { current ->
-                    when (current) {
-                        Tab.Sky -> SkyScreen(ui, actions, onOpenSearch = openSearch, onRequestLocationPermission = onRequestLocationPermission)
-                        Tab.Map -> MapScreen(ui, actions, onOpenSearch = openSearch, onRequestLocationPermission = onRequestLocationPermission)
-                        Tab.Ar -> ArScreen(ui, actions)
+                    CompositionLocalProvider(
+                        app.plainoss.suntracker.platform.LocalApplyStatusBar provides (current == tab),
+                    ) {
+                        when (current) {
+                            Tab.Sky -> SkyScreen(ui, actions, onOpenSearch = openSearch, onRequestLocationPermission = onRequestLocationPermission)
+                            Tab.Map -> MapScreen(ui, actions, onOpenSearch = openSearch, onRequestLocationPermission = onRequestLocationPermission)
+                            Tab.Ar -> ArScreen(ui, actions)
+                        }
                     }
                 }
             }

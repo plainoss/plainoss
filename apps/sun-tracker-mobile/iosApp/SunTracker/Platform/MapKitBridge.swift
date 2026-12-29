@@ -79,15 +79,7 @@ final class MapKitController {
         guard w > 0, h > 0 else { return }
         let heading = map.camera.heading
         let mapPointsPerPoint = Self.worldMapPoints / (Self.worldPointsAtZoom0 * pow(2.0, zoom))
-
-        let dy = Double(paddingTop - paddingBottom) / 2.0
-        let hRad = heading * sunRad
-        let target = MKMapPoint(CLLocationCoordinate2D(latitude: point.latitude, longitude: point.longitude))
-        let shifted = MKMapPoint(
-            x: target.x + dy * mapPointsPerPoint * sin(hRad),
-            y: target.y - dy * mapPointsPerPoint * cos(hRad)
-        )
-        let centerCoord = shifted.coordinate
+        let centerCoord = CLLocationCoordinate2D(latitude: point.latitude, longitude: point.longitude)
 
         let wantedMetersPerPoint = mapPointsPerPoint * MKMetersPerMapPointAtLatitude(point.latitude)
         let currentMetersPerPoint = metersPerPoint(map: map, width: w, height: h)

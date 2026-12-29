@@ -82,8 +82,8 @@ fun TimeRibbon(
     val measurer = rememberTextMeasurer()
     val currentState by rememberUpdatedState(state)
     val currentOnScrub by rememberUpdatedState(onScrub)
-    var widthPx by remember { mutableFloatStateOf(1f) }
-    val millisPerPx = VISIBLE_HOURS * HOUR / widthPx
+    var widthPx by remember { mutableFloatStateOf(0f) }
+    val millisPerPx = TimeRibbonMath.millisPerPx(widthPx, VISIBLE_HOURS, HOUR)
 
     // Snap targets and phase spans for the selected day and its neighbours, so a fling across
     // midnight still snaps and dragging draws cached spans instead of calling SolarCalculator per px.
@@ -182,6 +182,9 @@ fun TimeRibbon(
                 )
             },
     ) {
+        if (size.width <= 1f || size.height <= 1f) return@Canvas
+        val millisPerPx = TimeRibbonMath.millisPerPx(size.width, VISIBLE_HOURS, HOUR)
+        if (millisPerPx <= 0f) return@Canvas
         val bandTop = 6.dp.toPx()
         val bandHeight = 26.dp.toPx()
         val radius = bandHeight / 2
@@ -225,7 +228,9 @@ fun TimeRibbon(
         val offsetMin = SunCalendar.offsetMinutes(startMillis, state.zoneId)
         val localStart = startMillis + offsetMin * 60_000L
         var tick = startMillis - localStart.mod(HOUR) + HOUR
-        while (tick < endMillis) {
+        var tickCount = 0
+        while (tick < endMillis && tickCount < TimeRibbonMath.MAX_TICKS) {
+            tickCount++
             val local = SunCalendar.localDateTime(tick, state.zoneId)
             val x = xOf(tick)
             val major = local.hour % 3 == 0

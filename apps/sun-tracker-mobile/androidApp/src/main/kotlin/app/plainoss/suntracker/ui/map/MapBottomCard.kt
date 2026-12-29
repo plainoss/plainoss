@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -32,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -40,6 +42,10 @@ import app.plainoss.suntracker.SunUiActions
 import app.plainoss.suntracker.core.Format
 import app.plainoss.suntracker.state.SunState
 import app.plainoss.suntracker.ui.components.AppIcons
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.statusBars
 import app.plainoss.suntracker.ui.components.DateBar
 import app.plainoss.suntracker.ui.components.TimeRibbon
 import app.plainoss.suntracker.ui.components.minuteOfDay
@@ -59,9 +65,24 @@ fun MapBottomCard(
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val maxHeight = with(LocalDensity.current) { (LocalWindowInfo.current.containerSize.height * 0.62f).toDp() }
+    val density = LocalDensity.current
+    val containerHeightPx = LocalWindowInfo.current.containerSize.height
+    val imeBottom = WindowInsets.ime.getBottom(density)
+    val statusTop = WindowInsets.statusBars.getTop(density)
+    val normalMaxHeight = with(density) { (containerHeightPx * 0.62f).toDp() }
+    val maxHeight = if (imeBottom > 0) {
+        val topBarClearance = with(density) { 104.dp.roundToPx() }
+        val imeMax = with(density) {
+            (containerHeightPx - imeBottom - statusTop - topBarClearance)
+                .coerceAtLeast(160.dp.roundToPx())
+                .toDp()
+        }
+        minOf(normalMaxHeight, imeMax)
+    } else {
+        normalMaxHeight
+    }
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.imePadding().widthIn(max = 540.dp).fillMaxWidth(),
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.94f),
         shadowElevation = 8.dp,
@@ -123,7 +144,7 @@ private fun Header(sun: SunState, expanded: Boolean, onToggle: () -> Unit) {
             }
         }
         val turn by animateFloatAsState(if (expanded) 0f else 180f, label = "chevron")
-        IconButton(onClick = onToggle) {
+        IconButton(onClick = onToggle, modifier = Modifier.testTag("map_toggle_details")) {
             Icon(
                 AppIcons.ChevronDown,
                 contentDescription = stringResource(if (expanded) R.string.map_hide_shadow_details else R.string.map_show_shadow_details),

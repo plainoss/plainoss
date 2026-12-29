@@ -6,9 +6,13 @@ import SunTrackerCore
 /// Device location and address lookup via CoreLocation + MapKit MKLocalSearch + bundled offline `tzmap.bin`.
 @MainActor
 final class IosPlaceLookup: NSObject, PlaceLookingUp {
-    private let manager = CLLocationManager()
+    private var manager: CLLocationManager?
+    private var cachedAuthorizationStatus: CLAuthorizationStatus = .notDetermined
+    private var didReceiveInitialAuth = false
+    private var authReadyContinuations: [CheckedContinuation<CLAuthorizationStatus, Never>] = []
     private var authContinuations: [CheckedContinuation<Void, Never>] = []
     private var fixContinuations: [(id: UUID, cont: CheckedContinuation<CLLocation?, Never>)] = []
+    private var pendingOnAuthorized: (@MainActor () -> Void)?
 
     private static let maxResults = 8
     private static let recentFixSeconds: TimeInterval = 10 * 60
@@ -24,14 +28,23 @@ final class IosPlaceLookup: NSObject, PlaceLookingUp {
 
     override init() {
         super.init()
-        manager.delegate = self
-        manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
+    }
+
+    private func ensureManager() -> CLLocationManager {
+        if let existing = manager {
+            return existing
+        }
+        let created = CLLocationManager()
+        created.delegate = self
+        created.desiredAccuracy = kCLLocationAccuracyHundredMeters
+        manager = created
+        return created
     }
 
     var canSearchAddresses: Bool { true }
 
     func hasLocationPermission() -> Bool {
-        switch manager.authorizationStatus {
+        switch cachedAuthorizationStatus {
         case .authorizedWhenInUse, .authorizedAlways:
             return true
         default:
@@ -39,25 +52,54 @@ final class IosPlaceLookup: NSObject, PlaceLookingUp {
         }
     }
 
+    func refreshAuthorization(_ onAuthorized: @MainActor @escaping () -> Void) {
+        if didReceiveInitialAuth {
+            if hasLocationPermission() { onAuthorized() }
+            return
+        }
+        pendingOnAuthorized = onAuthorized
+        _ = ensureManager()
+    }
+
+    private func awaitAuthorizationStatus() async -> CLAuthorizationStatus {
+        _ = ensureManager()
+        if didReceiveInitialAuth {
+            return cachedAuthorizationStatus
+        }
+        return await withCheckedContinuation { cont in
+            authReadyContinuations.append(cont)
+            Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .seconds(2))
+                guard let self, !self.didReceiveInitialAuth else { return }
+                let waiters = self.authReadyContinuations
+                self.authReadyContinuations.removeAll()
+                waiters.forEach { $0.resume(returning: self.cachedAuthorizationStatus) }
+            }
+        }
+    }
+
     func requestLocationPermission() async {
-        guard manager.authorizationStatus == .notDetermined else { return }
+        let mgr = ensureManager()
+        let status = await awaitAuthorizationStatus()
+        guard status == .notDetermined else { return }
         await withCheckedContinuation { cont in
             authContinuations.append(cont)
-            manager.requestWhenInUseAuthorization()
+            mgr.requestWhenInUseAuthorization()
         }
     }
 
     func currentPlace() async -> LocationResult {
-        if !hasLocationPermission() {
-            let denied = manager.authorizationStatus == .denied
-            if denied {
+        let mgr = ensureManager()
+        let status = await awaitAuthorizationStatus()
+        if status != .authorizedWhenInUse && status != .authorizedAlways {
+            if status == .denied {
                 let enabled = await Task.detached { CLLocationManager.locationServicesEnabled() }.value
                 if !enabled { return .disabled }
             }
             return .permissionMissing
         }
 
-        let cached = manager.location
+        let cached = mgr.location
         let recent = cached.flatMap { loc -> CLLocation? in
             Date().timeIntervalSince(loc.timestamp) < Self.recentFixSeconds ? loc : nil
         }
@@ -132,10 +174,11 @@ final class IosPlaceLookup: NSObject, PlaceLookingUp {
     }
 
     private func requestFixWithTimeout() async -> CLLocation? {
+        let mgr = ensureManager()
         let requestId = UUID()
         return await withCheckedContinuation { cont in
             fixContinuations.append((id: requestId, cont: cont))
-            manager.requestLocation()
+            mgr.requestLocation()
             Task { @MainActor [weak self] in
                 try? await Task.sleep(for: .seconds(Self.fixTimeoutSeconds))
                 guard let self,
@@ -210,10 +253,24 @@ extension IosPlaceLookup: CLLocationManagerDelegate {
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         let status = manager.authorizationStatus
         Task { @MainActor [weak self] in
-            guard let self, status != .notDetermined else { return }
-            let waiters = self.authContinuations
-            self.authContinuations.removeAll()
-            waiters.forEach { $0.resume() }
+            guard let self else { return }
+            self.cachedAuthorizationStatus = status
+            self.didReceiveInitialAuth = true
+            let readyWaiters = self.authReadyContinuations
+            self.authReadyContinuations.removeAll()
+            readyWaiters.forEach { $0.resume(returning: status) }
+            if status != .notDetermined {
+                let waiters = self.authContinuations
+                self.authContinuations.removeAll()
+                waiters.forEach { $0.resume() }
+            }
+            if status == .authorizedWhenInUse || status == .authorizedAlways {
+                let callback = self.pendingOnAuthorized
+                self.pendingOnAuthorized = nil
+                callback?()
+            } else if status != .notDetermined {
+                self.pendingOnAuthorized = nil
+            }
         }
     }
 

@@ -10,6 +10,8 @@ struct LocationChipView: View {
     var contentColor: Color = .primary
     var fallbackFill: Color = Color(.secondarySystemBackground)
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         Button(action: onTap) {
             HStack(spacing: 8) {
@@ -19,6 +21,7 @@ struct LocationChipView: View {
                     Text(place.name)
                         .font(.subheadline.weight(.semibold))
                         .lineLimit(1)
+                        .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 0.62 : 0.85)
                     if !place.detail.isEmpty {
                         Text(place.detail)
                             .font(.caption2)
@@ -35,10 +38,12 @@ struct LocationChipView: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
             .frame(minHeight: 44)
+            .contentShape(Capsule(style: .continuous))
             .plainGlassPill(interactive: true, tint: tint, fallbackFill: fallbackFill)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(SunStrings.formatted("app_location_chip", place.name, place.detail))
+        .accessibilityIdentifier("location_chip")
     }
 }
 

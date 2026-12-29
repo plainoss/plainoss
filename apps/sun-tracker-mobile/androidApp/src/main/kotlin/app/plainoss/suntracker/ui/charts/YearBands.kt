@@ -61,13 +61,25 @@ internal object YearBands {
         }
     }
 
-    /** Heavy (hundreds of milliseconds): run off the main thread. */
+    private data class CacheKey(val year: Int, val lat: Double, val lon: Double, val zoneId: String)
+
+    private val cache = object : LinkedHashMap<CacheKey, YearGraph>(8, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<CacheKey, YearGraph>?): Boolean = size > 6
+    }
+
+    /** Returns an already-computed graph if present in the bounded cache, or null. */
+    fun peek(year: Int, latitude: Double, longitude: Double, zoneId: String): YearGraph? =
+        synchronized(cache) { cache[CacheKey(year, latitude, longitude, zoneId)] }
+
+    /** Heavy (hundreds of milliseconds): run off the main thread. Cached across YearCard & YearStrip. */
     fun compute(year: Int, latitude: Double, longitude: Double, zoneId: String): YearGraph {
+        val key = CacheKey(year, latitude, longitude, zoneId)
+        synchronized(cache) { cache[key] }?.let { return it }
         val first = LocalDate(year, 1, 1)
         val days = SunCalendar.year(year, latitude, longitude, zoneId).mapIndexed { i, day ->
             val clock = DayClock(first.plus(DatePeriod(days = i)), zoneId)
             YearDay(clock.date, forDay(day, clock::minuteOf), day.dayLengthMillis)
         }
-        return YearGraph(year, days)
+        return YearGraph(year, days).also { graph -> synchronized(cache) { cache[key] = graph } }
     }
 }

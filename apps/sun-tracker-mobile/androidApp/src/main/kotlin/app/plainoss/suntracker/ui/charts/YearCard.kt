@@ -230,7 +230,12 @@ private fun Legend() {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         LegendEntries.forEach { (label, color) ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(10.dp).background(color, RoundedCornerShape(3.dp)))
+                androidx.compose.material3.Surface(
+                    modifier = Modifier.size(10.dp),
+                    shape = RoundedCornerShape(3.dp),
+                    color = color,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.24f)),
+                ) {}
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

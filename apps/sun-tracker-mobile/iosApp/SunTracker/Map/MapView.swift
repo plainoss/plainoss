@@ -8,9 +8,11 @@ struct MapView: View {
     let store: SunStore
     let onOpenSearch: () -> Void
     let onRequestLocation: () -> Void
+    var initialExpanded: Bool = false
 
     @State private var controller = MapKitController()
     @State private var expanded = false
+    @State private var initializedExpanded = false
     @State private var moving = false
     @State private var pending: GeoPoint?
     @State private var resolving = false
@@ -36,7 +38,8 @@ struct MapView: View {
         GeometryReader { geo in
             let fullWidth = geo.size.width + geo.safeAreaInsets.leading + geo.safeAreaInsets.trailing
             let fullHeight = geo.size.height + geo.safeAreaInsets.top + geo.safeAreaInsets.bottom
-            let topPadding = geo.safeAreaInsets.top + 72
+            let ipadBarExtra: CGFloat = (widthClass != .compact && geo.safeAreaInsets.top >= 80) ? 46 : 0
+            let topPadding = geo.safeAreaInsets.top + 72 + ipadBarExtra
             let bottomPadding = geo.safeAreaInsets.bottom + cardHeight
             let visibleRect = CGRect(
                 x: 0,
@@ -93,7 +96,9 @@ struct MapView: View {
                         Image(systemName: moving ? "mappin.slash" : "mappin.and.ellipse")
                             .font(.body.weight(.semibold))
                             .foregroundStyle(moving ? SunPaletteColors.darkInkOnAmber : .primary)
-                            .frame(width: 44, height: 44)
+                            .padding(10)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Circle())
                             .plainGlassPill(
                                 interactive: true,
                                 tint: moving ? SunPaletteColors.amber : nil,
@@ -129,7 +134,7 @@ struct MapView: View {
 
                 Spacer()
             }
-            .padding(.top, 8)
+            .padding(.top, 8 + ipadBarExtra)
 
             // Floating map action buttons (bottom-trailing above card)
             VStack {
@@ -155,6 +160,10 @@ struct MapView: View {
                 }
             }
             .onAppear {
+                if !initializedExpanded {
+                    expanded = initialExpanded
+                    initializedExpanded = true
+                }
                 viewSize = geo.size
                 topSafeInset = geo.safeAreaInsets.top
                 bottomSafeInset = geo.safeAreaInsets.bottom
@@ -166,11 +175,13 @@ struct MapView: View {
             }
             .onChange(of: geo.safeAreaInsets.top) { _, newTop in
                 topSafeInset = newTop
-                controller.setPadding(top: newTop + 72, bottom: bottomSafeInset + cardHeight)
+                let extra: CGFloat = (widthClass != .compact && newTop >= 80) ? 46 : 0
+                controller.setPadding(top: newTop + 72 + extra, bottom: bottomSafeInset + cardHeight)
             }
             .onChange(of: geo.safeAreaInsets.bottom) { _, newBottom in
                 bottomSafeInset = newBottom
-                controller.setPadding(top: topSafeInset + 72, bottom: newBottom + cardHeight)
+                let extra: CGFloat = (widthClass != .compact && topSafeInset >= 80) ? 46 : 0
+                controller.setPadding(top: topSafeInset + 72 + extra, bottom: newBottom + cardHeight)
             }
         }
         .onChange(of: controller.isReady) { _, ready in
@@ -179,8 +190,11 @@ struct MapView: View {
         .onChange(of: store.sun.place.key) { _, _ in
             recenter()
         }
-        .onChange(of: cardHeight) { _, newHeight in
+        .onChange(of: cardHeight) { oldHeight, newHeight in
             controller.setPadding(top: topSafeInset + 72, bottom: bottomSafeInset + newHeight)
+            if controller.isReady && abs(newHeight - oldHeight) > 20 {
+                recenter()
+            }
         }
         .onChange(of: isPinDragging) { _, dragging in
             if !dragging && !resolving {
@@ -272,6 +286,7 @@ struct MapView: View {
                     .plainGlassPill(interactive: true, fallbackFill: Color(.secondarySystemBackground).opacity(0.95))
             }
             .accessibilityLabel(SunStrings.formatted("map_style_button_description", SunStrings.mapStyleLabel(mapStyle)))
+            .accessibilityIdentifier("map_style_button")
 
             Button {
                 recenter()
@@ -284,6 +299,7 @@ struct MapView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(SunStrings.localized("map_show_pin"))
+            .accessibilityIdentifier("map_show_pin")
 
             Button(action: onRequestLocation) {
                 Group {
@@ -300,6 +316,7 @@ struct MapView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(SunStrings.localized("map_use_my_location"))
+            .accessibilityIdentifier("map_my_location")
         }
     }
 
@@ -316,10 +333,15 @@ struct MapView: View {
                 .foregroundStyle(.secondary)
             HStack {
                 Spacer()
-                Button(SunStrings.localized("map_pin_cancel")) {
+                Button {
                     cancelPinMove()
+                } label: {
+                    Text(SunStrings.localized("map_pin_cancel"))
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                 }
-                .padding(.horizontal, 8)
+                .buttonStyle(.plain)
                 Button {
                     if let target { confirmPinMove(target) }
                 } label: {
@@ -412,6 +434,7 @@ struct MapView: View {
                     }
                     .foregroundStyle(.primary)
                     .accessibilityLabel(SunStrings.localized(expanded ? "map_hide_shadow_details" : "map_show_shadow_details"))
+                    .accessibilityIdentifier("map_toggle_details")
                 }
 
                 TimeRibbonView(

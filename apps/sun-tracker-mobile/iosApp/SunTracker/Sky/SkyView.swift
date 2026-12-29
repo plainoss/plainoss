@@ -11,15 +11,19 @@ struct SkyView: View {
     let onOpenSearch: () -> Void
     let onRequestLocation: () -> Void
     var onStatusBarDarkBehind: ((Bool) -> Void)? = nil
+    var scrollToChartsOnAppear: Bool = false
 
     @Environment(\.plainReduceMotion) private var reduceMotion
     @Environment(\.windowWidthClass) private var widthClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     @State private var laterPolarEvent: HorizonEvent?
     @State private var glideDriver = SkyGlideDriver()
     @State private var cardUnderStatusBar = false
     @State private var skyScrolled = false
     @State private var isLandscape = false
+    @State private var dockHeight: CGFloat = 126
+    @State private var summaryPeekHeight: CGFloat = 56
 
     var body: some View {
         let state = store.sun
@@ -99,17 +103,32 @@ struct SkyView: View {
         ink: Color,
         nextEvent: HorizonEvent?
     ) -> some View {
-        let dockEstimate: CGFloat = 126
-        let summaryPeek: CGFloat = 78
+        let dockEstimate = max(110, dockHeight)
+        let summaryPeek = max(48, summaryPeekHeight + 8)
         let topSafe = geo.safeAreaInsets.top
+        let ipadBarExtra: CGFloat = (widthClass != .compact && topSafe >= 80) ? 46 : 0
         let skyPageHeight = max(360, geo.size.height + topSafe - dockEstimate - summaryPeek)
+        let minArcSpace = max(170, (skyPageHeight + 28) * 0.25)
 
         return ZStack(alignment: .bottom) {
             SunPaletteColors.ink.ignoresSafeArea()
 
+            ScrollViewReader { scrollProxy in
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 0) {
-                    ZStack(alignment: .top) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        skyTopBar(place: state.place, palette: palette, ink: ink, topPadding: topSafe + 8 + ipadBarExtra)
+                        if store.locating == .locating {
+                            locatingHint(ink: ink)
+                        }
+                        if store.isFallbackPlace {
+                            fallbackPlaceCard(place: state.place, palette: palette, ink: ink)
+                        }
+                        skyHero(state: state, sun: sun, ink: ink)
+                        Spacer(minLength: minArcSpace)
+                    }
+                    .frame(minHeight: skyPageHeight + 28, alignment: .top)
+                    .background(alignment: .top) {
                         SkyCanvasView(
                             place: state.place,
                             sun: sun,
@@ -122,20 +141,7 @@ struct SkyView: View {
                             horizonLabels: store.cachedHorizonLabels(for: state),
                             onArcTap: { target in glideTo(target) }
                         )
-                        .frame(height: skyPageHeight + 28)
-
-                        VStack(alignment: .leading, spacing: 8) {
-                            skyTopBar(place: state.place, palette: palette, ink: ink, topPadding: topSafe + 8)
-                            if store.locating == .locating {
-                                locatingHint(ink: ink)
-                            }
-                            if store.isFallbackPlace {
-                                fallbackPlaceCard(place: state.place, palette: palette, ink: ink)
-                            }
-                            skyHero(state: state, sun: sun, ink: ink)
-                        }
                     }
-                    .frame(height: skyPageHeight + 28)
 
                     skyDetailsCard(state: state, skyDay: skyDay, nextEvent: nextEvent)
                         .offset(y: -28)
@@ -144,7 +150,7 @@ struct SkyView: View {
                         } action: { under in
                             cardUnderStatusBar = under
                         }
-                        .padding(.bottom, dockEstimate - 20)
+                        .padding(.bottom, max(0, dockEstimate - 20))
                 }
                 .onGeometryChange(for: Bool.self) { proxy in
                     proxy.frame(in: .scrollView).minY < -1
@@ -153,8 +159,20 @@ struct SkyView: View {
                 }
             }
             .ignoresSafeArea(edges: .top)
+            .onAppear {
+                if scrollToChartsOnAppear {
+                    Task { @MainActor in
+                        try? await Task.sleep(for: .milliseconds(350))
+                        scrollProxy.scrollTo("sky_charts", anchor: .top)
+                    }
+                }
+            }
+            }
 
             skyControlDock(state: state)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
+                    if abs(dockHeight - h) > 0.5 { dockHeight = h }
+                }
         }
         .overlay(alignment: .top) {
             if skyScrolled {
@@ -199,7 +217,8 @@ struct SkyView: View {
                 .ignoresSafeArea(edges: [.top, .leading])
 
                 VStack(alignment: .leading, spacing: 8) {
-                    skyTopBar(place: state.place, palette: palette, ink: ink, topPadding: 8)
+                    let ipadBarExtra: CGFloat = (widthClass != .compact && geo.safeAreaInsets.top >= 80) ? 46 : 0
+                    skyTopBar(place: state.place, palette: palette, ink: ink, topPadding: 8 + ipadBarExtra)
                     if store.locating == .locating {
                         locatingHint(ink: ink)
                     }
@@ -213,12 +232,16 @@ struct SkyView: View {
                 ScrollView(.vertical, showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 12) {
                         if store.isFallbackPlace {
-                            fallbackPlaceCard(place: state.place, palette: SkyColors(zenith: 0xFF0B0F1E, horizon: 0xFF0B0F1E, glow: 0xFF0B0F1E, starAlpha: 1, isDark: true), ink: SunPaletteColors.panelContent)
-                                .padding(.top, 8)
-                        } else {
-                            skyHero(state: state, sun: sun, ink: SunPaletteColors.panelContent)
+                            fallbackPlaceCard(
+                                place: state.place,
+                                palette: SkyColors(zenith: 0xFF0B0F1E, horizon: 0xFF0B0F1E, glow: 0xFF0B0F1E, starAlpha: 1, isDark: true),
+                                ink: SunPaletteColors.panelContent,
+                                onDarkPanel: true
+                            )
                                 .padding(.top, 8)
                         }
+                        skyHero(state: state, sun: sun, ink: SunPaletteColors.panelContent)
+                            .padding(.top, store.isFallbackPlace ? 0 : 8)
                         skyDetailsCard(state: state, skyDay: skyDay, nextEvent: nextEvent)
                             .padding(.bottom, 132)
                     }
@@ -247,10 +270,13 @@ struct SkyView: View {
                 Image(systemName: store.isFavorite ? "star.fill" : "star")
                     .font(.body.weight(.semibold))
                     .foregroundStyle(store.isFavorite ? PhaseColors.sun : ink)
-                    .frame(width: 44, height: 44)
+                    .padding(10)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Circle())
                     .plainGlassPill(interactive: true, tint: tint, fallbackFill: fallbackFill)
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("sky_favorite")
             .accessibilityLabel(
                 SunStrings.formatted(store.isFavorite ? "sky_favorite_remove" : "sky_favorite_add", place.name)
             )
@@ -272,23 +298,32 @@ struct SkyView: View {
         .padding(.horizontal, 24)
     }
 
-    private func fallbackPlaceCard(place: Place, palette: SkyColors, ink: Color) -> some View {
-        let fallbackFill = palette.isDark ? SunPaletteColors.ink.opacity(0.78) : Color.white.opacity(0.84)
-        let tint = palette.isDark ? SunPaletteColors.ink.opacity(0.62) : Color.white.opacity(0.45)
-        return VStack(alignment: .leading, spacing: 6) {
+    private func fallbackPlaceCard(place: Place, palette: SkyColors, ink: Color, onDarkPanel: Bool = false) -> some View {
+        let fallbackFill = onDarkPanel
+            ? SunPaletteColors.inkSurface
+            : (palette.isDark ? SunPaletteColors.ink.opacity(0.78) : Color.white.opacity(0.84))
+        let tint = onDarkPanel
+            ? SunPaletteColors.inkHigh
+            : (palette.isDark ? SunPaletteColors.ink.opacity(0.62) : Color.white.opacity(0.45))
+        let isA11y = dynamicTypeSize.isAccessibilitySize
+        return VStack(alignment: .leading, spacing: isA11y ? 4 : 6) {
             Text(SunStrings.localized("sky_fallback_title"))
-                .font(.headline)
+                .font(isA11y ? .callout.weight(.semibold) : .headline)
                 .foregroundStyle(ink)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             Text(SunStrings.formatted("sky_fallback_body", place.name))
-                .font(.subheadline)
+                .font(isA11y ? .footnote : .subheadline)
                 .foregroundStyle(ink.opacity(0.82))
+                .fixedSize(horizontal: false, vertical: true)
             FlowHStack(spacing: 8, rowSpacing: 8) {
                 Button {
                     onRequestLocation()
                 } label: {
                     Label(SunStrings.localized("sky_use_my_location"), systemImage: "location.fill")
                         .font(.subheadline.weight(.semibold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(isA11y ? 0.72 : 0.9)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 9)
                         .foregroundStyle(SunPaletteColors.darkInkOnAmber)
@@ -296,20 +331,24 @@ struct SkyView: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(store.locating == .locating)
+                .accessibilityIdentifier("sky_use_location")
 
                 Button(action: onOpenSearch) {
                     Label(SunStrings.localized("sky_search"), systemImage: "magnifyingglass")
                         .font(.subheadline.weight(.medium))
+                        .lineLimit(1)
+                        .minimumScaleFactor(isA11y ? 0.72 : 0.9)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 9)
                         .foregroundStyle(ink)
                         .overlay(Capsule(style: .continuous).strokeBorder(ink.opacity(0.35), lineWidth: 1))
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("sky_search")
             }
-            .padding(.top, 4)
+            .padding(.top, isA11y ? 2 : 4)
         }
-        .padding(16)
+        .padding(isA11y ? 12 : 16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .plainGlassSurface(cornerRadius: 22, tint: tint, fallbackFill: fallbackFill)
         .environment(\.colorScheme, palette.isDark ? .dark : .light)
@@ -328,9 +367,11 @@ struct SkyView: View {
                 .foregroundStyle(ink)
                 .lineLimit(1)
                 .minimumScaleFactor(0.65)
+                .accessibilityIdentifier("sky_time")
             Text(SunStrings.phase(state.phase))
                 .font(.title3.weight(.medium))
                 .foregroundStyle(ink)
+                .accessibilityIdentifier("sky_phase")
             FlowHStack(spacing: 12, rowSpacing: 4) {
                 Text(altText)
                 Text(azText)
@@ -386,6 +427,9 @@ struct SkyView: View {
             }
             .padding(.top, 14)
             .padding(.horizontal, 16)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
+                if abs(summaryPeekHeight - h) > 0.5 { summaryPeekHeight = h }
+            }
 
             Divider()
                 .overlay(SunPaletteColors.panelContent.opacity(0.12))
@@ -424,6 +468,7 @@ struct SkyView: View {
                 onSelectDate: { store.selectDate($0) },
                 onScrub: { store.scrubTo($0) }
             )
+            .id("sky_charts")
             .padding(.horizontal, 12)
             .padding(.bottom, 16)
         }

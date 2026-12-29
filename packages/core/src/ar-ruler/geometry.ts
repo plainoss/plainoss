@@ -3,7 +3,13 @@
  * 100% pure TypeScript 3D Euclidean calculation routines.
  */
 
-import { AngleUnit, BoundingBox3D, Point3D, Vector3D } from "./types";
+import {
+  AngleUnit,
+  BoundingBox3D,
+  MeasurementMode,
+  Point3D,
+  Vector3D,
+} from "./types";
 
 /**
  * Calculates the Euclidean distance between two 3D points.
@@ -280,4 +286,37 @@ export function boundingBox3D(points: Point3D[]): BoundingBox3D {
       z: maxZ - minZ,
     },
   };
+}
+
+/**
+ * Snaps a 3D point's coordinates to the nearest grid step (in meters).
+ */
+export function snapPointToGrid(point: Point3D, step: number = 0.5): Point3D {
+  if (step <= 0 || !Number.isFinite(step)) {
+    return { ...point };
+  }
+  const snap = (v: number) => {
+    const rounded = Math.round(v / step) * step;
+    return Object.is(rounded, -0) ? 0 : Number(rounded.toFixed(6));
+  };
+  return {
+    x: snap(point.x),
+    y: snap(point.y),
+    z: snap(point.z),
+  };
+}
+
+export interface MeasurementSummary {
+  mode: MeasurementMode;
+  primaryValue: string;
+  primaryUnit: string;
+  rawValue: number;
+  formatted: string;
+  copyableFormatted: string;
+  label: string;
+  isComplete: boolean;
+  minimumPoints: number;
+  perimeterMeters: number | null;
+  boundingBox: BoundingBox3D | null;
+  segmentDistancesMeters: number[];
 }

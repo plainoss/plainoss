@@ -3,7 +3,22 @@
  * Unit conversions and display formatting for lengths, areas, and angles.
  */
 
-import { AngleUnit, AreaUnit, DistanceUnit } from "./types";
+import {
+  angleBetween3D,
+  boundingBox3D,
+  distance3D,
+  MeasurementSummary,
+  pathLength3D,
+  perimeter3D,
+  polygonArea3D,
+} from "./geometry";
+import {
+  AngleUnit,
+  AreaUnit,
+  DistanceUnit,
+  MeasurementMode,
+  Point3D,
+} from "./types";
 
 // Conversion factors to base SI meters
 export const METERS_PER_UNIT: Record<DistanceUnit, number> = {
@@ -124,4 +139,133 @@ export function formatAngle(
     return `${Number(rad.toFixed(decimals + 1))} rad`;
   }
   return `${Number(angleInDegrees.toFixed(decimals))}°`;
+}
+
+/**
+ * Computes complete measurement metrics and formatted output for any measurement mode.
+ */
+export function evaluateMeasurement(
+  mode: MeasurementMode,
+  points: Point3D[],
+  unit: DistanceUnit,
+  angleUnit: AngleUnit = "deg",
+  hoverPoint: Point3D | null = null,
+): MeasurementSummary {
+  const activePoints = [...points];
+  if (hoverPoint && points.length > 0) {
+    if (
+      (mode === "distance" && points.length < 2) ||
+      (mode === "angle" && points.length < 3) ||
+      mode === "path" ||
+      mode === "polygon"
+    ) {
+      activePoints.push(hoverPoint);
+    }
+  }
+
+  const segmentDistancesMeters: number[] = [];
+  for (let i = 0; i < points.length - 1; i++) {
+    const a = points[i];
+    const b = points[i + 1];
+    if (a && b) {
+      segmentDistancesMeters.push(distance3D(a, b));
+    }
+  }
+  if (mode === "polygon" && points.length >= 3) {
+    const first = points[0];
+    const last = points[points.length - 1];
+    if (first && last) {
+      segmentDistancesMeters.push(distance3D(last, first));
+    }
+  }
+
+  const bbox = points.length > 0 ? boundingBox3D(points) : null;
+
+  if (mode === "distance") {
+    const p0 = activePoints[0];
+    const p1 = activePoints[1];
+    const raw = p0 && p1 ? distance3D(p0, p1) : 0;
+    const formatted = formatDistance(raw, unit, 2);
+    const [val = "0", u = unit] = formatted.split(" ");
+    return {
+      mode,
+      primaryValue: val,
+      primaryUnit: u,
+      rawValue: raw,
+      formatted,
+      copyableFormatted: formatDistance(raw, unit, 3),
+      label: "Linear Distance",
+      isComplete: points.length >= 2,
+      minimumPoints: 2,
+      perimeterMeters: null,
+      boundingBox: bbox,
+      segmentDistancesMeters,
+    };
+  }
+
+  if (mode === "path") {
+    const raw = pathLength3D(activePoints);
+    const formatted = formatDistance(raw, unit, 2);
+    const [val = "0", u = unit] = formatted.split(" ");
+    return {
+      mode,
+      primaryValue: val,
+      primaryUnit: u,
+      rawValue: raw,
+      formatted,
+      copyableFormatted: formatDistance(raw, unit, 3),
+      label: "Continuous Path",
+      isComplete: points.length >= 2,
+      minimumPoints: 2,
+      perimeterMeters: null,
+      boundingBox: bbox,
+      segmentDistancesMeters,
+    };
+  }
+
+  if (mode === "polygon") {
+    const raw = polygonArea3D(activePoints);
+    const formatted = formatArea(raw, unit, 2);
+    const areaUnit = AREA_UNIT_SYMBOLS[unit] || `${unit}²`;
+    const [val = "0"] = formatted.split(" ");
+    return {
+      mode,
+      primaryValue: val,
+      primaryUnit: areaUnit,
+      rawValue: raw,
+      formatted,
+      copyableFormatted: formatArea(raw, unit, 3),
+      label: "Surface Area",
+      isComplete: points.length >= 3,
+      minimumPoints: 3,
+      perimeterMeters: points.length >= 3 ? perimeter3D(points) : null,
+      boundingBox: bbox,
+      segmentDistancesMeters,
+    };
+  }
+
+  // angle mode
+  const p0 = activePoints[0];
+  const p1 = activePoints[1];
+  const p2 = activePoints[2];
+  const rawDeg = p0 && p1 && p2 ? angleBetween3D(p0, p1, p2, "deg") : 0;
+  const raw = angleUnit === "rad" ? convertAngle(rawDeg, "deg", "rad") : rawDeg;
+  const formatted = formatAngle(rawDeg, angleUnit, 1);
+  const primaryUnit = angleUnit === "deg" ? "°" : "rad";
+  const primaryValue = formatted.replace("°", "").replace(" rad", "");
+
+  return {
+    mode,
+    primaryValue,
+    primaryUnit,
+    rawValue: raw,
+    formatted,
+    copyableFormatted: formatAngle(rawDeg, angleUnit, 2),
+    label: "Angle at Vertex P2",
+    isComplete: points.length >= 3,
+    minimumPoints: 3,
+    perimeterMeters: null,
+    boundingBox: bbox,
+    segmentDistancesMeters,
+  };
 }

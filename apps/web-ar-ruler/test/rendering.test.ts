@@ -87,6 +87,43 @@ describe("canvas projection caching", () => {
     renderer.camera.pitch = 0;
     expect(renderer.project({ x: 0, y: 0, z: -5 })).toBeNull();
   });
+
+  it("round-trips unprojectGround -> project and picks screen handles accurately", () => {
+    vi.stubGlobal("window", { devicePixelRatio: 1 });
+    const { canvas } = canvas2D();
+    const renderer = new Renderer3D(canvas);
+    renderer.resize();
+
+    for (const [yaw, pitch] of [
+      [0, Math.PI / 6],
+      [Math.PI / 4, Math.PI / 5],
+      [-0.6, 0.8],
+    ]) {
+      renderer.camera.yaw = yaw!;
+      renderer.camera.pitch = pitch!;
+      for (const [sx, sy] of [
+        [400, 300],
+        [260, 220],
+        [540, 380],
+      ]) {
+        const world = renderer.unprojectGround(sx!, sy!, 0);
+        expect(world).not.toBeNull();
+        expect(world!.y).toBe(0);
+        const reprojected = renderer.project(world!);
+        expect(reprojected).not.toBeNull();
+        expect(reprojected!.x).toBeCloseTo(sx!, 3);
+        expect(reprojected!.y).toBeCloseTo(sy!, 3);
+      }
+    }
+
+    const pts: Point3D[] = [
+      { x: 0, y: 0, z: 0 },
+      { x: 1, y: 0, z: 0 },
+    ];
+    const sp0 = renderer.project(pts[0]!)!;
+    expect(renderer.findHandleAtScreen(pts, sp0.x + 3, sp0.y - 4, 18)).toBe(0);
+    expect(renderer.findHandleAtScreen(pts, 10, 10, 18)).toBeNull();
+  });
 });
 
 interface EngineInternals {

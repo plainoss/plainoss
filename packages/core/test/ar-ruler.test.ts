@@ -21,6 +21,8 @@ import {
   formatDistance,
   formatArea,
   formatAngle,
+  snapPointToGrid,
+  evaluateMeasurement,
   Point3D,
 } from "../src/ar-ruler/index";
 
@@ -287,6 +289,65 @@ describe("AR Ruler 3D Geometry Engine", () => {
       expect(formatAngle(90, "rad", 2)).toBe(
         `${Number((Math.PI / 2).toFixed(3))} rad`,
       );
+    });
+  });
+
+  describe("Grid snapping & evaluation summaries", () => {
+    it("snaps 3D points cleanly to the grid step without -0", () => {
+      expect(snapPointToGrid({ x: -0.02, y: 0, z: 1.24 }, 0.5)).toEqual({
+        x: 0,
+        y: 0,
+        z: 1,
+      });
+      expect(snapPointToGrid({ x: 1.38, y: 0.24, z: -0.76 }, 0.5)).toEqual({
+        x: 1.5,
+        y: 0,
+        z: -1,
+      });
+    });
+
+    it("evaluates all four modes across metric and imperial units", () => {
+      const line = [
+        { x: 0, y: 0, z: 0 },
+        { x: 2, y: 0, z: 0 },
+      ];
+      const dist = evaluateMeasurement("distance", line, "cm");
+      expect(dist.isComplete).toBe(true);
+      expect(dist.formatted).toBe("200 cm");
+      expect(dist.segmentDistancesMeters).toEqual([2]);
+
+      const path = [
+        { x: 0, y: 0, z: 0 },
+        { x: 1, y: 0, z: 0 },
+        { x: 1, y: 0, z: 1 },
+      ];
+      const pathSummary = evaluateMeasurement("path", path, "m");
+      expect(pathSummary.isComplete).toBe(true);
+      expect(pathSummary.formatted).toBe("2 m");
+      expect(pathSummary.segmentDistancesMeters).toEqual([1, 1]);
+
+      const rect = [
+        { x: 0, y: 0, z: 0 },
+        { x: 4, y: 0, z: 0 },
+        { x: 4, y: 0, z: 3 },
+        { x: 0, y: 0, z: 3 },
+      ];
+      const areaSummary = evaluateMeasurement("polygon", rect, "ft");
+      expect(areaSummary.isComplete).toBe(true);
+      expect(areaSummary.primaryUnit).toBe("ft²");
+      expect(areaSummary.perimeterMeters).toBeCloseTo(14, 6);
+      expect(areaSummary.segmentDistancesMeters).toEqual([4, 3, 4, 3]);
+
+      const anglePts = [
+        { x: 1, y: 0, z: 0 },
+        { x: 0, y: 0, z: 0 },
+        { x: 0, y: 0, z: 1 },
+      ];
+      const angleDeg = evaluateMeasurement("angle", anglePts, "m", "deg");
+      expect(angleDeg.formatted).toBe("90°");
+      const angleRad = evaluateMeasurement("angle", anglePts, "m", "rad");
+      expect(angleRad.primaryUnit).toBe("rad");
+      expect(angleRad.rawValue).toBeCloseTo(Math.PI / 2, 5);
     });
   });
 });

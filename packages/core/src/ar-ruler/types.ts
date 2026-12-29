@@ -34,7 +34,7 @@ export interface MeasurementRecord {
   timestamp: number;
   mode: MeasurementMode;
   value: number;
-  unit: DistanceUnit | AngleUnit;
+  unit: DistanceUnit | AreaUnit | AngleUnit;
   formatted: string;
   points: Point3D[];
   label?: string;

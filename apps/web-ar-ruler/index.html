@@ -7,11 +7,28 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f6f6f3" />
+    <meta name="theme-color" content="#09090b" />
     <meta
       name="description"
       content="Free, simple, bloat-free AR Ruler by PlainOSS"
     />
+    <script>
+      try {
+        var t = localStorage.getItem("plainoss-theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+        var cs = document.querySelector('meta[name="color-scheme"]');
+        if (cs) cs.content = t === "light" || t === "dark" ? t : "light dark";
+        var dark =
+          t === "dark" ||
+          (t !== "light" &&
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute("content", dark ? "#09090b" : "#f6f6f3");
+      } catch {}
+    </script>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230f172a'/%3E%3Crect x='4.5' y='8.5' width='15' height='7' rx='1.5' fill='none' stroke='%23e0f2fe' stroke-width='1.8'/%3E%3Cpath d='M8.5 8.5v3M12 8.5v4.5M15.5 8.5v3' stroke='%23e0f2fe' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"

@@ -99,6 +99,19 @@ window
     }
   });
 
+window.addEventListener("storage", (event) => {
+  if (event.key !== THEME_KEY) return;
+  const next: ThemePref =
+    event.newValue === "light" || event.newValue === "dark"
+      ? event.newValue
+      : "auto";
+  applyTheme(next);
+  const toggle = document.getElementById("theme-toggle");
+  if (toggle) {
+    toggle.textContent = themeLabel(next);
+  }
+});
+
 function nextTheme(pref: ThemePref): ThemePref {
   if (pref === "auto") return "dark";
   if (pref === "dark") return "light";
@@ -372,11 +385,11 @@ function renderDetail(app: PlainOssApp): string {
       </div>
     </main>
 
-    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <dialog class="lightbox" id="lightbox" closedby="any" aria-labelledby="lightbox-title">
       <div class="lightbox-inner">
         <div class="lightbox-top">
           <span class="lightbox-title" id="lightbox-title"></span>
-          <button type="button" class="btn" id="lightbox-close">Close</button>
+          <button type="button" class="btn" id="lightbox-close" autofocus>Close</button>
         </div>
         <img
           class="lightbox-img"
@@ -455,9 +468,26 @@ function wireLightbox(app: PlainOssApp): void {
   prevBtn.addEventListener("click", () => show(activeIndex - 1));
   nextBtn.addEventListener("click", () => show(activeIndex + 1));
 
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const isOutside = (event: PointerEvent) => {
+      const rect = dialog.getBoundingClientRect();
+      return (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      );
+    };
+    let pressedOutside = false;
+    dialog.addEventListener("pointerdown", (event) => {
+      pressedOutside = isOutside(event);
+    });
+    dialog.addEventListener("pointerup", (event) => {
+      if (pressedOutside && isOutside(event)) {
+        dialog.close();
+      }
+    });
+  }
 
   dialog.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") {
@@ -466,6 +496,12 @@ function wireLightbox(app: PlainOssApp): void {
     } else if (event.key === "ArrowRight") {
       event.preventDefault();
       show(activeIndex + 1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      show(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      show(app.screenshots.length - 1);
     }
   });
 }

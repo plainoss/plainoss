@@ -25,6 +25,7 @@
 		B6087EEF992178A5A7BEB5E0 /* TapeGaugeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF46FD645C23BEBD16CAFF33 /* TapeGaugeView.swift */; };
 		B841628FB7B837117ACBC17C /* SpeedStores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BB54583D3FD87CAB06F0B01 /* SpeedStores.swift */; };
 		BB59FB232D1750795B03E76B /* SpeedometerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95D400CB7504263D108F27DC /* SpeedometerTests.swift */; };
+		BDA570006453711533C03D0F /* SpeedometerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EFB885DF4DEF79DBBEB34DB /* SpeedometerUITests.swift */; };
 		BEC4A066C6D6A67398F79247 /* AmbientGaugeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C36B4138822F3EA4583BA6DD /* AmbientGaugeView.swift */; };
 		C20840D98F948345351D04D7 /* SpeedometerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DCE611D2541B57A8A25B53C /* SpeedometerApp.swift */; };
 		C7A19B551BD5183F9B597A4A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7AAFF73636327B0C1C53250C /* PrivacyInfo.xcprivacy */; };
@@ -45,13 +46,22 @@
 			remoteGlobalIDString = AA1080E5702BDD122EFC9BFE;
 			remoteInfo = Speedometer;
 		};
+		DB177FE6A8F64F81DB358FAD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 36B1661585D6EF5D4337BE20 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA1080E5702BDD122EFC9BFE;
+			remoteInfo = Speedometer;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		07EC1675FD935C21FA63A3FE /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
 		0BB54583D3FD87CAB06F0B01 /* SpeedStores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedStores.swift; sourceTree = "<group>"; };
 		0EBE8CC978EBF199A8BCFA6C /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		0FD25A707F706FF973BA9FC9 /* SpeedometerUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SpeedometerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		10E3FD04B379D1EB7D27053D /* IosLocationFeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IosLocationFeed.swift; sourceTree = "<group>"; };
+		1EFB885DF4DEF79DBBEB34DB /* SpeedometerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedometerUITests.swift; sourceTree = "<group>"; };
 		2AAB8050385BA71678643558 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		3531ED76DBC33576AC4C1DBA /* SpeedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedStore.swift; sourceTree = "<group>"; };
 		4056AC43011746569A965020 /* TripsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripsView.swift; sourceTree = "<group>"; };
@@ -101,6 +111,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		06D1099FCF5B80E883E5571C /* SpeedometerUITests */ = {
+			isa = PBXGroup;
+			children = (
+				1EFB885DF4DEF79DBBEB34DB /* SpeedometerUITests.swift */,
+			);
+			path = SpeedometerUITests;
+			sourceTree = "<group>";
+		};
 		1597099EAD334A7A44EC3C44 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
@@ -176,6 +194,7 @@
 				1597099EAD334A7A44EC3C44 /* Packages */,
 				80CD2A570358B5940A501222 /* Speedometer */,
 				59F3944401749121F84606DD /* SpeedometerTests */,
+				06D1099FCF5B80E883E5571C /* SpeedometerUITests */,
 				E8606876662E0C52B8B57B59 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -185,6 +204,7 @@
 			children = (
 				D4EDDD09B43141B5BB3C0EE3 /* Speedometer.app */,
 				FCCA8A949ACF024B5A0875A3 /* SpeedometerTests.xctest */,
+				0FD25A707F706FF973BA9FC9 /* SpeedometerUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -224,6 +244,24 @@
 			productReference = FCCA8A949ACF024B5A0875A3 /* SpeedometerTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		57CC5F751F86BE4A1AB0275E /* SpeedometerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1B1FCCDBF71066565BEE67D9 /* Build configuration list for PBXNativeTarget "SpeedometerUITests" */;
+			buildPhases = (
+				1BF543EB05BE65EABC74568B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				505A651EB37C00C1CDC722AA /* PBXTargetDependency */,
+			);
+			name = SpeedometerUITests;
+			packageProductDependencies = (
+			);
+			productName = SpeedometerUITests;
+			productReference = 0FD25A707F706FF973BA9FC9 /* SpeedometerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		AA1080E5702BDD122EFC9BFE /* Speedometer */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = E79D66C4A6E0CD45F5B89F64 /* Build configuration list for PBXNativeTarget "Speedometer" */;
@@ -257,6 +295,11 @@
 					439E278FAD9213D339C10678 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
+					};
+					57CC5F751F86BE4A1AB0275E = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = AA1080E5702BDD122EFC9BFE;
 					};
 					AA1080E5702BDD122EFC9BFE = {
 						DevelopmentTeam = "";
@@ -304,6 +347,7 @@
 			targets = (
 				AA1080E5702BDD122EFC9BFE /* Speedometer */,
 				439E278FAD9213D339C10678 /* SpeedometerTests */,
+				57CC5F751F86BE4A1AB0275E /* SpeedometerUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -324,6 +368,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1BF543EB05BE65EABC74568B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BDA570006453711533C03D0F /* SpeedometerUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9EA02A9F9C6F72C0B5D95CC6 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -360,6 +412,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		505A651EB37C00C1CDC722AA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA1080E5702BDD122EFC9BFE /* Speedometer */;
+			targetProxy = DB177FE6A8F64F81DB358FAD /* PBXContainerItemProxy */;
+		};
 		7315C5A8D17BCD74B3982609 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = AA1080E5702BDD122EFC9BFE /* Speedometer */;
@@ -575,6 +632,42 @@
 			};
 			name = Release;
 		};
+		CB9C04A50513FF1C94266C25 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.speedometer.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Speedometer;
+			};
+			name = Debug;
+		};
+		ED5F9B8968BAE4FB564CCE0F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.speedometer.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Speedometer;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -583,6 +676,15 @@
 			buildConfigurations = (
 				02B3F50D51EF1CEE6E3FB5F5 /* Debug */,
 				1F3FE3BD56C64527F926FE97 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1B1FCCDBF71066565BEE67D9 /* Build configuration list for PBXNativeTarget "SpeedometerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB9C04A50513FF1C94266C25 /* Debug */,
+				ED5F9B8968BAE4FB564CCE0F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

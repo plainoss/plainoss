@@ -20,6 +20,11 @@ struct NumeralGaugeView: View {
         return palette.ink
     }
 
+    private var spokenText: String {
+        state.displaySpeed.map { SpeedFormatting.spokenSpeed($0, unit: state.settings.unit) }
+            ?? L10n.string("speak_no_speed", default: "No GPS speed")
+    }
+
     var body: some View {
         let scale = GaugeScale.forSpeeds(
             unit: state.settings.unit,
@@ -39,6 +44,7 @@ struct NumeralGaugeView: View {
                         .padding(.vertical, 6)
                         .background(palette.red, in: Capsule())
                         .transition(.scale.combined(with: .opacity))
+                        .accessibilityIdentifier("gauge_over_banner")
                 }
 
                 Text(speedText)
@@ -48,8 +54,10 @@ struct NumeralGaugeView: View {
                     .foregroundStyle(digitColor)
                     .contentTransition(reduceMotion ? .identity : .numericText())
                     .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: speedText)
-                    .accessibilityLabel("\(speedText) \(SpeedFormatting.unitSymbol(state.settings.unit))")
+                    .accessibilityLabel(spokenText)
                     .accessibilityHint(L10n.string("gauge_set_alert", default: "Set speed alert"))
+                    .accessibilityAction(named: L10n.string("gauge_set_alert", default: "Set speed alert"), onLongPressSpeed)
+                    .accessibilityIdentifier("gauge_digits")
                     .onLongPressGesture(perform: onLongPressSpeed)
 
                 Button(action: onTapUnit) {
@@ -63,15 +71,17 @@ struct NumeralGaugeView: View {
                         .overlay(Capsule().strokeBorder(palette.line, lineWidth: 1))
                 }
                 .buttonStyle(.plain)
-                .frame(minHeight: 44)
+                .frame(minWidth: 44, minHeight: 44)
                 .accessibilityLabel(SpeedFormatting.unitSymbol(state.settings.unit))
                 .accessibilityHint(L10n.format("unit_chip_description", default: "Unit %@. Change unit.", SpeedFormatting.unitSymbol(state.settings.unit)))
+                .accessibilityIdentifier("live_unit_button")
 
                 Button {
                     (onTapLimit ?? onLongPressSpeed)()
                 } label: {
                     limitBar(scale: scale)
                         .contentShape(Rectangle())
+                        .frame(maxWidth: 560)
                         .frame(minHeight: 44)
                 }
                 .buttonStyle(.plain)
@@ -82,6 +92,7 @@ struct NumeralGaugeView: View {
                         L10n.format("limit_bar_description", default: "Speed alert at %@. Change speed alert.", "\($0) \(SpeedFormatting.unitSymbol(state.settings.unit))")
                     } ?? L10n.string("limit_bar_off_description", default: "Speed alert off. Set speed alert.")
                 )
+                .accessibilityIdentifier("live_limit_bar")
 
                 Spacer(minLength: 8)
             }

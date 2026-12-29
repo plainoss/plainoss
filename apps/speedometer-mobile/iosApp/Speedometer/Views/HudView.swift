@@ -105,12 +105,26 @@ struct HudView: View {
                         )
                         .font(.subheadline.weight(.semibold))
                         .padding(.horizontal, 16)
-                        .padding(.vertical, 10)
-                        .background(mirrored ? palette.amber : palette.surface2, in: Capsule())
-                        .foregroundStyle(mirrored ? palette.onAmber : palette.ink)
+                        .frame(minHeight: 44)
+                        .background(
+                            (mirrored && showControls) ? palette.amber : palette.surface2,
+                            in: Capsule()
+                        )
+                        .overlay(
+                            Capsule().strokeBorder(
+                                mirrored ? palette.amber.opacity(showControls ? 0 : 0.65) : palette.line,
+                                lineWidth: 1
+                            )
+                        )
+                        .foregroundStyle(
+                            mirrored
+                                ? (showControls ? palette.onAmber : palette.amber)
+                                : palette.ink
+                        )
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(L10n.string("hud_mirror", default: "Mirror digits"))
+                    .accessibilityIdentifier("hud_mirror_button")
 
                     Spacer()
 
@@ -118,15 +132,17 @@ struct HudView: View {
                         Label(L10n.string("hud_exit", default: "Exit HUD"), systemImage: "xmark")
                             .font(.subheadline.weight(.semibold))
                             .padding(.horizontal, 16)
-                            .padding(.vertical, 10)
+                            .frame(minHeight: 44)
                             .background(palette.surface2, in: Capsule())
+                            .overlay(Capsule().strokeBorder(palette.line, lineWidth: 1))
                             .foregroundStyle(palette.ink)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("hud_exit_button")
                 }
                 .padding(.horizontal, 24)
                 .padding(.bottom, 22)
-                .opacity(showControls ? 1.0 : 0.24)
+                .opacity(showControls ? 1.0 : 0.42)
                 .animation(.easeInOut(duration: 0.2), value: showControls)
             }
         }

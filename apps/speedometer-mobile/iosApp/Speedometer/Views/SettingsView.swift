@@ -82,6 +82,7 @@ struct SettingsView: View {
                                 .foregroundStyle(palette.muted)
                         }
                     }
+                    .accessibilityIdentifier("settings_true_black_toggle")
 
                     Toggle(isOn: Binding(
                         get: { store.prefs.hudBoost },
@@ -112,8 +113,10 @@ struct SettingsView: View {
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(palette.dim)
                         }
+                        .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("settings_alert_row")
 
                     Toggle(isOn: Binding(
                         get: { store.state.settings.autoTrip },
@@ -191,6 +194,7 @@ struct SettingsView: View {
                                 .foregroundStyle(palette.muted)
                         }
                     }
+                    .accessibilityIdentifier("settings_about_disclosure")
                 }
             }
             .tint(palette.amber)
@@ -202,11 +206,12 @@ struct SettingsView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L10n.string("action_done", default: "Done")) { dismiss() }
                         .foregroundStyle(palette.amber)
+                        .accessibilityIdentifier("settings_done_button")
                 }
             }
             .sheet(isPresented: $showAlertSheet) {
                 AlertSheetView(store: store)
-                    .presentationDetents([.medium])
+                    .presentationDetents([.medium, .large])
             }
         }
         .preferredColorScheme(.dark)

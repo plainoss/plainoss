@@ -143,7 +143,13 @@ fun LiveScreen(
             val gauge = GaugeHandlers(
                 onStyle = actions::setGaugeStyle,
                 onLongPress = { sheet = LiveSheet.Alert },
-                onSwipeUp = { sheet = LiveSheet.Stats },
+                onSwipeUp = {
+                    if (ui.app.speedOnly) {
+                        actions.setSpeedOnly(false)
+                    } else {
+                        sheet = LiveSheet.Stats
+                    }
+                },
                 onTap = { if (ui.app.speedOnly) toast = speedOnlyHint },
             )
             val onTrip = {

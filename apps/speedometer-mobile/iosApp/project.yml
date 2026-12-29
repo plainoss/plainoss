@@ -68,17 +68,32 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Speedometer.app/Speedometer"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  SpeedometerUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: SpeedometerUITests
+    dependencies:
+      - target: Speedometer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.plainoss.speedometer.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Speedometer
+        CODE_SIGNING_ALLOWED: "NO"
 schemes:
   Speedometer:
     build:
       targets:
         Speedometer: all
         SpeedometerTests: [test]
+        SpeedometerUITests: [test]
     run:
       config: Debug
     test:
       config: Debug
       targets:
         - SpeedometerTests
+        - SpeedometerUITests
     archive:
       config: Release

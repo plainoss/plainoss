@@ -113,6 +113,25 @@ final class SpeedometerTests: XCTestCase {
         XCTAssertTrue(stores.loadTrips().isEmpty)
     }
 
+    func testSpokenSpeedFormattingDoesNotCrash() {
+        XCTAssertEqual(SpeedFormatting.spokenSpeed(1, unit: .kmh), "1 kilometre per hour")
+        XCTAssertEqual(SpeedFormatting.spokenSpeed(86, unit: .kmh), "86 kilometres per hour")
+        XCTAssertEqual(SpeedFormatting.spokenSpeed(1, unit: .mph), "1 mile per hour")
+        XCTAssertEqual(SpeedFormatting.spokenSpeed(55, unit: .mph), "55 miles per hour")
+        XCTAssertEqual(SpeedFormatting.spokenSpeed(1, unit: .knots), "1 knot")
+        XCTAssertEqual(SpeedFormatting.spokenSpeed(24, unit: .knots), "24 knots")
+    }
+
+    func testUITestLaunchArgumentsSeeding() {
+        let store = SpeedStore.forLaunchArguments(["--uitest", "--uitest-seeded", "--uitest-over-limit", "--uitest-style=dial"])
+        XCTAssertEqual(store.locationAccess, .precise)
+        XCTAssertTrue(store.servicesEnabled)
+        XCTAssertEqual(store.prefs.gaugeStyle, .dial)
+        XCTAssertTrue(store.state.alert.over)
+        XCTAssertGreaterThan(store.state.overBy, 0)
+        XCTAssertEqual(store.trips.count, 2)
+    }
+
     func testSnapshots() throws {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("speedometer-snapshots-\(UUID().uuidString)")
         let outputDir = URL(fileURLWithPath: ProcessInfo.processInfo.environment["PLAINOSS_SNAPSHOT_DIR"] ?? dir.path)
@@ -166,5 +185,76 @@ final class SpeedometerTests: XCTestCase {
         try SnapshotHarness.capture(name: "ipad-live-dial", device: .ipad13, preset: .dark, outputDirectory: outputDir, testCase: self) {
             LiveView(store: storeDial).environment(\.speedPalette, .trueBlack)
         }
+    }
+
+    func testForegroundBeforeInitialAuthorizationPreservesCanAskLocation() {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let suite = "speedometer.test.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer {
+            defaults.removePersistentDomain(forName: suite)
+            try? FileManager.default.removeItem(at: dir)
+        }
+
+        let feed = MockLocationFeed()
+        let stores = SpeedStores(baseDir: dir, defaults: defaults)
+        let store = SpeedStore(
+            stores: stores,
+            initialPrefs: AppPreferences(locationAsked: true),
+            isPreviewOrTest: false,
+            locationFeed: feed
+        )
+        defer { store.onBackground() }
+
+        XCTAssertFalse(store.canAskLocation)
+        XCTAssertEqual(store.locationAccess, .none)
+
+        store.onForeground()
+        XCTAssertTrue(feed.didActivate)
+        XCTAssertFalse(store.canAskLocation, "onForeground must not overwrite canAskLocation before initial authorization arrives")
+        XCTAssertEqual(store.locationAccess, .none)
+        XCTAssertFalse(feed.didStartUpdating)
+
+        feed.deliverAuthorization(access: .precise, canAsk: false)
+        XCTAssertEqual(store.locationAccess, .precise)
+        XCTAssertFalse(store.canAskLocation)
+        XCTAssertTrue(feed.didStartUpdating)
+    }
+}
+
+@MainActor
+private final class MockLocationFeed: LocationFeeding {
+    var hasAuthorizationStatus = false
+    var access: LocationAccess = .none
+    var canAsk = true
+    var servicesEnabled = true
+    var onFix: (@MainActor (LocationSample) -> Void)?
+    var onAuthorizationChanged: (@MainActor (LocationAccess, Bool) -> Void)?
+    var onServicesEnabledChanged: (@MainActor (Bool) -> Void)?
+
+    private(set) var didActivate = false
+    private(set) var didStartUpdating = false
+
+    func activate() {
+        didActivate = true
+    }
+
+    func requestPermission() {}
+
+    func startUpdating() {
+        didStartUpdating = true
+    }
+
+    func stopUpdating() {
+        didStartUpdating = false
+    }
+
+    func refreshServicesEnabled() {}
+
+    func deliverAuthorization(access: LocationAccess, canAsk: Bool) {
+        self.hasAuthorizationStatus = true
+        self.access = access
+        self.canAsk = canAsk
+        self.onAuthorizationChanged?(access, false)
     }
 }

@@ -1,6 +1,7 @@
 import PlainOssUI
 import SpeedometerCore
 import SwiftUI
+import UIKit
 
 struct LiveView: View {
     let store: SpeedStore
@@ -15,6 +16,9 @@ struct LiveView: View {
     @State private var pulseEdge = false
     @State private var toastMessage: String?
     @State private var toastTask: Task<Void, Never>?
+    @State private var lastSpokenText = ""
+    @State private var lastAnnouncedAtMs: Int64 = .min / 2
+    @State private var lastAnnouncedCrossings = 0
 
     private var state: SpeedState { store.state }
 
@@ -96,7 +100,7 @@ struct LiveView: View {
         }
         .sheet(isPresented: $showAlert) {
             AlertSheetView(store: store)
-                .presentationDetents([.medium])
+                .presentationDetents([.medium, .large])
         }
         .sheet(isPresented: $showHistory) {
             HistoryView(store: store)
@@ -134,6 +138,22 @@ struct LiveView: View {
                 showToast(L10n.string("speed_only_hint", default: "Swipe up for stats and controls"))
             }
         }
+        .onChange(of: state.nowMs) { _, _ in
+            announceSpeedIfNeeded()
+        }
+        .onChange(of: state.alert.crossings) { _, _ in
+            announceSpeedIfNeeded()
+        }
+        .onAppear {
+            switch store.uiTestOpenScreen {
+            case "stats": showStats = true
+            case "alert": showAlert = true
+            case "hud": showHud = true
+            case "history": showHistory = true
+            case "settings": showSettings = true
+            default: break
+            }
+        }
         .onDisappear {
             toastTask?.cancel()
         }
@@ -142,6 +162,9 @@ struct LiveView: View {
 
     private func showToast(_ message: String) {
         toastTask?.cancel()
+        if UIAccessibility.isVoiceOverRunning {
+            UIAccessibility.post(notification: .announcement, argument: message)
+        }
         withAnimation(.easeInOut(duration: 0.2)) {
             toastMessage = message
         }
@@ -151,6 +174,26 @@ struct LiveView: View {
             withAnimation(.easeInOut(duration: 0.2)) {
                 toastMessage = nil
             }
+        }
+    }
+
+    private func announceSpeedIfNeeded() {
+        guard !isPermissionGated, UIAccessibility.isVoiceOverRunning else { return }
+        let unit = state.settings.unit
+        let spoken = state.displaySpeed.map { SpeedFormatting.spokenSpeed($0, unit: unit) }
+            ?? L10n.string("speak_no_speed", default: "No GPS speed")
+        if state.alert.crossings > lastAnnouncedCrossings, let limit = state.settings.limitInUnit {
+            lastAnnouncedCrossings = state.alert.crossings
+            let limitSpoken = SpeedFormatting.spokenSpeed(limit, unit: unit)
+            let msg = L10n.format("speak_over_limit", default: "Over the limit. %@, limit %@.", spoken, limitSpoken)
+            lastSpokenText = msg
+            lastAnnouncedAtMs = state.nowMs
+            UIAccessibility.post(notification: .announcement, argument: msg)
+        } else if state.nowMs - lastAnnouncedAtMs >= 10_000, spoken != lastSpokenText {
+            lastAnnouncedCrossings = state.alert.crossings
+            lastSpokenText = spoken
+            lastAnnouncedAtMs = state.nowMs
+            UIAccessibility.post(notification: .announcement, argument: spoken)
         }
     }
 
@@ -186,9 +229,11 @@ struct LiveView: View {
                         .font(.title2)
                         .foregroundStyle(palette.dim)
                         .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .padding(.bottom, 10)
                 .accessibilityLabel(L10n.string("speed_only_hint", default: "Swipe up for stats and controls"))
+                .accessibilityIdentifier("live_speed_only_exit")
             }
         }
     }
@@ -239,16 +284,20 @@ struct LiveView: View {
                             .plainGlassPill(interactive: true, fallbackFill: palette.surface1)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("live_stats_button")
 
                     Button { showHistory = true } label: {
                         Image(systemName: "clock.arrow.circlepath")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(palette.ink)
-                            .frame(width: 44, height: 44)
+                            .padding(.horizontal, 12)
+                            .frame(minWidth: 44, minHeight: 44)
                             .plainGlassPill(interactive: true, fallbackFill: palette.surface1)
                     }
                     .buttonStyle(.plain)
+                    .fixedSize(horizontal: true, vertical: false)
                     .accessibilityLabel(L10n.string("history_title", default: "History"))
+                    .accessibilityIdentifier("live_history_button")
                 }
             }
             .padding(18)
@@ -325,6 +374,7 @@ struct LiveView: View {
                 .padding(.horizontal, 12)
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("live_turn_on_location")
     }
 
     private var gaugePager: some View {
@@ -363,6 +413,7 @@ struct LiveView: View {
         }
         .tabViewStyle(.page(indexDisplayMode: store.prefs.speedOnly ? .never : .automatic))
         .indexViewStyle(.page(backgroundDisplayMode: .never))
+        .accessibilityIdentifier("live_gauge_pager")
         .simultaneousGesture(
             DragGesture(minimumDistance: 36)
                 .onEnded { value in
@@ -400,14 +451,21 @@ struct LiveView: View {
     }
 
     private var topBar: some View {
-        HStack(spacing: 10) {
-            gpsPill
-
-            Spacer()
-
-            alertButton
-            hudButton
-            settingsButton
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 10) {
+                gpsPill
+                Spacer(minLength: 8)
+                alertButton
+                hudButton
+                settingsButton
+            }
+            FlowHStack(spacing: 8, rowSpacing: 8, horizontalAlignment: .center) {
+                gpsPill
+                alertButton
+                hudButton
+                settingsButton
+            }
+            .frame(maxWidth: .infinity)
         }
     }
 
@@ -421,9 +479,11 @@ struct LiveView: View {
                 }
             }
             .font(.subheadline.weight(.semibold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
             .foregroundStyle(state.alert.over && !state.dimmed ? palette.onRed : (state.settings.limitMps != nil ? palette.amber : palette.muted))
             .padding(.horizontal, 12)
-            .frame(minWidth: 44, minHeight: 38)
+            .frame(minWidth: 44, minHeight: 44)
             .background(
                 state.alert.over && !state.dimmed ? palette.red : Color.clear,
                 in: Capsule()
@@ -431,7 +491,9 @@ struct LiveView: View {
             .plainGlassPill(interactive: true, fallbackFill: palette.surface1)
         }
         .buttonStyle(.plain)
+        .fixedSize(horizontal: true, vertical: false)
         .accessibilityLabel(L10n.string("settings_alert", default: "Speed alert"))
+        .accessibilityIdentifier("live_alert_button")
     }
 
     private var hudButton: some View {
@@ -439,11 +501,14 @@ struct LiveView: View {
             Image(systemName: "rectangle.portrait.rotate")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(palette.ink)
-                .frame(width: 40, height: 38)
+                .padding(.horizontal, 12)
+                .frame(minWidth: 44, minHeight: 44)
                 .plainGlassPill(interactive: true, fallbackFill: palette.surface1)
         }
         .buttonStyle(.plain)
+        .fixedSize(horizontal: true, vertical: false)
         .accessibilityLabel(L10n.string("hud_title", default: "HUD"))
+        .accessibilityIdentifier("live_hud_button")
     }
 
     private var settingsButton: some View {
@@ -451,11 +516,14 @@ struct LiveView: View {
             Image(systemName: "gearshape.fill")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(palette.ink)
-                .frame(width: 40, height: 38)
+                .padding(.horizontal, 12)
+                .frame(minWidth: 44, minHeight: 44)
                 .plainGlassPill(interactive: true, fallbackFill: palette.surface1)
         }
         .buttonStyle(.plain)
+        .fixedSize(horizontal: true, vertical: false)
         .accessibilityLabel(L10n.string("settings_title", default: "Settings"))
+        .accessibilityIdentifier("live_settings_button")
     }
 
     private var gpsPill: some View {
@@ -491,39 +559,63 @@ struct LiveView: View {
                 .frame(width: 8, height: 8)
             Text(label)
                 .font(.caption.weight(.semibold).monospacedDigit())
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
                 .foregroundStyle(palette.ink)
         }
         .padding(.horizontal, 12)
         .frame(minHeight: 38)
         .plainGlassPill(fallbackFill: palette.surface1)
+        .fixedSize(horizontal: true, vertical: false)
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("live_gps_pill")
+    }
+
+    private var statsButton: some View {
+        Button { showStats = true } label: {
+            Label(L10n.string("stats_title", default: "This trip"), systemImage: "chart.xyaxis.line")
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .foregroundStyle(palette.ink)
+                .padding(.horizontal, 14)
+                .frame(minWidth: 44, minHeight: 44)
+                .plainGlassPill(interactive: true, fallbackFill: palette.surface1)
+        }
+        .buttonStyle(.plain)
+        .fixedSize(horizontal: true, vertical: false)
+        .accessibilityIdentifier("live_stats_button")
+    }
+
+    private var historyButton: some View {
+        Button { showHistory = true } label: {
+            Image(systemName: "clock.arrow.circlepath")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(palette.ink)
+                .padding(.horizontal, 12)
+                .frame(minWidth: 44, minHeight: 44)
+                .plainGlassPill(interactive: true, fallbackFill: palette.surface1)
+        }
+        .buttonStyle(.plain)
+        .fixedSize(horizontal: true, vertical: false)
+        .accessibilityLabel(L10n.string("history_title", default: "History"))
+        .accessibilityIdentifier("live_history_button")
     }
 
     private var bottomDock: some View {
-        HStack(spacing: 12) {
-            Button { showStats = true } label: {
-                Label(L10n.string("stats_title", default: "This trip"), systemImage: "chart.xyaxis.line")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(palette.ink)
-                    .frame(minHeight: 44)
-                    .padding(.horizontal, 14)
-                    .plainGlassPill(interactive: true, fallbackFill: palette.surface1)
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) {
+                statsButton
+                Spacer(minLength: 4)
+                tripControl
+                historyButton
             }
-            .buttonStyle(.plain)
-
-            Spacer()
-
-            tripControl
-
-            Button { showHistory = true } label: {
-                Image(systemName: "clock.arrow.circlepath")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(palette.ink)
-                    .frame(width: 44, height: 44)
-                    .plainGlassPill(interactive: true, fallbackFill: palette.surface1)
+            FlowHStack(spacing: 10, rowSpacing: 10, horizontalAlignment: .center) {
+                statsButton
+                tripControl
+                historyButton
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(L10n.string("history_title", default: "History"))
+            .frame(maxWidth: .infinity)
         }
     }
 
@@ -534,12 +626,16 @@ struct LiveView: View {
             Button { store.startTrip() } label: {
                 Label(L10n.string("trip_start", default: "Start trip"), systemImage: "record.circle")
                     .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
                     .foregroundStyle(palette.onAmber)
                     .padding(.horizontal, 16)
                     .frame(minHeight: 44)
                     .background(palette.amber, in: Capsule())
             }
             .buttonStyle(.plain)
+            .fixedSize(horizontal: true, vertical: false)
+            .accessibilityIdentifier("live_trip_start")
         case .recording:
             HStack(spacing: 8) {
                 Button { store.pauseTrip() } label: {
@@ -549,22 +645,29 @@ struct LiveView: View {
                             .monospacedDigit()
                     }
                     .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                     .foregroundStyle(palette.amber)
                     .padding(.horizontal, 14)
                     .frame(minHeight: 44)
                     .plainGlassPill(interactive: true, fallbackFill: palette.surface2)
                 }
                 .buttonStyle(.plain)
+                .fixedSize(horizontal: true, vertical: false)
+                .accessibilityIdentifier("live_trip_pause")
 
                 Button { store.endTrip() } label: {
                     Image(systemName: "stop.fill")
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(palette.onRed)
-                        .frame(width: 44, height: 44)
+                        .padding(12)
+                        .frame(minWidth: 44, minHeight: 44)
                         .background(palette.red, in: Circle())
                 }
                 .buttonStyle(.plain)
+                .fixedSize(horizontal: true, vertical: false)
                 .accessibilityLabel(L10n.format("trip_stop_description", default: "Stop trip, %@ recorded", SpeedFormatting.distance(state.tripStats.distanceM, unit: state.settings.unit.distanceUnit)))
+                .accessibilityIdentifier("live_trip_stop")
             }
         case .paused:
             HStack(spacing: 8) {
@@ -575,23 +678,30 @@ struct LiveView: View {
                             .monospacedDigit()
                     }
                     .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                     .foregroundStyle(palette.onAmber)
                     .padding(.horizontal, 14)
                     .frame(minHeight: 44)
                     .background(palette.amber, in: Capsule())
                 }
                 .buttonStyle(.plain)
+                .fixedSize(horizontal: true, vertical: false)
                 .accessibilityLabel(L10n.string("stats_badge_paused", default: "Paused"))
+                .accessibilityIdentifier("live_trip_resume")
 
                 Button { store.endTrip() } label: {
                     Image(systemName: "stop.fill")
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(palette.onRed)
-                        .frame(width: 44, height: 44)
+                        .padding(12)
+                        .frame(minWidth: 44, minHeight: 44)
                         .background(palette.red, in: Circle())
                 }
                 .buttonStyle(.plain)
+                .fixedSize(horizontal: true, vertical: false)
                 .accessibilityLabel(L10n.format("trip_stop_description", default: "Stop trip, %@ recorded", SpeedFormatting.distance(state.tripStats.distanceM, unit: state.settings.unit.distanceUnit)))
+                .accessibilityIdentifier("live_trip_stop")
             }
         }
     }
@@ -631,13 +741,20 @@ private struct LocationGateView: View {
             .padding(.horizontal, 28)
             .padding(.vertical, 16)
         } else {
-            VStack(spacing: 24) {
-                speedPreview
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                cardContent
+            GeometryReader { geo in
+                ScrollView(.vertical, showsIndicators: false) {
+                    VStack(spacing: 24) {
+                        Spacer(minLength: 8)
+                        speedPreview
+                            .frame(maxWidth: .infinity, minHeight: 160, maxHeight: 320)
+                        Spacer(minLength: 8)
+                        cardContent
+                    }
+                    .frame(maxWidth: .infinity, minHeight: max(0, geo.size.height - 48))
+                    .padding(.horizontal, 28)
+                    .padding(.vertical, 24)
+                }
             }
-            .padding(.horizontal, 28)
-            .padding(.vertical, 24)
         }
     }
 
@@ -662,6 +779,7 @@ private struct LocationGateView: View {
                 .minimumScaleFactor(0.45)
                 .lineLimit(1)
                 .foregroundStyle(palette.ink)
+                .transaction { $0.animation = nil }
             Text(SpeedFormatting.unitSymbol(unit).uppercased())
                 .font(.title3.weight(.semibold))
                 .tracking(1.2)
@@ -706,21 +824,28 @@ private struct LocationGateView: View {
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(palette.ink)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .padding(.bottom, 8)
 
                 Button(action: onRequestLocation) {
                     Text(L10n.string("location_allow", default: "Allow location"))
                         .font(.headline)
                         .foregroundStyle(palette.onAmber)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 12)
                         .frame(maxWidth: .infinity, minHeight: 52)
                         .background(palette.amber, in: Capsule())
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("location_allow_button")
 
                 Text(L10n.string("location_fine_print", default: "Free and open source · No ads · No account"))
                     .font(.caption)
                     .foregroundStyle(palette.muted)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             } else {
                 Text(
                     isApproximate
@@ -730,6 +855,7 @@ private struct LocationGateView: View {
                 .font(.title2.weight(.semibold))
                 .foregroundStyle(palette.ink)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
 
                 Text(
@@ -740,25 +866,36 @@ private struct LocationGateView: View {
                 .font(.subheadline)
                 .foregroundStyle(palette.muted)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.bottom, 6)
 
                 Button(action: onRequestLocation) {
                     Text(L10n.string("action_try_again", default: "Try again"))
                         .font(.headline)
                         .foregroundStyle(palette.onAmber)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 12)
                         .frame(maxWidth: .infinity, minHeight: 52)
                         .background(palette.amber, in: Capsule())
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("location_try_again_button")
 
                 Button(action: onOpenSettings) {
                     Text(L10n.string("action_open_settings", default: "Open settings"))
                         .font(.headline)
                         .foregroundStyle(palette.ink)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 12)
                         .frame(maxWidth: .infinity, minHeight: 52)
                         .overlay(Capsule().strokeBorder(palette.line, lineWidth: 1.5))
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("location_open_settings_button")
             }
         }
         .frame(maxWidth: 420)

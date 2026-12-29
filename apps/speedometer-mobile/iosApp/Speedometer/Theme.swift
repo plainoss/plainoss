@@ -167,4 +167,16 @@ public enum SpeedFormatting {
         let date = Date(timeIntervalSince1970: Double(epochMs) / 1000.0)
         return date.formatted(date: .abbreviated, time: .shortened)
     }
+
+    public static func spokenSpeed(_ value: Int, unit: SpeedUnit) -> String {
+        let text = "\(value)"
+        switch unit {
+        case .kmh:
+            return L10n.pluralWithText("speak_speed_kmh", text: text, count: value, default: "\(text) kilometres per hour")
+        case .mph:
+            return L10n.pluralWithText("speak_speed_mph", text: text, count: value, default: "\(text) miles per hour")
+        case .knots:
+            return L10n.pluralWithText("speak_speed_knots", text: text, count: value, default: "\(text) knots")
+        }
+    }
 }

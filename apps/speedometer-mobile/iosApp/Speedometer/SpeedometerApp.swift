@@ -2,7 +2,7 @@ import SwiftUI
 
 @main
 struct SpeedometerApp: App {
-    @State private var store = SpeedStore()
+    @State private var store = SpeedStore.forLaunchArguments()
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {

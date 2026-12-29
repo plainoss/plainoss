@@ -98,6 +98,7 @@ struct TripSummarySheetView: View {
                             }
                             .foregroundStyle(palette.onAmber)
                             .padding(.top, 4)
+                            .accessibilityIdentifier("summary_done_button")
                         } else if summary.isTrivial {
                             HStack(spacing: 12) {
                                 Button(action: onSave) {
@@ -107,6 +108,7 @@ struct TripSummarySheetView: View {
                                         .background(palette.surface2, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                                 }
                                 .foregroundStyle(palette.ink)
+                                .accessibilityIdentifier("summary_save_button")
 
                                 Button(role: .destructive) {
                                     onDiscard()
@@ -117,6 +119,7 @@ struct TripSummarySheetView: View {
                                         .background(palette.amber, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                                 }
                                 .foregroundStyle(palette.onAmber)
+                                .accessibilityIdentifier("summary_discard_button")
                             }
                             .padding(.top, 4)
                         } else {
@@ -130,6 +133,7 @@ struct TripSummarySheetView: View {
                                         .background(palette.surface2, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                                 }
                                 .foregroundStyle(palette.red)
+                                .accessibilityIdentifier("summary_discard_button")
 
                                 Button(action: onSave) {
                                     Text(L10n.string("summary_save", default: "Save"))
@@ -138,6 +142,7 @@ struct TripSummarySheetView: View {
                                         .background(palette.amber, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                                 }
                                 .foregroundStyle(palette.onAmber)
+                                .accessibilityIdentifier("summary_save_button")
                             }
                             .padding(.top, 4)
                         }
@@ -385,6 +390,19 @@ struct TripSpeedChart: View {
                 context.fill(dot, with: .color(palette.ink))
             }
         }
+        .overlay {
+            if points.isEmpty {
+                Text(L10n.string("chart_empty", default: "No speed recorded"))
+                    .font(.footnote)
+                    .foregroundStyle(palette.muted)
+            }
+        }
+    }
+}
+
+private extension TripSummary {
+    var wentOver: Bool {
+        overLimitMs > 0 || !overLimit.isEmpty || (limitMps.map { maxMps > $0 } ?? false)
     }
 }
 
@@ -396,7 +414,7 @@ struct MiniSpeedChart: View {
         let points = summary.series
         let span = max(Double(summary.spanMs), 1_000.0)
         let peakMps = max(summary.maxMps, summary.limitMps ?? 0.0, 10.0) * 1.1
-        let strokeColor = summary.overLimitMs > 0 ? palette.red : palette.amber
+        let strokeColor = summary.wentOver ? palette.red : palette.amber
 
         Canvas { context, size in
             guard points.count >= 2 else { return }
@@ -472,12 +490,13 @@ struct HistoryView: View {
                                             .font(.headline)
                                             .foregroundStyle(palette.ink)
                                         HStack(spacing: 4) {
+                                            let wentOver = item.summary.wentOver
                                             Text(SpeedFormatting.duration(item.summary.durationMs))
                                                 .foregroundStyle(palette.muted)
                                             Text("·")
                                                 .foregroundStyle(palette.dim)
                                             Text(L10n.format("history_max_label", default: "Max %@", "\(unit.display(item.summary.maxMps)) \(SpeedFormatting.unitSymbol(unit))"))
-                                                .foregroundStyle(item.summary.overLimitMs > 0 ? palette.red : palette.muted)
+                                                .foregroundStyle(wentOver ? palette.red : palette.muted)
                                         }
                                         .font(.caption.monospacedDigit())
                                     }
@@ -513,11 +532,13 @@ struct HistoryView: View {
                             confirmClear = true
                         }
                         .foregroundStyle(palette.red)
+                        .accessibilityIdentifier("history_delete_all_button")
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L10n.string("action_done", default: "Done")) { dismiss() }
                         .foregroundStyle(palette.amber)
+                        .accessibilityIdentifier("history_done_button")
                 }
             }
             .confirmationDialog(

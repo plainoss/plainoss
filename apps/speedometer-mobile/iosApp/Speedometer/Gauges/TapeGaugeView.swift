@@ -24,6 +24,11 @@ struct TapeGaugeView: View {
         return palette.amber
     }
 
+    private var spokenText: String {
+        state.displaySpeed.map { SpeedFormatting.spokenSpeed($0, unit: state.settings.unit) }
+            ?? L10n.string("speak_no_speed", default: "No GPS speed")
+    }
+
     var body: some View {
         VStack(spacing: 24) {
             // Heading strip
@@ -45,20 +50,37 @@ struct TapeGaugeView: View {
 
             // Main digital box
             VStack(spacing: 8) {
+                if state.alert.over && !state.dimmed && state.overBy > 0 {
+                    Text(L10n.format("over_by", default: "+%@ over", "\(state.overBy)").uppercased())
+                        .font(.system(.caption, design: .rounded, weight: .bold).monospacedDigit())
+                        .foregroundStyle(palette.onRed)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 6)
+                        .background(palette.red, in: Capsule())
+                        .accessibilityIdentifier("gauge_over_banner")
+                }
                 Text(speedText)
                     .font(.system(size: 86, weight: .medium).monospacedDigit())
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
                     .foregroundStyle(state.alert.over && !state.dimmed ? palette.red : (state.dimmed ? palette.dim : palette.ink))
+                    .accessibilityLabel(spokenText)
+                    .accessibilityHint(L10n.string("gauge_set_alert", default: "Set speed alert"))
+                    .accessibilityAction(named: L10n.string("gauge_set_alert", default: "Set speed alert"), onLongPressSpeed)
+                    .accessibilityIdentifier("gauge_digits")
                     .onLongPressGesture(perform: onLongPressSpeed)
                 Button(action: onTapUnit) {
                     Text(SpeedFormatting.unitSymbol(state.settings.unit).uppercased())
                         .font(.system(.headline, weight: .semibold))
                         .tracking(1.1)
                         .foregroundStyle(state.dimmed ? palette.dim : palette.amber)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .frame(minHeight: 44)
+                .accessibilityLabel(SpeedFormatting.unitSymbol(state.settings.unit))
+                .accessibilityHint(L10n.format("unit_chip_description", default: "Unit %@. Change unit.", SpeedFormatting.unitSymbol(state.settings.unit)))
+                .accessibilityIdentifier("live_unit_button")
             }
 
             // Scrolling horizontal speed tape

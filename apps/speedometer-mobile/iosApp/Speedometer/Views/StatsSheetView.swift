@@ -45,6 +45,12 @@ struct StatsSheetView: View {
                                 : SpeedFormatting.blank,
                             hint: L10n.string("stats_hold_to_reset", default: "Hold to reset")
                         )
+                        .accessibilityElement(children: .combine)
+                        .accessibilityAction(named: L10n.string("stats_reset_max", default: "Reset max")) {
+                            Self.resetHaptic.impactOccurred()
+                            store.resetMax()
+                        }
+                        .accessibilityIdentifier("stats_max_tile")
                         .onLongPressGesture {
                             Self.resetHaptic.impactOccurred()
                             store.resetMax()
@@ -101,6 +107,7 @@ struct StatsSheetView: View {
                     .tint(palette.amber)
                     .padding(14)
                     .background(palette.surface1, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .accessibilityIdentifier("stats_speed_only_toggle")
                 }
                 .padding(16)
             }
@@ -111,6 +118,7 @@ struct StatsSheetView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L10n.string("action_done", default: "Done")) { dismiss() }
                         .foregroundStyle(palette.amber)
+                        .accessibilityIdentifier("stats_done_button")
                 }
             }
         }

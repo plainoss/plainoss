@@ -14,4 +14,9 @@ public enum L10n {
         let template = string(key, default: fallback)
         return String.localizedStringWithFormat(template, Int64(count))
     }
+
+    public static func pluralWithText(_ key: String, text: String, count: Int, default fallback: String) -> String {
+        let template = string(key, default: fallback)
+        return String.localizedStringWithFormat(template, text, Int64(count))
+    }
 }

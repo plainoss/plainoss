@@ -9,10 +9,29 @@ public enum LocationAccess: Sendable, Equatable {
 }
 
 @MainActor
-public final class IosLocationFeed: NSObject, CLLocationManagerDelegate {
-    private let manager = CLLocationManager()
+public protocol LocationFeeding: AnyObject {
+    var hasAuthorizationStatus: Bool { get }
+    var access: LocationAccess { get }
+    var canAsk: Bool { get }
+    var servicesEnabled: Bool { get }
+    var onFix: (@MainActor (LocationSample) -> Void)? { get set }
+    var onAuthorizationChanged: (@MainActor (LocationAccess, Bool) -> Void)? { get set }
+    var onServicesEnabledChanged: (@MainActor (Bool) -> Void)? { get set }
+    func activate()
+    func requestPermission()
+    func startUpdating()
+    func stopUpdating()
+    func refreshServicesEnabled()
+}
+
+@MainActor
+public final class IosLocationFeed: NSObject, CLLocationManagerDelegate, LocationFeeding {
+    private var manager: CLLocationManager?
     private var asked = false
-    private(set) var servicesEnabled = true
+    public private(set) var hasAuthorizationStatus = false
+    public private(set) var access: LocationAccess = .none
+    public private(set) var canAsk: Bool = true
+    public private(set) var servicesEnabled = true
 
     public var onFix: (@MainActor (LocationSample) -> Void)?
     public var onAuthorizationChanged: (@MainActor (LocationAccess, Bool) -> Void)?
@@ -20,33 +39,37 @@ public final class IosLocationFeed: NSObject, CLLocationManagerDelegate {
 
     public override init() {
         super.init()
-        manager.delegate = self
-        manager.desiredAccuracy = kCLLocationAccuracyBestForNavigation
-        manager.distanceFilter = kCLDistanceFilterNone
-        manager.activityType = .automotiveNavigation
-        manager.pausesLocationUpdatesAutomatically = false
+    }
+
+    @discardableResult
+    private func ensureManager() -> CLLocationManager {
+        if let manager { return manager }
+        let m = CLLocationManager()
+        m.desiredAccuracy = kCLLocationAccuracyBestForNavigation
+        m.distanceFilter = kCLDistanceFilterNone
+        m.activityType = .automotiveNavigation
+        m.pausesLocationUpdatesAutomatically = false
+        m.delegate = self
+        self.manager = m
+        return m
+    }
+
+    public func activate() {
+        _ = ensureManager()
         refreshServicesEnabled()
-    }
-
-    public var canAsk: Bool {
-        manager.authorizationStatus == .notDetermined
-    }
-
-    public var access: LocationAccess {
-        Self.accessOf(status: manager.authorizationStatus, accuracy: manager.accuracyAuthorization)
     }
 
     public func requestPermission() {
         asked = true
-        manager.requestWhenInUseAuthorization()
+        ensureManager().requestWhenInUseAuthorization()
     }
 
     public func startUpdating() {
-        manager.startUpdatingLocation()
+        ensureManager().startUpdatingLocation()
     }
 
     public func stopUpdating() {
-        manager.stopUpdatingLocation()
+        manager?.stopUpdatingLocation()
     }
 
     public func refreshServicesEnabled() {
@@ -100,8 +123,12 @@ public final class IosLocationFeed: NSObject, CLLocationManagerDelegate {
         let status = manager.authorizationStatus
         let accuracy = manager.accuracyAuthorization
         let acc = Self.accessOf(status: status, accuracy: accuracy)
+        let canAskNow = (status == .notDetermined)
         Task { @MainActor [weak self] in
             guard let self else { return }
+            self.hasAuthorizationStatus = true
+            self.access = acc
+            self.canAsk = canAskNow
             self.refreshServicesEnabled()
             self.onAuthorizationChanged?(acc, self.asked)
         }

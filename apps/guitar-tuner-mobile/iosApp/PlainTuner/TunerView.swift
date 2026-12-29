@@ -293,7 +293,12 @@ struct TunerView: View {
             } else {
                 withAnimation(.easeOut(duration: 0.25)) { showDone = true }
             }
-            try? await Task.sleep(for: .milliseconds(3500))
+            #if DEBUG
+            let holdMs = ProcessInfo.processInfo.arguments.contains("--uitest") ? 15_000 : 3_500
+            #else
+            let holdMs = 3_500
+            #endif
+            try? await Task.sleep(for: .milliseconds(holdMs))
             guard !Task.isCancelled else { return }
             if reduceMotion {
                 showDone = false

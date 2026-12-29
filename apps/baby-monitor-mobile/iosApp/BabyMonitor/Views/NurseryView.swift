@@ -5,6 +5,7 @@ import SwiftUI
 struct NurseryView: View {
     @Bindable var model: AppModel
     @State private var showStopConfirm = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         ZStack {
@@ -32,24 +33,30 @@ struct NurseryView: View {
                     )
                     .ignoresSafeArea()
                 }
-                VStack(spacing: 20) {
-                    header
-                    if model.showCameraCheckBanner {
-                        cameraCheckBanner
+                GeometryReader { geo in
+                    ScrollView(showsIndicators: false) {
+                        VStack(spacing: model.pendingPairingCheck != nil ? 14 : 20) {
+                            header
+                            if model.showCameraCheckBanner {
+                                cameraCheckBanner
+                            }
+                            Spacer(minLength: 4)
+                            statusCircle
+                            if let check = model.pendingPairingCheck {
+                                approvalCard(check: check)
+                            }
+                            infoBadges
+                            Spacer(minLength: 4)
+                            controlRow
+                            primaryActionButton
+                        }
+                        .padding(.horizontal, 24)
+                        .padding(.vertical, 16)
+                        .frame(maxWidth: 540)
+                        .frame(minHeight: geo.size.height)
+                        .frame(maxWidth: .infinity)
                     }
-                    Spacer(minLength: 8)
-                    statusCircle
-                    if let check = model.pendingPairingCheck {
-                        approvalCard(check: check)
-                    }
-                    infoBadges
-                    Spacer()
-                    controlRow
-                    primaryActionButton
                 }
-                .padding(.horizontal, 24)
-                .padding(.vertical, 16)
-                .frame(maxWidth: 540)
             }
         }
         .sheet(isPresented: $model.showLightSheet) {
@@ -58,10 +65,9 @@ struct NurseryView: View {
         .fullScreenCover(isPresented: $model.showCameraCheck) {
             CameraCheckView()
         }
-        .confirmationDialog(
+        .alert(
             L10n.tr("stop_confirm_title"),
-            isPresented: $showStopConfirm,
-            titleVisibility: .visible
+            isPresented: $showStopConfirm
         ) {
             Button(L10n.tr("stop_confirm_yes"), role: .destructive) {
                 model.stopSession()
@@ -77,7 +83,7 @@ struct NurseryView: View {
             Button {
                 model.returnToRoleChoice()
             } label: {
-                Image(systemName: "chevron.left")
+                Image(systemName: "chevron.backward")
                     .font(.headline)
                     .foregroundStyle(BabyPalette.fg)
                     .frame(width: 44, height: 44)
@@ -161,29 +167,37 @@ struct NurseryView: View {
     }
 
     private var statusCircle: some View {
-        ZStack {
+        let diameter: CGFloat = dynamicTypeSize.isAccessibilitySize
+            ? 248
+            : (model.pendingPairingCheck != nil ? 164 : 204)
+        return ZStack {
             Circle()
                 .fill(model.isListening ? BabyPalette.ok.opacity(0.14) : BabyPalette.surface)
-                .frame(width: 210, height: 210)
+                .frame(width: diameter, height: diameter)
                 .overlay(
                     Circle()
                         .strokeBorder(model.isListening ? BabyPalette.ok : BabyPalette.accent, lineWidth: 3)
                 )
             VStack(spacing: 10) {
                 Image(systemName: model.isListening ? "waveform" : "mic.fill")
-                    .font(.system(size: 46, weight: .semibold))
+                    .font(.system(size: diameter < 180 ? 38 : 44, weight: .semibold))
                     .foregroundStyle(model.isListening ? BabyPalette.ok : BabyPalette.accent)
                 Text(model.isListening ? L10n.tr("nursery_listening") : L10n.tr("start_listening"))
                     .font(.headline)
                     .foregroundStyle(BabyPalette.fg)
+                    .multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.8)
+                    .padding(.horizontal, 20)
                 if !model.isListening {
                     Text(L10n.tr("home_nursery_ready"))
                         .font(.caption)
                         .foregroundStyle(BabyPalette.muted)
                         .multilineTextAlignment(.center)
-                        .padding(.horizontal, 20)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 22)
                 }
             }
+            .frame(maxWidth: diameter - 20)
         }
         .contentShape(Circle())
         .onTapGesture {
@@ -207,95 +221,131 @@ struct NurseryView: View {
     }
 
     private var infoBadges: some View {
-        HStack(spacing: 12) {
-            Label(
-                model.isCharging
-                    ? L10n.tr("nursery_battery_charging", model.batteryPercent)
-                    : L10n.tr("nursery_battery", model.batteryPercent),
-                systemImage: model.isCharging ? "battery.100.bolt" : "battery.75"
-            )
-            .font(.footnote.weight(.medium))
-            .foregroundStyle(model.batteryPercent < 20 ? BabyPalette.warn : BabyPalette.muted)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .plainGlassPill(fallbackFill: BabyPalette.surface)
+        VStack(spacing: 8) {
+            FlowHStack(spacing: 10, rowSpacing: 8, horizontalAlignment: .center) {
+                Label(
+                    model.isCharging
+                        ? L10n.tr("nursery_battery_charging", model.batteryPercent)
+                        : L10n.tr("nursery_battery", model.batteryPercent),
+                    systemImage: model.isCharging ? "battery.100.bolt" : "battery.75"
+                )
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(model.batteryPercent < 20 ? BabyPalette.warn : BabyPalette.muted)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .plainGlassPill(fallbackFill: BabyPalette.surface)
 
-            if model.isListening {
-                Label(L10n.tr("nursery_no_parent"), systemImage: "person.wave.2")
-                    .font(.footnote.weight(.medium))
-                    .foregroundStyle(BabyPalette.muted)
+                if model.isListening {
+                    let connectedNames = model.connectedParentNames
+                    let badgeText: String = {
+                        if !model.isConnected {
+                            return L10n.tr("nursery_connecting")
+                        } else if !connectedNames.isEmpty {
+                            return L10n.tr("ntf_listened_by", connectedNames.joined(separator: ", "))
+                        } else {
+                            return L10n.tr("nursery_no_parent")
+                        }
+                    }()
+                    let badgeColor: Color = (!model.isConnected || connectedNames.isEmpty) ? BabyPalette.muted : BabyPalette.ok
+                    Label(badgeText, systemImage: "person.wave.2")
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(badgeColor)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .plainGlassPill(fallbackFill: BabyPalette.surface)
+                }
+            }
+            .frame(maxWidth: .infinity)
+
+            if let problem = model.nurseryProblem {
+                Text(L10n.tr(problem == .microphone ? "nursery_no_mic" : "nursery_no_detection"))
+                    .font(.caption)
+                    .foregroundStyle(BabyPalette.alert)
+                    .multilineTextAlignment(.center)
                     .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .plainGlassPill(fallbackFill: BabyPalette.surface)
             }
         }
     }
 
+    @ViewBuilder
     private var controlRow: some View {
-        HStack(spacing: 10) {
-            Button {
-                model.showLightSheet = true
-            } label: {
-                VStack(spacing: 6) {
-                    Image(systemName: model.settings.nightLightOn ? "lightbulb.fill" : "lightbulb")
-                        .font(.title3)
-                    Text(L10n.tr("act_glow"))
-                        .font(.caption.weight(.medium))
-                        .lineLimit(1)
-                }
-                .frame(maxWidth: .infinity, minHeight: 68)
-                .foregroundStyle(model.settings.nightLightOn ? BabyPalette.accent : BabyPalette.fg)
-                .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        if dynamicTypeSize.isAccessibilitySize {
+            LazyVGrid(
+                columns: [
+                    GridItem(.flexible(), spacing: 10),
+                    GridItem(.flexible(), spacing: 10),
+                ],
+                spacing: 10
+            ) {
+                controlTiles
             }
-
-            Button {
-                model.showCameraCheck = true
-            } label: {
-                VStack(spacing: 6) {
-                    Image(systemName: "video.fill")
-                        .font(.title3)
-                    Text(L10n.tr("camera_check"))
-                        .font(.caption.weight(.medium))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                }
-                .frame(maxWidth: .infinity, minHeight: 68)
-                .foregroundStyle(BabyPalette.fg)
-                .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        } else {
+            HStack(spacing: 10) {
+                controlTiles
             }
-
-            Button {
-                model.isDimmed = true
-            } label: {
-                VStack(spacing: 6) {
-                    Image(systemName: "moon.zzz.fill")
-                        .font(.title3)
-                    Text(L10n.tr("dim_screen"))
-                        .font(.caption.weight(.medium))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                }
-                .frame(maxWidth: .infinity, minHeight: 68)
-                .foregroundStyle(BabyPalette.fg)
-                .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-            }
-
-            Button {
-                model.triggerTestAlert()
-            } label: {
-                VStack(spacing: 6) {
-                    Image(systemName: "bell.badge.fill")
-                        .font(.title3)
-                    Text(L10n.tr("alert_test"))
-                        .font(.caption.weight(.medium))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                }
-                .frame(maxWidth: .infinity, minHeight: 68)
-                .foregroundStyle(BabyPalette.accent)
-                .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-            }
+            .fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    @ViewBuilder
+    private var controlTiles: some View {
+        nurseryTile(
+            icon: model.settings.nightLightOn ? "lightbulb.fill" : "lightbulb",
+            title: L10n.tr("act_glow"),
+            foreground: model.settings.nightLightOn ? BabyPalette.accent : BabyPalette.fg
+        ) {
+            model.showLightSheet = true
+        }
+        nurseryTile(
+            icon: "video.fill",
+            title: L10n.tr("camera_check"),
+            foreground: BabyPalette.fg
+        ) {
+            model.showCameraCheck = true
+        }
+        nurseryTile(
+            icon: "moon.zzz.fill",
+            title: L10n.tr("dim_screen"),
+            foreground: BabyPalette.fg
+        ) {
+            model.isDimmed = true
+        }
+        nurseryTile(
+            icon: "bell.badge.fill",
+            title: L10n.tr("alert_test"),
+            foreground: BabyPalette.accent
+        ) {
+            model.triggerTestAlert()
+        }
+    }
+
+    private func nurseryTile(
+        icon: String,
+        title: String,
+        foreground: Color,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            VStack(spacing: 6) {
+                Image(systemName: icon)
+                    .font(.title3)
+                Text(title)
+                    .font(.caption.weight(.medium))
+                    .multilineTextAlignment(.center)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
+                    .minimumScaleFactor(0.75)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.horizontal, 6)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, minHeight: 68, maxHeight: .infinity)
+            .foregroundStyle(foreground)
+            .background(BabyPalette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     @ViewBuilder

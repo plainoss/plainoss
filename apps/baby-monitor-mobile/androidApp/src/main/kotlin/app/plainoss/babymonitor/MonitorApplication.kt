@@ -67,8 +67,6 @@ class MonitorApplication : Application() {
         super.onCreate()
         activities = ActivityTracker(this)
         notifier = AndroidNotifier(this, noticeStrings)
-        // Translated notification texts, also when the system restarts a session without showing the UI.
-        LocalizedAlertStrings.load(this)
         sessionHost = AndroidSessionHost(this, notifier)
         permissions = AndroidPermissions(this, activities)
         media = AndroidMedia(this)
@@ -96,7 +94,14 @@ class MonitorApplication : Application() {
             // Android keeps the parent's socket alive in a foreground service; no need for a silent call.
             keepCallInBackground = false,
             strings = LocalizedAlertStrings(),
+            deferInitialLoad = true,
         )
+
+        // Load localized alert strings and notification channels off the main thread after first-frame launch.
+        scope.launch(Dispatchers.IO) {
+            LocalizedAlertStrings.load(app)
+            notifier.ensureChannels()
+        }
 
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {

@@ -7,13 +7,19 @@ import app.plainoss.babymonitor.protocol.NurseryProblem
 import app.plainoss.babymonitor.session.AlertStrings
 import app.plainoss.babymonitor.session.NoticeStrings
 
+import kotlinx.coroutines.flow.update
+import java.util.Locale
+
+internal fun String.capitalizeSentence(): String =
+    replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
+
 /**
  * Notification texts from the app's translations. The engines need them outside composition, so the UI loads
  * them once at start (and again if the language changes); until then the English defaults apply.
  */
 class LocalizedAlertStrings : AlertStrings() {
     override fun alertTitle(mode: AlertMode, name: String): String =
-        loaded[mode.key]?.replace("%1\$s", name.ifBlank { loaded["baby"] ?: "" }) ?: super.alertTitle(mode, name)
+        (loaded[mode.key]?.replace("%1\$s", name.ifBlank { loaded["baby"] ?: "" }) ?: super.alertTitle(mode, name)).capitalizeSentence()
     override val alertBody: String get() = loaded["body"] ?: super.alertBody
     override val testTitle: String get() = loaded["test"] ?: super.testTitle
     override val lostTitle: String get() = loaded["lostTitle"] ?: super.lostTitle
@@ -27,7 +33,7 @@ class LocalizedAlertStrings : AlertStrings() {
     override val unpairedBody: String get() = loaded["unpairedBody"] ?: super.unpairedBody
     override val notListeningBody: String get() = loaded["notListeningBody"] ?: super.notListeningBody
     override fun missedTitle(mode: AlertMode, name: String): String =
-        loaded["missed_" + mode.key]?.replace("%1\$s", name.ifBlank { loaded["baby"] ?: "" }) ?: super.missedTitle(mode, name)
+        (loaded["missed_" + mode.key]?.replace("%1\$s", name.ifBlank { loaded["baby"] ?: "" }) ?: super.missedTitle(mode, name)).capitalizeSentence()
     override val missedBody: String get() = loaded["missedBody"] ?: super.missedBody
     override fun pairingRequestTitle(name: String): String =
         loaded["requestTitle"]?.replace("%1\$s", friendlyName(name) ?: loaded["someone"] ?: "") ?: super.pairingRequestTitle(name)
@@ -45,7 +51,7 @@ class LocalizedAlertStrings : AlertStrings() {
     }
 
     companion object {
-        private var loaded: Map<String, String> = emptyMap()
+        @Volatile private var loaded: Map<String, String> = emptyMap()
 
         fun load(context: Context) {
             fun getString(id: Int) = context.getString(id)
@@ -140,7 +146,7 @@ class LocalizedNoticeStrings : NoticeStrings() {
     override val actionStop get() = t("actionStop", super.actionStop)
 
     companion object {
-        private var loaded: Map<String, String> = emptyMap()
+        @Volatile private var loaded: Map<String, String> = emptyMap()
 
         /** Loads the current language's texts; called with [LocalizedAlertStrings.load]. */
         fun load(context: Context) {
@@ -199,7 +205,7 @@ class LocalizedNoticeStrings : NoticeStrings() {
                 "actionUnmute" to getString(R.string.ntf_unmute),
                 "actionStop" to getString(R.string.ntf_stop),
             )
-            version.value++
+            version.update { it + 1 }
         }
 
         /** Bumps after every load, so a notification built with the English defaults is rebuilt translated. */

@@ -57,6 +57,10 @@ final class AppModel {
     var nurseryHasTorch = false
     var nurseryFront = false
     var pairedParentDeviceIds: [String: String] = [:]
+    var onlineParentIds: Set<String> = []
+    var topSounds: [HeardSound] = []
+    var linkDropSinceMs: Int64?
+    var linkLostAlarmActive = false
     var howlCutDb: Float = 0
     var batteryPercent: Int = 100
     var isCharging = false
@@ -126,15 +130,22 @@ final class AppModel {
     let roomLevel = RoomLevel()
 
     static let stopOfferDurationMs: Int64 = 15_000
+    static let linkLostAfterMs: Int64 = 30_000
     private static let statusHeartbeatSeconds = 10
 
     private let preview: Bool
+    private let skipHardware: Bool
     private var isRestoring = false
     private let soundPlayer = SoundPlayer()
     private let previewKeyStore: DeviceKeyStore?
     private var snoozeTask: Task<Void, Never>?
     private var stopOfferTask: Task<Void, Never>?
     private var statusHeartbeatTask: Task<Void, Never>?
+    private var approvalPollTask: Task<Void, Never>?
+    private var linkLostTask: Task<Void, Never>?
+    private var videoAutoStopTask: Task<Void, Never>?
+    private var hasBeenConnectedThisSession = false
+    private var hasWarnedLowBatteryThisSession = false
     private var peerLink: PeerLink?
     private var peerLinkRole: DeviceRole?
     private var peerLinkRoomId: String?
@@ -152,6 +163,7 @@ final class AppModel {
     init(
         serverURL: URL? = nil,
         preview: Bool = false,
+        uiTestMode: Bool = false,
         apiClient: (any SignalApiServing)? = nil,
         signalClient: (any SignalSocketServing)? = nil,
         sessionStore: PersistedSessionStore? = nil,
@@ -160,6 +172,7 @@ final class AppModel {
         deviceName: String? = nil
     ) {
         self.preview = preview
+        self.skipHardware = preview || uiTestMode
         let configuredURL: URL
         if let serverURL {
             configuredURL = serverURL
@@ -300,7 +313,7 @@ final class AppModel {
     }
 
     func requestNotificationPermissionIfNeeded() {
-        guard !preview, !notificationPrompted else { return }
+        guard !skipHardware, !notificationPrompted else { return }
         notificationPrompted = true
         Task {
             _ = await PushNotificationManager.shared.requestAuthorization()
@@ -309,11 +322,26 @@ final class AppModel {
     }
 
     func cancelParentJoin() {
+        let roomId = activeRoomId
+        approvalPollTask?.cancel()
+        approvalPollTask = nil
         waitingForApprovalCheck = nil
         enteredCode = ""
         pairingError = nil
         if case .parentWaiting = setupStep {
             setupStep = .parentScan
+        }
+        if let roomId {
+            babyPhones.removeAll { $0.roomId == roomId }
+            if activeRoomId == roomId {
+                activeRoomId = babyPhones.first?.roomId
+            }
+            let client = apiClient
+            let id = deviceId
+            let key = keyStore
+            Task {
+                try? await client.removeDevice(roomId: roomId, deviceId: id, key: key, targetId: id)
+            }
         }
     }
 
@@ -459,6 +487,7 @@ final class AppModel {
         let label = pairedParentNames.remove(at: index)
         let targetId = pairedParentDeviceIds.removeValue(forKey: label)
         if let targetId, let roomId = activeRoomId {
+            onlineParentIds.remove(targetId)
             peerLink?.forget(peerId: targetId)
             closeRtcPeer(for: targetId)
             let client = apiClient
@@ -468,19 +497,39 @@ final class AppModel {
                 try? await client.removeDevice(roomId: roomId, deviceId: id, key: key, targetId: targetId)
             }
         }
+        if pairedParentNames.isEmpty {
+            stopSession()
+            pairedParentDeviceIds = [:]
+            onlineParentIds = []
+            activeInvite = nil
+            pairingCode = ""
+            inviteExpiresAt = nil
+            isCodeVisible = false
+            codeError = nil
+            setupStep = .nurserySetup
+        }
     }
 
     func unpairAllParentPhones() {
+        let roomId = activeRoomId
+        stopSession()
         pairedParentNames = []
         pairedParentDeviceIds = [:]
-        peerLink?.reset()
-        closeAllRtcPeers()
+        onlineParentIds = []
         activeInvite = nil
         pairingCode = ""
         inviteExpiresAt = nil
         isCodeVisible = false
         codeError = nil
         setupStep = .nurserySetup
+        if let roomId {
+            let client = apiClient
+            let id = deviceId
+            let key = keyStore
+            Task {
+                try? await client.removeDevice(roomId: roomId, deviceId: id, key: key, targetId: id)
+            }
+        }
     }
 
     func testAlertSound() {
@@ -538,7 +587,7 @@ final class AppModel {
         if activeRoomId == nil {
             activeRoomId = Base64Url.encode(DeviceCrypto.randomBytes(PairingInvite.roomIdBytes))
         }
-        if !preview {
+        if !skipHardware {
             startNurseryAudioPipeline()
         }
         connectSignal(listening: true)
@@ -561,6 +610,18 @@ final class AppModel {
         stopNurseryAudioPipeline()
         closeAllRtcPeers()
         peerLink?.reset()
+        approvalPollTask?.cancel()
+        approvalPollTask = nil
+        linkLostTask?.cancel()
+        linkLostTask = nil
+        videoAutoStopTask?.cancel()
+        videoAutoStopTask = nil
+        hasBeenConnectedThisSession = false
+        hasWarnedLowBatteryThisSession = false
+        linkDropSinceMs = nil
+        linkLostAlarmActive = false
+        onlineParentIds.removeAll()
+        topSounds = []
         isListening = false
         isMonitoring = false
         isDimmed = false
@@ -577,6 +638,7 @@ final class AppModel {
         cancelSnooze()
         soundPlayer.stopAlarm()
         Notifier.shared.clearAlert()
+        Notifier.shared.clearWarning()
         let client = signalClient
         Task {
             await client.sendLeave()
@@ -596,8 +658,10 @@ final class AppModel {
         snoozedUntilMs = until
         sessionState = .quiet
         lastAlertText = nil
+        linkLostAlarmActive = false
         soundPlayer.stopAlarm()
         Notifier.shared.clearAlert()
+        Notifier.shared.clearWarning()
         snoozeTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(minutes * 60))
             guard !Task.isCancelled else { return }
@@ -687,7 +751,24 @@ final class AppModel {
     }
 
     func setVideo(enabled: Bool) {
+        if enabled && role == .parent && !isMonitoring {
+            return
+        }
         isVideoActive = enabled
+        videoAutoStopTask?.cancel()
+        videoAutoStopTask = nil
+        if enabled && settings.videoAutoStopMinutes > 0 {
+            let minutes = settings.videoAutoStopMinutes
+            videoAutoStopTask = Task { [weak self] in
+                try? await Task.sleep(for: .seconds(minutes * 60))
+                guard !Task.isCancelled else { return }
+                await MainActor.run {
+                    if self?.isVideoActive == true {
+                        self?.setVideo(enabled: false)
+                    }
+                }
+            }
+        }
         guard role == .parent else { return }
         guard let babyId = resolvedBabyPeerId() else {
             if !enabled { remoteVideoTrack = nil }
@@ -716,6 +797,15 @@ final class AppModel {
     }
 
     func setTalking(enabled: Bool) {
+        if enabled && role == .parent && !isMonitoring {
+            return
+        }
+        if enabled && !preview && !IosPermissions.shared.has(.microphone) {
+            Task { @MainActor in
+                _ = await IosPermissions.shared.request(.microphone)
+            }
+            return
+        }
         isTalking = enabled
         guard role == .parent else { return }
         guard let babyId = resolvedBabyPeerId() else { return }
@@ -959,7 +1049,7 @@ final class AppModel {
     }
 
     private func startParentOffer(to babyId: String, talk: Bool, video: Bool) {
-        guard !preview else { return }
+        guard !skipHardware else { return }
         let media = ensureWebRtcMedia()
         let bridge = makePeerListener(for: babyId)
         let peer = media.createPeer(config: PeerConfig(role: .parent, iceServers: iceServers), listener: bridge)
@@ -986,7 +1076,7 @@ final class AppModel {
     }
 
     private func handleIncomingOffer(_ offer: OfferMsg, from peerId: String) {
-        guard role == .baby, !preview else { return }
+        guard role == .baby, !skipHardware else { return }
         closeRtcPeer(for: peerId)
         let media = ensureWebRtcMedia()
         let bridge = makePeerListener(for: peerId)
@@ -1044,7 +1134,11 @@ final class AppModel {
                     },
                     onStateChange: { [weak self] connected in
                         Task { @MainActor in
-                            self?.isConnected = connected
+                            guard let self else { return }
+                            self.isConnected = connected
+                            if !connected && self.role == .parent && self.isMonitoring && self.hasBeenConnectedThisSession {
+                                self.scheduleLinkLostCheckIfNeeded()
+                            }
                         }
                     }
                 )
@@ -1093,16 +1187,27 @@ final class AppModel {
             let peerId = json["id"] as? String
             let online = (json["online"] as? Bool) ?? false
             let listening = (json["listening"] as? Bool) ?? false
-            if role == .parent,
+            if role == .baby, let peerId {
+                if online {
+                    onlineParentIds.insert(peerId)
+                } else {
+                    onlineParentIds.remove(peerId)
+                }
+            } else if role == .parent,
                let roomId = activeRoomId,
                let idx = babyPhones.firstIndex(where: { $0.roomId == roomId }) {
                 if let peerId { babyPeerId = peerId }
                 if online && listening {
                     babyPhones[idx].status = .listening
+                    clearLinkLostState()
                 } else if online {
                     babyPhones[idx].status = .notListening
+                    clearLinkLostState()
                 } else {
                     babyPhones[idx].status = .offline
+                    if isMonitoring && hasBeenConnectedThisSession {
+                        scheduleLinkLostCheckIfNeeded()
+                    }
                 }
             }
             if let peerId {
@@ -1172,11 +1277,15 @@ final class AppModel {
             }
         } else if role == .parent {
             babyPeerId = peerId
+            hasBeenConnectedThisSession = true
+            clearLinkLostState()
             if let roomId = activeRoomId {
                 if let idx = babyPhones.firstIndex(where: { $0.roomId == roomId }) {
                     babyPhones[idx].status = .listening
                 }
                 if case .parentWaiting = setupStep {
+                    approvalPollTask?.cancel()
+                    approvalPollTask = nil
                     waitingForApprovalCheck = nil
                     showPairing = false
                     renameBannerRoomId = roomId
@@ -1195,15 +1304,19 @@ final class AppModel {
         switch msg {
         case .status(let status):
             guard role == .parent else { return }
+            hasBeenConnectedThisSession = true
+            clearLinkLostState()
             sessionState = status.state
             if let h = status.hears {
                 heard = h
             }
+            topSounds = status.top ?? []
             nurseryProblem = status.problem
             nurserySinceMs = status.since
             if status.battery >= 0 {
                 nurseryBattery = status.battery
                 nurseryCharging = status.charging
+                checkLowBatteryWarning(percent: status.battery, charging: status.charging)
             }
             nurseryCanFlip = status.canFlip
             nurseryHasTorch = status.hasTorch
@@ -1224,7 +1337,7 @@ final class AppModel {
             heard = .crying
             alertStartedAtMs = alert.startedAt > 0 ? alert.startedAt : now
             isTestAlert = alert.test
-            let title = alert.test ? L10n.tr("alert_test") : L10n.tr("alert_crying", activeBabyName)
+            let title = alert.test ? L10n.tr("alert_test") : L10n.sentence("alert_crying", activeBabyName)
             let body = L10n.tr("alert_body")
             lastAlertText = title
             nightLog.append(NightEvent(kind: .alert, atMs: now, note: activeBabyName), nowMs: now)
@@ -1262,10 +1375,13 @@ final class AppModel {
         case .bye:
             peerLink?.forget(peerId: peerId)
             closeRtcPeer(for: peerId)
-            if role == .parent,
+            if role == .baby {
+                onlineParentIds.remove(peerId)
+            } else if role == .parent,
                let roomId = activeRoomId,
                let idx = babyPhones.firstIndex(where: { $0.roomId == roomId }) {
-                babyPhones[idx].status = .offline
+                babyPhones[idx].status = .notListening
+                clearLinkLostState()
             }
         case .hello:
             break
@@ -1343,6 +1459,7 @@ final class AppModel {
 
     private func applyRoomDevices(_ devices: [RoomDevice]) {
         if role == .baby {
+            onlineParentIds = Set(devices.filter { $0.role == .parent && $0.online }.map(\.id))
             for dev in devices where dev.role == .parent {
                 let label = dev.name.isEmpty ? dev.id : dev.name
                 pairedParentDeviceIds[label] = dev.id
@@ -1351,6 +1468,8 @@ final class AppModel {
         if role == .parent,
            waitingForApprovalCheck != nil,
            devices.contains(where: { $0.id == deviceId }) {
+            approvalPollTask?.cancel()
+            approvalPollTask = nil
             waitingForApprovalCheck = nil
             showPairing = false
             if let roomId = activeRoomId {
@@ -1371,11 +1490,69 @@ final class AppModel {
             babyPhones[idx].lastSeenMs = baby.lastSeen
             if baby.online && (baby.listening ?? false) {
                 babyPhones[idx].status = .listening
+                hasBeenConnectedThisSession = true
+                clearLinkLostState()
             } else if baby.online {
                 babyPhones[idx].status = .notListening
+                clearLinkLostState()
             } else {
                 babyPhones[idx].status = .offline
             }
+        }
+    }
+
+    private func scheduleLinkLostCheckIfNeeded() {
+        guard settings.linkAlarmEnabled, linkLostTask == nil, !isSnoozed else { return }
+        let droppedAt = nowMs()
+        linkDropSinceMs = droppedAt
+        linkLostTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(Int(Self.linkLostAfterMs)))
+            guard !Task.isCancelled else { return }
+            await MainActor.run {
+                guard let self,
+                      self.isMonitoring,
+                      self.settings.linkAlarmEnabled,
+                      !self.isSnoozed else {
+                    return
+                }
+                self.linkLostAlarmActive = true
+                let now = self.nowMs()
+                self.nightLog.append(NightEvent(kind: .linkLost, atMs: now, note: self.activeBabyName), nowMs: now)
+                Notifier.shared.postWarning(title: L10n.tr("lost_title"), body: L10n.tr("lost_body"))
+                self.soundPlayer.startAlarm(kind: .connectionLost)
+            }
+        }
+    }
+
+    private func clearLinkLostState() {
+        let wasAlarming = linkLostAlarmActive
+        linkLostTask?.cancel()
+        linkLostTask = nil
+        linkDropSinceMs = nil
+        linkLostAlarmActive = false
+        if wasAlarming {
+            soundPlayer.stopAlarm()
+            Notifier.shared.clearWarning()
+            let now = nowMs()
+            nightLog.append(NightEvent(kind: .linkBack, atMs: now), nowMs: now)
+        }
+    }
+
+    private func checkLowBatteryWarning(percent: Int, charging: Bool) {
+        guard settings.lowBatteryAlert, percent >= 0 else { return }
+        if !charging && percent < 20 {
+            if !hasWarnedLowBatteryThisSession {
+                hasWarnedLowBatteryThisSession = true
+                let now = nowMs()
+                nightLog.append(NightEvent(kind: .lowBattery, atMs: now, note: "\(percent)%"), nowMs: now)
+                Notifier.shared.postWarning(
+                    title: L10n.tr("low_battery_title"),
+                    body: L10n.tr("low_battery_body", percent)
+                )
+                soundPlayer.chime(kind: .warning)
+            }
+        } else if charging || percent >= 25 {
+            hasWarnedLowBatteryThisSession = false
         }
     }
 
@@ -1576,12 +1753,60 @@ final class AppModel {
         if setupStep == .parentScan || setupStep == .parentCode {
             setupStep = .parentWaiting(checkNumber: check)
         }
-        connectSignal(listening: false)
-        syncApnsToken()
+        startApprovalPolling(roomId: invite.roomId)
         return true
     }
 
+    private func startApprovalPolling(roomId: String) {
+        approvalPollTask?.cancel()
+        let client = apiClient
+        let id = deviceId
+        let key = keyStore
+        approvalPollTask = Task { [weak self] in
+            var refusals = 0
+            for _ in 0..<300 {
+                try? await Task.sleep(for: .seconds(2))
+                guard !Task.isCancelled, let self else { return }
+                do {
+                    let res = try await client.listDevices(roomId: roomId, deviceId: id, key: key)
+                    if res.pending == true {
+                        refusals = 0
+                        continue
+                    }
+                    await MainActor.run {
+                        self.applyRoomDevices(res.devices ?? [])
+                        if self.waitingForApprovalCheck == nil {
+                            self.connectSignal(listening: false)
+                            self.syncApnsToken()
+                        }
+                    }
+                    return
+                } catch SignalApiError.httpStatus(401, let body) where body.contains("unpaired") {
+                    refusals += 1
+                    if refusals >= 2 {
+                        await MainActor.run {
+                            self.waitingForApprovalCheck = nil
+                            self.babyPhones.removeAll { $0.roomId == roomId }
+                            if self.activeRoomId == roomId {
+                                self.activeRoomId = self.babyPhones.first?.roomId
+                            }
+                            self.pairingError = L10n.tr("err_not_approved")
+                            if case .parentWaiting = self.setupStep {
+                                self.setupStep = .parentScan
+                            }
+                        }
+                        return
+                    }
+                } catch {
+                    continue
+                }
+            }
+        }
+    }
+
     func dismissPairingSheet() {
+        approvalPollTask?.cancel()
+        approvalPollTask = nil
         showPairing = false
         waitingForApprovalCheck = nil
     }
@@ -1730,6 +1955,24 @@ final class AppModel {
 
     var activeBabyName: String {
         babyPhones.first(where: { $0.roomId == activeRoomId })?.name ?? L10n.tr("baby_default")
+    }
+
+    var connectedParentNames: [String] {
+        pairedParentNames.filter { name in
+            guard let id = pairedParentDeviceIds[name] else { return false }
+            return onlineParentIds.contains(id)
+        }
+    }
+
+    var isNurseryLowBattery: Bool {
+        guard settings.lowBatteryAlert,
+              let battery = nurseryBattery,
+              battery >= 0,
+              battery < 20,
+              nurseryCharging != true else {
+            return false
+        }
+        return true
     }
 
     /// Formats a 4-digit check number as shown on both phones: `"4721"` → `"47 21"`.

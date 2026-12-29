@@ -30,15 +30,18 @@ class AndroidNotifier(private val context: Context, private val strings: NoticeS
 
     /** Alarms don't pop up over the app's own alarm screen; they post once it's out of sight. */
     private val gate = AlertGate(post = ::postAlert, cancel = { manager.cancel(ID_ALERT) })
-
-    init {
-        createChannels()
-    }
+    @Volatile private var channelsReady = false
 
     /** The app's screen is seen (the process is started: in front, or shown over the lock screen) or not. */
     fun setAppVisible(visible: Boolean) = gate.setVisible(visible)
 
+    fun ensureChannels() {
+        if (!channelsReady) createChannels()
+    }
+
+    @Synchronized
     fun createChannels() {
+        if (channelsReady) return
         val alerts = NotificationChannel(CHANNEL_ALERTS, context.getString(R.string.channel_alerts), NotificationManager.IMPORTANCE_HIGH).apply {
             description = context.getString(R.string.channel_alerts_description)
             // The app plays the alarm itself (alarm stream, rising volume) and vibrates; the notification only
@@ -55,6 +58,7 @@ class AndroidNotifier(private val context: Context, private val strings: NoticeS
             lockscreenVisibility = Notification.VISIBILITY_PUBLIC
         }
         manager.createNotificationChannels(listOf(alerts, status))
+        channelsReady = true
     }
 
     override fun showAlert(title: String, body: String, kind: AlarmKind) {
@@ -71,6 +75,7 @@ class AndroidNotifier(private val context: Context, private val strings: NoticeS
     /** [fresh]: a new alert, which may take over a locked phone's screen; else one posted again as the app went away. */
     @SuppressLint("MissingPermission") // Checked with areNotificationsEnabled.
     private fun postAlert(alert: AlertGate.Alert, fresh: Boolean) {
+        ensureChannels()
         val (title, body, kind) = alert
         val nm = NotificationManagerCompat.from(context)
         if (!nm.areNotificationsEnabled()) return
@@ -113,6 +118,7 @@ class AndroidNotifier(private val context: Context, private val strings: NoticeS
      */
     @SuppressLint("MissingPermission") // Checked with areNotificationsEnabled.
     override fun showPairingRequest(title: String, body: String) {
+        ensureChannels()
         val nm = NotificationManagerCompat.from(context)
         if (!nm.areNotificationsEnabled()) return
         val notification = NotificationCompat.Builder(context, CHANNEL_ALERTS)
@@ -138,6 +144,7 @@ class AndroidNotifier(private val context: Context, private val strings: NoticeS
     /** Posted when the system restarted monitoring in the background and Android didn't let it resume. */
     @SuppressLint("MissingPermission")
     fun showStopped() {
+        ensureChannels()
         val nm = NotificationManagerCompat.from(context)
         if (!nm.areNotificationsEnabled()) return
         val notification = NotificationCompat.Builder(context, CHANNEL_ALERTS)

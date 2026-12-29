@@ -13,8 +13,10 @@ import app.plainoss.babymonitor.platform.Platform
 import app.plainoss.babymonitor.signal.WsFactory
 import io.ktor.client.HttpClient
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,6 +33,7 @@ data class AppState(
     val mode: PhoneMode? = null,
     val pairings: Pairings = Pairings(),
     val settings: Settings = Settings(),
+    val hydrated: Boolean = true,
     val nursery: NurseryEngine? = null,
     val parent: ParentEngine? = null,
     /** This parent phone just stopped monitoring; for a few seconds it can stop the baby phone too. */
@@ -83,27 +86,94 @@ class AppController(
     /** iOS: keep a muted call alive in the background (see [ParentEngine]). */
     private val keepCallInBackground: Boolean,
     private val strings: AlertStrings = AlertStrings(),
-    http: HttpClient = defaultHttpClient(),
-    private val ws: WsFactory = KtorWsFactory(http),
+    http: HttpClient? = null,
+    httpProvider: () -> HttpClient = ::defaultHttpClient,
+    ws: WsFactory? = null,
     backend: SignalBackend? = null,
+    deferInitialLoad: Boolean = false,
+    private val ioDispatcher: kotlinx.coroutines.CoroutineDispatcher = Dispatchers.IO,
 ) {
+    private val lazyHttp: Lazy<HttpClient> = if (http != null) lazyOf(http) else lazy(httpProvider)
+    private val ws: WsFactory = ws ?: KtorWsFactory { lazyHttp.value }
     val store = AppStore(platform.storage, platform.secure)
     private val clock = platform.device::nowMs
-    val api: SignalBackend = backend ?: SignalApi(serverUrl, http, ServerClock(clock))
+    val api: SignalBackend = backend ?: SignalApi(serverUrl, { lazyHttp.value }, ServerClock(clock))
     /** Monotonic: for intervals (heartbeats), never shown. */
     private val elapsed = platform.device::elapsedMs
-    private var cachedKey: DeviceKey? = null
-    private val key: () -> DeviceKey = { cachedKey ?: platform.keys.getOrCreate().also { cachedKey = it } }
+    @Volatile private var cachedKey: DeviceKey? = null
+    private val keyLock = Any()
+    private val key: () -> DeviceKey = {
+        cachedKey ?: synchronized(keyLock) {
+            cachedKey ?: platform.keys.getOrCreate().also { cachedKey = it }
+        }
+    }
+    internal fun deviceKey(): DeviceKey = key()
+
+    private val storeEpoch = java.util.concurrent.atomic.AtomicLong(0L)
+    private val hydrationLock = Any()
+    private var hydrationJob: Job? = null
+
+    private val _state: MutableStateFlow<AppState>
 
     init {
-        // Pairings made against another server (a dev build) can't work here; start over cleanly.
-        val p = store.pairings
-        if (p.nursery?.serverUrl.let { it != null && it != api.baseUrl } || p.parents.any { it.serverUrl != api.baseUrl }) {
-            store.forgetPairings()
+        if (deferInitialLoad) {
+            _state = MutableStateFlow(AppState(hydrated = false))
+            hydrationJob = scope.launch(ioDispatcher) {
+                val startEpoch = storeEpoch.get()
+                ensureActive()
+                val initial = synchronized(hydrationLock) { store.pairings }
+                if (initial.nursery?.serverUrl.let { it != null && it != api.baseUrl } || initial.parents.any { it.serverUrl != api.baseUrl }) {
+                    ensureActive()
+                    synchronized(hydrationLock) {
+                        if (storeEpoch.get() == startEpoch) {
+                            store.forgetPairings()
+                        }
+                    }
+                }
+                ensureActive()
+                val (hydratedPairings, hydratedSettings, hydratedInterrupted) = synchronized(hydrationLock) {
+                    Triple(store.pairings, store.settings, store.session)
+                }
+                ensureActive()
+                synchronized(hydrationLock) {
+                    if (isActive && storeEpoch.get() == startEpoch) {
+                        _state.update { s ->
+                            if (!s.hydrated) {
+                                s.copy(
+                                    pairings = hydratedPairings,
+                                    settings = hydratedSettings,
+                                    interrupted = hydratedInterrupted,
+                                    hydrated = true,
+                                )
+                            } else {
+                                s
+                            }
+                        }
+                    }
+                }
+                // Warm up heavy HTTP/TLS/keystore subsystems off the main thread after first-frame hydration.
+                if (isActive) runCatching { lazyHttp.value }
+                if (isActive) runCatching { key() }
+            }
+        } else {
+            // Pairings made against another server (a dev build) can't work here; start over cleanly.
+            val p = store.pairings
+            if (p.nursery?.serverUrl.let { it != null && it != api.baseUrl } || p.parents.any { it.serverUrl != api.baseUrl }) {
+                store.forgetPairings()
+            }
+            _state = MutableStateFlow(AppState(pairings = store.pairings, settings = store.settings, interrupted = store.session, hydrated = true))
         }
     }
 
-    private val _state = MutableStateFlow(AppState(pairings = store.pairings, settings = store.settings, interrupted = store.session))
+    suspend fun awaitHydrated() {
+        hydrationJob?.join()
+    }
+
+    private fun invalidateHydration() {
+        storeEpoch.incrementAndGet()
+        hydrationJob?.cancel()
+    }
+
     val state: StateFlow<AppState> = _state.asStateFlow()
 
     private val _pairingLink = MutableStateFlow<String?>(null)
@@ -119,7 +189,12 @@ class AppController(
         _pairingLink.value = null
     }
 
-    fun refresh() = _state.update { it.copy(pairings = store.pairings, settings = store.settings) }
+    fun refresh() {
+        invalidateHydration()
+        synchronized(hydrationLock) {
+            _state.update { it.copy(pairings = store.pairings, settings = store.settings, hydrated = true) }
+        }
+    }
 
     /** The mode screen: what this phone is now (the pairings of the other mode stay), or back to the choice (null). */
     fun setMode(mode: PhoneMode?) {
@@ -132,8 +207,11 @@ class AppController(
 
     /** The note about a session that ended without a Stop was read ("Start again" or closed). */
     fun dismissInterrupted() {
-        if (!running) store.session = null
-        _state.update { it.copy(interrupted = null) }
+        invalidateHydration()
+        synchronized(hydrationLock) {
+            if (!running) store.session = null
+            _state.update { it.copy(pairings = store.pairings, settings = store.settings, interrupted = null, hydrated = true) }
+        }
     }
 
     // ---------- pairing ----------
@@ -192,12 +270,14 @@ class AppController(
     fun parentPairing(): ParentPairingFlow = ParentPairingFlow(api, store, key, platform.device.deviceName, clock)
 
     fun setBabyName(roomId: String, name: String) {
+        invalidateHydration()
         store.updatePairings { all -> all.updateParent(roomId) { it.copy(babyName = name.trim().take(40)) } }
         refresh()
     }
 
     /** Baby phone: stores a user-chosen label for a paired parent phone (blank restores its device name). */
     fun setParentName(deviceId: String, name: String) {
+        invalidateHydration()
         val clean = name.trim().take(40)
         store.updatePairings { all ->
             val room = all.nursery ?: return@updatePairings all
@@ -209,6 +289,7 @@ class AppController(
 
     /** Parent phone: stops listening to this baby phone for good (it leaves the room on the server too). */
     fun forgetBabyPhone(roomId: String) {
+        invalidateHydration()
         val p = store.pairings.parent(roomId) ?: return
         if (_state.value.parent?.roomId == roomId) endSession()
         if (_state.value.parentStopped?.roomId == roomId) clearParentStopped()
@@ -218,6 +299,7 @@ class AppController(
 
     /** The server no longer knows this pairing (the baby phone unpaired everyone, or this phone): forget it here too. */
     private fun dropBabyPhone(roomId: String) {
+        invalidateHydration()
         store.updatePairings { it.withoutParent(roomId) }
         if (store.lastBabyPhone == roomId) store.lastBabyPhone = null
         _state.update { it.copy(babyPhones = it.babyPhones - roomId) }
@@ -226,20 +308,23 @@ class AppController(
 
     /** Baby phone: unpairs one parent phone; it can't listen any more until it scans a code again. */
     fun unpairParentPhone(deviceId: String) {
+        invalidateHydration()
         val room = store.pairings.nursery ?: return
-        store.updatePairings { all ->
-            all.copy(nursery = room.copy(
-                devices = room.devices.filter { it.id != deviceId },
-                parentKeys = room.parentKeys - deviceId,
-                parentNames = room.parentNames - deviceId,
-            ))
-        }
+        val remaining = room.copy(
+            devices = room.devices.filter { it.id != deviceId },
+            parentKeys = room.parentKeys - deviceId,
+            parentNames = room.parentNames - deviceId,
+        )
+        val clearRoom = remaining.parents.isEmpty() && remaining.parentKeys.isEmpty()
+        if (clearRoom && _state.value.nursery != null) endSession()
+        store.updatePairings { all -> all.copy(nursery = if (clearRoom) null else remaining) }
         refresh()
         scope.launch { runCatching { api.removeDevice(room.roomId, key(), room.myDeviceId, deviceId) } }
     }
 
     /** Baby phone: deletes its room, which unpairs every parent phone. Its pairings as a parent phone stay. */
     fun deleteNurseryRoom() {
+        invalidateHydration()
         val room = store.pairings.nursery ?: return
         if (_state.value.nursery != null) endSession()
         store.updatePairings { it.copy(nursery = null) }
@@ -251,6 +336,7 @@ class AppController(
 
     /** Starts listening as the baby phone (in this phone's own room). */
     fun startNursery() {
+        invalidateHydration()
         val room = store.pairings.nursery ?: return
         if (running) return
         clearParentStopped()
@@ -277,9 +363,12 @@ class AppController(
         monitored: Boolean = false,
         listenMode: ListenMode = ListenMode.ALERTS_ONLY,
     ) {
+        invalidateHydration()
         val now = clock()
-        store.session = RunningSession(mode, roomId, startedAt = now, aliveAt = now, monitored = monitored, listenMode = listenMode.name)
-        _state.update { it.copy(interrupted = null) }
+        synchronized(hydrationLock) {
+            store.session = RunningSession(mode, roomId, startedAt = now, aliveAt = now, monitored = monitored, listenMode = listenMode.name)
+            _state.update { it.copy(pairings = store.pairings, settings = store.settings, interrupted = null, hydrated = true) }
+        }
         aliveJob?.cancel()
         aliveJob = scope.launch {
             while (isActive) {
@@ -290,6 +379,7 @@ class AppController(
     }
 
     private fun sessionEnded() {
+        invalidateHydration()
         aliveJob?.cancel()
         aliveJob = null
         store.session = null
@@ -315,6 +405,7 @@ class AppController(
 
     /** [wasMonitoring]: continues a session that monitored (resumed after a system restart): the alarm is armed. */
     private fun startParent(roomId: String, wasMonitoring: Boolean, initialMode: ListenMode = ListenMode.ALERTS_ONLY) {
+        invalidateHydration()
         val pairing = store.pairings.parent(roomId) ?: return
         if (running) return
         testAlarmJob?.cancel()
@@ -473,6 +564,7 @@ class AppController(
      * armed. Anything else found at launch is only reported ([AppState.interrupted]).
      */
     fun resumeAfterSystemRestart(mode: PhoneMode): Resume {
+        invalidateHydration()
         val last = store.session ?: return Resume.NOTHING
         if (running) return if (last.mode == mode) Resume.RESUMED else Resume.NOTHING
         if (last.mode != mode) return Resume.NOTHING
@@ -598,7 +690,10 @@ class AppController(
     }
 
     fun updateSettings(transform: (Settings) -> Settings) {
-        store.settings = transform(store.settings)
+        synchronized(hydrationLock) {
+            invalidateHydration()
+            store.settings = transform(store.settings)
+        }
         refresh()
     }
 

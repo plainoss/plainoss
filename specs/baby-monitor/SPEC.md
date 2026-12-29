@@ -96,8 +96,8 @@ Golden vectors: `specs/baby-monitor/vectors/protocol_messages.json`
 - `POST /v1/rooms/:roomId/join` — parent join request with `joinProof`.
 - `POST /v1/rooms/:roomId/devices/:targetId/approve` — nursery approves waiting parent.
 - `DELETE /v1/rooms/:roomId/devices/:targetId` — revoke pairing.
-- `GET /v1/rooms/:roomId/devices` — list devices and presence.
-- `GET /v1/rooms/:roomId/status` — single signed status probe for parent baby-phone list.
+- `GET /v1/health` — server health and current `serverTime`.
+- `GET /v1/rooms/:roomId/devices` — list devices, presence, and pending status (signed probe used by parent baby-phone list and approval polling).
 - `POST /v1/rooms/:roomId/push-token` — register APNs push token for an approved parent device (`{ deviceId, token, sandbox, ts, nonce, sig }`).
 - `DELETE /v1/rooms/:roomId/push-token` — unregister APNs push token (`{ deviceId, ts, nonce, sig }`).
 - `GET /v1/rooms/:roomId/ws` — authenticated WebSocket upgrade.

@@ -23,8 +23,10 @@ import app.plainoss.babymonitor.session.PhoneMode
 import androidx.compose.runtime.rememberCoroutineScope
 import app.plainoss.babymonitor.platform.Permission
 import app.plainoss.babymonitor.platform.ask
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Screens outside a running session. */
 sealed interface Route {
@@ -66,14 +68,35 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
     // Always the choice first: nothing starts by itself (a session already running shows instead, below).
     val nav = remember { Nav(listOf(Route.Mode)) }
     val context = androidx.compose.ui.platform.LocalContext.current
-    LaunchedEffect(androidx.compose.ui.text.intl.Locale.current) { LocalizedAlertStrings.load(context) }
+    LaunchedEffect(androidx.compose.ui.text.intl.Locale.current) {
+        withContext(Dispatchers.IO) { LocalizedAlertStrings.load(context) }
+    }
     val running = app.nursery != null || app.parent != null
 
-    // Pairings gone (forgotten, unpaired by the other phone): back to pairing for this mode.
-    val homes = setOf(Route.NurseryHome, Route.ParentHome)
-    LaunchedEffect(app.mode, app.pairings.nursery == null, app.pairings.parents.isEmpty()) {
+    val link by controller.pairingLink.collectAsState()
+
+    // Pairings gone (forgotten, unpaired by the other phone or from Settings): back to pairing for this mode.
+    // Also reconcile if a role screen was entered before deferred cold-launch hydration finished.
+    val pairedRoutes = setOf(Route.NurseryHome, Route.ParentHome, Route.Settings)
+    LaunchedEffect(app.hydrated, app.mode, app.pairings.nursery == null, app.pairings.parents.isEmpty(), running) {
         val mode = app.mode ?: return@LaunchedEffect
-        if (nav.top in homes && modeStack(mode, app).last() != nav.top) nav.replaceAll(modeStack(mode, app))
+        val target = modeStack(mode, app)
+        if (nav.top in pairedRoutes && target.last() != nav.top) {
+            val missingPairing = when (mode) {
+                PhoneMode.BABY -> app.pairings.nursery == null
+                PhoneMode.PARENT -> app.pairings.parents.isEmpty()
+            }
+            if (missingPairing) nav.replaceAll(target)
+        } else if (
+            app.hydrated &&
+            !running &&
+            link == null &&
+            nav.stack.size == 2 &&
+            nav.top in setOf(Route.NurserySetup, Route.ParentScan) &&
+            target.last() != nav.top
+        ) {
+            nav.replaceAll(target)
+        }
     }
 
     // Once a session runs, stopping it comes back to the mode's start screen (where a stopped parent gets the
@@ -105,7 +128,6 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
     }
 
     // Opened from a scanned pairing link: go straight to pairing this phone as a parent phone (one more baby phone).
-    val link by controller.pairingLink.collectAsState()
     LaunchedEffect(link, running) {
         if (link != null && !running && nav.top != Route.ParentScan) {
             controller.setMode(PhoneMode.PARENT)
@@ -134,8 +156,16 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
     val scope = rememberCoroutineScope()
 
     fun chooseMode(mode: PhoneMode) {
-        controller.setMode(mode)
-        nav.replaceAll(modeStack(mode, controller.state.value))
+        if (controller.state.value.hydrated) {
+            controller.setMode(mode)
+            nav.replaceAll(modeStack(mode, controller.state.value))
+        } else {
+            scope.launch {
+                controller.awaitHydrated()
+                controller.setMode(mode)
+                nav.replaceAll(modeStack(mode, controller.state.value))
+            }
+        }
     }
 
     /** "Start again" on the note about a session that ended without a Stop. */
@@ -192,7 +222,18 @@ fun BabyMonitorApp(controller: AppController, views: PlatformViews) {
                             interrupted = app.interrupted, now = now,
                             onStartAgain = ::startAgain, onDismissInterrupted = controller::dismissInterrupted,
                         )
-                        Route.NurserySetup -> NurserySetupScreen(controller, onDone = { nav.replaceTop(Route.NurseryPair) }, onBack = { nav.back() })
+                        Route.NurserySetup -> NurserySetupScreen(
+                            controller,
+                            onDone = {
+                                if (controller.state.value.pairings.nursery != null) {
+                                    nav.replaceTop(Route.NurseryHome)
+                                    controller.startNursery()
+                                } else {
+                                    nav.replaceTop(Route.NurseryPair)
+                                }
+                            },
+                            onBack = { nav.back() },
+                        )
                         Route.NurseryPair -> NurseryPairScreen(
                             controller,
                             onPaired = { _ ->

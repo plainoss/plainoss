@@ -119,9 +119,12 @@ interface SignalBackend {
  */
 class SignalApi(
     override val baseUrl: String,
-    private val client: HttpClient,
+    private val clientProvider: () -> HttpClient,
     private val clock: ServerClock,
 ) : SignalBackend {
+    constructor(baseUrl: String, client: HttpClient, clock: ServerClock) : this(baseUrl, { client }, clock)
+
+    private val client: HttpClient by lazy(clientProvider)
     init {
         if (!BuildConfig.DEBUG) {
             require(baseUrl.startsWith("https://")) { "Release server URL must use https://" }
@@ -260,7 +263,11 @@ private suspend fun HttpResponse.toError(): ApiException {
  * an upgrade that still completes is torn down at once instead of staying open with nobody reading it (the server
  * also refuses an upgrade signed before the device's live socket, should one arrive late).
  */
-class KtorWsFactory(private val client: HttpClient) : WsFactory {
+class KtorWsFactory(private val clientProvider: () -> HttpClient) : WsFactory {
+    constructor(client: HttpClient) : this({ client })
+
+    private val client: HttpClient by lazy(clientProvider)
+
     override fun connect(url: String, listener: WsListener): WsConnection = KtorWs(url, listener).also { it.start() }
 
     private inner class KtorWs(private val url: String, private val listener: WsListener) : WsConnection {

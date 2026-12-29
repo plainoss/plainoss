@@ -43,7 +43,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
 @main
 struct BabyMonitorApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @State private var model = AppModel()
+    @State private var model = AppModel.makeForLaunch()
 
     var body: some Scene {
         WindowGroup {

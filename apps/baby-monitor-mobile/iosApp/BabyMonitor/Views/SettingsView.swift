@@ -38,10 +38,9 @@ struct SettingsView: View {
                     Button(L10n.tr("done")) { dismiss() }
                 }
             }
-            .confirmationDialog(
+            .alert(
                 L10n.tr("set_unpair_nursery"),
-                isPresented: $showUnpairAllConfirm,
-                titleVisibility: .visible
+                isPresented: $showUnpairAllConfirm
             ) {
                 Button(L10n.tr("set_unpair_nursery"), role: .destructive) {
                     if isParent {
@@ -55,7 +54,7 @@ struct SettingsView: View {
             } message: {
                 Text(L10n.tr("set_unpair_confirm"))
             }
-            .confirmationDialog(
+            .alert(
                 L10n.tr("set_unpair_short"),
                 isPresented: Binding(
                     get: { pendingUnpairBabyPhone != nil || pendingUnpairParentIndex != nil },
@@ -65,14 +64,19 @@ struct SettingsView: View {
                             pendingUnpairParentIndex = nil
                         }
                     }
-                ),
-                titleVisibility: .visible
+                )
             ) {
                 Button(L10n.tr("set_unpair_short"), role: .destructive) {
                     if let target = pendingUnpairBabyPhone {
                         model.removeBabyPhone(roomId: target.roomId)
+                        if model.babyPhones.isEmpty {
+                            dismiss()
+                        }
                     } else if let index = pendingUnpairParentIndex {
                         model.unpairParentPhone(at: index)
+                        if model.pairedParentNames.isEmpty {
+                            dismiss()
+                        }
                     }
                     pendingUnpairBabyPhone = nil
                     pendingUnpairParentIndex = nil

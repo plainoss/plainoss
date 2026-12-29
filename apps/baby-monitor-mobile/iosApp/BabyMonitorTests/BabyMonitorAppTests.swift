@@ -57,6 +57,24 @@ final class BabyMonitorAppTests: XCTestCase {
         XCTAssertEqual(model.sessionState, .quiet)
     }
 
+    func testParentMediaControlsGatedUntilMonitoringStarts() {
+        let model = AppModel(preview: true)
+        model.role = .parent
+        model.isMonitoring = false
+        model.setVideo(enabled: true)
+        model.setTalking(enabled: true)
+        XCTAssertFalse(model.isVideoActive)
+        XCTAssertFalse(model.isTalking)
+
+        model.isMonitoring = true
+        model.setVideo(enabled: true)
+        model.setTalking(enabled: true)
+        XCTAssertTrue(model.isVideoActive)
+        XCTAssertTrue(model.isTalking)
+        model.setTalking(enabled: false)
+        XCTAssertFalse(model.isTalking)
+    }
+
     func testLegacyAppSettingsDefaultsNightModeToAuto() throws {
         let json = #"{"alertMode":"CRYING","gentleChime":false,"linkAlarmEnabled":true,"lowBatteryAlert":true,"hearEverything":false,"nightLightOn":false,"dimNurseryScreen":true}"#
         let decoded = try JSONDecoder().decode(AppSettings.self, from: Data(json.utf8))

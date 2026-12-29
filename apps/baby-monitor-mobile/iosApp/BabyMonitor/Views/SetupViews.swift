@@ -187,10 +187,12 @@ struct ParentApprovalCard: View {
                 Text(L10n.tr("approve_title", displayName))
                     .font(.headline)
                     .foregroundStyle(BabyPalette.fg)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Text(L10n.tr("approve_body"))
                 .font(.subheadline)
                 .foregroundStyle(BabyPalette.muted)
+                .fixedSize(horizontal: false, vertical: true)
             Text(spacedCheck)
                 .font(.system(size: 36, weight: .bold, design: .monospaced))
                 .tracking(4)
@@ -202,6 +204,7 @@ struct ParentApprovalCard: View {
             Text(L10n.tr("approve_check", spacedCheck))
                 .font(.subheadline)
                 .foregroundStyle(BabyPalette.fg)
+                .fixedSize(horizontal: false, vertical: true)
             if let viaCode {
                 Text(L10n.tr(viaCode ? "approve_via_code" : "approve_via_qr"))
                     .font(.caption)
@@ -253,6 +256,8 @@ struct WaitingForApprovalContent: View {
             Button(L10n.tr("cancel"), action: onCancel)
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(BabyPalette.muted)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
                 .padding(.top, 4)
         }
         .padding(24)
@@ -288,103 +293,129 @@ struct NurserySetupView: View {
     var body: some View {
         ZStack {
             BabyPalette.bg.ignoresSafeArea()
-            VStack(alignment: .leading, spacing: 18) {
-                Button {
-                    model.returnToRoleChoice()
-                } label: {
-                    Image(systemName: "chevron.left")
-                        .font(.headline)
-                        .foregroundStyle(BabyPalette.fg)
-                        .frame(width: 44, height: 44)
-                        .plainGlassPill(interactive: true, fallbackFill: BabyPalette.surface)
-                }
-                .accessibilityLabel(L10n.tr("back"))
+            GeometryReader { geo in
+                ScrollView(showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 18) {
+                        Button {
+                            model.returnToRoleChoice()
+                        } label: {
+                            Image(systemName: "chevron.backward")
+                                .font(.headline)
+                                .foregroundStyle(BabyPalette.fg)
+                                .frame(width: 44, height: 44)
+                                .plainGlassPill(interactive: true, fallbackFill: BabyPalette.surface)
+                        }
+                        .accessibilityLabel(L10n.tr("back"))
 
-                Spacer()
+                        Spacer(minLength: 8)
 
-                if let step = currentStep {
-                    ZStack {
-                        RoundedRectangle(cornerRadius: 28, style: .continuous)
-                            .fill(BabyPalette.surface)
-                            .frame(width: 88, height: 88)
-                        Image(systemName: step.icon)
-                            .font(.system(size: 38, weight: .semibold))
-                            .foregroundStyle(BabyPalette.accent)
-                    }
-                    Text(L10n.tr(step.titleKey))
-                        .font(.largeTitle.weight(.bold))
-                        .foregroundStyle(BabyPalette.fg)
-                    Text(L10n.tr(step.bodyKey))
-                        .font(.body)
-                        .foregroundStyle(BabyPalette.muted)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if denied && !canRetry {
-                        Text(L10n.tr("perm_denied"))
-                            .font(.subheadline)
-                            .foregroundStyle(BabyPalette.warn)
-                    }
+                        if let step = currentStep {
+                            ZStack {
+                                RoundedRectangle(cornerRadius: 28, style: .continuous)
+                                    .fill(BabyPalette.surface)
+                                    .frame(width: 88, height: 88)
+                                Image(systemName: step.icon)
+                                    .font(.system(size: 38, weight: .semibold))
+                                    .foregroundStyle(BabyPalette.accent)
+                            }
+                            Text(L10n.tr(step.titleKey))
+                                .font(.largeTitle.weight(.bold))
+                                .foregroundStyle(BabyPalette.fg)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Text(L10n.tr(step.bodyKey))
+                                .font(.body)
+                                .foregroundStyle(BabyPalette.muted)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if denied && !canRetry {
+                                Text(L10n.tr("perm_denied"))
+                                    .font(.subheadline)
+                                    .foregroundStyle(BabyPalette.warn)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
 
-                    Spacer()
+                            Spacer(minLength: 12)
 
-                    VStack(spacing: 10) {
-                        if denied {
-                            if canRetry {
-                                PrimarySetupButton(title: L10n.tr("pair_retry")) {
-                                    Task { await requestCurrentStep(step) }
+                            VStack(spacing: 10) {
+                                if denied {
+                                    if canRetry {
+                                        PrimarySetupButton(title: L10n.tr("pair_retry")) {
+                                            Task { await requestCurrentStep(step) }
+                                        }
+                                        SecondarySetupButton(title: L10n.tr("perm_open_settings")) {
+                                            IosPermissions.shared.openAppSettings()
+                                        }
+                                    } else {
+                                        PrimarySetupButton(title: L10n.tr("perm_open_settings")) {
+                                            IosPermissions.shared.openAppSettings()
+                                        }
+                                        SecondarySetupButton(title: L10n.tr("pair_retry")) {
+                                            Task { await requestCurrentStep(step) }
+                                        }
+                                    }
+                                } else {
+                                    PrimarySetupButton(title: L10n.tr("perm_allow")) {
+                                        Task { await requestCurrentStep(step) }
+                                    }
                                 }
-                                SecondarySetupButton(title: L10n.tr("perm_open_settings")) {
-                                    IosPermissions.shared.openAppSettings()
-                                }
-                            } else {
-                                PrimarySetupButton(title: L10n.tr("perm_open_settings")) {
-                                    IosPermissions.shared.openAppSettings()
-                                }
-                                SecondarySetupButton(title: L10n.tr("pair_retry")) {
-                                    Task { await requestCurrentStep(step) }
+                                if !step.required {
+                                    SecondarySetupButton(title: L10n.tr("perm_skip")) {
+                                        advance()
+                                    }
                                 }
                             }
                         } else {
-                            PrimarySetupButton(title: L10n.tr("perm_allow")) {
-                                Task { await requestCurrentStep(step) }
-                            }
-                        }
-                        if !step.required {
-                            SecondarySetupButton(title: L10n.tr("perm_skip")) {
-                                advance()
-                            }
+                            Spacer()
                         }
                     }
-                } else {
-                    Spacer()
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 20)
+                    .frame(maxWidth: 540)
+                    .frame(minHeight: geo.size.height)
+                    .frame(maxWidth: .infinity)
                 }
             }
-            .padding(.horizontal, 24)
-            .padding(.vertical, 20)
-            .frame(maxWidth: 540)
-            .frame(maxWidth: .infinity)
         }
         .onAppear {
-            guard !initialized else { return }
-            initialized = true
-            let all: [PermStep] = [
-                PermStep(
-                    id: .microphone,
-                    icon: "mic.fill",
-                    titleKey: "perm_mic_title",
-                    bodyKey: "perm_mic_body",
-                    required: true
-                ),
-            ]
-            steps = all.filter { !IosPermissions.shared.has($0.id) }
-            if steps.isEmpty {
-                model.setupStep = .nurseryPair
+            if !initialized {
+                initialized = true
+                let all: [PermStep] = [
+                    PermStep(
+                        id: .microphone,
+                        icon: "mic.fill",
+                        titleKey: "perm_mic_title",
+                        bodyKey: "perm_mic_body",
+                        required: true
+                    ),
+                ]
+                steps = all.filter { !IosPermissions.shared.has($0.id) }
+                if steps.isEmpty {
+                    if model.hasPairedNursery {
+                        model.setupStep = nil
+                        model.startListening()
+                    } else {
+                        model.setupStep = .nurseryPair
+                    }
+                    return
+                }
             }
+            refreshCurrentStepPermission()
         }
         .onChange(of: scenePhase) { _, newPhase in
-            guard newPhase == .active, let step = currentStep else { return }
-            if IosPermissions.shared.has(step.id) {
-                advance()
-            }
+            guard newPhase == .active else { return }
+            refreshCurrentStepPermission()
+        }
+    }
+
+    private func refreshCurrentStepPermission() {
+        guard let step = currentStep else { return }
+        if IosPermissions.shared.has(step.id) {
+            advance()
+            return
+        }
+        let askable = IosPermissions.shared.canAskAgain(step.id)
+        canRetry = askable
+        if !askable {
+            denied = true
         }
     }
 
@@ -407,7 +438,12 @@ struct NurserySetupView: View {
         canRetry = true
         index += 1
         if index >= steps.count {
-            model.setupStep = .nurseryPair
+            if model.hasPairedNursery {
+                model.setupStep = nil
+                model.startListening()
+            } else {
+                model.setupStep = .nurseryPair
+            }
         }
     }
 }
@@ -464,6 +500,8 @@ struct NurseryPairContent: View {
                     Button(L10n.tr("back"), action: onBack)
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(BabyPalette.muted)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
             } else {
                 ScrollView(showsIndicators: false) {
@@ -525,7 +563,8 @@ struct NurseryPairContent: View {
                                 }
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(BabyPalette.accent)
-                                .frame(maxWidth: .infinity)
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                                .contentShape(Rectangle())
                                 .padding(.top, 4)
                             } else if model.isCodeLoading {
                                 Text(L10n.tr("pair_preparing"))
@@ -543,6 +582,8 @@ struct NurseryPairContent: View {
                                     }
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundStyle(BabyPalette.accent)
+                                    .frame(minWidth: 44, minHeight: 44)
+                                    .contentShape(Rectangle())
                                 }
                                 .frame(maxWidth: .infinity)
                             } else {
@@ -560,6 +601,8 @@ struct NurseryPairContent: View {
                                     }
                                     .font(.subheadline.weight(.medium))
                                     .foregroundStyle(BabyPalette.muted)
+                                    .frame(minWidth: 44, minHeight: 44)
+                                    .contentShape(Rectangle())
                                     .padding(.top, 2)
                                 }
                                 .frame(maxWidth: .infinity)
@@ -581,8 +624,9 @@ struct NurseryPairContent: View {
                     Button(L10n.tr("back"), action: onBack)
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(BabyPalette.muted)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 6)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(Rectangle())
+                        .padding(.vertical, 4)
                 }
             }
         }
@@ -658,6 +702,7 @@ struct ParentScanContent: View {
                             .font(.subheadline)
                             .foregroundStyle(BabyPalette.fg)
                             .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
                         if !askedCamera && canRetry {
                             PrimarySetupButton(title: L10n.tr("perm_allow")) {
                                 askCamera()
@@ -671,9 +716,14 @@ struct ParentScanContent: View {
                             }
                             .font(.subheadline)
                             .foregroundStyle(BabyPalette.muted)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
                         } else {
                             PrimarySetupButton(title: L10n.tr("perm_open_settings")) {
                                 IosPermissions.shared.openAppSettings()
+                            }
+                            SecondarySetupButton(title: L10n.tr("pair_retry")) {
+                                askCamera()
                             }
                         }
                     }
@@ -697,8 +747,8 @@ struct ParentScanContent: View {
                 Button(L10n.tr("back"), action: onBack)
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(BabyPalette.muted)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 4)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
             }
         }
         .onAppear {
@@ -849,15 +899,15 @@ struct ParentCodeContent: View {
             Button(L10n.tr("code_scan_instead"), action: onScanInstead)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(BabyPalette.accent)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 4)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
 
             if let onBack {
                 Button(L10n.tr("back"), action: onBack)
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(BabyPalette.muted)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 4)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
             }
         }
         .onAppear {

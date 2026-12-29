@@ -492,6 +492,11 @@ class ParentEngine(
         _ui.update { it.copy(snoozedUntil = now + duration, alert = it.alert?.copy(acknowledged = true)) }
     }
 
+    fun cancelSnooze() {
+        snoozedUntilAt = 0L
+        _ui.update { it.copy(snoozedUntil = 0L) }
+    }
+
     fun setMode(mode: ListenMode) {
         // Choosing the mode that is already on changes nothing (stopping an alert's sound is [stopAlertSound]).
         if (mode == _ui.value.mode) return

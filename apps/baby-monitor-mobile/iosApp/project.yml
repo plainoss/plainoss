@@ -113,17 +113,33 @@ targets:
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/BabyMonitor.app/BabyMonitor"
         BUNDLE_LOADER: "$(TEST_HOST)"
 
+  BabyMonitorUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: BabyMonitorUITests
+    dependencies:
+      - target: BabyMonitor
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.plainoss.babymonitor.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: BabyMonitor
+        CODE_SIGNING_ALLOWED: "NO"
+
 schemes:
   BabyMonitor:
     build:
       targets:
         BabyMonitor: all
         BabyMonitorTests: [test]
+        BabyMonitorUITests: [test]
     run:
       config: Debug
     test:
       config: Debug
       targets:
         - BabyMonitorTests
+        - BabyMonitorUITests
     archive:
       config: Release

@@ -262,7 +262,7 @@ fun ParentSessionScreen(
             if (renameBannerRoomId != null) {
                 RenameBabyBanner(controller = controller, roomId = renameBannerRoomId, onDismiss = onDismissRenameBanner)
             }
-            Banners(ui)
+            Banners(ui, now, engine::cancelSnooze)
             // The one flexible area: the screen never scrolls, the baby (or the video) takes the room that's left.
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 if (ui.watching) {
@@ -406,7 +406,18 @@ fun RenameBabyBanner(controller: AppController, roomId: String, onDismiss: () ->
 }
 
 @Composable
-private fun Banners(ui: ParentUi) {
+private fun Banners(ui: ParentUi, now: Long, onCancelSnooze: () -> Unit) {
+    if (ui.conn == ParentConn.Monitoring && now < ui.snoozedUntil) {
+        Row(
+            Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(Bm.c.warn.copy(alpha = 0.14f)).padding(horizontal = 14.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(Modifier.size(8.dp).clip(CircleShape).background(Bm.c.warn))
+            Text(stringResource(R.string.ntf_paused_until, formatTimeOfDay(ui.snoozedUntil)), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Bm.c.fg)
+            TextLink(stringResource(R.string.cancel), onCancelSnooze, color = Bm.c.accent)
+        }
+    }
     when (ui.nurseryProblem) {
         NurseryProblem.MICROPHONE -> Banner(stringResource(R.string.problem_mic) + " · " + stringResource(R.string.problem_mic_body), Bm.c.alert)
         NurseryProblem.DETECTION -> Banner(stringResource(R.string.problem_detection) + " · " + stringResource(R.string.problem_detection_body), Bm.c.alert)
@@ -783,11 +794,13 @@ private fun AlertOverlay(baby: String, ui: ParentUi, now: Long, views: PlatformV
                 Spacer(Modifier.height(8.dp))
                 BabyIllustration(SessionState.ALERT, ui.level, Modifier.size(220.dp))
             }
-            val title = if (alert.test) stringResource(R.string.alert_test) else when (alert.mode) {
+            val rawTitle = if (alert.test) stringResource(R.string.alert_test) else when (alert.mode) {
                 AlertMode.CRYING -> stringResource(R.string.alert_crying, baby)
                 AlertMode.BABY_SOUNDS -> stringResource(R.string.alert_baby, baby)
                 AlertMode.ANY_SOUND -> stringResource(R.string.alert_sound)
             }
+            val locale = androidx.compose.ui.platform.LocalLocale.current.platformLocale
+            val title = rawTitle.replaceFirstChar { if (it.isLowerCase()) it.titlecase(locale) else it.toString() }
             Text(title, style = MaterialTheme.typography.headlineLarge, color = c.fg, textAlign = TextAlign.Center)
             Text(stringResource(R.string.alert_for, formatClock(now - alert.startedAt)), style = MaterialTheme.typography.bodyMedium, color = c.muted, textAlign = TextAlign.Center)
             Spacer(Modifier.weight(1f))

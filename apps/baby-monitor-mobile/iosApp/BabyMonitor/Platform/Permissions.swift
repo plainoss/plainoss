@@ -15,12 +15,36 @@ final class IosPermissions {
 
     private(set) var notificationsAllowed = false
     private(set) var notificationAuthorizationStatus: UNAuthorizationStatus = .notDetermined
+#if DEBUG
+    private let isUiTest = ProcessInfo.processInfo.arguments.contains("--uitest")
+    private var uiTestGrants: Set<AppPermission> = []
+    private var uiTestDenied: Set<AppPermission> = []
+#endif
 
     init() {
+#if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        if args.contains("--uitest-mic-granted") { uiTestGrants.insert(.microphone) }
+        if args.contains("--uitest-camera-granted") { uiTestGrants.insert(.camera) }
+        if args.contains("--uitest-mic-denied") { uiTestDenied.insert(.microphone) }
+        if args.contains("--uitest-camera-denied") { uiTestDenied.insert(.camera) }
+        if !isUiTest {
+            refreshNotifications()
+        }
+#else
         refreshNotifications()
+#endif
     }
 
     func refreshNotifications(_ completion: (@Sendable (Bool) -> Void)? = nil) {
+#if DEBUG
+        if isUiTest {
+            let allowed = uiTestGrants.contains(.notifications)
+            notificationsAllowed = allowed
+            completion?(allowed)
+            return
+        }
+#endif
         UNUserNotificationCenter.current().getNotificationSettings { settings in
             let status = settings.authorizationStatus
             let allowed = status == .authorized
@@ -35,6 +59,11 @@ final class IosPermissions {
     }
 
     func has(_ permission: AppPermission) -> Bool {
+#if DEBUG
+        if isUiTest {
+            return uiTestGrants.contains(permission)
+        }
+#endif
         switch permission {
         case .microphone:
             return Self.microphoneGranted
@@ -46,6 +75,19 @@ final class IosPermissions {
     }
 
     func request(_ permission: AppPermission) async -> Bool {
+#if DEBUG
+        if isUiTest {
+            if uiTestDenied.contains(permission) {
+                return false
+            }
+            uiTestGrants.insert(permission)
+            if permission == .notifications {
+                notificationsAllowed = true
+                notificationAuthorizationStatus = .authorized
+            }
+            return true
+        }
+#endif
         switch permission {
         case .microphone:
             return await withCheckedContinuation { continuation in
@@ -68,6 +110,11 @@ final class IosPermissions {
     }
 
     func canAskAgain(_ permission: AppPermission) -> Bool {
+#if DEBUG
+        if isUiTest {
+            return !uiTestGrants.contains(permission) && !uiTestDenied.contains(permission)
+        }
+#endif
         switch permission {
         case .microphone:
             return AVAudioApplication.shared.recordPermission == .undetermined

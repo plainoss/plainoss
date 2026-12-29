@@ -224,6 +224,9 @@ fun NurserySessionScreen(
                             ActionTile(BmIcon.CAMERA, stringResource(R.string.camera_check), false, Modifier.weight(1f), onClick = {
                                 cameraCheck = true
                             })
+                            ActionTile(BmIcon.MOON, stringResource(R.string.dim_screen), false, Modifier.weight(1f), onClick = {
+                                wokeAt = device.nowMs() - WAKE_MS - 1L
+                            })
                         }
                         FlowRow(
                             Modifier.fillMaxWidth(),

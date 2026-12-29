@@ -10,4 +10,11 @@ enum L10n {
         let format = tr(key)
         return String(format: format, locale: .current, arguments: args)
     }
+
+    static func sentence(_ key: String, _ args: CVarArg...) -> String {
+        let format = tr(key)
+        let rendered = String(format: format, locale: .current, arguments: args)
+        guard let first = rendered.first else { return rendered }
+        return String(first).localizedUppercase + rendered.dropFirst()
+    }
 }

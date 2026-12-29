@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,6 +35,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -44,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -52,6 +56,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.plainoss.tuner.R
@@ -136,6 +142,7 @@ internal fun ReferenceScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun SettingsScreen(
     settings: TunerSettings,
@@ -157,7 +164,10 @@ internal fun SettingsScreen(
                             onAction(TunerUiAction.SetA4(settings.a4 + 1))
                         }
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         listOf(432, 440, 442).forEach { hz ->
                             val isSelected = settings.a4 == hz
                             Row(
@@ -205,7 +215,7 @@ internal fun SettingsScreen(
                     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                         labels.forEachIndexed { i, (v, label) ->
                             SegmentedButton(settings.toleranceCents == v, { onAction(TunerUiAction.SetTolerance(v)) }, SegmentedButtonDefaults.itemShape(i, labels.size), icon = {}) {
-                                Text(label)
+                                Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }
@@ -287,7 +297,7 @@ private fun <T> Choice(value: T, options: List<Pair<T, Int>>, onPick: (T) -> Uni
     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
         options.forEachIndexed { i, (v, labelRes) ->
             SegmentedButton(value == v, { onPick(v) }, SegmentedButtonDefaults.itemShape(i, options.size), icon = {}) {
-                Text(stringResource(labelRes), fontSize = 12.sp, maxLines = 1)
+                Text(stringResource(labelRes), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -354,7 +364,9 @@ internal fun CustomTuningScreen(
                         StepButton(TunerIcons.Remove, stringResource(R.string.custom_lower, number), midi > TunerDisplayMath.MIN_NOTE) {
                             notes = notes.toMutableList().also { it[i] = midi - 1 }
                         }
-                        Text(naming.name(midi), fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold, color = c.onSurface, textAlign = TextAlign.Center, modifier = Modifier.widthIn(min = 48.dp))
+                        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                            Text(naming.name(midi), fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold, color = c.onSurface, textAlign = TextAlign.Center, modifier = Modifier.widthIn(min = 48.dp))
+                        }
                         StepButton(TunerIcons.Add, stringResource(R.string.custom_raise, number), midi < TunerDisplayMath.MAX_NOTE) {
                             notes = notes.toMutableList().also { it[i] = midi + 1 }
                         }

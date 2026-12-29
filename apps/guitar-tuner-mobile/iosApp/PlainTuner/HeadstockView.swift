@@ -247,6 +247,7 @@ private struct ThreePlusThreeHeadstock: View {
 
         if expanded {
             RackPegCard(
+                index: index,
                 noteName: noteName,
                 hzText: hzText,
                 number: number,
@@ -268,11 +269,13 @@ private struct ThreePlusThreeHeadstock: View {
                 onSelect: { onSelect(index) },
                 onPlay: { onPlay(index) }
             )
+            .accessibilityIdentifier("headstock.peg.\(index)")
         }
     }
 }
 
 private struct RackPegCard: View {
+    let index: Int
     let noteName: String
     let hzText: String
     let number: Int
@@ -336,6 +339,7 @@ private struct RackPegCard: View {
         .accessibilityLabel(label)
         .accessibilityAddTraits(isActive ? [.isButton, .isSelected] : [.isButton])
         .accessibilityAction(named: TunerStrings.localized("play_tone"), onPlay)
+        .accessibilityIdentifier("headstock.peg.\(index)")
         .overlay(alignment: .topTrailing) {
             Button(action: onPlay) {
                 Image(systemName: "speaker.wave.2")
@@ -349,11 +353,13 @@ private struct RackPegCard: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("\(TunerStrings.localized("play_tone")): \(noteName)")
+            .accessibilityIdentifier("headstock.peg.play.\(index)")
         }
     }
 }
 
 private struct RackStringRowCard: View {
+    let index: Int
     let noteName: String
     let hzText: String
     let number: Int
@@ -408,6 +414,7 @@ private struct RackStringRowCard: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("\(TunerStrings.localized("play_tone")): \(noteName)")
+            .accessibilityIdentifier("headstock.peg.play.\(index)")
         }
         .padding(.horizontal, 14)
         .frame(maxWidth: .infinity, minHeight: 56, maxHeight: 132)
@@ -515,6 +522,7 @@ private struct PegRowHeadstock: View {
                     let isActive = active == idx
 
                     RackStringRowCard(
+                        index: idx,
                         noteName: noteName,
                         hzText: hzText,
                         number: number,
@@ -541,6 +549,7 @@ private struct PegRowHeadstock: View {
                                 let isActive = active == idx
 
                                 RackPegCard(
+                                    index: idx,
                                     noteName: noteName,
                                     hzText: hzText,
                                     number: number,
@@ -569,6 +578,7 @@ private struct PegRowHeadstock: View {
                         let isActive = active == idx
 
                         RackPegCard(
+                            index: idx,
                             noteName: noteName,
                             hzText: hzText,
                             number: number,
@@ -634,6 +644,7 @@ private struct PegRowHeadstock: View {
                             .accessibilityLabel(TunerStrings.stringA11y(number: number, noteName: noteName, done: isDone))
                             .accessibilityAddTraits(isActive ? [.isButton, .isSelected] : [.isButton])
                             .accessibilityAction(named: TunerStrings.localized("play_tone")) { onPlay(idx) }
+                            .accessibilityIdentifier("headstock.peg.\(idx)")
                         }
                     }
                     .frame(minWidth: geo.size.width)

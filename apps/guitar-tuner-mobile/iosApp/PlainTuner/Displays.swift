@@ -495,6 +495,7 @@ struct DialCanvas: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(model.description)
         .accessibilityAddTraits(.updatesFrequently)
+        .accessibilityIdentifier("display.dial")
     }
 
     private var panoramicDialBody: some View {
@@ -666,6 +667,7 @@ struct StrobeCanvas: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(model.description)
         .accessibilityAddTraits(.updatesFrequently)
+        .accessibilityIdentifier("display.strobe")
     }
 }
 
@@ -749,6 +751,7 @@ struct FieldCanvas: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(model.description)
         .accessibilityAddTraits(.updatesFrequently)
+        .accessibilityIdentifier("display.field")
     }
 }
 
@@ -801,6 +804,7 @@ struct TraceCanvas: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(model.description)
         .accessibilityAddTraits(.updatesFrequently)
+        .accessibilityIdentifier("display.trace")
     }
 }
 

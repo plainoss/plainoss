@@ -397,8 +397,11 @@ final class TunerStore {
     }
 
     func navigateBack() {
-        if screen == .reference {
+        switch screen {
+        case .reference, .customTuning:
             stopTone()
+        case .tuner, .settings:
+            break
         }
         if screen != .tuner {
             screen = .tuner
@@ -408,6 +411,27 @@ final class TunerStore {
     /// Test hook allowing deterministic reading injection without hardware audio capture.
     func injectReadingForTesting(_ reading: PitchReading, at timeMs: Int64) {
         receiveReading(reading, at: timeMs)
+    }
+
+    /// Test hook allowing deterministic unavailable-mic banner verification in UI tests.
+    func setProblemForTesting(_ newProblem: InputProblem) {
+        if problem != newProblem {
+            problem = newProblem
+        }
+    }
+
+    /// Test hook allowing deterministic progress seeding in UI tests.
+    func seedReadingAndProgressForTesting(_ reading: TunerReading, done: [Bool], selected: Int, history: [Float]) {
+        self.done = done
+        self.selected = selected
+        self.lockCount = done.filter { $0 }.count
+        self.activeStringIndex = TunerDisplayMath.activeStringIndex(
+            reading: reading,
+            mode: settings.mode,
+            selected: selected
+        )
+        self.live.reading = reading
+        self.live.history = history
     }
 
     // MARK: - Internal Helpers

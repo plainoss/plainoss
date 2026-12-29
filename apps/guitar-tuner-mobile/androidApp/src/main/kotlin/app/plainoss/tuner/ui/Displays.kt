@@ -58,6 +58,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.LayoutDirection
@@ -201,14 +202,18 @@ fun DialDisplay(m: DisplayModel, modifier: Modifier = Modifier) {
     } else {
         animateFloatAsState(target, spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow), label = "needle").value
     }
-    val labelStyle = remember(c.muted) { TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = c.muted) }
-    val accidentalStyle = remember(c.muted) { TextStyle(fontFamily = FontFamily.Monospace, fontSize = 16.sp, color = c.muted) }
+    val labelStyle = remember(c.muted) {
+        TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = c.muted, textDirection = TextDirection.Ltr)
+    }
+    val accidentalStyle = remember(c.muted) {
+        TextStyle(fontFamily = FontFamily.Monospace, fontSize = 16.sp, color = c.muted, textDirection = TextDirection.Ltr)
+    }
     val measurer = rememberTextMeasurer()
     val labelLayouts = remember(measurer, labelStyle) {
-        DIAL_LABELS.map { (cents, text) -> cents to measurer.measure(text, labelStyle) }
+        DIAL_LABELS.map { (cents, text) -> cents to measurer.measure(text, labelStyle, layoutDirection = LayoutDirection.Ltr) }
     }
     val accidentalLayouts = remember(measurer, accidentalStyle) {
-        DIAL_ACCIDENTALS.map { (side, text) -> side to measurer.measure(text, accidentalStyle) }
+        DIAL_ACCIDENTALS.map { (side, text) -> side to measurer.measure(text, accidentalStyle, layoutDirection = LayoutDirection.Ltr) }
     }
     Column(modifier.describe(m), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         LtrContent { NoteReadout(m.reading, m.naming, color, size = if (m.compact) 64f else 96f) }
@@ -464,10 +469,12 @@ fun TraceDisplay(m: DisplayModel, modifier: Modifier = Modifier) {
     val c = LocalTunerColors.current
     val reducedMotion = rememberReducedMotion()
     val color = animatedStateColor(m.reading.state, reducedMotion)
-    val labelStyle = remember(c.muted) { TextStyle(fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = c.muted) }
+    val labelStyle = remember(c.muted) {
+        TextStyle(fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = c.muted, textDirection = TextDirection.Ltr)
+    }
     val measurer = rememberTextMeasurer()
     val gridLayouts = remember(measurer, labelStyle) {
-        TRACE_GRID_LABELS.map { measurer.measure(it, labelStyle) }
+        TRACE_GRID_LABELS.map { measurer.measure(it, labelStyle, layoutDirection = LayoutDirection.Ltr) }
     }
     val tunedPath = remember { Path() }
     val flatPath = remember { Path() }

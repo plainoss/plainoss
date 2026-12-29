@@ -66,17 +66,31 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/PlainTuner.app/PlainTuner"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  PlainTunerUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: PlainTunerUITests
+    dependencies:
+      - target: PlainTuner
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.plainoss.tuner.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: PlainTuner
 schemes:
   PlainTuner:
     build:
       targets:
         PlainTuner: all
         PlainTunerTests: [test]
+        PlainTunerUITests: [test]
     run:
       config: Debug
     test:
       config: Debug
       targets:
         - PlainTunerTests
+        - PlainTunerUITests
     archive:
       config: Release

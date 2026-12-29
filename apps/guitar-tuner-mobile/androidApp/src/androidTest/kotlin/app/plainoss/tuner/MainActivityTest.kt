@@ -32,19 +32,22 @@ class MainActivityTest {
     @get:Rule(order = 1)
     val compose = createAndroidComposeRule<MainActivity>()
 
+    private val ctx get() = InstrumentationRegistry.getInstrumentation().targetContext
+
     private fun waitForTuner() {
-        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Auto")).fetchSemanticsNodes().isNotEmpty() }
+        val auto = ctx.getString(R.string.mode_auto)
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText(auto)).fetchSemanticsNodes().isNotEmpty() }
     }
 
     @Test
     fun opensTunerAndSettings() {
         waitForTuner()
-        compose.onNodeWithText("Manual").assertExists()
-        compose.onNodeWithContentDescription("Settings").performClick()
-        compose.onNodeWithText("Reference pitch").assertExists()
-        compose.onNodeWithContentDescription("Back").performClick()
-        compose.onNodeWithContentDescription("Reference tones").performClick()
-        compose.onNodeWithText("Tap a string to hear its note, then match it by ear.").assertExists()
+        compose.onNodeWithText(ctx.getString(R.string.mode_pick)).assertExists()
+        compose.onNodeWithContentDescription(ctx.getString(R.string.settings)).performClick()
+        compose.onNodeWithText(ctx.getString(R.string.set_a4)).assertExists()
+        compose.onNodeWithContentDescription(ctx.getString(R.string.back)).performClick()
+        compose.onNodeWithContentDescription(ctx.getString(R.string.ref_title)).performClick()
+        compose.onNodeWithText(ctx.getString(R.string.ref_body)).assertExists()
     }
 
     @Test

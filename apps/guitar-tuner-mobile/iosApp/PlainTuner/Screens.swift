@@ -37,6 +37,7 @@ struct ReferenceView: View {
     let onPlay: (Int) -> Void
     let showUseMic: Bool
     let onUseMic: () -> Void
+    var onStopTone: () -> Void = {}
 
     @Environment(\.tunerColors) private var colors
     @Environment(\.windowWidthClass) private var widthClass
@@ -78,6 +79,7 @@ struct ReferenceView: View {
                                 )
                                 .font(.system(size: 11, design: .monospaced))
                                 .foregroundStyle(colors.muted)
+                                .environment(\.layoutDirection, .leftToRight)
                             }
                             .frame(maxWidth: .infinity)
                             .frame(height: 92)
@@ -91,6 +93,7 @@ struct ReferenceView: View {
                             )
                         }
                         .buttonStyle(.plain)
+                        .accessibilityIdentifier("reference.string.\(idx)")
                     }
                 }
                 .padding(16)
@@ -101,10 +104,13 @@ struct ReferenceView: View {
                     Text(TunerStrings.localized("ref_use_mic"))
                         .fontWeight(.semibold)
                         .foregroundStyle(colors.tuned)
+                        .padding(.horizontal, 16)
                         .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.bottom, 16)
+                .accessibilityIdentifier("reference.useMic")
             }
         }
         .readableWidth()
@@ -112,6 +118,9 @@ struct ReferenceView: View {
         .background(colors.background.ignoresSafeArea())
         .navigationTitle(TunerStrings.localized("ref_title"))
         .navigationBarTitleDisplayMode(.inline)
+        .onDisappear {
+            onStopTone()
+        }
         .task(id: playing) {
             guard playing != nil else { return }
             try? await Task.sleep(for: .milliseconds(2500))
@@ -151,7 +160,7 @@ struct SettingsView: View {
                             onAction(.setA4(settings.a4 + 1))
                         }
                     }
-                    HStack(spacing: 8) {
+                    FlowHStack(spacing: 8, rowSpacing: 8) {
                         ForEach([432, 440, 442], id: \.self) { hz in
                             let selected = settings.a4 == hz
                             Button {
@@ -179,6 +188,7 @@ struct SettingsView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityAddTraits(selected ? [.isSelected] : [])
+                            .accessibilityIdentifier("settings.a4.\(hz)")
                         }
                     }
                 }
@@ -200,6 +210,7 @@ struct SettingsView: View {
                     .pickerStyle(.segmented)
                     .controlSize(.large)
                     .labelsHidden()
+                    .accessibilityIdentifier("settings.displayPicker")
                 }
 
                 let precisionTitle = TunerStrings.localized("set_precision")
@@ -310,6 +321,7 @@ struct SettingsView: View {
                     .pickerStyle(.segmented)
                     .controlSize(.large)
                     .labelsHidden()
+                    .accessibilityIdentifier("settings.themePicker")
                 }
 
                 Text(TunerStrings.localized("about"))
@@ -416,6 +428,7 @@ struct CustomTuningView: View {
                             let clean = TunerDisplayMath.sanitizeCustomTuningName(updated)
                             if clean != updated { name = clean }
                         }
+                        .accessibilityIdentifier("custom.nameField")
                 }
 
                 HStack {
@@ -487,6 +500,7 @@ struct CustomTuningView: View {
                     let id = "c" + String(UInt64.random(in: 1..<(1 << 40)), radix: 36)
                     onSave(Tuning(id: id, name: finalName, instrument: base.instrument, notes: notes, custom: true))
                 }
+                .accessibilityIdentifier("custom.saveButton")
             }
         }
     }

@@ -20,6 +20,7 @@
 		58B95FD11D92A43C5BA414E0 /* TunerCore in Frameworks */ = {isa = PBXBuildFile; productRef = 1484A5BE893B67B9D2825FFC /* TunerCore */; };
 		5C191A826E59C60F3BF15B7E /* UserDefaultsSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBC7243C81FD28B093054FFB /* UserDefaultsSettingsStore.swift */; };
 		6774D49CEAD016EA074838CC /* HeadstockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B417FF800D67C725570E2F2 /* HeadstockView.swift */; };
+		87C2FEB07363BDCC720EF8FA /* PlainTunerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 631DC0DC8F73EB2533EE83AD /* PlainTunerUITests.swift */; };
 		8B8F573B19068F183E779134 /* TunerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 919BBE2EAE49B71E6C73ED3D /* TunerStore.swift */; };
 		8ED6D38EB0DF79AD1A29185B /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 463413139ED0A4FE907972B5 /* InfoPlist.xcstrings */; };
 		902747CB4F27A6BB2C2AFAC1 /* TunerCore in Frameworks */ = {isa = PBXBuildFile; productRef = 11EE0B374BF366D63225B769 /* TunerCore */; };
@@ -29,10 +30,18 @@
 		E9E1E77F85CC5CCD42254626 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA9DEF74124BA21E65B7295 /* Theme.swift */; };
 		F692ACA99C4B65D8F65A050F /* PlainOssUI in Frameworks */ = {isa = PBXBuildFile; productRef = 8FFBB27EFE2ECBB1F9AF92DE /* PlainOssUI */; };
 		F9FF47B466DD14ED1855631D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3E75ADBE23601DE6549E39F3 /* Assets.xcassets */; };
+		FC73D2A2CDF6C00DB3103F28 /* UiTestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80193C79148D07A8D6E91F1 /* UiTestSupport.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		86033B4AE3747059492F64DD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EDE7698B91FC3CBD10600C16 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 94FE38E38B106C267E00F9C7;
+			remoteInfo = PlainTuner;
+		};
+		ABAB0EAC28CDB3C4B03FA410 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = EDE7698B91FC3CBD10600C16 /* Project object */;
 			proxyType = 1;
@@ -52,6 +61,7 @@
 		463413139ED0A4FE907972B5 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		4BA9DEF74124BA21E65B7295 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		61F1962552F8A695600F9AB5 /* IosAudioSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IosAudioSession.swift; sourceTree = "<group>"; };
+		631DC0DC8F73EB2533EE83AD /* PlainTunerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainTunerUITests.swift; sourceTree = "<group>"; };
 		6D0A4AA498694B9285707507 /* PlainTunerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainTunerTests.swift; sourceTree = "<group>"; };
 		6F5A99BE27922062A6B3FCA7 /* PlainTuner.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PlainTuner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		85E81B95326A92FA171C6CB8 /* Labels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Labels.swift; sourceTree = "<group>"; };
@@ -60,11 +70,13 @@
 		930F64D1F36D85E977B5467E /* TunerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerView.swift; sourceTree = "<group>"; };
 		9816A555171CA4BC178DA354 /* PlainTunerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PlainTunerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		98671A76F5D8FE340CFA38E6 /* Screens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens.swift; sourceTree = "<group>"; };
+		B4C4D488615E8254687A502D /* PlainTunerUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PlainTunerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BB817C6F96D6E3484EC71692 /* IosAudioInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IosAudioInput.swift; sourceTree = "<group>"; };
 		BBC7243C81FD28B093054FFB /* UserDefaultsSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultsSettingsStore.swift; sourceTree = "<group>"; };
 		C602B7C49F3321FAB2B2BCBB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		CAA1A4287886C5BCFF9F86F0 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		D46203D6C1A3EBA31401EF21 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		E80193C79148D07A8D6E91F1 /* UiTestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UiTestSupport.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -95,6 +107,7 @@
 				2A9757F36091C7A2E982F736 /* Packages */,
 				D74CFCD933068C0536E83B0A /* PlainTuner */,
 				0CA623C64FFABACA3B77921F /* PlainTunerTests */,
+				A26C6DFEB5AB17C7DF022571 /* PlainTunerUITests */,
 				A32E1C1458029B481A45D620 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -134,11 +147,20 @@
 			path = Data;
 			sourceTree = "<group>";
 		};
+		A26C6DFEB5AB17C7DF022571 /* PlainTunerUITests */ = {
+			isa = PBXGroup;
+			children = (
+				631DC0DC8F73EB2533EE83AD /* PlainTunerUITests.swift */,
+			);
+			path = PlainTunerUITests;
+			sourceTree = "<group>";
+		};
 		A32E1C1458029B481A45D620 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				6F5A99BE27922062A6B3FCA7 /* PlainTuner.app */,
 				9816A555171CA4BC178DA354 /* PlainTunerTests.xctest */,
+				B4C4D488615E8254687A502D /* PlainTunerUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -147,6 +169,7 @@
 			isa = PBXGroup;
 			children = (
 				919BBE2EAE49B71E6C73ED3D /* TunerStore.swift */,
+				E80193C79148D07A8D6E91F1 /* UiTestSupport.swift */,
 			);
 			path = State;
 			sourceTree = "<group>";
@@ -219,6 +242,24 @@
 			productReference = 6F5A99BE27922062A6B3FCA7 /* PlainTuner.app */;
 			productType = "com.apple.product-type.application";
 		};
+		B5AED061DD8F79E84149390D /* PlainTunerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C145D0368BF7FD1D5578559B /* Build configuration list for PBXNativeTarget "PlainTunerUITests" */;
+			buildPhases = (
+				4A7B8F3FFB43B09551BDC79A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				ADE3A94AEFB431487ED8C19F /* PBXTargetDependency */,
+			);
+			name = PlainTunerUITests;
+			packageProductDependencies = (
+			);
+			productName = PlainTunerUITests;
+			productReference = B4C4D488615E8254687A502D /* PlainTunerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -235,6 +276,11 @@
 					94FE38E38B106C267E00F9C7 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
+					};
+					B5AED061DD8F79E84149390D = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = 94FE38E38B106C267E00F9C7;
 					};
 				};
 			};
@@ -278,6 +324,7 @@
 			targets = (
 				94FE38E38B106C267E00F9C7 /* PlainTuner */,
 				66DF7BF009FBDAE694C58EB8 /* PlainTunerTests */,
+				B5AED061DD8F79E84149390D /* PlainTunerUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -321,7 +368,16 @@
 				E9E1E77F85CC5CCD42254626 /* Theme.swift in Sources */,
 				8B8F573B19068F183E779134 /* TunerStore.swift in Sources */,
 				5312774EF31B62291B24E7BC /* TunerView.swift in Sources */,
+				FC73D2A2CDF6C00DB3103F28 /* UiTestSupport.swift in Sources */,
 				5C191A826E59C60F3BF15B7E /* UserDefaultsSettingsStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4A7B8F3FFB43B09551BDC79A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				87C2FEB07363BDCC720EF8FA /* PlainTunerUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -333,9 +389,31 @@
 			target = 94FE38E38B106C267E00F9C7 /* PlainTuner */;
 			targetProxy = 86033B4AE3747059492F64DD /* PBXContainerItemProxy */;
 		};
+		ADE3A94AEFB431487ED8C19F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 94FE38E38B106C267E00F9C7 /* PlainTuner */;
+			targetProxy = ABAB0EAC28CDB3C4B03FA410 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		3C3F0BF2E18498A42063C61E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.tuner.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PlainTuner;
+			};
+			name = Debug;
+		};
 		49AFC4D8835668ACEC2AF366 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -422,6 +500,23 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
+		};
+		A2AC6B3CE1347938888B72A6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.plainoss.tuner.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PlainTuner;
+			};
+			name = Release;
 		};
 		B30CF634C380FF2A295C5137 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -551,6 +646,15 @@
 			buildConfigurations = (
 				CF71CAFE09A43A579C5935BB /* Debug */,
 				CB68FDD89CF0D2A8C5AD0BFE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C145D0368BF7FD1D5578559B /* Build configuration list for PBXNativeTarget "PlainTunerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3C3F0BF2E18498A42063C61E /* Debug */,
+				A2AC6B3CE1347938888B72A6 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

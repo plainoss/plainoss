@@ -35,6 +35,20 @@
                ReferencedContainer = "container:PlainTuner.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "B5AED061DD8F79E84149390D"
+               BuildableName = "PlainTunerUITests.xctest"
+               BlueprintName = "PlainTunerUITests"
+               ReferencedContainer = "container:PlainTuner.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -61,6 +75,17 @@
                BlueprintIdentifier = "66DF7BF009FBDAE694C58EB8"
                BuildableName = "PlainTunerTests.xctest"
                BlueprintName = "PlainTunerTests"
+               ReferencedContainer = "container:PlainTuner.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "B5AED061DD8F79E84149390D"
+               BuildableName = "PlainTunerUITests.xctest"
+               BlueprintName = "PlainTunerUITests"
                ReferencedContainer = "container:PlainTuner.xcodeproj">
             </BuildableReference>
          </TestableReference>

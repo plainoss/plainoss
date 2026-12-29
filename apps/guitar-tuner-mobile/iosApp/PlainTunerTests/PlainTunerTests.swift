@@ -859,4 +859,46 @@ final class PlainTunerTests: XCTestCase {
         XCTAssertLessThan(db, -35.0, "Calibrated built-in mic ambient floor must not clip/trigger noisyDb: \(db) dBFS")
         #endif
     }
+
+    @MainActor
+    func testNavigateBackFromCustomTuningStopsToneAndUiTestLaunchConfigParses() throws {
+        let suiteName = "app.plainoss.tuner.tests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let fakeTones = FakeTonePlayer()
+        let store = TunerStore(
+            audio: FakeAudioInput(),
+            tones: fakeTones,
+            settingsStore: UserDefaultsSettingsStore(defaults: defaults),
+            hapticOnLock: {}
+        )
+
+        store.navigate(to: .customTuning(.bass))
+        store.playNote(40)
+        let stopsBefore = fakeTones.stopCount
+        store.navigateBack()
+        XCTAssertEqual(store.state.screen, .tuner)
+        XCTAssertGreaterThan(fakeTones.stopCount, stopsBefore)
+
+        XCTAssertNil(UiTestLaunchConfig.parse(["PlainTuner"]))
+        let cfg = try XCTUnwrap(UiTestLaunchConfig.parse([
+            "PlainTuner",
+            "--uitest",
+            "--uitest-seeded",
+            "--uitest-style=strobe",
+            "--uitest-tuning=dropd",
+            "--uitest-theme=light",
+            "--uitest-a4=432",
+            "--uitest-cents=-4.5",
+            "--uitest-note-index=1",
+        ]))
+        XCTAssertEqual(cfg.micAccess, .granted)
+        XCTAssertEqual(cfg.seeded?.style, .strobe)
+        XCTAssertEqual(cfg.seeded?.tuningId, "dropd")
+        XCTAssertEqual(cfg.seeded?.theme, .light)
+        XCTAssertEqual(cfg.seeded?.a4, 432)
+        XCTAssertEqual(cfg.seeded?.cents, -4.5)
+        XCTAssertEqual(cfg.seeded?.targetIndex, 1)
+    }
 }

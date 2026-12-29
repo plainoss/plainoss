@@ -394,13 +394,15 @@ private fun TuningChip(tuning: Tuning, settings: TunerSettings, onClick: () -> U
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(tuningName(tuning), fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = c.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(
-            tuning.notes.joinToString(" ") { settings.naming.letter(NoteName.of(it).pitchClass) },
-            fontFamily = FontFamily.Monospace,
-            fontSize = 11.sp,
-            color = c.muted,
-            maxLines = 1,
-        )
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            Text(
+                tuning.notes.joinToString(" ") { settings.naming.letter(NoteName.of(it).pitchClass) },
+                fontFamily = FontFamily.Monospace,
+                fontSize = 11.sp,
+                color = c.muted,
+                maxLines = 1,
+            )
+        }
         Icon(TunerIcons.ExpandMore, null, tint = c.muted, modifier = Modifier.size(18.dp))
     }
 }
@@ -419,7 +421,7 @@ private fun ModeSwitch(mode: DetectMode, onChange: (DetectMode) -> Unit, modifie
                 onClick = { onChange(m) },
                 shape = SegmentedButtonDefaults.itemShape(i, labels.size),
                 icon = {},
-            ) { Text(label, fontSize = 13.sp, maxLines = 1) }
+            ) { Text(label, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         }
     }
 }
@@ -492,7 +494,9 @@ private fun TuningsSheet(
                                 verticalArrangement = Arrangement.Center,
                             ) {
                                 Text(tuningName(t), color = c.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                                Text(t.notes.joinToString(" ") { naming.letter(NoteName.of(it).pitchClass) }, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = c.muted)
+                                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                                    Text(t.notes.joinToString(" ") { naming.letter(NoteName.of(it).pitchClass) }, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = c.muted)
+                                }
                             }
                         }
                     }
@@ -563,7 +567,9 @@ private fun TuningRow(t: Tuning, selected: Boolean, naming: NoteNaming, onPick: 
     ) {
         Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
             Text(tuningName(t), color = c.onSurface, fontSize = 15.sp)
-            Text(t.notes.joinToString(" ") { naming.name(it) }, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = c.muted)
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Text(t.notes.joinToString(" ") { naming.name(it) }, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = c.muted)
+            }
         }
         if (onDelete != null) {
             val label = stringResource(R.string.delete_tuning, t.name)

@@ -6,11 +6,38 @@ import UIKit
 @main
 struct PlainTunerApp: App {
     @Environment(\.scenePhase) private var scenePhase
-    @State private var store = TunerStore()
+    @State private var store: TunerStore
     @State private var mic: MicAccess?
     @State private var requestInFlight = false
     @State private var refreshInFlight = false
     @State private var navPath: [TunerRoute] = []
+
+    private let uiTestConfig: UiTestLaunchConfig?
+
+    init() {
+        let config = UiTestLaunchConfig.current
+        self.uiTestConfig = config
+        if let config {
+            let testStore = TunerStore(
+                audio: StubAudioInput(),
+                tones: StubTonePlayer(),
+                settingsStore: UserDefaultsSettingsStore(defaults: UiTestLaunchConfig.makeEphemeralDefaults()),
+                hapticOnLock: {}
+            )
+            if config.initialProblem != .none {
+                testStore.setProblemForTesting(config.initialProblem)
+            }
+            if let seeded = config.seeded {
+                UiTestLaunchConfig.applySeededState(seeded, to: testStore)
+            }
+            _store = State(initialValue: testStore)
+            _mic = State(initialValue: config.micAccess)
+            _navPath = State(initialValue: testStore.screen == .tuner ? [] : [testStore.screen])
+        } else {
+            _store = State(initialValue: TunerStore())
+            _mic = State(initialValue: nil)
+        }
+    }
 
     var body: some Scene {
         let isForeground = scenePhase != .background
@@ -36,10 +63,13 @@ struct PlainTunerApp: App {
             .keepScreenOn(store.settings.keepScreenOn && isForeground)
             .preferredColorScheme(colorScheme(for: store.settings.theme))
             .task {
-                refreshMic()
-                syncListening(isForeground: isForeground)
+                if uiTestConfig == nil {
+                    refreshMic()
+                    syncListening(isForeground: isForeground)
+                }
             }
             .onChange(of: scenePhase) { _, phase in
+                if uiTestConfig != nil { return }
                 if phase == .background {
                     store.stopListening()
                     IosAudioSession.deactivate()
@@ -49,7 +79,9 @@ struct PlainTunerApp: App {
                 syncListening(isForeground: phase != .background)
             }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
-                refreshMic()
+                if uiTestConfig == nil {
+                    refreshMic()
+                }
             }
             .onChange(of: store.loaded) { _, _ in
                 syncListening(isForeground: isForeground)
@@ -134,6 +166,7 @@ struct PlainTunerApp: App {
     }
 
     private func syncListening(isForeground: Bool) {
+        if uiTestConfig != nil { return }
         let shouldListen = isForeground &&
             mic == .granted &&
             store.loaded &&
@@ -269,7 +302,8 @@ struct TunerRootView: View {
                                 naming: settings.naming,
                                 onPlay: { onAction(.playReference(index: $0)) },
                                 showUseMic: mic != .granted,
-                                onUseMic: { if mic == .blocked { onOpenSettings() } else { onRequestMic() } }
+                                onUseMic: { if mic == .blocked { onOpenSettings() } else { onRequestMic() } },
+                                onStopTone: { onAction(.stopTone) }
                             )
                         case .customTuning(let instrument):
                             let base = (tuning.instrument == instrument)

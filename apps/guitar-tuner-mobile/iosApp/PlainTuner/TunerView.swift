@@ -24,6 +24,7 @@ struct TunerView: View {
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(\.plainReduceMotion) private var plainReduceMotion
     @Environment(\.windowWidthClass) private var widthClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     @State private var sheetOpen = false
     @State private var showDone = false
@@ -107,7 +108,7 @@ struct TunerView: View {
                     .padding(.top, 8)
 
                 if widthClass == .compact && nonDefaultA4 {
-                    FlowHStack(horizontalSpacing: 8, verticalSpacing: 6) {
+                    FlowHStack(spacing: 8, rowSpacing: 6) {
                         if showListeningPill {
                             LiveListeningPillSlot(live: live)
                         }
@@ -132,6 +133,19 @@ struct TunerView: View {
                         actionTitle: TunerStrings.localized(blocked ? "mic_open_settings" : "mic_allow"),
                         onAction: blocked ? onOpenSettings : onRequestMic
                     )
+                }
+
+                if showDone {
+                    DoneBannerView(
+                        tuning: tuning,
+                        a4: settings.a4,
+                        onAgain: {
+                            showDone = false
+                            onAction(.tuneAgain)
+                        }
+                    )
+                    .padding(.top, 10)
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
                 }
 
                 GeometryReader { geo in
@@ -186,19 +200,6 @@ struct TunerView: View {
                 }
             }
             .padding(.horizontal, 12)
-
-            if showDone {
-                DoneBannerView(
-                    tuning: tuning,
-                    a4: settings.a4,
-                    onAgain: {
-                        showDone = false
-                        onAction(.tuneAgain)
-                    }
-                )
-                .padding(.top, 56)
-                .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
-            }
 
             if !sheetOpen, let deleted = undoDeleted {
                 VStack {
@@ -330,6 +331,7 @@ struct TunerView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(TunerStrings.localized("ref_title"))
+            .accessibilityIdentifier("tuner.referenceButton")
 
             Button {
                 onAction(.navigate(to: .settings))
@@ -342,6 +344,7 @@ struct TunerView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(TunerStrings.localized("settings"))
+            .accessibilityIdentifier("tuner.settingsButton")
         }
     }
 
@@ -539,6 +542,7 @@ private struct ModePickerView: View, Equatable {
         .pickerStyle(.segmented)
         .controlSize(.large)
         .labelsHidden()
+        .accessibilityIdentifier("tuner.modePicker")
     }
 }
 
@@ -563,6 +567,7 @@ private struct DisplayStylePickerView: View, Equatable {
         .pickerStyle(.segmented)
         .controlSize(.large)
         .labelsHidden()
+        .accessibilityIdentifier("tuner.stylePicker")
     }
 }
 
@@ -718,72 +723,7 @@ private struct A4BadgeView: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-    }
-}
-
-private struct FlowHStack: Layout {
-    var horizontalSpacing: CGFloat = 8
-    var verticalSpacing: CGFloat = 6
-
-    private struct Row {
-        var indices: [Int] = []
-        var sizes: [CGSize] = []
-        var width: CGFloat = 0
-        var height: CGFloat = 0
-    }
-
-    private func makeRows(maxWidth: CGFloat, subviews: Subviews) -> [Row] {
-        var rows: [Row] = []
-        var current = Row()
-        let itemProposal = ProposedViewSize(width: maxWidth.isFinite ? maxWidth : nil, height: nil)
-        for index in subviews.indices {
-            let size = subviews[index].sizeThatFits(itemProposal)
-            let nextWidth = current.indices.isEmpty
-                ? size.width
-                : current.width + horizontalSpacing + size.width
-            if !current.indices.isEmpty && maxWidth.isFinite && nextWidth > maxWidth {
-                rows.append(current)
-                current = Row()
-            }
-            if !current.indices.isEmpty {
-                current.width += horizontalSpacing
-            }
-            current.indices.append(index)
-            current.sizes.append(size)
-            current.width += size.width
-            current.height = max(current.height, size.height)
-        }
-        if !current.indices.isEmpty {
-            rows.append(current)
-        }
-        return rows
-    }
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let maxWidth = proposal.width ?? .infinity
-        let rows = makeRows(maxWidth: maxWidth, subviews: subviews)
-        let height = rows.reduce(CGFloat(0)) { $0 + $1.height }
-            + CGFloat(max(0, rows.count - 1)) * verticalSpacing
-        let width = proposal.width ?? rows.map(\.width).max() ?? 0
-        return CGSize(width: width, height: height)
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        let rows = makeRows(maxWidth: bounds.width, subviews: subviews)
-        var y = bounds.minY
-        for row in rows {
-            var x = bounds.minX
-            for (idx, size) in zip(row.indices, row.sizes) {
-                let centerY = y + row.height / 2
-                subviews[idx].place(
-                    at: CGPoint(x: x, y: centerY),
-                    anchor: .leading,
-                    proposal: ProposedViewSize(size)
-                )
-                x += size.width + horizontalSpacing
-            }
-            y += row.height + verticalSpacing
-        }
+        .accessibilityIdentifier("tuner.a4Badge")
     }
 }
 
@@ -815,6 +755,8 @@ private struct UndoBannerView: View {
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(colors.tuned)
                 .frame(minHeight: 44)
+                .contentShape(Rectangle())
+                .accessibilityIdentifier("tuner.undoButton")
         }
         .padding(.leading, 14)
         .padding(.trailing, 10)
@@ -825,6 +767,8 @@ private struct UndoBannerView: View {
                 .strokeBorder(colors.track.opacity(0.5), lineWidth: 1)
         )
         .frame(maxWidth: 480)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("tuner.undoBanner")
         .onAppear {
             postAccessibilityAnnouncement(message)
         }
@@ -840,31 +784,66 @@ private struct TuningChipView: View {
     let onTap: () -> Void
 
     @Environment(\.tunerColors) private var colors
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var notesText: String {
+        tuning.notes
+            .map { naming.letter(NoteName.of($0).pitchClass) }
+            .joined(separator: " ")
+    }
 
     var body: some View {
         Button(action: onTap) {
-            HStack(spacing: 8) {
-                Text(TunerStrings.tuningName(tuning))
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(colors.onSurface)
-                    .lineLimit(1)
-                Text(
-                    tuning.notes
-                        .map { naming.letter(NoteName.of($0).pitchClass) }
-                        .joined(separator: " ")
-                )
-                .font(.caption2.monospaced())
-                .foregroundStyle(colors.muted)
-                .lineLimit(1)
-                Image(systemName: "chevron.down")
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(colors.muted)
+            if dynamicTypeSize.isAccessibilitySize {
+                HStack(spacing: 10) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(TunerStrings.tuningName(tuning))
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(colors.onSurface)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text(notesText)
+                            .font(.caption2.monospaced())
+                            .foregroundStyle(colors.muted)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .environment(\.layoutDirection, .leftToRight)
+                    }
+                    Image(systemName: "chevron.down")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(colors.muted)
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .frame(minHeight: 44)
+                .plainGlassSurface(cornerRadius: 22, interactive: true, fallbackFill: colors.surface)
+                .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+            } else {
+                HStack(spacing: 8) {
+                    Text(TunerStrings.tuningName(tuning))
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(colors.onSurface)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
+                    Text(notesText)
+                        .font(.caption2.monospaced())
+                        .foregroundStyle(colors.muted)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
+                        .environment(\.layoutDirection, .leftToRight)
+                    Image(systemName: "chevron.down")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(colors.muted)
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                .frame(minHeight: 44)
+                .plainGlassPill(interactive: true, fallbackFill: colors.surface)
+                .contentShape(Capsule())
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
-            .plainGlassPill(interactive: true, fallbackFill: colors.surface)
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("tuner.tuningChip")
     }
 }
 
@@ -876,15 +855,20 @@ private struct ProblemBannerView: View {
     @Environment(\.tunerColors) private var colors
 
     var body: some View {
-        HStack {
+        HStack(spacing: 8) {
             Text(text)
                 .font(.system(size: 13))
                 .foregroundStyle(colors.onSurface)
-            Spacer(minLength: 8)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
             Button(actionTitle, action: onAction)
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(colors.tuned)
+                .lineLimit(1)
                 .frame(minHeight: 44)
+                .contentShape(Rectangle())
+                .layoutPriority(1)
+                .accessibilityIdentifier("tuner.problemBannerAction")
         }
         .padding(.leading, 14)
         .padding(.trailing, 10)
@@ -933,9 +917,11 @@ private struct DoneBannerView: View {
                 Text(title)
                     .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(colors.onSurface)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(subtitle)
                     .font(.system(size: 12))
                     .foregroundStyle(colors.muted)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 4)
             Button(TunerStrings.localized("tune_again"), action: onAgain)
@@ -943,17 +929,27 @@ private struct DoneBannerView: View {
                 .foregroundStyle(colors.tuned)
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())
+                .layoutPriority(1)
+                .accessibilityIdentifier("tuner.tuneAgainButton")
         }
         .padding(.leading, 16)
         .padding(.trailing, 12)
-        .padding(.vertical, 12)
-        .plainGlassSurface(cornerRadius: 22, tint: colors.tuned.opacity(0.2), fallbackFill: colors.surface)
+        .padding(.vertical, 10)
+        .background(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(colors.surface)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 22, style: .continuous)
+                        .fill(colors.tuned.opacity(colors.isDark ? 0.14 : 0.10))
+                )
+        )
         .overlay(
             RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .strokeBorder(colors.tuned.opacity(0.5), lineWidth: 1.5)
+                .strokeBorder(colors.tuned.opacity(0.55), lineWidth: 1.5)
         )
-        .frame(maxWidth: 480)
-        .padding(.horizontal, 16)
+        .frame(maxWidth: 520)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("tuner.doneBanner")
         .onAppear {
             postAccessibilityAnnouncement(announcement)
         }
@@ -1014,6 +1010,7 @@ private struct TuningsSheet: View {
                         .pickerStyle(.segmented)
                         .controlSize(.large)
                         .labelsHidden()
+                        .accessibilityIdentifier("tunings.instrumentPicker")
 
                         if !recent.isEmpty {
                             Text(TunerStrings.localized("recent_tunings"))
@@ -1036,12 +1033,15 @@ private struct TuningsSheet: View {
                                                 )
                                                 .font(.system(size: 11, design: .monospaced))
                                                 .foregroundStyle(colors.muted)
+                                                .environment(\.layoutDirection, .leftToRight)
                                             }
                                             .padding(.horizontal, 14)
                                             .padding(.vertical, 9)
+                                            .frame(minHeight: 44)
                                             .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(colors.surface2))
                                         }
                                         .buttonStyle(.plain)
+                                        .accessibilityIdentifier("tunings.recent.\(t.id)")
                                     }
                                 }
                             }
@@ -1075,8 +1075,10 @@ private struct TuningsSheet: View {
                             .foregroundStyle(colors.tuned)
                             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                             .padding(.horizontal, 12)
+                            .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
+                        .accessibilityIdentifier("tunings.newCustom")
                     }
                     .padding(.horizontal, 16)
                     .padding(.bottom, undoTuning != nil ? 88 : 24)
@@ -1094,6 +1096,7 @@ private struct TuningsSheet: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(TunerStrings.localized("done")) { dismiss() }
+                        .accessibilityIdentifier("tunings.done")
                 }
             }
         }
@@ -1111,6 +1114,7 @@ private struct TuningsSheet: View {
                         Text(t.notes.map { naming.name($0) }.joined(separator: " "))
                             .font(.system(size: 11, design: .monospaced))
                             .foregroundStyle(colors.muted)
+                            .environment(\.layoutDirection, .leftToRight)
                     }
                     Spacer()
                     Image(systemName: selected ? "checkmark.circle.fill" : "circle")
@@ -1119,6 +1123,7 @@ private struct TuningsSheet: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("tunings.row.\(t.id)")
 
             if deletable {
                 Button {

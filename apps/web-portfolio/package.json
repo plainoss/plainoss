@@ -14,9 +14,9 @@
   },
   "devDependencies": {
     "@plainoss/tsconfig": "workspace:*",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2",
-    "wrangler": "^4.171.1"
+    "wrangler": "^4.177.0"
   }
 }
